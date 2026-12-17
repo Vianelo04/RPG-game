@@ -1,0 +1,30 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #07060f;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, #141027 0%, #07060f 70%);
+}
+
+#game {
+  display: block;
+  width: 640px;
+  height: 360px;
+  background: #000;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  outline: none;
+  box-shadow: 0 0 40px rgba(90, 70, 200, 0.25);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
