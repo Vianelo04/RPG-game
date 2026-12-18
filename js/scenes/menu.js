@@ -674,8 +674,21 @@
       const s = S();
       const db = UI.data('quests');
       const qs = (s && s.quests) || {};
-      return Object.keys(qs).map(function(id){ return { id: id, q: db[id], st: qs[id] }; }).filter(function(e){
-        return e.q && (e.q.kind || 'side') === kind;
+      const fromEntry = function(e){ return { id: e.id, q: e.def || db[e.id], st: e.state || qs[e.id], entry: e }; };
+      let active = [];
+      if (G.Quests && typeof G.Quests.active === 'function') {
+        active = (G.Quests.active(kind) || []).filter(function(e){ return e && (e.def || db[e.id]); }).map(fromEntry);
+      } else {
+        active = Object.keys(qs).filter(function(id){ return qs[id] && qs[id].status === 'active'; }).map(function(id){ return { id: id, q: db[id], st: qs[id] }; });
+      }
+      const seen = {};
+      active.forEach(function(e){ seen[e.id] = true; });
+      const done = Object.keys(qs).filter(function(id){ return !seen[id] && qs[id] && qs[id].status === 'done'; }).map(function(id){
+        const ent = G.Quests && typeof G.Quests.entry === 'function' ? G.Quests.entry(id) : null;
+        return ent ? fromEntry(ent) : { id: id, q: db[id], st: qs[id] };
+      });
+      return active.concat(done).filter(function(e){
+        return e.q && e.st && (e.q.kind || 'side') === kind;
       }).sort(function(a, b){
         const da = a.st.status === 'done' ? 1 : 0;
         const db2 = b.st.status === 'done' ? 1 : 0;
@@ -1417,7 +1430,7 @@
         }
         cy += 16;
       });
-      const rw = G.Quests && G.Quests.rewardFor ? G.Quests.rewardFor(q) : (q.rewards || {});
+      const rw = (e.entry && e.entry.rewards) || (G.Quests && G.Quests.rewardFor ? G.Quests.rewardFor(q) : (q.rewards || {}));
       const ry = y + h - 46;
       UI.panel(ctx, x + 8, ry, w - 16, 38, { style: 'gold', shadow: false });
       UI.text(ctx, T('quest_rewards').toUpperCase(), x + 20, ry + 7, { size: 8, color: C.gold });
