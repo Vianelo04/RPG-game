@@ -1,0 +1,194 @@
+{
+ "j_noite_cinzenta": {
+  "title": {
+   "pt": "A Noite Cinzenta",
+   "en": "The Grey Night",
+   "it": "La Notte Grigia",
+   "es": "La Noche Gris",
+   "ja": "灰色の夜"
+  },
+  "text": {
+   "pt": "Faz cinco anos e eu ainda acordo com o cheiro de cinza. Lyra mandou eu me esconder e eu obedeci. Fiquei debaixo da escada, tapando os ouvidos, enquanto o céu se apagava. Quando saí, ela não estava mais lá. Todo mundo diz que não foi culpa minha. Ninguém estava debaixo daquela escada comigo.",
+   "en": "Five years, and I still wake to the smell of ash. Lyra told me to hide and I obeyed. I stayed under the stairs with my hands over my ears while the sky went dark. When I came out, she was gone. Everyone says it was not my fault. None of them were under those stairs with me.",
+   "it": "Cinque anni, e mi sveglio ancora con l'odore della cenere. Lyra mi disse di nascondermi e io obbedii. Rimasi sotto le scale, con le mani sulle orecchie, mentre il cielo si spegneva. Quando uscii, lei non c'era più. Tutti dicono che non è stata colpa mia. Nessuno di loro era sotto quelle scale con me.",
+   "es": "Cinco años, y todavía me despierto con olor a ceniza. Lyra me dijo que me escondiera y obedecí. Me quedé bajo la escalera, tapándome los oídos, mientras el cielo se apagaba. Cuando salí, ella ya no estaba. Todos dicen que no fue culpa mía. Ninguno estaba bajo esa escalera conmigo.",
+   "ja": "あれから五年。今でも灰の匂いで目が覚める。リラは「隠れて」と言い、僕は従った。空が消えていく間、階段の下で耳をふさいでいた。外に出たとき、姉さんはもういなかった。みんな僕のせいじゃないと言う。でも、あの階段の下に一緒にいた人は誰もいない。"
+  }
+ },
+ "j_primeiro_passo": {
+  "title": {
+   "pt": "Além da Cerca",
+   "en": "Beyond the Fence",
+   "it": "Oltre il Recinto",
+   "es": "Más Allá de la Cerca",
+   "ja": "柵の向こうへ"
+  },
+  "text": {
+   "pt": "Vó Edda arrumou minha mochila como se eu fosse voltar para o jantar. Eu tremia tanto que derrubei o pão duas vezes. Ainda tenho medo. Mas, pela primeira vez em cinco anos, o medo está andando atrás de mim, e não na minha frente.",
+   "en": "Grandma Edda packed my bag as if I would be back for supper. I was shaking so much I dropped the bread twice. I am still afraid. But for the first time in five years, the fear is walking behind me, not in front.",
+   "it": "Nonna Edda mi ha preparato lo zaino come se dovessi tornare per cena. Tremavo così tanto che ho fatto cadere il pane due volte. Ho ancora paura. Ma per la prima volta in cinque anni, la paura cammina dietro di me, non davanti.",
+   "es": "La abuela Edda me preparó la mochila como si fuera a volver para la cena. Temblaba tanto que se me cayó el pan dos veces. Todavía tengo miedo. Pero, por primera vez en cinco años, el miedo camina detrás de mí, no delante.",
+   "ja": "エッダばあちゃんは、まるで夕飯には帰ってくるみたいに荷物を詰めてくれた。手が震えて、パンを二度も落とした。まだ怖い。でも五年ぶりに、恐怖は僕の前じゃなく、後ろを歩いている。"
+  }
+ },
+ "j_conselho_monge": {
+  "title": {
+   "pt": "Chá na Trilha",
+   "en": "Tea on the Trail",
+   "it": "Tè sul Sentiero",
+   "es": "Té en el Sendero",
+   "ja": "小径の茶"
+  },
+  "text": {
+   "pt": "Um monge chamado Caelum cuidou dos meus arranhões e me deu chá. Disse que o medo não é o contrário da coragem, é a matéria-prima dela. Gostei dele. Tinha um jeito triste de sorrir, como quem se despede de alguém todos os dias.",
+   "en": "A monk named Caelum tended my scratches and gave me tea. He said fear is not the opposite of courage, it is its raw material. I liked him. He had a sad way of smiling, like someone who says goodbye to somebody every day.",
+   "it": "Un monaco di nome Caelum mi ha curato i graffi e mi ha offerto del tè. Ha detto che la paura non è il contrario del coraggio, ne è la materia prima. Mi è piaciuto. Aveva un modo triste di sorridere, come chi dice addio a qualcuno ogni giorno.",
+   "es": "Un monje llamado Caelum me curó los rasguños y me dio té. Dijo que el miedo no es lo contrario del valor, sino su materia prima. Me cayó bien. Tenía una forma triste de sonreír, como quien se despide de alguien todos los días.",
+   "ja": "カエルムという修道士が傷の手当てをして、お茶をくれた。恐怖は勇気の反対じゃない、勇気の原料なんだと言った。いい人だと思う。毎日誰かに別れを告げているような、悲しい笑い方をする人だった。"
+  }
+ },
+ "j_primeira_vitoria": {
+  "title": {
+   "pt": "Eu Não Fugi",
+   "en": "I Did Not Run",
+   "it": "Non Sono Scappato",
+   "es": "No Huí",
+   "ja": "逃げなかった"
+  },
+  "text": {
+   "pt": "O Alfa uivou e minhas pernas quiseram correr. Brann ficou do meu lado, resmungando, e eu fiquei também. Quando o lobo caiu, eu chorei, e Brann fingiu que não viu. Não fugi. Escrevo de novo, para acreditar: eu não fugi.",
+   "en": "The Alpha howled and my legs wanted to run. Brann stood beside me, grumbling, and so I stood too. When the wolf fell I cried, and Brann pretended not to see. I did not run. I write it again, so I believe it: I did not run.",
+   "it": "L'Alfa ha ululato e le mie gambe volevano scappare. Brann è rimasto al mio fianco, brontolando, e così sono rimasto anch'io. Quando il lupo è caduto ho pianto, e Brann ha fatto finta di non vedere. Non sono scappato. Lo riscrivo, per crederci: non sono scappato.",
+   "es": "El Alfa aulló y mis piernas quisieron correr. Brann se quedó a mi lado, refunfuñando, y yo también me quedé. Cuando el lobo cayó lloré, y Brann fingió no verlo. No huí. Lo escribo otra vez, para creérmelo: no huí.",
+   "ja": "アルファが吠えた瞬間、足は逃げようとした。でもブランがぶつぶつ言いながら隣に立っていたから、僕も立っていられた。狼が倒れたとき僕は泣いて、ブランは見ないふりをしてくれた。逃げなかった。信じられるように、もう一度書く。僕は逃げなかった。"
+  }
+ },
+ "j_nao_sozinho": {
+  "title": {
+   "pt": "Mãos Estendidas",
+   "en": "Outstretched Hands",
+   "it": "Mani Tese",
+   "es": "Manos Tendidas",
+   "ja": "差し伸べられた手"
+  },
+  "text": {
+   "pt": "Uma ladra que roubou meu pingente e uma estudiosa que gagueja quando fala alto. Agora caminham comigo. Sempre achei que precisava carregar tudo sozinho, como castigo. Talvez pedir ajuda também seja um tipo de coragem.",
+   "en": "A thief who stole my pendant and a scholar who stammers when she speaks aloud. Now they walk with me. I always thought I had to carry everything alone, as a punishment. Maybe asking for help is a kind of courage too.",
+   "it": "Una ladra che mi ha rubato il ciondolo e una studiosa che balbetta quando parla ad alta voce. Ora camminano con me. Ho sempre pensato di dover portare tutto da solo, come una punizione. Forse anche chiedere aiuto è una forma di coraggio.",
+   "es": "Una ladrona que me robó el colgante y una erudita que tartamudea cuando habla en voz alta. Ahora caminan conmigo. Siempre creí que debía cargarlo todo solo, como castigo. Quizá pedir ayuda también sea una forma de valor.",
+   "ja": "ペンダントを盗んだ泥棒と、大きな声で話すと口ごもる学者。今は二人とも一緒に歩いている。全部ひとりで背負うのが罰だと思っていた。でも、助けを求めることも勇気のひとつなのかもしれない。"
+  }
+ },
+ "j_voz_lyra": {
+  "title": {
+   "pt": "Uma Voz no Cristal",
+   "en": "A Voice in the Crystal",
+   "it": "Una Voce nel Cristallo",
+   "es": "Una Voz en el Cristal",
+   "ja": "水晶の中の声"
+  },
+  "text": {
+   "pt": "Quando toquei o Fragmento da Aurora, ouvi Lyra. Cansada, distante, mas viva. Ela disse \"não venha\". É claro que eu vou. Pela primeira vez, não estou indo atrás de um fantasma. Estou indo buscar minha irmã.",
+   "en": "When I touched the Aurora Fragment, I heard Lyra. Tired, distant, but alive. She said \"don't come\". Of course I am coming. For the first time, I am not chasing a ghost. I am going to bring my sister home.",
+   "it": "Quando ho toccato il Frammento dell'Aurora, ho sentito Lyra. Stanca, lontana, ma viva. Ha detto \"non venire\". Certo che vengo. Per la prima volta non inseguo un fantasma. Vado a riprendere mia sorella.",
+   "es": "Cuando toqué el Fragmento de la Aurora, oí a Lyra. Cansada, lejana, pero viva. Dijo \"no vengas\". Claro que voy. Por primera vez no persigo a un fantasma. Voy a buscar a mi hermana.",
+   "ja": "オーロラの欠片に触れたとき、リラの声が聞こえた。疲れて、遠くて、でも生きていた。「来ないで」と言った。もちろん行く。初めて、幻を追いかけているんじゃない。姉さんを迎えに行くんだ。"
+  }
+ },
+ "j_asas": {
+  "title": {
+   "pt": "A Canção de Brisa",
+   "en": "Breeze's Song",
+   "it": "La Canzone di Brezza",
+   "es": "La Canción de Brisa",
+   "ja": "ブリーズの歌"
+  },
+  "text": {
+   "pt": "O grifo tremia com os trovões, do mesmo jeito que eu tremia debaixo da escada. Cantei para ele a canção de ninar de Lyra, e ele dormiu no meu ombro. Eu não sabia que ainda lembrava a letra inteira. Acho que nunca esqueci nada dela.",
+   "en": "The griffin trembled at the thunder, the same way I trembled under the stairs. I sang it Lyra's lullaby and it fell asleep on my shoulder. I did not know I still remembered every word. I think I never forgot anything about her.",
+   "it": "Il grifone tremava ai tuoni, proprio come tremavo io sotto le scale. Gli ho cantato la ninna nanna di Lyra e si è addormentato sulla mia spalla. Non sapevo di ricordarne ancora ogni parola. Credo di non aver mai dimenticato niente di lei.",
+   "es": "El grifo temblaba con los truenos, igual que yo temblaba bajo la escalera. Le canté la nana de Lyra y se durmió sobre mi hombro. No sabía que aún recordaba toda la letra. Creo que nunca olvidé nada de ella.",
+   "ja": "グリフォンは雷に震えていた。階段の下で震えていた僕と同じように。リラの子守唄を歌ったら、僕の肩で眠ってしまった。歌詞を全部覚えていたなんて知らなかった。たぶん、姉さんのことは何ひとつ忘れていないんだ。"
+  }
+ },
+ "j_carta": {
+  "title": {
+   "pt": "Não Foi Culpa Sua",
+   "en": "It Was Not Your Fault",
+   "it": "Non È Stata Colpa Tua",
+   "es": "No Fue Culpa Tuya",
+   "ja": "あなたのせいじゃない"
+  },
+  "text": {
+   "pt": "A carta de Lyra estava nos aposentos de Varrick. Ela escreveu naquela noite, antes de sair: \"Eu mandei você se esconder porque precisava que você vivesse.\" Li tantas vezes que o papel rasgou na dobra. Cinco anos carregando a culpa errada.",
+   "en": "Lyra's letter was in Varrick's quarters. She wrote it that night, before she left: \"I told you to hide because I needed you to live.\" I read it so many times the paper tore at the fold. Five years carrying the wrong guilt.",
+   "it": "La lettera di Lyra era negli alloggi di Varrick. L'ha scritta quella notte, prima di uscire: \"Ti ho detto di nasconderti perché avevo bisogno che tu vivessi.\" L'ho letta così tante volte che la carta si è strappata sulla piega. Cinque anni a portare la colpa sbagliata.",
+   "es": "La carta de Lyra estaba en los aposentos de Varrick. La escribió esa noche, antes de salir: \"Te dije que te escondieras porque necesitaba que vivieras.\" La leí tantas veces que el papel se rompió por el doblez. Cinco años cargando la culpa equivocada.",
+   "ja": "リラの手紙はヴァリックの部屋にあった。あの夜、出ていく前に書いたものだ。「隠れてと言ったのは、あなたに生きていてほしかったから」何度も読み返して、折り目から紙が裂けた。五年間、間違った罪を背負っていた。"
+  }
+ },
+ "j_perdao": {
+  "title": {
+   "pt": "Duas Metades",
+   "en": "Two Halves",
+   "it": "Due Metà",
+   "es": "Dos Mitades",
+   "ja": "ふたつの半分"
+  },
+  "text": {
+   "pt": "Lyra guardou a outra metade do pingente durante cinco anos, dentro das cinzas. Quando as duas metades se tocaram, ela abriu os olhos e disse meu nome. Eu pedi desculpas. Ela riu e disse que eu sempre fui péssimo em me esconder. Hoje, finalmente, eu me perdoei.",
+   "en": "Lyra kept the other half of the pendant for five years, inside the ash. When the two halves touched, she opened her eyes and said my name. I said I was sorry. She laughed and said I was always terrible at hiding. Today, at last, I forgave myself.",
+   "it": "Lyra ha custodito l'altra metà del ciondolo per cinque anni, dentro la cenere. Quando le due metà si sono toccate, ha aperto gli occhi e ha detto il mio nome. Le ho chiesto scusa. Ha riso e ha detto che sono sempre stato pessimo a nascondermi. Oggi, finalmente, mi sono perdonato.",
+   "es": "Lyra guardó la otra mitad del colgante durante cinco años, dentro de la ceniza. Cuando las dos mitades se tocaron, abrió los ojos y dijo mi nombre. Le pedí perdón. Se rió y dijo que siempre fui pésimo escondiéndome. Hoy, por fin, me perdoné.",
+   "ja": "リラは五年間、灰の中でペンダントのもう半分を握りしめていた。ふたつの半分が触れ合ったとき、姉さんは目を開けて僕の名前を呼んだ。ごめんと言ったら、あなたは昔から隠れるのが下手だったと笑った。今日、やっと自分を許せた。"
+  }
+ },
+ "j_verdade": {
+  "title": {
+   "pt": "O Monge e o Arauto",
+   "en": "The Monk and the Herald",
+   "it": "Il Monaco e l'Araldo",
+   "es": "El Monje y el Heraldo",
+   "ja": "修道士と使者"
+  },
+  "text": {
+   "pt": "Caelum. O chá, os conselhos, o sorriso triste. Foi ele quem apagou o céu. Eu deveria odiá-lo, e uma parte de mim odeia. Mas também lembro das mãos dele curando as minhas. Vou enfrentá-lo. Não por vingança. Para que ninguém mais precise se esconder.",
+   "en": "Caelum. The tea, the advice, the sad smile. He was the one who put out the sky. I should hate him, and part of me does. But I also remember his hands healing mine. I will face him. Not for revenge. So that no one ever has to hide again.",
+   "it": "Caelum. Il tè, i consigli, il sorriso triste. È stato lui a spegnere il cielo. Dovrei odiarlo, e una parte di me lo odia. Ma ricordo anche le sue mani che curavano le mie. Lo affronterò. Non per vendetta. Perché nessuno debba più nascondersi.",
+   "es": "Caelum. El té, los consejos, la sonrisa triste. Fue él quien apagó el cielo. Debería odiarlo, y una parte de mí lo odia. Pero también recuerdo sus manos curando las mías. Lo enfrentaré. No por venganza. Para que nadie tenga que volver a esconderse.",
+   "ja": "カエルム。お茶も、助言も、悲しい笑顔も。空を消したのは彼だった。憎むべきだし、心の一部は憎んでいる。でも、僕の手を癒してくれた彼の手も覚えている。彼と向き合う。復讐のためじゃない。もう誰も隠れなくていいように。"
+  }
+ },
+ "j_aurora": {
+  "title": {
+   "pt": "Aurora de Cinzas",
+   "en": "Aurora of Ashes",
+   "it": "Aurora di Cenere",
+   "es": "Aurora de Cenizas",
+   "ja": "灰のオーロラ"
+  },
+  "text": {
+   "pt": "A aurora voltou, e não precisou que ninguém se apagasse por ela. Cada um de nós deu um pouco de luz, e foi o bastante. Lyra está em casa. Vó Edda fez pão de mel para um exército. Eu ainda tenho medo de muitas coisas. Mas agora sei que não preciso me esconder de nenhuma delas. Estou em paz.",
+   "en": "The aurora came back, and no one had to be snuffed out for it. Each of us gave a little light, and it was enough. Lyra is home. Grandma Edda baked honey bread for an army. I am still afraid of many things. But now I know I do not have to hide from any of them. I am at peace.",
+   "it": "L'aurora è tornata, e nessuno ha dovuto spegnersi per lei. Ognuno di noi ha dato un po' di luce, ed è bastato. Lyra è a casa. Nonna Edda ha fatto pane al miele per un esercito. Ho ancora paura di tante cose. Ma ora so che non devo nascondermi da nessuna. Sono in pace.",
+   "es": "La aurora volvió, y nadie tuvo que apagarse por ella. Cada uno dio un poco de luz, y fue suficiente. Lyra está en casa. La abuela Edda hizo pan de miel para un ejército. Todavía tengo miedo de muchas cosas. Pero ahora sé que no tengo que esconderme de ninguna. Estoy en paz.",
+   "ja": "オーロラは戻ってきた。誰かが消える必要はなかった。みんなが少しずつ光を分け合えば、それで足りたんだ。リラは家にいる。エッダばあちゃんは軍隊分の蜂蜜パンを焼いた。怖いものはまだたくさんある。でも、もうどれからも隠れなくていい。今、僕の心は穏やかだ。"
+  }
+ },
+ "j_heroi": {
+  "title": {
+   "pt": "Herói da Aurora",
+   "en": "Hero of the Aurora",
+   "it": "Eroe dell'Aurora",
+   "es": "Héroe de la Aurora",
+   "ja": "オーロラの英雄"
+  },
+  "text": {
+   "pt": "Hoje me chamaram de herói na frente de um porto inteiro. Eu quis explicar que não fiz nada sozinho, que tremi em quase todas as batalhas, que passei cinco anos debaixo de uma mesa. Mas Lyra apertou minha mão e eu entendi: talvez herói seja só isso. Alguém que tem medo e sai pela porta mesmo assim, desde que não saia sozinho.",
+   "en": "Today they called me a hero in front of an entire port. I wanted to explain that I did nothing alone, that I shook in almost every battle, that I spent five years under a table. But Lyra squeezed my hand and I understood: maybe that is all a hero is. Someone who is afraid and walks out the door anyway, as long as they do not walk out alone.",
+   "it": "Oggi mi hanno chiamato eroe davanti a un porto intero. Volevo spiegare che non ho fatto niente da solo, che ho tremato in quasi ogni battaglia, che ho passato cinque anni sotto un tavolo. Ma Lyra mi ha stretto la mano e ho capito: forse un eroe è solo questo. Qualcuno che ha paura ed esce dalla porta lo stesso, purché non esca da solo.",
+   "es": "Hoy me llamaron héroe delante de un puerto entero. Quise explicar que no hice nada solo, que temblé en casi todas las batallas, que pasé cinco años debajo de una mesa. Pero Lyra me apretó la mano y lo entendí: quizá un héroe sea solo eso. Alguien que tiene miedo y sale por la puerta de todos modos, siempre que no salga solo.",
+   "ja": "今日、港じゅうの人の前で英雄と呼ばれた。一人じゃ何もできなかったこと、ほとんどの戦いで震えていたこと、五年もテーブルの下にいたことを説明したかった。でもリラが手を握ってくれて、わかったんだ。英雄って、きっとそれだけのことなんだ。怖くても、扉の外へ出ていく人。ただし、一人きりじゃなく。"
+  }
+ }
+}

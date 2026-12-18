@@ -1,0 +1,3737 @@
+{
+ "aren_corte_firme": {
+  "id": "aren_corte_firme",
+  "name": {
+   "pt": "Corte Firme",
+   "en": "Steady Cut",
+   "it": "Taglio Fermo",
+   "es": "Corte Firme",
+   "ja": "確かな斬撃"
+  },
+  "desc": {
+   "pt": "Um golpe de espada limpo, aprendido na forja. Sem custo.",
+   "en": "A clean sword stroke learned at the forge. No cost.",
+   "it": "Un colpo di spada pulito, appreso alla forgia. Senza costo.",
+   "es": "Un tajo limpio aprendido en la forja. Sin coste.",
+   "ja": "鍛冶場で身につけた素直な一太刀。消費なし。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 0
+  },
+  "power": 1.2,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [],
+  "anim": "slash",
+  "element": "none",
+  "maxLevel": 5
+ },
+ "aren_faisca": {
+  "id": "aren_faisca",
+  "name": {
+   "pt": "Faísca",
+   "en": "Spark",
+   "it": "Scintilla",
+   "es": "Chispa",
+   "ja": "スパーク"
+  },
+  "desc": {
+   "pt": "Uma centelha de fogo da bigorna lançada contra um inimigo. Sem custo.",
+   "en": "An anvil spark flung at one enemy. No cost.",
+   "it": "Una scintilla d'incudine scagliata contro un nemico. Senza costo.",
+   "es": "Una chispa de yunque lanzada a un enemigo. Sin coste.",
+   "ja": "金床の火花を敵1体に放つ。消費なし。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 0
+  },
+  "power": 1,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [],
+  "anim": "fire",
+  "element": "fire",
+  "maxLevel": 5
+ },
+ "aren_lamina_rubra": {
+  "id": "aren_lamina_rubra",
+  "name": {
+   "pt": "Lâmina Rubra",
+   "en": "Crimson Blade",
+   "it": "Lama Cremisi",
+   "es": "Hoja Carmesí",
+   "ja": "紅蓮の刃"
+  },
+  "desc": {
+   "pt": "Golpe com a espada em brasa. Pode queimar o alvo.",
+   "en": "A strike with a red-hot blade. May burn the target.",
+   "it": "Un colpo con la lama rovente. Può ustionare il bersaglio.",
+   "es": "Golpe con la hoja al rojo vivo. Puede quemar al objetivo.",
+   "ja": "赤熱した刃で斬る。敵を火傷させることがある。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 8
+  },
+  "power": 1.7,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "dot",
+    "pct": 5,
+    "turns": 3,
+    "chance": 40
+   }
+  ],
+  "anim": "slash",
+  "element": "fire",
+  "maxLevel": 5
+ },
+ "aren_lampejo": {
+  "id": "aren_lampejo",
+  "name": {
+   "pt": "Lampejo",
+   "en": "Glimmer",
+   "it": "Barlume",
+   "es": "Destello",
+   "ja": "きらめき"
+  },
+  "desc": {
+   "pt": "Um raio de luz pura que fere criaturas das Cinzas.",
+   "en": "A ray of pure light that wounds Ash creatures.",
+   "it": "Un raggio di luce pura che ferisce le creature della Cenere.",
+   "es": "Un rayo de luz pura que hiere a las criaturas de la Ceniza.",
+   "ja": "灰の魔物を傷つける純粋な光線。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 10
+  },
+  "power": 1.8,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [],
+  "anim": "holy",
+  "element": "holy",
+  "maxLevel": 5
+ },
+ "aren_coragem": {
+  "id": "aren_coragem",
+  "name": {
+   "pt": "Coragem",
+   "en": "Courage",
+   "it": "Coraggio",
+   "es": "Valor",
+   "ja": "勇気"
+  },
+  "desc": {
+   "pt": "{hero} respira fundo e enfrenta o medo: +25% de ataque e magia por 3 turnos.",
+   "en": "{hero} breathes deep and faces his fear: +25% attack and magic for 3 turns.",
+   "it": "{hero} respira a fondo e affronta la paura: +25% attacco e magia per 3 turni.",
+   "es": "{hero} respira hondo y afronta el miedo: +25% de ataque y magia durante 3 turnos.",
+   "ja": "深呼吸して恐怖に向き合う。3ターンの間、攻撃と魔力+25%。"
+  },
+  "type": "buff",
+  "cost": {
+   "sp": 6
+  },
+  "power": 0,
+  "target": "self",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "buff",
+    "stat": "atk",
+    "pct": 25,
+    "turns": 3
+   },
+   {
+    "kind": "buff",
+    "stat": "mag",
+    "pct": 25,
+    "turns": 3
+   }
+  ],
+  "anim": "buff",
+  "element": "none",
+  "maxLevel": 5
+ },
+ "aren_marca_solar": {
+  "id": "aren_marca_solar",
+  "name": {
+   "pt": "Marca Solar",
+   "en": "Sun Brand",
+   "it": "Marchio Solare",
+   "es": "Marca Solar",
+   "ja": "太陽の刻印"
+  },
+  "desc": {
+   "pt": "Marca um inimigo com luz: -25% de resistência e -15% de defesa.",
+   "en": "Brands one enemy with light: -25% resistance and -15% defense.",
+   "it": "Marchia un nemico con la luce: -25% resistenza e -15% difesa.",
+   "es": "Marca a un enemigo con luz: -25% de resistencia y -15% de defensa.",
+   "ja": "敵1体に光の印を刻む。魔防-25%、防御-15%。"
+  },
+  "type": "debuff",
+  "cost": {
+   "mp": 8
+  },
+  "power": 0,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "res",
+    "pct": 25,
+    "turns": 3,
+    "chance": 100
+   },
+   {
+    "kind": "debuff",
+    "stat": "def",
+    "pct": 15,
+    "turns": 3,
+    "chance": 100
+   }
+  ],
+  "anim": "debuff",
+  "element": "holy",
+  "maxLevel": 5
+ },
+ "aren_promessa": {
+  "id": "aren_promessa",
+  "name": {
+   "pt": "Promessa Compartilhada",
+   "en": "Shared Promise",
+   "it": "Promessa Condivisa",
+   "es": "Promesa Compartida",
+   "ja": "分かち合う誓い"
+  },
+  "desc": {
+   "pt": "{hero} inspira o grupo: +15% de ataque e defesa para todos por 3 turnos.",
+   "en": "{hero} inspires the party: +15% attack and defense for all for 3 turns.",
+   "it": "{hero} ispira il gruppo: +15% attacco e difesa a tutti per 3 turni.",
+   "es": "{hero} inspira al grupo: +15% de ataque y defensa para todos durante 3 turnos.",
+   "ja": "仲間を鼓舞する。3ターンの間、全員の攻撃と防御+15%。"
+  },
+  "type": "buff",
+  "cost": {
+   "mp": 14
+  },
+  "power": 0,
+  "target": "allAllies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "buff",
+    "stat": "atk",
+    "pct": 15,
+    "turns": 3
+   },
+   {
+    "kind": "buff",
+    "stat": "def",
+    "pct": 15,
+    "turns": 3
+   }
+  ],
+  "anim": "buff",
+  "element": "none",
+  "maxLevel": 5
+ },
+ "aren_clarao": {
+  "id": "aren_clarao",
+  "name": {
+   "pt": "Clarão Ofuscante",
+   "en": "Blinding Flash",
+   "it": "Lampo Accecante",
+   "es": "Destello Cegador",
+   "ja": "目くらましの閃光"
+  },
+  "desc": {
+   "pt": "Luz intensa cega os inimigos: -20% de velocidade e -15% de ataque em todos.",
+   "en": "Intense light blinds foes: -20% speed and -15% attack on all.",
+   "it": "Una luce intensa acceca i nemici: -20% velocità e -15% attacco a tutti.",
+   "es": "Una luz intensa ciega a los enemigos: -20% de velocidad y -15% de ataque a todos.",
+   "ja": "強烈な光で敵全体の素早さ-20%、攻撃-15%。"
+  },
+  "type": "debuff",
+  "cost": {
+   "mp": 16
+  },
+  "power": 0,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "spd",
+    "pct": 20,
+    "turns": 3,
+    "chance": 100
+   },
+   {
+    "kind": "debuff",
+    "stat": "atk",
+    "pct": 15,
+    "turns": 3,
+    "chance": 100
+   }
+  ],
+  "anim": "holy",
+  "element": "holy",
+  "maxLevel": 5
+ },
+ "aren_onda_brasas": {
+  "id": "aren_onda_brasas",
+  "name": {
+   "pt": "Onda de Brasas",
+   "en": "Ember Wave",
+   "it": "Onda di Braci",
+   "es": "Ola de Brasas",
+   "ja": "残り火の波"
+  },
+  "desc": {
+   "pt": "Uma onda de fogo da forja varre todos os inimigos.",
+   "en": "A wave of forge-fire sweeps over all enemies.",
+   "it": "Un'onda di fuoco di forgia travolge tutti i nemici.",
+   "es": "Una ola de fuego de forja barre a todos los enemigos.",
+   "ja": "鍛冶の炎の波が敵全体を薙ぎ払う。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 18
+  },
+  "power": 1.4,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [],
+  "anim": "fire",
+  "element": "fire",
+  "maxLevel": 5
+ },
+ "aren_chama_aurora": {
+  "id": "aren_chama_aurora",
+  "name": {
+   "pt": "Chama da Aurora",
+   "en": "Aurora Flame",
+   "it": "Fiamma dell'Aurora",
+   "es": "Llama de la Aurora",
+   "ja": "オーロラの炎"
+  },
+  "desc": {
+   "pt": "A técnica de {hero}: a luz da aurora arde na lâmina e explode sobre todos os inimigos.",
+   "en": "{hero}'s signature: aurora light blazes in his blade and bursts over all enemies.",
+   "it": "La tecnica di {hero}: la luce dell'aurora arde nella lama ed esplode su tutti i nemici.",
+   "es": "La técnica de {hero}: la luz de la aurora arde en su hoja y estalla sobre todos los enemigos.",
+   "ja": "{hero}の奥義。刃に宿るオーロラの光が敵全体に炸裂する。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 40
+  },
+  "power": 3.2,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "res",
+    "pct": 20,
+    "turns": 3,
+    "chance": 60
+   }
+  ],
+  "anim": "holy",
+  "element": "holy",
+  "maxLevel": 5,
+  "signature": true
+ },
+ "brann_golpe_escudo": {
+  "id": "brann_golpe_escudo",
+  "name": {
+   "pt": "Golpe de Escudo",
+   "en": "Shield Bash",
+   "it": "Colpo di Scudo",
+   "es": "Golpe de Escudo",
+   "ja": "シールドバッシュ"
+  },
+  "desc": {
+   "pt": "Pancada seca com o escudo. Pode atordoar. Sem custo.",
+   "en": "A blunt slam with the shield. May stun. No cost.",
+   "it": "Un colpo secco con lo scudo. Può stordire. Senza costo.",
+   "es": "Un golpe seco con el escudo. Puede aturdir. Sin coste.",
+   "ja": "盾で殴りつける。気絶させることがある。消費なし。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 0
+  },
+  "power": 1.1,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "stun",
+    "turns": 1,
+    "chance": 15
+   }
+  ],
+  "anim": "heavy",
+  "element": "none",
+  "maxLevel": 5
+ },
+ "brann_provocar": {
+  "id": "brann_provocar",
+  "name": {
+   "pt": "Provocar",
+   "en": "Taunt",
+   "it": "Provocare",
+   "es": "Provocar",
+   "ja": "挑発"
+  },
+  "desc": {
+   "pt": "\"Ei, feioso! Aqui!\" Atrai os ataques e ganha +20% de defesa. Sem custo.",
+   "en": "\"Oi, ugly! Over here!\" Draws attacks and gains +20% defense. No cost.",
+   "it": "\"Ehi, bruttone! Qui!\" Attira gli attacchi e ottiene +20% difesa. Senza costo.",
+   "es": "\"¡Eh, feo! ¡Aquí!\" Atrae los ataques y gana +20% de defensa. Sin coste.",
+   "ja": "「おい、こっちだ！」敵の攻撃を引きつけ、防御+20%。消費なし。"
+  },
+  "type": "buff",
+  "cost": {
+   "sp": 0
+  },
+  "power": 0,
+  "target": "self",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "taunt",
+    "turns": 2
+   },
+   {
+    "kind": "buff",
+    "stat": "def",
+    "pct": 20,
+    "turns": 2
+   }
+  ],
+  "anim": "shield",
+  "element": "none",
+  "maxLevel": 5
+ },
+ "brann_muralha": {
+  "id": "brann_muralha",
+  "name": {
+   "pt": "Muralha",
+   "en": "Bulwark Stance",
+   "it": "Muraglia",
+   "es": "Muralla",
+   "ja": "城壁の構え"
+  },
+  "desc": {
+   "pt": "Finca os pés no chão: +40% de defesa e +20% de resistência.",
+   "en": "Plants his feet: +40% defense and +20% resistance.",
+   "it": "Pianta i piedi a terra: +40% difesa e +20% resistenza.",
+   "es": "Planta los pies: +40% de defensa y +20% de resistencia.",
+   "ja": "踏ん張って防御+40%、魔防+20%。"
+  },
+  "type": "buff",
+  "cost": {
+   "sp": 8
+  },
+  "power": 0,
+  "target": "self",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "buff",
+    "stat": "def",
+    "pct": 40,
+    "turns": 3
+   },
+   {
+    "kind": "buff",
+    "stat": "res",
+    "pct": 20,
+    "turns": 3
+   }
+  ],
+  "anim": "shield",
+  "element": "none",
+  "maxLevel": 5
+ },
+ "brann_baluarte": {
+  "id": "brann_baluarte",
+  "name": {
+   "pt": "Baluarte",
+   "en": "Rampart",
+   "it": "Baluardo",
+   "es": "Baluarte",
+   "ja": "守護陣"
+  },
+  "desc": {
+   "pt": "Ergue o escudo pelo grupo: +20% de defesa e resistência para todos.",
+   "en": "Raises his shield for the party: +20% defense and resistance for all.",
+   "it": "Alza lo scudo per il gruppo: +20% difesa e resistenza a tutti.",
+   "es": "Alza el escudo por el grupo: +20% de defensa y resistencia para todos.",
+   "ja": "仲間のために盾を掲げる。全員の防御・魔防+20%。"
+  },
+  "type": "buff",
+  "cost": {
+   "sp": 14
+  },
+  "power": 0,
+  "target": "allAllies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "buff",
+    "stat": "def",
+    "pct": 20,
+    "turns": 3
+   },
+   {
+    "kind": "buff",
+    "stat": "res",
+    "pct": 20,
+    "turns": 3
+   }
+  ],
+  "anim": "shield",
+  "element": "none",
+  "maxLevel": 5
+ },
+ "brann_quebra_armadura": {
+  "id": "brann_quebra_armadura",
+  "name": {
+   "pt": "Quebra-Armadura",
+   "en": "Armor Breaker",
+   "it": "Spezzarmatura",
+   "es": "Rompearmaduras",
+   "ja": "アーマーブレイク"
+  },
+  "desc": {
+   "pt": "Golpe pesado que amassa a armadura: -25% de defesa no alvo.",
+   "en": "A heavy blow that dents armor: -25% defense on the target.",
+   "it": "Un colpo pesante che ammacca l'armatura: -25% difesa al bersaglio.",
+   "es": "Un golpe pesado que abolla la armadura: -25% de defensa al objetivo.",
+   "ja": "鎧をへこませる重撃。対象の防御-25%。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 10
+  },
+  "power": 1.4,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "def",
+    "pct": 25,
+    "turns": 3,
+    "chance": 100
+   }
+  ],
+  "anim": "heavy",
+  "element": "none",
+  "maxLevel": 5
+ },
+ "brann_rugido": {
+  "id": "brann_rugido",
+  "name": {
+   "pt": "Rugido de Sargento",
+   "en": "Sergeant's Roar",
+   "it": "Ruggito del Sergente",
+   "es": "Rugido de Sargento",
+   "ja": "軍曹の咆哮"
+  },
+  "desc": {
+   "pt": "Um berro de quartel que intimida todos: -20% de ataque e -10% de magia.",
+   "en": "A barracks bellow that cows all foes: -20% attack and -10% magic.",
+   "it": "Un urlo da caserma che intimidisce tutti: -20% attacco e -10% magia.",
+   "es": "Un bramido de cuartel que intimida a todos: -20% de ataque y -10% de magia.",
+   "ja": "兵舎仕込みの怒号で敵全体の攻撃-20%、魔力-10%。"
+  },
+  "type": "debuff",
+  "cost": {
+   "sp": 12
+  },
+  "power": 0,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "atk",
+    "pct": 20,
+    "turns": 3,
+    "chance": 100
+   },
+   {
+    "kind": "debuff",
+    "stat": "mag",
+    "pct": 10,
+    "turns": 3,
+    "chance": 100
+   }
+  ],
+  "anim": "debuff",
+  "element": "none",
+  "maxLevel": 5
+ },
+ "brann_segundo_folego": {
+  "id": "brann_segundo_folego",
+  "name": {
+   "pt": "Segundo Fôlego",
+   "en": "Second Wind",
+   "it": "Secondo Fiato",
+   "es": "Segundo Aliento",
+   "ja": "踏ん張り"
+  },
+  "desc": {
+   "pt": "Recupera 8% da vida máxima por turno durante 4 turnos.",
+   "en": "Recovers 8% max HP per turn for 4 turns.",
+   "it": "Recupera l'8% dei PV massimi per turno per 4 turni.",
+   "es": "Recupera el 8% de la vida máxima por turno durante 4 turnos.",
+   "ja": "4ターンの間、毎ターン最大HPの8%を回復。"
+  },
+  "type": "buff",
+  "cost": {
+   "sp": 10
+  },
+  "power": 0,
+  "target": "self",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "regen",
+    "stat": "hp",
+    "pct": 8,
+    "turns": 4
+   }
+  ],
+  "anim": "heal",
+  "element": "none",
+  "maxLevel": 5
+ },
+ "brann_martelo_sagrado": {
+  "id": "brann_martelo_sagrado",
+  "name": {
+   "pt": "Martelo Sagrado",
+   "en": "Holy Hammer",
+   "it": "Martello Sacro",
+   "es": "Martillo Sagrado",
+   "ja": "聖なる鉄槌"
+  },
+  "desc": {
+   "pt": "Uma velha oração de soldado que desce como um martelo de luz.",
+   "en": "An old soldier's prayer that falls like a hammer of light.",
+   "it": "Una vecchia preghiera da soldato che cala come un martello di luce.",
+   "es": "Una vieja plegaria de soldado que cae como un martillo de luz.",
+   "ja": "古い兵士の祈りが光の鉄槌となって落ちる。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 8
+  },
+  "power": 1.4,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [],
+  "anim": "holy",
+  "element": "holy",
+  "maxLevel": 5
+ },
+ "brann_terremoto": {
+  "id": "brann_terremoto",
+  "name": {
+   "pt": "Terremoto",
+   "en": "Earthshaker",
+   "it": "Terremoto",
+   "es": "Terremoto",
+   "ja": "アースシェイカー"
+  },
+  "desc": {
+   "pt": "Bate o escudo no chão e abala todos os inimigos. Pode atordoar.",
+   "en": "Slams his shield into the ground, shaking all enemies. May stun.",
+   "it": "Sbatte lo scudo a terra scuotendo tutti i nemici. Può stordire.",
+   "es": "Golpea el suelo con el escudo y sacude a todos los enemigos. Puede aturdir.",
+   "ja": "盾を地面に叩きつけ敵全体を揺らす。気絶させることがある。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 18
+  },
+  "power": 1.3,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "stun",
+    "turns": 1,
+    "chance": 20
+   }
+  ],
+  "anim": "heavy",
+  "element": "none",
+  "maxLevel": 5
+ },
+ "brann_juramento": {
+  "id": "brann_juramento",
+  "name": {
+   "pt": "Juramento de Ferro",
+   "en": "Iron Oath",
+   "it": "Giuramento di Ferro",
+   "es": "Juramento de Hierro",
+   "ja": "鉄の誓い"
+  },
+  "desc": {
+   "pt": "\"Ninguém passa.\" Golpe devastador; Brann atrai os ataques e endurece.",
+   "en": "\"No one gets through.\" A crushing blow; Brann draws attacks and hardens.",
+   "it": "\"Nessuno passa.\" Colpo devastante; Brann attira gli attacchi e si indurisce.",
+   "es": "\"Nadie pasa.\" Golpe devastador; Brann atrae los ataques y se endurece.",
+   "ja": "「誰も通さん」強烈な一撃。敵を引きつけ、守りを固める。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 30
+  },
+  "power": 2.8,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "taunt",
+    "turns": 3
+   },
+   {
+    "kind": "buff",
+    "stat": "def",
+    "pct": 30,
+    "turns": 3
+   }
+  ],
+  "anim": "heavy",
+  "element": "none",
+  "maxLevel": 5
+ },
+ "sef_punhalada": {
+  "id": "sef_punhalada",
+  "name": {
+   "pt": "Punhalada",
+   "en": "Stab",
+   "it": "Pugnalata",
+   "es": "Puñalada",
+   "ja": "刺突"
+  },
+  "desc": {
+   "pt": "Rápida e traiçoeira. Sem custo.",
+   "en": "Quick and sneaky. No cost.",
+   "it": "Rapida e subdola. Senza costo.",
+   "es": "Rápida y traicionera. Sin coste.",
+   "ja": "素早く卑怯な一突き。消費なし。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 0
+  },
+  "power": 1.15,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [],
+  "anim": "thrust",
+  "element": "none",
+  "maxLevel": 5
+ },
+ "sef_areia_olhos": {
+  "id": "sef_areia_olhos",
+  "name": {
+   "pt": "Areia nos Olhos",
+   "en": "Sand in the Eyes",
+   "it": "Sabbia negli Occhi",
+   "es": "Arena en los Ojos",
+   "ja": "目つぶし"
+  },
+  "desc": {
+   "pt": "Truque das ruas: -15% de ataque e menos críticos no alvo. Sem custo.",
+   "en": "A street trick: -15% attack and fewer criticals on the target. No cost.",
+   "it": "Trucco di strada: -15% attacco e meno critici al bersaglio. Senza costo.",
+   "es": "Truco callejero: -15% de ataque y menos críticos al objetivo. Sin coste.",
+   "ja": "路地裏の小技。対象の攻撃-15%、会心率低下。消費なし。"
+  },
+  "type": "debuff",
+  "cost": {
+   "sp": 0
+  },
+  "power": 0,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "atk",
+    "pct": 15,
+    "turns": 2,
+    "chance": 100
+   },
+   {
+    "kind": "debuff",
+    "stat": "crit",
+    "pct": 30,
+    "turns": 2,
+    "chance": 100
+   }
+  ],
+  "anim": "debuff",
+  "element": "none",
+  "maxLevel": 5
+ },
+ "sef_lamina_venenosa": {
+  "id": "sef_lamina_venenosa",
+  "name": {
+   "pt": "Lâmina Venenosa",
+   "en": "Venom Blade",
+   "it": "Lama Velenosa",
+   "es": "Hoja Venenosa",
+   "ja": "毒刃"
+  },
+  "desc": {
+   "pt": "Corte com veneno que corrói a vida por 3 turnos.",
+   "en": "A poisoned cut that eats away HP for 3 turns.",
+   "it": "Un taglio avvelenato che consuma i PV per 3 turni.",
+   "es": "Un corte envenenado que consume vida durante 3 turnos.",
+   "ja": "毒を塗った斬撃。3ターンの間HPを蝕む。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 8
+  },
+  "power": 1.2,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "dot",
+    "pct": 7,
+    "turns": 3,
+    "chance": 80
+   }
+  ],
+  "anim": "poison",
+  "element": "none",
+  "maxLevel": 5
+ },
+ "sef_rajada": {
+  "id": "sef_rajada",
+  "name": {
+   "pt": "Rajada de Lâminas",
+   "en": "Blade Flurry",
+   "it": "Raffica di Lame",
+   "es": "Ráfaga de Hojas",
+   "ja": "乱れ斬り"
+  },
+  "desc": {
+   "pt": "Três golpes rápidos no mesmo alvo.",
+   "en": "Three quick strikes on one target.",
+   "it": "Tre colpi rapidi sullo stesso bersaglio.",
+   "es": "Tres golpes rápidos al mismo objetivo.",
+   "ja": "同じ敵に素早く3回斬りつける。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 12
+  },
+  "power": 0.65,
+  "target": "enemy",
+  "hits": 3,
+  "effects": [],
+  "anim": "multi",
+  "element": "none",
+  "maxLevel": 5
+ },
+ "sef_foco_letal": {
+  "id": "sef_foco_letal",
+  "name": {
+   "pt": "Foco Letal",
+   "en": "Lethal Focus",
+   "it": "Concentrazione Letale",
+   "es": "Foco Letal",
+   "ja": "必殺の集中"
+  },
+  "desc": {
+   "pt": "Sef estreita o olhar: muito mais críticos e +15% de ataque.",
+   "en": "Sef narrows her eyes: far more criticals and +15% attack.",
+   "it": "Sef socchiude gli occhi: molti più critici e +15% attacco.",
+   "es": "Sef entrecierra los ojos: muchos más críticos y +15% de ataque.",
+   "ja": "目を細めて集中。会心率大幅上昇、攻撃+15%。"
+  },
+  "type": "buff",
+  "cost": {
+   "sp": 8
+  },
+  "power": 0,
+  "target": "self",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "buff",
+    "stat": "crit",
+    "pct": 60,
+    "turns": 3
+   },
+   {
+    "kind": "buff",
+    "stat": "atk",
+    "pct": 15,
+    "turns": 3
+   }
+  ],
+  "anim": "buff",
+  "element": "none",
+  "maxLevel": 5
+ },
+ "sef_bomba_fumaca": {
+  "id": "sef_bomba_fumaca",
+  "name": {
+   "pt": "Bomba de Fumaça",
+   "en": "Smoke Bomb",
+   "it": "Bomba Fumogena",
+   "es": "Bomba de Humo",
+   "ja": "煙玉"
+  },
+  "desc": {
+   "pt": "Cortina de fumaça para o grupo: +20% de velocidade e mais críticos.",
+   "en": "A smokescreen for the party: +20% speed and more criticals.",
+   "it": "Una cortina fumogena per il gruppo: +20% velocità e più critici.",
+   "es": "Cortina de humo para el grupo: +20% de velocidad y más críticos.",
+   "ja": "仲間を煙で包む。全員の素早さ+20%、会心率上昇。"
+  },
+  "type": "buff",
+  "cost": {
+   "sp": 14
+  },
+  "power": 0,
+  "target": "allAllies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "buff",
+    "stat": "spd",
+    "pct": 20,
+    "turns": 3
+   },
+   {
+    "kind": "buff",
+    "stat": "crit",
+    "pct": 30,
+    "turns": 3
+   }
+  ],
+  "anim": "wind",
+  "element": "wind",
+  "maxLevel": 5
+ },
+ "sef_nuvem_toxica": {
+  "id": "sef_nuvem_toxica",
+  "name": {
+   "pt": "Nuvem Tóxica",
+   "en": "Toxic Cloud",
+   "it": "Nube Tossica",
+   "es": "Nube Tóxica",
+   "ja": "毒霧"
+  },
+  "desc": {
+   "pt": "Frasco de veneno estilhaçado: envenena e reduz a defesa de todos.",
+   "en": "A shattered vial of poison: poisons all foes and lowers their defense.",
+   "it": "Una fiala di veleno infranta: avvelena tutti e ne riduce la difesa.",
+   "es": "Un frasco de veneno roto: envenena a todos y reduce su defensa.",
+   "ja": "毒瓶を叩き割る。敵全体を毒にし、防御を下げる。"
+  },
+  "type": "debuff",
+  "cost": {
+   "mp": 12
+  },
+  "power": 0,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "dot",
+    "pct": 5,
+    "turns": 3,
+    "chance": 70
+   },
+   {
+    "kind": "debuff",
+    "stat": "def",
+    "pct": 15,
+    "turns": 3,
+    "chance": 100
+   }
+  ],
+  "anim": "poison",
+  "element": "none",
+  "maxLevel": 5
+ },
+ "sef_lamina_sombria": {
+  "id": "sef_lamina_sombria",
+  "name": {
+   "pt": "Lâmina Sombria",
+   "en": "Shadow Edge",
+   "it": "Filo d'Ombra",
+   "es": "Filo Sombrío",
+   "ja": "影の刃"
+  },
+  "desc": {
+   "pt": "Um corte feito de sombra que ignora armaduras.",
+   "en": "A cut made of shadow that slips past armor.",
+   "it": "Un taglio d'ombra che scivola oltre le armature.",
+   "es": "Un corte de sombra que atraviesa armaduras.",
+   "ja": "鎧をすり抜ける影の斬撃。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 10
+  },
+  "power": 1.6,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [],
+  "anim": "dark",
+  "element": "dark",
+  "maxLevel": 5
+ },
+ "sef_execucao": {
+  "id": "sef_execucao",
+  "name": {
+   "pt": "Execução Silenciosa",
+   "en": "Silent Execution",
+   "it": "Esecuzione Silenziosa",
+   "es": "Ejecución Silenciosa",
+   "ja": "サイレントキル"
+  },
+  "desc": {
+   "pt": "Sef some e reaparece nas costas do alvo. Golpe devastador.",
+   "en": "Sef vanishes and reappears behind the target. A devastating blow.",
+   "it": "Sef svanisce e ricompare alle spalle del bersaglio. Colpo devastante.",
+   "es": "Sef desaparece y reaparece tras el objetivo. Golpe devastador.",
+   "ja": "姿を消し背後から現れる。致命的な一撃。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 28
+  },
+  "power": 3,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "def",
+    "pct": 20,
+    "turns": 2,
+    "chance": 100
+   }
+  ],
+  "anim": "thrust",
+  "element": "none",
+  "maxLevel": 5
+ },
+ "mira_raio_arcano": {
+  "id": "mira_raio_arcano",
+  "name": {
+   "pt": "Raio Arcano",
+   "en": "Arcane Bolt",
+   "it": "Dardo Arcano",
+   "es": "Rayo Arcano",
+   "ja": "アーケインボルト"
+  },
+  "desc": {
+   "pt": "Um feitiço básico dos livros da academia. Sem custo.",
+   "en": "A basic spell from academy textbooks. No cost.",
+   "it": "Un incantesimo base dei libri dell'accademia. Senza costo.",
+   "es": "Un hechizo básico de los libros de la academia. Sin coste.",
+   "ja": "学院の教本に載る基礎魔法。消費なし。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 0
+  },
+  "power": 1,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [],
+  "anim": "thunder",
+  "element": "thunder",
+  "maxLevel": 5
+ },
+ "mira_toque_cura": {
+  "id": "mira_toque_cura",
+  "name": {
+   "pt": "Toque Curativo",
+   "en": "Healing Touch",
+   "it": "Tocco Curativo",
+   "es": "Toque Curativo",
+   "ja": "癒しの手"
+  },
+  "desc": {
+   "pt": "Uma cura suave em um aliado. Sem custo.",
+   "en": "A gentle heal on one ally. No cost.",
+   "it": "Una cura delicata su un alleato. Senza costo.",
+   "es": "Una curación suave a un aliado. Sin coste.",
+   "ja": "味方1人を優しく癒す。消費なし。"
+  },
+  "type": "heal",
+  "cost": {
+   "mp": 0
+  },
+  "power": 0.5,
+  "target": "ally",
+  "hits": 1,
+  "effects": [],
+  "anim": "heal",
+  "element": "holy",
+  "maxLevel": 5
+ },
+ "mira_golpe_cajado": {
+  "id": "mira_golpe_cajado",
+  "name": {
+   "pt": "Golpe de Cajado",
+   "en": "Staff Whack",
+   "it": "Colpo di Bastone",
+   "es": "Golpe de Bastón",
+   "ja": "杖の一撃"
+  },
+  "desc": {
+   "pt": "\"Desculpa!\" Uma pancada nervosa que pode atordoar.",
+   "en": "\"Sorry!\" A nervous whack that may stun.",
+   "it": "\"Scusa!\" Una botta nervosa che può stordire.",
+   "es": "\"¡Perdón!\" Un golpe nervioso que puede aturdir.",
+   "ja": "「ごめんなさい！」慌てた一撃。気絶させることがある。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 6
+  },
+  "power": 1.1,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "stun",
+    "turns": 1,
+    "chance": 25
+   }
+  ],
+  "anim": "heavy",
+  "element": "none",
+  "maxLevel": 5
+ },
+ "mira_cura": {
+  "id": "mira_cura",
+  "name": {
+   "pt": "Cura",
+   "en": "Cure",
+   "it": "Cura",
+   "es": "Cura",
+   "ja": "キュア"
+  },
+  "desc": {
+   "pt": "Cura um aliado e remove venenos e enfraquecimentos.",
+   "en": "Heals one ally and removes poison and debuffs.",
+   "it": "Cura un alleato e rimuove veleni e indebolimenti.",
+   "es": "Cura a un aliado y elimina venenos y debilitaciones.",
+   "ja": "味方1人を回復し、毒と弱体化を治す。"
+  },
+  "type": "heal",
+  "cost": {
+   "mp": 8
+  },
+  "power": 1.3,
+  "target": "ally",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "cleanse"
+   }
+  ],
+  "anim": "heal",
+  "element": "holy",
+  "maxLevel": 5
+ },
+ "mira_cura_coletiva": {
+  "id": "mira_cura_coletiva",
+  "name": {
+   "pt": "Cura Coletiva",
+   "en": "Mass Cure",
+   "it": "Cura di Gruppo",
+   "es": "Cura Colectiva",
+   "ja": "キュアオール"
+  },
+  "desc": {
+   "pt": "Luz morna que cura todo o grupo.",
+   "en": "A warm light that heals the whole party.",
+   "it": "Una luce tiepida che cura tutto il gruppo.",
+   "es": "Una luz cálida que cura a todo el grupo.",
+   "ja": "温かな光で仲間全員を回復する。"
+  },
+  "type": "heal",
+  "cost": {
+   "mp": 20
+  },
+  "power": 0.9,
+  "target": "allAllies",
+  "hits": 1,
+  "effects": [],
+  "anim": "heal",
+  "element": "holy",
+  "maxLevel": 5
+ },
+ "mira_escudo_luz": {
+  "id": "mira_escudo_luz",
+  "name": {
+   "pt": "Escudo de Luz",
+   "en": "Light Ward",
+   "it": "Scudo di Luce",
+   "es": "Escudo de Luz",
+   "ja": "光の盾"
+  },
+  "desc": {
+   "pt": "Protege um aliado: +30% de defesa e resistência.",
+   "en": "Shields one ally: +30% defense and resistance.",
+   "it": "Protegge un alleato: +30% difesa e resistenza.",
+   "es": "Protege a un aliado: +30% de defensa y resistencia.",
+   "ja": "味方1人を守る。防御・魔防+30%。"
+  },
+  "type": "buff",
+  "cost": {
+   "mp": 10
+  },
+  "power": 0,
+  "target": "ally",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "buff",
+    "stat": "def",
+    "pct": 30,
+    "turns": 3
+   },
+   {
+    "kind": "buff",
+    "stat": "res",
+    "pct": 30,
+    "turns": 3
+   }
+  ],
+  "anim": "shield",
+  "element": "holy",
+  "maxLevel": 5
+ },
+ "mira_bencao": {
+  "id": "mira_bencao",
+  "name": {
+   "pt": "Bênção da Biblioteca",
+   "en": "Scholar's Blessing",
+   "it": "Benedizione dello Studioso",
+   "es": "Bendición del Erudito",
+   "ja": "学者の祝福"
+  },
+  "desc": {
+   "pt": "Todo o grupo ganha +20% de magia, +15% de resistência e regenera vida.",
+   "en": "The party gains +20% magic, +15% resistance and regenerates HP.",
+   "it": "Il gruppo ottiene +20% magia, +15% resistenza e rigenera PV.",
+   "es": "El grupo gana +20% de magia, +15% de resistencia y regenera vida.",
+   "ja": "仲間全員の魔力+20%、魔防+15%、HP徐々に回復。"
+  },
+  "type": "buff",
+  "cost": {
+   "mp": 16
+  },
+  "power": 0,
+  "target": "allAllies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "buff",
+    "stat": "mag",
+    "pct": 20,
+    "turns": 3
+   },
+   {
+    "kind": "buff",
+    "stat": "res",
+    "pct": 15,
+    "turns": 3
+   },
+   {
+    "kind": "regen",
+    "stat": "hp",
+    "pct": 4,
+    "turns": 3
+   }
+  ],
+  "anim": "buff",
+  "element": "holy",
+  "maxLevel": 5
+ },
+ "mira_maldicao": {
+  "id": "mira_maldicao",
+  "name": {
+   "pt": "Nota de Rodapé Maldita",
+   "en": "Cursed Footnote",
+   "it": "Nota Maledetta",
+   "es": "Nota al Pie Maldita",
+   "ja": "呪いの注釈"
+  },
+  "desc": {
+   "pt": "Uma runa proibida: -25% de magia e resistência no alvo.",
+   "en": "A forbidden rune: -25% magic and resistance on the target.",
+   "it": "Una runa proibita: -25% magia e resistenza al bersaglio.",
+   "es": "Una runa prohibida: -25% de magia y resistencia al objetivo.",
+   "ja": "禁じられたルーン。対象の魔力・魔防-25%。"
+  },
+  "type": "debuff",
+  "cost": {
+   "mp": 10
+  },
+  "power": 0,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "mag",
+    "pct": 25,
+    "turns": 3,
+    "chance": 100
+   },
+   {
+    "kind": "debuff",
+    "stat": "res",
+    "pct": 25,
+    "turns": 3,
+    "chance": 100
+   }
+  ],
+  "anim": "dark",
+  "element": "dark",
+  "maxLevel": 5
+ },
+ "mira_nevoa_gelida": {
+  "id": "mira_nevoa_gelida",
+  "name": {
+   "pt": "Névoa Gélida",
+   "en": "Frost Mist",
+   "it": "Nebbia Gelida",
+   "es": "Niebla Gélida",
+   "ja": "凍てつく霧"
+  },
+  "desc": {
+   "pt": "Névoa congelante sobre todos os inimigos: -25% de velocidade e -10% de ataque.",
+   "en": "Freezing mist over all enemies: -25% speed and -10% attack.",
+   "it": "Nebbia gelida su tutti i nemici: -25% velocità e -10% attacco.",
+   "es": "Niebla helada sobre todos los enemigos: -25% de velocidad y -10% de ataque.",
+   "ja": "敵全体を凍える霧で包む。素早さ-25%、攻撃-10%。"
+  },
+  "type": "debuff",
+  "cost": {
+   "mp": 14
+  },
+  "power": 0,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "spd",
+    "pct": 25,
+    "turns": 3,
+    "chance": 100
+   },
+   {
+    "kind": "debuff",
+    "stat": "atk",
+    "pct": 10,
+    "turns": 3,
+    "chance": 100
+   }
+  ],
+  "anim": "ice",
+  "element": "ice",
+  "maxLevel": 5
+ },
+ "mira_julgamento": {
+  "id": "mira_julgamento",
+  "name": {
+   "pt": "Julgamento",
+   "en": "Judgement",
+   "it": "Giudizio",
+   "es": "Juicio",
+   "ja": "ジャッジメント"
+  },
+  "desc": {
+   "pt": "Mira deixa o medo de lado: um pilar de luz sagrada fulmina o alvo.",
+   "en": "Mira sets her fear aside: a pillar of holy light smites the target.",
+   "it": "Mira mette da parte la paura: un pilastro di luce sacra fulmina il bersaglio.",
+   "es": "Mira deja el miedo a un lado: un pilar de luz sagrada fulmina al objetivo.",
+   "ja": "恐れを捨てたミラの聖光の柱が敵を撃つ。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 32
+  },
+  "power": 2.9,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [],
+  "anim": "holy",
+  "element": "holy",
+  "maxLevel": 5
+ },
+ "kael_tiro_rapido": {
+  "id": "kael_tiro_rapido",
+  "name": {
+   "pt": "Tiro Rápido",
+   "en": "Quick Shot",
+   "it": "Tiro Rapido",
+   "es": "Disparo Rápido",
+   "ja": "速射"
+  },
+  "desc": {
+   "pt": "Uma flecha disparada sem nem mirar direito. Sem custo.",
+   "en": "An arrow loosed without even aiming properly. No cost.",
+   "it": "Una freccia scoccata senza nemmeno mirare. Senza costo.",
+   "es": "Una flecha disparada sin apenas apuntar. Sin coste.",
+   "ja": "ろくに狙わずとも当たる一矢。消費なし。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 0
+  },
+  "power": 1.1,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [],
+  "anim": "arrow",
+  "element": "none",
+  "maxLevel": 5
+ },
+ "kael_olho_aguia": {
+  "id": "kael_olho_aguia",
+  "name": {
+   "pt": "Olho de Águia",
+   "en": "Eagle Eye",
+   "it": "Occhio d'Aquila",
+   "es": "Ojo de Águila",
+   "ja": "鷹の目"
+  },
+  "desc": {
+   "pt": "\"Observe e aprenda.\" Mais críticos e +10% de ataque por 2 turnos. Sem custo.",
+   "en": "\"Watch and learn.\" More criticals and +10% attack for 2 turns. No cost.",
+   "it": "\"Guarda e impara.\" Più critici e +10% attacco per 2 turni. Senza costo.",
+   "es": "\"Mira y aprende.\" Más críticos y +10% de ataque durante 2 turnos. Sin coste.",
+   "ja": "「よく見てな」2ターンの間、会心率上昇、攻撃+10%。消費なし。"
+  },
+  "type": "buff",
+  "cost": {
+   "sp": 0
+  },
+  "power": 0,
+  "target": "self",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "buff",
+    "stat": "crit",
+    "pct": 40,
+    "turns": 2
+   },
+   {
+    "kind": "buff",
+    "stat": "atk",
+    "pct": 10,
+    "turns": 2
+   }
+  ],
+  "anim": "buff",
+  "element": "none",
+  "maxLevel": 5
+ },
+ "kael_marcar_presa": {
+  "id": "kael_marcar_presa",
+  "name": {
+   "pt": "Marcar Presa",
+   "en": "Mark Prey",
+   "it": "Marcare la Preda",
+   "es": "Marcar Presa",
+   "ja": "獲物の印"
+  },
+  "desc": {
+   "pt": "Marca o ponto fraco do alvo: -30% de defesa e -10% de velocidade.",
+   "en": "Marks the target's weak spot: -30% defense and -10% speed.",
+   "it": "Segna il punto debole del bersaglio: -30% difesa e -10% velocità.",
+   "es": "Marca el punto débil del objetivo: -30% de defensa y -10% de velocidad.",
+   "ja": "急所に印をつける。防御-30%、素早さ-10%。"
+  },
+  "type": "debuff",
+  "cost": {
+   "sp": 6
+  },
+  "power": 0,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "def",
+    "pct": 30,
+    "turns": 3,
+    "chance": 100
+   },
+   {
+    "kind": "debuff",
+    "stat": "spd",
+    "pct": 10,
+    "turns": 3,
+    "chance": 100
+   }
+  ],
+  "anim": "debuff",
+  "element": "none",
+  "maxLevel": 5
+ },
+ "kael_flecha_perfurante": {
+  "id": "kael_flecha_perfurante",
+  "name": {
+   "pt": "Flecha Perfurante",
+   "en": "Piercing Arrow",
+   "it": "Freccia Perforante",
+   "es": "Flecha Perforante",
+   "ja": "貫通の矢"
+  },
+  "desc": {
+   "pt": "Um disparo tenso que atravessa escudos.",
+   "en": "A taut shot that punches through shields.",
+   "it": "Un tiro teso che trapassa gli scudi.",
+   "es": "Un disparo tenso que atraviesa escudos.",
+   "ja": "盾をも貫く渾身の一射。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 10
+  },
+  "power": 1.8,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [],
+  "anim": "arrow",
+  "element": "none",
+  "maxLevel": 5
+ },
+ "kael_chuva_flechas": {
+  "id": "kael_chuva_flechas",
+  "name": {
+   "pt": "Chuva de Flechas",
+   "en": "Arrow Rain",
+   "it": "Pioggia di Frecce",
+   "es": "Lluvia de Flechas",
+   "ja": "アローレイン"
+  },
+  "desc": {
+   "pt": "Dezenas de flechas caem sobre todos os inimigos.",
+   "en": "Dozens of arrows fall on all enemies.",
+   "it": "Decine di frecce piovono su tutti i nemici.",
+   "es": "Decenas de flechas caen sobre todos los enemigos.",
+   "ja": "無数の矢が敵全体に降り注ぐ。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 16
+  },
+  "power": 1.1,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [],
+  "anim": "rain",
+  "element": "none",
+  "maxLevel": 5
+ },
+ "kael_flecha_vento": {
+  "id": "kael_flecha_vento",
+  "name": {
+   "pt": "Flecha do Vento",
+   "en": "Gale Arrow",
+   "it": "Freccia del Vento",
+   "es": "Flecha del Viento",
+   "ja": "疾風の矢"
+  },
+  "desc": {
+   "pt": "Uma flecha envolta em vento cortante.",
+   "en": "An arrow wrapped in cutting wind.",
+   "it": "Una freccia avvolta da vento tagliente.",
+   "es": "Una flecha envuelta en viento cortante.",
+   "ja": "鋭い風をまとった矢。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 8
+  },
+  "power": 1.5,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [],
+  "anim": "wind",
+  "element": "wind",
+  "maxLevel": 5
+ },
+ "kael_grito_cacada": {
+  "id": "kael_grito_cacada",
+  "name": {
+   "pt": "Grito de Caçada",
+   "en": "Hunting Call",
+   "it": "Richiamo di Caccia",
+   "es": "Grito de Caza",
+   "ja": "狩りの号令"
+  },
+  "desc": {
+   "pt": "Toque de trompa nobre: o grupo ganha +15% de velocidade e mais críticos.",
+   "en": "A noble horn call: the party gains +15% speed and more criticals.",
+   "it": "Un nobile squillo di corno: il gruppo ottiene +15% velocità e più critici.",
+   "es": "Un noble toque de cuerno: el grupo gana +15% de velocidad y más críticos.",
+   "ja": "貴族の角笛。仲間全員の素早さ+15%、会心率上昇。"
+  },
+  "type": "buff",
+  "cost": {
+   "sp": 12
+  },
+  "power": 0,
+  "target": "allAllies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "buff",
+    "stat": "spd",
+    "pct": 15,
+    "turns": 3
+   },
+   {
+    "kind": "buff",
+    "stat": "crit",
+    "pct": 30,
+    "turns": 3
+   }
+  ],
+  "anim": "buff",
+  "element": "none",
+  "maxLevel": 5
+ },
+ "kael_flechas_enredantes": {
+  "id": "kael_flechas_enredantes",
+  "name": {
+   "pt": "Flechas Enredantes",
+   "en": "Snaring Volley",
+   "it": "Raffica Intrappolante",
+   "es": "Andanada Enredante",
+   "ja": "絡め矢"
+  },
+  "desc": {
+   "pt": "Flechas com cordas prendem todos: -25% de velocidade e -10% de defesa.",
+   "en": "Roped arrows snare all foes: -25% speed and -10% defense.",
+   "it": "Frecce con corde intrappolano tutti: -25% velocità e -10% difesa.",
+   "es": "Flechas con cuerdas atrapan a todos: -25% de velocidad y -10% de defensa.",
+   "ja": "縄付きの矢で敵全体を絡め取る。素早さ-25%、防御-10%。"
+  },
+  "type": "debuff",
+  "cost": {
+   "sp": 12
+  },
+  "power": 0,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "spd",
+    "pct": 25,
+    "turns": 3,
+    "chance": 100
+   },
+   {
+    "kind": "debuff",
+    "stat": "def",
+    "pct": 10,
+    "turns": 3,
+    "chance": 100
+   }
+  ],
+  "anim": "rain",
+  "element": "none",
+  "maxLevel": 5
+ },
+ "kael_flecha_trovao": {
+  "id": "kael_flecha_trovao",
+  "name": {
+   "pt": "Flecha Trovão",
+   "en": "Thunder Arrow",
+   "it": "Freccia Tuono",
+   "es": "Flecha Trueno",
+   "ja": "雷の矢"
+  },
+  "desc": {
+   "pt": "Atrai um raio com a ponta da flecha. Pode atordoar.",
+   "en": "Draws lightning down onto the arrowhead. May stun.",
+   "it": "Attira un fulmine sulla punta della freccia. Può stordire.",
+   "es": "Atrae un rayo a la punta de la flecha. Puede aturdir.",
+   "ja": "矢じりに雷を呼ぶ。気絶させることがある。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 16
+  },
+  "power": 2,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "stun",
+    "turns": 1,
+    "chance": 20
+   }
+  ],
+  "anim": "thunder",
+  "element": "thunder",
+  "maxLevel": 5
+ },
+ "kael_tiro_nobre": {
+  "id": "kael_tiro_nobre",
+  "name": {
+   "pt": "Tiro do Herdeiro",
+   "en": "Heir's Shot",
+   "it": "Colpo dell'Erede",
+   "es": "Disparo del Heredero",
+   "ja": "継承者の一矢"
+  },
+  "desc": {
+   "pt": "O disparo que Kael jurou nunca usar para o pai. Agora é pelo grupo.",
+   "en": "The shot Kael swore he'd never fire for his father. Now it's for his friends.",
+   "it": "Il colpo che Kael giurò di non usare mai per suo padre. Ora è per gli amici.",
+   "es": "El disparo que Kael juró no usar jamás por su padre. Ahora es por sus amigos.",
+   "ja": "父のためには撃たぬと誓った一矢。今は仲間のために。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 30
+  },
+  "power": 3.2,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "def",
+    "pct": 20,
+    "turns": 2,
+    "chance": 100
+   }
+  ],
+  "anim": "arrow",
+  "element": "none",
+  "maxLevel": 5
+ },
+ "tova_martelada": {
+  "id": "tova_martelada",
+  "name": {
+   "pt": "Martelada",
+   "en": "Hammer Swing",
+   "it": "Martellata",
+   "es": "Martillazo",
+   "ja": "ハンマースイング"
+  },
+  "desc": {
+   "pt": "Como bater ferro na bigorna, só que num monstro. Sem custo.",
+   "en": "Like striking iron on an anvil, just on a monster. No cost.",
+   "it": "Come battere il ferro sull'incudine, ma su un mostro. Senza costo.",
+   "es": "Como golpear hierro en el yunque, pero en un monstruo. Sin coste.",
+   "ja": "金床で鉄を打つように魔物を叩く。消費なし。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 0
+  },
+  "power": 1.25,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [],
+  "anim": "heavy",
+  "element": "none",
+  "maxLevel": 5
+ },
+ "tova_gargalhada": {
+  "id": "tova_gargalhada",
+  "name": {
+   "pt": "Gargalhada",
+   "en": "Big Laugh",
+   "it": "Risata",
+   "es": "Carcajada",
+   "ja": "大笑い"
+  },
+  "desc": {
+   "pt": "Tova ri alto e se anima: +20% de ataque por 2 turnos. Sem custo.",
+   "en": "Tova laughs out loud and fires up: +20% attack for 2 turns. No cost.",
+   "it": "Tova ride forte e si carica: +20% attacco per 2 turni. Senza costo.",
+   "es": "Tova se ríe fuerte y se anima: +20% de ataque durante 2 turnos. Sin coste.",
+   "ja": "豪快に笑って気合を入れる。2ターンの間、攻撃+20%。消費なし。"
+  },
+  "type": "buff",
+  "cost": {
+   "sp": 0
+  },
+  "power": 0,
+  "target": "self",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "buff",
+    "stat": "atk",
+    "pct": 20,
+    "turns": 2
+   }
+  ],
+  "anim": "buff",
+  "element": "none",
+  "maxLevel": 5
+ },
+ "tova_esmagar": {
+  "id": "tova_esmagar",
+  "name": {
+   "pt": "Esmagar",
+   "en": "Crush",
+   "it": "Schiacciare",
+   "es": "Aplastar",
+   "ja": "粉砕"
+  },
+  "desc": {
+   "pt": "Golpe brutal que amassa armaduras: -20% de defesa.",
+   "en": "A brutal blow that crumples armor: -20% defense.",
+   "it": "Un colpo brutale che accartoccia le armature: -20% difesa.",
+   "es": "Un golpe brutal que arruga armaduras: -20% de defensa.",
+   "ja": "鎧ごと叩き潰す。防御-20%。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 10
+  },
+  "power": 1.8,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "def",
+    "pct": 20,
+    "turns": 3,
+    "chance": 100
+   }
+  ],
+  "anim": "heavy",
+  "element": "none",
+  "maxLevel": 5
+ },
+ "tova_quebra_ossos": {
+  "id": "tova_quebra_ossos",
+  "name": {
+   "pt": "Quebra-Ossos",
+   "en": "Bone Rattler",
+   "it": "Spaccaossa",
+   "es": "Rompehuesos",
+   "ja": "骨砕き"
+  },
+  "desc": {
+   "pt": "Uma pancada nas pernas: -30% de velocidade e -15% de ataque no alvo.",
+   "en": "A whack to the legs: -30% speed and -15% attack on the target.",
+   "it": "Una botta alle gambe: -30% velocità e -15% attacco al bersaglio.",
+   "es": "Un golpe en las piernas: -30% de velocidad y -15% de ataque al objetivo.",
+   "ja": "脚を狙う一撃。素早さ-30%、攻撃-15%。"
+  },
+  "type": "debuff",
+  "cost": {
+   "sp": 8
+  },
+  "power": 0,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "spd",
+    "pct": 30,
+    "turns": 3,
+    "chance": 100
+   },
+   {
+    "kind": "debuff",
+    "stat": "atk",
+    "pct": 15,
+    "turns": 3,
+    "chance": 100
+   }
+  ],
+  "anim": "debuff",
+  "element": "none",
+  "maxLevel": 5
+ },
+ "tova_redemoinho": {
+  "id": "tova_redemoinho",
+  "name": {
+   "pt": "Redemoinho de Aço",
+   "en": "Steel Whirlwind",
+   "it": "Turbine d'Acciaio",
+   "es": "Torbellino de Acero",
+   "ja": "鋼の旋風"
+  },
+  "desc": {
+   "pt": "Gira o machado e atinge todos os inimigos.",
+   "en": "Spins her axe and hits every enemy.",
+   "it": "Fa roteare l'ascia e colpisce tutti i nemici.",
+   "es": "Gira el hacha y golpea a todos los enemigos.",
+   "ja": "斧を振り回し敵全体を斬る。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 16
+  },
+  "power": 1.3,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [],
+  "anim": "multi",
+  "element": "none",
+  "maxLevel": 5
+ },
+ "tova_brado_forja": {
+  "id": "tova_brado_forja",
+  "name": {
+   "pt": "Brado da Forja",
+   "en": "Forge Cry",
+   "it": "Grido della Forgia",
+   "es": "Grito de la Forja",
+   "ja": "鍛冶場の雄叫び"
+  },
+  "desc": {
+   "pt": "\"Malhar enquanto o ferro está quente!\" +20% de ataque e +10% de velocidade ao grupo.",
+   "en": "\"Strike while the iron's hot!\" +20% attack and +10% speed for the party.",
+   "it": "\"Batti il ferro finché è caldo!\" +20% attacco e +10% velocità al gruppo.",
+   "es": "\"¡Al hierro mientras está caliente!\" +20% de ataque y +10% de velocidad al grupo.",
+   "ja": "「鉄は熱いうちに打て！」仲間全員の攻撃+20%、素早さ+10%。"
+  },
+  "type": "buff",
+  "cost": {
+   "sp": 14
+  },
+  "power": 0,
+  "target": "allAllies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "buff",
+    "stat": "atk",
+    "pct": 20,
+    "turns": 3
+   },
+   {
+    "kind": "buff",
+    "stat": "spd",
+    "pct": 10,
+    "turns": 3
+   }
+  ],
+  "anim": "buff",
+  "element": "fire",
+  "maxLevel": 5
+ },
+ "tova_intimidar": {
+  "id": "tova_intimidar",
+  "name": {
+   "pt": "Intimidar",
+   "en": "Intimidate",
+   "it": "Intimidire",
+   "es": "Intimidar",
+   "ja": "威圧"
+  },
+  "desc": {
+   "pt": "Tova estala os dedos e sorri: -20% de ataque e -10% de defesa em todos.",
+   "en": "Tova cracks her knuckles and grins: -20% attack and -10% defense on all.",
+   "it": "Tova schiocca le nocche e sorride: -20% attacco e -10% difesa a tutti.",
+   "es": "Tova truena los nudillos y sonríe: -20% de ataque y -10% de defensa a todos.",
+   "ja": "指を鳴らしてにやり。敵全体の攻撃-20%、防御-10%。"
+  },
+  "type": "debuff",
+  "cost": {
+   "sp": 10
+  },
+  "power": 0,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "atk",
+    "pct": 20,
+    "turns": 3,
+    "chance": 100
+   },
+   {
+    "kind": "debuff",
+    "stat": "def",
+    "pct": 10,
+    "turns": 3,
+    "chance": 100
+   }
+  ],
+  "anim": "debuff",
+  "element": "none",
+  "maxLevel": 5
+ },
+ "tova_forja_ardente": {
+  "id": "tova_forja_ardente",
+  "name": {
+   "pt": "Forja Ardente",
+   "en": "Blazing Forge",
+   "it": "Forgia Ardente",
+   "es": "Forja Ardiente",
+   "ja": "灼熱の鍛冶"
+  },
+  "desc": {
+   "pt": "Brasas da forja portátil de Tova. Pode queimar.",
+   "en": "Embers from Tova's portable forge. May burn.",
+   "it": "Braci dalla forgia portatile di Tova. Può ustionare.",
+   "es": "Brasas de la forja portátil de Tova. Puede quemar.",
+   "ja": "携帯炉の火の粉を浴びせる。火傷させることがある。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 6
+  },
+  "power": 1.5,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "dot",
+    "pct": 5,
+    "turns": 2,
+    "chance": 50
+   }
+  ],
+  "anim": "fire",
+  "element": "fire",
+  "maxLevel": 5
+ },
+ "tova_golpe_titanico": {
+  "id": "tova_golpe_titanico",
+  "name": {
+   "pt": "Golpe Titânico",
+   "en": "Titan Blow",
+   "it": "Colpo Titanico",
+   "es": "Golpe Titánico",
+   "ja": "タイタンブロー"
+  },
+  "desc": {
+   "pt": "Toda a força de uma gigante num só golpe. Pode atordoar.",
+   "en": "All of a giant's strength in one blow. May stun.",
+   "it": "Tutta la forza di una gigante in un solo colpo. Può stordire.",
+   "es": "Toda la fuerza de una gigante en un solo golpe. Puede aturdir.",
+   "ja": "巨人の怪力を込めた一撃。気絶させることがある。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 32
+  },
+  "power": 3.4,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "stun",
+    "turns": 1,
+    "chance": 30
+   }
+  ],
+  "anim": "heavy",
+  "element": "none",
+  "maxLevel": 5
+ },
+ "e_mordida": {
+  "id": "e_mordida",
+  "name": {
+   "pt": "Mordida",
+   "en": "Bite",
+   "it": "Morso",
+   "es": "Mordisco",
+   "ja": "かみつき"
+  },
+  "desc": {
+   "pt": "Presas afiadas cravam no alvo.",
+   "en": "Sharp fangs sink into the target.",
+   "it": "Zanne affilate affondano nel bersaglio.",
+   "es": "Colmillos afilados se clavan en el objetivo.",
+   "ja": "鋭い牙で噛みつく。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 0
+  },
+  "power": 1.1,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [],
+  "anim": "slash",
+  "element": "none",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_garra_feroz": {
+  "id": "e_garra_feroz",
+  "name": {
+   "pt": "Garra Feroz",
+   "en": "Savage Claw",
+   "it": "Artiglio Feroce",
+   "es": "Garra Feroz",
+   "ja": "獰猛な爪"
+  },
+  "desc": {
+   "pt": "Um rasgo profundo que pode sangrar.",
+   "en": "A deep rake that may cause bleeding.",
+   "it": "Uno squarcio profondo che può far sanguinare.",
+   "es": "Un zarpazo profundo que puede sangrar.",
+   "ja": "深く引き裂き、出血させることがある。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 6
+  },
+  "power": 1.5,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "dot",
+    "pct": 5,
+    "turns": 3,
+    "chance": 40
+   }
+  ],
+  "anim": "slash",
+  "element": "none",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_uivo": {
+  "id": "e_uivo",
+  "name": {
+   "pt": "Uivo",
+   "en": "Howl",
+   "it": "Ululato",
+   "es": "Aullido",
+   "ja": "遠吠え"
+  },
+  "desc": {
+   "pt": "A matilha se agita: +20% de ataque.",
+   "en": "The pack stirs: +20% attack.",
+   "it": "Il branco si agita: +20% attacco.",
+   "es": "La manada se agita: +20% de ataque.",
+   "ja": "群れが猛る。攻撃+20%。"
+  },
+  "type": "buff",
+  "cost": {
+   "sp": 6
+  },
+  "power": 0,
+  "target": "allAllies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "buff",
+    "stat": "atk",
+    "pct": 20,
+    "turns": 3
+   }
+  ],
+  "anim": "buff",
+  "element": "none",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_golpe_lodo": {
+  "id": "e_golpe_lodo",
+  "name": {
+   "pt": "Golpe de Lodo",
+   "en": "Sludge Slam",
+   "it": "Colpo di Melma",
+   "es": "Golpe de Lodo",
+   "ja": "ヘドロアタック"
+  },
+  "desc": {
+   "pt": "Gosma pegajosa que pode deixar o alvo lento.",
+   "en": "Sticky goo that may slow the target.",
+   "it": "Melma appiccicosa che può rallentare il bersaglio.",
+   "es": "Lodo pegajoso que puede ralentizar al objetivo.",
+   "ja": "粘つく泥で鈍らせることがある。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 0
+  },
+  "power": 1,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "spd",
+    "pct": 15,
+    "turns": 2,
+    "chance": 40
+   }
+  ],
+  "anim": "heavy",
+  "element": "none",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_acido": {
+  "id": "e_acido",
+  "name": {
+   "pt": "Cuspe Ácido",
+   "en": "Acid Spit",
+   "it": "Sputo Acido",
+   "es": "Escupitajo Ácido",
+   "ja": "酸の唾"
+  },
+  "desc": {
+   "pt": "Ácido corrosivo que envenena.",
+   "en": "Corrosive acid that poisons.",
+   "it": "Acido corrosivo che avvelena.",
+   "es": "Ácido corrosivo que envenena.",
+   "ja": "毒性の酸を吐きかける。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 6
+  },
+  "power": 1.1,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "dot",
+    "pct": 6,
+    "turns": 3,
+    "chance": 70
+   }
+  ],
+  "anim": "poison",
+  "element": "none",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_corte_bandido": {
+  "id": "e_corte_bandido",
+  "name": {
+   "pt": "Corte Baixo",
+   "en": "Low Cut",
+   "it": "Taglio Basso",
+   "es": "Corte Bajo",
+   "ja": "卑怯な斬撃"
+  },
+  "desc": {
+   "pt": "Um golpe sujo de quem vive na estrada.",
+   "en": "A dirty strike from a life on the road.",
+   "it": "Un colpo scorretto di chi vive sulla strada.",
+   "es": "Un golpe sucio de quien vive en el camino.",
+   "ja": "街道暮らしの汚い一撃。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 4
+  },
+  "power": 1.3,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [],
+  "anim": "slash",
+  "element": "none",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_faca_envenenada": {
+  "id": "e_faca_envenenada",
+  "name": {
+   "pt": "Faca Envenenada",
+   "en": "Poisoned Knife",
+   "it": "Coltello Avvelenato",
+   "es": "Cuchillo Envenenado",
+   "ja": "毒ナイフ"
+  },
+  "desc": {
+   "pt": "Uma faca suja de veneno.",
+   "en": "A knife smeared with poison.",
+   "it": "Un coltello sporco di veleno.",
+   "es": "Un cuchillo untado de veneno.",
+   "ja": "毒を塗ったナイフ。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 6
+  },
+  "power": 1,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "dot",
+    "pct": 6,
+    "turns": 3,
+    "chance": 70
+   }
+  ],
+  "anim": "thrust",
+  "element": "none",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_osso_lancado": {
+  "id": "e_osso_lancado",
+  "name": {
+   "pt": "Osso Arremessado",
+   "en": "Bone Toss",
+   "it": "Osso Lanciato",
+   "es": "Hueso Arrojado",
+   "ja": "骨投げ"
+  },
+  "desc": {
+   "pt": "Arremessa um osso afiado à distância.",
+   "en": "Hurls a sharpened bone from afar.",
+   "it": "Scaglia un osso affilato da lontano.",
+   "es": "Arroja un hueso afilado a distancia.",
+   "ja": "尖った骨を投げつける。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 4
+  },
+  "power": 1.2,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [],
+  "anim": "arrow",
+  "element": "none",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_lamento_morto": {
+  "id": "e_lamento_morto",
+  "name": {
+   "pt": "Lamento dos Mortos",
+   "en": "Dirge of the Dead",
+   "it": "Lamento dei Morti",
+   "es": "Lamento de los Muertos",
+   "ja": "死者の哀歌"
+  },
+  "desc": {
+   "pt": "Um gemido gelado que enfraquece todos.",
+   "en": "A chilling moan that weakens everyone.",
+   "it": "Un gemito gelido che indebolisce tutti.",
+   "es": "Un gemido helado que debilita a todos.",
+   "ja": "凍える呻きで全員を弱らせる。"
+  },
+  "type": "debuff",
+  "cost": {
+   "mp": 6
+  },
+  "power": 0,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "atk",
+    "pct": 15,
+    "turns": 3,
+    "chance": 100
+   },
+   {
+    "kind": "debuff",
+    "stat": "mag",
+    "pct": 15,
+    "turns": 3,
+    "chance": 100
+   }
+  ],
+  "anim": "dark",
+  "element": "dark",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_pancada_pedra": {
+  "id": "e_pancada_pedra",
+  "name": {
+   "pt": "Punho de Pedra",
+   "en": "Stone Fist",
+   "it": "Pugno di Pietra",
+   "es": "Puño de Piedra",
+   "ja": "岩の拳"
+  },
+  "desc": {
+   "pt": "Um punho de rocha que pode atordoar.",
+   "en": "A fist of rock that may stun.",
+   "it": "Un pugno di roccia che può stordire.",
+   "es": "Un puño de roca que puede aturdir.",
+   "ja": "岩の拳。気絶させることがある。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 6
+  },
+  "power": 1.6,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "stun",
+    "turns": 1,
+    "chance": 15
+   }
+  ],
+  "anim": "heavy",
+  "element": "none",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_endurecer": {
+  "id": "e_endurecer",
+  "name": {
+   "pt": "Endurecer",
+   "en": "Harden",
+   "it": "Indurire",
+   "es": "Endurecer",
+   "ja": "硬化"
+  },
+  "desc": {
+   "pt": "A carapaça se fecha: +40% de defesa.",
+   "en": "Its shell closes up: +40% defense.",
+   "it": "Il guscio si chiude: +40% difesa.",
+   "es": "Su caparazón se cierra: +40% de defensa.",
+   "ja": "殻を固める。防御+40%。"
+  },
+  "type": "buff",
+  "cost": {
+   "sp": 6
+  },
+  "power": 0,
+  "target": "self",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "buff",
+    "stat": "def",
+    "pct": 40,
+    "turns": 3
+   }
+  ],
+  "anim": "shield",
+  "element": "none",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_drenar": {
+  "id": "e_drenar",
+  "name": {
+   "pt": "Drenar",
+   "en": "Drain",
+   "it": "Prosciugare",
+   "es": "Drenar",
+   "ja": "ドレイン"
+  },
+  "desc": {
+   "pt": "Suga a força do alvo e se recupera.",
+   "en": "Sucks the target's strength and recovers.",
+   "it": "Succhia la forza del bersaglio e si rigenera.",
+   "es": "Absorbe la fuerza del objetivo y se recupera.",
+   "ja": "相手の力を吸い取り回復する。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 5
+  },
+  "power": 1.2,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "regen",
+    "stat": "hp",
+    "pct": 5,
+    "turns": 2
+   }
+  ],
+  "anim": "dark",
+  "element": "dark",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_guincho": {
+  "id": "e_guincho",
+  "name": {
+   "pt": "Guincho",
+   "en": "Screech",
+   "it": "Stridio",
+   "es": "Chillido",
+   "ja": "金切り声"
+  },
+  "desc": {
+   "pt": "Um som agudo que atordoa os sentidos: -20% de velocidade em todos.",
+   "en": "A shrill sound that rattles the senses: -20% speed on all.",
+   "it": "Un suono acuto che stordisce i sensi: -20% velocità a tutti.",
+   "es": "Un sonido agudo que aturde: -20% de velocidad a todos.",
+   "ja": "甲高い声で全員の素早さ-20%。"
+  },
+  "type": "debuff",
+  "cost": {
+   "sp": 5
+  },
+  "power": 0,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "spd",
+    "pct": 20,
+    "turns": 2,
+    "chance": 100
+   }
+  ],
+  "anim": "wind",
+  "element": "none",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_bola_fogo": {
+  "id": "e_bola_fogo",
+  "name": {
+   "pt": "Bola de Fogo",
+   "en": "Fireball",
+   "it": "Palla di Fuoco",
+   "es": "Bola de Fuego",
+   "ja": "ファイアボール"
+  },
+  "desc": {
+   "pt": "Uma esfera de chamas.",
+   "en": "A sphere of flame.",
+   "it": "Una sfera di fiamme.",
+   "es": "Una esfera de llamas.",
+   "ja": "炎の球。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 8
+  },
+  "power": 1.6,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [],
+  "anim": "fire",
+  "element": "fire",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_raio": {
+  "id": "e_raio",
+  "name": {
+   "pt": "Relâmpago",
+   "en": "Lightning",
+   "it": "Fulmine",
+   "es": "Relámpago",
+   "ja": "ライトニング"
+  },
+  "desc": {
+   "pt": "Um raio que cai do nada.",
+   "en": "A bolt from nowhere.",
+   "it": "Un fulmine dal nulla.",
+   "es": "Un rayo que cae de la nada.",
+   "ja": "どこからともなく落ちる雷。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 10
+  },
+  "power": 1.7,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [],
+  "anim": "thunder",
+  "element": "thunder",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_lanca_gelo": {
+  "id": "e_lanca_gelo",
+  "name": {
+   "pt": "Lança de Gelo",
+   "en": "Ice Lance",
+   "it": "Lancia di Ghiaccio",
+   "es": "Lanza de Hielo",
+   "ja": "アイスランス"
+  },
+  "desc": {
+   "pt": "Uma lança de gelo que pode deixar o alvo lento.",
+   "en": "A spear of ice that may slow the target.",
+   "it": "Una lancia di ghiaccio che può rallentare il bersaglio.",
+   "es": "Una lanza de hielo que puede ralentizar.",
+   "ja": "鈍らせることがある氷の槍。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 8
+  },
+  "power": 1.5,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "spd",
+    "pct": 15,
+    "turns": 2,
+    "chance": 40
+   }
+  ],
+  "anim": "ice",
+  "element": "ice",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_cura_sombria": {
+  "id": "e_cura_sombria",
+  "name": {
+   "pt": "Cura Sombria",
+   "en": "Dark Mend",
+   "it": "Cura Oscura",
+   "es": "Cura Sombría",
+   "ja": "闇の癒し"
+  },
+  "desc": {
+   "pt": "Cinzas fecham as feridas de um aliado.",
+   "en": "Ash seals an ally's wounds.",
+   "it": "La cenere chiude le ferite di un alleato.",
+   "es": "La ceniza cierra las heridas de un aliado.",
+   "ja": "灰が味方の傷を塞ぐ。"
+  },
+  "type": "heal",
+  "cost": {
+   "mp": 10
+  },
+  "power": 1,
+  "target": "ally",
+  "hits": 1,
+  "effects": [],
+  "anim": "heal",
+  "element": "dark",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_veu_cinzas": {
+  "id": "e_veu_cinzas",
+  "name": {
+   "pt": "Véu de Cinzas",
+   "en": "Ash Veil",
+   "it": "Velo di Cenere",
+   "es": "Velo de Ceniza",
+   "ja": "灰のヴェール"
+  },
+  "desc": {
+   "pt": "Um véu cinza protege o bando.",
+   "en": "A grey veil shields the pack.",
+   "it": "Un velo grigio protegge il gruppo.",
+   "es": "Un velo gris protege al grupo.",
+   "ja": "灰色の膜が仲間を守る。"
+  },
+  "type": "buff",
+  "cost": {
+   "mp": 10
+  },
+  "power": 0,
+  "target": "allAllies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "buff",
+    "stat": "res",
+    "pct": 25,
+    "turns": 3
+   },
+   {
+    "kind": "buff",
+    "stat": "def",
+    "pct": 15,
+    "turns": 3
+   }
+  ],
+  "anim": "shield",
+  "element": "dark",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_espinhos": {
+  "id": "e_espinhos",
+  "name": {
+   "pt": "Chicote de Espinhos",
+   "en": "Thorn Lash",
+   "it": "Frusta di Spine",
+   "es": "Látigo de Espinas",
+   "ja": "いばらの鞭"
+  },
+  "desc": {
+   "pt": "Vinhas com espinhos que ferem e sangram.",
+   "en": "Thorny vines that cut and bleed.",
+   "it": "Viticci spinosi che feriscono e fanno sanguinare.",
+   "es": "Enredaderas espinosas que hieren y sangran.",
+   "ja": "棘の蔓で打ち、出血させる。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 4
+  },
+  "power": 1.2,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "dot",
+    "pct": 5,
+    "turns": 2,
+    "chance": 50
+   }
+  ],
+  "anim": "thrust",
+  "element": "none",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_esporos": {
+  "id": "e_esporos",
+  "name": {
+   "pt": "Esporos",
+   "en": "Spores",
+   "it": "Spore",
+   "es": "Esporas",
+   "ja": "胞子"
+  },
+  "desc": {
+   "pt": "Nuvem de esporos que envenena e pode atordoar.",
+   "en": "A cloud of spores that poisons and may stun.",
+   "it": "Una nube di spore che avvelena e può stordire.",
+   "es": "Una nube de esporas que envenena y puede aturdir.",
+   "ja": "毒と気絶をもたらす胞子の雲。"
+  },
+  "type": "debuff",
+  "cost": {
+   "mp": 8
+  },
+  "power": 0,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "stun",
+    "turns": 1,
+    "chance": 20
+   },
+   {
+    "kind": "dot",
+    "pct": 4,
+    "turns": 3,
+    "chance": 50
+   }
+  ],
+  "anim": "poison",
+  "element": "none",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_toque_espectral": {
+  "id": "e_toque_espectral",
+  "name": {
+   "pt": "Toque Espectral",
+   "en": "Spectral Touch",
+   "it": "Tocco Spettrale",
+   "es": "Toque Espectral",
+   "ja": "霊の手"
+  },
+  "desc": {
+   "pt": "Mãos frias atravessam a armadura.",
+   "en": "Cold hands pass through armor.",
+   "it": "Mani fredde attraversano l'armatura.",
+   "es": "Manos frías atraviesan la armadura.",
+   "ja": "冷たい手が鎧をすり抜ける。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 6
+  },
+  "power": 1.3,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "res",
+    "pct": 15,
+    "turns": 2,
+    "chance": 50
+   }
+  ],
+  "anim": "dark",
+  "element": "dark",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_sopro_fogo": {
+  "id": "e_sopro_fogo",
+  "name": {
+   "pt": "Sopro de Fogo",
+   "en": "Fire Breath",
+   "it": "Soffio di Fuoco",
+   "es": "Aliento de Fuego",
+   "ja": "ファイアブレス"
+  },
+  "desc": {
+   "pt": "Chamas varrem todo o grupo.",
+   "en": "Flames sweep the whole party.",
+   "it": "Le fiamme travolgono tutto il gruppo.",
+   "es": "Las llamas barren a todo el grupo.",
+   "ja": "炎が全員を薙ぎ払う。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 14
+  },
+  "power": 1.3,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [],
+  "anim": "fire",
+  "element": "fire",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_investida": {
+  "id": "e_investida",
+  "name": {
+   "pt": "Investida",
+   "en": "Charge",
+   "it": "Carica",
+   "es": "Embestida",
+   "ja": "突進"
+  },
+  "desc": {
+   "pt": "Avança com toda a força.",
+   "en": "Rushes in with full force.",
+   "it": "Si lancia con tutta la forza.",
+   "es": "Arremete con toda su fuerza.",
+   "ja": "全力で突っ込む。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 8
+  },
+  "power": 1.7,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [],
+  "anim": "heavy",
+  "element": "none",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_postura_guarda": {
+  "id": "e_postura_guarda",
+  "name": {
+   "pt": "Postura de Guarda",
+   "en": "Guard Stance",
+   "it": "Postura di Guardia",
+   "es": "Postura de Guardia",
+   "ja": "守りの構え"
+  },
+  "desc": {
+   "pt": "Atrai os ataques e ergue a guarda.",
+   "en": "Draws attacks and raises its guard.",
+   "it": "Attira gli attacchi e alza la guardia.",
+   "es": "Atrae los ataques y alza la guardia.",
+   "ja": "攻撃を引きつけ、構えを固める。"
+  },
+  "type": "buff",
+  "cost": {
+   "sp": 6
+  },
+  "power": 0,
+  "target": "self",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "taunt",
+    "turns": 2
+   },
+   {
+    "kind": "buff",
+    "stat": "def",
+    "pct": 30,
+    "turns": 2
+   }
+  ],
+  "anim": "shield",
+  "element": "none",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_flecha_sombria": {
+  "id": "e_flecha_sombria",
+  "name": {
+   "pt": "Flecha Sombria",
+   "en": "Shadow Arrow",
+   "it": "Freccia d'Ombra",
+   "es": "Flecha Sombría",
+   "ja": "影の矢"
+  },
+  "desc": {
+   "pt": "Uma flecha negra disparada das sombras.",
+   "en": "A black arrow shot from the shadows.",
+   "it": "Una freccia nera scoccata dall'ombra.",
+   "es": "Una flecha negra disparada desde las sombras.",
+   "ja": "闇から放たれる黒い矢。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 6
+  },
+  "power": 1.4,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [],
+  "anim": "arrow",
+  "element": "dark",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_alfa_dilacerar": {
+  "id": "e_alfa_dilacerar",
+  "name": {
+   "pt": "Dilacerar",
+   "en": "Rend",
+   "it": "Dilaniare",
+   "es": "Desgarrar",
+   "ja": "引き裂き"
+  },
+  "desc": {
+   "pt": "O Lobo-Cinzento Alfa ataca três vezes com fúria.",
+   "en": "The Grey Alpha Wolf strikes three times in a frenzy.",
+   "it": "Il Lupo Grigio Alfa colpisce tre volte con furia.",
+   "es": "El Lobo Gris Alfa ataca tres veces con furia.",
+   "ja": "灰色狼アルファが怒涛の三連撃を放つ。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 10
+  },
+  "power": 0.7,
+  "target": "enemy",
+  "hits": 3,
+  "effects": [
+   {
+    "kind": "dot",
+    "pct": 5,
+    "turns": 3,
+    "chance": 50
+   }
+  ],
+  "anim": "multi",
+  "element": "none",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_alfa_uivo_cinzas": {
+  "id": "e_alfa_uivo_cinzas",
+  "name": {
+   "pt": "Uivo das Cinzas",
+   "en": "Ashen Howl",
+   "it": "Ululato di Cenere",
+   "es": "Aullido de Ceniza",
+   "ja": "灰の遠吠え"
+  },
+  "desc": {
+   "pt": "Um uivo carregado de Cinzas: -20% de defesa e -15% de velocidade em todos.",
+   "en": "A howl laden with Ash: -20% defense and -15% speed on all.",
+   "it": "Un ululato carico di Cenere: -20% difesa e -15% velocità a tutti.",
+   "es": "Un aullido cargado de Ceniza: -20% de defensa y -15% de velocidad a todos.",
+   "ja": "灰をはらんだ遠吠え。全員の防御-20%、素早さ-15%。"
+  },
+  "type": "debuff",
+  "cost": {
+   "sp": 10
+  },
+  "power": 0,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "def",
+    "pct": 20,
+    "turns": 3,
+    "chance": 100
+   },
+   {
+    "kind": "debuff",
+    "stat": "spd",
+    "pct": 15,
+    "turns": 3,
+    "chance": 100
+   }
+  ],
+  "anim": "dark",
+  "element": "dark",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_alfa_frenesi": {
+  "id": "e_alfa_frenesi",
+  "name": {
+   "pt": "Frenesi",
+   "en": "Frenzy",
+   "it": "Frenesia",
+   "es": "Frenesí",
+   "ja": "狂乱"
+  },
+  "desc": {
+   "pt": "Os olhos ardem em cinza: +35% de ataque e +20% de velocidade.",
+   "en": "Its eyes burn grey: +35% attack and +20% speed.",
+   "it": "Gli occhi ardono di grigio: +35% attacco e +20% velocità.",
+   "es": "Sus ojos arden en gris: +35% de ataque y +20% de velocidad.",
+   "ja": "瞳が灰色に燃える。攻撃+35%、素早さ+20%。"
+  },
+  "type": "buff",
+  "cost": {
+   "sp": 8
+  },
+  "power": 0,
+  "target": "self",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "buff",
+    "stat": "atk",
+    "pct": 35,
+    "turns": 3
+   },
+   {
+    "kind": "buff",
+    "stat": "spd",
+    "pct": 20,
+    "turns": 3
+   }
+  ],
+  "anim": "buff",
+  "element": "none",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_golem_prisma": {
+  "id": "e_golem_prisma",
+  "name": {
+   "pt": "Feixe Prismático",
+   "en": "Prism Beam",
+   "it": "Raggio Prismatico",
+   "es": "Haz Prismático",
+   "ja": "プリズムビーム"
+  },
+  "desc": {
+   "pt": "O cristal refrata a luz em feixes sobre todo o grupo.",
+   "en": "The crystal splits light into beams over the whole party.",
+   "it": "Il cristallo rifrange la luce in raggi su tutto il gruppo.",
+   "es": "El cristal refracta la luz en haces sobre todo el grupo.",
+   "ja": "水晶が光を屈折させ、全員を貫く。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 14
+  },
+  "power": 1.4,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [],
+  "anim": "holy",
+  "element": "holy",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_golem_couraca": {
+  "id": "e_golem_couraca",
+  "name": {
+   "pt": "Couraça de Cristal",
+   "en": "Crystal Carapace",
+   "it": "Corazza di Cristallo",
+   "es": "Coraza de Cristal",
+   "ja": "水晶の甲殻"
+  },
+  "desc": {
+   "pt": "Cristais crescem pelo corpo: +50% de defesa e +30% de resistência.",
+   "en": "Crystals grow over its body: +50% defense and +30% resistance.",
+   "it": "Cristalli crescono sul corpo: +50% difesa e +30% resistenza.",
+   "es": "Crecen cristales en su cuerpo: +50% de defensa y +30% de resistencia.",
+   "ja": "体に水晶が生える。防御+50%、魔防+30%。"
+  },
+  "type": "buff",
+  "cost": {
+   "mp": 10
+  },
+  "power": 0,
+  "target": "self",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "buff",
+    "stat": "def",
+    "pct": 50,
+    "turns": 3
+   },
+   {
+    "kind": "buff",
+    "stat": "res",
+    "pct": 30,
+    "turns": 3
+   }
+  ],
+  "anim": "shield",
+  "element": "none",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_golem_estilhacos": {
+  "id": "e_golem_estilhacos",
+  "name": {
+   "pt": "Chuva de Estilhaços",
+   "en": "Shard Storm",
+   "it": "Tempesta di Schegge",
+   "es": "Tormenta de Esquirlas",
+   "ja": "破片の嵐"
+  },
+  "desc": {
+   "pt": "Estilhaços de cristal voam contra todos.",
+   "en": "Crystal shards fly at everyone.",
+   "it": "Schegge di cristallo volano contro tutti.",
+   "es": "Esquirlas de cristal vuelan contra todos.",
+   "ja": "水晶の破片が全員に飛び散る。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 14
+  },
+  "power": 1.2,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "stun",
+    "turns": 1,
+    "chance": 15
+   }
+  ],
+  "anim": "rain",
+  "element": "none",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_varrick_corte_rubro": {
+  "id": "e_varrick_corte_rubro",
+  "name": {
+   "pt": "Corte Rubro",
+   "en": "Crimson Cut",
+   "it": "Taglio Cremisi",
+   "es": "Corte Carmesí",
+   "ja": "紅の斬撃"
+  },
+  "desc": {
+   "pt": "A espada do capitão deixa feridas que não fecham.",
+   "en": "The captain's sword leaves wounds that will not close.",
+   "it": "La spada del capitano lascia ferite che non si chiudono.",
+   "es": "La espada del capitán deja heridas que no cierran.",
+   "ja": "隊長の剣は塞がらぬ傷を残す。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 10
+  },
+  "power": 1.8,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "dot",
+    "pct": 6,
+    "turns": 3,
+    "chance": 60
+   }
+  ],
+  "anim": "slash",
+  "element": "none",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_varrick_ordem": {
+  "id": "e_varrick_ordem",
+  "name": {
+   "pt": "Ordem de Comando",
+   "en": "Command Order",
+   "it": "Ordine di Comando",
+   "es": "Orden de Mando",
+   "ja": "号令"
+  },
+  "desc": {
+   "pt": "\"Formação!\" Os soldados ganham +25% de ataque e +15% de defesa.",
+   "en": "\"Formation!\" Soldiers gain +25% attack and +15% defense.",
+   "it": "\"In formazione!\" I soldati ottengono +25% attacco e +15% difesa.",
+   "es": "\"¡Formación!\" Los soldados ganan +25% de ataque y +15% de defensa.",
+   "ja": "「陣を組め！」兵の攻撃+25%、防御+15%。"
+  },
+  "type": "buff",
+  "cost": {
+   "sp": 10
+  },
+  "power": 0,
+  "target": "allAllies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "buff",
+    "stat": "atk",
+    "pct": 25,
+    "turns": 3
+   },
+   {
+    "kind": "buff",
+    "stat": "def",
+    "pct": 15,
+    "turns": 3
+   }
+  ],
+  "anim": "buff",
+  "element": "none",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_varrick_execucao": {
+  "id": "e_varrick_execucao",
+  "name": {
+   "pt": "Sentença do Capitão",
+   "en": "Captain's Sentence",
+   "it": "Sentenza del Capitano",
+   "es": "Sentencia del Capitán",
+   "ja": "隊長の宣告"
+  },
+  "desc": {
+   "pt": "Um golpe executor que esmaga a guarda do alvo.",
+   "en": "An executioner's blow that shatters the target's guard.",
+   "it": "Un colpo da boia che spezza la guardia del bersaglio.",
+   "es": "Un golpe de verdugo que rompe la guardia del objetivo.",
+   "ja": "処刑人の一撃。相手の守りを砕く。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 20
+  },
+  "power": 2.6,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "def",
+    "pct": 25,
+    "turns": 3,
+    "chance": 100
+   }
+  ],
+  "anim": "heavy",
+  "element": "none",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_lyra_luz_partida": {
+  "id": "e_lyra_luz_partida",
+  "name": {
+   "pt": "Luz Partida",
+   "en": "Broken Light",
+   "it": "Luce Spezzata",
+   "es": "Luz Rota",
+   "ja": "砕けた光"
+  },
+  "desc": {
+   "pt": "Uma aurora rachada e escura cai sobre todos.",
+   "en": "A cracked, darkened aurora falls on everyone.",
+   "it": "Un'aurora incrinata e oscura cala su tutti.",
+   "es": "Una aurora agrietada y oscura cae sobre todos.",
+   "ja": "ひび割れた暗いオーロラが全員に降り注ぐ。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 16
+  },
+  "power": 1.5,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [],
+  "anim": "dark",
+  "element": "dark",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_lyra_lamento": {
+  "id": "e_lyra_lamento",
+  "name": {
+   "pt": "Lamento de Lyra",
+   "en": "Lyra's Lament",
+   "it": "Lamento di Lyra",
+   "es": "Lamento de Lyra",
+   "ja": "リラの嘆き"
+  },
+  "desc": {
+   "pt": "\"Por que você não veio, {hero}?\" A tristeza enfraquece todos.",
+   "en": "\"Why didn't you come, {hero}?\" Sorrow weakens everyone.",
+   "it": "\"Perché non sei venuto, {hero}?\" Il dolore indebolisce tutti.",
+   "es": "\"¿Por qué no viniste, {hero}?\" La tristeza debilita a todos.",
+   "ja": "「どうして来てくれなかったの、{hero}？」悲しみが全員を弱らせる。"
+  },
+  "type": "debuff",
+  "cost": {
+   "mp": 12
+  },
+  "power": 0,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "atk",
+    "pct": 20,
+    "turns": 3,
+    "chance": 100
+   },
+   {
+    "kind": "debuff",
+    "stat": "mag",
+    "pct": 20,
+    "turns": 3,
+    "chance": 100
+   },
+   {
+    "kind": "debuff",
+    "stat": "spd",
+    "pct": 10,
+    "turns": 3,
+    "chance": 100
+   }
+  ],
+  "anim": "debuff",
+  "element": "none",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_lyra_lagrimas": {
+  "id": "e_lyra_lagrimas",
+  "name": {
+   "pt": "Lágrimas de Cinza",
+   "en": "Ashen Tears",
+   "it": "Lacrime di Cenere",
+   "es": "Lágrimas de Ceniza",
+   "ja": "灰の涙"
+  },
+  "desc": {
+   "pt": "Lágrimas cinzentas curam as feridas de Lyra.",
+   "en": "Grey tears mend Lyra's wounds.",
+   "it": "Lacrime grigie curano le ferite di Lyra.",
+   "es": "Lágrimas grises curan las heridas de Lyra.",
+   "ja": "灰色の涙がリラの傷を癒す。"
+  },
+  "type": "heal",
+  "cost": {
+   "mp": 14
+  },
+  "power": 1.2,
+  "target": "self",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "regen",
+    "stat": "hp",
+    "pct": 5,
+    "turns": 3
+   }
+  ],
+  "anim": "heal",
+  "element": "dark",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_lyra_eco_irmao": {
+  "id": "e_lyra_eco_irmao",
+  "name": {
+   "pt": "Eco da Irmã",
+   "en": "Sister's Echo",
+   "it": "Eco della Sorella",
+   "es": "Eco de la Hermana",
+   "ja": "姉のこだま"
+  },
+  "desc": {
+   "pt": "Uma lembrança luminosa que fere e paralisa.",
+   "en": "A luminous memory that wounds and paralyzes.",
+   "it": "Un ricordo luminoso che ferisce e paralizza.",
+   "es": "Un recuerdo luminoso que hiere y paraliza.",
+   "ja": "光る記憶が傷つけ、身をすくませる。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 18
+  },
+  "power": 2.2,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "stun",
+    "turns": 1,
+    "chance": 25
+   }
+  ],
+  "anim": "holy",
+  "element": "holy",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_caelum_bencao": {
+  "id": "e_caelum_bencao",
+  "name": {
+   "pt": "Bênção Fingida",
+   "en": "Feigned Blessing",
+   "it": "Benedizione Finta",
+   "es": "Bendición Fingida",
+   "ja": "偽りの祝福"
+  },
+  "desc": {
+   "pt": "A mesma prece que um dia curou {hero}, agora usada contra ele.",
+   "en": "The same prayer that once healed {hero}, now turned against him.",
+   "it": "La stessa preghiera che un tempo curò {hero}, ora rivolta contro di lui.",
+   "es": "La misma plegaria que un día curó a {hero}, ahora usada en su contra.",
+   "ja": "かつて{hero}を癒した祈りが、今は彼に牙をむく。"
+  },
+  "type": "heal",
+  "cost": {
+   "mp": 16
+  },
+  "power": 1.4,
+  "target": "self",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "regen",
+    "stat": "hp",
+    "pct": 4,
+    "turns": 3
+   },
+   {
+    "kind": "cleanse"
+   }
+  ],
+  "anim": "holy",
+  "element": "holy",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_caelum_sermao": {
+  "id": "e_caelum_sermao",
+  "name": {
+   "pt": "Sermão do Crepúsculo",
+   "en": "Dusk Sermon",
+   "it": "Sermone del Crepuscolo",
+   "es": "Sermón del Ocaso",
+   "ja": "黄昏の説法"
+  },
+  "desc": {
+   "pt": "Palavras calmas que pesam como chumbo: -20% de ataque e resistência.",
+   "en": "Calm words that weigh like lead: -20% attack and resistance.",
+   "it": "Parole calme che pesano come piombo: -20% attacco e resistenza.",
+   "es": "Palabras serenas que pesan como plomo: -20% de ataque y resistencia.",
+   "ja": "鉛のように重い穏やかな言葉。攻撃・魔防-20%。"
+  },
+  "type": "debuff",
+  "cost": {
+   "mp": 14
+  },
+  "power": 0,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "atk",
+    "pct": 20,
+    "turns": 3,
+    "chance": 100
+   },
+   {
+    "kind": "debuff",
+    "stat": "res",
+    "pct": 20,
+    "turns": 3,
+    "chance": 100
+   }
+  ],
+  "anim": "debuff",
+  "element": "dark",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_caelum_cinza_sagrada": {
+  "id": "e_caelum_cinza_sagrada",
+  "name": {
+   "pt": "Cinza Sagrada",
+   "en": "Sacred Ash",
+   "it": "Cenere Sacra",
+   "es": "Ceniza Sagrada",
+   "ja": "聖灰"
+  },
+  "desc": {
+   "pt": "Cinzas brancas caem como neve e queimam.",
+   "en": "White ash falls like snow, and burns.",
+   "it": "Cenere bianca cade come neve, e brucia.",
+   "es": "Ceniza blanca cae como nieve, y quema.",
+   "ja": "雪のように降る白い灰が肌を焼く。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 18
+  },
+  "power": 1.6,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [],
+  "anim": "dark",
+  "element": "dark",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_caelum_noite_cinzenta": {
+  "id": "e_caelum_noite_cinzenta",
+  "name": {
+   "pt": "Noite Cinzenta",
+   "en": "Grey Night",
+   "it": "Notte Grigia",
+   "es": "Noche Gris",
+   "ja": "灰色の夜"
+  },
+  "desc": {
+   "pt": "Caelum recria a noite em que Lyra desapareceu.",
+   "en": "Caelum recreates the night Lyra vanished.",
+   "it": "Caelum ricrea la notte in cui Lyra scomparve.",
+   "es": "Caelum recrea la noche en que Lyra desapareció.",
+   "ja": "リラが消えたあの夜をカエルムが再現する。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 30
+  },
+  "power": 2.2,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "spd",
+    "pct": 20,
+    "turns": 3,
+    "chance": 100
+   }
+  ],
+  "anim": "dark",
+  "element": "dark",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_caelum_eclipse": {
+  "id": "e_caelum_eclipse",
+  "name": {
+   "pt": "Eclipse",
+   "en": "Eclipse",
+   "it": "Eclissi",
+   "es": "Eclipse",
+   "ja": "日蝕"
+  },
+  "desc": {
+   "pt": "A luz se apaga. Todos podem ficar atordoados.",
+   "en": "The light goes out. Everyone may be stunned.",
+   "it": "La luce si spegne. Tutti possono restare storditi.",
+   "es": "La luz se apaga. Todos pueden quedar aturdidos.",
+   "ja": "光が消える。全員が気絶することがある。"
+  },
+  "type": "debuff",
+  "cost": {
+   "mp": 20
+  },
+  "power": 0,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "stun",
+    "turns": 1,
+    "chance": 30
+   },
+   {
+    "kind": "debuff",
+    "stat": "def",
+    "pct": 20,
+    "turns": 3,
+    "chance": 100
+   }
+  ],
+  "anim": "dark",
+  "element": "dark",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_caelum_veu": {
+  "id": "e_caelum_veu",
+  "name": {
+   "pt": "Véu do Arauto",
+   "en": "Herald's Veil",
+   "it": "Velo dell'Araldo",
+   "es": "Velo del Heraldo",
+   "ja": "先触れのヴェール"
+  },
+  "desc": {
+   "pt": "Um manto de cinzas envolve o Arauto e apaga suas fraquezas.",
+   "en": "A mantle of ash wraps the Herald and erases its weaknesses.",
+   "it": "Un manto di cenere avvolge l'Araldo e ne cancella le debolezze.",
+   "es": "Un manto de ceniza envuelve al Heraldo y borra sus debilidades.",
+   "ja": "灰の外套が先触れを包み、弱体を消し去る。"
+  },
+  "type": "buff",
+  "cost": {
+   "mp": 16
+  },
+  "power": 0,
+  "target": "self",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "buff",
+    "stat": "def",
+    "pct": 40,
+    "turns": 3
+   },
+   {
+    "kind": "buff",
+    "stat": "res",
+    "pct": 40,
+    "turns": 3
+   },
+   {
+    "kind": "cleanse"
+   }
+  ],
+  "anim": "shield",
+  "element": "dark",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_caelum_arauto": {
+  "id": "e_caelum_arauto",
+  "name": {
+   "pt": "Fim da Aurora",
+   "en": "Aurora's End",
+   "it": "Fine dell'Aurora",
+   "es": "Fin de la Aurora",
+   "ja": "オーロラの終焉"
+  },
+  "desc": {
+   "pt": "A verdadeira forma do Arauto devora a luz do céu.",
+   "en": "The Herald's true form devours the light of the sky.",
+   "it": "La vera forma dell'Araldo divora la luce del cielo.",
+   "es": "La verdadera forma del Heraldo devora la luz del cielo.",
+   "ja": "先触れの真の姿が空の光を喰らう。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 40
+  },
+  "power": 3,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "dot",
+    "pct": 6,
+    "turns": 3,
+    "chance": 60
+   }
+  ],
+  "anim": "dark",
+  "element": "dark",
+  "maxLevel": 5,
+  "enemy": true
+ },
+ "e_caelum_lanca_vazio": {
+  "id": "e_caelum_lanca_vazio",
+  "name": {
+   "pt": "Lança do Vazio",
+   "en": "Void Lance",
+   "it": "Lancia del Vuoto",
+   "es": "Lanza del Vacío",
+   "ja": "虚無の槍"
+  },
+  "desc": {
+   "pt": "Uma lança de nada que perfura a alma.",
+   "en": "A spear of nothing that pierces the soul.",
+   "it": "Una lancia di nulla che trafigge l'anima.",
+   "es": "Una lanza de nada que atraviesa el alma.",
+   "ja": "魂を貫く虚無の槍。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 20
+  },
+  "power": 2.6,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "res",
+    "pct": 25,
+    "turns": 3,
+    "chance": 100
+   }
+  ],
+  "anim": "dark",
+  "element": "dark",
+  "maxLevel": 5,
+  "enemy": true
+ }
+}

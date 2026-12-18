@@ -1,0 +1,352 @@
+{
+ "vila_aurora": [
+  {
+   "enemies": [
+    "limo_tutorial"
+   ],
+   "weight": 1
+  }
+ ],
+ "trilha_vagalumes": [
+  {
+   "enemies": [
+    "limo_orvalho"
+   ],
+   "weight": 6
+  },
+  {
+   "enemies": [
+    "limo_orvalho",
+    "limo_orvalho"
+   ],
+   "weight": 5
+  },
+  {
+   "enemies": [
+    "morcego_vaga"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "broto_espinho",
+    "limo_orvalho"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "lobinho_cinza"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "vagalume_cinza",
+    "morcego_vaga"
+   ],
+   "weight": 3
+  },
+  {
+   "enemies": [
+    "lobinho_cinza",
+    "lobinho_cinza"
+   ],
+   "weight": 2
+  }
+ ],
+ "bosque_sussurrante": [
+  {
+   "enemies": [
+    "lobo_cinzento",
+    "lobo_cinzento"
+   ],
+   "weight": 6
+  },
+  {
+   "enemies": [
+    "cogumelo_sussurro",
+    "javali_cinza"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "bandido_trilha",
+    "bandido_trilha"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "espirito_folha",
+    "cogumelo_sussurro"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "javali_cinza"
+   ],
+   "weight": 3
+  },
+  {
+   "enemies": [
+    "lobo_cinzento",
+    "espirito_folha",
+    "lobinho_cinza"
+   ],
+   "weight": 3
+  },
+  {
+   "enemies": [
+    "cogumelo_sussurro",
+    "cogumelo_sussurro",
+    "cogumelo_sussurro"
+   ],
+   "weight": 2
+  }
+ ],
+ "cavernas_cristal": [
+  {
+   "enemies": [
+    "morcego_cristal",
+    "morcego_cristal"
+   ],
+   "weight": 5
+  },
+  {
+   "enemies": [
+    "limo_cristal",
+    "esqueleto_mineiro"
+   ],
+   "weight": 5
+  },
+  {
+   "enemies": [
+    "golem_seixo"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "escaravelho_cristal",
+    "morcego_cristal"
+   ],
+   "weight": 3
+  },
+  {
+   "enemies": [
+    "contrabandista",
+    "contrabandista"
+   ],
+   "weight": 3
+  },
+  {
+   "enemies": [
+    "esqueleto_mineiro",
+    "esqueleto_mineiro",
+    "limo_cristal"
+   ],
+   "weight": 3
+  },
+  {
+   "enemies": [
+    "golem_seixo",
+    "limo_cristal"
+   ],
+   "weight": 2
+  }
+ ],
+ "picos_gelidos": [
+  {
+   "enemies": [
+    "lobo_neve",
+    "lobo_neve"
+   ],
+   "weight": 6
+  },
+  {
+   "enemies": [
+    "espirito_geada",
+    "lobo_neve"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "urso_gelido"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "serpe_gelo"
+   ],
+   "weight": 3
+  },
+  {
+   "enemies": [
+    "cacador_cinza",
+    "cacador_cinza"
+   ],
+   "weight": 3
+  },
+  {
+   "enemies": [
+    "espirito_geada",
+    "espirito_geada",
+    "serpe_gelo"
+   ],
+   "weight": 2
+  },
+  {
+   "enemies": [
+    "lobo_neve",
+    "lobo_neve",
+    "lobo_neve"
+   ],
+   "weight": 2
+  }
+ ],
+ "fortaleza_rubra": [
+  {
+   "enemies": [
+    "soldado_rubro",
+    "besteiro_rubro"
+   ],
+   "weight": 6
+  },
+  {
+   "enemies": [
+    "cao_guerra",
+    "cao_guerra"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "mago_rubro",
+    "soldado_rubro"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "sacerdote_rubro",
+    "soldado_rubro",
+    "soldado_rubro"
+   ],
+   "weight": 3
+  },
+  {
+   "enemies": [
+    "besteiro_rubro",
+    "besteiro_rubro",
+    "mago_rubro"
+   ],
+   "weight": 2
+  },
+  {
+   "enemies": [
+    "cao_guerra",
+    "soldado_rubro",
+    "sacerdote_rubro"
+   ],
+   "weight": 2
+  }
+ ],
+ "ruinas_celestes": [
+  {
+   "enemies": [
+    "espectro_ruina",
+    "espectro_ruina"
+   ],
+   "weight": 5
+  },
+  {
+   "enemies": [
+    "sentinela_celeste"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "cavaleiro_ossos",
+    "espectro_ruina"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "harpia_cinza",
+    "harpia_cinza"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "draco_cinza"
+   ],
+   "weight": 3
+  },
+  {
+   "enemies": [
+    "cavaleiro_ossos",
+    "cavaleiro_ossos",
+    "harpia_cinza"
+   ],
+   "weight": 2
+  },
+  {
+   "enemies": [
+    "sentinela_celeste",
+    "espectro_ruina"
+   ],
+   "weight": 2
+  }
+ ],
+ "santuario_veu": [
+  {
+   "enemies": [
+    "acolito_veu",
+    "cavaleiro_veu"
+   ],
+   "weight": 5
+  },
+  {
+   "enemies": [
+    "eco_sombrio",
+    "eco_sombrio"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "devorador_cinzas"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "serpe_cinzas"
+   ],
+   "weight": 3
+  },
+  {
+   "enemies": [
+    "cavaleiro_veu",
+    "acolito_veu",
+    "eco_sombrio"
+   ],
+   "weight": 3
+  },
+  {
+   "enemies": [
+    "devorador_cinzas",
+    "acolito_veu"
+   ],
+   "weight": 2
+  }
+ ]
+}

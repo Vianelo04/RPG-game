@@ -1,0 +1,1537 @@
+{
+ "aren": {
+  "id": "aren",
+  "playable": true,
+  "voice": "mid",
+  "name": "{hero}",
+  "title": {
+   "pt": "Aprendiz de Ferreiro",
+   "en": "Blacksmith Apprentice",
+   "it": "Apprendista Fabbro",
+   "es": "Aprendiz de Herrero",
+   "ja": "鍛冶見習い"
+  },
+  "classId": "spellblade",
+  "bio": {
+   "pt": "{hero} Valcor, 19 anos, aprendiz de ferreiro em Vila Aurora. Há cinco anos, na Noite Cinzenta, sua irmã Lyra desapareceu enquanto ele se escondia, paralisado de medo. Carrega no peito o pingente partido dela e, nos olhos azuis, uma culpa que nunca aprendeu a nomear. Quer encontrá-la e reacender a aurora, mesmo que ainda não acredite que merece ser chamado de herói.",
+   "en": "{hero} Valcor, 19, apprentice blacksmith in Aurora Village. Five years ago, on the Grey Night, his sister Lyra vanished while he hid, frozen with fear. He wears her broken pendant over his heart and, in his blue eyes, a guilt he never learned to name. He wants to find her and rekindle the aurora, even if he does not yet believe he deserves to be called a hero.",
+   "it": "{hero} Valcor, 19 anni, apprendista fabbro a Villa Aurora. Cinque anni fa, nella Notte Grigia, sua sorella Lyra scomparve mentre lui si nascondeva, paralizzato dalla paura. Porta sul petto il suo ciondolo spezzato e, negli occhi azzurri, un senso di colpa che non ha mai saputo nominare. Vuole ritrovarla e riaccendere l'aurora, anche se non crede ancora di meritare il nome di eroe.",
+   "es": "{hero} Valcor, 19 años, aprendiz de herrero en Villa Aurora. Hace cinco años, en la Noche Gris, su hermana Lyra desapareció mientras él se escondía, paralizado de miedo. Lleva sobre el pecho el colgante roto de ella y, en sus ojos azules, una culpa que nunca aprendió a nombrar. Quiere encontrarla y reavivar la aurora, aunque todavía no crea merecer que lo llamen héroe.",
+   "ja": "{hero}・ヴァルコア、19歳。オーロラ村の鍛冶見習い。五年前の「灰色の夜」、恐怖で身動きできず隠れていた間に、姉のリラが姿を消した。胸には姉の割れたペンダント、青い瞳には名付けようのない罪悪感。英雄と呼ばれる資格などないと思いながらも、姉を見つけ、オーロラを再び灯すと誓う。"
+  },
+  "look": {
+   "skin": "#f1c9a5",
+   "hair": "#f2d16b",
+   "hairStyle": "messy",
+   "eyes": "#3a8fe0",
+   "outfit": "#4f6a8f",
+   "outfit2": "#8b5a2b",
+   "accent": "#ffb347",
+   "build": "medium",
+   "extra": []
+  },
+  "personality": {
+   "pt": "Gentil, hesitante, teimoso quando importa",
+   "en": "Gentle, hesitant, stubborn when it matters",
+   "it": "Gentile, esitante, testardo quando conta",
+   "es": "Amable, vacilante, terco cuando importa",
+   "ja": "優しく迷いがちだが、大事な時には頑固"
+  }
+ },
+ "brann": {
+  "id": "brann",
+  "playable": true,
+  "voice": "low",
+  "name": {
+   "pt": "Brann",
+   "en": "Brann",
+   "it": "Brann",
+   "es": "Brann",
+   "ja": "ブラン"
+  },
+  "title": {
+   "pt": "Muralha Resmungona",
+   "en": "The Grumbling Wall",
+   "it": "Il Muro Brontolone",
+   "es": "La Muralla Gruñona",
+   "ja": "ぼやく城壁"
+  },
+  "classId": "tank",
+  "bio": {
+   "pt": "Ex-sargento da Guarda Rubra, baixo, largo como uma porta e de barba trançada. Desertou quando recebeu ordens de queimar uma aldeia doente. Fala pouco, resmunga muito e não consegue passar por um animal ferido sem parar. Carrega uma raposa de três patas chamada Faísca.",
+   "en": "Former Red Guard sergeant, short, broad as a door, with a braided beard. He deserted when ordered to burn a sick village. Speaks little, grumbles a lot, and cannot pass a wounded animal without stopping. He travels with a three-legged fox named Spark.",
+   "it": "Ex sergente della Guardia Rossa, basso, largo come una porta e con la barba intrecciata. Disertò quando gli ordinarono di bruciare un villaggio malato. Parla poco, brontola molto e non riesce a ignorare un animale ferito. Viaggia con una volpe a tre zampe di nome Favilla.",
+   "es": "Exsargento de la Guardia Roja, bajo, ancho como una puerta y de barba trenzada. Desertó cuando le ordenaron quemar una aldea enferma. Habla poco, gruñe mucho y no puede pasar junto a un animal herido sin detenerse. Viaja con una zorra de tres patas llamada Chispa.",
+   "ja": "元紅衛兵の軍曹。背は低いが扉のように横幅があり、編んだ髭を蓄えている。病の村を焼けと命じられて脱走した。口数は少なく文句は多いが、傷ついた動物を見過ごせない。三本足の狐「ヒバナ」を連れている。"
+  },
+  "look": {
+   "skin": "#d9a77c",
+   "hair": "#8a4b2a",
+   "hairStyle": "bald",
+   "eyes": "#5b3a1e",
+   "outfit": "#6b6f78",
+   "outfit2": "#7a2e2e",
+   "accent": "#c9a24a",
+   "build": "broad",
+   "extra": [
+    "beard",
+    "scar"
+   ]
+  },
+  "personality": {
+   "pt": "Rabugento por fora, coração mole por dentro",
+   "en": "Gruff outside, soft-hearted inside",
+   "it": "Burbero fuori, tenero dentro",
+   "es": "Gruñón por fuera, tierno por dentro",
+   "ja": "外は無愛想、中は情に厚い"
+  },
+  "joinsAt": "brann_joined"
+ },
+ "sef": {
+  "id": "sef",
+  "playable": true,
+  "voice": "high",
+  "name": {
+   "pt": "Sef",
+   "en": "Sef",
+   "it": "Sef",
+   "es": "Sef",
+   "ja": "セフ"
+  },
+  "title": {
+   "pt": "Sombra das Docas",
+   "en": "Shadow of the Docks",
+   "it": "Ombra dei Moli",
+   "es": "Sombra de los Muelles",
+   "ja": "波止場の影"
+  },
+  "classId": "assassin",
+  "bio": {
+   "pt": "Ladra de Porto Lumen, cresceu entre caixotes e redes de pesca. Rápida com a língua e mais rápida com as mãos. Ri de tudo para não admitir nada, principalmente o medo de que, cedo ou tarde, todo mundo vai embora.",
+   "en": "A thief from Port Lumen who grew up among crates and fishing nets. Quick with her tongue and quicker with her hands. She laughs at everything so she never has to admit anything, least of all her fear that sooner or later everyone leaves.",
+   "it": "Ladra di Porto Lumen, cresciuta tra casse e reti da pesca. Lingua svelta e mani ancora più svelte. Ride di tutto per non ammettere niente, soprattutto la paura che, prima o poi, tutti se ne vadano.",
+   "es": "Ladrona de Puerto Lumen, creció entre cajas y redes de pesca. Rápida con la lengua y más rápida con las manos. Se ríe de todo para no admitir nada, sobre todo el miedo a que, tarde o temprano, todos se marchen.",
+   "ja": "ルーメン港の盗賊。木箱と漁網の間で育った。口は達者で、手はさらに速い。何でも笑い飛ばすのは、何も認めずに済むから。いつか皆いなくなる、という恐れだけは特に。"
+  },
+  "look": {
+   "skin": "#c68e62",
+   "hair": "#2b2238",
+   "hairStyle": "bob",
+   "eyes": "#3fc9a0",
+   "outfit": "#2f3a4a",
+   "outfit2": "#5a3d6b",
+   "accent": "#e05a7a",
+   "build": "slim",
+   "extra": [
+    "earring",
+    "freckles"
+   ]
+  },
+  "personality": {
+   "pt": "Sarcástica, leal sem admitir",
+   "en": "Sarcastic, loyal without admitting it",
+   "it": "Sarcastica, leale senza ammetterlo",
+   "es": "Sarcástica, leal sin admitirlo",
+   "ja": "皮肉屋だが、認めずとも誠実"
+  },
+  "joinsAt": "sef_joined"
+ },
+ "mira": {
+  "id": "mira",
+  "playable": true,
+  "voice": "high",
+  "name": {
+   "pt": "Mira",
+   "en": "Mira",
+   "it": "Mira",
+   "es": "Mira",
+   "ja": "ミラ"
+  },
+  "title": {
+   "pt": "Estudiosa da Aurora",
+   "en": "Aurora Scholar",
+   "it": "Studiosa dell'Aurora",
+   "es": "Erudita de la Aurora",
+   "ja": "オーロラ研究者"
+  },
+  "classId": "cleric",
+  "bio": {
+   "pt": "A aluna mais brilhante da Academia de Porto Lumen e também a mais nervosa. Óculos redondos, dedos manchados de tinta, sempre com um livro a mais do que consegue carregar. Sabe mais sobre a aurora do que qualquer mestre, mas treme quando precisa falar em voz alta.",
+   "en": "The brightest student at the Port Lumen Academy, and the most nervous. Round glasses, ink-stained fingers, always carrying one more book than she can hold. She knows more about the aurora than any master, yet trembles whenever she must speak aloud.",
+   "it": "La studentessa più brillante dell'Accademia di Porto Lumen, e la più nervosa. Occhiali tondi, dita macchiate d'inchiostro, sempre con un libro in più di quanti ne possa portare. Sa dell'aurora più di qualsiasi maestro, ma trema quando deve parlare ad alta voce.",
+   "es": "La alumna más brillante de la Academia de Puerto Lumen, y también la más nerviosa. Gafas redondas, dedos manchados de tinta, siempre con un libro más de los que puede cargar. Sabe más de la aurora que cualquier maestro, pero tiembla cuando tiene que hablar en voz alta.",
+   "ja": "ルーメン港アカデミー一の秀才で、一番の心配性。丸眼鏡にインクの染みた指、いつも持ちきれないほどの本を抱えている。オーロラについては誰よりも詳しいのに、人前で話すと声が震えてしまう。"
+  },
+  "look": {
+   "skin": "#f4d6c0",
+   "hair": "#6b3fa0",
+   "hairStyle": "braid",
+   "eyes": "#9b6bd8",
+   "outfit": "#e8e2d0",
+   "outfit2": "#3d5a8a",
+   "accent": "#7fd4ff",
+   "build": "slim",
+   "extra": [
+    "glasses",
+    "freckles"
+   ]
+  },
+  "personality": {
+   "pt": "Ansiosa, brilhante, aprende a confiar em si",
+   "en": "Anxious, brilliant, learning to trust herself",
+   "it": "Ansiosa, brillante, impara a fidarsi di sé",
+   "es": "Ansiosa, brillante, aprende a confiar en sí misma",
+   "ja": "不安がりで聡明、自分を信じることを学ぶ"
+  },
+  "joinsAt": "mira_joined"
+ },
+ "kael": {
+  "id": "kael",
+  "playable": true,
+  "voice": "mid",
+  "name": {
+   "pt": "Kael",
+   "en": "Kael",
+   "it": "Kael",
+   "es": "Kael",
+   "ja": "ケール"
+  },
+  "title": {
+   "pt": "Herdeiro Fugitivo",
+   "en": "Runaway Heir",
+   "it": "Erede in Fuga",
+   "es": "Heredero Fugitivo",
+   "ja": "逃げた跡取り"
+  },
+  "classId": "ranger",
+  "bio": {
+   "pt": "Kael Aldren, terceiro filho de uma casa nobre do norte, fugiu na véspera do próprio noivado levando apenas um arco e um sorriso insuportável. Garante que nunca errou uma flecha. Erra várias. Por trás da pose, carrega o medo de ser apenas um sobrenome.",
+   "en": "Kael Aldren, third son of a northern noble house, ran away the night before his own betrothal with nothing but a bow and an unbearable grin. Swears he has never missed a shot. Misses several. Behind the pose hides the fear of being nothing more than a surname.",
+   "it": "Kael Aldren, terzo figlio di una casata nobile del nord, fuggì la notte prima del proprio fidanzamento con solo un arco e un sorriso insopportabile. Giura di non aver mai mancato un colpo. Ne manca parecchi. Dietro la posa, la paura di essere soltanto un cognome.",
+   "es": "Kael Aldren, tercer hijo de una casa noble del norte, huyó la víspera de su propio compromiso con solo un arco y una sonrisa insoportable. Jura que nunca ha fallado un tiro. Falla varios. Tras la pose, el miedo a no ser más que un apellido.",
+   "ja": "ケール・アルドレン。北方貴族の三男で、自分の婚約式の前夜に弓一本と鼻につく笑顔だけを持って逃げ出した。「矢を外したことはない」と言い張るが、よく外す。気取った態度の裏には、家名だけの人間で終わる恐れがある。"
+  },
+  "look": {
+   "skin": "#f0cfb0",
+   "hair": "#c0392b",
+   "hairStyle": "ponytail",
+   "eyes": "#2ecc71",
+   "outfit": "#2e5e3a",
+   "outfit2": "#d8c690",
+   "accent": "#f1c40f",
+   "build": "slim",
+   "extra": [
+    "earring",
+    "hat"
+   ]
+  },
+  "personality": {
+   "pt": "Convencido, charmoso, mais frágil do que parece",
+   "en": "Cocky, charming, more fragile than he looks",
+   "it": "Spavaldo, affascinante, più fragile di quanto sembri",
+   "es": "Engreído, encantador, más frágil de lo que parece",
+   "ja": "自信過剰で魅力的、見た目より脆い"
+  },
+  "joinsAt": "kael_joined"
+ },
+ "tova": {
+  "id": "tova",
+  "playable": true,
+  "voice": "low",
+  "name": {
+   "pt": "Tova",
+   "en": "Tova",
+   "it": "Tova",
+   "es": "Tova",
+   "ja": "トーヴァ"
+  },
+  "title": {
+   "pt": "Martelo Risonho",
+   "en": "The Laughing Hammer",
+   "it": "Il Martello Ridente",
+   "es": "El Martillo Risueño",
+   "ja": "笑う大槌"
+  },
+  "classId": "bruiser",
+  "bio": {
+   "pt": "Ex-aprendiz de Mestre Oswin e eterna rival de {hero} na forja. Tem quase dois metros, ombros de touro e a risada mais alta de Valdoria. Partiu para o norte para forjar com ferro estelar e acabou presa por se recusar a fazer armas de cinza para a Guarda Rubra.",
+   "en": "Former apprentice of Master Oswin and {hero}'s eternal rival at the forge. Nearly two meters tall, shoulders of a bull, and the loudest laugh in Valdoria. She went north to work star-iron and was imprisoned for refusing to forge ash weapons for the Red Guard.",
+   "it": "Ex apprendista di Mastro Oswin ed eterna rivale di {hero} alla forgia. Quasi due metri, spalle da toro e la risata più forte di Valdoria. Andò a nord a forgiare il ferro stellare e fu imprigionata per essersi rifiutata di creare armi di cenere per la Guardia Rossa.",
+   "es": "Ex aprendiz del Maestro Oswin y eterna rival de {hero} en la fragua. Casi dos metros, hombros de toro y la risa más fuerte de Valdoria. Se fue al norte a forjar hierro estelar y acabó presa por negarse a fabricar armas de ceniza para la Guardia Roja.",
+   "ja": "オズウィン親方の元弟子で、鍛冶場での{hero}の永遠のライバル。身長は二メートル近く、牛のような肩、ヴァルドリア一の大笑い。星鉄を鍛えに北へ旅立ったが、紅衛兵のために灰の武器を作ることを拒み、囚われの身となった。"
+  },
+  "look": {
+   "skin": "#a86f4c",
+   "hair": "#ff7a2f",
+   "hairStyle": "mohawk",
+   "eyes": "#f5a623",
+   "outfit": "#7a4a2a",
+   "outfit2": "#3b3b3b",
+   "accent": "#ffd24a",
+   "build": "broad",
+   "extra": [
+    "freckles",
+    "scar"
+   ]
+  },
+  "personality": {
+   "pt": "Alegre, competitiva, protetora feroz",
+   "en": "Cheerful, competitive, fiercely protective",
+   "it": "Allegra, competitiva, protettiva feroce",
+   "es": "Alegre, competitiva, protectora feroz",
+   "ja": "陽気で負けず嫌い、仲間思いの猛者"
+  },
+  "joinsAt": "tova_freed"
+ },
+ "lyra": {
+  "id": "lyra",
+  "playable": false,
+  "voice": "high",
+  "name": {
+   "pt": "Lyra",
+   "en": "Lyra",
+   "it": "Lyra",
+   "es": "Lyra",
+   "ja": "リラ"
+  },
+  "title": {
+   "pt": "A Irmã Perdida",
+   "en": "The Lost Sister",
+   "it": "La Sorella Perduta",
+   "es": "La Hermana Perdida",
+   "ja": "失われた姉"
+  },
+  "classId": "mage",
+  "bio": {
+   "pt": "Irmã mais velha de {hero}, guardiã aprendiz da aurora. Desapareceu na Noite Cinzenta depois de mandar o irmão se esconder. Cantava para ele dormir com a mesma melodia que a aurora parecia acompanhar.",
+   "en": "{hero}'s older sister, an apprentice keeper of the aurora. She vanished on the Grey Night after telling her brother to hide. She used to sing him to sleep with a melody the aurora seemed to follow.",
+   "it": "Sorella maggiore di {hero}, custode apprendista dell'aurora. Scomparve nella Notte Grigia dopo aver detto al fratello di nascondersi. Lo cullava con una melodia che l'aurora sembrava seguire.",
+   "es": "Hermana mayor de {hero}, guardiana aprendiz de la aurora. Desapareció en la Noche Gris tras decirle a su hermano que se escondiera. Le cantaba para dormir una melodía que la aurora parecía seguir.",
+   "ja": "{hero}の姉で、オーロラの守り手見習い。灰色の夜、弟に隠れるよう言った後に姿を消した。オーロラが寄り添うかのような旋律で、弟を寝かしつけていた。"
+  },
+  "look": {
+   "skin": "#f1c9a5",
+   "hair": "#f7e08a",
+   "hairStyle": "long",
+   "eyes": "#3a8fe0",
+   "outfit": "#e8f4ff",
+   "outfit2": "#6fb7d9",
+   "accent": "#b6fff2",
+   "build": "slim",
+   "extra": []
+  },
+  "personality": {
+   "pt": "Corajosa, terna, cansada de ser forte",
+   "en": "Brave, tender, tired of being strong",
+   "it": "Coraggiosa, tenera, stanca di essere forte",
+   "es": "Valiente, tierna, cansada de ser fuerte",
+   "ja": "勇敢で優しく、強くあることに疲れている"
+  }
+ },
+ "lyra_ash": {
+  "id": "lyra_ash",
+  "playable": false,
+  "voice": "high",
+  "name": {
+   "pt": "Lyra Corrompida",
+   "en": "Corrupted Lyra",
+   "it": "Lyra Corrotta",
+   "es": "Lyra Corrompida",
+   "ja": "堕ちたリラ"
+  },
+  "title": {
+   "pt": "Coração Acinzentado",
+   "en": "Ashen Heart",
+   "it": "Cuore di Cenere",
+   "es": "Corazón Ceniciento",
+   "ja": "灰の心"
+  },
+  "classId": "mage",
+  "bio": {
+   "pt": "Lyra, presa há cinco anos dentro de um casulo de cinzas, usada como âncora pelo Arauto.",
+   "en": "Lyra, trapped for five years in a cocoon of ash, used as an anchor by the Herald.",
+   "it": "Lyra, prigioniera da cinque anni in un bozzolo di cenere, usata come àncora dall'Araldo.",
+   "es": "Lyra, atrapada cinco años en un capullo de ceniza, usada como ancla por el Heraldo.",
+   "ja": "五年間灰の繭に囚われ、使者の錨として利用されていたリラ。"
+  },
+  "look": {
+   "skin": "#b9b2c4",
+   "hair": "#6e6a7a",
+   "hairStyle": "long",
+   "eyes": "#ff4f6d",
+   "outfit": "#3a3346",
+   "outfit2": "#1f1a28",
+   "accent": "#ff7a59",
+   "build": "slim",
+   "extra": [
+    "mask"
+   ]
+  },
+  "personality": {
+   "pt": "Perdida entre o eco e a memória",
+   "en": "Lost between echo and memory",
+   "it": "Perduta tra eco e memoria",
+   "es": "Perdida entre el eco y la memoria",
+   "ja": "残響と記憶の狭間で迷う"
+  }
+ },
+ "caelum": {
+  "id": "caelum",
+  "playable": false,
+  "voice": "low",
+  "name": {
+   "pt": "Irmão Caelum",
+   "en": "Brother Caelum",
+   "it": "Fratello Caelum",
+   "es": "Hermano Caelum",
+   "ja": "カエルム修道士"
+  },
+  "title": {
+   "pt": "Monge Andarilho",
+   "en": "Wandering Monk",
+   "it": "Monaco Errante",
+   "es": "Monje Errante",
+   "ja": "旅の修道士"
+  },
+  "classId": "cleric",
+  "bio": {
+   "pt": "Monge viajante de voz mansa e manto cinza, sempre com uma palavra gentil e um chá quente. Cuida de feridos por onde passa. Diz que já foi guardião de algo muito antigo, mas muda de assunto com um sorriso.",
+   "en": "A soft-spoken traveling monk in a grey mantle, always ready with a kind word and a warm tea. He tends the wounded wherever he goes. He says he once guarded something very old, then changes the subject with a smile.",
+   "it": "Monaco viaggiatore dalla voce mite e dal mantello grigio, sempre pronto con una parola gentile e un tè caldo. Cura i feriti ovunque passi. Dice di aver custodito qualcosa di molto antico, poi cambia discorso con un sorriso.",
+   "es": "Monje viajero de voz suave y manto gris, siempre con una palabra amable y un té caliente. Cura a los heridos allá donde va. Dice que una vez custodió algo muy antiguo, y luego cambia de tema con una sonrisa.",
+   "ja": "灰色の外套をまとった物腰柔らかな旅の修道士。いつも優しい言葉と温かいお茶を差し出し、行く先々で傷ついた者を癒やす。かつて「とても古いもの」を守っていたと言うが、微笑んで話をそらす。"
+  },
+  "look": {
+   "skin": "#e6cfb8",
+   "hair": "#d9d9e3",
+   "hairStyle": "hood",
+   "eyes": "#8fa3b8",
+   "outfit": "#7d7a86",
+   "outfit2": "#4a4752",
+   "accent": "#c4b5fd",
+   "build": "medium",
+   "extra": [
+    "beard"
+   ]
+  },
+  "personality": {
+   "pt": "Sereno, sábio, estranhamente triste",
+   "en": "Serene, wise, strangely sad",
+   "it": "Sereno, saggio, stranamente triste",
+   "es": "Sereno, sabio, extrañamente triste",
+   "ja": "穏やかで賢く、どこか物悲しい"
+  }
+ },
+ "caelum_herald": {
+  "id": "caelum_herald",
+  "playable": false,
+  "voice": "low",
+  "name": {
+   "pt": "Caelum, o Arauto",
+   "en": "Caelum, the Herald",
+   "it": "Caelum, l'Araldo",
+   "es": "Caelum, el Heraldo",
+   "ja": "灰の使者カエルム"
+  },
+  "title": {
+   "pt": "Arauto das Cinzas",
+   "en": "Herald of Ash",
+   "it": "Araldo della Cenere",
+   "es": "Heraldo de las Cenizas",
+   "ja": "灰の使者"
+  },
+  "classId": "mage",
+  "bio": {
+   "pt": "O antigo guardião da aurora, que apagou o céu na Noite Cinzenta acreditando libertar o mundo.",
+   "en": "The ancient keeper of the aurora, who darkened the sky on the Grey Night believing he was freeing the world.",
+   "it": "L'antico custode dell'aurora, che oscurò il cielo nella Notte Grigia credendo di liberare il mondo.",
+   "es": "El antiguo guardián de la aurora, que apagó el cielo en la Noche Gris creyendo liberar al mundo.",
+   "ja": "灰色の夜に空を消し、世界を解き放つと信じたオーロラの古き守り手。"
+  },
+  "look": {
+   "skin": "#cfc6d6",
+   "hair": "#f0f0ff",
+   "hairStyle": "long",
+   "eyes": "#ff9b4a",
+   "outfit": "#2a2433",
+   "outfit2": "#7d7a86",
+   "accent": "#ff6a3d",
+   "build": "medium",
+   "extra": [
+    "crown",
+    "beard"
+   ]
+  },
+  "personality": {
+   "pt": "Convicto, cansado, sem ódio",
+   "en": "Convinced, weary, without hatred",
+   "it": "Convinto, stanco, senza odio",
+   "es": "Convencido, cansado, sin odio",
+   "ja": "確信に満ち、疲れ果て、憎しみはない"
+  }
+ },
+ "edda": {
+  "id": "edda",
+  "playable": false,
+  "voice": "mid",
+  "name": {
+   "pt": "Vó Edda",
+   "en": "Granny Edda",
+   "it": "Nonna Edda",
+   "es": "Abuela Edda",
+   "ja": "エッダばあちゃん"
+  },
+  "title": {
+   "pt": "Avó de {hero}",
+   "en": "{hero}'s Grandmother",
+   "it": "Nonna di {hero}",
+   "es": "Abuela de {hero}",
+   "ja": "{hero}の祖母"
+  },
+  "bio": {
+   "pt": "Criou {hero} e Lyra sozinha. Faz o melhor pão de mel do vale e nunca, nunca culpou o neto.",
+   "en": "Raised {hero} and Lyra alone. Bakes the best honey bread in the valley and never, ever blamed her grandson.",
+   "it": "Ha cresciuto {hero} e Lyra da sola. Fa il miglior pane al miele della valle e non ha mai incolpato il nipote.",
+   "es": "Crió sola a {hero} y a Lyra. Hornea el mejor pan de miel del valle y nunca, jamás, culpó a su nieto.",
+   "ja": "{hero}とリラを一人で育てた。谷一番の蜂蜜パンを焼き、孫を責めたことは一度もない。"
+  },
+  "look": {
+   "skin": "#e8c4a0",
+   "hair": "#e8e8ee",
+   "hairStyle": "bob",
+   "eyes": "#6a8fb5",
+   "outfit": "#9b4f5a",
+   "outfit2": "#efe2c8",
+   "accent": "#f4b6c2",
+   "build": "old",
+   "extra": [
+    "glasses"
+   ]
+  },
+  "personality": {
+   "pt": "Calorosa, firme, cheia de ditados",
+   "en": "Warm, firm, full of sayings",
+   "it": "Calorosa, decisa, piena di proverbi",
+   "es": "Cálida, firme, llena de refranes",
+   "ja": "温かく芯が強い、ことわざ好き"
+  }
+ },
+ "oswin": {
+  "id": "oswin",
+  "playable": false,
+  "voice": "low",
+  "name": {
+   "pt": "Mestre Oswin",
+   "en": "Master Oswin",
+   "it": "Mastro Oswin",
+   "es": "Maestro Oswin",
+   "ja": "オズウィン親方"
+  },
+  "title": {
+   "pt": "Ferreiro de Vila Aurora",
+   "en": "Aurora Village Smith",
+   "it": "Fabbro di Villa Aurora",
+   "es": "Herrero de Villa Aurora",
+   "ja": "オーロラ村の鍛冶師"
+  },
+  "bio": {
+   "pt": "Mãos de couro, coração de brasa. Ensinou {hero} que todo metal tem medo do fogo antes de virar lâmina.",
+   "en": "Hands of leather, heart of embers. Taught {hero} that every metal fears the fire before it becomes a blade.",
+   "it": "Mani di cuoio, cuore di brace. Ha insegnato ad {hero} che ogni metallo teme il fuoco prima di diventare lama.",
+   "es": "Manos de cuero, corazón de brasa. Enseñó a {hero} que todo metal teme al fuego antes de volverse hoja.",
+   "ja": "革のような手に熾火の心。「どんな鉄も刃になる前は火を怖がる」と{hero}に教えた。"
+  },
+  "look": {
+   "skin": "#c48a5f",
+   "hair": "#5a5a5a",
+   "hairStyle": "short",
+   "eyes": "#3b2a1a",
+   "outfit": "#5b3a24",
+   "outfit2": "#2d2d2d",
+   "accent": "#ff8a3d",
+   "build": "broad",
+   "extra": [
+    "beard",
+    "scar"
+   ]
+  },
+  "personality": {
+   "pt": "Bruto, justo, orgulhoso dos aprendizes",
+   "en": "Rough, fair, proud of his apprentices",
+   "it": "Rude, giusto, fiero dei suoi apprendisti",
+   "es": "Rudo, justo, orgulloso de sus aprendices",
+   "ja": "無骨で公正、弟子を誇りに思う"
+  }
+ },
+ "tito": {
+  "id": "tito",
+  "playable": false,
+  "voice": "high",
+  "name": {
+   "pt": "Tito",
+   "en": "Tito",
+   "it": "Tito",
+   "es": "Tito",
+   "ja": "ティト"
+  },
+  "title": {
+   "pt": "Fã Número Um",
+   "en": "Number One Fan",
+   "it": "Fan Numero Uno",
+   "es": "Fan Número Uno",
+   "ja": "一番のファン"
+  },
+  "bio": {
+   "pt": "Oito anos, um joelho sempre ralado e a certeza absoluta de que {hero} é o maior herói do mundo.",
+   "en": "Eight years old, a forever-scraped knee and the absolute certainty that {hero} is the greatest hero alive.",
+   "it": "Otto anni, un ginocchio sempre sbucciato e la certezza assoluta che {hero} sia il più grande eroe del mondo.",
+   "es": "Ocho años, una rodilla siempre raspada y la certeza absoluta de que {hero} es el mayor héroe del mundo.",
+   "ja": "八歳。いつも膝を擦りむいていて、{hero}こそ世界一の英雄だと信じて疑わない。"
+  },
+  "look": {
+   "skin": "#f0c08f",
+   "hair": "#7a4a1f",
+   "hairStyle": "spiky",
+   "eyes": "#4a3520",
+   "outfit": "#3fa34d",
+   "outfit2": "#8b6b3a",
+   "accent": "#ffd166",
+   "build": "small",
+   "extra": [
+    "freckles"
+   ]
+  },
+  "personality": {
+   "pt": "Entusiasmado, valente demais para o tamanho",
+   "en": "Enthusiastic, too brave for his size",
+   "it": "Entusiasta, troppo coraggioso per la sua taglia",
+   "es": "Entusiasta, demasiado valiente para su tamaño",
+   "ja": "元気いっぱい、体に似合わぬ勇気"
+  }
+ },
+ "ivone": {
+  "id": "ivone",
+  "playable": false,
+  "voice": "mid",
+  "name": {
+   "pt": "Dona Ivone",
+   "en": "Mrs. Ivone",
+   "it": "Signora Ivone",
+   "es": "Doña Ivone",
+   "ja": "イヴォーネさん"
+  },
+  "title": {
+   "pt": "Mercearia da Vila",
+   "en": "Village Grocer",
+   "it": "Drogheria del Villaggio",
+   "es": "Tendera del Pueblo",
+   "ja": "村の雑貨屋"
+  },
+  "bio": {
+   "pt": "Sabe de tudo que acontece na vila antes de acontecer.",
+   "en": "Knows everything that happens in the village before it happens.",
+   "it": "Sa tutto ciò che succede al villaggio prima che succeda.",
+   "es": "Sabe todo lo que pasa en el pueblo antes de que pase.",
+   "ja": "村の出来事は起こる前から知っている。"
+  },
+  "look": {
+   "skin": "#e0b48c",
+   "hair": "#a0522d",
+   "hairStyle": "ponytail",
+   "eyes": "#5a3a1a",
+   "outfit": "#d9a441",
+   "outfit2": "#f5e6c8",
+   "accent": "#e76f51",
+   "build": "medium",
+   "extra": [
+    "earring"
+   ]
+  },
+  "personality": {
+   "pt": "Fofoqueira, generosa",
+   "en": "Gossipy, generous",
+   "it": "Pettegola, generosa",
+   "es": "Chismosa, generosa",
+   "ja": "噂好きで気前がいい"
+  }
+ },
+ "dario": {
+  "id": "dario",
+  "playable": false,
+  "voice": "low",
+  "name": {
+   "pt": "Dario",
+   "en": "Dario",
+   "it": "Dario",
+   "es": "Dario",
+   "ja": "ダリオ"
+  },
+  "title": {
+   "pt": "Fazendeiro",
+   "en": "Farmer",
+   "it": "Contadino",
+   "es": "Granjero",
+   "ja": "農夫"
+  },
+  "bio": {
+   "pt": "Cria galinhas, fala com elas e jura que elas respondem.",
+   "en": "Raises chickens, talks to them, and swears they answer back.",
+   "it": "Alleva galline, ci parla e giura che rispondono.",
+   "es": "Cría gallinas, habla con ellas y jura que le contestan.",
+   "ja": "鶏を育て、話しかけ、返事が来ると言い張る。"
+  },
+  "look": {
+   "skin": "#c99366",
+   "hair": "#3d2b1f",
+   "hairStyle": "short",
+   "eyes": "#3d2b1f",
+   "outfit": "#6b8e23",
+   "outfit2": "#8b7355",
+   "accent": "#f4d35e",
+   "build": "medium",
+   "extra": [
+    "hat",
+    "beard"
+   ]
+  },
+  "personality": {
+   "pt": "Simples, preocupado",
+   "en": "Simple, worried",
+   "it": "Semplice, preoccupato",
+   "es": "Sencillo, preocupado",
+   "ja": "素朴で心配性"
+  }
+ },
+ "pino": {
+  "id": "pino",
+  "playable": false,
+  "voice": "high",
+  "name": {
+   "pt": "Pino",
+   "en": "Pino",
+   "it": "Pino",
+   "es": "Pino",
+   "ja": "ピーノ"
+  },
+  "title": {
+   "pt": "Mercador Ganancioso",
+   "en": "Greedy Merchant",
+   "it": "Mercante Avido",
+   "es": "Mercader Codicioso",
+   "ja": "強欲な商人"
+  },
+  "bio": {
+   "pt": "Vende de tudo, inclusive o que não é dele. Conta moedas dormindo. Tem um coração, dizem, guardado num cofre.",
+   "en": "Sells everything, including what is not his. Counts coins in his sleep. Has a heart, they say, locked in a safe.",
+   "it": "Vende di tutto, anche ciò che non è suo. Conta monete nel sonno. Ha un cuore, dicono, chiuso in una cassaforte.",
+   "es": "Vende de todo, incluso lo que no es suyo. Cuenta monedas dormido. Tiene corazón, dicen, guardado en una caja fuerte.",
+   "ja": "何でも売る、自分の物でなくとも。寝ながら金を数える。心はあるらしい、金庫の中に。"
+  },
+  "look": {
+   "skin": "#e3b98f",
+   "hair": "#1f1f1f",
+   "hairStyle": "short",
+   "eyes": "#c9a227",
+   "outfit": "#7b2d8b",
+   "outfit2": "#d4af37",
+   "accent": "#ffd700",
+   "build": "small",
+   "extra": [
+    "hat",
+    "earring"
+   ]
+  },
+  "personality": {
+   "pt": "Ganancioso, bajulador, covarde",
+   "en": "Greedy, flattering, cowardly",
+   "it": "Avido, adulatore, codardo",
+   "es": "Codicioso, adulador, cobarde",
+   "ja": "強欲でおべっか使い、臆病"
+  }
+ },
+ "durval": {
+  "id": "durval",
+  "playable": false,
+  "voice": "low",
+  "name": {
+   "pt": "Durval",
+   "en": "Durval",
+   "it": "Durval",
+   "es": "Durval",
+   "ja": "ドゥルヴァル"
+  },
+  "title": {
+   "pt": "Ferreiro do Porto",
+   "en": "Port Blacksmith",
+   "it": "Fabbro del Porto",
+   "es": "Herrero del Puerto",
+   "ja": "港の鍛冶屋"
+  },
+  "bio": {
+   "pt": "Velho amigo e rival de Oswin. Diz que as lâminas do porto cortam até sal.",
+   "en": "Old friend and rival of Oswin. Claims port blades cut even salt.",
+   "it": "Vecchio amico e rivale di Oswin. Dice che le lame del porto tagliano persino il sale.",
+   "es": "Viejo amigo y rival de Oswin. Dice que las hojas del puerto cortan hasta la sal.",
+   "ja": "オズウィンの旧友でライバル。港の刃は塩まで斬ると豪語する。"
+  },
+  "look": {
+   "skin": "#8d5a3b",
+   "hair": "#d0d0d0",
+   "hairStyle": "bald",
+   "eyes": "#2a1a0a",
+   "outfit": "#3a4a5a",
+   "outfit2": "#6b3a1a",
+   "accent": "#ff9f43",
+   "build": "broad",
+   "extra": [
+    "beard",
+    "earring"
+   ]
+  },
+  "personality": {
+   "pt": "Orgulhoso, barulhento",
+   "en": "Proud, loud",
+   "it": "Orgoglioso, rumoroso",
+   "es": "Orgulloso, ruidoso",
+   "ja": "誇り高く騒がしい"
+  }
+ },
+ "zeferina": {
+  "id": "zeferina",
+  "playable": false,
+  "voice": "high",
+  "name": {
+   "pt": "Zeferina",
+   "en": "Zeferina",
+   "it": "Zeferina",
+   "es": "Zeferina",
+   "ja": "ゼフェリーナ"
+  },
+  "title": {
+   "pt": "Boticária Arcana",
+   "en": "Arcane Apothecary",
+   "it": "Speziale Arcana",
+   "es": "Boticaria Arcana",
+   "ja": "魔法薬師"
+  },
+  "bio": {
+   "pt": "Vende poções, pergaminhos e conselhos que ninguém pediu. Seu chapéu é maior que sua paciência.",
+   "en": "Sells potions, scrolls, and advice nobody asked for. Her hat is bigger than her patience.",
+   "it": "Vende pozioni, pergamene e consigli non richiesti. Il suo cappello è più grande della sua pazienza.",
+   "es": "Vende pociones, pergaminos y consejos que nadie pidió. Su sombrero es más grande que su paciencia.",
+   "ja": "薬に巻物、頼まれてもいない助言を売る。帽子は忍耐より大きい。"
+  },
+  "look": {
+   "skin": "#f2d2c9",
+   "hair": "#2e8b57",
+   "hairStyle": "long",
+   "eyes": "#ff69b4",
+   "outfit": "#3b1f5c",
+   "outfit2": "#9370db",
+   "accent": "#00e5ff",
+   "build": "old",
+   "extra": [
+    "hat",
+    "earring"
+   ]
+  },
+  "personality": {
+   "pt": "Excêntrica, mordaz",
+   "en": "Eccentric, sharp-tongued",
+   "it": "Eccentrica, pungente",
+   "es": "Excéntrica, mordaz",
+   "ja": "風変わりで毒舌"
+  }
+ },
+ "ilsa": {
+  "id": "ilsa",
+  "playable": false,
+  "voice": "mid",
+  "name": {
+   "pt": "Ilsa",
+   "en": "Ilsa",
+   "it": "Ilsa",
+   "es": "Ilsa",
+   "ja": "イルサ"
+  },
+  "title": {
+   "pt": "Tratadora de Grifos",
+   "en": "Griffin Keeper",
+   "it": "Custode dei Grifoni",
+   "es": "Cuidadora de Grifos",
+   "ja": "グリフォン厩舎番"
+  },
+  "bio": {
+   "pt": "Fala com grifos melhor do que com gente. Tem cicatrizes de bico nos braços e orgulho de cada uma.",
+   "en": "Talks to griffins better than to people. Has beak scars on her arms and is proud of every one.",
+   "it": "Parla con i grifoni meglio che con le persone. Ha cicatrici di becco sulle braccia e ne va fiera.",
+   "es": "Habla con los grifos mejor que con la gente. Tiene cicatrices de pico en los brazos y presume de cada una.",
+   "ja": "人よりグリフォンと話すのが得意。腕のくちばし傷は一つ残らず自慢の種。"
+  },
+  "look": {
+   "skin": "#d8a47f",
+   "hair": "#f5deb3",
+   "hairStyle": "braid",
+   "eyes": "#8b4513",
+   "outfit": "#556b2f",
+   "outfit2": "#deb887",
+   "accent": "#87ceeb",
+   "build": "medium",
+   "extra": [
+    "scar"
+   ]
+  },
+  "personality": {
+   "pt": "Direta, apaixonada por grifos",
+   "en": "Blunt, griffin-obsessed",
+   "it": "Schietta, appassionata di grifoni",
+   "es": "Directa, apasionada por los grifos",
+   "ja": "率直でグリフォン一筋"
+  }
+ },
+ "bento": {
+  "id": "bento",
+  "playable": false,
+  "voice": "low",
+  "name": {
+   "pt": "Velho Bento",
+   "en": "Old Bento",
+   "it": "Vecchio Bento",
+   "es": "Viejo Bento",
+   "ja": "ベント爺さん"
+  },
+  "title": {
+   "pt": "Faroleiro",
+   "en": "Lighthouse Keeper",
+   "it": "Guardiano del Faro",
+   "es": "Farero",
+   "ja": "灯台守"
+  },
+  "bio": {
+   "pt": "Há vinte anos acende o farol todas as noites para uma filha que não fala mais com ele.",
+   "en": "For twenty years he has lit the lighthouse every night for a daughter who no longer speaks to him.",
+   "it": "Da vent'anni accende il faro ogni notte per una figlia che non gli parla più.",
+   "es": "Desde hace veinte años enciende el faro cada noche para una hija que ya no le habla.",
+   "ja": "二十年間、口をきかなくなった娘のために毎晩灯台に火を灯している。"
+  },
+  "look": {
+   "skin": "#d9b08c",
+   "hair": "#f5f5f5",
+   "hairStyle": "messy",
+   "eyes": "#4682b4",
+   "outfit": "#1f3a5f",
+   "outfit2": "#f0e6d2",
+   "accent": "#ffcc00",
+   "build": "old",
+   "extra": [
+    "beard",
+    "hat"
+   ]
+  },
+  "personality": {
+   "pt": "Solitário, poético, arrependido",
+   "en": "Lonely, poetic, regretful",
+   "it": "Solitario, poetico, pentito",
+   "es": "Solitario, poético, arrepentido",
+   "ja": "孤独で詩的、後悔を抱える"
+  }
+ },
+ "marisa": {
+  "id": "marisa",
+  "playable": false,
+  "voice": "mid",
+  "name": {
+   "pt": "Marisa",
+   "en": "Marisa",
+   "it": "Marisa",
+   "es": "Marisa",
+   "ja": "マリサ"
+  },
+  "title": {
+   "pt": "Peixeira",
+   "en": "Fishmonger",
+   "it": "Pescivendola",
+   "es": "Pescadera",
+   "ja": "魚売り"
+  },
+  "bio": {
+   "pt": "Filha de Bento. Vende peixe nas docas e evita olhar para o farol.",
+   "en": "Bento's daughter. Sells fish at the docks and avoids looking at the lighthouse.",
+   "it": "Figlia di Bento. Vende pesce ai moli ed evita di guardare il faro.",
+   "es": "Hija de Bento. Vende pescado en los muelles y evita mirar al faro.",
+   "ja": "ベントの娘。波止場で魚を売り、灯台から目を背けている。"
+  },
+  "look": {
+   "skin": "#d9a07a",
+   "hair": "#4a2c2a",
+   "hairStyle": "ponytail",
+   "eyes": "#4682b4",
+   "outfit": "#2f6f8f",
+   "outfit2": "#f0e6d2",
+   "accent": "#ff7f50",
+   "build": "medium",
+   "extra": []
+  },
+  "personality": {
+   "pt": "Orgulhosa, magoada",
+   "en": "Proud, hurt",
+   "it": "Orgogliosa, ferita",
+   "es": "Orgullosa, dolida",
+   "ja": "誇り高く傷ついている"
+  }
+ },
+ "gaspar": {
+  "id": "gaspar",
+  "playable": false,
+  "voice": "low",
+  "name": {
+   "pt": "Gaspar",
+   "en": "Gaspar",
+   "it": "Gaspar",
+   "es": "Gaspar",
+   "ja": "ガスパール"
+  },
+  "title": {
+   "pt": "Marinheiro Endividado",
+   "en": "Indebted Sailor",
+   "it": "Marinaio Indebitato",
+   "es": "Marinero Endeudado",
+   "ja": "借金まみれの船乗り"
+  },
+  "bio": {
+   "pt": "Perdeu o barco, a sorte e quase a esperança. Deve dinheiro a Pino desde a Noite Cinzenta.",
+   "en": "Lost his boat, his luck and almost his hope. Has owed Pino money since the Grey Night.",
+   "it": "Ha perso la barca, la fortuna e quasi la speranza. Deve soldi a Pino dalla Notte Grigia.",
+   "es": "Perdió su barco, su suerte y casi la esperanza. Le debe dinero a Pino desde la Noche Gris.",
+   "ja": "船も運も希望もほぼ失った。灰色の夜以来ピーノに借金がある。"
+  },
+  "look": {
+   "skin": "#b07850",
+   "hair": "#5a4a3a",
+   "hairStyle": "messy",
+   "eyes": "#3a3a3a",
+   "outfit": "#4a5a6a",
+   "outfit2": "#8a7a5a",
+   "accent": "#a0a0a0",
+   "build": "medium",
+   "extra": [
+    "beard",
+    "eyepatch"
+   ]
+  },
+  "personality": {
+   "pt": "Triste, honesto quando sóbrio",
+   "en": "Sad, honest when sober",
+   "it": "Triste, onesto quando sobrio",
+   "es": "Triste, honesto cuando está sobrio",
+   "ja": "悲しげで、しらふなら正直"
+  }
+ },
+ "rosa": {
+  "id": "rosa",
+  "playable": false,
+  "voice": "mid",
+  "name": {
+   "pt": "Rosa",
+   "en": "Rosa",
+   "it": "Rosa",
+   "es": "Rosa",
+   "ja": "ローザ"
+  },
+  "title": {
+   "pt": "Taverneira",
+   "en": "Tavern Keeper",
+   "it": "Locandiera",
+   "es": "Tabernera",
+   "ja": "酒場の女主人"
+  },
+  "bio": {
+   "pt": "Dona da Taverna Âncora Torta. Serve sopa grátis para quem chora e expulsa quem não paga.",
+   "en": "Owner of the Crooked Anchor Tavern. Serves free soup to those who cry and throws out those who do not pay.",
+   "it": "Padrona della Taverna Ancora Storta. Zuppa gratis per chi piange, fuori chi non paga.",
+   "es": "Dueña de la Taberna Ancla Torcida. Sopa gratis para quien llora y fuera quien no paga.",
+   "ja": "「曲がり錨亭」の女主人。泣く者にはスープを無料で、払わぬ者は叩き出す。"
+  },
+  "look": {
+   "skin": "#e6b89c",
+   "hair": "#b22222",
+   "hairStyle": "bob",
+   "eyes": "#228b22",
+   "outfit": "#8b0000",
+   "outfit2": "#f5f5dc",
+   "accent": "#ffd700",
+   "build": "medium",
+   "extra": [
+    "earring"
+   ]
+  },
+  "personality": {
+   "pt": "Durona, maternal",
+   "en": "Tough, motherly",
+   "it": "Tosta, materna",
+   "es": "Dura, maternal",
+   "ja": "気丈で面倒見がいい"
+  }
+ },
+ "bartolomeu": {
+  "id": "bartolomeu",
+  "playable": false,
+  "voice": "high",
+  "name": {
+   "pt": "Bartolomeu",
+   "en": "Bartholomew",
+   "it": "Bartolomeo",
+   "es": "Bartolomé",
+   "ja": "バルトロメウ"
+  },
+  "title": {
+   "pt": "Gato Oráculo",
+   "en": "Oracle Cat",
+   "it": "Gatto Oracolo",
+   "es": "Gato Oráculo",
+   "ja": "予言猫"
+  },
+  "bio": {
+   "pt": "Um gato malhado que fala, prevê o futuro e exige sardinhas como pagamento. Ninguém sabe quantos anos tem. Ele diz que nove vidas é pouco.",
+   "en": "A talking tabby who foretells the future and demands sardines as payment. Nobody knows his age. He says nine lives is not enough.",
+   "it": "Un gatto tigrato che parla, predice il futuro ed esige sardine come compenso. Nessuno sa quanti anni abbia. Dice che nove vite sono poche.",
+   "es": "Un gato atigrado que habla, predice el futuro y exige sardinas como pago. Nadie sabe su edad. Dice que nueve vidas son pocas.",
+   "ja": "未来を語り、報酬にイワシを要求するしゃべる虎猫。年齢は誰も知らない。本人いわく「九つの命じゃ足りない」。"
+  },
+  "look": {
+   "skin": "#e09a4a",
+   "hair": "#b5651d",
+   "hairStyle": "spiky",
+   "eyes": "#7cfc00",
+   "outfit": "#e09a4a",
+   "outfit2": "#f5deb3",
+   "accent": "#7cfc00",
+   "build": "small",
+   "extra": [
+    "ears"
+   ]
+  },
+  "personality": {
+   "pt": "Enigmático, preguiçoso, vaidoso",
+   "en": "Enigmatic, lazy, vain",
+   "it": "Enigmatico, pigro, vanitoso",
+   "es": "Enigmático, perezoso, vanidoso",
+   "ja": "謎めいて怠惰で自惚れ屋"
+  }
+ },
+ "varrick": {
+  "id": "varrick",
+  "playable": false,
+  "voice": "low",
+  "name": {
+   "pt": "Capitão Varrick",
+   "en": "Captain Varrick",
+   "it": "Capitano Varrick",
+   "es": "Capitán Varrick",
+   "ja": "ヴァリック隊長"
+  },
+  "title": {
+   "pt": "Comandante da Guarda Rubra",
+   "en": "Commander of the Red Guard",
+   "it": "Comandante della Guardia Rossa",
+   "es": "Comandante de la Guardia Roja",
+   "ja": "紅衛兵司令官"
+  },
+  "bio": {
+   "pt": "Promete ordem e cobra em medo. Vende os doentes de cinza como mão de obra e chama isso de proteção.",
+   "en": "Promises order and collects in fear. Sells the ash-sick as labor and calls it protection.",
+   "it": "Promette ordine e riscuote in paura. Vende i malati di cenere come manodopera e lo chiama protezione.",
+   "es": "Promete orden y cobra en miedo. Vende a los enfermos de ceniza como mano de obra y lo llama protección.",
+   "ja": "秩序を約束し、恐怖で取り立てる。灰の病人を労働力として売り、それを保護と呼ぶ。"
+  },
+  "look": {
+   "skin": "#e0b090",
+   "hair": "#1a1a1a",
+   "hairStyle": "short",
+   "eyes": "#b22222",
+   "outfit": "#8b0000",
+   "outfit2": "#2f2f2f",
+   "accent": "#ffd700",
+   "build": "broad",
+   "extra": [
+    "scar",
+    "eyepatch"
+   ]
+  },
+  "personality": {
+   "pt": "Cruel, calculista, vaidoso",
+   "en": "Cruel, calculating, vain",
+   "it": "Crudele, calcolatore, vanitoso",
+   "es": "Cruel, calculador, vanidoso",
+   "ja": "冷酷で計算高く、虚栄心が強い"
+  }
+ },
+ "hakon": {
+  "id": "hakon",
+  "playable": false,
+  "voice": "low",
+  "name": {
+   "pt": "Hakon",
+   "en": "Hakon",
+   "it": "Hakon",
+   "es": "Hakon",
+   "ja": "ハーコン"
+  },
+  "title": {
+   "pt": "Caçador das Neves",
+   "en": "Snow Hunter",
+   "it": "Cacciatore delle Nevi",
+   "es": "Cazador de las Nieves",
+   "ja": "雪原の狩人"
+  },
+  "bio": {
+   "pt": "Caçador do norte que perdeu o irmão para uma fera antiga. Não fala de vingança; fala de encerrar.",
+   "en": "A northern hunter who lost his brother to an ancient beast. He does not speak of revenge, only of closure.",
+   "it": "Cacciatore del nord che ha perso il fratello per una bestia antica. Non parla di vendetta, ma di chiudere.",
+   "es": "Cazador del norte que perdió a su hermano por una bestia antigua. No habla de venganza, sino de cerrar.",
+   "ja": "古の獣に兄を奪われた北の狩人。復讐ではなく、けじめを語る。"
+  },
+  "look": {
+   "skin": "#e8d0b8",
+   "hair": "#d4a373",
+   "hairStyle": "long",
+   "eyes": "#5f9ea0",
+   "outfit": "#8b7d6b",
+   "outfit2": "#f5f5f5",
+   "accent": "#a52a2a",
+   "build": "broad",
+   "extra": [
+    "beard",
+    "scar"
+   ]
+  },
+  "personality": {
+   "pt": "Silencioso, firme",
+   "en": "Quiet, steady",
+   "it": "Silenzioso, saldo",
+   "es": "Silencioso, firme",
+   "ja": "寡黙で揺るがない"
+  }
+ },
+ "vulto": {
+  "id": "vulto",
+  "playable": false,
+  "voice": "high",
+  "name": {
+   "pt": "Vulto",
+   "en": "Wisp",
+   "it": "Ombra",
+   "es": "Bulto",
+   "ja": "影売り"
+  },
+  "title": {
+   "pt": "Mercador Fantasma",
+   "en": "Ghost Merchant",
+   "it": "Mercante Fantasma",
+   "es": "Mercader Fantasma",
+   "ja": "幽霊商人"
+  },
+  "bio": {
+   "pt": "Um mercador que morreu na Noite Cinzenta e esqueceu de parar de trabalhar. Aceita ouro, mas preferia lembranças.",
+   "en": "A merchant who died on the Grey Night and forgot to stop working. Accepts gold, but would rather have memories.",
+   "it": "Un mercante morto nella Notte Grigia che ha dimenticato di smettere di lavorare. Accetta oro, ma preferirebbe ricordi.",
+   "es": "Un mercader que murió en la Noche Gris y olvidó dejar de trabajar. Acepta oro, aunque preferiría recuerdos.",
+   "ja": "灰色の夜に死に、働くのをやめ忘れた商人。金も受け取るが、本当は思い出が欲しい。"
+  },
+  "look": {
+   "skin": "#cfe8ff",
+   "hair": "#9ad1ff",
+   "hairStyle": "hood",
+   "eyes": "#ffffff",
+   "outfit": "#5c7a99",
+   "outfit2": "#2a3d52",
+   "accent": "#b0e0ff",
+   "build": "slim",
+   "extra": [
+    "mask"
+   ]
+  },
+  "personality": {
+   "pt": "Melancólico, cortês",
+   "en": "Melancholic, courteous",
+   "it": "Malinconico, cortese",
+   "es": "Melancólico, cortés",
+   "ja": "物憂げで礼儀正しい"
+  }
+ },
+ "guarda": {
+  "id": "guarda",
+  "playable": false,
+  "voice": "low",
+  "name": {
+   "pt": "Guarda Rubro",
+   "en": "Red Guard",
+   "it": "Guardia Rossa",
+   "es": "Guardia Roja",
+   "ja": "紅衛兵"
+  },
+  "title": {
+   "pt": "Soldado",
+   "en": "Soldier",
+   "it": "Soldato",
+   "es": "Soldado",
+   "ja": "兵士"
+  },
+  "bio": {
+   "pt": "Mais um elmo vermelho a serviço de Varrick.",
+   "en": "Another red helmet in Varrick's service.",
+   "it": "Un altro elmo rosso al servizio di Varrick.",
+   "es": "Otro yelmo rojo al servicio de Varrick.",
+   "ja": "ヴァリックに仕える赤兜の一人。"
+  },
+  "look": {
+   "skin": "#d2a07a",
+   "hair": "#3a2a1a",
+   "hairStyle": "hood",
+   "eyes": "#2a2a2a",
+   "outfit": "#9b1c1c",
+   "outfit2": "#4a4a4a",
+   "accent": "#c0c0c0",
+   "build": "broad",
+   "extra": [
+    "hat"
+   ]
+  },
+  "personality": {
+   "pt": "Arrogante",
+   "en": "Arrogant",
+   "it": "Arrogante",
+   "es": "Arrogante",
+   "ja": "横柄"
+  }
+ },
+ "aldea": {
+  "id": "aldea",
+  "playable": false,
+  "voice": "mid",
+  "name": {
+   "pt": "Aldeã",
+   "en": "Villager",
+   "it": "Paesana",
+   "es": "Aldeana",
+   "ja": "村人"
+  },
+  "title": {
+   "pt": "Moradora",
+   "en": "Resident",
+   "it": "Abitante",
+   "es": "Vecina",
+   "ja": "住人"
+  },
+  "bio": {
+   "pt": "Gente simples de Valdoria.",
+   "en": "Simple folk of Valdoria.",
+   "it": "Gente semplice di Valdoria.",
+   "es": "Gente sencilla de Valdoria.",
+   "ja": "ヴァルドリアの素朴な人々。"
+  },
+  "look": {
+   "skin": "#e8be98",
+   "hair": "#8b4513",
+   "hairStyle": "long",
+   "eyes": "#4a3a2a",
+   "outfit": "#c2777f",
+   "outfit2": "#f5e6d3",
+   "accent": "#9acd32",
+   "build": "medium",
+   "extra": []
+  },
+  "personality": {
+   "pt": "Amável",
+   "en": "Kind",
+   "it": "Gentile",
+   "es": "Amable",
+   "ja": "親切"
+  }
+ },
+ "aldeao": {
+  "id": "aldeao",
+  "playable": false,
+  "voice": "low",
+  "name": {
+   "pt": "Aldeão",
+   "en": "Villager",
+   "it": "Paesano",
+   "es": "Aldeano",
+   "ja": "村人"
+  },
+  "title": {
+   "pt": "Morador",
+   "en": "Resident",
+   "it": "Abitante",
+   "es": "Vecino",
+   "ja": "住人"
+  },
+  "bio": {
+   "pt": "Gente simples de Valdoria.",
+   "en": "Simple folk of Valdoria.",
+   "it": "Gente semplice di Valdoria.",
+   "es": "Gente sencilla de Valdoria.",
+   "ja": "ヴァルドリアの素朴な人々。"
+  },
+  "look": {
+   "skin": "#c89070",
+   "hair": "#2f2f2f",
+   "hairStyle": "short",
+   "eyes": "#3a2a1a",
+   "outfit": "#5f7f9f",
+   "outfit2": "#7a6a5a",
+   "accent": "#d2b48c",
+   "build": "medium",
+   "extra": [
+    "beard"
+   ]
+  },
+  "personality": {
+   "pt": "Trabalhador",
+   "en": "Hard-working",
+   "it": "Lavoratore",
+   "es": "Trabajador",
+   "ja": "働き者"
+  }
+ },
+ "marinheiro": {
+  "id": "marinheiro",
+  "playable": false,
+  "voice": "low",
+  "name": {
+   "pt": "Marinheiro",
+   "en": "Sailor",
+   "it": "Marinaio",
+   "es": "Marinero",
+   "ja": "船乗り"
+  },
+  "title": {
+   "pt": "Gente do Porto",
+   "en": "Port Folk",
+   "it": "Gente del Porto",
+   "es": "Gente del Puerto",
+   "ja": "港の人"
+  },
+  "bio": {
+   "pt": "Cheira a sal e a histórias exageradas.",
+   "en": "Smells of salt and exaggerated stories.",
+   "it": "Sa di sale e di storie esagerate.",
+   "es": "Huele a sal y a historias exageradas.",
+   "ja": "潮と大げさな話の匂いがする。"
+  },
+  "look": {
+   "skin": "#a8714f",
+   "hair": "#1c1c1c",
+   "hairStyle": "hood",
+   "eyes": "#1c1c1c",
+   "outfit": "#f0f0f0",
+   "outfit2": "#1e3a5f",
+   "accent": "#d62828",
+   "build": "broad",
+   "extra": [
+    "earring",
+    "beard"
+   ]
+  },
+  "personality": {
+   "pt": "Falastrão",
+   "en": "Boastful",
+   "it": "Spaccone",
+   "es": "Fanfarrón",
+   "ja": "ほら吹き"
+  }
+ },
+ "estudante": {
+  "id": "estudante",
+  "playable": false,
+  "voice": "mid",
+  "name": {
+   "pt": "Estudante",
+   "en": "Student",
+   "it": "Studente",
+   "es": "Estudiante",
+   "ja": "学生"
+  },
+  "title": {
+   "pt": "Academia de Lumen",
+   "en": "Lumen Academy",
+   "it": "Accademia di Lumen",
+   "es": "Academia de Lumen",
+   "ja": "ルーメン学院"
+  },
+  "bio": {
+   "pt": "Um aluno da Academia.",
+   "en": "A student of the Academy.",
+   "it": "Uno studente dell'Accademia.",
+   "es": "Un alumno de la Academia.",
+   "ja": "学院の生徒。"
+  },
+  "look": {
+   "skin": "#f0d0b0",
+   "hair": "#4169e1",
+   "hairStyle": "short",
+   "eyes": "#1e90ff",
+   "outfit": "#e8e2d0",
+   "outfit2": "#3d5a8a",
+   "accent": "#7fd4ff",
+   "build": "slim",
+   "extra": [
+    "glasses"
+   ]
+  },
+  "personality": {
+   "pt": "Curioso",
+   "en": "Curious",
+   "it": "Curioso",
+   "es": "Curioso",
+   "ja": "好奇心旺盛"
+  }
+ },
+ "eco": {
+  "id": "eco",
+  "playable": false,
+  "voice": "high",
+  "name": {
+   "pt": "Voz no Vento",
+   "en": "Voice in the Wind",
+   "it": "Voce nel Vento",
+   "es": "Voz en el Viento",
+   "ja": "風の声"
+  },
+  "title": {
+   "pt": "???",
+   "en": "???",
+   "it": "???",
+   "es": "???",
+   "ja": "？？？"
+  },
+  "bio": {
+   "pt": "Um sussurro que parece conhecer {hero}.",
+   "en": "A whisper that seems to know {hero}.",
+   "it": "Un sussurro che sembra conoscere {hero}.",
+   "es": "Un susurro que parece conocer a {hero}.",
+   "ja": "{hero}を知っているかのような囁き。"
+  },
+  "look": {
+   "skin": "#cfd8ff",
+   "hair": "#e0e8ff",
+   "hairStyle": "long",
+   "eyes": "#b6fff2",
+   "outfit": "#9fb4ff",
+   "outfit2": "#6f7fbf",
+   "accent": "#b6fff2",
+   "build": "slim",
+   "extra": [
+    "mask"
+   ]
+  },
+  "personality": {
+   "pt": "Distante",
+   "en": "Distant",
+   "it": "Distante",
+   "es": "Distante",
+   "ja": "遠い"
+  }
+ }
+}

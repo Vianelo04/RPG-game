@@ -1,0 +1,200 @@
+{
+ "move": {
+  "id": "move",
+  "portrait": "edda",
+  "order": 1,
+  "story": false
+ },
+ "talk": {
+  "id": "talk",
+  "portrait": "edda",
+  "order": 2,
+  "story": false
+ },
+ "run": {
+  "id": "run",
+  "portrait": "edda",
+  "order": 3,
+  "story": false
+ },
+ "chest": {
+  "id": "chest",
+  "portrait": "edda",
+  "order": 4,
+  "story": false
+ },
+ "sign": {
+  "id": "sign",
+  "portrait": "edda",
+  "order": 5,
+  "story": false
+ },
+ "encounter": {
+  "id": "encounter",
+  "portrait": "oswin",
+  "order": 6,
+  "story": false
+ },
+ "battle": {
+  "id": "battle",
+  "portrait": "oswin",
+  "order": 7,
+  "story": true
+ },
+ "battle_attack": {
+  "id": "battle_attack",
+  "portrait": "oswin",
+  "order": 8,
+  "story": false
+ },
+ "battle_skill": {
+  "id": "battle_skill",
+  "portrait": "oswin",
+  "order": 9,
+  "story": false
+ },
+ "battle_item": {
+  "id": "battle_item",
+  "portrait": "edda",
+  "order": 10,
+  "story": false
+ },
+ "battle_guard": {
+  "id": "battle_guard",
+  "portrait": "oswin",
+  "order": 11,
+  "story": false
+ },
+ "battle_flee": {
+  "id": "battle_flee",
+  "portrait": "oswin",
+  "order": 12,
+  "story": false
+ },
+ "battle_swap": {
+  "id": "battle_swap",
+  "portrait": "brann",
+  "order": 13,
+  "story": false
+ },
+ "victory": {
+  "id": "victory",
+  "portrait": "oswin",
+  "order": 14,
+  "story": false
+ },
+ "levelup": {
+  "id": "levelup",
+  "portrait": "edda",
+  "order": 15,
+  "story": false
+ },
+ "menu": {
+  "id": "menu",
+  "portrait": "edda",
+  "order": 16,
+  "story": false
+ },
+ "menu_items": {
+  "id": "menu_items",
+  "portrait": "edda",
+  "order": 17,
+  "story": false
+ },
+ "menu_equip": {
+  "id": "menu_equip",
+  "portrait": "oswin",
+  "order": 18,
+  "story": false
+ },
+ "menu_skills": {
+  "id": "menu_skills",
+  "portrait": "oswin",
+  "order": 19,
+  "story": false
+ },
+ "menu_status": {
+  "id": "menu_status",
+  "portrait": "edda",
+  "order": 20,
+  "story": false
+ },
+ "menu_quests": {
+  "id": "menu_quests",
+  "portrait": "edda",
+  "order": 21,
+  "story": false
+ },
+ "menu_party": {
+  "id": "menu_party",
+  "portrait": "brann",
+  "order": 22,
+  "story": false
+ },
+ "menu_journal": {
+  "id": "menu_journal",
+  "portrait": "lyra",
+  "order": 23,
+  "story": false
+ },
+ "menu_settings": {
+  "id": "menu_settings",
+  "portrait": "edda",
+  "order": 24,
+  "story": false
+ },
+ "menu_save": {
+  "id": "menu_save",
+  "portrait": "edda",
+  "order": 25,
+  "story": false
+ },
+ "shop": {
+  "id": "shop",
+  "portrait": "ivone",
+  "order": 26,
+  "story": false
+ },
+ "shop_sell": {
+  "id": "shop_sell",
+  "portrait": "ivone",
+  "order": 27,
+  "story": false
+ },
+ "fasttravel": {
+  "id": "fasttravel",
+  "portrait": "ilsa",
+  "order": 28,
+  "story": false
+ },
+ "waystone": {
+  "id": "waystone",
+  "portrait": "ilsa",
+  "order": 29,
+  "story": false
+ },
+ "speed": {
+  "id": "speed",
+  "portrait": "edda",
+  "order": 30,
+  "story": false
+ },
+ "party_join": {
+  "id": "party_join",
+  "portrait": "brann",
+  "order": 31,
+  "story": false
+ },
+ "quest_new": {
+  "id": "quest_new",
+  "portrait": "edda",
+  "order": 32,
+  "story": false
+ },
+ "side_quest": {
+  "id": "side_quest",
+  "portrait": "tito",
+  "order": 33,
+  "story": false
+ }
+}

@@ -1,0 +1,3648 @@
+{
+ "pocao_menor": {
+  "id": "pocao_menor",
+  "kind": "consumable",
+  "tier": "common",
+  "price": 20,
+  "icon": "potion",
+  "use": "both",
+  "target": "ally",
+  "effect": {
+   "heal": 60
+  },
+  "name": {
+   "pt": "Poção Menor",
+   "en": "Minor Potion",
+   "it": "Pozione Minore",
+   "es": "Poción Menor",
+   "ja": "ミニポーション"
+  },
+  "desc": {
+   "pt": "Restaura 60 de vida.",
+   "en": "Restores 60 HP.",
+   "it": "Ripristina 60 PV.",
+   "es": "Restaura 60 de vida.",
+   "ja": "HPを60回復する。"
+  },
+  "sell": 10
+ },
+ "pocao": {
+  "id": "pocao",
+  "kind": "consumable",
+  "tier": "common",
+  "price": 60,
+  "icon": "potion",
+  "use": "both",
+  "target": "ally",
+  "effect": {
+   "heal": 180
+  },
+  "name": {
+   "pt": "Poção",
+   "en": "Potion",
+   "it": "Pozione",
+   "es": "Poción",
+   "ja": "ポーション"
+  },
+  "desc": {
+   "pt": "Restaura 180 de vida.",
+   "en": "Restores 180 HP.",
+   "it": "Ripristina 180 PV.",
+   "es": "Restaura 180 de vida.",
+   "ja": "HPを180回復する。"
+  },
+  "sell": 30
+ },
+ "pocao_maior": {
+  "id": "pocao_maior",
+  "kind": "consumable",
+  "tier": "rare",
+  "price": 150,
+  "icon": "potion",
+  "use": "both",
+  "target": "ally",
+  "effect": {
+   "heal": 450
+  },
+  "name": {
+   "pt": "Poção Maior",
+   "en": "Greater Potion",
+   "it": "Pozione Maggiore",
+   "es": "Poción Mayor",
+   "ja": "ハイポーション"
+  },
+  "desc": {
+   "pt": "Restaura 450 de vida.",
+   "en": "Restores 450 HP.",
+   "it": "Ripristina 450 PV.",
+   "es": "Restaura 450 de vida.",
+   "ja": "HPを450回復する。"
+  },
+  "sell": 75
+ },
+ "pocao_suprema": {
+  "id": "pocao_suprema",
+  "kind": "consumable",
+  "tier": "superrare",
+  "price": 420,
+  "icon": "potion",
+  "use": "both",
+  "target": "ally",
+  "effect": {
+   "healPct": 1
+  },
+  "name": {
+   "pt": "Poção Suprema",
+   "en": "Supreme Potion",
+   "it": "Pozione Suprema",
+   "es": "Poción Suprema",
+   "ja": "フルポーション"
+  },
+  "desc": {
+   "pt": "Restaura toda a vida de um aliado.",
+   "en": "Fully restores one ally's HP.",
+   "it": "Ripristina tutti i PV di un alleato.",
+   "es": "Restaura toda la vida de un aliado.",
+   "ja": "味方1人のHPを全回復する。"
+  },
+  "sell": 210
+ },
+ "eter_menor": {
+  "id": "eter_menor",
+  "kind": "consumable",
+  "tier": "common",
+  "price": 40,
+  "icon": "ether",
+  "use": "both",
+  "target": "ally",
+  "effect": {
+   "mp": 30
+  },
+  "name": {
+   "pt": "Éter Menor",
+   "en": "Minor Ether",
+   "it": "Etere Minore",
+   "es": "Éter Menor",
+   "ja": "ミニエーテル"
+  },
+  "desc": {
+   "pt": "Restaura 30 de mana.",
+   "en": "Restores 30 MP.",
+   "it": "Ripristina 30 PM.",
+   "es": "Restaura 30 de maná.",
+   "ja": "MPを30回復する。"
+  },
+  "sell": 20
+ },
+ "eter": {
+  "id": "eter",
+  "kind": "consumable",
+  "tier": "rare",
+  "price": 120,
+  "icon": "ether",
+  "use": "both",
+  "target": "ally",
+  "effect": {
+   "mp": 90
+  },
+  "name": {
+   "pt": "Éter",
+   "en": "Ether",
+   "it": "Etere",
+   "es": "Éter",
+   "ja": "エーテル"
+  },
+  "desc": {
+   "pt": "Restaura 90 de mana.",
+   "en": "Restores 90 MP.",
+   "it": "Ripristina 90 PM.",
+   "es": "Restaura 90 de maná.",
+   "ja": "MPを90回復する。"
+  },
+  "sell": 60
+ },
+ "eter_supremo": {
+  "id": "eter_supremo",
+  "kind": "consumable",
+  "tier": "superrare",
+  "price": 380,
+  "icon": "ether",
+  "use": "both",
+  "target": "ally",
+  "effect": {
+   "mpPct": 1
+  },
+  "name": {
+   "pt": "Éter Supremo",
+   "en": "Supreme Ether",
+   "it": "Etere Supremo",
+   "es": "Éter Supremo",
+   "ja": "フルエーテル"
+  },
+  "desc": {
+   "pt": "Restaura toda a mana de um aliado.",
+   "en": "Fully restores one ally's MP.",
+   "it": "Ripristina tutti i PM di un alleato.",
+   "es": "Restaura todo el maná de un aliado.",
+   "ja": "味方1人のMPを全回復する。"
+  },
+  "sell": 190
+ },
+ "tonico": {
+  "id": "tonico",
+  "kind": "consumable",
+  "tier": "common",
+  "price": 35,
+  "icon": "tonic",
+  "use": "both",
+  "target": "ally",
+  "effect": {
+   "sp": 30
+  },
+  "name": {
+   "pt": "Tônico",
+   "en": "Tonic",
+   "it": "Tonico",
+   "es": "Tónico",
+   "ja": "トニック"
+  },
+  "desc": {
+   "pt": "Restaura 30 de vigor.",
+   "en": "Restores 30 SP.",
+   "it": "Ripristina 30 PV di vigore.",
+   "es": "Restaura 30 de vigor.",
+   "ja": "気力を30回復する。"
+  },
+  "sell": 17
+ },
+ "tonico_forte": {
+  "id": "tonico_forte",
+  "kind": "consumable",
+  "tier": "rare",
+  "price": 110,
+  "icon": "tonic",
+  "use": "both",
+  "target": "ally",
+  "effect": {
+   "sp": 90
+  },
+  "name": {
+   "pt": "Tônico Forte",
+   "en": "Strong Tonic",
+   "it": "Tonico Forte",
+   "es": "Tónico Fuerte",
+   "ja": "ハイトニック"
+  },
+  "desc": {
+   "pt": "Restaura 90 de vigor.",
+   "en": "Restores 90 SP.",
+   "it": "Ripristina 90 di vigore.",
+   "es": "Restaura 90 de vigor.",
+   "ja": "気力を90回復する。"
+  },
+  "sell": 55
+ },
+ "elixir": {
+  "id": "elixir",
+  "kind": "consumable",
+  "tier": "legendary",
+  "price": 1500,
+  "icon": "elixir",
+  "use": "both",
+  "target": "ally",
+  "effect": {
+   "healPct": 1,
+   "mpPct": 1,
+   "spPct": 1,
+   "cleanse": true
+  },
+  "name": {
+   "pt": "Elixir",
+   "en": "Elixir",
+   "it": "Elisir",
+   "es": "Elixir",
+   "ja": "エリクサー"
+  },
+  "desc": {
+   "pt": "Restaura vida, mana e vigor por completo e remove males.",
+   "en": "Fully restores HP, MP and SP and removes ailments.",
+   "it": "Ripristina completamente PV, PM e vigore e rimuove i malus.",
+   "es": "Restaura por completo vida, maná y vigor y elimina males.",
+   "ja": "HP・MP・気力を全回復し、状態異常を治す。"
+  },
+  "sell": 750
+ },
+ "megalixir": {
+  "id": "megalixir",
+  "kind": "consumable",
+  "tier": "divine",
+  "price": 4500,
+  "icon": "elixir",
+  "use": "both",
+  "target": "allAllies",
+  "effect": {
+   "healPct": 1,
+   "mpPct": 1,
+   "spPct": 1,
+   "cleanse": true
+  },
+  "name": {
+   "pt": "Megalixir",
+   "en": "Megalixir",
+   "it": "Megaelisir",
+   "es": "Megaelixir",
+   "ja": "ラストエリクサー"
+  },
+  "desc": {
+   "pt": "Restaura tudo de todo o grupo. Uma relíquia rara.",
+   "en": "Fully restores the whole party. A rare relic.",
+   "it": "Ripristina tutto all'intero gruppo. Una reliquia rara.",
+   "es": "Restaura todo a todo el grupo. Una reliquia rara.",
+   "ja": "仲間全員を全回復する。希少な秘宝。"
+  },
+  "sell": 2250
+ },
+ "pena_fenix": {
+  "id": "pena_fenix",
+  "kind": "consumable",
+  "tier": "rare",
+  "price": 220,
+  "icon": "feather",
+  "use": "both",
+  "target": "ally",
+  "effect": {
+   "revive": 0.4
+  },
+  "name": {
+   "pt": "Pena de Fênix",
+   "en": "Phoenix Feather",
+   "it": "Piuma di Fenice",
+   "es": "Pluma de Fénix",
+   "ja": "フェニックスの羽"
+  },
+  "desc": {
+   "pt": "Revive um aliado caído com 40% da vida.",
+   "en": "Revives a fallen ally with 40% HP.",
+   "it": "Rianima un alleato caduto con il 40% dei PV.",
+   "es": "Revive a un aliado caído con el 40% de vida.",
+   "ja": "倒れた味方をHP40%で復活させる。"
+  },
+  "sell": 110
+ },
+ "lagrima_aurora": {
+  "id": "lagrima_aurora",
+  "kind": "consumable",
+  "tier": "legendary",
+  "price": 1800,
+  "icon": "gem",
+  "use": "both",
+  "target": "allAllies",
+  "effect": {
+   "revive": 1,
+   "healPct": 0.5
+  },
+  "name": {
+   "pt": "Lágrima da Aurora",
+   "en": "Aurora Tear",
+   "it": "Lacrima dell'Aurora",
+   "es": "Lágrima de la Aurora",
+   "ja": "オーロラの涙"
+  },
+  "desc": {
+   "pt": "Revive todos os aliados com vida cheia e cura os demais pela metade.",
+   "en": "Revives all allies at full HP and heals the rest by half.",
+   "it": "Rianima tutti gli alleati a PV pieni e cura gli altri della metà.",
+   "es": "Revive a todos los aliados con vida completa y cura a los demás a la mitad.",
+   "ja": "倒れた仲間全員をHP全快で復活させ、他の仲間を半分回復する。"
+  },
+  "sell": 900
+ },
+ "erva_regenerante": {
+  "id": "erva_regenerante",
+  "kind": "consumable",
+  "tier": "common",
+  "price": 45,
+  "icon": "tonic",
+  "use": "both",
+  "target": "ally",
+  "effect": {
+   "regen": {
+    "hp": 30,
+    "turns": 4
+   }
+  },
+  "name": {
+   "pt": "Erva Regenerante",
+   "en": "Mending Herb",
+   "it": "Erba Rigenerante",
+   "es": "Hierba Regeneradora",
+   "ja": "再生の薬草"
+  },
+  "desc": {
+   "pt": "Recupera 30 de vida por turno durante 4 turnos.",
+   "en": "Recovers 30 HP per turn for 4 turns.",
+   "it": "Recupera 30 PV per turno per 4 turni.",
+   "es": "Recupera 30 de vida por turno durante 4 turnos.",
+   "ja": "4ターンの間、毎ターンHPを30回復する。"
+  },
+  "sell": 22
+ },
+ "incenso_mana": {
+  "id": "incenso_mana",
+  "kind": "consumable",
+  "tier": "rare",
+  "price": 95,
+  "icon": "ether",
+  "use": "both",
+  "target": "ally",
+  "effect": {
+   "regen": {
+    "mp": 12,
+    "turns": 4
+   }
+  },
+  "name": {
+   "pt": "Incenso de Mana",
+   "en": "Mana Incense",
+   "it": "Incenso di Mana",
+   "es": "Incienso de Maná",
+   "ja": "魔力の香"
+  },
+  "desc": {
+   "pt": "Recupera 12 de mana por turno durante 4 turnos.",
+   "en": "Recovers 12 MP per turn for 4 turns.",
+   "it": "Recupera 12 PM per turno per 4 turni.",
+   "es": "Recupera 12 de maná por turno durante 4 turnos.",
+   "ja": "4ターンの間、毎ターンMPを12回復する。"
+  },
+  "sell": 47
+ },
+ "cha_vigor": {
+  "id": "cha_vigor",
+  "kind": "consumable",
+  "tier": "common",
+  "price": 50,
+  "icon": "tonic",
+  "use": "both",
+  "target": "ally",
+  "effect": {
+   "regen": {
+    "sp": 10,
+    "turns": 4
+   }
+  },
+  "name": {
+   "pt": "Chá de Vigor",
+   "en": "Vigor Tea",
+   "it": "Tè del Vigore",
+   "es": "Té de Vigor",
+   "ja": "活力茶"
+  },
+  "desc": {
+   "pt": "Recupera 10 de vigor por turno durante 4 turnos.",
+   "en": "Recovers 10 SP per turn for 4 turns.",
+   "it": "Recupera 10 di vigore per turno per 4 turni.",
+   "es": "Recupera 10 de vigor por turno durante 4 turnos.",
+   "ja": "4ターンの間、毎ターン気力を10回復する。"
+  },
+  "sell": 25
+ },
+ "orvalho_santo": {
+  "id": "orvalho_santo",
+  "kind": "consumable",
+  "tier": "superrare",
+  "price": 320,
+  "icon": "potion",
+  "use": "battle",
+  "target": "allAllies",
+  "effect": {
+   "regen": {
+    "hp": 40,
+    "mp": 6,
+    "turns": 4
+   }
+  },
+  "name": {
+   "pt": "Orvalho Santo",
+   "en": "Holy Dew",
+   "it": "Rugiada Santa",
+   "es": "Rocío Santo",
+   "ja": "聖なる露"
+  },
+  "desc": {
+   "pt": "Todo o grupo recupera vida e mana a cada turno por 4 turnos.",
+   "en": "The whole party recovers HP and MP each turn for 4 turns.",
+   "it": "Tutto il gruppo recupera PV e PM ogni turno per 4 turni.",
+   "es": "Todo el grupo recupera vida y maná cada turno durante 4 turnos.",
+   "ja": "4ターンの間、仲間全員のHPとMPを毎ターン回復する。"
+  },
+  "sell": 160
+ },
+ "panaceia": {
+  "id": "panaceia",
+  "kind": "consumable",
+  "tier": "common",
+  "price": 30,
+  "icon": "potion",
+  "use": "both",
+  "target": "ally",
+  "effect": {
+   "cleanse": true
+  },
+  "name": {
+   "pt": "Panaceia",
+   "en": "Panacea",
+   "it": "Panacea",
+   "es": "Panacea",
+   "ja": "万能薬"
+  },
+  "desc": {
+   "pt": "Remove venenos, atordoamentos e enfraquecimentos.",
+   "en": "Removes poison, stun and debuffs.",
+   "it": "Rimuove veleno, stordimento e indebolimenti.",
+   "es": "Elimina veneno, aturdimiento y debilitaciones.",
+   "ja": "毒・気絶・弱体化を治す。"
+  },
+  "sell": 15
+ },
+ "extrato_forca": {
+  "id": "extrato_forca",
+  "kind": "consumable",
+  "tier": "rare",
+  "price": 90,
+  "icon": "tonic",
+  "use": "battle",
+  "target": "ally",
+  "effect": {
+   "buff": [
+    {
+     "stat": "atk",
+     "pct": 25,
+     "turns": 4
+    }
+   ]
+  },
+  "name": {
+   "pt": "Extrato de Força",
+   "en": "Strength Extract",
+   "it": "Estratto di Forza",
+   "es": "Extracto de Fuerza",
+   "ja": "力のエキス"
+  },
+  "desc": {
+   "pt": "Aumenta o ataque de um aliado em 25% por 4 turnos.",
+   "en": "Raises one ally's attack by 25% for 4 turns.",
+   "it": "Aumenta l'attacco di un alleato del 25% per 4 turni.",
+   "es": "Aumenta el ataque de un aliado un 25% durante 4 turnos.",
+   "ja": "4ターンの間、味方1人の攻撃力を25%上げる。"
+  },
+  "sell": 45
+ },
+ "extrato_arcano": {
+  "id": "extrato_arcano",
+  "kind": "consumable",
+  "tier": "rare",
+  "price": 90,
+  "icon": "ether",
+  "use": "battle",
+  "target": "ally",
+  "effect": {
+   "buff": [
+    {
+     "stat": "mag",
+     "pct": 25,
+     "turns": 4
+    }
+   ]
+  },
+  "name": {
+   "pt": "Extrato Arcano",
+   "en": "Arcane Extract",
+   "it": "Estratto Arcano",
+   "es": "Extracto Arcano",
+   "ja": "魔力のエキス"
+  },
+  "desc": {
+   "pt": "Aumenta o ataque mágico de um aliado em 25% por 4 turnos.",
+   "en": "Raises one ally's magic by 25% for 4 turns.",
+   "it": "Aumenta la magia di un alleato del 25% per 4 turni.",
+   "es": "Aumenta la magia de un aliado un 25% durante 4 turnos.",
+   "ja": "4ターンの間、味方1人の魔力を25%上げる。"
+  },
+  "sell": 45
+ },
+ "extrato_ferro": {
+  "id": "extrato_ferro",
+  "kind": "consumable",
+  "tier": "rare",
+  "price": 90,
+  "icon": "tonic",
+  "use": "battle",
+  "target": "ally",
+  "effect": {
+   "buff": [
+    {
+     "stat": "def",
+     "pct": 30,
+     "turns": 4
+    },
+    {
+     "stat": "res",
+     "pct": 15,
+     "turns": 4
+    }
+   ]
+  },
+  "name": {
+   "pt": "Extrato de Ferro",
+   "en": "Iron Extract",
+   "it": "Estratto di Ferro",
+   "es": "Extracto de Hierro",
+   "ja": "鉄のエキス"
+  },
+  "desc": {
+   "pt": "Aumenta a defesa em 30% e a resistência em 15% de um aliado.",
+   "en": "Raises one ally's defense by 30% and resistance by 15%.",
+   "it": "Aumenta la difesa del 30% e la resistenza del 15% di un alleato.",
+   "es": "Aumenta la defensa un 30% y la resistencia un 15% de un aliado.",
+   "ja": "味方1人の防御を30%、魔防を15%上げる。"
+  },
+  "sell": 45
+ },
+ "extrato_vento": {
+  "id": "extrato_vento",
+  "kind": "consumable",
+  "tier": "rare",
+  "price": 90,
+  "icon": "tonic",
+  "use": "battle",
+  "target": "ally",
+  "effect": {
+   "buff": [
+    {
+     "stat": "spd",
+     "pct": 30,
+     "turns": 4
+    }
+   ]
+  },
+  "name": {
+   "pt": "Extrato de Vento",
+   "en": "Wind Extract",
+   "it": "Estratto di Vento",
+   "es": "Extracto de Viento",
+   "ja": "風のエキス"
+  },
+  "desc": {
+   "pt": "Aumenta a velocidade de um aliado em 30% por 4 turnos.",
+   "en": "Raises one ally's speed by 30% for 4 turns.",
+   "it": "Aumenta la velocità di un alleato del 30% per 4 turni.",
+   "es": "Aumenta la velocidad de un aliado un 30% durante 4 turnos.",
+   "ja": "4ターンの間、味方1人の素早さを30%上げる。"
+  },
+  "sell": 45
+ },
+ "estandarte_guerra": {
+  "id": "estandarte_guerra",
+  "kind": "consumable",
+  "tier": "superrare",
+  "price": 280,
+  "icon": "scroll",
+  "use": "battle",
+  "target": "allAllies",
+  "effect": {
+   "buff": [
+    {
+     "stat": "atk",
+     "pct": 20,
+     "turns": 3
+    },
+    {
+     "stat": "mag",
+     "pct": 20,
+     "turns": 3
+    }
+   ]
+  },
+  "name": {
+   "pt": "Estandarte de Guerra",
+   "en": "War Banner",
+   "it": "Stendardo di Guerra",
+   "es": "Estandarte de Guerra",
+   "ja": "戦旗"
+  },
+  "desc": {
+   "pt": "Todo o grupo ganha 20% de ataque e magia por 3 turnos.",
+   "en": "The whole party gains 20% attack and magic for 3 turns.",
+   "it": "Tutto il gruppo ottiene +20% di attacco e magia per 3 turni.",
+   "es": "Todo el grupo gana un 20% de ataque y magia durante 3 turnos.",
+   "ja": "3ターンの間、仲間全員の攻撃力と魔力を20%上げる。"
+  },
+  "sell": 140
+ },
+ "pergaminho_egide": {
+  "id": "pergaminho_egide",
+  "kind": "consumable",
+  "tier": "superrare",
+  "price": 260,
+  "icon": "scroll",
+  "use": "battle",
+  "target": "allAllies",
+  "effect": {
+   "buff": [
+    {
+     "stat": "def",
+     "pct": 25,
+     "turns": 3
+    },
+    {
+     "stat": "res",
+     "pct": 25,
+     "turns": 3
+    }
+   ]
+  },
+  "name": {
+   "pt": "Pergaminho da Égide",
+   "en": "Aegis Scroll",
+   "it": "Pergamena dell'Egida",
+   "es": "Pergamino de la Égida",
+   "ja": "イージスの巻物"
+  },
+  "desc": {
+   "pt": "Todo o grupo ganha 25% de defesa e resistência por 3 turnos.",
+   "en": "The whole party gains 25% defense and resistance for 3 turns.",
+   "it": "Tutto il gruppo ottiene +25% di difesa e resistenza per 3 turni.",
+   "es": "Todo el grupo gana un 25% de defensa y resistencia durante 3 turnos.",
+   "ja": "3ターンの間、仲間全員の防御と魔防を25%上げる。"
+  },
+  "sell": 130
+ },
+ "pergaminho_vendaval": {
+  "id": "pergaminho_vendaval",
+  "kind": "consumable",
+  "tier": "rare",
+  "price": 200,
+  "icon": "scroll",
+  "use": "battle",
+  "target": "allAllies",
+  "effect": {
+   "buff": [
+    {
+     "stat": "spd",
+     "pct": 20,
+     "turns": 3
+    }
+   ]
+  },
+  "name": {
+   "pt": "Pergaminho do Vendaval",
+   "en": "Gale Scroll",
+   "it": "Pergamena della Burrasca",
+   "es": "Pergamino del Vendaval",
+   "ja": "疾風の巻物"
+  },
+  "desc": {
+   "pt": "Todo o grupo ganha 20% de velocidade por 3 turnos.",
+   "en": "The whole party gains 20% speed for 3 turns.",
+   "it": "Tutto il gruppo ottiene +20% di velocità per 3 turni.",
+   "es": "Todo el grupo gana un 20% de velocidad durante 3 turnos.",
+   "ja": "3ターンの間、仲間全員の素早さを20%上げる。"
+  },
+  "sell": 100
+ },
+ "po_fraqueza": {
+  "id": "po_fraqueza",
+  "kind": "consumable",
+  "tier": "common",
+  "price": 70,
+  "icon": "bomb",
+  "use": "battle",
+  "target": "enemy",
+  "effect": {
+   "debuff": [
+    {
+     "stat": "atk",
+     "pct": 25,
+     "turns": 3
+    }
+   ]
+  },
+  "name": {
+   "pt": "Pó da Fraqueza",
+   "en": "Weakness Powder",
+   "it": "Polvere della Debolezza",
+   "es": "Polvo de Debilidad",
+   "ja": "脱力の粉"
+  },
+  "desc": {
+   "pt": "Reduz o ataque de um inimigo em 25% por 3 turnos.",
+   "en": "Lowers one enemy's attack by 25% for 3 turns.",
+   "it": "Riduce l'attacco di un nemico del 25% per 3 turni.",
+   "es": "Reduce el ataque de un enemigo un 25% durante 3 turnos.",
+   "ja": "3ターンの間、敵1体の攻撃力を25%下げる。"
+  },
+  "sell": 35
+ },
+ "acido_corrosivo": {
+  "id": "acido_corrosivo",
+  "kind": "consumable",
+  "tier": "rare",
+  "price": 110,
+  "icon": "bomb",
+  "use": "battle",
+  "target": "enemy",
+  "effect": {
+   "debuff": [
+    {
+     "stat": "def",
+     "pct": 30,
+     "turns": 3
+    }
+   ]
+  },
+  "name": {
+   "pt": "Ácido Corrosivo",
+   "en": "Corrosive Acid",
+   "it": "Acido Corrosivo",
+   "es": "Ácido Corrosivo",
+   "ja": "腐食の酸"
+  },
+  "desc": {
+   "pt": "Reduz a defesa de um inimigo em 30% por 3 turnos.",
+   "en": "Lowers one enemy's defense by 30% for 3 turns.",
+   "it": "Riduce la difesa di un nemico del 30% per 3 turni.",
+   "es": "Reduce la defensa de un enemigo un 30% durante 3 turnos.",
+   "ja": "3ターンの間、敵1体の防御を30%下げる。"
+  },
+  "sell": 55
+ },
+ "po_ruina": {
+  "id": "po_ruina",
+  "kind": "consumable",
+  "tier": "superrare",
+  "price": 240,
+  "icon": "bomb",
+  "use": "battle",
+  "target": "allEnemies",
+  "effect": {
+   "debuff": [
+    {
+     "stat": "def",
+     "pct": 20,
+     "turns": 3
+    },
+    {
+     "stat": "res",
+     "pct": 20,
+     "turns": 3
+    }
+   ]
+  },
+  "name": {
+   "pt": "Pó da Ruína",
+   "en": "Ruin Dust",
+   "it": "Polvere della Rovina",
+   "es": "Polvo de Ruina",
+   "ja": "破滅の粉"
+  },
+  "desc": {
+   "pt": "Reduz defesa e resistência de todos os inimigos em 20%.",
+   "en": "Lowers all enemies' defense and resistance by 20%.",
+   "it": "Riduce difesa e resistenza di tutti i nemici del 20%.",
+   "es": "Reduce la defensa y resistencia de todos los enemigos un 20%.",
+   "ja": "敵全体の防御と魔防を20%下げる。"
+  },
+  "sell": 120
+ },
+ "nevoa_lenta": {
+  "id": "nevoa_lenta",
+  "kind": "consumable",
+  "tier": "rare",
+  "price": 150,
+  "icon": "bomb",
+  "use": "battle",
+  "target": "allEnemies",
+  "effect": {
+   "debuff": [
+    {
+     "stat": "spd",
+     "pct": 25,
+     "turns": 3
+    }
+   ]
+  },
+  "name": {
+   "pt": "Névoa Lenta",
+   "en": "Sluggish Mist",
+   "it": "Nebbia Lenta",
+   "es": "Niebla Lenta",
+   "ja": "鈍足の霧"
+  },
+  "desc": {
+   "pt": "Reduz a velocidade de todos os inimigos em 25%.",
+   "en": "Lowers all enemies' speed by 25%.",
+   "it": "Riduce la velocità di tutti i nemici del 25%.",
+   "es": "Reduce la velocidad de todos los enemigos un 25%.",
+   "ja": "敵全体の素早さを25%下げる。"
+  },
+  "sell": 75
+ },
+ "bomba_fogo": {
+  "id": "bomba_fogo",
+  "kind": "consumable",
+  "tier": "common",
+  "price": 80,
+  "icon": "bomb",
+  "use": "battle",
+  "target": "enemy",
+  "effect": {
+   "damage": {
+    "power": 90,
+    "type": "magical",
+    "element": "fire"
+   }
+  },
+  "name": {
+   "pt": "Bomba de Fogo",
+   "en": "Fire Bomb",
+   "it": "Bomba di Fuoco",
+   "es": "Bomba de Fuego",
+   "ja": "ファイアボム"
+  },
+  "desc": {
+   "pt": "Explode em chamas contra um inimigo.",
+   "en": "Bursts into flames against one enemy.",
+   "it": "Esplode in fiamme contro un nemico.",
+   "es": "Estalla en llamas contra un enemigo.",
+   "ja": "敵1体を炎で包む爆弾。"
+  },
+  "sell": 40
+ },
+ "bomba_gelo": {
+  "id": "bomba_gelo",
+  "kind": "consumable",
+  "tier": "rare",
+  "price": 160,
+  "icon": "bomb",
+  "use": "battle",
+  "target": "allEnemies",
+  "effect": {
+   "damage": {
+    "power": 80,
+    "type": "magical",
+    "element": "ice"
+   }
+  },
+  "name": {
+   "pt": "Bomba de Gelo",
+   "en": "Frost Bomb",
+   "it": "Bomba di Ghiaccio",
+   "es": "Bomba de Hielo",
+   "ja": "フロストボム"
+  },
+  "desc": {
+   "pt": "Congela todos os inimigos com estilhaços gélidos.",
+   "en": "Pelts all enemies with freezing shards.",
+   "it": "Colpisce tutti i nemici con schegge gelide.",
+   "es": "Golpea a todos los enemigos con esquirlas heladas.",
+   "ja": "敵全体に凍てつく破片を浴びせる。"
+  },
+  "sell": 80
+ },
+ "bomba_trovao": {
+  "id": "bomba_trovao",
+  "kind": "consumable",
+  "tier": "superrare",
+  "price": 360,
+  "icon": "bomb",
+  "use": "battle",
+  "target": "allEnemies",
+  "effect": {
+   "damage": {
+    "power": 180,
+    "type": "magical",
+    "element": "thunder"
+   }
+  },
+  "name": {
+   "pt": "Bomba Trovão",
+   "en": "Thunder Bomb",
+   "it": "Bomba Tuono",
+   "es": "Bomba Trueno",
+   "ja": "サンダーボム"
+  },
+  "desc": {
+   "pt": "Descarga elétrica violenta em todos os inimigos.",
+   "en": "A violent electric blast on all enemies.",
+   "it": "Una violenta scarica elettrica su tutti i nemici.",
+   "es": "Una violenta descarga eléctrica sobre todos los enemigos.",
+   "ja": "敵全体に激しい電撃を放つ。"
+  },
+  "sell": 180
+ },
+ "granada_sagrada": {
+  "id": "granada_sagrada",
+  "kind": "consumable",
+  "tier": "legendary",
+  "price": 900,
+  "icon": "bomb",
+  "use": "battle",
+  "target": "allEnemies",
+  "effect": {
+   "damage": {
+    "power": 420,
+    "type": "magical",
+    "element": "holy"
+   }
+  },
+  "name": {
+   "pt": "Granada Sagrada",
+   "en": "Holy Grenade",
+   "it": "Granata Sacra",
+   "es": "Granada Sagrada",
+   "ja": "聖なる手榴弾"
+  },
+  "desc": {
+   "pt": "Luz pura que fere todos os inimigos, devastadora contra as Cinzas.",
+   "en": "Pure light that strikes all enemies, devastating against the Ash.",
+   "it": "Luce pura che colpisce tutti i nemici, devastante contro la Cenere.",
+   "es": "Luz pura que hiere a todos los enemigos, devastadora contra la Ceniza.",
+   "ja": "敵全体を撃つ純粋な光。灰の魔物に絶大な効果。"
+  },
+  "sell": 450
+ },
+ "moeda_sorte": {
+  "id": "moeda_sorte",
+  "kind": "consumable",
+  "tier": "rare",
+  "price": 150,
+  "icon": "coin",
+  "use": "battle",
+  "target": "self",
+  "effect": {
+   "bonus": {
+    "gold": 0.5
+   }
+  },
+  "name": {
+   "pt": "Moeda da Sorte",
+   "en": "Lucky Coin",
+   "it": "Moneta Fortunata",
+   "es": "Moneda de la Suerte",
+   "ja": "幸運のコイン"
+  },
+  "desc": {
+   "pt": "Usada em batalha: +50% de ouro ao vencer.",
+   "en": "Use in battle: +50% gold on victory.",
+   "it": "Da usare in battaglia: +50% di oro alla vittoria.",
+   "es": "Úsala en combate: +50% de oro al ganar.",
+   "ja": "戦闘中に使用：勝利時の獲得ゴールド+50%。"
+  },
+  "sell": 75
+ },
+ "bolsa_mercador": {
+  "id": "bolsa_mercador",
+  "kind": "consumable",
+  "tier": "superrare",
+  "price": 420,
+  "icon": "coin",
+  "use": "battle",
+  "target": "self",
+  "effect": {
+   "bonus": {
+    "gold": 1
+   }
+  },
+  "name": {
+   "pt": "Bolsa do Mercador",
+   "en": "Merchant's Purse",
+   "it": "Borsa del Mercante",
+   "es": "Bolsa del Mercader",
+   "ja": "商人の財布"
+  },
+  "desc": {
+   "pt": "Usada em batalha: dobra o ouro ganho.",
+   "en": "Use in battle: doubles the gold earned.",
+   "it": "Da usare in battaglia: raddoppia l'oro ottenuto.",
+   "es": "Úsala en combate: duplica el oro obtenido.",
+   "ja": "戦闘中に使用：獲得ゴールドが2倍になる。"
+  },
+  "sell": 210
+ },
+ "tomo_sabedoria": {
+  "id": "tomo_sabedoria",
+  "kind": "consumable",
+  "tier": "rare",
+  "price": 180,
+  "icon": "tome",
+  "use": "battle",
+  "target": "self",
+  "effect": {
+   "bonus": {
+    "xp": 0.5
+   }
+  },
+  "name": {
+   "pt": "Tomo da Sabedoria",
+   "en": "Tome of Wisdom",
+   "it": "Tomo della Saggezza",
+   "es": "Tomo de la Sabiduría",
+   "ja": "知恵の書"
+  },
+  "desc": {
+   "pt": "Usado em batalha: +50% de experiência ao vencer.",
+   "en": "Use in battle: +50% experience on victory.",
+   "it": "Da usare in battaglia: +50% di esperienza alla vittoria.",
+   "es": "Úsalo en combate: +50% de experiencia al ganar.",
+   "ja": "戦闘中に使用：勝利時の経験値+50%。"
+  },
+  "sell": 90
+ },
+ "tomo_ancestral": {
+  "id": "tomo_ancestral",
+  "kind": "consumable",
+  "tier": "superrare",
+  "price": 480,
+  "icon": "tome",
+  "use": "battle",
+  "target": "self",
+  "effect": {
+   "bonus": {
+    "xp": 1
+   }
+  },
+  "name": {
+   "pt": "Tomo Ancestral",
+   "en": "Ancestral Tome",
+   "it": "Tomo Ancestrale",
+   "es": "Tomo Ancestral",
+   "ja": "古の書"
+  },
+  "desc": {
+   "pt": "Usado em batalha: dobra a experiência ganha.",
+   "en": "Use in battle: doubles the experience earned.",
+   "it": "Da usare in battaglia: raddoppia l'esperienza ottenuta.",
+   "es": "Úsalo en combate: duplica la experiencia obtenida.",
+   "ja": "戦闘中に使用：獲得経験値が2倍になる。"
+  },
+  "sell": 240
+ },
+ "gema_talento": {
+  "id": "gema_talento",
+  "kind": "consumable",
+  "tier": "superrare",
+  "price": 650,
+  "icon": "gem",
+  "use": "battle",
+  "target": "self",
+  "effect": {
+   "bonus": {
+    "skillPts": 1
+   }
+  },
+  "name": {
+   "pt": "Gema do Talento",
+   "en": "Talent Gem",
+   "it": "Gemma del Talento",
+   "es": "Gema del Talento",
+   "ja": "才能の宝石"
+  },
+  "desc": {
+   "pt": "Usada em batalha: o grupo ganha +1 ponto de habilidade ao vencer.",
+   "en": "Use in battle: the party gains +1 skill point on victory.",
+   "it": "Da usare in battaglia: il gruppo ottiene +1 punto abilità alla vittoria.",
+   "es": "Úsala en combate: el grupo gana +1 punto de habilidad al ganar.",
+   "ja": "戦闘中に使用：勝利時に仲間全員がスキルポイント+1。"
+  },
+  "sell": 325
+ },
+ "gema_potencial": {
+  "id": "gema_potencial",
+  "kind": "consumable",
+  "tier": "superrare",
+  "price": 550,
+  "icon": "gem",
+  "use": "battle",
+  "target": "self",
+  "effect": {
+   "bonus": {
+    "statPts": 2
+   }
+  },
+  "name": {
+   "pt": "Gema do Potencial",
+   "en": "Potential Gem",
+   "it": "Gemma del Potenziale",
+   "es": "Gema del Potencial",
+   "ja": "潜在の宝石"
+  },
+  "desc": {
+   "pt": "Usada em batalha: o grupo ganha +2 pontos de atributo ao vencer.",
+   "en": "Use in battle: the party gains +2 stat points on victory.",
+   "it": "Da usare in battaglia: il gruppo ottiene +2 punti attributo alla vittoria.",
+   "es": "Úsala en combate: el grupo gana +2 puntos de atributo al ganar.",
+   "ja": "戦闘中に使用：勝利時に仲間全員がステータスポイント+2。"
+  },
+  "sell": 275
+ },
+ "estrela_cadente": {
+  "id": "estrela_cadente",
+  "kind": "consumable",
+  "tier": "divine",
+  "price": 3000,
+  "icon": "gem",
+  "use": "battle",
+  "target": "self",
+  "effect": {
+   "bonus": {
+    "gold": 1,
+    "xp": 1,
+    "skillPts": 2,
+    "statPts": 4
+   }
+  },
+  "name": {
+   "pt": "Estrela Cadente",
+   "en": "Falling Star",
+   "it": "Stella Cadente",
+   "es": "Estrella Fugaz",
+   "ja": "流れ星のかけら"
+  },
+  "desc": {
+   "pt": "Usada em batalha: dobra ouro e experiência e concede pontos extras ao grupo.",
+   "en": "Use in battle: doubles gold and experience and grants extra points to the party.",
+   "it": "Da usare in battaglia: raddoppia oro ed esperienza e concede punti extra al gruppo.",
+   "es": "Úsala en combate: duplica oro y experiencia y otorga puntos extra al grupo.",
+   "ja": "戦闘中に使用：ゴールドと経験値が2倍になり、仲間に追加ポイントを与える。"
+  },
+  "sell": 1500
+ },
+ "tenda": {
+  "id": "tenda",
+  "kind": "consumable",
+  "tier": "common",
+  "price": 150,
+  "icon": "scroll",
+  "use": "field",
+  "target": "party",
+  "effect": {
+   "healPct": 1,
+   "mpPct": 1,
+   "spPct": 1,
+   "revive": 1,
+   "camp": true
+  },
+  "name": {
+   "pt": "Tenda",
+   "en": "Tent",
+   "it": "Tenda",
+   "es": "Tienda de Campaña",
+   "ja": "テント"
+  },
+  "desc": {
+   "pt": "Monte acampamento no mapa: o grupo recupera tudo e revive.",
+   "en": "Make camp on the map: the party fully recovers and revives.",
+   "it": "Accampati sulla mappa: il gruppo recupera tutto e si rianima.",
+   "es": "Acampa en el mapa: el grupo se recupera por completo y revive.",
+   "ja": "フィールドで野営する。仲間全員が全回復し、復活する。"
+  },
+  "sell": 75
+ },
+ "repelente": {
+  "id": "repelente",
+  "kind": "consumable",
+  "tier": "common",
+  "price": 60,
+  "icon": "tonic",
+  "use": "field",
+  "target": "party",
+  "effect": {
+   "repel": 120
+  },
+  "name": {
+   "pt": "Repelente",
+   "en": "Repellent",
+   "it": "Repellente",
+   "es": "Repelente",
+   "ja": "モンスター除け"
+  },
+  "desc": {
+   "pt": "Afasta monstros fracos por 120 passos.",
+   "en": "Keeps weak monsters away for 120 steps.",
+   "it": "Tiene lontani i mostri deboli per 120 passi.",
+   "es": "Aleja a los monstruos débiles durante 120 pasos.",
+   "ja": "120歩の間、弱い魔物を寄せつけない。"
+  },
+  "sell": 30
+ },
+ "repelente_forte": {
+  "id": "repelente_forte",
+  "kind": "consumable",
+  "tier": "rare",
+  "price": 140,
+  "icon": "tonic",
+  "use": "field",
+  "target": "party",
+  "effect": {
+   "repel": 300
+  },
+  "name": {
+   "pt": "Repelente Forte",
+   "en": "Strong Repellent",
+   "it": "Repellente Forte",
+   "es": "Repelente Fuerte",
+   "ja": "強力モンスター除け"
+  },
+  "desc": {
+   "pt": "Afasta monstros por 300 passos.",
+   "en": "Keeps monsters away for 300 steps.",
+   "it": "Tiene lontani i mostri per 300 passi.",
+   "es": "Aleja a los monstruos durante 300 pasos.",
+   "ja": "300歩の間、魔物を寄せつけない。"
+  },
+  "sell": 70
+ },
+ "pena_grifo": {
+  "id": "pena_grifo",
+  "kind": "consumable",
+  "tier": "rare",
+  "price": 90,
+  "icon": "feather",
+  "use": "field",
+  "target": "party",
+  "effect": {
+   "fastTravel": true
+  },
+  "name": {
+   "pt": "Pena de Grifo",
+   "en": "Griffin Feather",
+   "it": "Piuma di Grifone",
+   "es": "Pluma de Grifo",
+   "ja": "グリフォンの羽"
+  },
+  "desc": {
+   "pt": "Chama seu grifo para voar até uma pedra-guia já visitada.",
+   "en": "Calls your griffin to fly to a visited waystone.",
+   "it": "Richiama il tuo grifone per volare a una pietra guida già visitata.",
+   "es": "Llama a tu grifo para volar a una piedra guía ya visitada.",
+   "ja": "グリフォンを呼び、訪れた導きの石へ飛ぶ。"
+  },
+  "sell": 45
+ },
+ "espada_treino": {
+  "id": "espada_treino",
+  "kind": "weapon",
+  "tier": "common",
+  "price": 50,
+  "icon": "sword",
+  "stats": {
+   "atk": 4
+  },
+  "req": {
+   "level": 1
+  },
+  "name": {
+   "pt": "Espada de Treino",
+   "en": "Training Sword",
+   "it": "Spada da Allenamento",
+   "es": "Espada de Entrenamiento",
+   "ja": "練習用の剣"
+  },
+  "desc": {
+   "pt": "Forjada por {hero} na oficina. Simples, mas bem equilibrada.",
+   "en": "Forged by {hero} in the smithy. Simple, but well balanced.",
+   "it": "Forgiata da {hero} nella bottega. Semplice ma ben bilanciata.",
+   "es": "Forjada por {hero} en el taller. Sencilla, pero bien equilibrada.",
+   "ja": "{hero}が工房で鍛えた剣。素朴だがバランスが良い。"
+  },
+  "wtype": "sword",
+  "sell": 25
+ },
+ "espada_ferro": {
+  "id": "espada_ferro",
+  "kind": "weapon",
+  "tier": "common",
+  "price": 160,
+  "icon": "sword",
+  "stats": {
+   "atk": 9
+  },
+  "req": {
+   "level": 3
+  },
+  "name": {
+   "pt": "Espada de Ferro",
+   "en": "Iron Sword",
+   "it": "Spada di Ferro",
+   "es": "Espada de Hierro",
+   "ja": "鉄の剣"
+  },
+  "desc": {
+   "pt": "Lâmina comum dos guardas de Valdoria.",
+   "en": "A standard blade of the Valdorian guard.",
+   "it": "Lama comune delle guardie di Valdoria.",
+   "es": "Hoja común de la guardia de Valdoria.",
+   "ja": "ヴァルドリアの衛兵が使う標準的な剣。"
+  },
+  "wtype": "sword",
+  "sell": 80
+ },
+ "espada_aco": {
+  "id": "espada_aco",
+  "kind": "weapon",
+  "tier": "rare",
+  "price": 480,
+  "icon": "sword",
+  "stats": {
+   "atk": 16,
+   "crit": 2
+  },
+  "req": {
+   "level": 8
+  },
+  "name": {
+   "pt": "Espada de Aço",
+   "en": "Steel Sword",
+   "it": "Spada d'Acciaio",
+   "es": "Espada de Acero",
+   "ja": "鋼の剣"
+  },
+  "desc": {
+   "pt": "Aço temperado que mantém o fio por muitas batalhas.",
+   "en": "Tempered steel that holds its edge through many battles.",
+   "it": "Acciaio temprato che mantiene il filo per molte battaglie.",
+   "es": "Acero templado que conserva el filo durante muchas batallas.",
+   "ja": "幾多の戦いでも切れ味を保つ焼き入れ鋼。"
+  },
+  "wtype": "sword",
+  "sell": 240
+ },
+ "lamina_rubra": {
+  "id": "lamina_rubra",
+  "kind": "weapon",
+  "tier": "superrare",
+  "price": 1200,
+  "icon": "sword",
+  "stats": {
+   "atk": 25,
+   "mag": 6
+  },
+  "req": {
+   "level": 15,
+   "stats": {
+    "atk": 40
+   }
+  },
+  "name": {
+   "pt": "Lâmina Rubra",
+   "en": "Crimson Blade",
+   "it": "Lama Cremisi",
+   "es": "Hoja Carmesí",
+   "ja": "紅の刃"
+  },
+  "desc": {
+   "pt": "Brilha em vermelho quando sente as Cinzas.",
+   "en": "Glows red when it senses the Ash.",
+   "it": "Brilla di rosso quando percepisce la Cenere.",
+   "es": "Brilla en rojo cuando percibe la Ceniza.",
+   "ja": "灰の気配を感じると赤く輝く。"
+  },
+  "wtype": "sword",
+  "sell": 600
+ },
+ "espada_cristal": {
+  "id": "espada_cristal",
+  "kind": "weapon",
+  "tier": "superrare",
+  "price": 1750,
+  "icon": "sword",
+  "stats": {
+   "atk": 29,
+   "mag": 12,
+   "res": 4
+  },
+  "req": {
+   "level": 20,
+   "stats": {
+    "mag": 35
+   }
+  },
+  "name": {
+   "pt": "Espada de Cristal",
+   "en": "Crystal Sword",
+   "it": "Spada di Cristallo",
+   "es": "Espada de Cristal",
+   "ja": "水晶の剣"
+  },
+  "desc": {
+   "pt": "Talhada nas Cavernas de Cristal; conduz magia pela lâmina.",
+   "en": "Carved in the Crystal Caverns; channels magic through the blade.",
+   "it": "Intagliata nelle Caverne di Cristallo; incanala la magia nella lama.",
+   "es": "Tallada en las Cavernas de Cristal; canaliza magia por la hoja.",
+   "ja": "水晶洞窟で削り出された剣。刃に魔力を通す。"
+  },
+  "wtype": "sword",
+  "sell": 875
+ },
+ "lamina_aurora": {
+  "id": "lamina_aurora",
+  "kind": "weapon",
+  "tier": "legendary",
+  "price": 4800,
+  "icon": "sword",
+  "stats": {
+   "atk": 42,
+   "mag": 22,
+   "crit": 5
+  },
+  "req": {
+   "level": 30,
+   "classes": [
+    "spellblade",
+    "knight"
+   ]
+  },
+  "name": {
+   "pt": "Lâmina da Aurora",
+   "en": "Aurora Blade",
+   "it": "Lama dell'Aurora",
+   "es": "Hoja de la Aurora",
+   "ja": "オーロラブレード"
+  },
+  "desc": {
+   "pt": "Reflete as cores do céu de Valdoria. Só os de coração firme a empunham.",
+   "en": "Reflects the colors of Valdoria's sky. Only the steadfast can wield it.",
+   "it": "Riflette i colori del cielo di Valdoria. Solo i cuori saldi la impugnano.",
+   "es": "Refleja los colores del cielo de Valdoria. Solo los de corazón firme la empuñan.",
+   "ja": "ヴァルドリアの空の色を映す剣。揺るがぬ心の者だけが振るえる。"
+  },
+  "wtype": "sword",
+  "sell": 2400
+ },
+ "espada_alvorada": {
+  "id": "espada_alvorada",
+  "kind": "weapon",
+  "tier": "divine",
+  "price": 15000,
+  "icon": "sword",
+  "stats": {
+   "atk": 62,
+   "mag": 34,
+   "crit": 8,
+   "spd": 4
+  },
+  "req": {
+   "level": 40,
+   "classes": [
+    "spellblade"
+   ],
+   "stats": {
+    "mag": 80
+   }
+  },
+  "name": {
+   "pt": "Alvorada, a Espada Eterna",
+   "en": "Dawnbringer",
+   "it": "Albeggiante, la Spada Eterna",
+   "es": "Albor, la Espada Eterna",
+   "ja": "暁の聖剣"
+  },
+  "desc": {
+   "pt": "A espada que reacendeu o primeiro amanhecer. Arde com fogo sagrado.",
+   "en": "The sword that rekindled the first dawn. It burns with sacred fire.",
+   "it": "La spada che riaccese la prima alba. Arde di fuoco sacro.",
+   "es": "La espada que reavivó el primer amanecer. Arde con fuego sagrado.",
+   "ja": "最初の夜明けを灯した剣。聖なる炎を宿している。"
+  },
+  "wtype": "sword",
+  "sell": 7500
+ },
+ "arco_curto": {
+  "id": "arco_curto",
+  "kind": "weapon",
+  "tier": "common",
+  "price": 60,
+  "icon": "bow",
+  "stats": {
+   "atk": 5,
+   "spd": 1
+  },
+  "req": {
+   "level": 1
+  },
+  "name": {
+   "pt": "Arco Curto",
+   "en": "Short Bow",
+   "it": "Arco Corto",
+   "es": "Arco Corto",
+   "ja": "ショートボウ"
+  },
+  "desc": {
+   "pt": "Leve e fácil de manejar.",
+   "en": "Light and easy to handle.",
+   "it": "Leggero e facile da usare.",
+   "es": "Ligero y fácil de manejar.",
+   "ja": "軽くて扱いやすい弓。"
+  },
+  "wtype": "bow",
+  "sell": 30
+ },
+ "arco_longo": {
+  "id": "arco_longo",
+  "kind": "weapon",
+  "tier": "common",
+  "price": 200,
+  "icon": "bow",
+  "stats": {
+   "atk": 10,
+   "crit": 1
+  },
+  "req": {
+   "level": 4
+  },
+  "name": {
+   "pt": "Arco Longo",
+   "en": "Longbow",
+   "it": "Arco Lungo",
+   "es": "Arco Largo",
+   "ja": "ロングボウ"
+  },
+  "desc": {
+   "pt": "Alcance maior e disparos mais fortes.",
+   "en": "Longer reach and stronger shots.",
+   "it": "Gittata maggiore e tiri più potenti.",
+   "es": "Mayor alcance y disparos más fuertes.",
+   "ja": "射程が長く、威力も高い。"
+  },
+  "wtype": "bow",
+  "sell": 100
+ },
+ "arco_composto": {
+  "id": "arco_composto",
+  "kind": "weapon",
+  "tier": "rare",
+  "price": 520,
+  "icon": "bow",
+  "stats": {
+   "atk": 16,
+   "crit": 3,
+   "spd": 1
+  },
+  "req": {
+   "level": 9,
+   "stats": {
+    "spd": 20
+   }
+  },
+  "name": {
+   "pt": "Arco Composto",
+   "en": "Composite Bow",
+   "it": "Arco Composito",
+   "es": "Arco Compuesto",
+   "ja": "コンポジットボウ"
+  },
+  "desc": {
+   "pt": "Camadas de chifre e madeira para disparos precisos.",
+   "en": "Layers of horn and wood for precise shots.",
+   "it": "Strati di corno e legno per tiri precisi.",
+   "es": "Capas de cuerno y madera para tiros precisos.",
+   "ja": "角と木を重ねた精密射撃用の弓。"
+  },
+  "wtype": "bow",
+  "sell": 260
+ },
+ "arco_vento": {
+  "id": "arco_vento",
+  "kind": "weapon",
+  "tier": "superrare",
+  "price": 1400,
+  "icon": "bow",
+  "stats": {
+   "atk": 26,
+   "spd": 5,
+   "crit": 4
+  },
+  "req": {
+   "level": 18,
+   "stats": {
+    "spd": 35
+   }
+  },
+  "name": {
+   "pt": "Arco do Vento",
+   "en": "Wind Bow",
+   "it": "Arco del Vento",
+   "es": "Arco del Viento",
+   "ja": "風の弓"
+  },
+  "desc": {
+   "pt": "As flechas voam guiadas pela brisa.",
+   "en": "Its arrows fly guided by the breeze.",
+   "it": "Le frecce volano guidate dalla brezza.",
+   "es": "Sus flechas vuelan guiadas por la brisa.",
+   "ja": "矢がそよ風に導かれて飛ぶ。"
+  },
+  "wtype": "bow",
+  "sell": 700
+ },
+ "arco_tempestade": {
+  "id": "arco_tempestade",
+  "kind": "weapon",
+  "tier": "legendary",
+  "price": 4600,
+  "icon": "bow",
+  "stats": {
+   "atk": 40,
+   "spd": 6,
+   "crit": 8
+  },
+  "req": {
+   "level": 30,
+   "classes": [
+    "ranger"
+   ]
+  },
+  "name": {
+   "pt": "Arco da Tempestade",
+   "en": "Tempest Bow",
+   "it": "Arco della Tempesta",
+   "es": "Arco de la Tempestad",
+   "ja": "嵐の弓"
+  },
+  "desc": {
+   "pt": "Cada disparo ecoa como um trovão.",
+   "en": "Every shot echoes like thunder.",
+   "it": "Ogni tiro risuona come un tuono.",
+   "es": "Cada disparo resuena como un trueno.",
+   "ja": "放つたびに雷鳴のように響く。"
+  },
+  "wtype": "bow",
+  "sell": 2300
+ },
+ "arco_celestial": {
+  "id": "arco_celestial",
+  "kind": "weapon",
+  "tier": "divine",
+  "price": 14500,
+  "icon": "bow",
+  "stats": {
+   "atk": 60,
+   "spd": 10,
+   "crit": 12,
+   "mag": 10
+  },
+  "req": {
+   "level": 40,
+   "classes": [
+    "ranger"
+   ],
+   "stats": {
+    "spd": 70
+   }
+  },
+  "name": {
+   "pt": "Arco Celestial",
+   "en": "Celestial Bow",
+   "it": "Arco Celestiale",
+   "es": "Arco Celestial",
+   "ja": "天穹の弓"
+  },
+  "desc": {
+   "pt": "Tecido com fios da própria aurora. Suas flechas nunca erram.",
+   "en": "Strung with threads of the aurora itself. Its arrows never miss.",
+   "it": "Incordato con fili dell'aurora stessa. Le sue frecce non mancano mai.",
+   "es": "Encordado con hilos de la propia aurora. Sus flechas nunca fallan.",
+   "ja": "オーロラの糸を張った弓。その矢は決して外れない。"
+  },
+  "wtype": "bow",
+  "sell": 7250
+ },
+ "cajado_carvalho": {
+  "id": "cajado_carvalho",
+  "kind": "weapon",
+  "tier": "common",
+  "price": 55,
+  "icon": "staff",
+  "stats": {
+   "mag": 5,
+   "mp": 5
+  },
+  "req": {
+   "level": 1
+  },
+  "name": {
+   "pt": "Cajado de Carvalho",
+   "en": "Oak Staff",
+   "it": "Bastone di Quercia",
+   "es": "Bastón de Roble",
+   "ja": "樫の杖"
+  },
+  "desc": {
+   "pt": "Um cajado simples para aprendizes.",
+   "en": "A simple staff for apprentices.",
+   "it": "Un semplice bastone per apprendisti.",
+   "es": "Un bastón sencillo para aprendices.",
+   "ja": "見習い向けの素朴な杖。"
+  },
+  "wtype": "staff",
+  "sell": 27
+ },
+ "cajado_safira": {
+  "id": "cajado_safira",
+  "kind": "weapon",
+  "tier": "rare",
+  "price": 450,
+  "icon": "staff",
+  "stats": {
+   "mag": 14,
+   "mp": 15,
+   "res": 2
+  },
+  "req": {
+   "level": 7,
+   "stats": {
+    "mag": 20
+   }
+  },
+  "name": {
+   "pt": "Cajado de Safira",
+   "en": "Sapphire Staff",
+   "it": "Bastone di Zaffiro",
+   "es": "Bastón de Zafiro",
+   "ja": "サファイアの杖"
+  },
+  "desc": {
+   "pt": "A gema azul amplifica a concentração.",
+   "en": "The blue gem amplifies focus.",
+   "it": "La gemma blu amplifica la concentrazione.",
+   "es": "La gema azul amplifica la concentración.",
+   "ja": "青い宝石が集中力を高める。"
+  },
+  "wtype": "staff",
+  "sell": 225
+ },
+ "cetro_lunar": {
+  "id": "cetro_lunar",
+  "kind": "weapon",
+  "tier": "rare",
+  "price": 700,
+  "icon": "staff",
+  "stats": {
+   "mag": 17,
+   "res": 5,
+   "mp": 10
+  },
+  "req": {
+   "level": 11,
+   "classes": [
+    "mage",
+    "cleric",
+    "summoner"
+   ]
+  },
+  "name": {
+   "pt": "Cetro Lunar",
+   "en": "Lunar Scepter",
+   "it": "Scettro Lunare",
+   "es": "Cetro Lunar",
+   "ja": "月の錫杖"
+  },
+  "desc": {
+   "pt": "Brilha suavemente sob a lua; favorece curas.",
+   "en": "Glows softly under the moon; favors healing.",
+   "it": "Brilla dolcemente sotto la luna; favorisce le cure.",
+   "es": "Brilla suavemente bajo la luna; favorece las curaciones.",
+   "ja": "月明かりの下で淡く光り、癒しの力を高める。"
+  },
+  "wtype": "staff",
+  "sell": 350
+ },
+ "cajado_brasa": {
+  "id": "cajado_brasa",
+  "kind": "weapon",
+  "tier": "superrare",
+  "price": 1500,
+  "icon": "staff",
+  "stats": {
+   "mag": 27,
+   "mp": 25,
+   "crit": 3
+  },
+  "req": {
+   "level": 19,
+   "stats": {
+    "mag": 45
+   }
+  },
+  "name": {
+   "pt": "Cajado da Brasa",
+   "en": "Ember Staff",
+   "it": "Bastone della Brace",
+   "es": "Bastón de Brasa",
+   "ja": "熾火の杖"
+  },
+  "desc": {
+   "pt": "Uma brasa eterna arde em sua ponta.",
+   "en": "An eternal ember burns at its tip.",
+   "it": "Una brace eterna arde sulla sua punta.",
+   "es": "Una brasa eterna arde en su punta.",
+   "ja": "先端に消えない熾火が燃えている。"
+  },
+  "wtype": "staff",
+  "sell": 750
+ },
+ "cajado_sabio": {
+  "id": "cajado_sabio",
+  "kind": "weapon",
+  "tier": "legendary",
+  "price": 4700,
+  "icon": "staff",
+  "stats": {
+   "mag": 41,
+   "mp": 40,
+   "res": 10
+  },
+  "req": {
+   "level": 30,
+   "classes": [
+    "mage",
+    "cleric"
+   ]
+  },
+  "name": {
+   "pt": "Cajado do Sábio",
+   "en": "Sage's Staff",
+   "it": "Bastone del Saggio",
+   "es": "Bastón del Sabio",
+   "ja": "賢者の杖"
+  },
+  "desc": {
+   "pt": "Pertenceu ao fundador da Academia de Porto Lumen.",
+   "en": "Once belonged to the founder of Porto Lumen's Academy.",
+   "it": "Apparteneva al fondatore dell'Accademia di Porto Lumen.",
+   "es": "Perteneció al fundador de la Academia de Porto Lumen.",
+   "ja": "ポルト・ルーメン学院の創設者が使っていた杖。"
+  },
+  "wtype": "staff",
+  "sell": 2350
+ },
+ "cetro_aurora": {
+  "id": "cetro_aurora",
+  "kind": "weapon",
+  "tier": "divine",
+  "price": 15000,
+  "icon": "staff",
+  "stats": {
+   "mag": 62,
+   "mp": 70,
+   "res": 18,
+   "spd": 4
+  },
+  "req": {
+   "level": 40,
+   "classes": [
+    "mage",
+    "cleric"
+   ],
+   "stats": {
+    "mag": 90
+   }
+  },
+  "name": {
+   "pt": "Cetro da Aurora",
+   "en": "Aurora Scepter",
+   "it": "Scettro dell'Aurora",
+   "es": "Cetro de la Aurora",
+   "ja": "オーロラの錫杖"
+  },
+  "desc": {
+   "pt": "Canaliza a luz que protege o reino. Cada feitiço é uma prece.",
+   "en": "Channels the light that shields the realm. Every spell is a prayer.",
+   "it": "Incanala la luce che protegge il regno. Ogni incantesimo è una preghiera.",
+   "es": "Canaliza la luz que protege el reino. Cada hechizo es una plegaria.",
+   "ja": "王国を守る光を導く錫杖。すべての呪文が祈りとなる。"
+  },
+  "wtype": "staff",
+  "sell": 7500
+ },
+ "adaga_ferro": {
+  "id": "adaga_ferro",
+  "kind": "weapon",
+  "tier": "common",
+  "price": 55,
+  "icon": "dagger",
+  "stats": {
+   "atk": 4,
+   "spd": 2,
+   "crit": 2
+  },
+  "req": {
+   "level": 1
+  },
+  "name": {
+   "pt": "Adaga de Ferro",
+   "en": "Iron Dagger",
+   "it": "Pugnale di Ferro",
+   "es": "Daga de Hierro",
+   "ja": "鉄の短剣"
+  },
+  "desc": {
+   "pt": "Pequena, rápida e fácil de esconder.",
+   "en": "Small, fast and easy to hide.",
+   "it": "Piccolo, rapido e facile da nascondere.",
+   "es": "Pequeña, rápida y fácil de esconder.",
+   "ja": "小さく素早く、隠しやすい。"
+  },
+  "wtype": "dagger",
+  "sell": 27
+ },
+ "punhal_sombra": {
+  "id": "punhal_sombra",
+  "kind": "weapon",
+  "tier": "rare",
+  "price": 500,
+  "icon": "dagger",
+  "stats": {
+   "atk": 14,
+   "spd": 4,
+   "crit": 5
+  },
+  "req": {
+   "level": 9,
+   "stats": {
+    "spd": 22
+   }
+  },
+  "name": {
+   "pt": "Punhal da Sombra",
+   "en": "Shadow Dirk",
+   "it": "Pugnale d'Ombra",
+   "es": "Puñal de Sombra",
+   "ja": "影の短刀"
+  },
+  "desc": {
+   "pt": "Escurecido para não refletir a luz.",
+   "en": "Blackened so it never catches the light.",
+   "it": "Annerito per non riflettere la luce.",
+   "es": "Ennegrecido para no reflejar la luz.",
+   "ja": "光を反射しないよう黒く染められている。"
+  },
+  "wtype": "dagger",
+  "sell": 250
+ },
+ "adaga_vibora": {
+  "id": "adaga_vibora",
+  "kind": "weapon",
+  "tier": "superrare",
+  "price": 1450,
+  "icon": "dagger",
+  "stats": {
+   "atk": 24,
+   "spd": 6,
+   "crit": 8
+  },
+  "req": {
+   "level": 18,
+   "classes": [
+    "assassin",
+    "ranger"
+   ]
+  },
+  "name": {
+   "pt": "Adaga Víbora",
+   "en": "Viper Fang",
+   "it": "Zanna di Vipera",
+   "es": "Daga Víbora",
+   "ja": "毒蛇の牙"
+  },
+  "desc": {
+   "pt": "Sua lâmina sulcada guarda veneno.",
+   "en": "Its grooved blade holds venom.",
+   "it": "La lama scanalata trattiene il veleno.",
+   "es": "Su hoja acanalada guarda veneno.",
+   "ja": "溝のある刃に毒を蓄えている。"
+  },
+  "wtype": "dagger",
+  "sell": 725
+ },
+ "presa_noturna": {
+  "id": "presa_noturna",
+  "kind": "weapon",
+  "tier": "legendary",
+  "price": 4500,
+  "icon": "dagger",
+  "stats": {
+   "atk": 38,
+   "spd": 10,
+   "crit": 14
+  },
+  "req": {
+   "level": 30,
+   "classes": [
+    "assassin"
+   ]
+  },
+  "name": {
+   "pt": "Presa Noturna",
+   "en": "Nightfang",
+   "it": "Zanna Notturna",
+   "es": "Colmillo Nocturno",
+   "ja": "夜牙"
+  },
+  "desc": {
+   "pt": "Dizem que corta até a própria sombra do alvo.",
+   "en": "They say it cuts even the target's own shadow.",
+   "it": "Si dice che tagli persino l'ombra del bersaglio.",
+   "es": "Dicen que corta hasta la propia sombra del objetivo.",
+   "ja": "標的の影さえ斬ると言われる短剣。"
+  },
+  "wtype": "dagger",
+  "sell": 2250
+ },
+ "adaga_eclipse": {
+  "id": "adaga_eclipse",
+  "kind": "weapon",
+  "tier": "divine",
+  "price": 14000,
+  "icon": "dagger",
+  "stats": {
+   "atk": 56,
+   "spd": 16,
+   "crit": 20
+  },
+  "req": {
+   "level": 40,
+   "classes": [
+    "assassin"
+   ],
+   "stats": {
+    "spd": 80
+   }
+  },
+  "name": {
+   "pt": "Adaga do Eclipse",
+   "en": "Eclipse Dagger",
+   "it": "Pugnale dell'Eclissi",
+   "es": "Daga del Eclipse",
+   "ja": "日蝕の短剣"
+  },
+  "desc": {
+   "pt": "Forjada no instante em que o sol e a lua se tocaram.",
+   "en": "Forged in the instant the sun and moon touched.",
+   "it": "Forgiato nell'istante in cui sole e luna si toccarono.",
+   "es": "Forjada en el instante en que el sol y la luna se tocaron.",
+   "ja": "太陽と月が重なった瞬間に鍛えられた短剣。"
+  },
+  "wtype": "dagger",
+  "sell": 7000
+ },
+ "machado_lenhador": {
+  "id": "machado_lenhador",
+  "kind": "weapon",
+  "tier": "common",
+  "price": 70,
+  "icon": "axe",
+  "stats": {
+   "atk": 7,
+   "crit": 1
+  },
+  "req": {
+   "level": 1
+  },
+  "name": {
+   "pt": "Machado de Lenhador",
+   "en": "Woodcutter's Axe",
+   "it": "Ascia da Boscaiolo",
+   "es": "Hacha de Leñador",
+   "ja": "木こりの斧"
+  },
+  "desc": {
+   "pt": "Pesado e honesto. Corta madeira e monstros.",
+   "en": "Heavy and honest. Cuts wood and monsters alike.",
+   "it": "Pesante e onesta. Taglia legna e mostri.",
+   "es": "Pesada y honesta. Corta leña y monstruos.",
+   "ja": "重く素直な斧。木も魔物も断ち切る。"
+  },
+  "wtype": "axe",
+  "sell": 35
+ },
+ "machado_guerra": {
+  "id": "machado_guerra",
+  "kind": "weapon",
+  "tier": "rare",
+  "price": 560,
+  "icon": "axe",
+  "stats": {
+   "atk": 19,
+   "crit": 3
+  },
+  "req": {
+   "level": 9,
+   "stats": {
+    "atk": 28
+   }
+  },
+  "name": {
+   "pt": "Machado de Guerra",
+   "en": "War Axe",
+   "it": "Ascia da Guerra",
+   "es": "Hacha de Guerra",
+   "ja": "戦斧"
+  },
+  "desc": {
+   "pt": "Lâmina larga feita para romper escudos.",
+   "en": "A broad blade made to break shields.",
+   "it": "Lama larga fatta per spezzare gli scudi.",
+   "es": "Hoja ancha hecha para romper escudos.",
+   "ja": "盾を砕くための幅広の刃。"
+  },
+  "wtype": "axe",
+  "sell": 280
+ },
+ "machado_brutal": {
+  "id": "machado_brutal",
+  "kind": "weapon",
+  "tier": "superrare",
+  "price": 1550,
+  "icon": "axe",
+  "stats": {
+   "atk": 31,
+   "def": 3,
+   "crit": 4
+  },
+  "req": {
+   "level": 19,
+   "classes": [
+    "bruiser",
+    "tank"
+   ],
+   "stats": {
+    "atk": 45
+   }
+  },
+  "name": {
+   "pt": "Machado Brutal",
+   "en": "Brutal Cleaver",
+   "it": "Mannaia Brutale",
+   "es": "Hacha Brutal",
+   "ja": "剛断の斧"
+  },
+  "desc": {
+   "pt": "Tão pesado que poucos conseguem erguê-lo.",
+   "en": "So heavy that few can even lift it.",
+   "it": "Così pesante che pochi riescono a sollevarla.",
+   "es": "Tan pesada que pocos pueden levantarla.",
+   "ja": "持ち上げられる者はわずかという重さ。"
+  },
+  "wtype": "axe",
+  "sell": 775
+ },
+ "machado_tita": {
+  "id": "machado_tita",
+  "kind": "weapon",
+  "tier": "legendary",
+  "price": 5000,
+  "icon": "axe",
+  "stats": {
+   "atk": 48,
+   "def": 6,
+   "crit": 6
+  },
+  "req": {
+   "level": 30,
+   "classes": [
+    "bruiser"
+   ]
+  },
+  "name": {
+   "pt": "Machado do Titã",
+   "en": "Titan Axe",
+   "it": "Ascia del Titano",
+   "es": "Hacha del Titán",
+   "ja": "巨人の斧"
+  },
+  "desc": {
+   "pt": "Arma de um gigante antigo, reforjada por mãos mortais.",
+   "en": "The weapon of an ancient giant, reforged by mortal hands.",
+   "it": "L'arma di un antico gigante, riforgiata da mani mortali.",
+   "es": "El arma de un gigante antiguo, reforjada por manos mortales.",
+   "ja": "古の巨人の武器を人の手で鍛え直したもの。"
+  },
+  "wtype": "axe",
+  "sell": 2500
+ },
+ "machado_forja_estelar": {
+  "id": "machado_forja_estelar",
+  "kind": "weapon",
+  "tier": "divine",
+  "price": 15500,
+  "icon": "axe",
+  "stats": {
+   "atk": 70,
+   "def": 10,
+   "crit": 10,
+   "hp": 120
+  },
+  "req": {
+   "level": 40,
+   "classes": [
+    "bruiser"
+   ],
+   "stats": {
+    "atk": 100
+   }
+  },
+  "name": {
+   "pt": "Machado da Forja Estelar",
+   "en": "Starforge Axe",
+   "it": "Ascia della Forgia Stellare",
+   "es": "Hacha de la Forja Estelar",
+   "ja": "星鍛えの斧"
+  },
+  "desc": {
+   "pt": "Temperado no coração de uma estrela caída.",
+   "en": "Tempered in the heart of a fallen star.",
+   "it": "Temprata nel cuore di una stella caduta.",
+   "es": "Templada en el corazón de una estrella caída.",
+   "ja": "落ちた星の核で焼き入れされた斧。"
+  },
+  "wtype": "axe",
+  "sell": 7750
+ },
+ "escudo_madeira": {
+  "id": "escudo_madeira",
+  "kind": "weapon",
+  "tier": "common",
+  "price": 60,
+  "icon": "shield",
+  "stats": {
+   "atk": 3,
+   "def": 5,
+   "res": 2
+  },
+  "req": {
+   "level": 1
+  },
+  "name": {
+   "pt": "Escudo de Madeira",
+   "en": "Wooden Shield",
+   "it": "Scudo di Legno",
+   "es": "Escudo de Madera",
+   "ja": "木の盾"
+  },
+  "desc": {
+   "pt": "Tábuas reforçadas com ferro. Serve para golpear também.",
+   "en": "Iron-banded planks. Good for bashing, too.",
+   "it": "Assi rinforzate col ferro. Utile anche per colpire.",
+   "es": "Tablas reforzadas con hierro. También sirve para golpear.",
+   "ja": "鉄で補強した板の盾。殴るのにも使える。"
+  },
+  "wtype": "shield",
+  "sell": 30
+ },
+ "escudo_ferro": {
+  "id": "escudo_ferro",
+  "kind": "weapon",
+  "tier": "rare",
+  "price": 520,
+  "icon": "shield",
+  "stats": {
+   "atk": 8,
+   "def": 12,
+   "res": 5
+  },
+  "req": {
+   "level": 8,
+   "stats": {
+    "def": 25
+   }
+  },
+  "name": {
+   "pt": "Escudo de Ferro",
+   "en": "Iron Shield",
+   "it": "Scudo di Ferro",
+   "es": "Escudo de Hierro",
+   "ja": "鉄の盾"
+  },
+  "desc": {
+   "pt": "Robusto e confiável na linha de frente.",
+   "en": "Sturdy and reliable on the front line.",
+   "it": "Robusto e affidabile in prima linea.",
+   "es": "Robusto y fiable en primera línea.",
+   "ja": "前線で頼れる頑丈な盾。"
+  },
+  "wtype": "shield",
+  "sell": 260
+ },
+ "escudo_torre": {
+  "id": "escudo_torre",
+  "kind": "weapon",
+  "tier": "superrare",
+  "price": 1500,
+  "icon": "shield",
+  "stats": {
+   "atk": 14,
+   "def": 22,
+   "res": 10,
+   "hp": 60
+  },
+  "req": {
+   "level": 18,
+   "classes": [
+    "tank",
+    "knight"
+   ]
+  },
+  "name": {
+   "pt": "Escudo Torre",
+   "en": "Tower Shield",
+   "it": "Scudo Torre",
+   "es": "Escudo Torre",
+   "ja": "タワーシールド"
+  },
+  "desc": {
+   "pt": "Cobre o corpo inteiro. Uma muralha portátil.",
+   "en": "Covers the whole body. A portable wall.",
+   "it": "Copre tutto il corpo. Un muro portatile.",
+   "es": "Cubre el cuerpo entero. Una muralla portátil.",
+   "ja": "全身を覆う持ち運べる城壁。"
+  },
+  "wtype": "shield",
+  "sell": 750
+ },
+ "egide_sagrada": {
+  "id": "egide_sagrada",
+  "kind": "weapon",
+  "tier": "legendary",
+  "price": 4700,
+  "icon": "shield",
+  "stats": {
+   "atk": 22,
+   "def": 34,
+   "res": 24,
+   "hp": 120
+  },
+  "req": {
+   "level": 30,
+   "classes": [
+    "tank",
+    "knight",
+    "cleric"
+   ]
+  },
+  "name": {
+   "pt": "Égide Sagrada",
+   "en": "Sacred Aegis",
+   "it": "Egida Sacra",
+   "es": "Égida Sagrada",
+   "ja": "聖なるイージス"
+  },
+  "desc": {
+   "pt": "Abençoada pelos monges do Véu; repele magia sombria.",
+   "en": "Blessed by the monks of the Veil; repels dark magic.",
+   "it": "Benedetta dai monaci del Velo; respinge la magia oscura.",
+   "es": "Bendecida por los monjes del Velo; repele la magia oscura.",
+   "ja": "ヴェールの修道士に祝福された盾。闇の魔法を退ける。"
+  },
+  "wtype": "shield",
+  "sell": 2350
+ },
+ "escudo_firmamento": {
+  "id": "escudo_firmamento",
+  "kind": "weapon",
+  "tier": "divine",
+  "price": 15000,
+  "icon": "shield",
+  "stats": {
+   "atk": 32,
+   "def": 52,
+   "res": 40,
+   "hp": 250
+  },
+  "req": {
+   "level": 40,
+   "classes": [
+    "tank"
+   ],
+   "stats": {
+    "def": 100
+   }
+  },
+  "name": {
+   "pt": "Escudo do Firmamento",
+   "en": "Firmament Shield",
+   "it": "Scudo del Firmamento",
+   "es": "Escudo del Firmamento",
+   "ja": "蒼穹の盾"
+  },
+  "desc": {
+   "pt": "Sustenta o céu sobre os ombros de quem o carrega.",
+   "en": "It holds up the sky on its bearer's shoulders.",
+   "it": "Regge il cielo sulle spalle di chi lo porta.",
+   "es": "Sostiene el cielo sobre los hombros de quien lo porta.",
+   "ja": "持つ者の肩で空を支えるという盾。"
+  },
+  "wtype": "shield",
+  "sell": 7500
+ },
+ "couraca_couro": {
+  "id": "couraca_couro",
+  "kind": "armor",
+  "tier": "common",
+  "price": 80,
+  "icon": "armor",
+  "stats": {
+   "def": 4,
+   "hp": 15
+  },
+  "req": {
+   "level": 1
+  },
+  "name": {
+   "pt": "Couraça de Couro",
+   "en": "Leather Cuirass",
+   "it": "Corazza di Cuoio",
+   "es": "Coraza de Cuero",
+   "ja": "革の胸当て"
+  },
+  "desc": {
+   "pt": "Proteção leve de couro curtido.",
+   "en": "Light protection of tanned leather.",
+   "it": "Protezione leggera di cuoio conciato.",
+   "es": "Protección ligera de cuero curtido.",
+   "ja": "なめし革の軽い防具。"
+  },
+  "sell": 40
+ },
+ "cota_malha": {
+  "id": "cota_malha",
+  "kind": "armor",
+  "tier": "common",
+  "price": 240,
+  "icon": "armor",
+  "stats": {
+   "def": 9,
+   "hp": 30,
+   "spd": -1
+  },
+  "req": {
+   "level": 4
+  },
+  "name": {
+   "pt": "Cota de Malha",
+   "en": "Chainmail",
+   "it": "Cotta di Maglia",
+   "es": "Cota de Malla",
+   "ja": "チェインメイル"
+  },
+  "desc": {
+   "pt": "Anéis de ferro entrelaçados.",
+   "en": "Interlocking iron rings.",
+   "it": "Anelli di ferro intrecciati.",
+   "es": "Anillos de hierro entrelazados.",
+   "ja": "鉄の輪を編み込んだ鎧。"
+  },
+  "sell": 120
+ },
+ "armadura_ferro": {
+  "id": "armadura_ferro",
+  "kind": "armor",
+  "tier": "rare",
+  "price": 560,
+  "icon": "armor",
+  "stats": {
+   "def": 15,
+   "res": 3,
+   "hp": 50,
+   "spd": -2
+  },
+  "req": {
+   "level": 9,
+   "classes": [
+    "knight",
+    "tank",
+    "bruiser",
+    "spellblade"
+   ]
+  },
+  "name": {
+   "pt": "Armadura de Ferro",
+   "en": "Iron Armor",
+   "it": "Armatura di Ferro",
+   "es": "Armadura de Hierro",
+   "ja": "鉄の鎧"
+  },
+  "desc": {
+   "pt": "Placas pesadas para quem luta na linha de frente.",
+   "en": "Heavy plates for front-line fighters.",
+   "it": "Piastre pesanti per chi combatte in prima linea.",
+   "es": "Placas pesadas para quien lucha en primera línea.",
+   "ja": "前線で戦う者のための重い板金鎧。"
+  },
+  "sell": 280
+ },
+ "gibao_cacador": {
+  "id": "gibao_cacador",
+  "kind": "armor",
+  "tier": "rare",
+  "price": 500,
+  "icon": "armor",
+  "stats": {
+   "def": 11,
+   "spd": 2,
+   "crit": 2,
+   "hp": 35
+  },
+  "req": {
+   "level": 9
+  },
+  "name": {
+   "pt": "Gibão de Caçador",
+   "en": "Hunter's Jerkin",
+   "it": "Farsetto del Cacciatore",
+   "es": "Jubón de Cazador",
+   "ja": "狩人の胴着"
+  },
+  "desc": {
+   "pt": "Couro reforçado que não atrapalha os movimentos.",
+   "en": "Reinforced leather that never hinders movement.",
+   "it": "Cuoio rinforzato che non ostacola i movimenti.",
+   "es": "Cuero reforzado que no estorba los movimientos.",
+   "ja": "動きを妨げない補強革の胴着。"
+  },
+  "sell": 250
+ },
+ "armadura_cristal": {
+  "id": "armadura_cristal",
+  "kind": "armor",
+  "tier": "superrare",
+  "price": 1600,
+  "icon": "armor",
+  "stats": {
+   "def": 24,
+   "res": 14,
+   "hp": 90
+  },
+  "req": {
+   "level": 20,
+   "stats": {
+    "def": 35
+   }
+  },
+  "name": {
+   "pt": "Armadura de Cristal",
+   "en": "Crystal Armor",
+   "it": "Armatura di Cristallo",
+   "es": "Armadura de Cristal",
+   "ja": "水晶の鎧"
+  },
+  "desc": {
+   "pt": "Leve como vidro, dura como rocha. Dispersa magia.",
+   "en": "Light as glass, hard as rock. Disperses magic.",
+   "it": "Leggera come il vetro, dura come la roccia. Disperde la magia.",
+   "es": "Ligera como el vidrio, dura como la roca. Dispersa la magia.",
+   "ja": "ガラスのように軽く岩のように硬い。魔法を散らす。"
+  },
+  "sell": 800
+ },
+ "armadura_rubra": {
+  "id": "armadura_rubra",
+  "kind": "armor",
+  "tier": "superrare",
+  "price": 1800,
+  "icon": "armor",
+  "stats": {
+   "def": 28,
+   "res": 8,
+   "hp": 110,
+   "atk": 4
+  },
+  "req": {
+   "level": 22,
+   "classes": [
+    "knight",
+    "tank",
+    "bruiser",
+    "spellblade"
+   ]
+  },
+  "name": {
+   "pt": "Armadura Rubra",
+   "en": "Crimson Plate",
+   "it": "Armatura Cremisi",
+   "es": "Armadura Carmesí",
+   "ja": "紅の重鎧"
+  },
+  "desc": {
+   "pt": "Armadura da guarda de elite da Fortaleza Rubra.",
+   "en": "Armor of the Crimson Fortress's elite guard.",
+   "it": "Armatura della guardia scelta della Fortezza Cremisi.",
+   "es": "Armadura de la guardia de élite de la Fortaleza Carmesí.",
+   "ja": "紅の要塞の精鋭衛兵の鎧。"
+  },
+  "sell": 900
+ },
+ "armadura_draconica": {
+  "id": "armadura_draconica",
+  "kind": "armor",
+  "tier": "legendary",
+  "price": 5200,
+  "icon": "armor",
+  "stats": {
+   "def": 40,
+   "res": 26,
+   "hp": 180,
+   "atk": 6
+  },
+  "req": {
+   "level": 32,
+   "classes": [
+    "knight",
+    "tank",
+    "bruiser",
+    "spellblade"
+   ]
+  },
+  "name": {
+   "pt": "Armadura Dracônica",
+   "en": "Draconic Armor",
+   "it": "Armatura Draconica",
+   "es": "Armadura Dracónica",
+   "ja": "竜鱗の鎧"
+  },
+  "desc": {
+   "pt": "Escamas de um dragão das neves, quase impenetráveis.",
+   "en": "Scales of a snow dragon, nearly impenetrable.",
+   "it": "Scaglie di un drago delle nevi, quasi impenetrabili.",
+   "es": "Escamas de un dragón de las nieves, casi impenetrables.",
+   "ja": "雪竜の鱗で作られた、ほぼ貫けない鎧。"
+  },
+  "sell": 2600
+ },
+ "armadura_aurora": {
+  "id": "armadura_aurora",
+  "kind": "armor",
+  "tier": "divine",
+  "price": 16000,
+  "icon": "armor",
+  "stats": {
+   "def": 58,
+   "res": 44,
+   "hp": 300,
+   "hpRegen": 0.02
+  },
+  "req": {
+   "level": 42,
+   "stats": {
+    "def": 90
+   }
+  },
+  "name": {
+   "pt": "Armadura da Aurora",
+   "en": "Aurora Armor",
+   "it": "Armatura dell'Aurora",
+   "es": "Armadura de la Aurora",
+   "ja": "オーロラの鎧"
+  },
+  "desc": {
+   "pt": "Luz solidificada que cura lentamente quem a veste.",
+   "en": "Solidified light that slowly heals its wearer.",
+   "it": "Luce solidificata che cura lentamente chi la indossa.",
+   "es": "Luz solidificada que cura lentamente a quien la viste.",
+   "ja": "固まった光の鎧。着る者を少しずつ癒す。"
+  },
+  "sell": 8000
+ },
+ "roupa_aprendiz": {
+  "id": "roupa_aprendiz",
+  "kind": "clothes",
+  "tier": "common",
+  "price": 40,
+  "icon": "robe",
+  "stats": {
+   "def": 2,
+   "res": 2
+  },
+  "req": {
+   "level": 1
+  },
+  "name": {
+   "pt": "Roupa de Aprendiz",
+   "en": "Apprentice Garb",
+   "it": "Abiti da Apprendista",
+   "es": "Ropa de Aprendiz",
+   "ja": "見習いの服"
+  },
+  "desc": {
+   "pt": "Avental e camisa de trabalho da oficina, chamuscados de fuligem.",
+   "en": "A smithy apron and work shirt, singed with soot.",
+   "it": "Grembiule e camicia da bottega, bruciacchiati di fuliggine.",
+   "es": "Delantal y camisa de taller, chamuscados de hollín.",
+   "ja": "煤で焦げた工房のエプロンと作業着。"
+  },
+  "sell": 20
+ },
+ "tunica_viajante": {
+  "id": "tunica_viajante",
+  "kind": "clothes",
+  "tier": "common",
+  "price": 140,
+  "icon": "robe",
+  "stats": {
+   "def": 3,
+   "res": 3,
+   "spd": 1
+  },
+  "req": {
+   "level": 2
+  },
+  "name": {
+   "pt": "Túnica de Viajante",
+   "en": "Traveler's Tunic",
+   "it": "Tunica del Viandante",
+   "es": "Túnica de Viajero",
+   "ja": "旅人のチュニック"
+  },
+  "desc": {
+   "pt": "Confortável para longas jornadas.",
+   "en": "Comfortable for long journeys.",
+   "it": "Comoda per lunghi viaggi.",
+   "es": "Cómoda para largos viajes.",
+   "ja": "長旅に向いた着心地の良い服。"
+  },
+  "sell": 70
+ },
+ "manto_mago": {
+  "id": "manto_mago",
+  "kind": "clothes",
+  "tier": "rare",
+  "price": 480,
+  "icon": "robe",
+  "stats": {
+   "res": 9,
+   "mag": 5,
+   "mp": 20
+  },
+  "req": {
+   "level": 8,
+   "classes": [
+    "mage",
+    "cleric",
+    "spellblade",
+    "summoner"
+   ]
+  },
+  "name": {
+   "pt": "Manto de Mago",
+   "en": "Mage Mantle",
+   "it": "Mantello da Mago",
+   "es": "Manto de Mago",
+   "ja": "魔術師のマント"
+  },
+  "desc": {
+   "pt": "Bordado com runas que guardam mana.",
+   "en": "Embroidered with runes that store mana.",
+   "it": "Ricamato con rune che custodiscono il mana.",
+   "es": "Bordado con runas que guardan maná.",
+   "ja": "魔力を蓄えるルーンが刺繍されている。"
+  },
+  "sell": 240
+ },
+ "capa_sombra": {
+  "id": "capa_sombra",
+  "kind": "clothes",
+  "tier": "rare",
+  "price": 520,
+  "icon": "robe",
+  "stats": {
+   "def": 5,
+   "res": 5,
+   "spd": 4,
+   "crit": 3
+  },
+  "req": {
+   "level": 9,
+   "stats": {
+    "spd": 20
+   }
+  },
+  "name": {
+   "pt": "Capa da Sombra",
+   "en": "Shadow Cloak",
+   "it": "Mantello d'Ombra",
+   "es": "Capa de Sombra",
+   "ja": "影の外套"
+  },
+  "desc": {
+   "pt": "Some na escuridão junto com quem a veste.",
+   "en": "It vanishes into darkness with its wearer.",
+   "it": "Svanisce nell'oscurità insieme a chi lo indossa.",
+   "es": "Se desvanece en la oscuridad junto a quien la viste.",
+   "ja": "着る者とともに闇に溶け込む外套。"
+  },
+  "sell": 260
+ },
+ "veste_sacerdotal": {
+  "id": "veste_sacerdotal",
+  "kind": "clothes",
+  "tier": "superrare",
+  "price": 1500,
+  "icon": "robe",
+  "stats": {
+   "res": 18,
+   "mag": 10,
+   "mp": 35,
+   "mpRegen": 0.01
+  },
+  "req": {
+   "level": 18,
+   "classes": [
+    "cleric",
+    "mage",
+    "summoner"
+   ]
+  },
+  "name": {
+   "pt": "Veste Sacerdotal",
+   "en": "Priestly Vestment",
+   "it": "Veste Sacerdotale",
+   "es": "Vestidura Sacerdotal",
+   "ja": "司祭の法衣"
+  },
+  "desc": {
+   "pt": "Tecido consagrado que acalma a mente e renova a mana.",
+   "en": "Consecrated cloth that calms the mind and renews mana.",
+   "it": "Stoffa consacrata che calma la mente e rinnova il mana.",
+   "es": "Tela consagrada que calma la mente y renueva el maná.",
+   "ja": "心を鎮め、魔力を癒す聖なる布。"
+  },
+  "sell": 750
+ },
+ "sobretudo_nobre": {
+  "id": "sobretudo_nobre",
+  "kind": "clothes",
+  "tier": "superrare",
+  "price": 1400,
+  "icon": "robe",
+  "stats": {
+   "def": 10,
+   "res": 10,
+   "spd": 4,
+   "crit": 4
+  },
+  "req": {
+   "level": 18
+  },
+  "name": {
+   "pt": "Sobretudo Nobre",
+   "en": "Noble Coat",
+   "it": "Soprabito Nobile",
+   "es": "Abrigo Noble",
+   "ja": "貴族のコート"
+  },
+  "desc": {
+   "pt": "Elegante e forrado de seda resistente.",
+   "en": "Elegant and lined with tough silk.",
+   "it": "Elegante e foderato di seta resistente.",
+   "es": "Elegante y forrado de seda resistente.",
+   "ja": "丈夫な絹で裏打ちされた優雅なコート。"
+  },
+  "sell": 700
+ },
+ "manto_estelar": {
+  "id": "manto_estelar",
+  "kind": "clothes",
+  "tier": "legendary",
+  "price": 4900,
+  "icon": "robe",
+  "stats": {
+   "res": 28,
+   "mag": 18,
+   "def": 10,
+   "mp": 60
+  },
+  "req": {
+   "level": 30,
+   "stats": {
+    "mag": 60
+   }
+  },
+  "name": {
+   "pt": "Manto Estelar",
+   "en": "Starlit Mantle",
+   "it": "Mantello Stellato",
+   "es": "Manto Estelar",
+   "ja": "星屑のマント"
+  },
+  "desc": {
+   "pt": "Constelações cintilam em seu tecido.",
+   "en": "Constellations shimmer across its fabric.",
+   "it": "Costellazioni scintillano sul suo tessuto.",
+   "es": "Constelaciones titilan en su tejido.",
+   "ja": "布地に星座がきらめく。"
+  },
+  "sell": 2450
+ },
+ "veste_aurora": {
+  "id": "veste_aurora",
+  "kind": "clothes",
+  "tier": "divine",
+  "price": 15000,
+  "icon": "robe",
+  "stats": {
+   "res": 42,
+   "def": 20,
+   "mag": 26,
+   "spd": 6,
+   "mpRegen": 0.02
+  },
+  "req": {
+   "level": 42
+  },
+  "name": {
+   "pt": "Veste da Aurora",
+   "en": "Aurora Raiment",
+   "it": "Veste dell'Aurora",
+   "es": "Vestidura de la Aurora",
+   "ja": "オーロラの衣"
+  },
+  "desc": {
+   "pt": "Tecida com a luz do céu; ondula como as cores da aurora.",
+   "en": "Woven from the sky's light; it ripples like the aurora.",
+   "it": "Tessuta con la luce del cielo; ondeggia come l'aurora.",
+   "es": "Tejida con la luz del cielo; ondula como la aurora.",
+   "ja": "空の光で織られ、オーロラのように揺らめく衣。"
+  },
+  "sell": 7500
+ },
+ "grifo_brisa": {
+  "id": "grifo_brisa",
+  "kind": "griffin",
+  "tier": "common",
+  "price": 0,
+  "icon": "griffin",
+  "stats": {
+   "spd": 3,
+   "hp": 20,
+   "def": 1
+  },
+  "req": {
+   "level": 1
+  },
+  "name": {
+   "pt": "Grifo Brisa",
+   "en": "Breeze Griffin",
+   "it": "Grifone Brezza",
+   "es": "Grifo Brisa",
+   "ja": "そよ風のグリフォン"
+  },
+  "desc": {
+   "pt": "Um grifo jovem e leal. Permite viajar entre pedras-guia.",
+   "en": "A young, loyal griffin. Lets you travel between waystones.",
+   "it": "Un grifone giovane e leale. Permette di viaggiare tra le pietre guida.",
+   "es": "Un grifo joven y leal. Permite viajar entre piedras guía.",
+   "ja": "若く忠実なグリフォン。導きの石の間を旅できる。"
+  },
+  "sell": 0
+ },
+ "grifo_pardo": {
+  "id": "grifo_pardo",
+  "kind": "griffin",
+  "tier": "common",
+  "price": 900,
+  "icon": "griffin",
+  "stats": {
+   "atk": 3,
+   "hp": 30,
+   "spd": 2
+  },
+  "req": {
+   "level": 6
+  },
+  "name": {
+   "pt": "Grifo Pardo",
+   "en": "Tawny Griffin",
+   "it": "Grifone Fulvo",
+   "es": "Grifo Pardo",
+   "ja": "褐色のグリフォン"
+  },
+  "desc": {
+   "pt": "Robusto e brincalhão, criado nos estábulos de Porto Lumen.",
+   "en": "Sturdy and playful, raised in Porto Lumen's stables.",
+   "it": "Robusto e giocherellone, allevato nelle stalle di Porto Lumen.",
+   "es": "Robusto y juguetón, criado en los establos de Porto Lumen.",
+   "ja": "ポルト・ルーメンの厩舎で育った陽気で頑丈な子。"
+  },
+  "sell": 450
+ },
+ "grifo_tempestade": {
+  "id": "grifo_tempestade",
+  "kind": "griffin",
+  "tier": "rare",
+  "price": 2200,
+  "icon": "griffin",
+  "stats": {
+   "spd": 6,
+   "atk": 6,
+   "crit": 3
+  },
+  "req": {
+   "level": 12
+  },
+  "name": {
+   "pt": "Grifo Tempestade",
+   "en": "Storm Griffin",
+   "it": "Grifone Tempesta",
+   "es": "Grifo Tormenta",
+   "ja": "嵐のグリフォン"
+  },
+  "desc": {
+   "pt": "Voa entre raios sem medo.",
+   "en": "Flies fearlessly through lightning.",
+   "it": "Vola tra i fulmini senza paura.",
+   "es": "Vuela entre rayos sin miedo.",
+   "ja": "稲妻の中を恐れず飛ぶ。"
+  },
+  "sell": 1100
+ },
+ "grifo_neve": {
+  "id": "grifo_neve",
+  "kind": "griffin",
+  "tier": "rare",
+  "price": 2400,
+  "icon": "griffin",
+  "stats": {
+   "def": 6,
+   "res": 8,
+   "hp": 60
+  },
+  "req": {
+   "level": 14
+  },
+  "name": {
+   "pt": "Grifo das Neves",
+   "en": "Snow Griffin",
+   "it": "Grifone delle Nevi",
+   "es": "Grifo de las Nieves",
+   "ja": "雪のグリフォン"
+  },
+  "desc": {
+   "pt": "Penas brancas e espessas que resistem a qualquer frio.",
+   "en": "Thick white feathers that resist any cold.",
+   "it": "Piume bianche e folte che resistono a qualsiasi freddo.",
+   "es": "Plumas blancas y espesas que resisten cualquier frío.",
+   "ja": "どんな寒さにも耐える厚く白い羽。"
+  },
+  "sell": 1200
+ },
+ "grifo_rubi": {
+  "id": "grifo_rubi",
+  "kind": "griffin",
+  "tier": "superrare",
+  "price": 5200,
+  "icon": "griffin",
+  "stats": {
+   "atk": 10,
+   "mag": 10,
+   "spd": 6,
+   "hp": 80
+  },
+  "req": {
+   "level": 22
+  },
+  "name": {
+   "pt": "Grifo Rubi",
+   "en": "Ruby Griffin",
+   "it": "Grifone Rubino",
+   "es": "Grifo Rubí",
+   "ja": "ルビーのグリフォン"
+  },
+  "desc": {
+   "pt": "Penas vermelhas como brasas; feroz em batalha.",
+   "en": "Feathers red as embers; fierce in battle.",
+   "it": "Piume rosse come braci; feroce in battaglia.",
+   "es": "Plumas rojas como brasas; feroz en batalla.",
+   "ja": "熾火のような赤い羽。戦いでは勇猛。"
+  },
+  "sell": 2600
+ },
+ "grifo_solar": {
+  "id": "grifo_solar",
+  "kind": "griffin",
+  "tier": "legendary",
+  "price": 9800,
+  "icon": "griffin",
+  "stats": {
+   "atk": 16,
+   "mag": 16,
+   "spd": 10,
+   "hp": 150,
+   "crit": 5
+  },
+  "req": {
+   "level": 32
+  },
+  "name": {
+   "pt": "Grifo Solar",
+   "en": "Solar Griffin",
+   "it": "Grifone Solare",
+   "es": "Grifo Solar",
+   "ja": "太陽のグリフォン"
+  },
+  "desc": {
+   "pt": "Dizem que já voou até o sol e voltou dourado.",
+   "en": "They say it flew to the sun and came back golden.",
+   "it": "Si dice che abbia volato fino al sole e sia tornato dorato.",
+   "es": "Dicen que voló hasta el sol y volvió dorado.",
+   "ja": "太陽まで飛び、金色になって帰ってきたという。"
+  },
+  "sell": 4900
+ },
+ "grifo_aurora": {
+  "id": "grifo_aurora",
+  "kind": "griffin",
+  "tier": "divine",
+  "price": 24000,
+  "icon": "griffin",
+  "stats": {
+   "atk": 24,
+   "mag": 24,
+   "def": 12,
+   "res": 12,
+   "spd": 16,
+   "hp": 260,
+   "crit": 8
+  },
+  "req": {
+   "level": 42
+  },
+  "name": {
+   "pt": "Grifo da Aurora",
+   "en": "Aurora Griffin",
+   "it": "Grifone dell'Aurora",
+   "es": "Grifo de la Aurora",
+   "ja": "オーロラのグリフォン"
+  },
+  "desc": {
+   "pt": "Guardião ancestral do céu. Suas asas espalham a luz da aurora.",
+   "en": "An ancient guardian of the sky. Its wings scatter aurora light.",
+   "it": "Antico guardiano del cielo. Le sue ali spargono la luce dell'aurora.",
+   "es": "Antiguo guardián del cielo. Sus alas esparcen la luz de la aurora.",
+   "ja": "空の古き守護者。その翼はオーロラの光を撒く。"
+  },
+  "sell": 12000
+ },
+ "anel_cobre": {
+  "id": "anel_cobre",
+  "kind": "accessory",
+  "tier": "common",
+  "price": 90,
+  "icon": "ring",
+  "stats": {
+   "hp": 20,
+   "def": 1
+  },
+  "req": {
+   "level": 1
+  },
+  "name": {
+   "pt": "Anel de Cobre",
+   "en": "Copper Ring",
+   "it": "Anello di Rame",
+   "es": "Anillo de Cobre",
+   "ja": "銅の指輪"
+  },
+  "desc": {
+   "pt": "Um amuleto simples que dá sorte, dizem.",
+   "en": "A simple charm said to bring luck.",
+   "it": "Un semplice portafortuna, si dice.",
+   "es": "Un sencillo amuleto que da suerte, dicen.",
+   "ja": "幸運を呼ぶと言われる素朴な指輪。"
+  },
+  "sell": 45
+ },
+ "anel_vigor": {
+  "id": "anel_vigor",
+  "kind": "accessory",
+  "tier": "common",
+  "price": 180,
+  "icon": "ring",
+  "stats": {
+   "sp": 15,
+   "spRegen": 0.01
+  },
+  "req": {
+   "level": 3
+  },
+  "name": {
+   "pt": "Anel do Vigor",
+   "en": "Ring of Vigor",
+   "it": "Anello del Vigore",
+   "es": "Anillo del Vigor",
+   "ja": "活力の指輪"
+  },
+  "desc": {
+   "pt": "Aumenta e renova o vigor.",
+   "en": "Raises and renews vigor.",
+   "it": "Aumenta e rinnova il vigore.",
+   "es": "Aumenta y renueva el vigor.",
+   "ja": "気力を高め、回復させる。"
+  },
+  "sell": 90
+ },
+ "amuleto_peregrino": {
+  "id": "amuleto_peregrino",
+  "kind": "accessory",
+  "tier": "rare",
+  "price": 400,
+  "icon": "ring",
+  "stats": {
+   "res": 6,
+   "hpRegen": 0.02,
+   "mp": 10
+  },
+  "req": {
+   "level": 1
+  },
+  "name": {
+   "pt": "Amuleto do Peregrino",
+   "en": "Pilgrim's Amulet",
+   "it": "Amuleto del Pellegrino",
+   "es": "Amuleto del Peregrino",
+   "ja": "巡礼者のお守り"
+  },
+  "desc": {
+   "pt": "Presente de um monge viajante. Estranhamente frio ao toque.",
+   "en": "A gift from a traveling monk. Strangely cold to the touch.",
+   "it": "Dono di un monaco viandante. Stranamente freddo al tatto.",
+   "es": "Regalo de un monje viajero. Extrañamente frío al tacto.",
+   "ja": "旅の修道士からの贈り物。触れると妙に冷たい。"
+  },
+  "sell": 200
+ },
+ "anel_safira": {
+  "id": "anel_safira",
+  "kind": "accessory",
+  "tier": "rare",
+  "price": 600,
+  "icon": "ring",
+  "stats": {
+   "mag": 6,
+   "mp": 20,
+   "mpRegen": 0.01
+  },
+  "req": {
+   "level": 8
+  },
+  "name": {
+   "pt": "Anel de Safira",
+   "en": "Sapphire Ring",
+   "it": "Anello di Zaffiro",
+   "es": "Anillo de Zafiro",
+   "ja": "サファイアの指輪"
+  },
+  "desc": {
+   "pt": "Favorece quem estuda as artes arcanas.",
+   "en": "Favors those who study the arcane.",
+   "it": "Favorisce chi studia le arti arcane.",
+   "es": "Favorece a quienes estudian lo arcano.",
+   "ja": "秘術を学ぶ者に力を貸す。"
+  },
+  "sell": 300
+ },
+ "anel_rubi": {
+  "id": "anel_rubi",
+  "kind": "accessory",
+  "tier": "rare",
+  "price": 600,
+  "icon": "ring",
+  "stats": {
+   "atk": 6,
+   "crit": 3
+  },
+  "req": {
+   "level": 8
+  },
+  "name": {
+   "pt": "Anel de Rubi",
+   "en": "Ruby Ring",
+   "it": "Anello di Rubino",
+   "es": "Anillo de Rubí",
+   "ja": "ルビーの指輪"
+  },
+  "desc": {
+   "pt": "Aquece o sangue antes da luta.",
+   "en": "Warms the blood before a fight.",
+   "it": "Scalda il sangue prima della lotta.",
+   "es": "Calienta la sangre antes de la lucha.",
+   "ja": "戦いの前に血をたぎらせる。"
+  },
+  "sell": 300
+ },
+ "amuleto_coruja": {
+  "id": "amuleto_coruja",
+  "kind": "accessory",
+  "tier": "superrare",
+  "price": 1600,
+  "icon": "ring",
+  "stats": {
+   "mag": 10,
+   "res": 10,
+   "mp": 30
+  },
+  "req": {
+   "level": 18,
+   "stats": {
+    "mag": 40
+   }
+  },
+  "name": {
+   "pt": "Amuleto da Coruja",
+   "en": "Owl Amulet",
+   "it": "Amuleto della Civetta",
+   "es": "Amuleto del Búho",
+   "ja": "フクロウのお守り"
+  },
+  "desc": {
+   "pt": "Os olhos da coruja veem o fluxo da magia.",
+   "en": "The owl's eyes see the flow of magic.",
+   "it": "Gli occhi della civetta vedono il flusso della magia.",
+   "es": "Los ojos del búho ven el flujo de la magia.",
+   "ja": "フクロウの目は魔力の流れを見通す。"
+  },
+  "sell": 800
+ },
+ "anel_sombra": {
+  "id": "anel_sombra",
+  "kind": "accessory",
+  "tier": "superrare",
+  "price": 1700,
+  "icon": "ring",
+  "stats": {
+   "spd": 6,
+   "crit": 6,
+   "atk": 6
+  },
+  "req": {
+   "level": 18,
+   "stats": {
+    "spd": 35
+   }
+  },
+  "name": {
+   "pt": "Anel da Sombra",
+   "en": "Shadow Ring",
+   "it": "Anello dell'Ombra",
+   "es": "Anillo de la Sombra",
+   "ja": "影の指輪"
+  },
+  "desc": {
+   "pt": "Torna cada passo silencioso e cada golpe certeiro.",
+   "en": "Makes every step silent and every strike true.",
+   "it": "Rende ogni passo silenzioso e ogni colpo preciso.",
+   "es": "Hace cada paso silencioso y cada golpe certero.",
+   "ja": "足音を消し、一撃を確実にする。"
+  },
+  "sell": 850
+ },
+ "anel_fenix": {
+  "id": "anel_fenix",
+  "kind": "accessory",
+  "tier": "legendary",
+  "price": 5500,
+  "icon": "ring",
+  "stats": {
+   "hp": 150,
+   "hpRegen": 0.04,
+   "res": 12
+  },
+  "req": {
+   "level": 30
+  },
+  "name": {
+   "pt": "Anel da Fênix",
+   "en": "Phoenix Ring",
+   "it": "Anello della Fenice",
+   "es": "Anillo del Fénix",
+   "ja": "不死鳥の指輪"
+  },
+  "desc": {
+   "pt": "Uma chama que regenera feridas a cada instante.",
+   "en": "A flame that mends wounds moment by moment.",
+   "it": "Una fiamma che rimargina le ferite a ogni istante.",
+   "es": "Una llama que regenera heridas a cada instante.",
+   "ja": "傷を絶えず癒す炎を宿す指輪。"
+  },
+  "sell": 2750
+ },
+ "pingente_aurora": {
+  "id": "pingente_aurora",
+  "kind": "accessory",
+  "tier": "divine",
+  "price": 20000,
+  "icon": "ring",
+  "stats": {
+   "atk": 15,
+   "mag": 15,
+   "def": 15,
+   "res": 15,
+   "spd": 8,
+   "crit": 8,
+   "hp": 200,
+   "mp": 50,
+   "hpRegen": 0.03,
+   "mpRegen": 0.03
+  },
+  "req": {
+   "level": 45
+  },
+  "name": {
+   "pt": "Pingente da Aurora",
+   "en": "Aurora Pendant",
+   "it": "Pendente dell'Aurora",
+   "es": "Colgante de la Aurora",
+   "ja": "オーロラのペンダント"
+  },
+  "desc": {
+   "pt": "O pingente de Lyra, restaurado. Brilha com a esperança de dois irmãos.",
+   "en": "Lyra's pendant, restored. It shines with the hope of two siblings.",
+   "it": "Il pendente di Lyra, restaurato. Brilla della speranza di due fratelli.",
+   "es": "El colgante de Lyra, restaurado. Brilla con la esperanza de dos hermanos.",
+   "ja": "修復されたリラのペンダント。姉弟の希望で輝いている。"
+  },
+  "sell": 10000
+ },
+ "pingente_partido": {
+  "id": "pingente_partido",
+  "kind": "key",
+  "tier": "rare",
+  "price": 0,
+  "icon": "ring",
+  "name": {
+   "pt": "Pingente Partido",
+   "en": "Broken Pendant",
+   "it": "Pendente Spezzato",
+   "es": "Colgante Roto",
+   "ja": "壊れたペンダント"
+  },
+  "desc": {
+   "pt": "O pingente de Lyra, partido ao meio na Noite Cinzenta.",
+   "en": "Lyra's pendant, broken in half on the Grey Night.",
+   "it": "Il pendente di Lyra, spezzato a metà nella Notte Grigia.",
+   "es": "El colgante de Lyra, partido por la mitad en la Noche Gris.",
+   "ja": "灰の夜に二つに割れたリラのペンダント。"
+  },
+  "sell": 0
+ },
+ "fragmento_aurora": {
+  "id": "fragmento_aurora",
+  "kind": "key",
+  "tier": "rare",
+  "price": 0,
+  "icon": "gem",
+  "name": {
+   "pt": "Fragmento da Aurora",
+   "en": "Aurora Shard",
+   "it": "Frammento dell'Aurora",
+   "es": "Fragmento de la Aurora",
+   "ja": "オーロラの欠片"
+  },
+  "desc": {
+   "pt": "Um pedaço de luz cristalizada do céu. Pulsa suavemente.",
+   "en": "A piece of crystallized sky-light. It pulses gently.",
+   "it": "Un frammento di luce del cielo cristallizzata. Pulsa piano.",
+   "es": "Un trozo de luz del cielo cristalizada. Late suavemente.",
+   "ja": "結晶化した空の光のかけら。静かに脈打つ。"
+  },
+  "sell": 0
+ },
+ "chave_fortaleza": {
+  "id": "chave_fortaleza",
+  "kind": "key",
+  "tier": "rare",
+  "price": 0,
+  "icon": "key",
+  "name": {
+   "pt": "Chave da Fortaleza",
+   "en": "Fortress Key",
+   "it": "Chiave della Fortezza",
+   "es": "Llave de la Fortaleza",
+   "ja": "要塞の鍵"
+  },
+  "desc": {
+   "pt": "Chave de ferro com o brasão rubro do capitão.",
+   "en": "An iron key bearing the captain's crimson crest.",
+   "it": "Chiave di ferro con lo stemma cremisi del capitano.",
+   "es": "Llave de hierro con el blasón carmesí del capitán.",
+   "ja": "隊長の紅い紋章が刻まれた鉄の鍵。"
+  },
+  "sell": 0
+ },
+ "mapa_valdoria": {
+  "id": "mapa_valdoria",
+  "kind": "key",
+  "tier": "rare",
+  "price": 0,
+  "icon": "scroll",
+  "name": {
+   "pt": "Mapa de Valdoria",
+   "en": "Map of Valdoria",
+   "it": "Mappa di Valdoria",
+   "es": "Mapa de Valdoria",
+   "ja": "ヴァルドリアの地図"
+  },
+  "desc": {
+   "pt": "Um mapa gasto do reino, cheio de anotações.",
+   "en": "A worn map of the realm, full of notes.",
+   "it": "Una mappa logora del regno, piena di appunti.",
+   "es": "Un mapa gastado del reino, lleno de notas.",
+   "ja": "書き込みだらけの、使い込まれた王国の地図。"
+  },
+  "sell": 0
+ },
+ "carta_lyra": {
+  "id": "carta_lyra",
+  "kind": "key",
+  "tier": "rare",
+  "price": 0,
+  "icon": "scroll",
+  "name": {
+   "pt": "Carta de Lyra",
+   "en": "Lyra's Letter",
+   "it": "Lettera di Lyra",
+   "es": "Carta de Lyra",
+   "ja": "リラの手紙"
+  },
+  "desc": {
+   "pt": "Uma carta antiga, nunca entregue, endereçada a {hero}.",
+   "en": "An old letter, never delivered, addressed to {hero}.",
+   "it": "Una vecchia lettera, mai consegnata, indirizzata ad {hero}.",
+   "es": "Una carta antigua, nunca entregada, dirigida a {hero}.",
+   "ja": "{hero}宛ての、届けられなかった古い手紙。"
+  },
+  "sell": 0
+ },
+ "cristal_eco": {
+  "id": "cristal_eco",
+  "kind": "key",
+  "tier": "rare",
+  "price": 0,
+  "icon": "gem",
+  "name": {
+   "pt": "Cristal do Eco",
+   "en": "Echo Crystal",
+   "it": "Cristallo dell'Eco",
+   "es": "Cristal del Eco",
+   "ja": "こだまの水晶"
+  },
+  "desc": {
+   "pt": "Guarda vozes do passado. Abre o selo das Ruínas Celestes.",
+   "en": "Holds voices of the past. Opens the seal of the Celestial Ruins.",
+   "it": "Custodisce voci del passato. Apre il sigillo delle Rovine Celesti.",
+   "es": "Guarda voces del pasado. Abre el sello de las Ruinas Celestes.",
+   "ja": "過去の声を宿す水晶。天空の遺跡の封印を開く。"
+  },
+  "sell": 0
+ }
+}

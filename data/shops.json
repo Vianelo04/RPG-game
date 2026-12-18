@@ -1,0 +1,274 @@
+{
+ "mercearia_ivone": {
+  "name": {
+   "pt": "Mercearia da Dona Ivone",
+   "en": "Mrs. Ivone's Grocery",
+   "it": "Drogheria di Donna Ivone",
+   "es": "Tienda de Doña Ivone",
+   "ja": "イヴォンヌさんの雑貨屋"
+  },
+  "keeper": "ivone",
+  "greeting": {
+   "pt": "Leve duas poções, querido. Uma para você e outra para a próxima besteira que fizer.",
+   "en": "Take two potions, dear. One for you and one for the next silly thing you do.",
+   "it": "Prendi due pozioni, caro. Una per te e una per la prossima sciocchezza che farai.",
+   "es": "Llévate dos pociones, querido. Una para ti y otra para la próxima tontería que hagas.",
+   "ja": "ポーションは二つ持っていきなさい。ひとつはあなたに、もうひとつは次の無茶のためにね。"
+  },
+  "items": [
+   "pocao_menor",
+   "pocao",
+   "eter_menor",
+   "tonico",
+   "erva_regenerante",
+   "cha_vigor",
+   "panaceia",
+   "repelente",
+   "tenda",
+   "bomba_fogo"
+  ],
+  "buyRate": 1,
+  "sellRate": 0.5
+ },
+ "ferraria_oswin": {
+  "name": {
+   "pt": "Ferraria de Oswin",
+   "en": "Oswin's Forge",
+   "it": "Fucina di Oswin",
+   "es": "Herrería de Oswin",
+   "ja": "オズウィンの鍛冶場"
+  },
+  "keeper": "oswin",
+  "greeting": {
+   "pt": "Aço honesto, preço honesto. Se quebrar, a culpa é sua.",
+   "en": "Honest steel, honest price. If it breaks, that is on you.",
+   "it": "Acciaio onesto, prezzo onesto. Se si rompe, è colpa tua.",
+   "es": "Acero honrado, precio honrado. Si se rompe, es culpa tuya.",
+   "ja": "正直な鋼に正直な値段だ。折れたらお前のせいだぞ。"
+  },
+  "items": [
+   "espada_ferro",
+   "espada_aco",
+   "adaga_ferro",
+   "machado_lenhador",
+   "escudo_madeira",
+   "arco_curto",
+   "cajado_carvalho",
+   "couraca_couro",
+   "cota_malha",
+   "tunica_viajante",
+   "anel_cobre",
+   "anel_vigor"
+  ],
+  "buyRate": 1,
+  "sellRate": 0.5
+ },
+ "emporio_pino": {
+  "name": {
+   "pt": "Empório do Pino",
+   "en": "Pino's Emporium",
+   "it": "Emporio di Pino",
+   "es": "Emporio de Pino",
+   "ja": "ピーノの雑貨店"
+  },
+  "keeper": "pino",
+  "greeting": {
+   "pt": "Bem-vindo, bem-vindo! Tudo aqui é raríssimo, exclusivíssimo e, por coincidência, caríssimo!",
+   "en": "Welcome, welcome! Everything here is ultra-rare, ultra-exclusive and, by sheer coincidence, ultra-expensive!",
+   "it": "Benvenuto, benvenuto! Tutto qui è rarissimo, esclusivissimo e, per pura coincidenza, carissimo!",
+   "es": "¡Bienvenido, bienvenido! ¡Todo aquí es rarísimo, exclusivísimo y, por pura casualidad, carísimo!",
+   "ja": "いらっしゃい、いらっしゃい！ここの品は全部超レア、超限定、そしてたまたま超高級！"
+  },
+  "items": [
+   "pocao",
+   "pocao_maior",
+   "eter",
+   "tonico_forte",
+   "pena_fenix",
+   "panaceia",
+   "extrato_forca",
+   "extrato_ferro",
+   "extrato_vento",
+   "po_fraqueza",
+   "acido_corrosivo",
+   "nevoa_lenta",
+   "bomba_gelo",
+   "moeda_sorte",
+   "bolsa_mercador",
+   "tomo_sabedoria",
+   "repelente_forte",
+   "tenda",
+   "amuleto_peregrino",
+   "elixir"
+  ],
+  "buyRate": 1.3,
+  "sellRate": 0.3
+ },
+ "ferraria_durval": {
+  "name": {
+   "pt": "Forja do Durval",
+   "en": "Durval's Smithy",
+   "it": "Fucina di Durval",
+   "es": "Fragua de Durval",
+   "ja": "ドゥルヴァルの鍛冶屋"
+  },
+  "keeper": "durval",
+  "greeting": {
+   "pt": "Lâminas do porto! Cortam vento, sal e o orgulho do Oswin!",
+   "en": "Port blades! They cut wind, salt and Oswin's pride!",
+   "it": "Lame del porto! Tagliano vento, sale e l'orgoglio di Oswin!",
+   "es": "¡Hojas del puerto! ¡Cortan viento, sal y el orgullo de Oswin!",
+   "ja": "港の刃だ！風も塩も、オズウィンの鼻っ柱も切れるぞ！"
+  },
+  "items": [
+   "espada_aco",
+   "lamina_rubra",
+   "punhal_sombra",
+   "machado_guerra",
+   "arco_longo",
+   "arco_composto",
+   "escudo_ferro",
+   "cota_malha",
+   "armadura_ferro",
+   "gibao_cacador",
+   "capa_sombra",
+   "anel_rubi"
+  ],
+  "buyRate": 1,
+  "sellRate": 0.5
+ },
+ "botica_zeferina": {
+  "name": {
+   "pt": "Botica Arcana de Zeferina",
+   "en": "Zeferina's Arcane Apothecary",
+   "it": "Spezieria Arcana di Zeferina",
+   "es": "Botica Arcana de Zeferina",
+   "ja": "ゼフェリーナの魔法薬店"
+  },
+  "keeper": "zeferina",
+  "greeting": {
+   "pt": "Não toque no frasco azul. Nem no verde. Na verdade, aponte e eu pego.",
+   "en": "Don't touch the blue flask. Or the green one. Actually, just point and I will fetch it.",
+   "it": "Non toccare la fiala blu. Né quella verde. Anzi, indica e la prendo io.",
+   "es": "No toques el frasco azul. Ni el verde. Mejor señala y yo lo cojo.",
+   "ja": "青い瓶には触らないで。緑のもね。いや、指さしてくれたら私が取るわ。"
+  },
+  "items": [
+   "eter",
+   "eter_supremo",
+   "incenso_mana",
+   "orvalho_santo",
+   "extrato_arcano",
+   "pergaminho_egide",
+   "pergaminho_vendaval",
+   "po_ruina",
+   "bomba_trovao",
+   "tomo_sabedoria",
+   "gema_potencial",
+   "cajado_safira",
+   "cetro_lunar",
+   "manto_mago",
+   "anel_safira"
+  ],
+  "buyRate": 1,
+  "sellRate": 0.5
+ },
+ "estabulo_ilsa": {
+  "name": {
+   "pt": "Estábulo dos Grifos",
+   "en": "Griffin Stable",
+   "it": "Scuderia dei Grifoni",
+   "es": "Establo de Grifos",
+   "ja": "グリフォン厩舎"
+  },
+  "keeper": "ilsa",
+  "greeting": {
+   "pt": "Grifo não é cavalo. Escolhe o cavaleiro tanto quanto é escolhido. Olhe com respeito.",
+   "en": "A griffin is no horse. It chooses its rider as much as it is chosen. Look with respect.",
+   "it": "Un grifone non è un cavallo. Sceglie il cavaliere quanto viene scelto. Guarda con rispetto.",
+   "es": "Un grifo no es un caballo. Elige a su jinete tanto como es elegido. Mira con respeto.",
+   "ja": "グリフォンは馬じゃない。選ばれるのと同じだけ、乗り手を選ぶ。敬意を持って見な。"
+  },
+  "items": [
+   "pena_grifo",
+   "grifo_pardo",
+   "grifo_tempestade",
+   "grifo_neve",
+   "grifo_solar"
+  ],
+  "buyRate": 1,
+  "sellRate": 0.5
+ },
+ "acampamento_hakon": {
+  "name": {
+   "pt": "Acampamento de Hakon",
+   "en": "Hakon's Camp",
+   "it": "Accampamento di Hakon",
+   "es": "Campamento de Hakon",
+   "ja": "ハーコンの野営地"
+  },
+  "keeper": "hakon",
+  "greeting": {
+   "pt": "Pele, flecha, remédio. O frio não negocia. Eu também não.",
+   "en": "Furs, arrows, medicine. The cold does not haggle. Neither do I.",
+   "it": "Pellicce, frecce, medicine. Il freddo non tratta. Nemmeno io.",
+   "es": "Pieles, flechas, remedios. El frío no regatea. Yo tampoco.",
+   "ja": "毛皮、矢、薬。寒さは値切らない。俺もだ。"
+  },
+  "items": [
+   "pocao_maior",
+   "tonico_forte",
+   "cha_vigor",
+   "pena_fenix",
+   "tenda",
+   "repelente_forte",
+   "bomba_fogo",
+   "estandarte_guerra",
+   "arco_vento",
+   "gibao_cacador",
+   "sobretudo_nobre",
+   "escudo_torre"
+  ],
+  "buyRate": 1,
+  "sellRate": 0.5
+ },
+ "vulto_fantasma": {
+  "name": {
+   "pt": "Bazar do Vulto",
+   "en": "The Shade's Bazaar",
+   "it": "Bazar dell'Ombra",
+   "es": "Bazar del Espectro",
+   "ja": "影のバザール"
+  },
+  "keeper": "vulto",
+  "greeting": {
+   "pt": "Ah, um cliente vivo. Que raro. Aceito ouro... embora prefira lembranças.",
+   "en": "Ah, a living customer. How rare. I accept gold... though I prefer memories.",
+   "it": "Ah, un cliente vivo. Che rarità. Accetto oro... anche se preferisco i ricordi.",
+   "es": "Ah, un cliente vivo. Qué raro. Acepto oro... aunque prefiero recuerdos.",
+   "ja": "おや、生きたお客様とは珍しい。金貨も受け取りますよ……本当は思い出のほうが好きですがね。"
+  },
+  "items": [
+   "pocao_suprema",
+   "eter_supremo",
+   "elixir",
+   "lagrima_aurora",
+   "orvalho_santo",
+   "granada_sagrada",
+   "tomo_ancestral",
+   "gema_talento",
+   "espada_cristal",
+   "cajado_brasa",
+   "adaga_vibora",
+   "machado_brutal",
+   "arco_vento",
+   "armadura_cristal",
+   "armadura_rubra",
+   "veste_sacerdotal",
+   "amuleto_coruja",
+   "anel_sombra"
+  ],
+  "buyRate": 1.1,
+  "sellRate": 0.5
+ }
+}

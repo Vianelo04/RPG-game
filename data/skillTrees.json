@@ -1,0 +1,613 @@
+{
+ "aren": [
+  {
+   "skill": "aren_corte_firme",
+   "req": {
+    "level": 1,
+    "skills": []
+   },
+   "cost": 0,
+   "starter": true
+  },
+  {
+   "skill": "aren_faisca",
+   "req": {
+    "level": 1,
+    "skills": []
+   },
+   "cost": 0,
+   "starter": true
+  },
+  {
+   "skill": "aren_lamina_rubra",
+   "req": {
+    "level": 2,
+    "skills": [
+     "aren_corte_firme"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "aren_coragem",
+   "req": {
+    "level": 3,
+    "skills": []
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "aren_lampejo",
+   "req": {
+    "level": 4,
+    "skills": [
+     "aren_faisca"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "aren_marca_solar",
+   "req": {
+    "level": 6,
+    "skills": [
+     "aren_lampejo"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "aren_promessa",
+   "req": {
+    "level": 9,
+    "skills": [
+     "aren_coragem"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "aren_clarao",
+   "req": {
+    "level": 12,
+    "skills": [
+     "aren_marca_solar"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "aren_onda_brasas",
+   "req": {
+    "level": 15,
+    "skills": [
+     "aren_lamina_rubra",
+     "aren_lampejo"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "aren_chama_aurora",
+   "req": {
+    "level": 22,
+    "skills": [
+     "aren_onda_brasas",
+     "aren_promessa"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  }
+ ],
+ "brann": [
+  {
+   "skill": "brann_golpe_escudo",
+   "req": {
+    "level": 1,
+    "skills": []
+   },
+   "cost": 0,
+   "starter": true
+  },
+  {
+   "skill": "brann_provocar",
+   "req": {
+    "level": 1,
+    "skills": []
+   },
+   "cost": 0,
+   "starter": true
+  },
+  {
+   "skill": "brann_muralha",
+   "req": {
+    "level": 2,
+    "skills": []
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "brann_quebra_armadura",
+   "req": {
+    "level": 4,
+    "skills": [
+     "brann_golpe_escudo"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "brann_segundo_folego",
+   "req": {
+    "level": 6,
+    "skills": [
+     "brann_muralha"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "brann_martelo_sagrado",
+   "req": {
+    "level": 7,
+    "skills": []
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "brann_rugido",
+   "req": {
+    "level": 9,
+    "skills": [
+     "brann_provocar"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "brann_baluarte",
+   "req": {
+    "level": 11,
+    "skills": [
+     "brann_muralha"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "brann_terremoto",
+   "req": {
+    "level": 15,
+    "skills": [
+     "brann_quebra_armadura"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "brann_juramento",
+   "req": {
+    "level": 22,
+    "skills": [
+     "brann_baluarte",
+     "brann_terremoto"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  }
+ ],
+ "sef": [
+  {
+   "skill": "sef_punhalada",
+   "req": {
+    "level": 1,
+    "skills": []
+   },
+   "cost": 0,
+   "starter": true
+  },
+  {
+   "skill": "sef_areia_olhos",
+   "req": {
+    "level": 1,
+    "skills": []
+   },
+   "cost": 0,
+   "starter": true
+  },
+  {
+   "skill": "sef_lamina_venenosa",
+   "req": {
+    "level": 2,
+    "skills": [
+     "sef_punhalada"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "sef_foco_letal",
+   "req": {
+    "level": 4,
+    "skills": []
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "sef_rajada",
+   "req": {
+    "level": 6,
+    "skills": [
+     "sef_punhalada"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "sef_lamina_sombria",
+   "req": {
+    "level": 8,
+    "skills": []
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "sef_bomba_fumaca",
+   "req": {
+    "level": 10,
+    "skills": [
+     "sef_areia_olhos"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "sef_nuvem_toxica",
+   "req": {
+    "level": 13,
+    "skills": [
+     "sef_lamina_venenosa"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "sef_execucao",
+   "req": {
+    "level": 20,
+    "skills": [
+     "sef_rajada",
+     "sef_foco_letal"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  }
+ ],
+ "mira": [
+  {
+   "skill": "mira_raio_arcano",
+   "req": {
+    "level": 1,
+    "skills": []
+   },
+   "cost": 0,
+   "starter": true
+  },
+  {
+   "skill": "mira_toque_cura",
+   "req": {
+    "level": 1,
+    "skills": []
+   },
+   "cost": 0,
+   "starter": true
+  },
+  {
+   "skill": "mira_cura",
+   "req": {
+    "level": 2,
+    "skills": [
+     "mira_toque_cura"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "mira_golpe_cajado",
+   "req": {
+    "level": 3,
+    "skills": []
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "mira_escudo_luz",
+   "req": {
+    "level": 5,
+    "skills": []
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "mira_maldicao",
+   "req": {
+    "level": 7,
+    "skills": [
+     "mira_raio_arcano"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "mira_cura_coletiva",
+   "req": {
+    "level": 10,
+    "skills": [
+     "mira_cura"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "mira_nevoa_gelida",
+   "req": {
+    "level": 12,
+    "skills": [
+     "mira_maldicao"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "mira_bencao",
+   "req": {
+    "level": 14,
+    "skills": [
+     "mira_escudo_luz"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "mira_julgamento",
+   "req": {
+    "level": 20,
+    "skills": [
+     "mira_nevoa_gelida",
+     "mira_bencao"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  }
+ ],
+ "kael": [
+  {
+   "skill": "kael_tiro_rapido",
+   "req": {
+    "level": 1,
+    "skills": []
+   },
+   "cost": 0,
+   "starter": true
+  },
+  {
+   "skill": "kael_olho_aguia",
+   "req": {
+    "level": 1,
+    "skills": []
+   },
+   "cost": 0,
+   "starter": true
+  },
+  {
+   "skill": "kael_marcar_presa",
+   "req": {
+    "level": 3,
+    "skills": []
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "kael_flecha_perfurante",
+   "req": {
+    "level": 4,
+    "skills": [
+     "kael_tiro_rapido"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "kael_flecha_vento",
+   "req": {
+    "level": 6,
+    "skills": []
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "kael_grito_cacada",
+   "req": {
+    "level": 9,
+    "skills": [
+     "kael_olho_aguia"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "kael_chuva_flechas",
+   "req": {
+    "level": 11,
+    "skills": [
+     "kael_flecha_perfurante"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "kael_flechas_enredantes",
+   "req": {
+    "level": 13,
+    "skills": [
+     "kael_marcar_presa"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "kael_flecha_trovao",
+   "req": {
+    "level": 16,
+    "skills": [
+     "kael_flecha_vento"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "kael_tiro_nobre",
+   "req": {
+    "level": 22,
+    "skills": [
+     "kael_chuva_flechas",
+     "kael_grito_cacada"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  }
+ ],
+ "tova": [
+  {
+   "skill": "tova_martelada",
+   "req": {
+    "level": 1,
+    "skills": []
+   },
+   "cost": 0,
+   "starter": true
+  },
+  {
+   "skill": "tova_gargalhada",
+   "req": {
+    "level": 1,
+    "skills": []
+   },
+   "cost": 0,
+   "starter": true
+  },
+  {
+   "skill": "tova_esmagar",
+   "req": {
+    "level": 2,
+    "skills": [
+     "tova_martelada"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "tova_quebra_ossos",
+   "req": {
+    "level": 4,
+    "skills": []
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "tova_forja_ardente",
+   "req": {
+    "level": 6,
+    "skills": []
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "tova_brado_forja",
+   "req": {
+    "level": 9,
+    "skills": [
+     "tova_gargalhada"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "tova_intimidar",
+   "req": {
+    "level": 11,
+    "skills": [
+     "tova_quebra_ossos"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "tova_redemoinho",
+   "req": {
+    "level": 14,
+    "skills": [
+     "tova_esmagar"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "tova_golpe_titanico",
+   "req": {
+    "level": 22,
+    "skills": [
+     "tova_redemoinho",
+     "tova_brado_forja"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  }
+ ]
+}
