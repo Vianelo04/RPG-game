@@ -120,7 +120,7 @@
       type: 'town',
       music: 'town',
       bg: '#2a1e18',
-      tileset: 'town',
+      tileset: 'interior',
       rows: [
         'wwwwwwwwwwwwwwwwwwwwwwwwwwwwww',
         'wwwwwwwwwwwwwwwwwwwwwwwwwwwwww',
@@ -168,7 +168,7 @@
       type: 'town',
       music: 'town',
       bg: '#2e1a12',
-      tileset: 'town',
+      tileset: 'interior',
       rows: [
         'wwwwwwwwwwwwwwwwwwwwwwwwwwwwww',
         'wwwwwwwwwwwwwwwwwwwwwwwwwwwwww',
@@ -314,6 +314,15 @@
           script: 'ev_trilha_bloqueio',
           block: true,
           cond: { flag: 'alfa_defeated', is: false }
+        },
+        {
+          x: 9,
+          y: 1,
+          w: 3,
+          h: 1,
+          script: 'ev_trilha_norte_bloqueio',
+          block: true,
+          cond: { flag: 'caelum_conheceu', is: false }
         }
       ],
       warps: [
@@ -560,7 +569,7 @@
         { x: 9, y: 13, to: 'loja_porto', tx: 14, ty: 9, dir: 'up' },
         { x: 27, y: 0, to: 'cavernas_cristal', tx: 23, ty: 31, dir: 'up' },
         { x: 28, y: 0, to: 'cavernas_cristal', tx: 24, ty: 31, dir: 'up' },
-        { x: 29, y: 0, to: 'cavernas_cristal', tx: 25, ty: 31, dir: 'up' }
+        { x: 29, y: 0, to: 'cavernas_cristal', tx: 24, ty: 31, dir: 'up' }
       ]
     },
     taverna: {
@@ -569,7 +578,7 @@
       type: 'town',
       music: 'town',
       bg: '#2a1a10',
-      tileset: 'town',
+      tileset: 'interior',
       rows: [
         'wwwwwwwwwwwwwwwwwwwwwwwwwwwwww',
         'wwwwwwwwwwwwwwwwwwwwwwwwwwwwww',
@@ -625,7 +634,7 @@
       type: 'town',
       music: 'town',
       bg: '#2a2014',
-      tileset: 'town',
+      tileset: 'interior',
       rows: [
         'wwwwwwwwwwwwwwwwwwwwwwwwwwwwww',
         'wwwwwwwwwwwwwwwwwwwwwwwwwwwwww',
@@ -932,7 +941,7 @@
         'wwwwwooooooooooooopoooooooooooopooooooooooootoowwwwww',
         'wwwwwwwwowwwwwwwwwwooooooooooooowwwwwwwwwwwooooowwwww',
         'wwwwwwwwowwwwwwwwwwpooooooooooopwwwwwwwwwwwwwowwwwwww',
-        'wowowowowwwwwwwwwwwooooooooooooowwwwwwwwwwwwwowwwwwww',
+        'wowowowoowwwwwwwwwwooooooooooooowwwwwwwwwwwwoowwwwwww',
         'wowowowooooooooowwwpooooSooooopwwwwwwwwwwwwwowwwwwwww',
         'wooooooooooooooowwwwwwwooooowwwwwwwwwwwwwwwwowwwwwwww',
         'wwwwwwwwwwwwwwwowwwwwwwooooowwwwwwwwooooooooooowwwwww',

@@ -90,7 +90,7 @@
   const T = function (key, params) {
     const k = 'battle_' + key;
     let s = typeof G.t === 'function' ? G.t(k, params) : k;
-    if (!s || s === k) {
+    if (!s || s === k || (STR[key] && /\{\w+\}/.test(s))) {
       const e = STR[key];
       if (!e) return key;
       if (typeof G.tr === 'function') return G.tr(e, params);
@@ -859,7 +859,7 @@
       if (info.type === 'buff') return a === 'shield' ? 'shield' : 'buff';
       if (info.type === 'debuff') return a === 'poison' ? 'poison' : 'debuff';
       if (a === 'multi') return 'slash';
-      if (a === 'arrow' || a === 'rain') return 'thrust';
+      if (a === 'arrow' || a === 'rain') return 'hit';
       if (a === 'bounce') return 'hit';
       return C.fxFor(info);
     };
@@ -992,7 +992,8 @@
       if (info.type === 'heal') {
         if (!t.alive) return;
         const amt = C.applyHp(t, C.healAmount(actor, t, info));
-        popup(t, '+' + amt, '#7bff9a', { size: 14 });
+        if (amt > 0) popup(t, '+' + amt, '#7bff9a', { size: 14 });
+        else popup(t, 'MAX', '#b8ffc8', { size: 11 });
         return;
       }
       const r = C.calcDamage(actor, t, info);
@@ -1306,7 +1307,7 @@
               }
             });
             yield 0.24;
-            hitAll(actor, info, targets, h, 'thrust');
+            hitAll(actor, info, targets, h, 'hit');
             yield 0.12;
           }
         } else {
@@ -1320,7 +1321,7 @@
             sfx('cursor');
             actor.frame = 2;
             yield dur;
-            hitAll(actor, info, targets, h, 'thrust');
+            hitAll(actor, info, targets, h, 'hit');
             yield h < info.hits - 1 ? 0.12 : 0.1;
             actor.frame = 1;
           }
@@ -1534,6 +1535,8 @@
           if (!r.revived) impactFx('heal', c.x, c.y);
           popup(u, '+' + r.hp, '#7bff9a', { size: 14 });
           sfx('heal');
+        } else if ((eff.heal || eff.healPct) && u.alive && !r.revived && !r.mp && !r.sp) {
+          popup(u, 'MAX', '#b8ffc8', { size: 11 });
         }
         if (r.mp > 0) {
           effect('aura', c.x, c.y, { life: 0.8, color: '#5aa9ff' });
@@ -2311,6 +2314,31 @@
       ctx.restore();
     };
 
+    const unitNear = function (x, y) {
+      let best = null;
+      let bd = 40;
+      allUnits().forEach(function (u) {
+        if (!u.home || (u.dying && u.dying > 0.9)) return;
+        const c = center(u);
+        const d = Math.hypot(c.x - x, c.y - y);
+        if (d < bd) { bd = d; best = u; }
+      });
+      return best;
+    };
+
+    const tintUnit = function (ctx, u, color, a) {
+      if (a <= 0.01) return;
+      const m = metrics(u);
+      const img = m.img;
+      if (!img) return;
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, a) * (u.alpha === undefined ? 1 : u.alpha);
+      ctx.translate(Math.round(m.x), Math.round(m.feetY));
+      ctx.scale((u.sx || 1) * m.scale, (u.sy || 1) * m.scale);
+      ctx.drawImage(silhouette(img, color), -Math.round(img.width / 2), -(spriteBounds(img).bottom));
+      ctx.restore();
+    };
+
     const drawBadge = function (ctx, x, y, b) {
       const col = STAT_COLORS[b.stat] || '#cccccc';
       ctx.save();
@@ -2496,23 +2524,23 @@
           ctx.fillRect(Math.cos(ang) * r * 0.86 - 1, Math.sin(ang) * r * 0.86 - 1, 2, 2);
         }
         ctx.setTransform(1, 0, 0, 1, 0, 0);
-        const g = ctx.createLinearGradient(0, e.y - 60, 0, e.y);
-        g.addColorStop(0, 'rgba(255,255,255,0)');
-        g.addColorStop(1, col);
-        ctx.globalAlpha = a * 0.25;
-        ctx.fillStyle = g;
-        ctx.fillRect(Math.round(e.x - r * 0.8), Math.round(e.y - 60), Math.round(r * 1.6), 60);
       } else if (e.type === 'aura') {
         const a = Math.sin(p * Math.PI);
         const big = e.big ? 1.6 : 1;
-        const g = ctx.createLinearGradient(0, e.y + 30 * big, 0, e.y - 40 * big);
-        g.addColorStop(0, col);
-        g.addColorStop(1, 'rgba(255,255,255,0)');
         ctx.globalCompositeOperation = 'lighter';
-        ctx.globalAlpha = a * 0.45;
-        ctx.fillStyle = g;
         const w = 30 * big;
-        ctx.fillRect(Math.round(e.x - w / 2), Math.round(e.y - 40 * big), Math.round(w), Math.round(70 * big));
+        const tu = e.unit || unitNear(e.x, e.y);
+        if (tu) tintUnit(ctx, tu, col, a * 0.55);
+        else {
+          const rg = ctx.createRadialGradient(e.x, e.y, 0, e.x, e.y, w * 0.8);
+          rg.addColorStop(0, col);
+          rg.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.globalAlpha = a * 0.35;
+          ctx.fillStyle = rg;
+          ctx.beginPath();
+          ctx.arc(e.x, e.y, w * 0.8, 0, TAU);
+          ctx.fill();
+        }
         ctx.globalAlpha = a * 0.8;
         ctx.strokeStyle = col;
         ctx.lineWidth = 1;
@@ -2812,6 +2840,7 @@
       ctx.translate(Math.round(pos.x), Math.round(pos.y));
       if (e.kind === 'arrow') {
         ctx.rotate(ang);
+        ctx.scale(1.35, 1.35);
         ctx.fillStyle = '#0b0817';
         ctx.fillRect(-12, -1.5, 16, 3);
         ctx.fillStyle = '#c89a5a';
@@ -3127,15 +3156,17 @@
         const cls = C.classOf(u.classId);
         const nameCol = !u.alive ? '#ff6b6b' : active ? '#fff0b8' : '#f4ead5';
         text(ctx, u.name, x + 31, ry + 1, { size: 10, color: nameCol, maxW: 64 });
-        text(ctx, tr(STR.lv) + u.level, x + 31, ry + 10, { size: 7, color: (cls && cls.color) || '#a69cc4', weight: 'normal' });
+        text(ctx, tr(STR.lv) + u.level, x + 31, ry + 10, { size: 7, color: '#e8dcc0', weight: 'normal' });
         const hpCol = u.hp / u.stats.hp < 0.25 ? '#ff6b6b' : '#ffffff';
         bar(ctx, x + 100, ry + 4, 150, 8, u.hp, u.stats.hp, 'hp', { key: 'bt_hp_' + u.uid, ticks: false });
         text(ctx, 'HP', x + 103, ry + 3, { size: 8, color: '#ffffff' });
         text(ctx, Math.round(u.hp) + '/' + u.stats.hp, x + 247, ry + 3, { size: 8, align: 'right', color: hpCol });
-        bar(ctx, x + 262, ry + 6, 96, 4, u.mp, u.stats.mp, 'mp', { key: 'bt_mp_' + u.uid, ticks: false });
-        text(ctx, 'MP ' + u.mp, x + 262, ry - 3, { size: 7, color: '#8cc8ff' });
-        bar(ctx, x + 370, ry + 6, 96, 4, u.sp, u.stats.sp, 'sp', { key: 'bt_sp_' + u.uid, ticks: false });
-        text(ctx, 'SP ' + u.sp, x + 370, ry - 3, { size: 7, color: '#b8f07a' });
+        bar(ctx, x + 262, ry + 10, 96, 4, u.mp, u.stats.mp, 'mp', { key: 'bt_mp_' + u.uid, ticks: false });
+        text(ctx, 'MP', x + 262, ry + 1, { size: 7, color: '#8cc8ff' });
+        text(ctx, String(u.mp), x + 358, ry + 1, { size: 7, color: '#d8ecff', align: 'right' });
+        bar(ctx, x + 370, ry + 10, 96, 4, u.sp, u.stats.sp, 'sp', { key: 'bt_sp_' + u.uid, ticks: false });
+        text(ctx, 'SP', x + 370, ry + 1, { size: 7, color: '#b8f07a' });
+        text(ctx, String(u.sp), x + 466, ry + 1, { size: 7, color: '#e4ffcc', align: 'right' });
         const tags = C.buffSummary(u);
         tags.slice(0, 3).forEach(function (b, k) {
           drawBadge(ctx, x + 472 + k * 11, ry + 3, b);
@@ -3159,16 +3190,16 @@
       }
       const list = commandList(m);
       list.forEach(function (c, i) {
-        const ry = y + 6 + i * 12.4;
+        const ry = y + 6 + i * 11.6;
         const sel = i === m.idx && m.mode === 'command';
         const on = i === m.idx;
         if (on) {
           ctx.save();
           ctx.fillStyle = m.mode === 'command' ? 'rgba(232,192,106,0.22)' : 'rgba(255,255,255,0.08)';
-          ctx.fillRect(x + 6, Math.round(ry), w - 12, 12);
+          ctx.fillRect(x + 6, Math.round(ry), w - 12, 11);
           ctx.restore();
         }
-        text(ctx, c.label, x + 22, Math.round(ry) + 1, { size: 10, color: !c.enabled ? '#6a6188' : on ? '#fff0b8' : '#f4ead5' });
+        text(ctx, c.label, x + 22, Math.round(ry) + 1, { size: 9.5, maxW: w - 30, color: !c.enabled ? '#6a6188' : on ? '#fff0b8' : '#f4ead5' });
         if (sel) {
           if (G.UI && G.UI.cursor) G.UI.cursor(ctx, x + 19, Math.round(ry) + 6, s.t);
           else drawArrow(ctx, x + 14, Math.round(ry) + 9, '#ffe38a');
@@ -3193,10 +3224,10 @@
     };
 
     const drawListPanel = function (ctx, title, rows, idx, drawRow, desc) {
-      const x = 128;
-      const y = 134;
-      const w = 300;
-      const h = 136;
+      const x = 268;
+      const y = 128;
+      const w = 206;
+      const h = 142;
       panel(ctx, x, y, w, h, { title: title });
       const visible = 6;
       const start = clamp(idx - 2, 0, Math.max(0, rows.length - visible));
@@ -3229,7 +3260,7 @@
           text(ctx, ln, x + 12, y + 104 + i * 10, { size: 8, color: '#c8bfe0', weight: 'normal' });
         });
       }
-      text(ctx, T('confirm_hint'), x + w - 10, y + h - 2, { size: 7, color: '#6a6188', align: 'right', weight: 'normal' });
+      text(ctx, T('confirm_hint'), x + w - 10, y + h - 13, { size: 7, color: '#6a6188', align: 'right', weight: 'normal' });
     };
 
     const drawSubmenu = function (ctx) {
@@ -3250,8 +3281,8 @@
           ctx.fillStyle = col;
           ctx.fillRect(x + 1, y + 4, 5, 5);
           ctx.restore();
-          text(ctx, r.info.name, x + 12, y, { size: 10, color: r.ok ? '#f4ead5' : '#6a6188', maxW: w - 100 });
-          text(ctx, tr(STR.lv) + r.info.level, x + w - 72, y + 2, { size: 7, color: r.ok ? '#a69cc4' : '#4a4268', weight: 'normal' });
+          text(ctx, r.info.name, x + 12, y, { size: 10, color: r.ok ? '#f4ead5' : '#6a6188', maxW: w - 88 });
+          text(ctx, tr(STR.lv) + r.info.level, x + w - 66, y + 2, { size: 7, color: r.ok ? '#a69cc4' : '#4a4268', weight: 'normal' });
           const c = r.info.cost;
           let ctext = '—';
           let ccol = '#a69cc4';
@@ -3265,7 +3296,7 @@
             ctext = c.sp + ' SP';
             ccol = '#b8f07a';
           }
-          text(ctx, ctext, x + w, y + 1, { size: 9, color: r.ok ? ccol : '#6a4a5a', align: 'right' });
+          text(ctx, ctext, x + w, y + 1, { size: ctext.length > 7 ? 7 : 9, color: r.ok ? ccol : '#6a4a5a', align: 'right' });
         }, desc);
       } else if (mode === 'items') {
         const items = C.itemList();
@@ -3495,7 +3526,7 @@
       icon(ctx, 'coin', '#ffd24a', rx + 10, y - 2, 1);
       text(ctx, T('gold'), rx + 30, y, { size: 10, color: '#c8bfe0' });
       const goldShown = Math.round(rwd.gold * clamp((t - 0.5) / 0.8, 0, 1));
-      text(ctx, '+' + goldShown, rx + rw - 12, y, { size: 11, color: '#ffd24a', align: 'right' });
+      text(ctx, '+' + (G.UI && G.UI.formatNum ? G.UI.formatNum(goldShown) : goldShown), rx + rw - 12, y, { size: 11, color: '#ffd24a', align: 'right' });
       y += 16;
       icon(ctx, 'tome', '#fff0a8', rx + 10, y - 2, 1);
       text(ctx, T('exp'), rx + 30, y, { size: 10, color: '#c8bfe0' });

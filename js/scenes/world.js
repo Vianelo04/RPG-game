@@ -27,15 +27,15 @@
   const TALL = { tree: 1, lamp: 1, pillar: 1, crystal: 1 };
   const ANIM = { water: 0.28, lava: 0.22, flowers: 0.4, tallgrass: 0.35 };
   const NO_ENCOUNTER = { path: 1, bridge: 1, door: 1, stairs: 1, floor: 0 };
-  const GROUND_BY_SET = { grass: 'grass', town: 'grass', forest: 'grass', cave: 'floor', snow: 'snow', desert: 'sand', castle: 'floor', ruins: 'floor' };
-  const BG_BY_SET = { grass: 'field', town: 'town', forest: 'forest', cave: 'cave', snow: 'snow', desert: 'desert', castle: 'castle', ruins: 'ruins' };
+  const GROUND_BY_SET = { grass: 'grass', town: 'grass', forest: 'grass', cave: 'floor', snow: 'snow', desert: 'sand', castle: 'floor', ruins: 'floor', interior: 'floor' };
+  const BG_BY_SET = { grass: 'field', town: 'town', forest: 'forest', cave: 'cave', snow: 'snow', desert: 'desert', castle: 'castle', ruins: 'ruins', interior: 'town' };
 
   const LIGHT_PROFILES = {
     town: { dark: 0.16, tint: 'rgba(255,170,90,0.07)', top: 'rgba(255,190,120,0.10)', heroLight: 0, aurora: true },
     route: { dark: 0.04, tint: 'rgba(120,200,190,0.05)', top: 'rgba(160,220,255,0.10)', heroLight: 0, aurora: true },
     dungeon: { dark: 0.62, tint: 'rgba(60,40,140,0.12)', top: null, heroLight: 130, aurora: false },
     castle: { dark: 0.46, tint: 'rgba(160,40,50,0.10)', top: null, heroLight: 120, aurora: false },
-    cave: { dark: 0.66, tint: 'rgba(40,80,160,0.12)', top: null, heroLight: 135, aurora: false },
+    cave: { dark: 0.5, tint: 'rgba(40,80,160,0.12)', top: null, heroLight: 165, aurora: false },
     ruins: { dark: 0.30, tint: 'rgba(150,90,220,0.10)', top: 'rgba(190,150,255,0.10)', heroLight: 110, aurora: true },
     snow: { dark: 0.06, tint: 'rgba(170,210,255,0.10)', top: 'rgba(220,240,255,0.12)', heroLight: 0, aurora: true },
     desert: { dark: 0.02, tint: 'rgba(255,190,100,0.08)', top: 'rgba(255,220,150,0.10)', heroLight: 0, aurora: false }
@@ -442,6 +442,40 @@
       return true;
     };
 
+    const VOID_WALL_SETS = { interior: 1, ruins: 1, castle: 1 };
+    const CAP_COLORS = { interior: ['#3a2a22', '#6a4e3a', '#1a120e'], ruins: ['#2e2850', '#5a5288', '#140f28'], castle: ['#2a1622', '#5a3448', '#12080e'] };
+    const isWallAt = function (m, tx, ty) {
+      if (tx < 0 || ty < 0 || tx >= m.w || ty >= m.h) return true;
+      return m.tiles[ty][tx] === 'wall';
+    };
+    const wallRole = function (m, tx, ty) {
+      if (ty + 1 < m.h && !isWallAt(m, tx, ty + 1)) return 'face';
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if (!isWallAt(m, tx + dx, ty + dy)) return 'cap';
+      if (ty + 2 < m.h && !isWallAt(m, tx, ty + 2)) return 'cap';
+      return 'void';
+    };
+    const drawWallCap = function (x, m, tx, ty) {
+      const role = wallRole(m, tx, ty);
+      if (role === 'void') return;
+      const px = tx * TS;
+      const py = ty * TS;
+      const cols = CAP_COLORS[m.tileset] || CAP_COLORS.interior;
+      x.fillStyle = cols[0];
+      x.fillRect(px, py, TS, TS);
+      x.fillStyle = cols[1];
+      const capBelow = ty + 1 < m.h && wallRole(m, tx, ty + 1) === 'face';
+      const sideL = !isWallAt(m, tx - 1, ty) || (!capBelow && !isWallAt(m, tx - 1, ty + 1)) || (capBelow && ty + 2 < m.h && !isWallAt(m, tx - 1, ty + 2) && isWallAt(m, tx, ty + 2));
+      const sideR = !isWallAt(m, tx + 1, ty) || (!capBelow && !isWallAt(m, tx + 1, ty + 1)) || (capBelow && ty + 2 < m.h && !isWallAt(m, tx + 1, ty + 2) && isWallAt(m, tx, ty + 2));
+      if (sideL) x.fillRect(px, py, 2, TS);
+      if (sideR) x.fillRect(px + TS - 2, py, 2, TS);
+      if (!isWallAt(m, tx, ty - 1)) x.fillRect(px, py, TS, 2);
+      if (capBelow) {
+        x.fillRect(px, py + TS - 3, TS, 3);
+        x.fillStyle = cols[2];
+        x.fillRect(px, py + TS - 1, TS, 1);
+      }
+    };
+
     const buildStatic = function (m) {
       const cv = makeCanvas(m.w * TS, m.h * TS);
       const x = cv.ctx;
@@ -457,7 +491,50 @@
           const onGround = ON_GROUND[name] || (m.tall[ty][tx]);
           if (onGround || name === 'chest') x.drawImage(tileArt(m.ground, m.tileset, 0), tx * TS, ty * TS, TS, TS);
           if (m.tall[ty][tx] || name === 'chest') continue;
+          if (name === 'wall' && VOID_WALL_SETS[m.tileset] && wallRole(m, tx, ty) !== 'face') {
+            drawWallCap(x, m, tx, ty);
+            continue;
+          }
           x.drawImage(tileArt(name, m.tileset, 0), tx * TS, ty * TS, TS, TS);
+          if (m.tileset === 'interior' && name === 'floor') {
+            for (let hb = 0; hb < 2; hb++) {
+              const hv = Math.imul(tx + 7, 73856093) ^ Math.imul(ty * 2 + hb + 3, 19349663);
+              const hu = (hv >>> 0) % 997;
+              if (hu % 100 < 40) {
+                const sx = tx * TS + 4 + (hu % 12) * 2;
+                x.fillStyle = 'rgba(46,24,10,0.85)';
+                x.fillRect(sx, ty * TS + hb * 16, 2, 14);
+                x.fillStyle = 'rgba(255,220,170,0.18)';
+                x.fillRect(sx + 2, ty * TS + hb * 16, 2, 14);
+              }
+            }
+          }
+        }
+      }
+      if (m.ground === 'snow') {
+        for (let ty = 0; ty < m.h; ty++) {
+          for (let tx = 0; tx < m.w; tx++) {
+            if (m.tiles[ty][tx] !== 'snow') continue;
+            const hu = ((Math.imul(tx + 11, 73856093) ^ Math.imul(ty + 5, 19349663)) >>> 0) % 1000;
+            if (hu > 260) continue;
+            const ox = tx * TS + 4 + (hu % 20);
+            const oy = ty * TS + 6 + ((hu >> 3) % 18);
+            if (hu % 3 === 0) {
+              x.fillStyle = 'rgba(120,140,190,0.35)';
+              x.fillRect(ox, oy, 8, 2);
+              x.fillRect(ox + 2, oy + 2, 8, 2);
+              x.fillStyle = 'rgba(255,255,255,0.7)';
+              x.fillRect(ox, oy - 2, 8, 2);
+            } else if (hu % 3 === 1) {
+              x.fillStyle = 'rgba(255,255,255,0.85)';
+              x.fillRect(ox, oy, 2, 2);
+              x.fillRect(ox + 6, oy + 4, 2, 2);
+            } else {
+              x.fillStyle = 'rgba(110,130,180,0.3)';
+              x.fillRect(ox, oy, 4, 2);
+              x.fillRect(ox + 8, oy + 6, 4, 2);
+            }
+          }
         }
       }
       for (let ty = 0; ty < m.h; ty++) {
@@ -2092,12 +2169,13 @@
       ctx.save();
       ctx.globalAlpha = a;
       const ob = objective();
-      const title = ob ? ob.title : tt('world_objective', 'Objective');
+      const title = ob ? ob.title : '';
       const text = ob ? ob.text : tt('world_no_objective', 'Explore Valdoria');
       ctx.font = font(10);
       const lines = DX().wrap ? DX().wrap(ctx, text, 196).slice(0, 2) : [text];
       const bw = 216;
-      const bh = 26 + lines.length * 12;
+      const ty0 = title ? 26 : 14;
+      const bh = ty0 + lines.length * 12;
       const bx = 6;
       const by = 22;
       const g = ctx.createLinearGradient(bx, 0, bx + bw, 0);
@@ -2126,9 +2204,9 @@
       } else textShadow(ctx, title, bx + 8, by + 13, '#ffe7a6');
       ctx.restore();
       ctx.font = font(10);
-      for (let i = 0; i < lines.length; i++) textShadow(ctx, lines[i], bx + 8, by + 26 + i * 12, '#e8e2f4');
+      for (let i = 0; i < lines.length; i++) textShadow(ctx, lines[i], bx + 8, by + ty0 + i * 12, '#e8e2f4');
       const gold = Math.round(S.goldShown || 0);
-      const gs = tt('world_gold', '{n} G', { n: gold.toLocaleString() });
+      const gs = G.UI && G.UI.formatNum ? G.UI.formatNum(gold) : String(gold);
       ctx.font = font(12);
       const gw = Math.ceil(ctx.measureText(gs).width) + 34;
       const gx = W - gw - 8;

@@ -14,6 +14,8 @@
     beast: { hp: 1, mp: 0.6, sp: 1.3, atk: 1.1, mag: 0.6, def: 0.9, res: 0.7, spd: 1.2, crit: 8 }
   };
 
+  const EARLY_POWER = [0.5, 0.5, 0.5, 0.55, 0.55, 0.55, 0.6, 0.7, 0.8];
+
   const xpFor = (lv) => Math.round((20 * Math.pow(lv, 1.6) + 15 * lv) / 6);
   const goldFor = (lv) => Math.round(5 + lv * 4.2);
 
@@ -45,7 +47,12 @@
       xp: Math.round(xpFor(lv) * (def.xpMult || 1)),
       gold: Math.round(goldFor(lv) * (def.goldMult || 1))
     }, def);
-    out.stats = def.stats || statsFor(lv, def.classId, def.tweak);
+    out.stats = Object.assign({}, def.stats || statsFor(lv, def.classId, def.tweak));
+    const early = lv < EARLY_POWER.length ? EARLY_POWER[Math.max(0, lv)] : 1;
+    if (early < 1) {
+      out.stats.atk = Math.max(1, Math.round(out.stats.atk * early));
+      out.stats.mag = Math.max(1, Math.round(out.stats.mag * early));
+    }
     delete out.tweak;
     delete out.xpMult;
     delete out.goldMult;
@@ -59,7 +66,7 @@
       name: L('Limo Sonolento', 'Drowsy Slime', 'Melma Assonnata', 'Limo Somnoliento', 'ねむたいスライム'),
       desc: L('Um limo tão preguiçoso que boceja entre os golpes. Perfeito para treinar.', 'A slime so lazy it yawns between blows. Perfect for practice.', 'Una melma così pigra che sbadiglia tra un colpo e l\'altro. Perfetta per allenarsi.', 'Un limo tan perezoso que bosteza entre golpes. Perfecto para entrenar.', '攻撃の合間にあくびをするほど怠けたスライム。練習相手にぴったり。'),
       classId: 'bruiser', level: 1, ai: 'random',
-      stats: { hp: 24, mp: 0, sp: 10, atk: 6, mag: 2, def: 2, res: 2, spd: 4, crit: 0 },
+      stats: { hp: 130, mp: 0, sp: 10, atk: 8, mag: 2, def: 2, res: 2, spd: 4, crit: 0 },
       skills: ['e_golpe_lodo'],
       sprite: { type: 'slime', colors: ['#9fe8a8', '#2f5a3a', '#ffffff'], size: 1 },
       xp: 18, gold: 10, drops: [{ item: 'pocao_menor', chance: 1 }],

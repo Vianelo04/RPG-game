@@ -637,8 +637,8 @@
       const e = qty.e;
       const a = Math.min(1, qty.t * 7);
       UI.dim(ctx, 0.5 * a);
-      const w = 300;
-      const h = 150;
+      const w = 330;
+      const h = 154;
       const off = qty.shake > 0 ? Math.round(Math.sin(qty.t * 80) * 4 * (qty.shake / 0.35)) : 0;
       const x = Math.round((W - w) / 2) + off;
       const y = Math.round((H - h) / 2 + (1 - a) * 10);
@@ -652,9 +652,9 @@
       UI.itemIcon(ctx, e.item, x + 16, y + 16);
       UI.tierText(ctx, L(e.item.name), e.item.tier || 'common', x + 38, y + 18, { size: 12, maxW: w - 54 });
       const conf = buying ? T('shop_confirm_buy', { item: L(e.item.name), n: qty.n, price: UI.formatNum(total) }) : T('shop_confirm_sell', { item: L(e.item.name), n: qty.n, price: UI.formatNum(total) });
-      UI.paragraph(ctx, conf, x + 16, y + 38, w - 32, { size: 9, color: C.dim, maxLines: 2, lineH: 11 });
+      UI.paragraph(ctx, conf, x + 16, y + 37, w - 32, { size: 10, color: '#ddd4f0', maxLines: 2, lineH: 12 });
       UI.text(ctx, T('shop_qty'), x + 16, y + 68, { size: 10, color: C.text });
-      const qx = x + w - 90;
+      const qx = x + w - 112;
       ctx.save();
       ctx.fillStyle = '#0b0817';
       ctx.fillRect(qx - 1, y + 63, 62, 20);
@@ -666,17 +666,17 @@
       UI.text(ctx, '×' + qty.n, qx + 30, y + 66, { size: 13, align: 'center', color: '#ffffff' });
       UI.text(ctx, '/' + qty.max, qx + 84, y + 69, { size: 8, color: C.faint });
       UI.divider(ctx, x + 12, y + 90, w - 24);
-      UI.text(ctx, UI.formatNum(e.price) + ' ' + T('shop_each') + ' × ' + qty.n, x + 16, y + 98, { size: 9, color: C.dim });
+      UI.text(ctx, UI.formatNum(e.price) + ' ' + T('shop_each') + ' × ' + qty.n, x + 16, y + 98, { size: 10, color: '#cfc6e6' });
       UI.coin(ctx, x + w - 120, y + 95);
       const blink = bad ? 0.65 + 0.35 * Math.sin(qty.t * 10) : 1;
       UI.text(ctx, T('shop_total', { n: UI.formatNum(total) }), x + w - 16, y + 97, { size: 12, align: 'right', color: bad ? C.red : C.goldLight, alpha: blink });
-      UI.text(ctx, T('shop_after', { n: UI.formatNum(after) }), x + w - 16, y + 114, { size: 9, align: 'right', color: bad ? C.red : (buying ? C.dim : C.green) });
-      if (bad) UI.text(ctx, T('shop_no_gold'), x + 16, y + 114, { size: 9, color: C.red, alpha: blink });
+      UI.text(ctx, T('shop_after', { n: UI.formatNum(after) }), x + w - 16, y + 115, { size: 10, align: 'right', color: bad ? C.red : (buying ? '#cfc6e6' : C.green) });
+      if (bad) UI.text(ctx, T('shop_no_gold'), x + 16, y + 115, { size: 10, color: C.red, alpha: blink });
       if (buying && isEquip(e.item)) {
         const okCount = partyMembers().filter(function(m){ return canEquip(m, e.id).ok; }).length;
         if (!okCount) {
           drawWarn(ctx, x + 16, y + 134);
-          UI.text(ctx, T('shop_req_warning'), x + 30, y + 129, { size: 9, color: C.amber });
+          UI.text(ctx, T('shop_req_warning'), x + 30, y + 131, { size: 10, color: C.amber, maxW: w - 46 });
         }
       }
       ctx.restore();

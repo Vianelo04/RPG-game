@@ -219,7 +219,7 @@
 
   G.DATA.fastTravelPoints = [
     { map: 'vila_aurora', x: 0.2, y: 0.74, name: L('Vila Aurora', 'Aurora Village', 'Villa Aurora', 'Villa Aurora', 'オーロラ村') },
-    { map: 'porto_lumen', x: 0.66, y: 0.72, name: L('Porto Lumen', 'Port Lumen', 'Porto Lumen', 'Puerto Lumen', 'ルーメン港') },
+    { map: 'porto_lumen', x: 0.68, y: 0.76, name: L('Porto Lumen', 'Port Lumen', 'Porto Lumen', 'Puerto Lumen', 'ルーメン港') },
     { map: 'picos_gelidos', x: 0.56, y: 0.26, name: L('Picos Gélidos', 'Frostbitten Peaks', 'Picchi Gelidi', 'Picos Gélidos', '凍てつく峰') },
     { map: 'ruinas_celestes', x: 0.32, y: 0.2, name: L('Ruínas Celestes', 'Celestial Ruins', 'Rovine Celesti', 'Ruinas Celestes', '天空の遺跡') }
   ];
@@ -733,7 +733,7 @@
     say('brann', 'neutral', 'As minhas também. Por isso a gente fica lado a lado, garoto. Aí ninguém percebe quem está tremendo.', 'Mine too. That\'s why we stand side by side, boy. That way nobody can tell who\'s shaking.', 'Anche le mie. Per questo stiamo fianco a fianco, ragazzo. Così nessuno capisce chi trema.', 'Las mías también. Por eso nos quedamos hombro con hombro, chico. Así nadie nota quién tiembla.', '俺もだ。だから並んで立つんだ、小僧。そうすりゃ誰が震えてるかわからねえ。'),
     say('aren', 'determined', '...Lado a lado. Tudo bem. Vamos!', '...Side by side. All right. Let\'s go!', '...Fianco a fianco. Va bene. Andiamo!', '...Hombro con hombro. Bien. ¡Vamos!', '……並んで、か。よし。行こう！'),
     {
-      battle: { enemies: ['lobo_cinzento', 'lobo_alfa', 'lobo_cinzento'], boss: true, bg: 'forest', canFlee: false },
+      battle: { enemies: ['lobinho_cinza', 'lobo_alfa', 'lobinho_cinza'], boss: true, bg: 'forest', canFlee: false },
       win: [
         nar('O Alfa cambaleia. A cinza escorre de seu pelo como água suja, revelando um lobo velho e cansado. Ele olha para Aren, deita-se e fecha os olhos.', 'The Alpha staggers. Ash runs from its fur like dirty water, revealing an old, tired wolf. It looks at Aren, lies down and closes its eyes.', 'L\'Alfa barcolla. La cenere cola dal pelo come acqua sporca, rivelando un lupo vecchio e stanco. Guarda Aren, si sdraia e chiude gli occhi.', 'El Alfa se tambalea. La ceniza le escurre del pelaje como agua sucia, revelando un lobo viejo y cansado. Mira a Aren, se tumba y cierra los ojos.', 'アルファがよろめく。灰が汚れた水のように毛から流れ落ち、年老いた疲れた狼が現れた。狼はアレンを見つめ、横たわって目を閉じた。'),
         say('aren', 'sad', 'Ele não era mau. Era só um lobo... e a cinza o enlouqueceu. Como fez com tanta gente naquela noite.', 'It wasn\'t evil. It was just a wolf... and the ash drove it mad. Like it did to so many people that night.', 'Non era cattivo. Era solo un lupo... e la cenere lo ha fatto impazzire. Come ha fatto con tanta gente quella notte.', 'No era malo. Solo era un lobo... y la ceniza lo enloqueció. Como hizo con tanta gente aquella noche.', '悪い奴じゃなかった。ただの狼で……灰に狂わされたんだ。あの夜、たくさんの人がそうされたみたいに。'),
@@ -1422,7 +1422,7 @@
         nar('A cinza se desprende das penas como fuligem ao vento. Noite pisca, confusa, e então solta um grito longo em direção ao sul. Em direção ao porto.', 'The ash peels away from her feathers like soot on the wind. Night blinks, confused, then lets out a long cry towards the south. Towards the port.', 'La cenere si stacca dalle piume come fuliggine al vento. Notte sbatte le palpebre, confusa, poi lancia un lungo grido verso sud. Verso il porto.', 'La ceniza se desprende de las plumas como hollín al viento. Noche parpadea, confusa, y luego lanza un largo grito hacia el sur. Hacia el puerto.', '灰が煤のように羽から剥がれて風に散った。ノイテは戸惑ったように瞬きし、南へ……港の方へ長く鳴いた。'),
         say('aren', 'happy', 'Vai. Ele está te esperando.', 'Go. He\'s waiting for you.', 'Vai. Ti sta aspettando.', 'Ve. Te está esperando.', '行って。あの子が待ってるよ。')
       ],
-      lose: [{ heal: true }, say('brann', 'hurt', 'Ela é forte demais assim. Vamos descer e tentar de novo, com mais luz sagrada.', 'She\'s too strong like this. Let\'s get down and try again, with more holy light.', 'È troppo forte così. Scendiamo e riproviamo, con più luce sacra.', 'Es demasiado fuerte así. Bajemos y probemos otra vez, con más luz sagrada.', 'このままじゃ強すぎる。一度降りて、聖なる光をもっと用意してから出直すぞ。'), { warp: { map: 'picos_gelidos', x: 36, y: 6, dir: 'down' } }]
+      lose: [{ heal: true }, say('brann', 'hurt', 'Ela é forte demais assim. Vamos descer e tentar de novo, com mais luz sagrada.', 'She\'s too strong like this. Let\'s get down and try again, with more holy light.', 'È troppo forte così. Scendiamo e riproviamo, con più luce sacra.', 'Es demasiado fuerte así. Bajemos y probemos otra vez, con más luz sagrada.', 'このままじゃ強すぎる。一度降りて、聖なる光をもっと用意してから出直すぞ。'), { warp: { map: 'picos_gelidos', x: 36, y: 8, dir: 'down' } }]
     }
   ];
 
@@ -1564,7 +1564,7 @@
         { heal: true },
         nar('Lyra hesita no último golpe. Os olhos de cinza piscam, e por um instante parecem azuis. Ela recua para dentro do casulo, cantando.', 'Lyra hesitates on the final blow. The ash eyes flicker, and for an instant they seem blue. She retreats into the cocoon, singing.', 'Lyra esita sull\'ultimo colpo. Gli occhi di cenere tremolano, e per un istante sembrano azzurri. Si ritira nel bozzolo, cantando.', 'Lyra duda en el último golpe. Los ojos de ceniza parpadean, y por un instante parecen azules. Se retira al capullo, cantando.', 'リラは最後の一撃をためらった。灰の目が揺らぎ、一瞬だけ青く見えた。彼女は歌いながら繭の中へ戻っていく。'),
         say('aren', 'determined', 'Ela não quis me ferir. Ela ainda está lá dentro. Eu volto, Lyra. Quantas vezes forem precisas.', 'She didn\'t want to hurt me. She\'s still in there. I\'ll come back, Lyra. As many times as it takes.', 'Non voleva ferirmi. È ancora lì dentro. Tornerò, Lyra. Tutte le volte che servirà.', 'No quiso herirme. Sigue ahí dentro. Volveré, Lyra. Todas las veces que haga falta.', '僕を傷つけたくなかったんだ。まだあの中にいる。また来るよ、リラ。何度でも。'),
-        { warp: { map: 'ruinas_celestes', x: 24, y: 12, dir: 'up' } }
+        { warp: { map: 'ruinas_celestes', x: 24, y: 13, dir: 'up' } }
       ]
     }
   ];

@@ -351,6 +351,7 @@ G.LANG.it = {
   world_gold: '{n} O',
   world_objective: 'Obiettivo',
   world_no_objective: 'Esplora Valdoria',
+  waystones: 'Pietre del viaggio',
   world_chest_empty: 'Lo scrigno è vuoto.',
   world_chest_open: 'Hai aperto lo scrigno!',
   world_found_item: 'Trovato {item} x{n}!',

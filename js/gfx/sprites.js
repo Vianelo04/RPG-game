@@ -111,8 +111,9 @@
     }
 
     function capFront() {
-      P.ell(8, 6.6 + by, 6.9, 5.1, hr[2], 'flat');
-      P.ell(6.4, 5.2 + by, 3.4, 2.4, hr[3], 'flat');
+      P.ell(8, 5.6 + by, 6.9, 3.6, hr[2], 'flat');
+      R(2, 5 + by, 12, 3, hr[2]);
+      P.ell(6.4, 4.4 + by, 3.4, 1.8, hr[3], 'flat');
       P.dot(5, 3 + by, hr[4]);
       P.dot(6, 3 + by, hr[4]);
       R(1, 7 + by, 2, 3, hr[1]);
@@ -174,7 +175,8 @@
       }
       if (hood) {
         P.ell(8, 7.2 + by, 7, 5.4, o2[2], 'flat');
-        P.ell(7, 5.6 + by, 4, 2.6, o2[3], 'flat');
+        P.ell(7, 5.0 + by, 4, 2.2, o2[3], 'flat');
+        P.ell(8, 9.8 + by, 4.6, 3.8, sk[2], 'flat');
         R(4, 8 + by, 8, 1, hr[1]);
         P.dot(3, 8 + by, o2[1]);
         P.dot(12, 8 + by, o2[1]);
@@ -257,8 +259,8 @@
       legsFront();
       torsoFront(false);
       headBase(8);
-      faceFront();
       hairFrontStyles();
+      faceFront();
       extrasTop('down');
     } else if (dir === 'up') {
       legsFront();

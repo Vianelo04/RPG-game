@@ -8,7 +8,7 @@
   const PORTRAIT = 96;
   const FRAME_PAD = 5;
   const LINE_H = 20;
-  const LINES_PER_PAGE = 4;
+  const LINES_PER_PAGE = 3;
   const CPS = { 1: 26, 2: 48, 3: 95 };
   const VOICE_HZ = { low: 150, mid: 240, high: 380, deep: 120, child: 460 };
   const PARTY_IDS = ['aren', 'brann', 'sef', 'mira', 'kael', 'tova'];
@@ -408,7 +408,7 @@
     ctx.globalAlpha *= alpha;
     ctx.font = font(13);
     const nameW = Math.ceil(ctx.measureText(info.name).width);
-    ctx.font = font(9);
+    ctx.font = font(10);
     const titleW = info.title ? Math.ceil(ctx.measureText(info.title).width) + 10 : 0;
     const w = nameW + titleW + 26;
     const h = 20;
@@ -442,8 +442,8 @@
     ctx.font = font(13);
     textShadow(ctx, info.name, bx + 13, y + h / 2 + 1, '#ffffff', 'rgba(20,8,0,0.85)');
     if (info.title) {
-      ctx.font = font(9);
-      textShadow(ctx, info.title, bx + 13 + nameW + 8, y + h / 2 + 1, 'rgba(255,245,220,0.85)', 'rgba(20,8,0,0.7)');
+      ctx.font = font(10);
+      textShadow(ctx, info.title, bx + 13 + nameW + 8, y + h / 2 + 1, '#fff6dc', 'rgba(20,8,0,0.9)');
     }
     ctx.restore();
   };
@@ -644,6 +644,10 @@
 
     const exec = function (cmd) {
       if (!cmd || typeof cmd !== 'object') return false;
+      if (Array.isArray(cmd)) {
+        pushFrame(cmd);
+        return false;
+      }
       if (cmd.say !== undefined || (cmd.text !== undefined && !cmd.narrate && !cmd.choice)) {
         if (r.narr) r.narr = null;
         r.barsTarget = 0;

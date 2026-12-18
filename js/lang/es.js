@@ -351,6 +351,7 @@ G.LANG.es = {
   world_gold: '{n} O',
   world_objective: 'Objetivo',
   world_no_objective: 'Explora Valdoria',
+  waystones: 'Piedras guía',
   world_chest_empty: 'El cofre está vacío.',
   world_chest_open: '¡Has abierto el cofre!',
   world_found_item: '¡Encontraste {item} x{n}!',

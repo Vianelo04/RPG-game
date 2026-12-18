@@ -17,8 +17,9 @@
   const SETS = {
     grass: Object.assign({}, BASE_SET),
     town: Object.assign({}, BASE_SET, { path: '#a6a0b8', pathStyle: 'cobble', wall: '#b8a07a', wallStyle: 'brick', roof: '#b8443a', floor: '#a8784a', floorStyle: 'planks', fruit: '#ff5a5a' }),
+    interior: Object.assign({}, BASE_SET, { path: '#a6a0b8', pathStyle: 'cobble', wall: '#d8c4a0', wallStyle: 'interior', roof: '#b8443a', floor: '#a0703f', floorStyle: 'boards', wood: '#7a4a2a', fruit: '#ff5a5a', indoor: true }),
     forest: Object.assign({}, BASE_SET, { grass: '#2f8050', leaf: '#2a7048', soil: '#6b4a3a', stone: '#6a7a80', water: '#2a8aa0', wood: '#6a4428', roof: '#4a7a4a', plaster: '#c8b890', trim: '#4a2e1e', floor: '#6b5038', path: '#8a6a48', wall: '#566a5e', houseStyle: 'log', tree: 'oak', crystal: '#5ef2c9', flowers: ['#ffd66b', '#ff8ab8', '#9fe8ff', '#ffffff', '#c88aff'], mush: '#d04a3a', moss: '#3a8a50' }),
-    cave: Object.assign({}, BASE_SET, { grass: '#3f6a62', leaf: '#3ad6c0', soil: '#4a3a52', stone: '#6a5e86', water: '#2a5ab8', wood: '#5a3a2a', roof: '#4a3a6a', plaster: '#8a7aa0', trim: '#3a2a3a', floor: '#4e4566', floorStyle: 'cavestone', path: '#5e5478', pathStyle: 'gravel', wall: '#3e355e', wallStyle: 'cave', houseStyle: 'stone', tree: 'shroom', crystal: '#5ef2c9', flowers: ['#5ef2c9', '#c88aff', '#7fe7ff', '#ffffff', '#ff8ab8'], mush: '#2ec4b6', moss: '#3f7a6a', glow: '#5ef2c9' }),
+    cave: Object.assign({}, BASE_SET, { grass: '#3f6a62', leaf: '#3ad6c0', soil: '#4a3a52', stone: '#6a5e86', water: '#2a5ab8', wood: '#5a3a2a', roof: '#4a3a6a', plaster: '#8a7aa0', trim: '#3a2a3a', floor: '#6a6290', floorStyle: 'cavestone', path: '#5e5478', pathStyle: 'gravel', wall: '#3e355e', wallStyle: 'cave', houseStyle: 'stone', tree: 'shroom', crystal: '#5ef2c9', flowers: ['#5ef2c9', '#c88aff', '#7fe7ff', '#ffffff', '#ff8ab8'], mush: '#2ec4b6', moss: '#3f7a6a', glow: '#5ef2c9' }),
     snow: Object.assign({}, BASE_SET, { grass: '#7fa8a0', leaf: '#2a5e52', soil: '#6a5a6a', stone: '#8a94b0', water: '#3a8ad8', wood: '#6a4a3a', roof: '#4a5aa0', plaster: '#d8d0c0', trim: '#4a3030', floor: '#8a96b8', floorStyle: 'icestone', path: '#b8c4e0', pathStyle: 'trail', wall: '#9ab4d8', wallStyle: 'ice', houseStyle: 'log', tree: 'pine', crystal: '#9fe8ff', flowers: ['#9fe8ff', '#ffffff', '#c88aff', '#ffd66b', '#ff8ab8'], mush: '#c84a6a', moss: '#6a9a90', snowy: true }),
     desert: Object.assign({}, BASE_SET, { grass: '#a8a04a', leaf: '#4f9a3e', soil: '#b07a48', stone: '#c08a5a', water: '#2ab0c0', wood: '#8a5a32', roof: '#c87a3a', plaster: '#e8c890', trim: '#7a4a28', floor: '#d0a068', floorStyle: 'sandstone', path: '#c89860', pathStyle: 'bricks', wall: '#c8925a', wallStyle: 'sandstone', houseStyle: 'adobe', tree: 'palm', crystal: '#ffb347', flowers: ['#ff6a3d', '#ffd66b', '#ff8ab8', '#ffffff', '#c88aff'], mush: '#e07a3a', moss: '#8a9a40' }),
     castle: Object.assign({}, BASE_SET, { grass: '#4a7a44', leaf: '#2f6b4a', soil: '#6a4a3a', stone: '#7a7093', water: '#2a4a8a', wood: '#6a3a28', roof: '#4a3a7a', plaster: '#9a90a8', trim: '#3a2a3a', floor: '#5e5676', floorStyle: 'flag', path: '#a8243a', pathStyle: 'carpet', wall: '#4e4668', wallStyle: 'castle', houseStyle: 'stone', tree: 'cypress', crystal: '#ff6a8a', flowers: ['#ff4a6a', '#ffd66b', '#ffffff', '#c88aff', '#7fe7ff'], mush: '#a03a5a', moss: '#4a6a4a', glow: '#ffb347' }),
@@ -154,6 +155,26 @@
     }
   };
 
+  const boards = function (p, col, seed) {
+    const r = R(col);
+    for (let y = 0; y < p.h; y++) {
+      const row = Math.floor(y / 8);
+      const iy = y % 8;
+      const tone = row === 0 ? 0 : 1;
+      for (let x = 0; x < p.w; x++) {
+        if (iy === 7) { p.set(x, y, r[0]); continue; }
+        let k = tone ? 2 : 2.4;
+        if (iy === 0) k = 3;
+        if (iy === 6) k = 1.6;
+        const gy = 1.5 + tone * 0.5 + Math.sin((x / 16) * TAU + row * 2) * 1.5;
+        const gy2 = 4 + Math.sin((x / 16) * TAU * 2 + row) * 0.8;
+        if (Math.abs(iy - gy) < 0.5 || (row === 1 && Math.abs(iy - gy2) < 0.45)) k -= 0.7;
+        if (H(x, y, seed) < 0.04) k -= 0.7;
+        p.set(x, y, r[Math.max(0, Math.min(4, Math.round(k)))]);
+      }
+    }
+  };
+
   const fillGrass = function (p, S) {
     const r = R(S.grass);
     for (let y = 0; y < p.h; y++) {
@@ -187,15 +208,14 @@
     const r = R(S.snow);
     for (let y = 0; y < p.h; y++) {
       for (let x = 0; x < p.w; x++) {
-        const v = pn(x, y, 2.7) * 0.8 + H(x, y, 3) * 0.2;
-        p.set(x, y, r[v < 0.3 ? 1 : v > 0.68 ? 3 : 2]);
+        const v = pn(x, y, 2.7) * 0.5 + H(x, y, 3) * 0.5;
+        p.set(x, y, r[v > 0.74 ? 3 : 2]);
       }
     }
-    for (let k = 0; k < 5; k++) {
+    for (let k = 0; k < 2; k++) {
       const x = Math.floor(H(k, 3, 7) * 16);
       const y = Math.floor(H(k, 4, 7) * 16);
       wp(p, x, y, P('#ffffff'));
-      if (k < 2) { wp(p, x + 1, y, P('#ffffff')); wp(p, x, y + 1, r[1]); }
     }
   };
 
@@ -280,6 +300,7 @@
     floor: function (p, S) {
       const st = S.floorStyle;
       if (st === 'planks') planks(p, S.floor, 3, false);
+      else if (st === 'boards') boards(p, S.floor, 3);
       else if (st === 'cavestone') voronoi(p, 5, 17, S.floor, R(S.floor)[0], { edge: 0.7, speck: 0.1 });
       else if (st === 'icestone') voronoi(p, 4, 23, S.floor, R(S.floor)[0], { cheb: true, edge: 0.8 });
       else if (st === 'sandstone') fillTiles(p, S, S.floor, 8);
@@ -559,6 +580,17 @@
   const drawWall = function (p, S) {
     const st = S.wallStyle;
     const r = R(S.wall);
+    if (st === 'interior') {
+      const w = R(S.wood);
+      for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+        if (y < 2) p.set(x, y, w[y === 0 ? 1 : 2]);
+        else if (y < 9) p.set(x, y, r[H(x, y, 7) < 0.12 ? 1 : y === 2 ? 1 : 2 + (H(x >> 2, y >> 2, 3) < 0.3 ? 1 : 0)]);
+        else if (y === 9) p.set(x, y, w[3]);
+        else if (y === 15) p.set(x, y, w[0]);
+        else p.set(x, y, (x % 4 === 3) ? w[0] : w[x % 4 === 0 ? 3 : 2]);
+      }
+      return;
+    }
     if (st === 'brick') bricks(p, S.wall, r[0], 8, 4, 3);
     else if (st === 'ice') {
       bricks(p, S.wall, R(S.wall)[1], 8, 5, 9);
@@ -631,6 +663,19 @@
 
   OBJ.flowers = function (p, S, f) {
     const g = R(S.leaf);
+    if (S.indoor) {
+      const pot = R('#b0603a');
+      for (let y = 9; y < 15; y++) for (let x = 4 + (y > 12 ? 1 : 0); x < 12 - (y > 12 ? 1 : 0); x++) p.set(x, y, pot[y === 9 ? 4 : x < 6 ? 3 : x > 9 ? 1 : 2]);
+      for (let x = 3; x < 13; x++) p.set(x, 9, pot[3]);
+      const sw = [0, 1, 0, -1][f & 3] > 0 ? 1 : 0;
+      [[8, 2], [5, 4], [11, 4], [7, 6], [10, 7], [6, 8], [9, 8]].forEach(function (q, i) {
+        const x = q[0] + (i % 2 ? sw : 0);
+        p.set(x, q[1], g[3]); p.set(x - 1, q[1] + 1, g[2]); p.set(x + 1, q[1] + 1, g[1]); p.set(x, q[1] + 1, g[2]);
+      });
+      const fl = R(S.flowers[0]);
+      p.set(8, 1, fl[3]); p.set(5, 3, fl[2]); p.set(11, 3, fl[2]);
+      return;
+    }
     const spots = [[3, 4], [10, 3], [6, 9], [13, 10], [2, 13], [9, 14]];
     const sway = [0, 1, 0, -1][f & 3];
     spots.forEach(function (s, i) {
@@ -1107,7 +1152,7 @@
 
   const groundFor = function (ts) {
     const S = setOf(ts);
-    if (ts === 'cave' || ts === 'castle' || ts === 'ruins') return 'floor';
+    if (ts === 'cave' || ts === 'castle' || ts === 'ruins' || ts === 'interior') return 'floor';
     if (ts === 'snow' || S.snowy) return 'snow';
     if (ts === 'desert') return 'sand';
     return 'grass';

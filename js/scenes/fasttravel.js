@@ -128,7 +128,7 @@
   let mapCache = null;
 
   const buildWorldMap = function (anchors) {
-    const key = anchors.map(function (a) { return a.x.toFixed(3) + ',' + a.y.toFixed(3); }).join('|');
+    const key = anchors.map(function (a) { return a.x.toFixed(3) + ',' + a.y.toFixed(3) + (a.coast ? 'c' : ''); }).join('|');
     if (mapCache && mapCache.key === key) return mapCache;
     const n1 = noiseGrid(7331, 9, 7);
     const n2 = noiseGrid(9157, 19, 15);
@@ -151,7 +151,15 @@
         for (const a of anchors) {
           const ax = (u - a.x) * 1.3;
           const ay = v - a.y;
-          e += Math.exp(-(ax * ax + ay * ay) / 0.006) * 0.35;
+          const wgt = Math.exp(-(ax * ax + ay * ay) / 0.004);
+          e = e * (1 - wgt) + 0.3 * wgt;
+          if (a.coast) {
+            for (let k = 1; k <= 4; k++) {
+              const cx = (u - (a.x + 0.012 * k)) * 1.3;
+              const cy = v - (a.y + 0.05 * k + 0.01);
+              e -= Math.exp(-(cx * cx + cy * cy) / 0.0022) * 0.75;
+            }
+          }
         }
         elev[py * LOW_W + px] = e;
       }
@@ -330,7 +338,7 @@
       const p = posFor(id);
       return { id: id, x: p.x, y: p.y, unlocked: ids.indexOf(id) >= 0, current: id === current };
     });
-    const anchors = nodes.map(function (n) { return { x: n.x, y: n.y }; });
+    const anchors = nodes.map(function (n) { return { x: n.x, y: n.y, coast: /porto|port/.test(n.id) }; });
     const entries = ids.map(function (id) { return nodes.find(function (n) { return n.id === id; }); });
     let idx = Math.max(0, entries.findIndex(function (n) { return n.current; }));
     if (entries.length > 1 && entries[idx] && entries[idx].current) idx = (idx + 1) % entries.length;

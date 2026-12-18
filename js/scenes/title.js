@@ -771,12 +771,15 @@
       }
       ctx.save();
       ctx.globalAlpha = la;
+      let logoBottom = 142;
       if (art && art.width && art.height) {
-        const s = Math.min(1, 520 / art.width, 120 / art.height);
+        const s = Math.min(1, 520 / art.width, 112 / art.height);
         const w = Math.round(art.width * s), h = Math.round(art.height * s);
-        ctx.drawImage(art, Math.round(W / 2 - w / 2), 22 + yOff, w, h);
+        ctx.drawImage(art, Math.round(W / 2 - w / 2), 18 + yOff, w, h);
+        logoBottom = 18 + h;
       } else {
         const L = buildLogo(lang);
+        logoBottom = 22 + L.cy + L.size / 2 + 18;
         const pulse = 0.5 + 0.5 * Math.sin(t * 1.8);
         ctx.save();
         ctx.globalAlpha = la * (0.25 + pulse * 0.2);
@@ -810,7 +813,7 @@
       }
       ctx.restore();
       const sa = UI.slideIn(t - 1.2, 0.8);
-      UI.text(ctx, T('title_subtitle'), W / 2, 128 + yOff, { size: 12, align: 'center', color: '#bfeee6', alpha: sa, glow: 'rgba(79,209,197,0.7)', glowBlur: 8 });
+      UI.text(ctx, T('title_subtitle'), W / 2, Math.min(176, logoBottom + 6) + yOff, { size: 12, baseline: 'top', align: 'center', color: '#bfeee6', alpha: sa, glow: 'rgba(79,209,197,0.7)', glowBlur: 8 });
     }
 
     function drawMenu(ctx){

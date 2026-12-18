@@ -298,15 +298,25 @@
     ctx.restore();
   }
 
+  const MENU_WEAPON = { spellblade: 'sword', knight: 'sword', tank: 'shield', assassin: 'dagger', bruiser: 'axe', mage: 'staff', cleric: 'staff', ranger: 'bow', summoner: 'staff' };
+  const lookCache = {};
   function battlerImage(id, frame){
     const def = UI.charDef(id);
     if (!def || !def.look || !G.Art || !G.Art.battler) return null;
-    try { return G.Art.battler(def.look, { pose: 'idle', frame: frame || 0 }); } catch (e) { return null; }
+    const m = UI.member(id);
+    const classId = (m && m.classId) || def.classId;
+    const items = UI.data('items') || {};
+    const wid = m && m.equip && m.equip.weapon;
+    const wt = (wid && items[wid] && items[wid].wtype) || MENU_WEAPON[classId] || 'sword';
+    const ck = id + '|' + wt;
+    if (!lookCache[ck]) lookCache[ck] = Object.assign({}, def.look, { weapon: wt });
+    try { return G.Art.battler(lookCache[ck], { pose: 'idle', frame: frame || 0 }); } catch (e) { return null; }
   }
 
   G.Scenes.Menu = function(opts){
     opts = opts || {};
-    let tab = UI.clamp(opts.tab || 0, 0, TABS.length - 1);
+    const tabIndex = typeof opts.tab === 'string' ? TABS.findIndex(function(tb){ return tb.id === opts.tab; }) : Number(opts.tab) || 0;
+    let tab = UI.clamp(tabIndex >= 0 ? tabIndex : 0, 0, TABS.length - 1);
     let t = 0;
     let tabT = 0;
     let closing = false;
@@ -1310,7 +1320,7 @@
       UI.panel(ctx, 400, 42, 224, 278, { style: focused ? 'default' : 'dark', shadow: false });
       const avail = (m.statPoints || 0) - pendingTotal();
       UI.text(ctx, T('stat_points'), 412, 50, { size: 10, color: C.gold, maxW: 140 });
-      UI.text(ctx, String(avail), 612, 48, { size: 13, align: 'right', color: avail > 0 ? C.goldLight : C.faint, glow: avail > 0 ? 'rgba(255,200,120,0.7)' : null });
+      UI.text(ctx, String(avail), 600, 49, { size: 13, align: 'right', color: avail > 0 ? C.goldLight : C.faint, glow: avail > 0 ? 'rgba(255,200,120,0.7)' : null });
       UI.divider(ctx, 408, 66, 208);
       STAT_ROWS.forEach(function(k, i){
         const ry = 72 + i * 19;
@@ -1695,6 +1705,13 @@
       g.addColorStop(1, '#120818');
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, W, H);
+      ctx.globalAlpha = a;
+      const tg = ctx.createLinearGradient(0, 0, 0, 44);
+      tg.addColorStop(0, '#0c0824');
+      tg.addColorStop(0.75, 'rgba(12,8,36,0.95)');
+      tg.addColorStop(1, 'rgba(12,8,36,0)');
+      ctx.fillStyle = tg;
+      ctx.fillRect(0, 0, W, 44);
       ctx.globalAlpha = a;
       ctx.globalCompositeOperation = 'lighter';
       for (let x = 0; x < W; x += 4) {

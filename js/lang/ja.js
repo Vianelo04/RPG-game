@@ -351,6 +351,7 @@ G.LANG.ja = {
   world_gold: '{n} G',
   world_objective: '目的',
   world_no_objective: 'ヴァルドリアを探索しよう',
+  waystones: 'ウェイストーン',
   world_chest_empty: '宝箱は空っぽだ。',
   world_chest_open: '宝箱を開けた！',
   world_found_item: '{item}を{n}個見つけた！',

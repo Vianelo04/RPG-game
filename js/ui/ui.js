@@ -1136,7 +1136,9 @@
 
   UI.formatNum = function(n){
     n = Math.round(n || 0);
-    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    const l = G.i18n && G.i18n.lang;
+    const sep = l === 'en' || l === 'ja' ? ',' : '.';
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep);
   };
 
   UI.statKeys = ['hp', 'mp', 'sp', 'atk', 'mag', 'def', 'res', 'spd', 'crit'];
@@ -1255,7 +1257,11 @@
     lastOverlay = now;
     UI.updateToasts(dt);
     const W = G.W || 640;
+    const Hh = G.H || 360;
     let yCursor = 8;
+    const topScene = G.Engine && G.Engine.top ? G.Engine.top() : null;
+    const bottom = !!(topScene && (topScene.name === 'Menu' || topScene.name === 'Shop'));
+    if (bottom) yCursor = Hh - 8;
     toasts.forEach(function(tt){
       const k = TOAST_KINDS[tt.kind] || TOAST_KINDS.info;
       const header = tt.header || (k.label ? T(k.label) : null);
@@ -1269,7 +1275,7 @@
       const w = Math.round(Math.min(W - 40, Math.max(170, tw + 36 + iconSpace)));
       const h = header ? 34 : 24;
       const x = Math.round(W / 2 - w / 2);
-      const y = Math.round(yCursor - (1 - ease) * 30 - outT * 12);
+      const y = bottom ? Math.round(yCursor - h + (1 - ease) * 30 + outT * 12) : Math.round(yCursor - (1 - ease) * 30 - outT * 12);
       ctx.save();
       ctx.globalAlpha = a;
       UI.panel(ctx, x, y, w, h, { style: tt.kind === 'done' ? 'gold' : (tt.kind === 'start' ? 'teal' : 'default') });
@@ -1290,7 +1296,7 @@
         UI.sparkle(ctx, x + w * sp, y + 3, 2.5, Math.sin(sp * Math.PI));
       }
       ctx.restore();
-      yCursor += (h + 6) * a;
+      yCursor += (bottom ? -1 : 1) * (h + 6) * a;
     });
   };
 
