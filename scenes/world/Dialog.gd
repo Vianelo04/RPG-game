@@ -88,14 +88,14 @@ func _ready() -> void:
 	narr_arrow.position = Vector2(316, 360 - BAR_H - 14)
 	narr_arrow.visible = false
 	add_child(narr_arrow)
-	portrait = PortraitView.new(PORT)
-	portrait.visible = false
-	add_child(portrait)
 	box = BoxFrame.new()
 	box.position = BOX.position
 	box.size = BOX.size
 	box.modulate.a = 0.0
 	add_child(box)
+	portrait = PortraitView.new(PORT)
+	portrait.visible = false
+	add_child(portrait)
 	text_label = UiKit.label("", UiKit.FONT_SIZE, UiKit.TEXT)
 	text_label.add_theme_constant_override("line_spacing", LINE_H - 16)
 	text_label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.6))
@@ -355,8 +355,8 @@ func _process(delta: float) -> void:
 
 
 func _update_bars(delta: float) -> void:
-	if absf(bars - bars_target) > 0.001:
-		bars = move_toward(bars, bars_target, delta * 4.0)
+	if bars != bars_target:
+		bars = move_toward(bars, bars_target, maxf(delta, 0.004) * 4.0)
 		bar_top.size = Vector2(640, roundf(BAR_H * bars))
 		bar_top.position = Vector2.ZERO
 		bar_bottom.size = Vector2(640, roundf(BAR_H * bars))
@@ -548,16 +548,22 @@ func show_crowd(chars: Array, expr: String = "happy") -> void:
 	var n := chars.size()
 	if n == 0:
 		return
-	var sz := 64.0
+	var sz := 100.0
 	var gap := 8.0
-	var total_w := n * sz + (n - 1) * gap
-	var x0 := (640.0 - total_w) * 0.5
+	var rows := 1 if n <= 5 else 2
+	var per_row := ceili(float(n) / rows)
+	var y0 := 20.0 if rows == 2 else 72.0
 	for i in n:
+		var row := floori(float(i) / per_row)
+		var col := i % per_row
+		var in_row := mini(per_row, n - row * per_row)
+		var total_w := in_row * sz + (in_row - 1) * gap
+		var x0 := (640.0 - total_w) * 0.5
 		var pv := PortraitView.new(sz)
 		pv.set_character(str(chars[i]), expr)
 		pv.bounce = true
 		pv.bounce_phase = i * 0.7
-		pv.position = Vector2(roundf(x0 + i * (sz + gap)), 56)
+		pv.position = Vector2(roundf(x0 + col * (sz + gap)), y0 + row * (sz + gap))
 		pv.modulate.a = 0.0
 		crowd.add_child(pv)
 		crowd_views.append(pv)
@@ -576,7 +582,7 @@ func _confetto(initial: bool) -> Dictionary:
 
 func hide_crowd(instant: bool = false) -> void:
 	confetti.clear()
-	for pv in crowd_views:
+	for pv: PortraitView in crowd_views:
 		if is_instance_valid(pv):
 			if instant:
 				pv.queue_free()
@@ -615,6 +621,8 @@ func close() -> void:
 	if bars > 0.0 and is_inside_tree():
 		while bars > 0.0 and is_inside_tree():
 			await get_tree().process_frame
+	if is_inside_tree() and get_parent() == Game.overlay_layer:
+		Game.pop_overlay(self)
 
 
 class BoxFrame extends Control:

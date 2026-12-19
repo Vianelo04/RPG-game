@@ -107,25 +107,32 @@ static func rect(r: Rect2, color: Color) -> ColorRect:
 
 
 static func lbl(text: String, color: Color = UiKit.TEXT, pos: Vector2 = Vector2.ZERO, width: float = 0.0, align: int = HORIZONTAL_ALIGNMENT_LEFT) -> Label:
-	var l := UiKit.label(text, UiKit.FONT_SIZE, color)
-	l.position = pos
+	var l := UiKit.label("", UiKit.FONT_SIZE, color)
 	l.horizontal_alignment = align
 	if width > 0.0:
 		l.clip_text = true
 		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		l.custom_minimum_size = Vector2(width, 0)
+	l.text = text
+	l.position = pos
+	if width > 0.0:
+		l.update_minimum_size()
 		l.size = Vector2(width, LINE)
 	return l
 
 
 static func big(text: String, color: Color = UiKit.GOLD, pos: Vector2 = Vector2.ZERO, width: float = 0.0, align: int = HORIZONTAL_ALIGNMENT_LEFT) -> Label:
-	var l := UiKit.label(text, UiKit.FONT_SIZE_BIG, color, true)
+	var l := UiKit.label("", UiKit.FONT_SIZE_BIG, color, true)
+	l.horizontal_alignment = align
+	if width > 0.0:
+		l.clip_text = true
+		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		l.custom_minimum_size = Vector2(width, 0)
+	l.text = text
 	l.position = pos
 	if width > 0.0:
+		l.update_minimum_size()
 		l.size = Vector2(width, 32)
-		l.custom_minimum_size = Vector2(width, 0)
-		l.clip_text = true
-	l.horizontal_alignment = align
 	return l
 
 

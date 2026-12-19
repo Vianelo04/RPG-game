@@ -190,6 +190,15 @@ func run(t: SceneTree) -> void:
 			await press("confirm")
 			await wait(0.1)
 			await shot("party_swapped")
+		elif id == "map":
+			await press("confirm")
+			await close_tutorials()
+			await wait(0.4)
+			check(Game.top_overlay() != menu, "world map opened")
+			await shot("map_world")
+			await press("cancel")
+			await wait(0.3)
+			check(Game.top_overlay() == menu, "world map closed")
 		elif id == "settings":
 			await press("move_down")
 			await press("move_down")
@@ -198,6 +207,14 @@ func run(t: SceneTree) -> void:
 			await press("move_down")
 			await wait(0.1)
 			await shot("settings_volume")
+			for k in 4:
+				await press("move_down")
+			await press("confirm")
+			await wait(0.1)
+			await shot("settings_controls")
+			await press("cancel")
+			for k in 9:
+				await press("move_up")
 		elif id == "save":
 			await press("confirm")
 			await wait(0.2)
@@ -213,7 +230,7 @@ func run(t: SceneTree) -> void:
 	for code in ["ja", "en"]:
 		Settings.set_value("lang", code)
 		await wait(0.2)
-		for id in ["items", "equip", "skills", "status", "quests", "save"]:
+		for id in ["items", "equip", "skills", "status", "quests", "party", "journal", "map", "settings", "save"]:
 			var idx := 0
 			for i in menu.TABS.size():
 				if menu.TABS[i]["id"] == id:
@@ -261,6 +278,12 @@ func run(t: SceneTree) -> void:
 	Settings.set_value("lang", "ja")
 	await wait(0.2)
 	await shot("shop_ja")
+	Settings.set_value("lang", "en")
+	await wait(0.2)
+	await shot("shop_en")
+	await press("move_left")
+	await wait(0.1)
+	await shot("shop_en_buy")
 	Settings.set_value("lang", "pt")
 	await press("cancel")
 	await wait(0.4)
@@ -268,6 +291,12 @@ func run(t: SceneTree) -> void:
 	var st: Node = Game.push_overlay("res://scenes/menu/SettingsScreen.tscn")
 	await wait(0.3)
 	await shot("settings_standalone")
+	for code in ["en", "ja"]:
+		Settings.set_value("lang", code)
+		await wait(0.2)
+		await shot("settings_standalone_" + code)
+	Settings.set_value("lang", "pt")
+	await wait(0.1)
 	await press("cancel")
 	await wait(0.2)
 	check(not Game.has_overlay(), "settings closed")

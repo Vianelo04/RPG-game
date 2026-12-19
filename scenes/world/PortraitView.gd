@@ -153,7 +153,8 @@ func _draw() -> void:
 		if hd:
 			draw_texture_rect(tex, inner, false, tint)
 		else:
-			var ps := floorf((fs - 4) / 96.0) * 96.0 if fs - 4 >= 96.0 else fs - 4
+			var avail := fs - 4.0
+			var ps := floorf(avail / 96.0) * 96.0 if avail >= 96.0 else (48.0 if avail >= 48.0 else avail)
 			var r := Rect2(o + Vector2((fs - ps) * 0.5, (fs - ps) * 0.5), Vector2(ps, ps))
 			draw_texture_rect(tex, r, false, tint)
 	if expr == "determined" and not dim:

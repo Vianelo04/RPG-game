@@ -67,6 +67,8 @@ func _exit_tree() -> void:
 
 func _on_lang() -> void:
 	if is_inside_tree():
+		bubble = I18n.tr_obj(shop.get("greeting", "")) if shop.has("greeting") else I18n.t("shop_welcome")
+		bubble_color = UiKit.TEXT
 		refresh()
 
 

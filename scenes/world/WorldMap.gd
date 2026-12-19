@@ -372,7 +372,8 @@ func _draw_map() -> void:
 		var rr := 9.0 + 3.0 * sin(t * 4.0)
 		c.draw_arc(cp, rr, 0, TAU, 20, Color(1, 0.35, 0.3, 0.9), 2.0)
 		if hero_tex:
-			c.draw_texture_rect(hero_tex, Rect2(cp + Vector2(-16, -52 - roundf(absf(sin(t * 4.0)) * 2.0)), Vector2(32, 48)), false)
+			var hs := hero_tex.get_size()
+			c.draw_texture_rect(hero_tex, Rect2(cp + Vector2(-hs.x * 0.5 - (12.0 if obj_map == cur_map else 0.0), -hs.y - 10.0 - roundf(absf(sin(t * 4.0)) * 2.0)).round(), hs), false)
 	if not selectable.is_empty():
 		var sn: Dictionary = selectable[sel]
 		var sp: Vector2 = sn["pos"] * PX

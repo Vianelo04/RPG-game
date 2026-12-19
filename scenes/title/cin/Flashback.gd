@@ -115,7 +115,7 @@ func _u1(t: float, _dt: float) -> void:
 	K.setp(sky, "t", t + 3.0)
 	K.setp(sky, "aurora", 1.05)
 	var e := K.ease_io(K.seg(t, 0.2, 6.6))
-	p.cam(1.0, Vector2(320, lerpf(20.0, 180.0, e)))
+	p.cam(1.0, Vector2(320, lerpf(20.0, 204.0, e)))
 	_redraw()
 
 
@@ -123,7 +123,7 @@ func _b2(stage: Node2D) -> void:
 	_reset()
 	lit = 0.3
 	_village_scene(stage, -160.0)
-	p.cam(1.0, Vector2(320, 180))
+	p.cam(1.0, Vector2(320, 204))
 
 
 func _u2(t: float, _dt: float) -> void:

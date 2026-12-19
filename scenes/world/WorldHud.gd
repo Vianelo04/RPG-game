@@ -16,6 +16,7 @@ var banner: PanelContainer
 var banner_name: Label
 var banner_sub: Label
 var banner_tw: Tween
+var banner_pending: Array = []
 var gold_shown := -1.0
 var last_obj := ""
 var pulse := 0.0
@@ -127,10 +128,21 @@ func refresh() -> void:
 			pulse = 1.6
 		last_obj = txt
 		obj_text.text = txt
-		obj_panel.reset_size()
+		_fit_obj()
 		obj_panel.size.x = OBJ_W
 	minimap.refresh()
 	_layout()
+
+
+func _fit_obj() -> void:
+	var f := UiKit.font()
+	var lh := f.get_height(UiKit.FONT_SIZE) + obj_text.get_theme_constant("line_spacing")
+	var sz := f.get_multiline_string_size(obj_text.text, HORIZONTAL_ALIGNMENT_LEFT, OBJ_W - 12.0, UiKit.FONT_SIZE, 4, TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE)
+	var lines := clampi(int(round(sz.y / maxf(lh, 1.0))), 1, 4)
+	obj_text.custom_minimum_size = Vector2(OBJ_W - 12.0, lines * lh)
+	obj_text.size = obj_text.custom_minimum_size
+	obj_panel.reset_size()
+	obj_panel.size.x = OBJ_W
 
 
 func toggle_minimap() -> void:
@@ -143,6 +155,10 @@ func set_script_mode(on: bool) -> void:
 
 
 func show_banner(nm: String, sub: String) -> void:
+	if script_mode or Game.has_overlay():
+		banner_pending = [nm, sub]
+		return
+	banner_pending = []
 	banner_name.text = nm
 	banner_sub.text = sub
 	banner_sub.visible = sub != ""
@@ -165,8 +181,20 @@ func _process(delta: float) -> void:
 	var real := delta / maxf(Engine.time_scale, 0.001)
 	var want := 0.0 if (script_mode or Game.has_overlay()) else 1.0
 	alpha = move_toward(alpha, want, real * 6.0)
+	if want < 0.5 and banner.visible:
+		if banner_tw and banner_tw.is_valid():
+			banner_tw.kill()
+		banner.visible = false
+		if banner.modulate.a < 0.95:
+			banner_pending = [banner_name.text, banner_sub.text]
+	elif want > 0.5 and alpha >= 0.99 and not banner_pending.is_empty():
+		var bp := banner_pending
+		show_banner(str(bp[0]), str(bp[1]))
 	gold_panel.modulate.a = alpha
-	obj_panel.modulate.a = alpha
+	var cover := 0.0
+	if banner.visible and banner.get_rect().intersects(obj_panel.get_rect()):
+		cover = banner.modulate.a * 0.85
+	obj_panel.modulate.a = alpha * (1.0 - cover)
 	minimap.visible = minimap_on and alpha > 0.01
 	minimap.modulate.a = alpha
 	map_tag.visible = minimap.visible

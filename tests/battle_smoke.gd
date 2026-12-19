@@ -36,6 +36,7 @@ func setup_party() -> void:
 	st["members"]["aren"] = Party.make_member("aren", 3)
 	Party.recruit("brann", 3)
 	Party.recruit("mira", 3)
+	Party.recruit("sef", 3)
 	Party.set_active(["aren", "brann", "mira"])
 	Party.member("aren")["skills"]["aren_promessa"] = 1
 	Party.member("aren")["skills"]["aren_lampejo"] = 1
@@ -58,9 +59,11 @@ func run(t: SceneTree) -> void:
 		{"who": "aren", "cmd": "items", "item": "moeda_sorte"},
 		{"who": "brann", "cmd": "skills", "skill": "brann_rugido"},
 		{"who": "mira", "cmd": "skills", "skill": "mira_bencao"},
+		{"who": "mira", "cmd": "swap", "to": "sef"},
 		{"who": "aren", "cmd": "skills", "skill": "aren_faisca"},
 		{"who": "brann", "cmd": "items", "item": "estandarte_guerra"},
 		{"who": "mira", "cmd": "skills", "skill": "mira_raio_arcano"},
+		{"who": "aren", "cmd": "guard"},
 		{"who": "aren", "cmd": "skills", "skill": "aren_lampejo"},
 	]
 	_tutorial_watch()
@@ -131,6 +134,21 @@ func _on_menu(actor: Dictionary) -> void:
 			shot("target")
 		hud._confirm_target()
 		_anim_shots("attack_" + who)
+		return
+	if step["cmd"] == "guard":
+		hud.choose_command("guard")
+		_anim_shots("guard_" + who)
+		return
+	if step["cmd"] == "swap":
+		hud.choose_command("swap")
+		await sleep(0.25)
+		shot("swap_list")
+		var si := -1
+		for i in hud.list_rows.size():
+			if hud.list_rows[i]["id"] == step["to"]:
+				si = i
+		hud.choose_row(maxi(0, si))
+		_anim_shots("swap_" + who)
 		return
 	if step["cmd"] == "skills":
 		hud.choose_command("skills")

@@ -88,7 +88,6 @@ func _ready() -> void:
 			seq_name = "flashback"
 	_rng.seed = 4242
 	set_anchors_preset(Control.PRESET_FULL_RECT)
-	size = Vector2(W, H)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	clip_contents = true
 	_build()

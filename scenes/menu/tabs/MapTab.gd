@@ -10,7 +10,7 @@ const TILE_COLORS := {
 	"gravestone": "#8a8a8a", "mushroom": "#c05a8a", "crystal": "#8ae0f0", "snow": "#e8eef8", "stairs": "#5a5a64",
 }
 
-static var _cache: Dictionary = {}
+var _cache: Dictionary = {}
 var _dot: ColorRect
 
 
@@ -116,11 +116,19 @@ func handle(ev: InputEvent) -> bool:
 	if K.pressed(ev, "confirm"):
 		if ResourceLoader.exists(WORLD_MAP):
 			Sfx.play("open")
-			Game.push_overlay(WORLD_MAP, {"from": "menu"})
+			var ov: Node = Game.push_overlay(WORLD_MAP, {"from": "menu"})
+			if ov != null and menu is CanvasItem:
+				menu.visible = false
+				ov.tree_exited.connect(_on_map_closed)
 		else:
 			Sfx.play("error")
 		return true
 	return false
+
+
+func _on_map_closed() -> void:
+	if is_instance_valid(menu) and menu.is_inside_tree():
+		menu.visible = true
 
 
 func hints() -> Array:

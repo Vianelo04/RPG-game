@@ -15,7 +15,7 @@ var speed := 4.0
 var walk := 0.0
 var dir := "down"
 var base_dir := "down"
-var hidden := false
+var cloaked := false
 var alpha := 1.0
 var emote_icon := ""
 var emote_t := 0.0
@@ -139,7 +139,7 @@ func walk_hold() -> bool:
 
 
 func _draw() -> void:
-	if hidden or alpha <= 0.01:
+	if cloaked or alpha <= 0.01:
 		return
 	var mod := Color(1, 1, 1, alpha)
 	draw_rect(Rect2(-5, -2, 10, 2), Color(0, 0, 0, 0.28 * alpha))

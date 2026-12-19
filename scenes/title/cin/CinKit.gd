@@ -251,13 +251,24 @@ static func glow(ci: CanvasItem, center: Vector2, radius: float, col: Color) -> 
 
 
 static func hill_points(x0: int, x1: int, base_y: float, fn: Callable, step: int = 2) -> PackedVector2Array:
+	var raw := PackedVector2Array()
+	var x := x0
+	while x < x1:
+		raw.append(Vector2(x, minf(round(float(fn.call(float(x)))), base_y - 1.0)))
+		x += step
+	raw.append(Vector2(x1, minf(round(float(fn.call(float(x1)))), base_y - 1.0)))
+	var top := PackedVector2Array()
+	for q in raw:
+		if top.size() >= 2:
+			var a := top[top.size() - 2]
+			var b := top[top.size() - 1]
+			if is_zero_approx((b - a).cross(q - b)):
+				top[top.size() - 1] = q
+				continue
+		top.append(q)
 	var pts := PackedVector2Array()
 	pts.append(Vector2(x0, base_y))
-	var x := x0
-	while x <= x1:
-		pts.append(Vector2(x, round(float(fn.call(float(x))))))
-		x += step
-	pts.append(Vector2(x1, round(float(fn.call(float(x1))))))
+	pts.append_array(top)
 	pts.append(Vector2(x1, base_y))
 	return pts
 

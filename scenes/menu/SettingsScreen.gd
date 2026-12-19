@@ -149,11 +149,9 @@ func _build_rows() -> void:
 		var sel := focused and i == row
 		_add(K.row_bg(Rect2(0, y, AREA_W, 18), sel, true))
 		var lc := UiKit.GOLD if sel else UiKit.TEXT
-		if id == "controls" or id == "reset":
-			lc = UiKit.GOLD if sel else UiKit.TEXT_DIM
 		_add(K.lbl(label_for(id), lc, Vector2(10, y + 1), vx - 16))
 		if id == "controls" or id == "reset":
-			_add(K.lbl("›", UiKit.GOLD_DIM, Vector2(AREA_W - 20, y + 1)))
+			_add(K.lbl("›", UiKit.GOLD if sel else UiKit.GOLD_DIM, Vector2(AREA_W - 20, y + 1)))
 			continue
 		if id == "volume" or id == "music":
 			var v := Settings.volume if id == "volume" else Settings.music_volume

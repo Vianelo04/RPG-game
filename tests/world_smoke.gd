@@ -19,10 +19,36 @@ func wait(s: float) -> void:
 
 
 func press(action: String, hold: float = 0.08) -> void:
-	Input.action_press(action)
+	var ev := InputEventAction.new()
+	ev.action = action
+	ev.pressed = true
+	Input.parse_input_event(ev)
 	await wait(hold)
-	Input.action_release(action)
+	var up := InputEventAction.new()
+	up.action = action
+	up.pressed = false
+	Input.parse_input_event(up)
 	await wait(0.05)
+
+
+func advance_all(w: Node, guard_max: int) -> void:
+	var guard := 0
+	while w.runner.running and guard < guard_max:
+		guard += 1
+		var d = w.runner.dialog
+		var top = Game.top_overlay()
+		if top != null and top.has_method("skip"):
+			top.skip()
+			await wait(0.5)
+			continue
+		if d == null or not is_instance_valid(d) or d.mode == "":
+			await wait(0.2)
+			continue
+		if d.mode == "choice":
+			await press("move_down")
+		await press("confirm")
+		await wait(0.25)
+	await wait(0.5)
 
 
 func world() -> Node:
@@ -70,15 +96,7 @@ func run(t: SceneTree) -> void:
 	await wait(1.6)
 	check(w.runner.running, "dialog running with edda")
 	await shot("04_dialog_edda")
-	var guard := 0
-	while w.runner.running and guard < 40:
-		guard += 1
-		var d = w.runner.dialog
-		if d != null and is_instance_valid(d) and d.mode == "choice":
-			await press("move_down")
-		await press("confirm")
-		await wait(0.25)
-	await wait(0.4)
+	await advance_all(w, 80)
 	check(not w.runner.running, "dialog finished")
 	w.run_script([
 		{"say": "aren", "expr": "determined", "text": "Eu vou encontrar a Lyra. Custe o que custar."},
@@ -99,9 +117,7 @@ func run(t: SceneTree) -> void:
 	await wait(1.4)
 	await shot("07_dialog_pixel")
 	await press("confirm")
-	await wait(1.0)
-	await press("confirm")
-	await wait(0.6)
+	await wait(1.6)
 	await shot("08_choice")
 	await press("confirm")
 	await wait(0.5)
@@ -128,51 +144,77 @@ func run(t: SceneTree) -> void:
 	await wait(2.0)
 	check(w.map_id == "porto_lumen", "fast travel to porto_lumen")
 	await shot("12_porto")
+	await advance_all(w, 60)
 	w.load_map("trilha_vagalumes", 10, 12, "right")
 	await wait(0.5)
 	await shot("13_trilha")
+	await advance_all(w, 60)
 	w.start_encounter(["limo_orvalho"])
 	await wait(0.75)
 	await shot("14_encounter_fx")
-	await wait(2.5)
+	await wait(2.0)
+	await shot("14b_battle")
+	Game.end_battle("win", {})
+	await wait(1.5)
 	check(Game.current_scene_path == Game.WORLD_SCENE, "returned to world after battle")
 	await wait(0.5)
 	await shot("15_after_battle")
 	w.load_map("bosque_sussurrante", -1, -1, "up")
 	await wait(0.6)
 	await shot("16_bosque")
+	await advance_all(w, 60)
 	w.load_map("cavernas_cristal", -1, -1, "up")
 	await wait(0.6)
 	await shot("17_cave")
+	await advance_all(w, 60)
 	w.load_map("picos_gelidos", -1, -1, "up")
 	await wait(0.6)
 	await shot("18_snow")
+	await advance_all(w, 60)
 	w.load_map("fortaleza_rubra", -1, -1, "up")
 	await wait(0.6)
 	await shot("19_castle")
+	await advance_all(w, 60)
 	w.load_map("ruinas_celestes", -1, -1, "up")
 	await wait(0.6)
 	await shot("20_ruins")
+	await advance_all(w, 60)
 	Game.state["quests"] = {}
 	w.run_script("intro")
 	await wait(2.5)
 	await shot("21_intro_a")
-	for i in 6:
-		await press("confirm")
-		await wait(0.9)
-	await shot("22_intro_b")
-	guard = 0
-	while w.runner.running and guard < 80:
+	var guard := 0
+	while guard < 40:
 		guard += 1
-		var d2 = w.runner.dialog
-		if d2 != null and is_instance_valid(d2) and d2.mode == "choice":
-			await press("move_down")
-		await press("confirm")
-		await wait(0.3)
+		var top = Game.top_overlay()
+		if top != null and top.has_method("skip"):
+			top.skip()
+		var dd = w.runner.dialog
+		if dd != null and is_instance_valid(dd) and dd.mode == "say":
+			break
+		await wait(0.4)
+	await wait(1.6)
+	await shot("22_intro_b")
+	await press("confirm")
+	await wait(1.6)
+	await shot("22c_intro_c")
+	await advance_all(w, 200)
 	check(not w.runner.running, "intro finished")
 	check(Quests.status("mq01_cinzas_vila") != "", "intro started mq01")
-	await wait(0.6)
+	await wait(1.2)
+	check(Game.overlays().is_empty(), "no overlays left after intro")
 	await shot("23_after_intro")
+	var fame0 := Game.fame()
+	w.run_script([{"fame": 5}, {"journal": "j_noite_cinzenta"}, {"join": "brann"}, {"battle": {"enemies": ["limo_orvalho"]}, "win": [{"flag": "t_battle_win"}], "lose": [{"flag": "t_battle_lose"}]}])
+	await wait(3.0)
+	check(Game.in_battle(), "script battle started")
+	Game.end_battle("win", {})
+	await wait(2.0)
+	await advance_all(w, 30)
+	check(Game.get_flag("t_battle_win") == true, "script battle win branch")
+	check(Game.fame() == fame0 + 5, "fame increased")
+	check((Game.state.get("party", []) as Array).has("brann"), "brann joined")
+	await shot("23b_party")
 	w.run_script([{"crowd": {"chars": ["tito", "dario", "ivone", "edda", "brann", "sef", "mira", "kael"], "expr": "happy"}}, {"say": "edda", "expr": "happy", "text": "Viva o {hero}! Herói da Aurora!"}])
 	await wait(1.6)
 	await shot("24_crowd")

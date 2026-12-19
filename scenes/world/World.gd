@@ -40,8 +40,8 @@ var solid: Array = []
 var anim_cells: Array = []
 var grass_count := 0
 var hero: WorldActor
-var followers: Array = []
-var npcs: Array = []
+var followers: Array[WorldActor] = []
+var npcs: Array[WorldActor] = []
 var chests: Array = []
 var waystone := Vector2i(-1, -1)
 var waystone_sprite: Sprite2D
@@ -100,6 +100,9 @@ func _ready() -> void:
 	var intro := ""
 	if params.has("script"):
 		intro = str(params["script"])
+	elif str(Game.state.get("pending_script", "")) != "":
+		intro = str(Game.state["pending_script"])
+		Game.state.erase("pending_script")
 	elif not Game.has_flag("intro_started") and Db.scripts.has("intro") and (Game.state.get("quests", {}) as Dictionary).is_empty() and map_id == "casa_aren":
 		intro = "intro"
 	if intro != "":
@@ -513,10 +516,10 @@ func _build_npcs() -> void:
 
 func _refresh_npc(n: WorldActor) -> void:
 	var hid = Game.get_flag("npcHidden_" + n.id)
-	n.hidden = not ScriptRunner.eval_cond(n.def.get("cond")) or (hid is bool and hid)
+	n.cloaked = not ScriptRunner.eval_cond(n.def.get("cond")) or (hid is bool and hid)
 	if n.def.get("hideIf") != null and ScriptRunner.eval_cond(n.def["hideIf"]):
-		n.hidden = true
-	n.visible = not n.hidden
+		n.cloaked = true
+	n.visible = not n.cloaked
 
 
 func rebuild_followers(animate: bool) -> void:
@@ -530,7 +533,7 @@ func rebuild_followers(animate: bool) -> void:
 	var old := {}
 	for f in followers:
 		old[f.id] = f
-	var list := []
+	var list: Array[WorldActor] = []
 	for i in ids.size():
 		var fid: String = ids[i]
 		var f: WorldActor = old.get(fid)
@@ -669,7 +672,7 @@ func battle_bg() -> String:
 
 func npc_at(c: Vector2i) -> WorldActor:
 	for n in npcs:
-		if n.hidden:
+		if n.cloaked:
 			continue
 		if n.cell == c or (n.moving and n.from == c):
 			return n
@@ -801,7 +804,7 @@ func _handle_map_key(delta: float) -> void:
 			if can_control():
 				open_world_map()
 	elif m_prev and not m_long:
-		if can_control() or runner.running == false:
+		if can_control():
 			hud.toggle_minimap()
 	m_prev = down
 
@@ -857,7 +860,7 @@ func _animate(delta: float) -> void:
 	weather.advance(delta, cam_o)
 	for a in [hero] + followers + npcs:
 		var wa: WorldActor = a
-		if wa.hidden:
+		if wa.cloaked:
 			continue
 		wa.on_grass = tile_at(wa.cell) == "tallgrass" and (not wa.moving or wa.prog > 0.5)
 
@@ -876,7 +879,7 @@ func _run_path(a: WorldActor) -> void:
 func _update_npcs(delta: float) -> void:
 	var frozen := runner.running or not can_control()
 	for n in npcs:
-		if n.hidden:
+		if n.cloaked:
 			continue
 		var arrived := n.step(delta)
 		if not n.path.is_empty():
@@ -1119,7 +1122,7 @@ func _check_triggers() -> bool:
 func _run_enter_scripts() -> bool:
 	if def.get("onEnter") != null and ScriptRunner.eval_cond(def.get("onEnterCond")):
 		var key := "enter_" + map_id
-		var once := def.get("onEnterOnce", true) != false
+		var once: bool = def.get("onEnterOnce", true) != false
 		if not (once and Game.has_flag(key)):
 			if once:
 				Game.set_flag(key, true)
@@ -1253,7 +1256,7 @@ func refresh_state() -> void:
 		_refresh_npc(n)
 	var obj_npc := WorldInfo.objective_npc()
 	for n2 in npcs:
-		n2.marker = obj_npc != "" and (n2.id == obj_npc or n2.char_id == obj_npc) and not n2.hidden
+		n2.marker = obj_npc != "" and (n2.id == obj_npc or n2.char_id == obj_npc) and not n2.cloaked
 	rebuild_followers(false)
 	hud.refresh()
 
@@ -1314,6 +1317,8 @@ func talk_to(n: WorldActor) -> void:
 		script = script + [{"shop": shop}]
 	busy = false
 	await run_script(script)
+	if not is_instance_valid(n):
+		return
 	n.talking = false
 	if not n.wander and n.prev_dir != "":
 		n.dir = n.prev_dir
@@ -1445,9 +1450,9 @@ func set_npc_hidden(id: String, hide: bool) -> void:
 	for n in npcs:
 		if n.id == id or n.char_id == id:
 			_refresh_npc(n)
-			if not hide and n.hidden and ScriptRunner.eval_cond(n.def.get("cond")):
-				n.hidden = false
-			n.visible = not n.hidden
+			if not hide and n.cloaked and ScriptRunner.eval_cond(n.def.get("cond")):
+				n.cloaked = false
+			n.visible = not n.cloaked
 
 
 func emote(id: String, icon: String) -> void:

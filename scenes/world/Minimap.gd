@@ -27,17 +27,18 @@ static func tile_color(tileset: String, nm: String) -> Color:
 		return _tile_colors[key]
 	var col := Color(0.3, 0.4, 0.3)
 	var at := Art.tile(tileset, nm, 0)
-	if at is AtlasTexture and at.atlas != null:
-		var img := at.atlas.get_image()
+	var atl := at as AtlasTexture
+	if atl != null and atl.atlas != null:
+		var img: Image = atl.atlas.get_image()
 		if img != null:
 			if img.is_compressed():
 				img.decompress()
-			var r := Rect2i(at.region)
+			var r := Rect2i(atl.region)
 			var acc := Vector3.ZERO
 			var n := 0
 			for y in range(r.position.y, r.end.y, 2):
 				for x in range(r.position.x, r.end.x, 2):
-					var c := img.get_pixel(x, y)
+					var c: Color = img.get_pixel(x, y)
 					if c.a > 0.5:
 						acc += Vector3(c.r, c.g, c.b)
 						n += 1
@@ -92,7 +93,7 @@ func _update_targets() -> void:
 	var npc := WorldInfo.objective_npc()
 	if npc != "" and om == world.map_id:
 		for n in world.npcs:
-			if (n.id == npc or n.char_id == npc) and not n.hidden:
+			if (n.id == npc or n.char_id == npc) and not n.cloaked:
 				target_cell = n.cell
 	if om != "" and om != world.map_id:
 		var wp := WorldInfo.next_warp_toward(world.map_id, om)
@@ -112,7 +113,7 @@ func _process(delta: float) -> void:
 		redraw_t = 0.08
 		if world and world.hero:
 			for n in world.npcs:
-				if (WorldInfo.objective_npc() != "") and (n.id == WorldInfo.objective_npc() or n.char_id == WorldInfo.objective_npc()) and not n.hidden:
+				if (WorldInfo.objective_npc() != "") and (n.id == WorldInfo.objective_npc() or n.char_id == WorldInfo.objective_npc()) and not n.cloaked:
 					target_cell = n.cell
 		queue_redraw()
 
@@ -148,7 +149,7 @@ func _draw() -> void:
 		if not ch.get("opened", false):
 			_dot(inner, origin + Vector2(int(ch["x"]), int(ch["y"])) * PX, Vector2(PX, PX), Color("#ffcf40"))
 	for n in world.npcs:
-		if n.hidden:
+		if n.cloaked:
 			continue
 		_dot(inner, origin + Vector2(n.cell) * PX, Vector2(PX, PX), Color("#e8eef8"))
 	if target_cell.x >= 0:

@@ -180,7 +180,7 @@ func _update_bonus() -> void:
 		parts.append(BattleText.tx("bonus_skill", {"n": int(b["skill_pts"])}))
 	if int(b["stat_pts"]) > 0:
 		parts.append(BattleText.tx("bonus_stat", {"n": int(b["stat_pts"])}))
-	if parts.is_empty():
+	if parts.is_empty() or victory_open:
 		bonus_chip.visible = false
 		return
 	UiKit.clear(bonus_chip)
@@ -213,7 +213,7 @@ func pulse_bonus() -> void:
 
 func _draw_timeline() -> void:
 	UiKit.clear(timeline)
-	if not battle.started:
+	if not battle.started or victory_open:
 		return
 	var order: Array = Combat.predict(battle.all_units(), 8)
 	var cur: Dictionary = battle.current
@@ -335,6 +335,7 @@ func _draw_cmd() -> void:
 		for i in range(maxi(0, n - 3), n):
 			var ll := UiKit.label(str(lines[i]), UiKit.FONT_SIZE, UiKit.TEXT if i == n - 1 else UiKit.TEXT_DIM)
 			ll.clip_text = true
+			ll.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 			ll.custom_minimum_size = Vector2(CMD_W - 16, 0)
 			v.add_child(ll)
 		return
@@ -431,7 +432,8 @@ func _draw_list() -> void:
 		"swap":
 			var m := Party.member(str(cur["id"]))
 			var s := Stats.get_stats(m)
-			desc = "%s %d  ·  HP %d/%d  MP %d/%d  SP %d/%d" % [I18n.t("ui_lv_short"), int(m.get("level", 1)), int(m.get("hp", 0)), int(s["hp"]), int(m.get("mp", 0)), int(s["mp"]), int(m.get("sp", 0)), int(s["sp"])]
+			var role := Combat.role_of(str(m.get("classId", "")))
+			desc = "[color=#d8b25a]%s[/color]\n[color=#e0484e]HP[/color] %d/%d   [color=#4a8cf0]MP[/color] %d/%d   [color=#4ccf6a]SP[/color] %d/%d" % [I18n.t("role_" + role) if I18n.has("role_" + role) else role, int(m.get("hp", 0)), int(s["hp"]), int(m.get("mp", 0)), int(s["mp"]), int(m.get("sp", 0)), int(s["sp"])]
 	var rd := UiKit.rich(desc)
 	rd.custom_minimum_size = Vector2(304, 0)
 	v.add_child(rd)
@@ -838,7 +840,7 @@ func boss_intro(boss: Dictionary) -> void:
 
 
 func boss_line(u: Dictionary, text: String) -> void:
-	var p := UiKit.panel_at(Rect2(24, 264, 592, 88), 0.97)
+	var p := UiKit.panel_at(Rect2(4, 268, 632, 88), 1.0)
 	add_child(p)
 	var h := UiKit.hbox(8)
 	p.add_child(h)
@@ -878,6 +880,9 @@ func show_victory(res: Dictionary, bonus: Dictionary) -> void:
 	victory_open = true
 	_victory_ready = false
 	close_menu()
+	UiKit.clear(timeline)
+	UiKit.clear(banner_box)
+	bonus_chip.visible = false
 	victory_root = Control.new()
 	victory_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	UiKit.full_rect(victory_root)
@@ -902,14 +907,10 @@ func show_victory(res: Dictionary, bonus: Dictionary) -> void:
 	g.add_child(UiKit.icon_rect("coin", 16))
 	var gtxt := "+%d %s" % [int(rw.get("gold", 0)), BattleText.tx("gold")]
 	g.add_child(UiKit.label(gtxt, UiKit.FONT_SIZE, UiKit.GOLD))
-	if int(rw.get("gold", 0)) != int(rw.get("base_gold", 0)):
-		g.add_child(UiKit.label("(%d)" % int(rw.get("base_gold", 0)), UiKit.FONT_SIZE, UiKit.TEXT_DIM))
 	line.add_child(g)
 	var xh := UiKit.hbox(4)
 	xh.add_child(UiKit.icon_rect("star", 16))
 	xh.add_child(UiKit.label("+%d %s" % [int(rw.get("xp", 0)), BattleText.tx("exp")], UiKit.FONT_SIZE, UiKit.XP))
-	if int(rw.get("xp", 0)) != int(rw.get("base_xp", 0)):
-		xh.add_child(UiKit.label("(%d)" % int(rw.get("base_xp", 0)), UiKit.FONT_SIZE, UiKit.TEXT_DIM))
 	line.add_child(xh)
 	v.add_child(line)
 	var bparts := []
@@ -931,7 +932,13 @@ func show_victory(res: Dictionary, bonus: Dictionary) -> void:
 		var vr := VictoryRow.new()
 		vr.hud = self
 		vr.row = r
-		vr.custom_minimum_size = Vector2(428, 36 if (r["events"] as Array).is_empty() else 52)
+		var nh := 32
+		if not (r["events"] as Array).is_empty():
+			nh = 50
+			for e in r["events"]:
+				if not (e.get("new_skills", []) as Array).is_empty():
+					nh = 66
+		vr.custom_minimum_size = Vector2(428, nh)
 		v.add_child(vr)
 		vr.build()
 		row_nodes.append(vr)
@@ -1216,10 +1223,10 @@ class VictoryRow extends Control:
 					news.append(Db.skill_name(str(s)))
 			var txt := BattleText.tx("points_gain", {"a": sp, "s": sk})
 			if not news.is_empty():
-				txt += "   " + BattleText.tx("new_skill", {"name": ", ".join(news)})
+				txt += "\n" + BattleText.tx("new_skill", {"name": ", ".join(news)})
 			extra = UiKit.label(txt, UiKit.FONT_SIZE, Color("#b8f0ff"))
-			extra.position = Vector2(40, 30)
-			extra.size = Vector2(388, 16)
+			extra.position = Vector2(40, 28)
+			extra.size = Vector2(388, 34 if not news.is_empty() else 16)
 			extra.clip_text = true
 			extra.modulate.a = 0.0
 			add_child(extra)
