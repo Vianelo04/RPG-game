@@ -55,6 +55,7 @@ func _ready() -> void:
 	toast_box.size = Vector2(300, 200)
 	toast_box.add_theme_constant_override("separation", 4)
 	toast_layer.add_child(toast_box)
+	overlay_changed.connect(_layout_toasts)
 	fade_layer = CanvasLayer.new()
 	fade_layer.name = "Fade"
 	fade_layer.layer = 100
@@ -168,6 +169,19 @@ func on_quest_notice(n: Dictionary) -> void:
 		Toast.push(str(n.get("text", "")), col)
 		if kind == "start" and in_game():
 			Tutorial.trigger("side_quest" if str(n.get("quest_kind", "")) == "side" else "quest_new")
+
+
+func _layout_toasts() -> void:
+	if toast_box == null:
+		return
+	var top := top_overlay()
+	var full := top != null and (top.has_method("switch_tab") or top.has_method("_commit"))
+	if full:
+		toast_box.alignment = BoxContainer.ALIGNMENT_END
+		toast_box.position = Vector2(176, 352 - 200)
+	else:
+		toast_box.alignment = BoxContainer.ALIGNMENT_BEGIN
+		toast_box.position = Vector2(8, 24)
 
 
 func toast(text: String, color: Color = Color(0.92, 0.92, 0.95)) -> void:

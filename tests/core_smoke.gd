@@ -275,8 +275,11 @@ func test_scene_flow(tree: SceneTree) -> void:
 	var shown := Tutorial.trigger("menu")
 	await tree.process_frame
 	check(Tutorial.is_open() == (not Tutorial.content("menu").is_empty()), "tutorial opens")
-	Tutorial.close_now()
-	for i in 4:
-		await tree.process_frame
+	var guard_t := 0
+	while Tutorial.is_open() and guard_t < 20:
+		guard_t += 1
+		Tutorial.close_now()
+		for i in 4:
+			await tree.process_frame
 	check(not Tutorial.is_open() and not tree.paused, "tutorial closes and unpauses")
 	check(Tutorial.seen("menu"), "tutorial seen")

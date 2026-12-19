@@ -83,6 +83,7 @@ func trigger(id: String) -> bool:
 	mark_seen(id)
 	_queue.append(id)
 	if _current == "":
+		_was_paused = get_tree().paused
 		_show_next()
 	return true
 
@@ -99,8 +100,6 @@ func _show_next() -> void:
 	var c := content(id)
 	_current = id
 	_closing = false
-	if _root == null:
-		_was_paused = get_tree().paused
 	get_tree().paused = true
 	_build(c)
 	_shown_at = Time.get_ticks_msec()

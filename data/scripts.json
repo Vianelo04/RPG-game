@@ -165,6 +165,121 @@
    },
    "then": [
     {
+     "if": {
+      "quest": "sq_flores_edda",
+      "status": "none"
+     },
+     "then": [
+      {
+       "say": "edda",
+       "expr": "neutral",
+       "text": {
+        "pt": "Antes que vá longe demais... Na Trilha dos Vagalumes crescem flores que brilham à noite. Sua irmã sempre me trazia um ramo no meu aniversário.",
+        "en": "Before you go too far... Flowers that glow at night grow along the Firefly Trail. Your sister always brought me a bunch on my birthday.",
+        "it": "Prima che tu vada troppo lontano... Lungo il Sentiero delle Lucciole crescono fiori che brillano di notte. Tua sorella me ne portava sempre un mazzo per il compleanno.",
+        "es": "Antes de que te alejes demasiado... En el Sendero de las Luciérnagas crecen flores que brillan de noche. Tu hermana siempre me traía un ramo en mi cumpleaños.",
+        "ja": "遠くへ行く前に……蛍の小径には夜に光る花が咲くんだよ。お前の姉さんは誕生日にいつも摘んできてくれたものさ。"
+       }
+      },
+      {
+       "say": "edda",
+       "expr": "sad",
+       "text": {
+        "pt": "Faz cinco anos que ninguém me traz. Se passar por lá, colhe um ramo para esta velha?",
+        "en": "No one has brought me any in five years. If you pass by, would you pick a bunch for this old woman?",
+        "it": "Sono cinque anni che nessuno me li porta. Se passi di lì, ne cogli un mazzo per questa vecchia?",
+        "es": "Hace cinco años que nadie me las trae. Si pasas por allí, ¿cortarías un ramo para esta vieja?",
+        "ja": "もう五年、誰も持ってきてくれない。通りかかったら、このばあさんに一束摘んできてくれるかい？"
+       }
+      },
+      {
+       "choice": [
+        {
+         "text": {
+          "pt": "Sim",
+          "en": "Yes",
+          "it": "Sì",
+          "es": "Sí",
+          "ja": "はい"
+         },
+         "then": [
+          {
+           "say": "aren",
+           "expr": "happy",
+           "text": {
+            "pt": "Claro, vó. O ramo mais bonito da trilha.",
+            "en": "Of course, Grandma. The prettiest bunch on the trail.",
+            "it": "Certo, nonna. Il mazzo più bello del sentiero.",
+            "es": "Claro, abuela. El ramo más bonito del sendero.",
+            "ja": "もちろんだよ、ばあちゃん。小径で一番きれいなのを摘んでくる。"
+           }
+          },
+          {
+           "quest": "sq_flores_edda"
+          }
+         ]
+        },
+        {
+         "text": {
+          "pt": "Agora não",
+          "en": "Not now",
+          "it": "Non ora",
+          "es": "Ahora no",
+          "ja": "今はやめておく"
+         },
+         "then": [
+          {
+           "say": "edda",
+           "expr": "happy",
+           "text": {
+            "pt": "Tudo bem. Flores esperam. Netos, às vezes, não.",
+            "en": "That is fine. Flowers can wait. Grandsons, sometimes, cannot.",
+            "it": "Va bene. I fiori possono aspettare. I nipoti, a volte, no.",
+            "es": "Está bien. Las flores esperan. Los nietos, a veces, no.",
+            "ja": "いいんだよ。花は待ってくれる。孫はそうはいかないけどね。"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": [
+        {
+         "quest": "sq_flores_edda",
+         "status": "done"
+        },
+        {
+         "flag": "sq_flores_edda_agradecido",
+         "is": false
+        }
+       ],
+       "then": [
+        {
+         "say": "edda",
+         "expr": "happy",
+         "text": {
+          "pt": "Ah... ainda têm o mesmo cheiro. Obrigada, meu bem. Vou pôr na janela, para a aurora ver.",
+          "en": "Ah... they still smell the same. Thank you, sweetheart. I will put them in the window, so the aurora can see.",
+          "it": "Ah... hanno ancora lo stesso profumo. Grazie, tesoro. Li metto alla finestra, così l'aurora li vede.",
+          "es": "Ah... todavía huelen igual. Gracias, cariño. Las pondré en la ventana, para que la aurora las vea.",
+          "ja": "ああ……同じ匂いがするねえ。ありがとう。窓辺に飾ろう。オーロラにも見えるようにね。"
+         }
+        },
+        {
+         "flag": "sq_flores_edda_agradecido"
+        },
+        {
+         "fame": 3
+        }
+       ],
+       "else": []
+      }
+     ]
+    },
+    {
      "say": "edda",
      "expr": "happy",
      "text": {
