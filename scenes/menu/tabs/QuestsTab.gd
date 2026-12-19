@@ -1,0 +1,139 @@
+extends "res://scenes/menu/tabs/TabBase.gd"
+
+const LEFT_W := 184.0
+const VISIBLE := 9
+
+var kind := 0
+var index := 0
+
+
+func kinds() -> Array:
+	return ["main", "side"]
+
+
+func entries() -> Array:
+	var list: Array = Quests.all(kinds()[kind])
+	list.sort_custom(func(a, b):
+		var da := 1 if a["status"] == "done" else 0
+		var db := 1 if b["status"] == "done" else 0
+		if da != db:
+			return da < db
+		return int(a["chapter"]) < int(b["chapter"]))
+	return list
+
+
+func build() -> void:
+	var labels := [I18n.t("quest_main"), I18n.t("quest_side")]
+	var x := 0.0
+	for i in labels.size():
+		var n := 0
+		for e in Quests.all(kinds()[i]):
+			if e["status"] == "active":
+				n += 1
+		var txt := "%s %d" % [labels[i], n]
+		var w := K.text_width(txt) + 16
+		var sel := i == kind
+		add(K.box(Rect2(x, 0, w, 20), UiKit.SELECT if sel else K.SUB_BG, UiKit.GOLD if sel else K.SUB_BORDER, 0))
+		add(K.lbl(txt, UiKit.GOLD if sel else UiKit.TEXT_DIM, Vector2(x, 2), w, HORIZONTAL_ALIGNMENT_CENTER))
+		x += w + 4
+	var list := entries()
+	index = clampi(index, 0, maxi(0, list.size() - 1))
+	add(K.box(Rect2(0, 24, LEFT_W, H - 24)))
+	if list.is_empty():
+		add(K.lbl(I18n.t("quest_none"), UiKit.TEXT_DISABLED, Vector2(0, 90), LEFT_W, HORIZONTAL_ALIGNMENT_CENTER))
+	var start := K.window_start(index, list.size(), VISIBLE)
+	for r in mini(VISIBLE, list.size() - start):
+		var i := start + r
+		var e: Dictionary = list[i]
+		var y := 28 + r * K.ROW
+		add(K.row_bg(Rect2(2, y, LEFT_W - 4, K.ROW), i == index, focused))
+		var done: bool = e["status"] == "done"
+		add(K.lbl("✓" if done else "▸", UiKit.GOOD if done else UiKit.GOLD, Vector2(6, y + 1)))
+		var col := UiKit.TEXT_DISABLED if done else (UiKit.GOLD if i == index and focused else UiKit.TEXT)
+		add(K.lbl(str(e["title"]), col, Vector2(20, y + 1), LEFT_W - 26))
+	K.scroll_marks(self, LEFT_W - 14, 24, H - 14, start, VISIBLE, list.size())
+	var dx := LEFT_W + 8
+	var dw := W - dx
+	add(K.box(Rect2(dx, 24, dw, H - 24)))
+	if list.is_empty():
+		return
+	_detail(list[index], dx + 8, dw - 16)
+
+
+func _detail(e: Dictionary, x: float, w: float) -> void:
+	var done: bool = e["status"] == "done"
+	add(K.lbl(str(e["title"]), UiKit.GOLD, Vector2(x, 26), w - (104 if done else 0)))
+	add(K.stars(int(e["difficulty"]), Vector2(x, 42)))
+	var meta := ""
+	if int(e["chapter"]) > 0:
+		meta = I18n.t("quest_chapter", {"n": int(e["chapter"])})
+	if e["giver"] != null and str(e["giver"]) != "":
+		meta = (meta + " · " if meta != "" else "") + Db.char_name(str(e["giver"]))
+	add(K.lbl(meta, UiKit.TEXT_DIM, Vector2(x + 88, 42), w - 88, HORIZONTAL_ALIGNMENT_RIGHT))
+	var d := K.para(str(e["desc"]), Vector2(x, 60), w, UiKit.TEXT, 2)
+	add(d)
+	var y := 60 + d.size.y + 4
+	add(K.lbl(I18n.t("quest_steps"), UiKit.TEXT_DIM, Vector2(x, y), w))
+	y += K.LINE
+	var steps: Array = e["def"].get("steps", []) if e["def"].get("steps") is Array else []
+	var si := int(e["step_index"])
+	var first := maxi(0, mini(si, steps.size()) - 1)
+	var last := mini(steps.size(), first + 3)
+	if done:
+		first = maxi(0, steps.size() - 2)
+		last = steps.size()
+	for i in range(first, last):
+		var st: Dictionary = steps[i]
+		var txt := I18n.tr_obj(st.get("text", ""))
+		if i < si or done:
+			add(K.lbl("✓ " + txt, UiKit.TEXT_DISABLED, Vector2(x, y), w))
+		elif i == si:
+			var need := maxi(1, int(Stats.num(st.get("count"), 1.0)))
+			var prog := "%d/%d" % [int(e["progress"]), need]
+			var pw := K.text_width(prog) if need > 1 else 0.0
+			add(K.lbl("▸ " + txt, UiKit.TEXT, Vector2(x, y), w - pw - 6))
+			if need > 1:
+				add(K.lbl(prog, UiKit.GOLD, Vector2(x + w - pw, y)))
+		else:
+			add(K.lbl("· ???", UiKit.TEXT_DISABLED, Vector2(x, y), w))
+		y += K.LINE
+	var r: Dictionary = e["rewards"]
+	var parts := []
+	if int(r.get("gold", 0)) > 0:
+		parts.append(I18n.t("quest_reward_gold", {"n": r["gold"]}))
+	if int(r.get("xp", 0)) > 0:
+		parts.append(I18n.t("quest_reward_xp", {"n": r["xp"]}))
+	for iid in r.get("items", {}):
+		parts.append(I18n.t("quest_reward_item", {"item": Db.item_name(str(iid)), "n": r["items"][iid]}))
+	var ry := H - 20
+	add(K.rect(Rect2(x - 4, ry - 3, w + 8, 1), K.SUB_BORDER))
+	var ic := K.icon("chest")
+	ic.position = Vector2(x, ry)
+	ic.size = Vector2(16, 16)
+	add(ic)
+	add(K.lbl(" · ".join(parts), UiKit.GOLD if not done else UiKit.TEXT_DISABLED, Vector2(x + 20, ry), w - 20))
+	if done:
+		var stamp := K.lbl(I18n.t("quest_stamp_done"), UiKit.GOOD, Vector2(x + w - 100, 26), 100, HORIZONTAL_ALIGNMENT_RIGHT)
+		add(stamp)
+
+
+func handle(ev: InputEvent) -> bool:
+	var list := entries()
+	if K.pressed(ev, "move_left", true) or K.pressed(ev, "move_right", true):
+		kind = 1 - kind
+		index = 0
+		Sfx.play("cursor")
+	elif K.pressed(ev, "move_up", true):
+		index = posmod(index - 1, maxi(1, list.size()))
+		Sfx.play("cursor")
+	elif K.pressed(ev, "move_down", true):
+		index = posmod(index + 1, maxi(1, list.size()))
+		Sfx.play("cursor")
+	else:
+		return false
+	refresh()
+	return true
+
+
+func hints() -> Array:
+	return [["←→", I18n.t("hint_category")], ["↑↓", I18n.t("hint_select")], ["X", I18n.t("ui_back")]]

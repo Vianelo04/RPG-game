@@ -1,0 +1,306 @@
+class_name BattleUnit
+extends Node2D
+
+const SHADER := preload("res://scenes/battle/battle_unit.gdshader")
+const FLYERS := ["bat", "spirit"]
+
+static var _bbox_cache: Dictionary = {}
+
+var u: Dictionary = {}
+var art_id := ""
+var px_scale := 2.0
+var spr: AnimatedSprite2D
+var mat: ShaderMaterial
+var overhead: Overhead
+var bbox := Rect2(0, 0, 48, 48)
+var fw := 48
+var fh := 48
+var home := Vector2.ZERO
+var off := Vector2.ZERO
+var lift := 0.0
+var sq := Vector2.ONE
+var facing := 1.0
+var hover := false
+var dead_done := false
+var gone := false
+var show_overhead := true
+var bar_shown := 1.0
+var bar_ghost := 1.0
+var hover_t := 0.0
+var _flash_tw: Tween
+var _pose_lock := 0.0
+var dissolve_v := 0.0
+
+
+func setup(unit: Dictionary, scale_px: float = 2.0) -> void:
+	u = unit
+	px_scale = scale_px
+	var ally: bool = u.get("side") == "ally"
+	art_id = str(u.get("member_id", u.get("id", ""))) if ally else str(u.get("id", ""))
+	facing = -1.0 if ally else 1.0
+	hover = (not ally) and Combat.sprite_type(u) in FLYERS
+	var size := Art.battler_size(art_id)
+	fw = size.x
+	fh = size.y
+	spr = AnimatedSprite2D.new()
+	spr.sprite_frames = Art.battler(art_id)
+	spr.centered = true
+	spr.offset = Vector2(0, -fh / 2.0)
+	spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	mat = ShaderMaterial.new()
+	mat.shader = SHADER
+	spr.material = mat
+	add_child(spr)
+	bbox = _content_rect()
+	overhead = Overhead.new()
+	overhead.unit = self
+	overhead.z_index = 30
+	overhead.z_as_relative = false
+	add_child(overhead)
+	bar_shown = hp_ratio()
+	bar_ghost = bar_shown
+	hover_t = randf() * TAU
+	if u.get("alive", true):
+		pose("idle")
+	else:
+		pose("dead")
+		dead_done = true
+		if not ally:
+			visible = false
+			gone = true
+	_apply()
+
+
+func _content_rect() -> Rect2:
+	if _bbox_cache.has(art_id):
+		return _bbox_cache[art_id]
+	var r := Rect2(0, 0, fw, fh)
+	var tex: Texture2D = null
+	if spr.sprite_frames and spr.sprite_frames.has_animation("idle") and spr.sprite_frames.get_frame_count("idle") > 0:
+		tex = spr.sprite_frames.get_frame_texture("idle", 0)
+	if tex:
+		var img := tex.get_image()
+		if img and not img.is_empty():
+			var used := img.get_used_rect()
+			if used.size.x > 0:
+				r = Rect2(used)
+	_bbox_cache[art_id] = r
+	return r
+
+
+func hp_ratio() -> float:
+	if u.is_empty():
+		return 0.0
+	return clampf(float(u.get("hp", 0)) / maxf(1.0, float(u["stats"]["hp"])), 0.0, 1.0)
+
+
+func width() -> float:
+	return bbox.size.x * px_scale
+
+
+func height() -> float:
+	return bbox.size.y * px_scale
+
+
+func cx() -> float:
+	return (bbox.position.x + bbox.size.x * 0.5 - fw * 0.5) * px_scale
+
+
+func feet() -> Vector2:
+	return home + off
+
+
+func center() -> Vector2:
+	var foot_gap := (fh - (bbox.position.y + bbox.size.y)) * px_scale
+	return home + off + Vector2(cx(), -foot_gap - height() * 0.5 - lift)
+
+
+func home_center() -> Vector2:
+	var foot_gap := (fh - (bbox.position.y + bbox.size.y)) * px_scale
+	return home + Vector2(cx(), -foot_gap - height() * 0.5)
+
+
+func top() -> Vector2:
+	var foot_gap := (fh - (bbox.position.y + bbox.size.y)) * px_scale
+	return home + off + Vector2(cx(), -foot_gap - height() - lift)
+
+
+func hand() -> Vector2:
+	return center() + Vector2(facing * width() * 0.42, -height() * 0.08)
+
+
+func front_point() -> Vector2:
+	return home + Vector2(cx() + facing * width() * 0.5, 0)
+
+
+func _process(delta: float) -> void:
+	hover_t += delta
+	var r := hp_ratio()
+	bar_shown = move_toward(bar_shown, r, delta * 1.6)
+	bar_ghost = move_toward(bar_ghost, r, delta * (0.45 if bar_ghost > r else 1.6))
+	if _pose_lock > 0.0:
+		_pose_lock -= delta
+		if _pose_lock <= 0.0 and u.get("alive", false) and spr.animation == "hurt":
+			pose("guard" if u.get("guard", false) else "idle")
+	_apply()
+	overhead.queue_redraw()
+
+
+func _apply() -> void:
+	position = (home + off).round()
+	var bob := 0.0
+	if hover and not dead_done:
+		bob = round(sin(hover_t * 3.0) * 3.0) - 6.0
+	spr.position = Vector2(0, round(-lift + bob))
+	spr.scale = Vector2(px_scale * sq.x, px_scale * sq.y)
+	queue_redraw()
+
+
+func _draw() -> void:
+	if gone:
+		return
+	var w := maxf(10.0, width() * 0.38)
+	var a := 0.38 * clampf(1.0 - lift / 120.0, 0.3, 1.0)
+	if dissolve_v > 0.0:
+		a *= 1.0 - dissolve_v
+	draw_set_transform(Vector2(cx(), -1), 0.0, Vector2(1.0, 0.22))
+	draw_circle(Vector2.ZERO, w, Color(0.0, 0.02, 0.05, a))
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
+func pose(p: String) -> void:
+	if spr == null or not spr.sprite_frames.has_animation(p):
+		return
+	if dead_done and p != "dead" and not u.get("alive", false):
+		return
+	spr.play(p)
+
+
+func frame(p: String, i: int) -> void:
+	if spr == null or not spr.sprite_frames.has_animation(p):
+		return
+	spr.animation = p
+	var n := spr.sprite_frames.get_frame_count(p)
+	spr.set_frame_and_progress(clampi(i, 0, maxi(0, n - 1)), 0.0)
+	spr.pause()
+
+
+func rest_pose() -> void:
+	if not u.get("alive", false):
+		pose("dead")
+	elif u.get("guard", false):
+		pose("guard")
+	else:
+		pose("idle")
+
+
+func flash(col: Color = Color.WHITE, time: float = 0.18, strength: float = 1.0) -> void:
+	if _flash_tw and _flash_tw.is_valid():
+		_flash_tw.kill()
+	mat.set_shader_parameter("flash_color", col)
+	mat.set_shader_parameter("flash", strength)
+	_flash_tw = create_tween()
+	_flash_tw.tween_method(func(v: float): mat.set_shader_parameter("flash", v), strength, 0.0, time)
+
+
+func set_tint(col: Color) -> void:
+	mat.set_shader_parameter("tint", col)
+
+
+func move_to(target_off: Vector2, dur: float, arc: float = 0.0, trans: Tween.TransitionType = Tween.TRANS_QUAD, ease_type: Tween.EaseType = Tween.EASE_IN_OUT) -> Tween:
+	var tw := create_tween()
+	var from := off
+	var step := func(f: float) -> void:
+		var e: float = Tween.interpolate_value(0.0, 1.0, f, 1.0, trans, ease_type)
+		off = from.lerp(target_off, e)
+		lift = arc * 4.0 * f * (1.0 - f)
+	tw.tween_method(step, 0.0, 1.0, maxf(dur, 0.01))
+	tw.tween_callback(func(): lift = 0.0)
+	return tw
+
+
+func squash(x: float, y: float, dur: float = 0.12) -> void:
+	var tw := create_tween()
+	tw.tween_property(self, "sq", Vector2(x, y), dur * 0.4)
+	tw.tween_property(self, "sq", Vector2.ONE, dur * 0.6)
+
+
+func hurt(dir: float, power: float = 1.0) -> void:
+	flash(Color.WHITE, 0.16)
+	if u.get("alive", false):
+		pose("hurt")
+		_pose_lock = 0.32
+	var kb := 6.0 * power
+	var base := off
+	var tw := create_tween()
+	tw.tween_property(self, "off", base + Vector2(dir * kb, 0), 0.06).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(self, "off", base, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	var tw2 := create_tween()
+	tw2.tween_property(self, "sq", Vector2(1.12, 0.9), 0.05)
+	tw2.tween_property(self, "sq", Vector2.ONE, 0.12)
+
+
+func die(fx_parent: Node) -> void:
+	if dead_done:
+		return
+	dead_done = true
+	if u.get("side") == "enemy":
+		flash(Color.WHITE, 0.12)
+		frame("hurt", 0)
+		var tw := create_tween()
+		tw.tween_interval(0.12)
+		tw.tween_method(_set_dissolve, 0.0, 1.0, 0.85)
+		tw.tween_callback(_vanish)
+		BattleFx.burst(fx_parent, center(), "death", 28)
+	else:
+		pose("dead")
+		set_tint(Color(0.75, 0.7, 0.8))
+
+
+func _set_dissolve(v: float) -> void:
+	dissolve_v = v
+	mat.set_shader_parameter("dissolve", v)
+
+
+func _vanish() -> void:
+	gone = true
+	spr.visible = false
+
+
+func revive() -> void:
+	dead_done = false
+	gone = false
+	visible = true
+	spr.visible = true
+	_set_dissolve(0.0)
+	set_tint(Color.WHITE)
+	pose("idle")
+
+
+class Overhead extends Node2D:
+	var unit: BattleUnit
+
+	func _draw() -> void:
+		if unit == null or unit.gone or not unit.show_overhead:
+			return
+		var uu := unit.u
+		if uu.get("side") != "enemy" or not uu.get("alive", false):
+			return
+		var t := unit.top() - unit.position
+		var w := clampf(unit.width() * 0.6, 28.0, 64.0)
+		w = floorf(w)
+		var x := floorf(t.x - w * 0.5)
+		var y := floorf(t.y - 8.0)
+		draw_rect(Rect2(x - 1, y - 1, w + 2, 5), Color(0.02, 0.03, 0.06))
+		draw_rect(Rect2(x, y, w, 3), UiKit.HP_BACK)
+		if unit.bar_ghost > unit.bar_shown:
+			draw_rect(Rect2(x, y, floorf(w * unit.bar_ghost), 3), Color(1, 1, 1, 0.7))
+		var fill := floorf(w * unit.bar_shown)
+		if fill > 0:
+			var col := UiKit.HP if unit.bar_shown > 0.3 else Color("#ff8a3a")
+			draw_rect(Rect2(x, y, fill, 3), col)
+			draw_rect(Rect2(x, y, fill, 1), col.lightened(0.35))
+		var n := BattleFx.status_entries(uu).size()
+		if n > 0:
+			var sw := mini(n, 4) * 18 - 2
+			BattleFx.draw_status(self, Vector2(floorf(t.x - sw * 0.5), y - 19), uu, 4, 18)

@@ -1,0 +1,582 @@
+class_name BattleFx
+extends RefCounted
+
+const ELEMENT_COLORS := {
+	"fire": [Color("#ff7a2a"), Color("#ffd24a"), Color("#c8321e")],
+	"ice": [Color("#8ae6ff"), Color("#e8fbff"), Color("#3a8ad8")],
+	"thunder": [Color("#ffe85a"), Color("#ffffff"), Color("#b89a1a")],
+	"holy": [Color("#fff3b0"), Color("#ffffff"), Color("#e0b84a")],
+	"dark": [Color("#a05aff"), Color("#e0b8ff"), Color("#3a1460")],
+	"wind": [Color("#8ff0a8"), Color("#e8fff0"), Color("#3aa060")],
+	"poison": [Color("#a8e04a"), Color("#e8ff9a"), Color("#4a7a1a")],
+	"heal": [Color("#7bff9a"), Color("#e8fff0"), Color("#2aa04a")],
+	"buff": [Color("#ffd24a"), Color("#fff3b0"), Color("#c88a1a")],
+	"debuff": [Color("#c070ff"), Color("#f0c8ff"), Color("#5a1a8a")],
+	"shield": [Color("#7ac8ff"), Color("#e8f6ff"), Color("#2a6ab8")],
+	"none": [Color("#ffffff"), Color("#fff3c8"), Color("#a8a8b8")],
+	"physical": [Color("#ffffff"), Color("#fff3c8"), Color("#a8a8b8")],
+}
+
+const STAT_ICONS := {"atk": "sword", "mag": "staff", "def": "shield", "res": "holy", "spd": "wind", "crit": "star", "hp": "heart", "mp": "mp", "sp": "sp", "regen": "heart", "dot": "poison", "stun": "thunder", "taunt": "eye", "guard": "guard"}
+
+const DIGITS := {
+	"0": ["111", "101", "101", "101", "111"],
+	"1": ["010", "110", "010", "010", "111"],
+	"2": ["111", "001", "111", "100", "111"],
+	"3": ["111", "001", "011", "001", "111"],
+	"4": ["101", "101", "111", "001", "001"],
+	"5": ["111", "100", "111", "001", "111"],
+	"6": ["111", "100", "111", "101", "111"],
+	"7": ["111", "001", "010", "010", "010"],
+	"8": ["111", "101", "111", "101", "111"],
+	"9": ["111", "101", "111", "001", "111"],
+}
+
+static var _dot_tex: Texture2D
+static var _soft_tex: Texture2D
+static var _add_mat: CanvasItemMaterial
+
+
+static func colors(kind: String) -> Array:
+	return ELEMENT_COLORS.get(kind, ELEMENT_COLORS["none"])
+
+
+static func dot_texture() -> Texture2D:
+	if _dot_tex == null:
+		var img := Image.create(2, 2, false, Image.FORMAT_RGBA8)
+		img.fill(Color.WHITE)
+		_dot_tex = ImageTexture.create_from_image(img)
+	return _dot_tex
+
+
+static func soft_texture() -> Texture2D:
+	if _soft_tex == null:
+		var img := Image.create(4, 4, false, Image.FORMAT_RGBA8)
+		img.fill(Color(1, 1, 1, 0))
+		for y in 4:
+			for x in 4:
+				if (x == 0 or x == 3) and (y == 0 or y == 3):
+					continue
+				img.set_pixel(x, y, Color(1, 1, 1, 1.0 if (x in [1, 2] and y in [1, 2]) else 0.55))
+		_soft_tex = ImageTexture.create_from_image(img)
+	return _soft_tex
+
+
+static func add_material() -> CanvasItemMaterial:
+	if _add_mat == null:
+		_add_mat = CanvasItemMaterial.new()
+		_add_mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	return _add_mat
+
+
+static func draw_digits(ci: CanvasItem, pos: Vector2, text: String, col: Color, outline: Color = Color(0.02, 0.03, 0.06)) -> void:
+	var x := pos.x
+	for ch in text:
+		var g: Array = DIGITS.get(ch, [])
+		if g.is_empty():
+			x += 2
+			continue
+		for yy in 5:
+			var row: String = g[yy]
+			for xx in 3:
+				if row[xx] == "1":
+					ci.draw_rect(Rect2(x + xx - 1, pos.y + yy - 1, 3, 3), outline)
+		for yy in 5:
+			var row2: String = g[yy]
+			for xx in 3:
+				if row2[xx] == "1":
+					ci.draw_rect(Rect2(x + xx, pos.y + yy, 1, 1), col)
+		x += 4
+
+
+static func draw_arrow(ci: CanvasItem, pos: Vector2, up: bool, col: Color) -> void:
+	var o := Color(0.02, 0.03, 0.06)
+	var rows := [[2, 1], [1, 3], [0, 5], [2, 1], [2, 1]]
+	if not up:
+		rows.reverse()
+	for i in rows.size():
+		var r: Array = rows[i]
+		ci.draw_rect(Rect2(pos.x + r[0] - 1, pos.y + i - 1, r[1] + 2, 3), o)
+	for i in rows.size():
+		var r2: Array = rows[i]
+		ci.draw_rect(Rect2(pos.x + r2[0], pos.y + i, r2[1], 1), col)
+
+
+static func status_entries(u: Dictionary) -> Array:
+	if u.is_empty():
+		return []
+	return Combat.buff_summary(u)
+
+
+static func draw_status(ci: CanvasItem, pos: Vector2, u: Dictionary, max_n: int = 6, step: int = 18) -> int:
+	var list := status_entries(u)
+	var x := pos.x
+	var n := 0
+	for e in list:
+		if n >= max_n:
+			break
+		var st := str(e.get("stat", ""))
+		var tex := Art.icon(STAT_ICONS.get(st, "star"))
+		var up: bool = bool(e.get("up", true))
+		var tint := Color(1, 1, 1)
+		if tex:
+			ci.draw_texture_rect(tex, Rect2(x, pos.y, 16, 16), false, tint)
+		if st in ["atk", "mag", "def", "res", "spd", "crit"]:
+			draw_arrow(ci, Vector2(x + 11, pos.y), up, Color("#5cf07a") if up else Color("#ff5a5a"))
+		var turns := int(e.get("turns", 0))
+		if turns > 0 and turns < 90:
+			draw_digits(ci, Vector2(x + 12, pos.y + 11), str(mini(turns, 9)), Color.WHITE)
+		x += step
+		n += 1
+	return n
+
+
+static func spawn_particles(parent: Node, pos: Vector2, o: Dictionary) -> CPUParticles2D:
+	var p := CPUParticles2D.new()
+	p.position = pos
+	p.texture = soft_texture() if o.get("soft", false) else dot_texture()
+	p.amount = int(o.get("amount", 16))
+	p.lifetime = float(o.get("life", 0.7))
+	p.one_shot = bool(o.get("one_shot", true))
+	p.explosiveness = float(o.get("explosive", 0.9))
+	p.randomness = 0.4
+	p.local_coords = bool(o.get("local", false))
+	p.direction = o.get("dir", Vector2(0, -1))
+	p.spread = float(o.get("spread", 180.0))
+	p.gravity = o.get("gravity", Vector2(0, 120))
+	p.initial_velocity_min = float(o.get("vmin", 30.0))
+	p.initial_velocity_max = float(o.get("vmax", 90.0))
+	p.damping_min = float(o.get("damp", 0.0))
+	p.damping_max = float(o.get("damp", 0.0))
+	p.scale_amount_min = float(o.get("smin", 1.0))
+	p.scale_amount_max = float(o.get("smax", 2.0))
+	if o.has("radial"):
+		p.radial_accel_min = float(o["radial"])
+		p.radial_accel_max = float(o["radial"])
+	if o.has("tangent"):
+		p.tangential_accel_min = float(o["tangent"])
+		p.tangential_accel_max = float(o["tangent"])
+	if o.has("box"):
+		p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+		p.emission_rect_extents = o["box"]
+	elif o.has("radius"):
+		p.emission_shape = CPUParticles2D.EMISSION_SHAPE_SPHERE
+		p.emission_sphere_radius = float(o["radius"])
+	elif o.has("ring"):
+		p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RING
+		p.emission_ring_radius = float(o["ring"])
+		p.emission_ring_inner_radius = float(o["ring"]) - 2.0
+	var cols: Array = o.get("colors", [Color.WHITE])
+	var g := Gradient.new()
+	g.remove_point(1)
+	g.set_color(0, cols[0])
+	if cols.size() > 1:
+		g.add_point(0.45, cols[1])
+	var last: Color = cols[cols.size() - 1]
+	g.add_point(1.0, Color(last.r, last.g, last.b, 0.0))
+	p.color_ramp = g
+	if o.get("add", false):
+		p.material = add_material()
+	p.z_index = int(o.get("z", 0))
+	parent.add_child(p)
+	p.emitting = true
+	if p.one_shot:
+		var life := p.lifetime + 0.3
+		p.get_tree().create_timer(life, false).timeout.connect(p.queue_free)
+	return p
+
+
+static func burst(parent: Node, pos: Vector2, kind: String, amount: int = 18, power: float = 1.0) -> void:
+	var c := colors(kind)
+	match kind:
+		"fire":
+			spawn_particles(parent, pos, {"amount": amount, "colors": [c[1], c[0], c[2]], "vmin": 40 * power, "vmax": 120 * power, "gravity": Vector2(0, -80), "life": 0.6, "smin": 1, "smax": 3, "add": true, "radius": 6.0})
+		"ice":
+			spawn_particles(parent, pos, {"amount": amount, "colors": [c[1], c[0], c[2]], "vmin": 50 * power, "vmax": 130 * power, "gravity": Vector2(0, 220), "life": 0.7, "smin": 1, "smax": 2})
+		"thunder":
+			spawn_particles(parent, pos, {"amount": amount, "colors": [c[1], c[0]], "vmin": 80 * power, "vmax": 180 * power, "gravity": Vector2.ZERO, "damp": 200.0, "life": 0.35, "smin": 1, "smax": 2, "add": true})
+		"holy":
+			spawn_particles(parent, pos, {"amount": amount, "colors": [c[1], c[0], c[2]], "vmin": 10, "vmax": 40 * power, "gravity": Vector2(0, -60), "life": 0.9, "smin": 1, "smax": 2, "add": true, "box": Vector2(14, 20)})
+		"dark":
+			spawn_particles(parent, pos, {"amount": amount, "colors": [c[1], c[0], c[2]], "vmin": 20, "vmax": 50, "radial": -120.0, "gravity": Vector2.ZERO, "life": 0.6, "ring": 26.0, "smin": 1, "smax": 2})
+		"wind":
+			spawn_particles(parent, pos, {"amount": amount, "colors": [c[1], c[0], c[2]], "vmin": 30, "vmax": 60, "tangent": 260.0, "radial": -30.0, "gravity": Vector2(0, -30), "life": 0.7, "ring": 18.0, "smin": 1, "smax": 2})
+		"poison":
+			spawn_particles(parent, pos, {"amount": amount, "colors": [c[1], c[0], c[2]], "vmin": 10, "vmax": 40, "gravity": Vector2(0, -50), "life": 0.9, "box": Vector2(14, 10), "smin": 1, "smax": 3, "soft": true})
+		"heal":
+			spawn_particles(parent, pos, {"amount": amount, "colors": [c[1], c[0], c[2]], "vmin": 10, "vmax": 30, "gravity": Vector2(0, -70), "life": 0.9, "box": Vector2(14, 18), "smin": 1, "smax": 2, "add": true, "explosive": 0.4})
+		"buff":
+			spawn_particles(parent, pos, {"amount": amount, "colors": [c[1], c[0], c[2]], "vmin": 10, "vmax": 30, "gravity": Vector2(0, -90), "life": 0.8, "box": Vector2(14, 16), "smin": 1, "smax": 2, "add": true, "explosive": 0.5})
+		"debuff":
+			spawn_particles(parent, pos, {"amount": amount, "colors": [c[1], c[0], c[2]], "vmin": 10, "vmax": 30, "gravity": Vector2(0, 90), "life": 0.8, "box": Vector2(14, 16), "smin": 1, "smax": 2, "explosive": 0.5})
+		"shield":
+			spawn_particles(parent, pos, {"amount": amount, "colors": [c[1], c[0], c[2]], "vmin": 0, "vmax": 10, "tangent": 120.0, "gravity": Vector2.ZERO, "life": 0.8, "ring": 22.0, "smin": 1, "smax": 2, "add": true})
+		"dust":
+			spawn_particles(parent, pos, {"amount": amount, "colors": [Color("#d8c8a8"), Color("#a8987a"), Color("#6a5a4a")], "vmin": 20 * power, "vmax": 70 * power, "dir": Vector2(0, -1), "spread": 70.0, "gravity": Vector2(0, 160), "life": 0.5, "smin": 1, "smax": 3, "box": Vector2(10, 2)})
+		"coins":
+			spawn_particles(parent, pos, {"amount": amount, "colors": [Color("#fff3a0"), Color("#ffd24a"), Color("#e8a83a")], "vmin": 70, "vmax": 140, "dir": Vector2(0, -1), "spread": 50.0, "gravity": Vector2(0, 260), "life": 1.0, "smin": 2, "smax": 3})
+		"death":
+			spawn_particles(parent, pos, {"amount": amount, "colors": [Color("#ffffff"), Color("#c8b8ff"), Color("#5a4a8a")], "vmin": 10, "vmax": 40, "gravity": Vector2(0, -50), "life": 1.2, "box": Vector2(20, 24), "smin": 1, "smax": 2, "explosive": 0.3})
+		_:
+			spawn_particles(parent, pos, {"amount": amount, "colors": [Color.WHITE, Color("#fff3c8"), Color("#b8b8c8")], "vmin": 50 * power, "vmax": 130 * power, "gravity": Vector2(0, 200), "damp": 60.0, "life": 0.35, "smin": 1, "smax": 2})
+
+
+static func ring(parent: Node, pos: Vector2, col: Color, r0: float, r1: float, life: float = 0.4, flat: float = 0.4, width: float = 2.0) -> Fx:
+	var f := FxRing.new()
+	f.position = pos
+	f.col = col
+	f.r0 = r0
+	f.r1 = r1
+	f.life = life
+	f.flat = flat
+	f.width = width
+	parent.add_child(f)
+	return f
+
+
+static func circle(parent: Node, pos: Vector2, kind: String, radius: float = 26.0, life: float = 1.0) -> Fx:
+	var f := FxCircle.new()
+	f.position = pos
+	f.cols = colors(kind)
+	f.radius = radius
+	f.life = life
+	parent.add_child(f)
+	return f
+
+
+static func slash(parent: Node, pos: Vector2, facing: float, col: Color = Color.WHITE, size: float = 26.0, kind: String = "slash", life: float = 0.22) -> Fx:
+	var f := FxSlash.new()
+	f.position = pos
+	f.facing = facing
+	f.col = col
+	f.size = size
+	f.kind = kind
+	f.life = life
+	parent.add_child(f)
+	return f
+
+
+static func bolt(parent: Node, from: Vector2, to: Vector2, col: Color, life: float = 0.35, width: float = 2.0) -> Fx:
+	var f := FxBolt.new()
+	f.a = from
+	f.b = to
+	f.col = col
+	f.life = life
+	f.width = width
+	parent.add_child(f)
+	return f
+
+
+static func beam(parent: Node, pos: Vector2, cols: Array, width: float = 22.0, height: float = 200.0, life: float = 0.6) -> Fx:
+	var f := FxBeam.new()
+	f.position = pos
+	f.cols = cols
+	f.width = width
+	f.height = height
+	f.life = life
+	parent.add_child(f)
+	return f
+
+
+static func arrows(parent: Node, pos: Vector2, up: bool, col: Color, life: float = 0.8) -> Fx:
+	var f := FxArrows.new()
+	f.position = pos
+	f.up = up
+	f.col = col
+	f.life = life
+	parent.add_child(f)
+	return f
+
+
+static func bubble(parent: Node, pos: Vector2, col: Color, radius: float = 26.0, life: float = 0.8) -> Fx:
+	var f := FxBubble.new()
+	f.position = pos
+	f.col = col
+	f.radius = radius
+	f.life = life
+	parent.add_child(f)
+	return f
+
+
+static func flash_rect(parent: Node, col: Color, life: float = 0.2) -> Fx:
+	var f := FxScreen.new()
+	f.col = col
+	f.life = life
+	f.z_index = 50
+	parent.add_child(f)
+	return f
+
+
+static func projectile(parent: Node, from: Vector2, to: Vector2, kind: String, dur: float, arc: float = 0.0) -> FxProjectile:
+	var f := FxProjectile.new()
+	f.a = from
+	f.b = to
+	f.kind = kind
+	f.life = dur
+	f.arc = arc
+	f.cols = colors(kind)
+	f.position = from
+	parent.add_child(f)
+	return f
+
+
+class Fx extends Node2D:
+	var t := 0.0
+	var life := 0.5
+
+	func _process(delta: float) -> void:
+		t += delta
+		queue_redraw()
+		if t >= life:
+			queue_free()
+
+	func k() -> float:
+		return clampf(t / maxf(life, 0.0001), 0.0, 1.0)
+
+
+class FxRing extends Fx:
+	var col := Color.WHITE
+	var r0 := 4.0
+	var r1 := 30.0
+	var flat := 0.4
+	var width := 2.0
+
+	func _draw() -> void:
+		var e := 1.0 - pow(1.0 - k(), 2.0)
+		var r := lerpf(r0, r1, e)
+		var c := Color(col.r, col.g, col.b, col.a * (1.0 - k()))
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, flat))
+		draw_arc(Vector2.ZERO, r, 0.0, TAU, 40, c, width / maxf(flat, 0.1) if flat < 1.0 else width, false)
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
+class FxCircle extends Fx:
+	var cols: Array = []
+	var radius := 26.0
+
+	func _draw() -> void:
+		var kk := k()
+		var grow := minf(1.0, kk * 5.0)
+		var fade := 1.0 if kk < 0.75 else (1.0 - (kk - 0.75) / 0.25)
+		var c0: Color = cols[0]
+		var c1: Color = cols[1]
+		var c2: Color = cols[2]
+		var r := radius * grow
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.38))
+		draw_circle(Vector2.ZERO, r, Color(c2.r, c2.g, c2.b, 0.25 * fade))
+		draw_arc(Vector2.ZERO, r, 0.0, TAU, 48, Color(c0.r, c0.g, c0.b, fade), 2.0, false)
+		draw_arc(Vector2.ZERO, r * 0.72, 0.0, TAU, 40, Color(c1.r, c1.g, c1.b, 0.9 * fade), 1.0, false)
+		var rot := t * 2.2
+		var pts := PackedVector2Array()
+		for i in 6:
+			var a := rot + TAU * float(i) / 6.0
+			pts.append(Vector2(cos(a), sin(a)) * r * 0.72)
+		for i in 6:
+			draw_line(pts[i], pts[(i + 2) % 6], Color(c0.r, c0.g, c0.b, 0.8 * fade), 1.0, false)
+		for i in 12:
+			var a2 := -rot * 0.7 + TAU * float(i) / 12.0
+			var p := Vector2(cos(a2), sin(a2)) * r * 0.86
+			draw_rect(Rect2(p.round() - Vector2(1, 1), Vector2(2, 2)), Color(c1.r, c1.g, c1.b, fade))
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		var h := 46.0 * grow
+		for i in 5:
+			var xx := (float(i) - 2.0) * r * 0.3
+			var yy := -fmod(t * 60.0 + float(i) * 17.0, h)
+			draw_rect(Rect2(Vector2(xx, yy).round(), Vector2(1, 3)), Color(c1.r, c1.g, c1.b, 0.8 * fade * (1.0 + yy / h)))
+
+
+class FxSlash extends Fx:
+	var facing := 1.0
+	var col := Color.WHITE
+	var size := 26.0
+	var kind := "slash"
+
+	func _draw() -> void:
+		var kk := k()
+		var c := Color(col.r, col.g, col.b, 1.0 - kk * kk)
+		if kind == "bite":
+			var gap := lerpf(size * 0.7, 0.0, minf(1.0, kk * 3.0))
+			for s in [-1.0, 1.0]:
+				var cy: float = s * gap
+				for i in 4:
+					var x := (float(i) - 1.5) * size * 0.3
+					var tip := Vector2(x, cy - s * size * 0.3)
+					draw_colored_polygon(PackedVector2Array([Vector2(x - 3, cy), Vector2(x + 3, cy), tip]), c)
+			return
+		if kind == "thrust":
+			var ln := size * 1.6 * minf(1.0, kk * 4.0)
+			draw_line(Vector2(-facing * ln * 0.5, 0), Vector2(facing * ln * 0.5, 0), c, 3.0, false)
+			draw_line(Vector2(-facing * ln * 0.6, -3), Vector2(facing * ln * 0.3, -3), Color(c.r, c.g, c.b, c.a * 0.5), 1.0, false)
+			draw_line(Vector2(-facing * ln * 0.6, 3), Vector2(facing * ln * 0.3, 3), Color(c.r, c.g, c.b, c.a * 0.5), 1.0, false)
+			return
+		var sweep := minf(1.0, kk * 3.0)
+		var start := -2.2
+		var end := lerpf(start, 1.0, sweep)
+		var th := 4.0 if kind == "heavy" else 3.0
+		var pts := 14
+		for layer in 3:
+			var rr := size - float(layer) * 3.0
+			var cc := Color(c.r, c.g, c.b, c.a * (1.0 - float(layer) * 0.3))
+			var prev := Vector2.ZERO
+			for i in pts + 1:
+				var a := lerpf(maxf(start, end - 1.6), end, float(i) / float(pts))
+				var p := Vector2(cos(a) * facing, sin(a)) * rr
+				if i > 0:
+					draw_line(prev, p, cc, th - float(layer), false)
+				prev = p
+
+
+class FxBolt extends Fx:
+	var a := Vector2.ZERO
+	var b := Vector2.ZERO
+	var col := Color.WHITE
+	var width := 2.0
+	var seed_i := 0
+
+	func _draw() -> void:
+		var kk := k()
+		if int(t * 30.0) % 2 == 1 and kk > 0.5:
+			return
+		var rng := RandomNumberGenerator.new()
+		rng.seed = int(t * 20.0) + seed_i
+		var n := 9
+		var prev := a
+		var c := Color(col.r, col.g, col.b, 1.0 - kk * 0.6)
+		for i in range(1, n + 1):
+			var f := float(i) / float(n)
+			var p := a.lerp(b, f)
+			if i < n:
+				p.x += rng.randf_range(-10.0, 10.0)
+			draw_line(prev, p, Color(1, 1, 1, c.a), width + 2.0, false)
+			draw_line(prev, p, c, width, false)
+			prev = p
+
+
+class FxBeam extends Fx:
+	var cols: Array = []
+	var width := 22.0
+	var height := 200.0
+
+	func _draw() -> void:
+		var kk := k()
+		var w := width * (sin(kk * PI)) + 2.0
+		var c0: Color = cols[0]
+		var c1: Color = cols[1]
+		draw_rect(Rect2(-w * 0.5, -height, w, height), Color(c0.r, c0.g, c0.b, 0.55 * (1.0 - kk * 0.5)))
+		draw_rect(Rect2(-w * 0.25, -height, w * 0.5, height), Color(c1.r, c1.g, c1.b, 0.85 * (1.0 - kk * 0.3)))
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.35))
+		draw_circle(Vector2.ZERO, w * 0.9, Color(c1.r, c1.g, c1.b, 0.6 * (1.0 - kk)))
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
+class FxArrows extends Fx:
+	var up := true
+	var col := Color.WHITE
+
+	func _draw() -> void:
+		var kk := k()
+		for i in 5:
+			var ph := fmod(kk * 1.6 + float(i) * 0.23, 1.0)
+			var x := (float(i) - 2.0) * 9.0 + (3.0 if i % 2 == 0 else -3.0)
+			var y := (-ph * 40.0) if up else (-40.0 + ph * 40.0)
+			var a := sin(ph * PI) * (1.0 - kk * 0.4)
+			var c := Color(col.r, col.g, col.b, a)
+			var p := Vector2(x, y - 12.0).round()
+			if up:
+				draw_colored_polygon(PackedVector2Array([p + Vector2(0, -4), p + Vector2(4, 0), p + Vector2(-4, 0)]), c)
+				draw_rect(Rect2(p + Vector2(-1, 0), Vector2(2, 5)), c)
+			else:
+				draw_colored_polygon(PackedVector2Array([p + Vector2(0, 4), p + Vector2(4, 0), p + Vector2(-4, 0)]), c)
+				draw_rect(Rect2(p + Vector2(-1, -5), Vector2(2, 5)), c)
+
+
+class FxBubble extends Fx:
+	var col := Color.WHITE
+	var radius := 26.0
+
+	func _draw() -> void:
+		var kk := k()
+		var g := minf(1.0, kk * 4.0)
+		var a := 1.0 if kk < 0.7 else (1.0 - (kk - 0.7) / 0.3)
+		var r := radius * (0.6 + 0.4 * g)
+		var pts := PackedVector2Array()
+		for i in 7:
+			var an := TAU * float(i) / 6.0 + PI / 6.0
+			pts.append(Vector2(cos(an), sin(an) * 1.1) * r + Vector2(0, -r))
+		draw_colored_polygon(pts, Color(col.r, col.g, col.b, 0.18 * a))
+		draw_polyline(pts, Color(col.r, col.g, col.b, 0.9 * a), 1.0, false)
+		var sh := fmod(t * 1.5, 1.0)
+		draw_line(Vector2(-r * 0.6, -r * 2.0 * sh), Vector2(r * 0.6, -r * 2.0 * sh - 4.0), Color(1, 1, 1, 0.5 * a), 1.0, false)
+
+
+class FxScreen extends Fx:
+	var col := Color.WHITE
+
+	func _draw() -> void:
+		draw_rect(Rect2(-40, -40, 720, 440), Color(col.r, col.g, col.b, col.a * (1.0 - k())))
+
+
+class FxProjectile extends Fx:
+	var a := Vector2.ZERO
+	var b := Vector2.ZERO
+	var kind := "fire"
+	var arc := 0.0
+	var cols: Array = []
+	var trail: CPUParticles2D
+	var dir := Vector2.RIGHT
+
+	func _ready() -> void:
+		if kind in ["fire", "dark", "holy", "ice", "poison", "wind", "thunder"]:
+			var c0: Color = cols[0]
+			var c1: Color = cols[1]
+			var c2: Color = cols[2]
+			trail = BattleFx.spawn_particles(self, Vector2.ZERO, {"amount": 24, "one_shot": false, "explosive": 0.0, "colors": [c1, c0, c2], "vmin": 4, "vmax": 16, "gravity": Vector2(0, -20) if kind != "ice" else Vector2(0, 40), "life": 0.35, "smin": 1, "smax": 2, "add": kind != "poison" and kind != "dark", "radius": 2.0})
+
+	func pos_at(f: float) -> Vector2:
+		var p := a.lerp(b, f)
+		p.y -= arc * 4.0 * f * (1.0 - f)
+		return p
+
+	func _process(delta: float) -> void:
+		t += delta
+		var f := clampf(t / maxf(life, 0.0001), 0.0, 1.0)
+		var np := pos_at(f)
+		var d := np - position
+		if d.length() > 0.01:
+			dir = d.normalized()
+		position = np.round()
+		queue_redraw()
+		if t >= life:
+			if trail:
+				trail.emitting = false
+				var tr := trail
+				remove_child(tr)
+				get_parent().add_child(tr)
+				tr.position = position
+				tr.get_tree().create_timer(0.5, false).timeout.connect(tr.queue_free)
+			queue_free()
+
+	func _draw() -> void:
+		var c0: Color = cols[0]
+		var c1: Color = cols[1]
+		match kind:
+			"arrow":
+				var tail := -dir * 12.0
+				draw_line(tail, Vector2.ZERO, Color("#c89a5a"), 1.0, false)
+				draw_line(tail + dir.orthogonal() * 2.0, tail - dir * 3.0, Color("#f0f0f0"), 1.0, false)
+				draw_line(tail - dir.orthogonal() * 2.0, tail - dir * 3.0, Color("#f0f0f0"), 1.0, false)
+				draw_colored_polygon(PackedVector2Array([dir * 3.0, dir.orthogonal() * 2.0, -dir.orthogonal() * 2.0]), Color("#e8e8f0"))
+			"ice":
+				var o := dir.orthogonal()
+				draw_colored_polygon(PackedVector2Array([dir * 8.0, o * 3.0, -dir * 6.0, -o * 3.0]), c0)
+				draw_line(-dir * 4.0, dir * 6.0, c1, 1.0, false)
+			"glob":
+				draw_circle(Vector2.ZERO, 4.0, c0)
+				draw_rect(Rect2(-1, -3, 2, 2), c1)
+			_:
+				var r := 6.0 + roundf(sin(t * 30.0))
+				draw_circle(Vector2.ZERO, r + 3.0, Color(c0.r, c0.g, c0.b, 0.3))
+				draw_circle(Vector2.ZERO, r + 1.0, Color(c0.r, c0.g, c0.b, 0.6))
+				draw_circle(Vector2.ZERO, r, c0)
+				draw_circle(Vector2.ZERO, r * 0.55, c1)
+				draw_rect(Rect2(-dir * (r + 2.0) - Vector2(1, 1), Vector2(2, 2)), c1)

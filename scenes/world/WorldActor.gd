@@ -1,0 +1,163 @@
+class_name WorldActor
+extends Node2D
+
+const TS := 16
+const DIRS := {"up": Vector2i(0, -1), "down": Vector2i(0, 1), "left": Vector2i(-1, 0), "right": Vector2i(1, 0)}
+
+var id := ""
+var char_id := ""
+var frames: SpriteFrames
+var cell := Vector2i.ZERO
+var from := Vector2i.ZERO
+var moving := false
+var prog := 0.0
+var speed := 4.0
+var walk := 0.0
+var dir := "down"
+var base_dir := "down"
+var hidden := false
+var alpha := 1.0
+var emote_icon := ""
+var emote_t := 0.0
+var emote_dur := 1.3
+var path: Array = []
+var path_speed := 0.0
+var def: Dictionary = {}
+var wander := false
+var home := Vector2i.ZERO
+var wander_t := 2.0
+var talking := false
+var prev_dir := ""
+var on_grass := false
+var grass_tex: Texture2D
+var breath := 0.0
+var marker := false
+var marker_t := 0.0
+var is_hero := false
+var follower := false
+var carry := 0.0
+var turn_hold := 0.0
+
+
+func setup(actor_id: String, character: String, at: Vector2i, facing: String) -> void:
+	id = actor_id
+	char_id = character
+	frames = Art.walk(character)
+	place(at, facing)
+	breath = randf() * 6.0
+	wander_t = randf_range(1.0, 4.0)
+
+
+func place(at: Vector2i, facing: String = "") -> void:
+	cell = at
+	from = at
+	moving = false
+	prog = 0.0
+	if facing != "":
+		dir = facing
+	sync_pos()
+
+
+func px() -> Vector2:
+	var a := Vector2(from * TS)
+	var b := Vector2(cell * TS)
+	return a.lerp(b, prog) if moving else b
+
+
+func sync_pos() -> void:
+	var p := px()
+	position = Vector2(roundf(p.x) + TS * 0.5, roundf(p.y) + TS)
+
+
+func start_move(d: String, spd: float) -> void:
+	dir = d
+	from = cell
+	cell = cell + DIRS[d]
+	moving = true
+	prog = 0.0
+	speed = spd
+
+
+func step(delta: float) -> bool:
+	if not moving:
+		sync_pos()
+		return false
+	prog += delta * speed
+	walk += delta * speed
+	var arrived := false
+	if prog >= 1.0:
+		prog = 1.0
+		moving = false
+		arrived = true
+		from = cell
+	sync_pos()
+	return arrived
+
+
+func face_toward(other: Vector2i) -> void:
+	var d := other - cell
+	if absi(d.x) > absi(d.y):
+		dir = "right" if d.x > 0 else "left"
+	elif d.y != 0:
+		dir = "down" if d.y > 0 else "up"
+
+
+func emote(icon: String, dur: float = 1.3) -> void:
+	emote_icon = icon
+	emote_t = 0.0
+	emote_dur = dur
+
+
+func _process(delta: float) -> void:
+	breath += delta
+	if emote_icon != "":
+		emote_t += delta
+		if emote_t >= emote_dur:
+			emote_icon = ""
+	if marker:
+		marker_t += delta
+	queue_redraw()
+
+
+func frame_tex() -> Texture2D:
+	if frames == null:
+		return null
+	var anim := ("walk_" if moving or walk_hold() else "idle_") + dir
+	if not frames.has_animation(anim):
+		anim = "idle_down"
+	var n := frames.get_frame_count(anim)
+	if n == 0:
+		return null
+	var idx := 0
+	if anim.begins_with("walk_"):
+		idx = (int(floor(walk * 2.0)) + 1) % n
+	return frames.get_frame_texture(anim, idx)
+
+
+func walk_hold() -> bool:
+	return false
+
+
+func _draw() -> void:
+	if hidden or alpha <= 0.01:
+		return
+	var mod := Color(1, 1, 1, alpha)
+	draw_rect(Rect2(-5, -2, 10, 2), Color(0, 0, 0, 0.28 * alpha))
+	draw_rect(Rect2(-4, -3, 8, 1), Color(0, 0, 0, 0.16 * alpha))
+	var bob := 0.0
+	if not moving and not is_hero and not follower:
+		bob = 1.0 if fmod(breath, 1.6) > 1.3 else 0.0
+	var tex := frame_tex()
+	if tex != null:
+		var sz := tex.get_size()
+		draw_texture(tex, Vector2(-sz.x * 0.5, -sz.y + bob - 1.0).round(), mod)
+	if on_grass and grass_tex != null:
+		draw_texture_rect_region(grass_tex, Rect2(-8, -6, 16, 6), Rect2(0, 10, 16, 6), mod)
+	if emote_icon != "":
+		var pop := clampf(emote_t / 0.12, 0.0, 1.0)
+		PixelGlyph.draw_bubble(self, emote_icon, Vector2(0, -26 - roundf(sin(emote_t * 6.0))), 1.0, pop)
+	elif marker:
+		var y := -28.0 - roundf(absf(sin(marker_t * 3.0)) * 2.0)
+		PixelGlyph.draw_glyph(self, "!", Vector2(-3, y - 1), 1.0, UiKit.OUTLINE)
+		PixelGlyph.draw_glyph(self, "!", Vector2(-1, y + 1), 1.0, UiKit.OUTLINE)
+		PixelGlyph.draw_glyph(self, "!", Vector2(-2, y), 1.0, Color("#ffd24a"))

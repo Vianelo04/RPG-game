@@ -1,0 +1,1416 @@
+extends Node2D
+
+signal menu_opened(actor: Dictionary)
+signal turn_started(actor: Dictionary)
+signal battle_ended(result: String)
+
+const ALLY_SLOTS := [Vector2(470, 240), Vector2(516, 258), Vector2(560, 236), Vector2(602, 256)]
+const ENEMY_SLOTS := {
+	1: [Vector2(190, 252)],
+	2: [Vector2(224, 240), Vector2(126, 258)],
+	3: [Vector2(236, 236), Vector2(156, 260), Vector2(82, 236)],
+	4: [Vector2(246, 238), Vector2(180, 262), Vector2(118, 236), Vector2(56, 260)],
+	5: [Vector2(252, 236), Vector2(196, 262), Vector2(140, 236), Vector2(90, 262), Vector2(44, 236)],
+	6: [Vector2(256, 236), Vector2(206, 262), Vector2(156, 236), Vector2(110, 262), Vector2(64, 236), Vector2(30, 262)],
+}
+const BOSS_SLOT := Vector2(136, 262)
+const BOSS_ESCORTS := [Vector2(272, 240), Vector2(282, 264), Vector2(40, 238), Vector2(30, 264)]
+const AMBIENT := {
+	"field": {"colors": [Color("#fff6c8"), Color("#e8f0a0")], "gravity": Vector2(6, -4), "amount": 14},
+	"forest": {"colors": [Color("#e8ff9a"), Color("#a8f06a")], "gravity": Vector2(0, -3), "amount": 18, "add": true},
+	"cave": {"colors": [Color("#b8f0ff"), Color("#7ac8ff")], "gravity": Vector2(0, 4), "amount": 16, "add": true},
+	"town": {"colors": [Color("#ffe8c8"), Color("#f0c890")], "gravity": Vector2(5, 2), "amount": 10},
+	"snow": {"colors": [Color("#ffffff"), Color("#dfefff")], "gravity": Vector2(-6, 26), "amount": 40},
+	"desert": {"colors": [Color("#f0d8a0"), Color("#d8b070")], "gravity": Vector2(30, 2), "amount": 26},
+	"castle": {"colors": [Color("#ffb070"), Color("#ff6a3a")], "gravity": Vector2(0, -14), "amount": 16, "add": true},
+	"ruins": {"colors": [Color("#c8c0d8"), Color("#8a8098")], "gravity": Vector2(4, 8), "amount": 20},
+	"void": {"colors": [Color("#d8a8ff"), Color("#8a5aff")], "gravity": Vector2(0, -10), "amount": 24, "add": true},
+}
+
+var opts: Dictionary = {}
+var allies: Array = []
+var enemies: Array = []
+var benched: Array = []
+var views: Dictionary = {}
+var bonus: Dictionary = Combat.new_bonus()
+var can_flee := true
+var is_boss := false
+var bg_name := "field"
+var current: Dictionary = {}
+var outcome_result := ""
+var victory_data: Dictionary = {}
+var started := false
+var finished := false
+var log_lines: Array = []
+
+var stage: Node2D
+var bg_root: Node2D
+var bg_layers: Array = []
+var units_root: Node2D
+var fx_root: Node2D
+var pop_root: Node2D
+var darken: ColorRect
+var hud_layer: CanvasLayer
+var hud: BattleHud
+var shake_t := 0.0
+var shake_amp := 0.0
+var time := 0.0
+var _popup_stack: Dictionary = {}
+
+
+func setup(params: Dictionary) -> void:
+	opts = params.duplicate()
+
+
+func _ready() -> void:
+	if opts.is_empty():
+		opts = Game.scene_params.duplicate() if not Game.scene_params.is_empty() else Game.battle_ctx.get("opts", {})
+	if Game.state.is_empty():
+		Game.new_game()
+	bg_name = str(opts.get("bg", "field"))
+	_build_stage()
+	_build_units()
+	is_boss = bool(opts.get("boss", false)) or enemies.any(func(e): return e.get("boss", false))
+	can_flee = bool(opts.get("can_flee", not is_boss))
+	hud_layer = CanvasLayer.new()
+	hud_layer.layer = 10
+	add_child(hud_layer)
+	hud = BattleHud.new()
+	hud.battle = self
+	hud_layer.add_child(hud)
+	Music.play("boss" if is_boss else "battle")
+	_run.call_deferred()
+
+
+func all_units() -> Array:
+	return allies + enemies
+
+
+func view(u: Dictionary) -> BattleUnit:
+	return views.get(int(u.get("uid", -1)))
+
+
+func _process(delta: float) -> void:
+	time += delta
+	if shake_t > 0.0:
+		shake_t -= delta
+		var a := shake_amp * clampf(shake_t / 0.3, 0.0, 1.0)
+		stage.position = Vector2(randf_range(-a, a), randf_range(-a, a)).round()
+		if shake_t <= 0.0:
+			stage.position = Vector2.ZERO
+	for i in range(1, bg_layers.size() - 1):
+		var par: Array = Art.battle_bg_parallax()
+		var f: float = float(par[i]) if i < par.size() else 0.5
+		var spr: Sprite2D = bg_layers[i]
+		spr.position.x = round(fposmod(time * 14.0 * f, 640.0))
+
+
+func shake(amp: float, dur: float) -> void:
+	if not Settings.screen_shake:
+		return
+	shake_amp = maxf(amp, shake_amp if shake_t > 0.0 else 0.0)
+	shake_t = maxf(shake_t, dur)
+
+
+func wait(t: float) -> void:
+	if t <= 0.0:
+		await get_tree().process_frame
+		return
+	await get_tree().create_timer(t, false).timeout
+
+
+func tut(id: String) -> void:
+	if Tutorial.trigger(id):
+		await Tutorial.wait_closed()
+
+
+func _build_stage() -> void:
+	stage = Node2D.new()
+	stage.name = "Stage"
+	add_child(stage)
+	bg_root = Node2D.new()
+	bg_root.name = "Bg"
+	bg_root.z_index = -100
+	stage.add_child(bg_root)
+	var back := ColorRect.new()
+	back.color = UiKit.NAVY_DARK
+	back.position = Vector2(-40, -40)
+	back.size = Vector2(720, 440)
+	bg_root.add_child(back)
+	var layers := Art.battle_bg_layers(bg_name)
+	for i in layers.size():
+		var spr := Sprite2D.new()
+		spr.texture = layers[i]
+		spr.centered = false
+		spr.position = Vector2.ZERO
+		spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		bg_root.add_child(spr)
+		if i > 0 and i < layers.size() - 1:
+			var spr2 := Sprite2D.new()
+			spr2.texture = layers[i]
+			spr2.centered = false
+			spr2.position = Vector2(-640, 0)
+			spr2.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			spr.add_child(spr2)
+			var spr3 := Sprite2D.new()
+			spr3.texture = layers[i]
+			spr3.centered = false
+			spr3.position = Vector2(640, 0)
+			spr3.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			spr.add_child(spr3)
+		bg_layers.append(spr)
+	if layers.is_empty():
+		var ground := ColorRect.new()
+		ground.color = Color("#2a4a2a")
+		ground.position = Vector2(-40, 228)
+		ground.size = Vector2(720, 200)
+		bg_root.add_child(ground)
+	var amb: Dictionary = AMBIENT.get(bg_name, AMBIENT["field"])
+	BattleFx.spawn_particles(bg_root, Vector2(320, 160), {"amount": int(amb["amount"]), "one_shot": false, "explosive": 0.0, "colors": amb["colors"], "vmin": 2, "vmax": 10, "gravity": amb["gravity"], "life": 6.0, "box": Vector2(340, 130), "smin": 1, "smax": 1, "add": amb.get("add", false)})
+	var floor_shade := ColorRect.new()
+	floor_shade.color = Color(0.0, 0.02, 0.06, 0.18)
+	floor_shade.position = Vector2(-40, 262)
+	floor_shade.size = Vector2(720, 140)
+	bg_root.add_child(floor_shade)
+	units_root = Node2D.new()
+	units_root.name = "Units"
+	units_root.y_sort_enabled = true
+	stage.add_child(units_root)
+	fx_root = Node2D.new()
+	fx_root.name = "Fx"
+	fx_root.z_index = 20
+	stage.add_child(fx_root)
+	darken = ColorRect.new()
+	darken.color = Color(0.01, 0.0, 0.04, 0.0)
+	darken.position = Vector2(-40, -40)
+	darken.size = Vector2(720, 440)
+	darken.z_index = 10
+	darken.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	stage.add_child(darken)
+	pop_root = Node2D.new()
+	pop_root.name = "Popups"
+	pop_root.z_index = 40
+	stage.add_child(pop_root)
+
+
+func _build_units() -> void:
+	var ids: Array = []
+	for m in Party.active():
+		ids.append(str(m.get("id", "")))
+	if opts.get("party") is Array and not (opts["party"] as Array).is_empty():
+		ids = (opts["party"] as Array).duplicate()
+	for i in ids.size():
+		if allies.size() >= 4:
+			break
+		var a := Combat.make_ally(str(ids[i]), allies.size())
+		if not a.is_empty():
+			allies.append(a)
+	var e_ids: Array = opts.get("enemies", ["limo_orvalho"])
+	if e_ids.is_empty():
+		e_ids = ["limo_orvalho"]
+	var counts := {}
+	for id in e_ids:
+		counts[id] = int(counts.get(id, 0)) + 1
+	var seen := {}
+	for i in mini(6, e_ids.size()):
+		var id := str(e_ids[i])
+		var e := Combat.make_enemy(id, i)
+		if int(counts[id]) > 1:
+			seen[id] = int(seen.get(id, 0)) + 1
+			e["name"] = "%s %s" % [e["name"], char(64 + int(seen[id]))]
+		enemies.append(e)
+	for u in all_units():
+		_make_view(u)
+	layout()
+
+
+func _make_view(u: Dictionary) -> BattleUnit:
+	var v := BattleUnit.new()
+	v.setup(u, 2.0)
+	units_root.add_child(v)
+	views[int(u["uid"])] = v
+	return v
+
+
+func layout() -> void:
+	for i in allies.size():
+		var v := view(allies[i])
+		if v:
+			v.home = ALLY_SLOTS[mini(i, ALLY_SLOTS.size() - 1)]
+	var boss_i := -1
+	for i in enemies.size():
+		if enemies[i].get("boss", false):
+			boss_i = i
+			break
+	if boss_i >= 0 and enemies.size() <= 5:
+		var k := 0
+		for i in enemies.size():
+			var v2 := view(enemies[i])
+			if v2 == null:
+				continue
+			if i == boss_i:
+				v2.home = BOSS_SLOT
+			else:
+				v2.home = BOSS_ESCORTS[mini(k, BOSS_ESCORTS.size() - 1)]
+				k += 1
+	else:
+		var slots: Array = ENEMY_SLOTS.get(clampi(enemies.size(), 1, 6))
+		for i in enemies.size():
+			var v3 := view(enemies[i])
+			if v3:
+				v3.home = slots[i]
+				var big := v3.width() > 90.0
+				if big and enemies.size() <= 2:
+					v3.home.x -= 20.0
+	for v in views.values():
+		v._apply()
+
+
+func outcome() -> String:
+	if not enemies.any(func(u): return u["alive"]):
+		return "win"
+	if not allies.any(func(u): return u["alive"]):
+		return "lose"
+	return ""
+
+
+func _run() -> void:
+	await wait(0.05)
+	await _intro()
+	started = true
+	Combat.init_times(all_units())
+	if opts.get("preemptive", false):
+		for a in allies:
+			a["next"] = float(a["next"]) * 0.25
+	hud.refresh_all()
+	while true:
+		var end := outcome()
+		if end != "":
+			await _finish(end)
+			return
+		var actor := Combat.next_actor(all_units())
+		if actor.is_empty():
+			await _finish("win")
+			return
+		current = actor
+		hud.refresh_all()
+		turn_started.emit(actor)
+		var can_act: bool = await _begin_turn(actor)
+		var next := actor
+		if can_act and actor["alive"]:
+			var act: Dictionary = {}
+			if actor["side"] == "ally":
+				act = await _ask(actor)
+			else:
+				await wait(0.3)
+				act = Combat.choose_action(actor, enemies, allies)
+			var kind := str(act.get("kind", "guard"))
+			match kind:
+				"guard":
+					await _do_guard(actor)
+				"item":
+					await _do_item(actor, act)
+				"swap":
+					var nu: Dictionary = await _do_swap(actor, act)
+					if not nu.is_empty():
+						next = nu
+				"flee":
+					var fled: bool = await _do_flee()
+					if fled:
+						await _finish("flee")
+						return
+				_:
+					await _do_skill(actor, act)
+			await _death_check()
+			await _phase_check()
+		Combat.advance(next)
+		current = {}
+		hud.refresh_all()
+		await wait(0.12)
+
+
+func _ask(actor: Dictionary) -> Dictionary:
+	var v := view(actor)
+	if v:
+		v.pose("idle")
+	await tut("battle")
+	hud.open_menu(actor)
+	menu_opened.emit(actor)
+	var act: Dictionary = await hud.action_chosen
+	return act
+
+
+func _intro() -> void:
+	for i in allies.size():
+		var v := view(allies[i])
+		v.off = Vector2(200 + i * 24, 0)
+		v.move_to(Vector2.ZERO, 0.55 + i * 0.06, 6.0, Tween.TRANS_CUBIC, Tween.EASE_OUT)
+	for i in enemies.size():
+		var v2 := view(enemies[i])
+		v2.off = Vector2(-260 - i * 24, 0)
+		v2.move_to(Vector2.ZERO, 0.6 + i * 0.06, 0.0, Tween.TRANS_CUBIC, Tween.EASE_OUT)
+	await wait(0.75)
+	for a in allies:
+		BattleFx.burst(fx_root, view(a).feet(), "dust", 6, 0.6)
+	var boss: Dictionary = {}
+	for e in enemies:
+		if e.get("boss", false):
+			boss = e
+			break
+	if is_boss:
+		if boss.is_empty():
+			boss = enemies[0]
+		shake(3.0, 0.5)
+		Sfx.play("crit")
+		var bv := view(boss)
+		if bv:
+			bv.flash(Color("#ff4a6a"), 0.6, 0.8)
+			BattleFx.ring(fx_root, bv.feet(), Color("#ff4a6a"), 10, 120, 0.8, 0.3, 2)
+		await hud.boss_intro(boss)
+	else:
+		var label := BattleText.tx("appears", {"name": enemies[0]["name"]}) if enemies.size() == 1 else BattleText.tx("enemies_appear")
+		hud.banner(label, Color("#ffe9a8"), 1.1)
+		await wait(0.6)
+
+
+func _begin_turn(u: Dictionary) -> bool:
+	var ev := Combat.start_turn(u)
+	var v := view(u)
+	var i := 0
+	if int(ev["hp"]) > 0:
+		popup(u, "+%d" % int(ev["hp"]), UiKit.GOOD, false, 0.08 * i)
+		i += 1
+	if int(ev["mp"]) > 0 and u["side"] == "ally":
+		popup(u, "+%d MP" % int(ev["mp"]), Color("#8cc8ff"), false, 0.08 * i)
+		i += 1
+	if int(ev["sp"]) > 0 and u["side"] == "ally":
+		popup(u, "+%d SP" % int(ev["sp"]), Color("#b8f07a"), false, 0.08 * i)
+		i += 1
+	if int(ev["dot"]) > 0:
+		BattleFx.burst(fx_root, v.center(), "poison", 14)
+		v.hurt(-v.facing, 0.5)
+		v.flash(Color("#a8e04a"), 0.3)
+		popup(u, str(int(ev["dot"])), Color("#c8ff6a"), false, 0.05)
+		Sfx.play("debuff")
+	for b in ev["expired"]:
+		popup(u, "%s %s %s" % [BattleText.stat_short(str(b["stat"])), "▲" if int(b["pct"]) > 0 else "▼", BattleText.tx("ends")], Color("#a69cc4"), false, 0.1 * (i + 1))
+		i += 1
+	hud.refresh_all()
+	if int(ev["dot"]) > 0 or i > 0:
+		await wait(0.45)
+	if not u["alive"]:
+		await _death_check()
+		return false
+	if ev["stunned"]:
+		hud.banner(BattleText.tx("stunned", {"name": u["name"]}), Color("#ffe14a"), 1.0)
+		_stars(v)
+		await wait(0.9)
+		return false
+	return true
+
+
+func _stars(v: BattleUnit) -> void:
+	var c := BattleFx.colors("thunder")
+	BattleFx.spawn_particles(fx_root, v.top() + Vector2(0, -4), {"amount": 8, "colors": [c[1], c[0]], "vmin": 0, "vmax": 6, "tangent": 200.0, "gravity": Vector2.ZERO, "life": 0.9, "ring": 10.0, "smin": 2, "smax": 2, "explosive": 1.0})
+
+
+func log_add(text: String) -> void:
+	log_lines.append(text)
+	while log_lines.size() > 6:
+		log_lines.pop_front()
+	if hud:
+		hud.refresh_all()
+
+
+func popup(u: Dictionary, text: String, col: Color, big: bool = false, delay: float = 0.0, tag: String = "", tag_col: Color = Color.WHITE) -> void:
+	var v := view(u)
+	if v == null:
+		return
+	var key := int(u["uid"])
+	var n := int(_popup_stack.get(key, 0))
+	_popup_stack[key] = n + 1
+	var base := v.top() + Vector2(randf_range(-6, 6), -6 - n * 14)
+	if u["side"] == "ally" or v.height() < 60:
+		base.y = minf(base.y, v.center().y - 20 - n * 14)
+	var holder := Node2D.new()
+	holder.position = base.round()
+	holder.visible = delay <= 0.0
+	pop_root.add_child(holder)
+	var l := UiKit.label(text, UiKit.FONT_SIZE_BIG if big else UiKit.FONT_SIZE, col, true)
+	l.add_theme_constant_override("outline_size", 4 if big else 3)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.size = Vector2(160, 40)
+	l.position = Vector2(-80, -(32 if big else 16))
+	holder.add_child(l)
+	if tag != "":
+		var tl := UiKit.label(tag, UiKit.FONT_SIZE, tag_col, true)
+		tl.add_theme_constant_override("outline_size", 3)
+		tl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		tl.size = Vector2(160, 20)
+		tl.position = Vector2(-80, -(48 if big else 32))
+		holder.add_child(tl)
+	var tw := holder.create_tween()
+	if delay > 0.0:
+		tw.tween_interval(delay)
+		tw.tween_callback(holder.show)
+	var y0 := holder.position.y
+	holder.scale = Vector2(0.6, 0.6) if big else Vector2.ONE
+	tw.tween_property(holder, "position:y", y0 - (18.0 if big else 14.0), 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	if big:
+		tw.parallel().tween_property(holder, "scale", Vector2.ONE, 0.14)
+	tw.tween_property(holder, "position:y", y0 - 4.0, 0.36).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(0.45 if not big else 0.6)
+	tw.tween_property(holder, "position:y", y0 - 22.0, 0.35)
+	tw.parallel().tween_property(holder, "modulate:a", 0.0, 0.35)
+	tw.tween_callback(holder.queue_free)
+	get_tree().create_timer(0.5 + delay, false).timeout.connect(func(): _popup_stack[key] = maxi(0, int(_popup_stack.get(key, 1)) - 1))
+
+
+func elem_of(info: Dictionary) -> String:
+	var el := str(info.get("element", "none"))
+	if el != "" and el != "none":
+		return el
+	var an := str(info.get("anim", ""))
+	if an in Combat.MAGIC_ANIMS:
+		return an
+	return "none"
+
+
+func approach_offset(actor: Dictionary, targets: Array, gap: float = 0.3) -> Vector2:
+	var av := view(actor)
+	var live := targets.filter(func(t): return t["alive"])
+	if live.is_empty():
+		live = targets
+	if live.is_empty():
+		return Vector2.ZERO
+	var px := 0.0
+	var py := 0.0
+	var edge := 0.0
+	for t in live:
+		var tv := view(t)
+		px += tv.home.x + tv.cx()
+		py += tv.home.y
+		edge = maxf(edge, tv.width() * 0.5)
+	px /= float(live.size())
+	py /= float(live.size())
+	var dest_x := px - av.facing * (edge + av.width() * gap)
+	return Vector2(dest_x - av.home.x - av.cx(), py - av.home.y + 2.0)
+
+
+func _do_skill(actor: Dictionary, act: Dictionary) -> void:
+	var info: Dictionary = act.get("info", {})
+	var targets: Array = act.get("targets", [])
+	if info.is_empty():
+		info = Combat.basic_attack(actor)
+	if targets.is_empty() and info.get("target") != "self":
+		targets = Combat.targets_for(actor, info, allies if actor["side"] == "ally" else enemies, enemies if actor["side"] == "ally" else allies, "random")
+	if actor["side"] == "ally":
+		await tut("battle_attack" if info.get("basic", false) else "battle_skill")
+	if info.get("basic", false):
+		log_add(I18n.t("battle_log_attack", {"name": actor["name"], "target": targets[0]["name"] if targets.size() == 1 else I18n.t("battle_all_enemies")}))
+	else:
+		log_add(I18n.t("battle_log_skill", {"name": actor["name"], "skill": info.get("name", "")}))
+	if not info.get("basic", false):
+		Combat.pay(actor, info)
+		hud.refresh_all()
+		var col := Color("#ffe9a8")
+		match str(info.get("type")):
+			"heal":
+				col = Color("#a8ffc0")
+			"buff":
+				col = Color("#ffe38a")
+			"debuff":
+				col = Color("#f0b0ff")
+			_:
+				var el := elem_of(info)
+				if el != "none":
+					col = (BattleFx.colors(el)[0] as Color).lightened(0.3)
+		hud.banner(str(info.get("name", "")), col, 1.4, actor)
+		await wait(0.2)
+	var motion := Combat.motion_for(actor, info)
+	match motion:
+		"shoot":
+			await _m_shoot(actor, info, targets)
+		"cast":
+			await _m_cast(actor, info, targets)
+		"lunge":
+			await _m_lunge(actor, info, targets)
+		"bounce":
+			await _m_bounce(actor, info, targets)
+		"swoop":
+			await _m_swoop(actor, info, targets)
+		"slam":
+			await _m_slam(actor, info, targets)
+		"leap":
+			await _m_leap(actor, info, targets)
+		"whip":
+			await _m_whip(actor, info, targets)
+		"breath":
+			await _m_breath(actor, info, targets)
+		"spit":
+			await _m_spit(actor, info, targets)
+		_:
+			await _m_melee(actor, info, targets)
+	var effs: Array = info.get("effects", [])
+	if not effs.is_empty():
+		var res := Combat.apply_effects(actor, info, targets)
+		if not res.is_empty():
+			_effect_fx(res)
+			hud.refresh_all()
+			await wait(0.5)
+	if info.get("basic", false) and actor["side"] == "ally" and actor["alive"]:
+		var gain := Combat.restore(actor, "sp", maxf(2.0, round(float(actor["stats"]["sp"]) * 0.08)))
+		if gain > 0:
+			popup(actor, "+%d SP" % gain, Color("#b8f07a"))
+	var av := view(actor)
+	if av:
+		av.rest_pose()
+	hud.refresh_all()
+	await wait(0.15)
+
+
+func _hit(actor: Dictionary, info: Dictionary, t: Dictionary, fx_kind: String = "") -> Dictionary:
+	if not t["alive"] and info.get("type") != "heal":
+		return {}
+	var r := Combat.resolve_hit(actor, info, t)
+	if r.get("kind") == "none":
+		return r
+	var tv := view(t)
+	var av := view(actor)
+	if r["kind"] == "heal":
+		var amt := int(r["amount"])
+		BattleFx.burst(fx_root, tv.center(), "heal", 14)
+		BattleFx.ring(fx_root, tv.feet(), BattleFx.colors("heal")[0], 6, 30, 0.5, 0.35, 2)
+		tv.flash(Color("#b8ffc8"), 0.3, 0.6)
+		popup(t, "+%d" % amt if amt > 0 else "MAX", UiKit.GOOD)
+		Sfx.play("heal")
+		hud.refresh_all()
+		return r
+	var crit: bool = r.get("crit", false)
+	var el := elem_of(info)
+	var kind := fx_kind if fx_kind != "" else Combat.fx_for(info)
+	var c := tv.center()
+	var dir := av.facing if av else (1.0 if t["side"] == "ally" else -1.0)
+	tv.hurt(dir, 1.8 if crit else 1.0)
+	if el != "none" and info.get("type") == "magical":
+		BattleFx.burst(fx_root, c, el, 22 if crit else 16)
+	else:
+		BattleFx.burst(fx_root, c + Vector2(-dir * tv.width() * 0.2, 0), "hit", 12 if crit else 8, 1.3 if crit else 1.0)
+		if kind in ["slash", "heavy", "thrust", "bite", "slam"]:
+			var sk := "heavy" if kind in ["heavy", "slam"] else kind
+			BattleFx.slash(fx_root, c, dir, Color.WHITE if el == "none" else BattleFx.colors(el)[1], maxf(18.0, minf(tv.height() * 0.45, 40.0)), sk, 0.24)
+		if el != "none":
+			BattleFx.burst(fx_root, c, el, 10)
+	BattleFx.ring(fx_root, c, Color(1, 1, 1, 0.8), 2, 18 if not crit else 30, 0.25, 1.0, 1)
+	var col := Color.WHITE
+	var tag := ""
+	var tag_col := Color.WHITE
+	if crit:
+		col = Color("#ffd24a")
+		tag = BattleText.tx("crit")
+		tag_col = Color("#ffe85a")
+	if r.get("weak", false):
+		col = Color("#ff9a4a") if not crit else col
+		tag = BattleText.tx("weak")
+		tag_col = Color("#ff9a4a")
+	elif r.get("resist", false):
+		col = Color("#a8a8b8")
+		tag = BattleText.tx("resist")
+		tag_col = Color("#a8a8b8")
+	if t["side"] == "ally" and not crit:
+		col = Color("#ffb0b0") if col == Color.WHITE else col
+	popup(t, str(int(r["amount"])), col, crit or r.get("weak", false), 0.0, tag, tag_col)
+	Sfx.play("crit" if crit else "hit")
+	if crit:
+		shake(3.0, 0.2)
+		BattleFx.flash_rect(fx_root, Color(1, 1, 1, 0.25), 0.12)
+	elif t["side"] == "ally":
+		shake(1.5, 0.12)
+	hud.refresh_all()
+	return r
+
+
+func _hit_all(actor: Dictionary, info: Dictionary, targets: Array, fx_kind: String = "") -> void:
+	for t in targets:
+		_hit(actor, info, t, fx_kind)
+
+
+func _retreat(actor: Dictionary, dur: float = 0.28, arc: float = 14.0) -> void:
+	var v := view(actor)
+	if v == null:
+		return
+	if actor["alive"]:
+		v.pose("idle")
+	await v.move_to(Vector2.ZERO, dur, arc, Tween.TRANS_QUAD, Tween.EASE_OUT).finished
+	BattleFx.burst(fx_root, v.feet(), "dust", 5, 0.5)
+	v.rest_pose()
+
+
+func _m_melee(actor: Dictionary, info: Dictionary, targets: Array) -> void:
+	var v := view(actor)
+	var p := approach_offset(actor, targets)
+	var heavy: bool = str(info.get("anim", "")) == "heavy"
+	v.frame("attack", 0)
+	BattleFx.burst(fx_root, v.feet(), "dust", 6, 0.8)
+	await v.move_to(p, 0.24, 10.0 if not heavy else 26.0, Tween.TRANS_QUAD, Tween.EASE_IN).finished
+	var kind := Combat.fx_for(info)
+	var el := elem_of(info)
+	if el != "none" and info.get("type") == "physical":
+		BattleFx.burst(fx_root, v.hand(), el, 10)
+	for h in int(info.get("hits", 1)):
+		v.frame("attack", 0)
+		v.squash(0.9, 1.08, 0.1)
+		await wait(0.06)
+		v.frame("attack", 1)
+		v.off.x += v.facing * 4.0
+		Sfx.play("cursor", 0.6)
+		await wait(0.04)
+		v.frame("attack", 2)
+		_hit_all(actor, info, targets, kind)
+		if heavy:
+			shake(2.5, 0.15)
+		await wait(0.16 if int(info.get("hits", 1)) > 1 else 0.22)
+		if not targets.any(func(t): return t["alive"]):
+			break
+	await _retreat(actor, 0.26, 14.0)
+
+
+func _m_shoot(actor: Dictionary, info: Dictionary, targets: Array) -> void:
+	var v := view(actor)
+	var rain: bool = str(info.get("anim", "")) == "rain"
+	v.frame("attack", 0)
+	v.squash(1.05, 0.95, 0.3)
+	var hp0 := v.hand()
+	BattleFx.spawn_particles(fx_root, hp0, {"amount": 6, "colors": [Color.WHITE, Color("#fff3c8")], "vmin": 4, "vmax": 12, "radial": -60.0, "gravity": Vector2.ZERO, "life": 0.25, "ring": 8.0, "smin": 1, "smax": 1})
+	await wait(0.22)
+	v.frame("attack", 1)
+	Sfx.play("cursor", 1.4)
+	var el := elem_of(info)
+	for h in int(info.get("hits", 1)):
+		if rain:
+			for i in 3:
+				BattleFx.projectile(fx_root, v.hand(), v.hand() + Vector2(v.facing * (20 + i * 8), -140), "arrow", 0.2, 0.0)
+			await wait(0.25)
+			for t in targets:
+				var tv := view(t)
+				for i in 3:
+					var dst := tv.center() + Vector2(randf_range(-12, 12), randf_range(-8, 8))
+					BattleFx.projectile(fx_root, dst + Vector2(-v.facing * 30, -150), dst, "arrow", 0.18 + i * 0.03, 0.0)
+			await wait(0.2)
+			_hit_all(actor, info, targets, "hit")
+		else:
+			for t in targets:
+				var tv2 := view(t)
+				var kind := "arrow" if el == "none" else el
+				BattleFx.projectile(fx_root, v.hand(), tv2.center(), kind, 0.2, 18.0)
+			v.off.x -= v.facing * 3.0
+			await wait(0.2)
+			_hit_all(actor, info, targets, "thrust")
+		v.frame("attack", 2)
+		await wait(0.16)
+		if not targets.any(func(t): return t["alive"]):
+			break
+	v.off = Vector2.ZERO
+	await wait(0.1)
+	v.rest_pose()
+
+
+func _cast_intro(actor: Dictionary, kind: String, dur: float = 0.5) -> void:
+	var v := view(actor)
+	v.pose("cast")
+	var c := BattleFx.colors(kind)
+	BattleFx.circle(fx_root, v.feet() + Vector2(v.cx(), 0), kind, maxf(22.0, v.width() * 0.5), dur + 0.35)
+	BattleFx.spawn_particles(fx_root, v.feet() + Vector2(v.cx(), -4), {"amount": 14, "colors": [c[1], c[0], c[2]], "vmin": 10, "vmax": 30, "gravity": Vector2(0, -80), "life": 0.6, "box": Vector2(v.width() * 0.4, 2), "smin": 1, "smax": 2, "add": true, "explosive": 0.2})
+	v.flash(c[0], dur, 0.35)
+	Sfx.play("magic")
+	await wait(dur)
+
+
+func _m_cast(actor: Dictionary, info: Dictionary, targets: Array) -> void:
+	var v := view(actor)
+	var typ := str(info.get("type", ""))
+	var anim := str(info.get("anim", ""))
+	var el := elem_of(info)
+	if typ in ["heal", "buff", "debuff"] or anim in Combat.SUPPORT_ANIMS:
+		var kind := "heal" if typ == "heal" or anim == "heal" else ("shield" if anim == "shield" else ("debuff" if typ == "debuff" else "buff"))
+		if el != "none" and typ == "debuff":
+			kind = el
+		await _cast_intro(actor, "heal" if kind == "heal" else ("debuff" if typ == "debuff" else kind), 0.45)
+		if typ == "heal":
+			for h in int(info.get("hits", 1)):
+				for t in targets:
+					var tv := view(t)
+					BattleFx.beam(fx_root, tv.feet() + Vector2(tv.cx(), 0), BattleFx.colors("heal"), 18, 120, 0.5)
+				await wait(0.18)
+				_hit_all(actor, info, targets)
+				await wait(0.2)
+		else:
+			var others := targets.filter(func(t): return t != actor)
+			var pk := "debuff" if typ == "debuff" else ("shield" if kind == "shield" else "buff")
+			if typ == "debuff" and el != "none":
+				pk = el
+			if not others.is_empty():
+				v.frame("attack", 1)
+				for t in others:
+					BattleFx.projectile(fx_root, v.hand(), view(t).center(), pk, 0.3, 24.0 if t["side"] != actor["side"] else 34.0)
+				await wait(0.3)
+			for t in targets:
+				var tv2 := view(t)
+				if typ == "debuff":
+					BattleFx.burst(fx_root, tv2.center(), pk, 14)
+					BattleFx.ring(fx_root, tv2.center(), BattleFx.colors(pk)[0], 30, 4, 0.35, 0.8, 2)
+				else:
+					BattleFx.burst(fx_root, tv2.center(), pk, 10)
+			if typ == "debuff" and anim == "debuff":
+				shake(2.0, 0.25)
+				BattleFx.ring(fx_root, v.center(), BattleFx.colors("debuff")[0], 6, 80, 0.5, 0.7, 2)
+			await wait(0.15)
+		v.rest_pose()
+		return
+	await _cast_intro(actor, el if el != "none" else "none", 0.5)
+	v.frame("attack", 1)
+	for h in int(info.get("hits", 1)):
+		await _deliver(actor, info, targets, el)
+		_hit_all(actor, info, targets)
+		await wait(0.2)
+		if not targets.any(func(t): return t["alive"]):
+			break
+	await wait(0.15)
+	v.rest_pose()
+
+
+func _deliver(actor: Dictionary, info: Dictionary, targets: Array, el: String) -> void:
+	var v := view(actor)
+	match el:
+		"fire":
+			for t in targets:
+				BattleFx.projectile(fx_root, v.hand(), view(t).center(), "fire", 0.32, 26.0)
+			await wait(0.32)
+			for t in targets:
+				var tv := view(t)
+				BattleFx.ring(fx_root, tv.center(), BattleFx.colors("fire")[0], 4, 34, 0.35, 0.8, 3)
+				BattleFx.spawn_particles(fx_root, tv.center(), {"amount": 26, "colors": [Color("#fff3a0"), Color("#ff7a2a"), Color("#5a1a0a")], "vmin": 30, "vmax": 90, "gravity": Vector2(0, -120), "life": 0.7, "smin": 2, "smax": 3, "add": true, "radius": 8.0})
+			shake(2.0, 0.15)
+		"ice":
+			for t in targets:
+				var tv2 := view(t)
+				for i in 3:
+					var dst := tv2.center() + Vector2((i - 1) * 10, randf_range(-6, 6))
+					BattleFx.projectile(fx_root, dst + Vector2(-v.facing * 14 + (i - 1) * 6, -110 - i * 14), dst, "ice", 0.26 + i * 0.05, 0.0)
+			await wait(0.38)
+			for t in targets:
+				BattleFx.ring(fx_root, view(t).feet(), BattleFx.colors("ice")[1], 4, 30, 0.4, 0.35, 2)
+		"thunder":
+			darken.color.a = 0.35
+			await wait(0.08)
+			for t in targets:
+				var tv3 := view(t)
+				BattleFx.bolt(fx_root, Vector2(tv3.center().x + randf_range(-20, 20), -10), tv3.center(), BattleFx.colors("thunder")[0], 0.35, 2)
+			BattleFx.flash_rect(fx_root, Color(1, 1, 0.85, 0.45), 0.15)
+			shake(3.0, 0.2)
+			Sfx.play("crit", 1.3)
+			await wait(0.12)
+			darken.color.a = 0.0
+		"holy":
+			for t in targets:
+				var tv4 := view(t)
+				BattleFx.beam(fx_root, tv4.feet() + Vector2(tv4.cx(), 0), BattleFx.colors("holy"), 26, 260, 0.55)
+				BattleFx.ring(fx_root, tv4.feet() + Vector2(tv4.cx(), 0), BattleFx.colors("holy")[1], 6, 40, 0.5, 0.3, 2)
+			await wait(0.28)
+		"dark":
+			for t in targets:
+				var tv5 := view(t)
+				BattleFx.projectile(fx_root, v.hand(), tv5.center(), "dark", 0.4, -20.0)
+			await wait(0.4)
+			for t in targets:
+				var tv6 := view(t)
+				BattleFx.ring(fx_root, tv6.center(), BattleFx.colors("dark")[0], 36, 2, 0.35, 0.9, 2)
+				BattleFx.burst(fx_root, tv6.center(), "dark", 18)
+			await wait(0.18)
+		"wind":
+			for t in targets:
+				var tv7 := view(t)
+				BattleFx.burst(fx_root, tv7.center(), "wind", 22)
+				BattleFx.slash(fx_root, tv7.center() + Vector2(0, -6), 1.0, BattleFx.colors("wind")[1], 22, "slash", 0.3)
+				BattleFx.slash(fx_root, tv7.center() + Vector2(0, 6), -1.0, BattleFx.colors("wind")[0], 18, "slash", 0.3)
+			await wait(0.25)
+		"poison":
+			for t in targets:
+				BattleFx.projectile(fx_root, v.hand(), view(t).center(), "glob", 0.34, 30.0)
+			await wait(0.34)
+		_:
+			for t in targets:
+				BattleFx.projectile(fx_root, v.hand(), view(t).center(), "none", 0.3, 16.0)
+			await wait(0.3)
+
+
+func _m_lunge(actor: Dictionary, info: Dictionary, targets: Array) -> void:
+	var v := view(actor)
+	var p := approach_offset(actor, targets, 0.15)
+	v.frame("attack", 0)
+	v.sq = Vector2(1.15, 0.8)
+	await v.move_to(Vector2(-v.facing * 10, 2), 0.16, 0.0, Tween.TRANS_QUAD, Tween.EASE_OUT).finished
+	v.sq = Vector2(1.3, 0.85)
+	v.frame("attack", 1)
+	BattleFx.burst(fx_root, v.feet(), "dust", 8, 1.0)
+	await v.move_to(p, 0.18, 20.0, Tween.TRANS_QUAD, Tween.EASE_IN).finished
+	v.sq = Vector2.ONE
+	for h in int(info.get("hits", 1)):
+		_hit_all(actor, info, targets, "bite" if info.get("basic", false) or str(info.get("anim")) == "slash" else "")
+		await wait(0.14)
+	v.frame("attack", 2)
+	await wait(0.12)
+	await _retreat(actor, 0.3, 16.0)
+
+
+func _m_bounce(actor: Dictionary, info: Dictionary, targets: Array) -> void:
+	var v := view(actor)
+	var p := approach_offset(actor, targets, 0.1)
+	for i in range(1, 4):
+		v.sq = Vector2(1.25, 0.7)
+		await wait(0.07)
+		v.sq = Vector2(0.85, 1.2)
+		v.frame("attack", mini(i - 1, 2))
+		await v.move_to(p * float(i) / 3.0, 0.16, 34.0 if i == 3 else 14.0, Tween.TRANS_LINEAR, Tween.EASE_IN_OUT).finished
+		v.sq = Vector2(1.3, 0.75)
+		if i == 3:
+			_hit_all(actor, info, targets, "hit" if info.get("basic", false) else "")
+			shake(1.5, 0.12)
+		else:
+			BattleFx.burst(fx_root, v.feet(), "dust", 4, 0.4)
+		await wait(0.06)
+	v.sq = Vector2.ONE
+	for h in range(1, int(info.get("hits", 1))):
+		_hit_all(actor, info, targets)
+		await wait(0.15)
+	await wait(0.1)
+	v.sq = Vector2(0.9, 1.15)
+	await v.move_to(Vector2.ZERO, 0.3, 26.0).finished
+	v.sq = Vector2(1.2, 0.8)
+	await wait(0.06)
+	v.sq = Vector2.ONE
+	v.rest_pose()
+
+
+func _m_swoop(actor: Dictionary, info: Dictionary, targets: Array) -> void:
+	var v := view(actor)
+	var p := approach_offset(actor, targets, 0.1)
+	await v.move_to(Vector2(p.x * 0.4, -60), 0.22, 0.0, Tween.TRANS_QUAD, Tween.EASE_OUT).finished
+	v.frame("attack", 1)
+	await v.move_to(p + Vector2(0, -8), 0.16, 0.0, Tween.TRANS_QUAD, Tween.EASE_IN).finished
+	for h in int(info.get("hits", 1)):
+		_hit_all(actor, info, targets, "slash" if info.get("basic", false) else "")
+		await wait(0.12)
+	v.frame("attack", 2)
+	await v.move_to(Vector2(p.x * 0.4, -50), 0.18, 0.0, Tween.TRANS_QUAD, Tween.EASE_OUT).finished
+	await v.move_to(Vector2.ZERO, 0.22, 0.0).finished
+	v.rest_pose()
+
+
+func _m_slam(actor: Dictionary, info: Dictionary, targets: Array) -> void:
+	var v := view(actor)
+	var p := approach_offset(actor, targets, 0.2)
+	await v.move_to(Vector2(p.x * 0.85, p.y), 0.4, 4.0).finished
+	v.frame("attack", 0)
+	v.sq = Vector2(0.94, 1.12)
+	await v.move_to(Vector2(p.x * 0.85, p.y - 16), 0.3, 0.0, Tween.TRANS_QUAD, Tween.EASE_OUT).finished
+	v.frame("attack", 1)
+	v.sq = Vector2(1.12, 0.86)
+	await v.move_to(Vector2(p.x * 0.85, p.y), 0.07, 0.0, Tween.TRANS_QUAD, Tween.EASE_IN).finished
+	shake(7.0, 0.45)
+	Sfx.play("crit", 0.7)
+	var fl := v.feet() + Vector2(v.facing * v.width() * 0.5, 0)
+	BattleFx.ring(fx_root, fl, Color("#d8c8a8"), 6, 90, 0.6, 0.25, 3)
+	BattleFx.burst(fx_root, fl, "dust", 26, 1.6)
+	_hit_all(actor, info, targets, "slam")
+	for h in range(1, int(info.get("hits", 1))):
+		await wait(0.16)
+		_hit_all(actor, info, targets, "heavy")
+	v.frame("attack", 2)
+	await wait(0.35)
+	v.sq = Vector2.ONE
+	await _retreat(actor, 0.45, 4.0)
+
+
+func _m_leap(actor: Dictionary, info: Dictionary, targets: Array) -> void:
+	var v := view(actor)
+	var p := approach_offset(actor, targets, 0.2)
+	v.frame("attack", 0)
+	v.sq = Vector2(1.1, 0.85)
+	await wait(0.14)
+	v.sq = Vector2(0.92, 1.1)
+	BattleFx.burst(fx_root, v.feet(), "dust", 10, 1.2)
+	await v.move_to(p, 0.34, 50.0).finished
+	v.sq = Vector2(1.15, 0.88)
+	v.frame("attack", 1)
+	shake(5.0, 0.3)
+	Sfx.play("crit", 0.8)
+	BattleFx.burst(fx_root, v.feet(), "dust", 16, 1.3)
+	_hit_all(actor, info, targets, "heavy")
+	for h in range(1, int(info.get("hits", 1))):
+		await wait(0.15)
+		v.frame("attack", 2)
+		_hit_all(actor, info, targets, "slash")
+	v.frame("attack", 2)
+	await wait(0.3)
+	v.sq = Vector2.ONE
+	await _retreat(actor, 0.32, 20.0)
+
+
+func _m_whip(actor: Dictionary, info: Dictionary, targets: Array) -> void:
+	var v := view(actor)
+	v.frame("attack", 0)
+	v.sq = Vector2(0.9, 1.0)
+	await wait(0.15)
+	v.sq = Vector2(1.2, 1.0)
+	v.frame("attack", 1)
+	for t in targets:
+		var tv := view(t)
+		var b := BattleFx.bolt(fx_root, v.hand(), tv.center(), Color("#6ac84a"), 0.3, 2)
+		b.seed_i = 7
+	await wait(0.12)
+	for h in int(info.get("hits", 1)):
+		_hit_all(actor, info, targets, "slash")
+		await wait(0.16)
+	v.sq = Vector2.ONE
+	v.rest_pose()
+
+
+func _m_breath(actor: Dictionary, info: Dictionary, targets: Array) -> void:
+	var v := view(actor)
+	v.frame("attack", 0)
+	v.sq = Vector2(0.95, 1.08)
+	await wait(0.3)
+	v.frame("attack", 1)
+	v.sq = Vector2.ONE
+	var el := elem_of(info)
+	var c := BattleFx.colors(el if el != "none" else "fire")
+	var aim := Vector2.ZERO
+	for t in targets:
+		aim += view(t).center()
+	aim /= maxf(1.0, float(targets.size()))
+	var d := (aim - v.hand()).normalized()
+	var p := BattleFx.spawn_particles(fx_root, v.hand(), {"amount": 60, "one_shot": false, "explosive": 0.0, "colors": [c[1], c[0], c[2]], "dir": d, "spread": 14.0, "vmin": 160, "vmax": 230, "gravity": Vector2(0, -20), "life": 0.6, "smin": 2, "smax": 3, "add": true})
+	shake(2.0, 0.6)
+	await wait(0.45)
+	for h in int(info.get("hits", 1)):
+		_hit_all(actor, info, targets)
+		await wait(0.15)
+	p.emitting = false
+	get_tree().create_timer(0.8, false).timeout.connect(p.queue_free)
+	await wait(0.2)
+	v.rest_pose()
+
+
+func _m_spit(actor: Dictionary, info: Dictionary, targets: Array) -> void:
+	var v := view(actor)
+	v.frame("attack", 0)
+	v.sq = Vector2(1.1, 0.9)
+	await wait(0.2)
+	v.frame("attack", 1)
+	v.sq = Vector2(0.9, 1.1)
+	for t in targets:
+		BattleFx.projectile(fx_root, v.hand(), view(t).center(), "glob", 0.3, 30.0)
+	await wait(0.3)
+	v.sq = Vector2.ONE
+	for h in int(info.get("hits", 1)):
+		_hit_all(actor, info, targets)
+		await wait(0.15)
+	v.rest_pose()
+
+
+func _effect_fx(res: Array) -> void:
+	var by_unit := {}
+	for r in res:
+		var uid := int(r["unit"]["uid"])
+		if not by_unit.has(uid):
+			by_unit[uid] = []
+		by_unit[uid].append(r)
+	var any_buff := false
+	var any_debuff := false
+	for uid in by_unit:
+		var list: Array = by_unit[uid]
+		var u: Dictionary = list[0]["unit"]
+		var v := view(u)
+		if v == null:
+			continue
+		var i := 0
+		var shown := {}
+		for r in list:
+			var kind := str(r["kind"])
+			var stt := str(r.get("stat", ""))
+			var key := kind + stt
+			if shown.has(key):
+				continue
+			shown[key] = true
+			match kind:
+				"buff":
+					any_buff = true
+					popup(u, "%s ▲" % BattleText.stat_short(stt), UiKit.stat_color(stt).lightened(0.2), false, 0.1 * i)
+					if not shown.has("_aura"):
+						shown["_aura"] = true
+						BattleFx.arrows(fx_root, v.feet() + Vector2(v.cx(), 0), true, BattleFx.colors("buff")[0], 0.9)
+						BattleFx.burst(fx_root, v.center(), "buff", 12)
+						BattleFx.ring(fx_root, v.feet() + Vector2(v.cx(), 0), BattleFx.colors("buff")[0], 6, 28, 0.5, 0.35, 2)
+						if stt in ["def", "res"]:
+							BattleFx.bubble(fx_root, v.feet() + Vector2(v.cx(), 0), BattleFx.colors("shield")[0], maxf(18.0, v.height() * 0.45), 0.8)
+						v.flash(Color("#ffe38a"), 0.35, 0.5)
+				"debuff":
+					any_debuff = true
+					popup(u, "%s ▼" % BattleText.stat_short(stt), Color("#e0a0ff"), false, 0.1 * i)
+					if not shown.has("_aura"):
+						shown["_aura"] = true
+						BattleFx.arrows(fx_root, v.feet() + Vector2(v.cx(), 0), false, BattleFx.colors("debuff")[0], 0.9)
+						BattleFx.burst(fx_root, v.center(), "debuff", 12)
+						v.flash(Color("#a05aff"), 0.35, 0.5)
+				"regen":
+					any_buff = true
+					popup(u, BattleText.tx("regen"), UiKit.GOOD, false, 0.1 * i)
+					BattleFx.burst(fx_root, v.center(), "heal", 10)
+				"dot":
+					any_debuff = true
+					popup(u, BattleText.tx("dot"), Color("#c8ff6a"), false, 0.1 * i)
+					BattleFx.burst(fx_root, v.center(), "poison", 12)
+				"stun":
+					popup(u, BattleText.tx("stun"), Color("#ffe14a"), false, 0.1 * i)
+					_stars(v)
+				"resist_stun":
+					popup(u, BattleText.tx("immune"), Color("#a8a8b8"), false, 0.1 * i)
+				"taunt":
+					popup(u, BattleText.tx("taunt"), Color("#ff9a6a"), false, 0.1 * i)
+					BattleFx.ring(fx_root, v.center(), Color("#ff6a4a"), 6, 44, 0.5, 1.0, 2)
+					shake(1.5, 0.15)
+				"cleanse":
+					popup(u, BattleText.tx("cleansed"), Color("#e8fff0"), false, 0.1 * i)
+					BattleFx.burst(fx_root, v.center(), "holy", 12)
+			i += 1
+	if any_buff:
+		Sfx.play("buff")
+	if any_debuff:
+		Sfx.play("debuff")
+
+
+func _do_guard(actor: Dictionary) -> void:
+	if actor["side"] == "ally":
+		await tut("battle_guard")
+	actor["guard"] = true
+	var v := view(actor)
+	v.pose("guard")
+	BattleFx.bubble(fx_root, v.feet() + Vector2(v.cx(), 0), BattleFx.colors("shield")[0], maxf(20.0, v.height() * 0.42), 0.9)
+	BattleFx.burst(fx_root, v.center(), "shield", 12)
+	v.flash(Color("#bfe0ff"), 0.3, 0.5)
+	Sfx.play("buff")
+	hud.banner(BattleText.tx("guarding", {"name": actor["name"]}), Color("#bfe0ff"), 1.0)
+	log_add(I18n.t("battle_log_guard", {"name": actor["name"]}))
+	var hp := Combat.restore(actor, "hp", round(float(actor["stats"]["hp"]) * 0.05))
+	var mp := Combat.restore(actor, "mp", round(float(actor["stats"]["mp"]) * 0.08))
+	var sp := Combat.restore(actor, "sp", round(float(actor["stats"]["sp"]) * 0.12))
+	if hp > 0:
+		popup(actor, "+%d" % hp, UiKit.GOOD)
+	if mp > 0 and actor["side"] == "ally":
+		popup(actor, "+%d MP" % mp, Color("#8cc8ff"), false, 0.1)
+	if sp > 0 and actor["side"] == "ally":
+		popup(actor, "+%d SP" % sp, Color("#b8f07a"), false, 0.2)
+	hud.refresh_all()
+	await wait(0.75)
+
+
+func _do_item(actor: Dictionary, act: Dictionary) -> void:
+	await tut("battle_item")
+	var item_id := str(act.get("item_id", ""))
+	var item: Dictionary = Db.items.get(item_id, {})
+	if item.is_empty() or not Inventory.remove(item_id, 1):
+		return
+	var targets: Array = act.get("targets", [])
+	var eff: Dictionary = item.get("effect", {}) if item.get("effect") is Dictionary else {}
+	log_add(I18n.t("battle_log_item", {"name": actor["name"], "item": Db.item_name(item_id)}))
+	hud.banner(Db.item_name(item_id), Db.tier_color(str(item.get("tier", "common"))), 1.4, {}, str(item.get("icon", "potion")))
+	var v := view(actor)
+	v.pose("cast")
+	var ic := Art.icon(str(item.get("icon", "potion")))
+	if ic:
+		var spr := Sprite2D.new()
+		spr.texture = ic
+		spr.position = v.top() + Vector2(0, -10)
+		spr.z_index = 5
+		fx_root.add_child(spr)
+		var tw := spr.create_tween()
+		tw.tween_property(spr, "position:y", spr.position.y - 12, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tw.tween_interval(0.15)
+		tw.tween_property(spr, "modulate:a", 0.0, 0.2)
+		tw.tween_callback(spr.queue_free)
+	Sfx.play("open")
+	await wait(0.4)
+	if eff.get("damage") is Dictionary:
+		var el := str(eff["damage"].get("element", "fire"))
+		for t in targets:
+			BattleFx.projectile(fx_root, v.hand(), view(t).center(), el, 0.35, 40.0)
+		await wait(0.35)
+		for t in targets:
+			var tv := view(t)
+			BattleFx.burst(fx_root, tv.center(), el, 24)
+			BattleFx.ring(fx_root, tv.center(), BattleFx.colors(el)[0], 4, 40, 0.4, 0.8, 3)
+		shake(3.0, 0.25)
+	var results := Combat.apply_item(actor, item, targets, bonus)
+	var any_buff := false
+	var any_debuff := false
+	for r in results:
+		var u: Dictionary = r["unit"]
+		var tv2 := view(u)
+		var i := 0
+		if r["revived"]:
+			tv2.revive()
+			BattleFx.beam(fx_root, tv2.feet() + Vector2(tv2.cx(), 0), BattleFx.colors("holy"), 24, 200, 0.7)
+			popup(u, BattleText.tx("revived"), Color("#fff3b0"), false, 0.0)
+			i += 1
+		if int(r["hp"]) > 0:
+			popup(u, "+%d" % int(r["hp"]), UiKit.GOOD, false, 0.1 * i)
+			BattleFx.burst(fx_root, tv2.center(), "heal", 16)
+			BattleFx.ring(fx_root, tv2.feet() + Vector2(tv2.cx(), 0), BattleFx.colors("heal")[0], 6, 30, 0.5, 0.35, 2)
+			tv2.flash(Color("#b8ffc8"), 0.3, 0.6)
+			Sfx.play("heal")
+			i += 1
+		if int(r["mp"]) > 0:
+			popup(u, "+%d MP" % int(r["mp"]), Color("#8cc8ff"), false, 0.1 * i)
+			BattleFx.burst(fx_root, tv2.center(), "ice", 10)
+			i += 1
+		if int(r["sp"]) > 0:
+			popup(u, "+%d SP" % int(r["sp"]), Color("#b8f07a"), false, 0.1 * i)
+			BattleFx.burst(fx_root, tv2.center(), "wind", 10)
+			i += 1
+		if int(r["dmg"]) > 0:
+			tv2.hurt(v.facing, 1.2)
+			popup(u, str(int(r["dmg"])), Color.WHITE, false, 0.0)
+			Sfx.play("hit")
+		if r["regen"]:
+			popup(u, BattleText.tx("regen"), UiKit.GOOD, false, 0.1 * i)
+			BattleFx.burst(fx_root, tv2.center(), "heal", 10)
+			i += 1
+		if r["cleansed"]:
+			popup(u, BattleText.tx("cleansed"), Color("#e8fff0"), false, 0.1 * i)
+			i += 1
+		if not (r["buffs"] as Array).is_empty():
+			any_buff = true
+			BattleFx.arrows(fx_root, tv2.feet() + Vector2(tv2.cx(), 0), true, BattleFx.colors("buff")[0], 0.9)
+			BattleFx.burst(fx_root, tv2.center(), "buff", 12)
+			BattleFx.ring(fx_root, tv2.feet() + Vector2(tv2.cx(), 0), BattleFx.colors("buff")[0], 6, 28, 0.5, 0.35, 2)
+			for s in r["buffs"]:
+				popup(u, "%s ▲" % BattleText.stat_short(str(s)), UiKit.stat_color(str(s)).lightened(0.2), false, 0.1 * i)
+				i += 1
+		if not (r["debuffs"] as Array).is_empty():
+			any_debuff = true
+			BattleFx.arrows(fx_root, tv2.feet() + Vector2(tv2.cx(), 0), false, BattleFx.colors("debuff")[0], 0.9)
+			BattleFx.burst(fx_root, tv2.center(), "debuff", 12)
+			tv2.flash(Color("#a05aff"), 0.35, 0.5)
+			for s in r["debuffs"]:
+				popup(u, "%s ▼" % BattleText.stat_short(str(s)), Color("#e0a0ff"), false, 0.1 * i)
+				i += 1
+	if any_buff:
+		Sfx.play("buff")
+	if any_debuff:
+		Sfx.play("debuff")
+	if eff.get("bonus") is Dictionary:
+		BattleFx.burst(fx_root, v.top(), "coins", 20)
+		BattleFx.ring(fx_root, v.center(), Color("#ffd24a"), 4, 40, 0.5, 1.0, 2)
+		Sfx.play("coin")
+		popup(actor, BattleText.tx("bonus"), Color("#ffd24a"))
+		hud.pulse_bonus()
+	hud.refresh_all()
+	await wait(0.75)
+	v.rest_pose()
+
+
+func reserve_ids() -> Array:
+	var active := {}
+	for a in allies:
+		active[str(a.get("member_id", ""))] = true
+	var out := []
+	for id in Game.state.get("roster", []):
+		var sid := str(id)
+		if active.has(sid):
+			continue
+		var m := Party.member(sid)
+		if m.is_empty():
+			continue
+		var alive_b := true
+		for b in benched:
+			if str(b.get("member_id", "")) == sid:
+				alive_b = b["alive"]
+		if int(m.get("hp", 0)) > 0 and alive_b:
+			out.append(sid)
+	return out
+
+
+func _do_swap(actor: Dictionary, act: Dictionary) -> Dictionary:
+	await tut("battle_swap")
+	var idx := allies.find(actor)
+	var mid := str(act.get("member_id", ""))
+	if idx < 0 or mid == "":
+		return {}
+	Combat.sync_members([actor])
+	var nu := Combat.make_ally(mid, idx)
+	for b in benched:
+		if str(b.get("member_id", "")) == mid:
+			nu = b
+			benched.erase(b)
+			break
+	if nu.is_empty():
+		return {}
+	Sfx.play("confirm")
+	var ov := view(actor)
+	ov.pose("idle")
+	await ov.move_to(Vector2(200, 0), 0.35, 6.0, Tween.TRANS_QUAD, Tween.EASE_IN).finished
+	ov.visible = false
+	benched.append(actor)
+	nu["next"] = actor["next"]
+	nu["slot"] = idx
+	allies[idx] = nu
+	var nv := view(nu)
+	if nv == null:
+		nv = _make_view(nu)
+	nv.visible = true
+	layout()
+	nv.off = Vector2(200, 0)
+	await nv.move_to(Vector2.ZERO, 0.35, 8.0, Tween.TRANS_QUAD, Tween.EASE_OUT).finished
+	BattleFx.burst(fx_root, nv.center(), "buff", 12)
+	BattleFx.burst(fx_root, nv.feet(), "dust", 6)
+	hud.banner(BattleText.tx("swap_in", {"name": nu["name"]}), Color("#bff4ff"), 1.1)
+	hud.rebuild_cards()
+	await wait(0.5)
+	return nu
+
+
+func _do_flee() -> bool:
+	await tut("battle_flee")
+	if not can_flee:
+		hud.banner(I18n.t("battle_cant_flee"), Color("#ff8a8a"), 1.2)
+		Sfx.play("error")
+		await wait(0.9)
+		return false
+	var ok := randf() < Combat.flee_chance(allies, enemies)
+	if ok:
+		Sfx.play("confirm")
+		hud.banner(I18n.t("battle_flee_ok"), Color("#bff4ff"), 1.4)
+		for a in allies:
+			if a["alive"]:
+				var v := view(a)
+				BattleFx.burst(fx_root, v.feet(), "dust", 8)
+				v.move_to(Vector2(240, 0), 0.6, 4.0, Tween.TRANS_QUAD, Tween.EASE_IN)
+		await wait(0.9)
+		return true
+	Sfx.play("error")
+	for a in allies:
+		if a["alive"]:
+			view(a).move_to(Vector2(30, 0), 0.25, 0.0, Tween.TRANS_QUAD, Tween.EASE_OUT)
+	await wait(0.3)
+	hud.banner(I18n.t("battle_flee_fail"), Color("#ff8a8a"), 1.2)
+	for a in allies:
+		if a["alive"]:
+			view(a).move_to(Vector2.ZERO, 0.3, 0.0)
+	await wait(0.8)
+	return false
+
+
+func _death_check() -> void:
+	var dying := all_units().filter(func(u): return not u["alive"] and not view(u).dead_done)
+	if dying.is_empty():
+		return
+	for u in dying:
+		u["guard"] = false
+		u["buffs"] = []
+		u["regens"] = []
+		u["dots"] = []
+		u["stun"] = 0
+		u["taunt"] = 0
+		var v := view(u)
+		v.die(fx_root)
+		log_add(I18n.t("battle_log_defeated" if u["side"] == "enemy" else "battle_log_ally_down", {"target": u["name"]}))
+		if u["side"] == "enemy":
+			Sfx.play("defeat", 1.4)
+		else:
+			popup(u, BattleText.tx("ko"), Color("#ff6b6b"))
+			shake(2.0, 0.2)
+	hud.refresh_all()
+	await wait(0.8)
+
+
+func _phase_check() -> void:
+	for u in enemies:
+		var ph := Combat.check_phase(u)
+		if not ph.is_empty():
+			await _phase_banner(u, ph)
+
+
+func _phase_banner(u: Dictionary, ph: Dictionary) -> void:
+	var v := view(u)
+	shake(4.0, 0.5)
+	Sfx.play("debuff")
+	var tw := create_tween()
+	tw.tween_property(darken, "color:a", 0.45, 0.25)
+	BattleFx.ring(fx_root, v.center(), Color("#ff4a6a"), 10, 90, 0.9, 0.6, 3)
+	BattleFx.spawn_particles(fx_root, v.center(), {"amount": 36, "colors": [Color("#ffb0c0"), Color("#ff4a6a"), Color("#5a0a1a")], "vmin": 40, "vmax": 110, "gravity": Vector2(0, -50), "life": 1.1, "radius": 30.0, "smin": 1, "smax": 3, "add": true})
+	v.flash(Color("#ff4a6a"), 0.8, 0.9)
+	var say := I18n.tr_obj(ph.get("say", ""))
+	if say == "":
+		say = I18n.t("battle_boss_phase", {"name": u["name"]})
+	await hud.boss_line(u, say)
+	for b in ph.get("buff", []):
+		if b is Dictionary:
+			popup(u, "%s ▲" % BattleText.stat_short(str(b.get("stat", "atk"))), UiKit.stat_color(str(b.get("stat", "atk"))), false, 0.0)
+	if ph.has("heal"):
+		popup(u, "+", UiKit.GOOD, false, 0.1)
+		BattleFx.burst(fx_root, v.center(), "heal", 16)
+	var tw2 := create_tween()
+	tw2.tween_property(darken, "color:a", 0.0, 0.3)
+	hud.refresh_all()
+	await wait(0.4)
+
+
+func _finish(result: String) -> void:
+	if finished:
+		return
+	finished = true
+	outcome_result = result
+	hud.close_menu()
+	await wait(0.3)
+	if result == "win":
+		await _victory()
+		battle_ended.emit("win")
+		Game.end_battle("win", victory_data)
+	elif result == "flee":
+		Combat.sync_members(allies + benched, true)
+		battle_ended.emit("flee")
+		Game.end_battle("flee", {})
+	else:
+		await _defeat()
+		battle_ended.emit("lose")
+		Game.end_battle("lose", {})
+
+
+func _victory() -> void:
+	Music.stop(0.3)
+	Sfx.play("victory")
+	for a in allies:
+		if a["alive"]:
+			view(a).pose("victory")
+	await wait(0.6)
+	var res := Combat.apply_victory(allies + benched, enemies, bonus, is_boss)
+	victory_data = res
+	await tut("victory")
+	await hud.show_victory(res, bonus)
+	var leveled := false
+	for row in res.get("rows", []):
+		if int(row["end_level"]) > int(row["start_level"]):
+			leveled = true
+	if leveled:
+		await tut("levelup")
+	await hud.wait_victory_closed()
+
+
+func _defeat() -> void:
+	Music.stop(0.6)
+	Sfx.play("defeat")
+	var tw := create_tween()
+	tw.tween_property(darken, "color:a", 0.6, 1.0)
+	await hud.show_defeat()
+	Combat.sync_members(allies + benched, false)
