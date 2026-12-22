@@ -1,6 +1,9 @@
 {
  "intro": [
   {
+   "storyLocks": true
+  },
+  {
    "cinematic": "flashback"
   },
   {
@@ -2752,7 +2755,7 @@
    "else": [
     {
      "if": {
-      "flag": "brann_joined"
+      "flag": "brann_guest"
      },
      "then": [
       {
@@ -3038,7 +3041,7 @@
    }
   },
   {
-   "join": "brann"
+   "guest": "brann"
   },
   {
    "battle": {
@@ -3136,7 +3139,7 @@
    }
   },
   {
-   "flag": "brann_joined"
+   "flag": "brann_guest"
   }
  ],
  "ev_alfa_sozinho": [
@@ -3268,6 +3271,9 @@
     },
     {
      "flag": "alfa_defeated"
+    },
+    {
+     "script": "ev_brann_fica"
     },
     {
      "journal": "j_primeira_vitoria"
@@ -3584,6 +3590,9 @@
    }
   },
   {
+   "guest": "sef"
+  },
+  {
    "battle": {
     "enemies": [
      "bandido_trilha",
@@ -3650,29 +3659,32 @@
    "say": "sef",
    "expr": "smirk",
    "text": {
-    "pt": "Hm. Sentimental. Péssimo para os negócios. Sabe o quê? Vou com vocês. Alguém precisa garantir que não sejam roubados por gente menos charmosa que eu.",
-    "en": "Hm. Sentimental. Terrible for business. You know what? I'm coming with you. Someone has to make sure you don't get robbed by people less charming than me.",
-    "it": "Hm. Sentimentale. Pessimo per gli affari. Sai che c'è? Vengo con voi. Qualcuno deve assicurarsi che non vi derubi gente meno affascinante di me.",
-    "es": "Hm. Sentimental. Fatal para el negocio. ¿Sabes qué? Voy con vosotros. Alguien tiene que asegurarse de que no os robe gente menos encantadora que yo.",
-    "ja": "ふーん、感傷的。商売には最悪。ねえ、あたしも行くよ。あたしより魅力のない連中に盗まれないよう、誰かが見張らなきゃ。"
+    "pt": "Hm. Sentimental. Péssimo para os negócios. ...Olha. Eu devo dinheiro ao Mão-Torta, e quem anda comigo vira alvo dele. Não vou fazer isso com vocês.",
+    "en": "Hm. Sentimental. Terrible for business. ...Look. I owe Crookhand money, and anyone who walks with me becomes his target. I won't do that to you.",
+    "it": "Hm. Sentimentale. Pessimo per gli affari. ...Senti. Devo soldi a Manostorta, e chi cammina con me diventa il suo bersaglio. Non vi farò questo.",
+    "es": "Hm. Sentimental. Pésimo para los negocios. ...Mira. Le debo dinero a Manotuerta, y quien anda conmigo se vuelve su blanco. No les haré eso.",
+    "ja": "ふーん。感傷的。商売には最悪。……あのさ。あたしはマン・トルタに借金がある。一緒にいる奴はあいつの的になる。あんたたちをそんな目に遭わせない。"
    }
   },
   {
    "say": "sef",
-   "expr": "neutral",
+   "expr": "sad",
    "text": {
-    "pt": "Sef. Só Sef. E se perguntarem, eu entrei porque a comida de vocês parece melhor que a minha.",
-    "en": "Sef. Just Sef. And if anyone asks, I joined because your food looks better than mine.",
-    "it": "Sef. Solo Sef. E se qualcuno chiede, mi sono unita perché il vostro cibo sembra migliore del mio.",
-    "es": "Sef. Solo Sef. Y si alguien pregunta, me uní porque vuestra comida parece mejor que la mía.",
-    "ja": "セフ。ただのセフ。聞かれたら、あんたたちの食べ物のほうが美味しそうだったからって言っといて。"
+    "pt": "Sef. Só Sef. Se a gente se cruzar de novo... talvez eu conte o resto. Talvez. Agora some daqui antes que eu me arrependa de ter devolvido o pingente.",
+    "en": "Sef. Just Sef. If we cross paths again... maybe I'll tell you the rest. Maybe. Now scram before I regret giving back the pendant.",
+    "it": "Sef. Solo Sef. Se ci incrociamo di nuovo... forse vi racconterò il resto. Forse. Ora sparite prima che mi penta di aver restituito il ciondolo.",
+    "es": "Sef. Solo Sef. Si nos volvemos a cruzar... quizá les cuente el resto. Quizá. Ahora largo antes de que me arrepienta de haber devuelto el colgante.",
+    "ja": "セフ。ただのセフ。また会ったら……残りを話すかもね。かも、だよ。ペンダント返したのを後悔する前に、さっさと行って。"
    }
   },
   {
-   "join": "sef"
+   "unguest": "sef"
   },
   {
-   "flag": "sef_joined"
+   "flag": "sef_conheceu"
+  },
+  {
+   "flag": "pingente_recuperado"
   },
   {
    "say": "brann",
@@ -3689,7 +3701,7 @@
  "npc_mira": [
   {
    "if": {
-    "flag": "sef_joined",
+    "flag": "pingente_recuperado",
     "is": false
    },
    "then": [
@@ -3773,15 +3785,22 @@
      }
     },
     {
-     "say": "sef",
-     "expr": "smirk",
-     "text": {
-      "pt": "Clube dos trêmulos. Eu sou a sócia que não treme. Só sua frio.",
-      "en": "The shaking club. I'm the member who doesn't shake. I just sweat cold.",
-      "it": "Il club dei tremanti. Io sono il membro che non trema. Sudo freddo e basta.",
-      "es": "El club de los temblorosos. Yo soy la socia que no tiembla. Solo suda frío.",
-      "ja": "震える会ね。あたしは震えない会員。冷や汗かくだけ。"
-     }
+     "if": {
+      "roster": "sef"
+     },
+     "then": [
+      {
+       "say": "sef",
+       "expr": "smirk",
+       "text": {
+        "pt": "Clube dos trêmulos. Eu sou a sócia que não treme. Só sua frio.",
+        "en": "The shaking club. I'm the member who doesn't shake. I just sweat cold.",
+        "it": "Il club dei tremanti. Io sono il membro che non trema. Sudo freddo e basta.",
+        "es": "El club de los temblorosos. Yo soy la socia que no tiembla. Solo suda frío.",
+        "ja": "震える会ね。あたしは震えない会員。冷や汗かくだけ。"
+       }
+      }
+     ]
     },
     {
      "say": "mira",
@@ -3795,10 +3814,10 @@
      }
     },
     {
-     "join": "mira"
+     "guest": "mira"
     },
     {
-     "flag": "mira_joined"
+     "flag": "mira_guest"
     },
     {
      "journal": "j_nao_sozinho"
@@ -3851,11 +3870,11 @@
   },
   {
    "if": {
-    "flag": "sef_joined"
+    "flag": "pingente_recuperado"
    },
    "then": [
     {
-     "say": "sef",
+     "say": "brann",
      "expr": "neutral",
      "text": {
       "pt": "A estudiosa da aurora fica perto da Academia, a noroeste. Aposto que ela tem um selo. Ou dois.",
@@ -4011,15 +4030,7 @@
      "tutorial": "fasttravel"
     },
     {
-     "say": "mira",
-     "expr": "determined",
-     "text": {
-      "pt": "O Fragmento está vibrando para o norte. Além das Cavernas, nos Picos Gélidos. Tem outra coisa lá em cima... algo que chama por ele.",
-      "en": "The Fragment is humming towards the north. Beyond the Caverns, in the Frostbitten Peaks. There is something else up there... something calling to it.",
-      "it": "Il Frammento vibra verso nord. Oltre le Caverne, nei Picchi Gelidi. C'è qualcos'altro lassù... qualcosa che lo chiama.",
-      "es": "El Fragmento vibra hacia el norte. Más allá de las Cavernas, en los Picos Gélidos. Hay algo más allí arriba... algo que lo llama.",
-      "ja": "欠片が北に向かって震えてる。洞窟の向こう、凍てつく峰に。あそこに何かが……欠片を呼んでる何かがあるの。"
-     }
+     "script": "ev_fragmentos"
     }
    ],
    "else": [
@@ -4881,7 +4892,7 @@
   },
   {
    "if": {
-    "flag": "mira_joined"
+    "flag": "sef_joined"
    },
    "then": [
     {
@@ -5122,15 +5133,22 @@
      }
     },
     {
-     "say": "sef",
-     "expr": "smirk",
-     "text": {
-      "pt": "Moedas. Agora. Ou eu conto para a Rosa onde você esconde o rum.",
-      "en": "Coins. Now. Or I tell Rosa where you hide the rum.",
-      "it": "Monete. Subito. O dico a Rosa dove nascondi il rum.",
-      "es": "Monedas. Ahora. O le cuento a Rosa dónde escondes el ron.",
-      "ja": "小銭。今すぐ。じゃないとラム酒の隠し場所をローザにバラすよ。"
-     }
+     "if": {
+      "roster": "sef"
+     },
+     "then": [
+      {
+       "say": "sef",
+       "expr": "smirk",
+       "text": {
+        "pt": "Moedas. Agora. Ou eu conto para a Rosa onde você esconde o rum.",
+        "en": "Coins. Now. Or I tell Rosa where you hide the rum.",
+        "it": "Monete. Subito. O dico a Rosa dove nascondi il rum.",
+        "es": "Monedas. Ahora. O le cuento a Rosa dónde escondes el ron.",
+        "ja": "小銭。今すぐ。じゃないとラム酒の隠し場所をローザにバラすよ。"
+       }
+      }
+     ]
     },
     {
      "say": "marinheiro",
@@ -5823,15 +5841,22 @@
            },
            "then": [
             {
-             "say": "sef",
-             "expr": "smirk",
-             "text": {
-              "pt": "Um gato chantagista. Finalmente alguém do meu nível.",
-              "en": "A blackmailing cat. Finally someone at my level.",
-              "it": "Un gatto ricattatore. Finalmente qualcuno al mio livello.",
-              "es": "Un gato chantajista. Por fin alguien de mi nivel.",
-              "ja": "ゆすり屋の猫か。やっとあたしと同じレベルの奴に会えた。"
-             }
+             "if": {
+              "roster": "sef"
+             },
+             "then": [
+              {
+               "say": "sef",
+               "expr": "smirk",
+               "text": {
+                "pt": "Um gato chantagista. Finalmente alguém do meu nível.",
+                "en": "A blackmailing cat. Finally someone at my level.",
+                "it": "Un gatto ricattatore. Finalmente qualcuno al mio livello.",
+                "es": "Un gato chantajista. Por fin alguien de mi nivel.",
+                "ja": "ゆすり屋の猫か。やっとあたしと同じレベルの奴に会えた。"
+               }
+              }
+             ]
             },
             {
              "quest": "sq_sardinhas"
@@ -5882,15 +5907,22 @@
    }
   },
   {
-   "say": "sef",
-   "expr": "neutral",
-   "text": {
-    "pt": "Hm. Ninguém é tão gentil de graça. O que você cobra, monge?",
-    "en": "Hm. Nobody is this kind for free. What do you charge, monk?",
-    "it": "Hm. Nessuno è così gentile gratis. Cosa fai pagare, monaco?",
-    "es": "Hm. Nadie es tan amable gratis. ¿Qué cobras, monje?",
-    "ja": "ふーん。タダでそんなに親切な人はいない。何を取るの、お坊さん？"
-   }
+   "if": {
+    "roster": "sef"
+   },
+   "then": [
+    {
+     "say": "sef",
+     "expr": "neutral",
+     "text": {
+      "pt": "Hm. Ninguém é tão gentil de graça. O que você cobra, monge?",
+      "en": "Hm. Nobody is this kind for free. What do you charge, monk?",
+      "it": "Hm. Nessuno è così gentile gratis. Cosa fai pagare, monaco?",
+      "es": "Hm. Nadie es tan amable gratis. ¿Qué cobras, monje?",
+      "ja": "ふーん。タダでそんなに親切な人はいない。何を取るの、お坊さん？"
+     }
+    }
+   ]
   },
   {
    "say": "caelum",
@@ -6099,15 +6131,22 @@
      }
     },
     {
-     "say": "sef",
-     "expr": "angry",
-     "text": {
-      "pt": "Perdoa tudo, Pino. Ou eu conto para a cidade onde você guarda o segundo cofre.",
-      "en": "You forgive all of it, Pino. Or I tell the town where you keep the second safe.",
-      "it": "Perdoni tutto, Pino. O dico alla città dove tieni la seconda cassaforte.",
-      "es": "Lo perdonas todo, Pino. O le cuento a la ciudad dónde guardas la segunda caja fuerte.",
-      "ja": "全部帳消しにしな、ピーノ。じゃないと二つ目の金庫の場所を町中にバラすよ。"
-     }
+     "if": {
+      "roster": "sef"
+     },
+     "then": [
+      {
+       "say": "sef",
+       "expr": "angry",
+       "text": {
+        "pt": "Perdoa tudo, Pino. Ou eu conto para a cidade onde você guarda o segundo cofre.",
+        "en": "You forgive all of it, Pino. Or I tell the town where you keep the second safe.",
+        "it": "Perdoni tutto, Pino. O dico alla città dove tieni la seconda cassaforte.",
+        "es": "Lo perdonas todo, Pino. O le cuento a la ciudad dónde guardas la segunda caja fuerte.",
+        "ja": "全部帳消しにしな、ピーノ。じゃないと二つ目の金庫の場所を町中にバラすよ。"
+       }
+      }
+     ]
     },
     {
      "say": "pino",
@@ -6590,15 +6629,35 @@
    }
   },
   {
-   "say": "sef",
-   "expr": "neutral",
-   "text": {
-    "pt": "Ei. Ninguém aqui vai virar luz nenhuma. Combinado? Eu não deixo.",
-    "en": "Hey. Nobody here is turning into any light. Deal? I won't allow it.",
-    "it": "Ehi. Nessuno qui diventerà luce. D'accordo? Non lo permetto.",
-    "es": "Eh. Aquí nadie se va a convertir en ninguna luz. ¿Trato? No lo permito.",
-    "ja": "ねえ。ここにいる誰も光になんかならない。いい？あたしが許さない。"
-   }
+   "if": {
+    "roster": "sef"
+   },
+   "then": [
+    {
+     "say": "sef",
+     "expr": "neutral",
+     "text": {
+      "pt": "Ei. Ninguém aqui vai virar luz nenhuma. Combinado? Eu não deixo.",
+      "en": "Hey. Nobody here is turning into any light. Deal? I won't allow it.",
+      "it": "Ehi. Nessuno qui diventerà luce. D'accordo? Non lo permetto.",
+      "es": "Eh. Aquí nadie se va a convertir en ninguna luz. ¿Trato? No lo permito.",
+      "ja": "ねえ。ここにいる誰も光になんかならない。いい？あたしが許さない。"
+     }
+    }
+   ],
+   "else": [
+    {
+     "say": "brann",
+     "expr": "neutral",
+     "text": {
+      "pt": "Ninguém aqui vai virar luz nenhuma. Eu não deixo.",
+      "en": "Nobody here is turning into any light. I won't allow it.",
+      "it": "Nessuno qui diventerà luce. Non lo permetto.",
+      "es": "Nadie aquí se va a convertir en luz. No lo permito.",
+      "ja": "誰も光になんかならねえ。俺が許さん。"
+     }
+    }
+   ]
   }
  ],
  "ev_golem": [
@@ -6730,6 +6789,9 @@
     },
     {
      "journal": "j_voz_lyra"
+    },
+    {
+     "script": "ev_mira_fica"
     },
     {
      "fame": 8
@@ -6877,6 +6939,17 @@
     "it": "Nella vena est, casse accatastate e un fuoco. Un uomo dalla mano storta conta monete con quella buona.",
     "es": "En la veta este, cajas apiladas y una hoguera. Un hombre de mano torcida cuenta monedas con la mano buena.",
     "ja": "東の鉱脈に積まれた木箱と焚き火。曲がった手の男が、まともなほうの手で金を数えている。"
+   }
+  },
+  {
+   "say": "sef",
+   "expr": "angry",
+   "text": {
+    "pt": "Fugiu da cadeia de Porto Lumen em menos de uma semana. Claro que fugiu. Ele me ensinou isso também.",
+    "en": "Broke out of Port Lumen's jail in less than a week. Of course he did. He taught me that too.",
+    "it": "È evaso dalla prigione di Porto Lumen in meno di una settimana. Certo che sì. Mi ha insegnato anche questo.",
+    "es": "Se fugó de la cárcel de Puerto Lumen en menos de una semana. Claro que sí. Eso también me lo enseñó.",
+    "ja": "一週間もしないでルーメン港の牢を抜けた。当然か。それもあいつに教わったんだ。"
    }
   },
   {
@@ -7032,15 +7105,22 @@
    }
   },
   {
-   "say": "sef",
-   "expr": "smirk",
-   "text": {
-    "pt": "Olha só. O garoto que tremia agora esquenta os outros.",
-    "en": "Look at that. The boy who used to shake now keeps others warm.",
-    "it": "Guarda un po'. Il ragazzo che tremava ora scalda gli altri.",
-    "es": "Mira eso. El chico que temblaba ahora calienta a los demás.",
-    "ja": "へえ。震えてた坊やが、今じゃ人を温めてる。"
-   }
+   "if": {
+    "roster": "sef"
+   },
+   "then": [
+    {
+     "say": "sef",
+     "expr": "smirk",
+     "text": {
+      "pt": "Olha só. O garoto que tremia agora esquenta os outros.",
+      "en": "Look at that. The boy who used to shake now keeps others warm.",
+      "it": "Guarda un po'. Il ragazzo che tremava ora scalda gli altri.",
+      "es": "Mira eso. El chico que temblaba ahora calienta a los demás.",
+      "ja": "へえ。震えてた坊やが、今じゃ人を温めてる。"
+     }
+    }
+   ]
   },
   {
    "say": "brann",
@@ -8273,7 +8353,7 @@
    }
   },
   {
-   "join": "tova"
+   "guest": "tova"
   },
   {
    "fame": 5
@@ -8487,6 +8567,9 @@
     },
     {
      "journal": "j_carta"
+    },
+    {
+     "script": "ev_tova_fica"
     },
     {
      "say": "kael",
@@ -8729,6 +8812,9 @@
       },
       {
        "journal": "j_carta"
+      },
+      {
+       "script": "ev_tova_fica"
       },
       {
        "say": "kael",
@@ -9938,6 +10024,9 @@
     }
    ],
    "else": []
+  },
+  {
+   "script": "ev_finale_ajuda"
   },
   {
    "journal": "j_verdade"

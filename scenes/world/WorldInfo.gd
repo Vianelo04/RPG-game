@@ -55,6 +55,9 @@ static func layout_pos(id: String) -> Vector2:
 			return Vector2(float(p.get("x", 0.5)), float(p.get("y", 0.5)))
 	if LAYOUT.has(id):
 		return LAYOUT[id]
+	var wp = Db.map(id).get("worldPos")
+	if wp is Array and wp.size() >= 2:
+		return Vector2(float(wp[0]), float(wp[1]))
 	var ids := region_maps()
 	var i := ids.find(id)
 	return Vector2(0.15 + 0.7 * float(i) / maxf(1.0, ids.size() - 1.0), 0.5)

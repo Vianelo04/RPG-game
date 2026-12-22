@@ -138,6 +138,7 @@ static func advance(id: String) -> void:
 			var nxt = q.get("next")
 			if nxt is String and defs().has(nxt):
 				start(nxt)
+			_start_after()
 			return
 		var step: Dictionary = steps[si]
 		var need := maxi(1, int(Stats.num(step.get("count"), 1.0)))
@@ -151,6 +152,21 @@ static func advance(id: String) -> void:
 		s["step"] = si + 1
 		if s["step"] < steps.size():
 			_push("update", q, "quest_updated", {"step": s["step"]})
+
+
+static func _start_after() -> void:
+	for qid in defs():
+		var d: Dictionary = defs()[qid]
+		var af = d.get("after")
+		if not af is Array or (af as Array).is_empty() or store().has(qid):
+			continue
+		var ok := true
+		for a in af:
+			if status(str(a)) != "done":
+				ok = false
+				break
+		if ok:
+			start(str(qid))
 
 
 static func start(id: String) -> bool:

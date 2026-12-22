@@ -348,7 +348,7 @@ func _cmd_enabled(c: String) -> bool:
 		"items":
 			return not item_rows().is_empty()
 		"swap":
-			return not swap_ids().is_empty()
+			return not swap_ids().is_empty() and not Party.is_guest(str(actor.get("member_id", "")))
 		"flee":
 			return battle.can_flee
 		"fulgor":

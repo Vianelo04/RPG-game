@@ -1,7 +1,7 @@
 extends Node
 
-const MAIN := ["mq01_cinzas_vila", "mq02_trilha", "mq03_bosque", "mq04_porto", "mq05_cavernas", "mq06_asas", "mq07_picos", "mq08_fortaleza", "mq09_carta", "mq10_ruinas", "mq11_verdade", "mq12_aurora"]
-const KNOWN := ["say", "text", "expr", "side", "narrate", "choice", "label", "goto", "if", "then", "else", "end", "script", "title_card", "crowd", "fame", "flag", "value", "give", "silent", "take", "gold", "xp", "join", "leave", "quest", "questNotify", "journal", "unlockFastTravel", "sfx", "music", "shake", "face", "npcHide", "npcShow", "heal", "wait", "emote", "fade", "move", "warp", "tutorial", "shop", "save", "battle", "win", "lose", "cinematic", "name_entry", "guideHint", "towns", "who", "difficulty", "respec"]
+const MAIN := ["mq01_cinzas_vila", "mq02_trilha", "mq03_bosque", "mq04_porto", "mq05_cavernas", "mq06_asas", "mq13_costa", "mq14_vale", "mq15_ermo", "mq07_picos", "mq08_fortaleza", "mq09_carta", "mq10_ruinas", "mq11_verdade", "mq12_aurora", "pg01_depois_aurora"]
+const KNOWN := ["say", "text", "expr", "side", "narrate", "choice", "label", "goto", "if", "then", "else", "end", "script", "title_card", "crowd", "fame", "flag", "value", "give", "silent", "take", "gold", "xp", "join", "leave", "quest", "questNotify", "journal", "unlockFastTravel", "sfx", "music", "shake", "face", "npcHide", "npcShow", "heal", "wait", "emote", "fade", "move", "warp", "tutorial", "shop", "save", "battle", "win", "lose", "cinematic", "name_entry", "guideHint", "towns", "who", "difficulty", "respec", "guest", "unguest", "storyLocks", "bondTalk", "bondFinish", "postgame", "id", "i", "rule"]
 const DIRS := [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
 
 var problems: Array = []
@@ -176,9 +176,20 @@ func _check_cmd(c: Dictionary, path: String, tuts: Array) -> void:
 var geo: Dictionary = {}
 
 
+func geo_sig(map_id: String) -> String:
+	var m: Dictionary = Db.maps.get(map_id, {})
+	var sig := map_id
+	for pt in m.get("patches", []):
+		sig += "1" if ScriptRunner.eval_cond(pt.get("cond")) else "0"
+	for o in Story.field_objects(m):
+		sig += "d" if Story.field_done(map_id, o) else ("c" if ScriptRunner.eval_cond(o.get("cond")) else "n")
+	return sig
+
+
 func geom(map_id: String) -> Dictionary:
-	if geo.has(map_id):
-		return geo[map_id]
+	var sig := geo_sig(map_id)
+	if geo.has(sig):
+		return geo[sig]
 	w.load_map(map_id, -1, -1, "down", true)
 	var chests := {}
 	for ch in w.chests:
@@ -190,7 +201,7 @@ func geom(map_id: String) -> Dictionary:
 			if tl == "counter" or tl == "table" or tl == "stall":
 				tiles[Vector2i(x, y)] = true
 	var g := {"w": w.w, "h": w.h, "solid": w.solid.duplicate(true), "chests": chests, "waystone": w.waystone, "counters": tiles}
-	geo[map_id] = g
+	geo[sig] = g
 	return g
 
 
@@ -283,10 +294,13 @@ func check_geometry() -> void:
 	for mid in Db.maps:
 		var arr := _arrivals(mid)
 		var g := geom(mid)
-		for a in arr:
-			if solid_at(g, a):
-				bad("%s arrival cell %s is solid/out of bounds" % [mid, str(a)])
 		var seen := reach_from(mid, arr, false)
+		var pseen := _patched_seen(mid, arr)
+		for a in arr:
+			if solid_at(g, a) and not pseen.has(a):
+				bad("%s arrival cell %s is solid/out of bounds" % [mid, str(a)])
+		for k in pseen:
+			seen[k] = true
 		_cur_counters = g["counters"]
 		var m: Dictionary = Db.maps[mid]
 		for wp in m.get("warps", []):
@@ -330,9 +344,9 @@ func _patched_seen(mid: String, arr: Array) -> Dictionary:
 		var cd = pt.get("cond")
 		if cd is Dictionary and cd.has("flag"):
 			Game.state["flags"][str(cd["flag"])] = true
-	geo.erase(mid)
+	for o in Story.field_objects(Db.maps[mid]):
+		Game.state["flags"][Story.field_flag(mid, o)] = true
 	var seen := reach_from(mid, arr, false)
-	geo.erase(mid)
 	Game.state["flags"] = keep
 	return seen
 
@@ -430,6 +444,18 @@ func exec_sym(cmds: Variant, depth: int = 0) -> void:
 			Party.recruit(str(c["join"]))
 		elif c.has("leave"):
 			Party.leave(str(c["leave"]))
+		elif c.has("guest"):
+			Party.add_guest(str(c["guest"]))
+		elif c.has("unguest"):
+			Party.remove_guest(str(c["unguest"]))
+		elif c.has("storyLocks"):
+			Story.lock_story_flags()
+		elif c.has("bondFinish"):
+			Story.finish_bond(Db.bonds.get(str(c["bondFinish"]), {}))
+		elif c.has("bondTalk"):
+			for bd in Story.available_bonds():
+				Story.finish_bond(bd)
+				exec_sym(bd.get("script", []), depth + 1)
 		elif c.has("npcHide"):
 			Game.set_flag("npcHidden_" + str(c["npcHide"]), true)
 		elif c.has("npcShow"):
@@ -442,6 +468,8 @@ func exec_sym(cmds: Variant, depth: int = 0) -> void:
 			if not Game.state.get("fastTravel") is Dictionary:
 				Game.state["fastTravel"] = {"unlocked": false, "points": []}
 			Game.state["fastTravel"]["unlocked"] = true
+		elif c.has("postgame"):
+			Postgame.sim_cmd(c)
 		elif c.has("warp"):
 			Game.state["map"] = str(c["warp"].get("map", Game.state.get("map")))
 			Quests.notify({"type": "reach", "map": Game.state["map"]})
@@ -479,6 +507,18 @@ func entries(maps: Dictionary) -> Array:
 			var ck := "chest_%s_%d_%d" % [mid, int(ch.get("x", 0)), int(ch.get("y", 0))]
 			if not Game.has_flag(ck) and ch.get("item") != null and _adj_reachable(seen, Vector2i(int(ch.get("x", 0)), int(ch.get("y", 0)))):
 				out.append({"map": mid, "kind": "chest", "script": [{"give": {"item": str(ch["item"]), "count": int(ch.get("count", 1))}}], "key": ck})
+		for fo in Story.field_objects(m):
+			if Story.field_done(mid, fo) or not ScriptRunner.eval_cond(fo.get("cond")) or not (Story.can(str(fo.get("kind", ""))) or (Game.has_flag("aurora_rekindled") and (Game.state.get("roster", []) as Array).has(Story.ability_member(str(fo.get("kind", "")))))):
+				continue
+			var fc := Vector2i(int(fo.get("x", 0)), int(fo.get("y", 0)))
+			var fr = fo.get("from")
+			var near := seen.has(Vector2i(int(fr[0]), int(fr[1]))) if fr is Array and fr.size() >= 2 else _adj_reachable(seen, fc)
+			if near:
+				var fw := Story.ability_member(str(fo.get("kind", "")))
+				if not Story.in_party(fw):
+					var pa: Array = Game.state["party"]
+					pa[pa.size() - 1] = fw
+				out.append({"map": mid, "kind": "field", "id": str(fo.get("id", "")), "script": Story.field_script(mid, fo), "key": ""})
 		var tl: Array = m.get("triggers", [])
 		for i in tl.size():
 			var tg: Dictionary = tl[i]
@@ -531,10 +571,10 @@ func simulate_main() -> void:
 		if pos[0] != last_q:
 			last_q = pos[0]
 			snaps.append([pos[0], Game.state.duplicate(true)])
-		if pos[1] < 0:
+		if pos[1] < 0 and (MAIN.find(pos[0]) <= 0 or Db.quests[MAIN[MAIN.find(pos[0]) - 1]].get("next") != null):
 			bad("main quest %s never started" % pos[0])
 			return
-		var step: Dictionary = Db.quests[pos[0]]["steps"][pos[1]]
+		var step: Dictionary = Db.quests[pos[0]]["steps"][maxi(pos[1], 0)]
 		var cur := str(Game.state.get("map", "casa_aren"))
 		var maps := map_graph(cur)
 		if str(step.get("type")) == "reach":

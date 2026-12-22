@@ -77,6 +77,8 @@ func _card(id: String, r: Rect2, rr: int, cc: int, big: bool) -> void:
 		add(K.lbl("%s%d" % [I18n.t("ui_lv_short"), int(m.get("level", 1))], UiKit.TEXT_DIM, r.position + Vector2(58, 4), r.size.x - 60))
 		if cc == 0:
 			add(K.lbl("★", UiKit.GOLD, r.position + Vector2(58, 22)))
+		elif Party.is_guest(id):
+			add(K.lbl(I18n.t("guest_tag"), UiKit.XP, r.position + Vector2(58, 22), r.size.x - 60))
 		var s := Stats.get_stats(m)
 		var b := UiKit.bar("hp", float(m.get("hp", 0)), float(s["hp"]), int(r.size.x - 64), 4)
 		b.position = r.position + Vector2(58, 42)
@@ -137,6 +139,10 @@ func _swap(g: Dictionary, a: Array, b: Array) -> void:
 	var get_at := func(p: Array) -> String: return str(top[p[1]]) if p[0] == 0 else (str(res[p[1]]) if p[1] < res.size() else "")
 	var va: String = get_at.call(a)
 	var vb: String = get_at.call(b)
+	if a[0] != b[0] and ((a[0] == 0 and Party.is_guest(va)) or (b[0] == 0 and Party.is_guest(vb))):
+		Sfx.play("error")
+		toast(I18n.t("guest_no_remove", {"name": Db.char_name(va if Party.is_guest(va) else vb)}), false)
+		return
 	if va == "" and vb == "":
 		Sfx.play("error")
 		return

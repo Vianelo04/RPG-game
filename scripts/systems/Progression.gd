@@ -92,7 +92,7 @@ static func enemy_hp_mult(enemy_id: String) -> float:
 		m = float(diff_value("boss_hp"))
 	if difficulty() != "easy" and e.has("hardHp"):
 		m = num(e["hardHp"], m)
-	return m
+	return m * Postgame.ng_mult(enemy_id, "hp")
 
 
 static func enemy_dmg_mult(enemy_id: String) -> float:
@@ -102,8 +102,8 @@ static func enemy_dmg_mult(enemy_id: String) -> float:
 		var m := float(diff_value("boss_dmg"))
 		if early and difficulty() != "easy":
 			m *= BOSS_DMG_EARLY
-		return m * (num(e["hardDmg"], 1.0) if difficulty() != "easy" and e.has("hardDmg") else 1.0)
-	return float(diff_value("dmg_early" if early else "dmg_late"))
+		return m * (num(e["hardDmg"], 1.0) if difficulty() != "easy" and e.has("hardDmg") else 1.0) * Postgame.ng_mult(enemy_id, "dmg")
+	return float(diff_value("dmg_early" if early else "dmg_late")) * Postgame.ng_mult(enemy_id, "dmg")
 
 
 static func heal_drop_mult() -> float:

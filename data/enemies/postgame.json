@@ -1,0 +1,2506 @@
+{
+ "lobo_aurora": {
+  "id": "lobo_aurora",
+  "boss": false,
+  "pg": true,
+  "weak": [
+   "fire"
+  ],
+  "resist": [
+   "ice"
+  ],
+  "drops": [
+   {
+    "item": "pocao_suprema",
+    "chance": 0.08
+   }
+  ],
+  "xp": 1120,
+  "gold": 160,
+  "name": {
+   "pt": "Lobo da Aurora",
+   "en": "Aurora Wolf",
+   "it": "Lupo dell'Aurora",
+   "es": "Lobo de la Aurora",
+   "ja": "オーロラウルフ"
+  },
+  "desc": {
+   "pt": "Nunca viu cinza. Defende o norte como se fosse filhote.",
+   "en": "It never saw ash. It guards the north like a cub.",
+   "it": "Non ha mai visto la cenere. Difende il nord come un cucciolo.",
+   "es": "Nunca vio ceniza. Defiende el norte como a una cría.",
+   "ja": "灰を知らぬ狼。北を我が子のように守る。"
+  },
+  "classId": "assassin",
+  "level": 40,
+  "ai": "aggressive",
+  "stats": {
+   "hp": 1080,
+   "mp": 360,
+   "sp": 200,
+   "atk": 80,
+   "mag": 40,
+   "def": 48,
+   "res": 48,
+   "spd": 48,
+   "crit": 6
+  },
+  "skills": [
+   "e_pg_mordida_boreal",
+   "e_garra_feroz",
+   "e_uivo"
+  ],
+  "sprite": {
+   "type": "wolf",
+   "colors": [
+    "#cfe9ff",
+    "#5fd8c8",
+    "#ffffff"
+   ],
+   "size": 1
+  },
+  "region": "norte_claro"
+ },
+ "cervo_boreal": {
+  "id": "cervo_boreal",
+  "boss": false,
+  "pg": true,
+  "weak": [
+   "dark"
+  ],
+  "resist": [
+   "holy"
+  ],
+  "drops": [
+   {
+    "item": "madeira_boreal",
+    "chance": 0.3
+   },
+   {
+    "item": "pocao_suprema",
+    "chance": 0.08
+   }
+  ],
+  "xp": 1148,
+  "gold": 163,
+  "name": {
+   "pt": "Cervo Boreal",
+   "en": "Boreal Stag",
+   "it": "Cervo Boreale",
+   "es": "Ciervo Boreal",
+   "ja": "ボレアルスタッグ"
+  },
+  "desc": {
+   "pt": "Os chifres guardam fios de aurora como teias.",
+   "en": "Its antlers hold threads of aurora like webs.",
+   "it": "Le corna trattengono fili d'aurora come ragnatele.",
+   "es": "Sus astas guardan hilos de aurora como telarañas.",
+   "ja": "角にオーロラの糸が蜘蛛の巣のように絡む。"
+  },
+  "classId": "bruiser",
+  "level": 41,
+  "ai": "aggressive",
+  "stats": {
+   "hp": 1474,
+   "mp": 364,
+   "sp": 202,
+   "atk": 86,
+   "mag": 41,
+   "def": 62,
+   "res": 49,
+   "spd": 35,
+   "crit": 6
+  },
+  "skills": [
+   "e_pg_chifrada",
+   "e_investida",
+   "e_mordida"
+  ],
+  "sprite": {
+   "type": "beast",
+   "colors": [
+    "#a8d8c0",
+    "#f7e08a",
+    "#3a6a5a"
+   ],
+   "size": 1
+  },
+  "region": "norte_claro"
+ },
+ "coruja_estelar": {
+  "id": "coruja_estelar",
+  "boss": false,
+  "pg": true,
+  "weak": [
+   "ice"
+  ],
+  "resist": [
+   "thunder",
+   "wind"
+  ],
+  "drops": [
+   {
+    "item": "pocao_suprema",
+    "chance": 0.08
+   }
+  ],
+  "xp": 1176,
+  "gold": 166,
+  "name": {
+   "pt": "Coruja Estelar",
+   "en": "Star Owl",
+   "it": "Gufo Stellare",
+   "es": "Búho Estelar",
+   "ja": "星フクロウ"
+  },
+  "desc": {
+   "pt": "Caça raios em noites claras.",
+   "en": "It hunts lightning on clear nights.",
+   "it": "Caccia fulmini nelle notti limpide.",
+   "es": "Caza rayos en noches claras.",
+   "ja": "晴れた夜に雷を狩る。"
+  },
+  "classId": "mage",
+  "level": 42,
+  "ai": "caster",
+  "stats": {
+   "hp": 1068,
+   "mp": 368,
+   "sp": 204,
+   "atk": 42,
+   "mag": 92,
+   "def": 46,
+   "res": 71,
+   "spd": 40,
+   "crit": 6
+  },
+  "skills": [
+   "e_pg_pena_estelar",
+   "e_guincho",
+   "e_raio"
+  ],
+  "sprite": {
+   "type": "bat",
+   "colors": [
+    "#3a4a8a",
+    "#ffe76a",
+    "#e0f0ff"
+   ],
+   "size": 1
+  },
+  "region": "norte_claro"
+ },
+ "golem_musgo": {
+  "id": "golem_musgo",
+  "boss": false,
+  "pg": true,
+  "weak": [
+   "fire"
+  ],
+  "resist": [
+   "thunder",
+   "ice"
+  ],
+  "drops": [
+   {
+    "item": "madeira_boreal",
+    "chance": 0.35
+   }
+  ],
+  "xp": 1204,
+  "gold": 169,
+  "name": {
+   "pt": "Golem de Musgo",
+   "en": "Moss Golem",
+   "it": "Golem di Muschio",
+   "es": "Gólem de Musgo",
+   "ja": "苔ゴーレム"
+  },
+  "desc": {
+   "pt": "Uma colina que resolveu andar.",
+   "en": "A hill that decided to walk.",
+   "it": "Una collina che ha deciso di camminare.",
+   "es": "Una colina que decidió caminar.",
+   "ja": "歩くことにした丘。"
+  },
+  "classId": "tank",
+  "level": 43,
+  "ai": "tank",
+  "stats": {
+   "hp": 1862,
+   "mp": 372,
+   "sp": 206,
+   "atk": 69,
+   "mag": 43,
+   "def": 95,
+   "res": 69,
+   "spd": 31,
+   "crit": 6
+  },
+  "skills": [
+   "e_pg_raiz_musgo",
+   "e_pancada_pedra",
+   "e_endurecer"
+  ],
+  "sprite": {
+   "type": "golem",
+   "colors": [
+    "#4e7a4a",
+    "#b6e07a",
+    "#2a3a24"
+   ],
+   "size": 1
+  },
+  "region": "norte_claro"
+ },
+ "fada_boreal": {
+  "id": "fada_boreal",
+  "boss": false,
+  "pg": true,
+  "weak": [
+   "dark"
+  ],
+  "resist": [
+   "holy"
+  ],
+  "drops": [
+   {
+    "item": "pocao_suprema",
+    "chance": 0.08
+   }
+  ],
+  "xp": 1148,
+  "gold": 163,
+  "name": {
+   "pt": "Fada Boreal",
+   "en": "Boreal Sprite",
+   "it": "Folletto Boreale",
+   "es": "Hada Boreal",
+   "ja": "北方の精"
+  },
+  "desc": {
+   "pt": "Pequena, brilhante e muito ofendida com visitas.",
+   "en": "Small, bright and very offended by visitors.",
+   "it": "Piccola, luminosa e molto offesa dalle visite.",
+   "es": "Pequeña, brillante y muy ofendida con las visitas.",
+   "ja": "小さく輝き、来訪者にひどく腹を立てる。"
+  },
+  "classId": "cleric",
+  "level": 41,
+  "ai": "support",
+  "stats": {
+   "hp": 1228,
+   "mp": 364,
+   "sp": 202,
+   "atk": 45,
+   "mag": 74,
+   "def": 53,
+   "res": 66,
+   "spd": 39,
+   "crit": 6
+  },
+  "skills": [
+   "e_pg_brilho_fada",
+   "e_pg_cancao_fada",
+   "e_veu_cinzas"
+  ],
+  "sprite": {
+   "type": "spirit",
+   "colors": [
+    "#b6fff2",
+    "#ff9bd8",
+    "#ffffff"
+   ],
+   "size": 1
+  },
+  "region": "norte_claro"
+ },
+ "centelha_errante": {
+  "id": "centelha_errante",
+  "boss": false,
+  "pg": true,
+  "weak": [
+   "dark"
+  ],
+  "resist": [
+   "holy",
+   "fire",
+   "ice"
+  ],
+  "drops": [
+   {
+    "item": "centelha_aurora",
+    "chance": 0.35
+   }
+  ],
+  "xp": 1232,
+  "gold": 172,
+  "name": {
+   "pt": "Centelha Errante",
+   "en": "Wandering Spark",
+   "it": "Scintilla Errante",
+   "es": "Chispa Errante",
+   "ja": "さまよう火花"
+  },
+  "desc": {
+   "pt": "Um pedaço de aurora perdido. Foge assim que pode.",
+   "en": "A lost piece of aurora. It flees as soon as it can.",
+   "it": "Un pezzo d'aurora smarrito. Fugge appena può.",
+   "es": "Un trozo de aurora perdido. Huye en cuanto puede.",
+   "ja": "迷子のオーロラの欠片。すぐ逃げる。"
+  },
+  "classId": "assassin",
+  "level": 44,
+  "ai": "random",
+  "stats": {
+   "hp": 708,
+   "mp": 376,
+   "sp": 208,
+   "atk": 88,
+   "mag": 44,
+   "def": 53,
+   "res": 53,
+   "spd": 52,
+   "crit": 6
+  },
+  "skills": [
+   "e_pg_brilho_fada",
+   "e_guincho"
+  ],
+  "sprite": {
+   "type": "spirit",
+   "colors": [
+    "#fff3a0",
+    "#ffb84a",
+    "#ffffff"
+   ],
+   "size": 1
+  },
+  "region": "norte_claro"
+ },
+ "cinza_primeva": {
+  "id": "cinza_primeva",
+  "boss": false,
+  "pg": true,
+  "weak": [
+   "holy"
+  ],
+  "resist": [
+   "dark",
+   "fire"
+  ],
+  "drops": [
+   {
+    "item": "pocao_suprema",
+    "chance": 0.08
+   }
+  ],
+  "xp": 1232,
+  "gold": 172,
+  "name": {
+   "pt": "Cinza Primeva",
+   "en": "Primeval Ash",
+   "it": "Cenere Primeva",
+   "es": "Ceniza Primigenia",
+   "ja": "原初の灰"
+  },
+  "desc": {
+   "pt": "A primeira cinza do mundo. Ainda tem fome.",
+   "en": "The world's first ash. Still hungry.",
+   "it": "La prima cenere del mondo. Ha ancora fame.",
+   "es": "La primera ceniza del mundo. Aún tiene hambre.",
+   "ja": "世界最初の灰。まだ飢えている。"
+  },
+  "classId": "mage",
+  "level": 44,
+  "ai": "caster",
+  "stats": {
+   "hp": 1312,
+   "mp": 376,
+   "sp": 208,
+   "atk": 48,
+   "mag": 79,
+   "def": 57,
+   "res": 70,
+   "spd": 42,
+   "crit": 6
+  },
+  "skills": [
+   "e_pg_cinza_viva",
+   "e_acido",
+   "e_pg_fome"
+  ],
+  "sprite": {
+   "type": "slime",
+   "colors": [
+    "#3a3440",
+    "#b45cff",
+    "#e0d0ff"
+   ],
+   "size": 1
+  },
+  "region": "poco_cinza"
+ },
+ "espectro_faminto": {
+  "id": "espectro_faminto",
+  "boss": false,
+  "pg": true,
+  "weak": [
+   "holy"
+  ],
+  "resist": [
+   "dark",
+   "ice"
+  ],
+  "drops": [
+   {
+    "item": "pocao_suprema",
+    "chance": 0.08
+   }
+  ],
+  "xp": 1260,
+  "gold": 175,
+  "name": {
+   "pt": "Espectro Faminto",
+   "en": "Hungry Wraith",
+   "it": "Spettro Affamato",
+   "es": "Espectro Hambriento",
+   "ja": "飢えた亡霊"
+  },
+  "desc": {
+   "pt": "O que sobra de quem a fome alcançou.",
+   "en": "What remains of those hunger caught.",
+   "it": "Ciò che resta di chi la fame ha raggiunto.",
+   "es": "Lo que queda de quienes el hambre alcanzó.",
+   "ja": "飢えに捕まった者のなれの果て。"
+  },
+  "classId": "mage",
+  "level": 45,
+  "ai": "caster",
+  "stats": {
+   "hp": 1139,
+   "mp": 380,
+   "sp": 210,
+   "atk": 45,
+   "mag": 99,
+   "def": 50,
+   "res": 76,
+   "spd": 43,
+   "crit": 6
+  },
+  "skills": [
+   "e_pg_fome",
+   "e_toque_espectral",
+   "e_lamento_morto"
+  ],
+  "sprite": {
+   "type": "spirit",
+   "colors": [
+    "#2a2433",
+    "#ff6a3d",
+    "#c8c0d8"
+   ],
+   "size": 1
+  },
+  "region": "poco_cinza"
+ },
+ "cavaleiro_primevo": {
+  "id": "cavaleiro_primevo",
+  "boss": false,
+  "pg": true,
+  "weak": [
+   "holy"
+  ],
+  "resist": [
+   "dark"
+  ],
+  "drops": [
+   {
+    "item": "pocao_suprema",
+    "chance": 0.08
+   }
+  ],
+  "xp": 1288,
+  "gold": 178,
+  "name": {
+   "pt": "Cavaleiro Primevo",
+   "en": "Primeval Knight",
+   "it": "Cavaliere Primevo",
+   "es": "Caballero Primigenio",
+   "ja": "原初の騎士"
+  },
+  "desc": {
+   "pt": "Guardou o poço por eras e esqueceu o porquê.",
+   "en": "It guarded the well for ages and forgot why.",
+   "it": "Ha custodito il pozzo per ere e ha dimenticato perché.",
+   "es": "Guardó el pozo durante eras y olvidó por qué.",
+   "ja": "幾時代も井戸を守り、理由を忘れた。"
+  },
+  "classId": "tank",
+  "level": 46,
+  "ai": "tank",
+  "stats": {
+   "hp": 1984,
+   "mp": 384,
+   "sp": 212,
+   "atk": 74,
+   "mag": 46,
+   "def": 101,
+   "res": 74,
+   "spd": 33,
+   "crit": 6
+  },
+  "skills": [
+   "e_pg_lamina_primeva",
+   "e_postura_guarda",
+   "e_pg_golpe_armadura"
+  ],
+  "sprite": {
+   "type": "knight",
+   "colors": [
+    "#4a4458",
+    "#b45cff",
+    "#d8d0e8"
+   ],
+   "size": 1
+  },
+  "region": "poco_cinza"
+ },
+ "serpe_abissal": {
+  "id": "serpe_abissal",
+  "boss": false,
+  "pg": true,
+  "weak": [
+   "thunder"
+  ],
+  "resist": [
+   "dark",
+   "fire"
+  ],
+  "drops": [
+   {
+    "item": "pocao_suprema",
+    "chance": 0.08
+   }
+  ],
+  "xp": 1288,
+  "gold": 178,
+  "name": {
+   "pt": "Serpe Abissal",
+   "en": "Abyssal Wyrm",
+   "it": "Serpe Abissale",
+   "es": "Sierpe Abisal",
+   "ja": "深淵の飛竜"
+  },
+  "desc": {
+   "pt": "Nada na escuridão como se fosse água.",
+   "en": "It swims through darkness like water.",
+   "it": "Nuota nel buio come nell'acqua.",
+   "es": "Nada en la oscuridad como si fuera agua.",
+   "ja": "闇を水のように泳ぐ。"
+  },
+  "classId": "bruiser",
+  "level": 46,
+  "ai": "aggressive",
+  "stats": {
+   "hp": 1642,
+   "mp": 384,
+   "sp": 212,
+   "atk": 97,
+   "mag": 46,
+   "def": 69,
+   "res": 55,
+   "spd": 39,
+   "crit": 6
+  },
+  "skills": [
+   "e_pg_sopro_abissal",
+   "e_mordida",
+   "e_garra_feroz"
+  ],
+  "sprite": {
+   "type": "drake",
+   "colors": [
+    "#1e1a2e",
+    "#ff4a6a",
+    "#b45cff"
+   ],
+   "size": 1.5
+  },
+  "region": "poco_cinza"
+ },
+ "fome_alada": {
+  "id": "fome_alada",
+  "boss": false,
+  "pg": true,
+  "weak": [
+   "holy"
+  ],
+  "resist": [
+   "dark",
+   "wind"
+  ],
+  "drops": [
+   {
+    "item": "pocao_suprema",
+    "chance": 0.08
+   }
+  ],
+  "xp": 1428,
+  "gold": 193,
+  "name": {
+   "pt": "Fome Alada",
+   "en": "Winged Hunger",
+   "it": "Fame Alata",
+   "es": "Hambre Alada",
+   "ja": "翼ある飢え"
+  },
+  "desc": {
+   "pt": "Asas feitas de mordidas.",
+   "en": "Wings made of bites.",
+   "it": "Ali fatte di morsi.",
+   "es": "Alas hechas de mordiscos.",
+   "ja": "噛み跡でできた翼。"
+  },
+  "classId": "assassin",
+  "level": 51,
+  "ai": "aggressive",
+  "stats": {
+   "hp": 1357,
+   "mp": 404,
+   "sp": 222,
+   "atk": 102,
+   "mag": 51,
+   "def": 61,
+   "res": 61,
+   "spd": 61,
+   "crit": 6
+  },
+  "skills": [
+   "e_pg_fome",
+   "e_mordida",
+   "e_guincho"
+  ],
+  "sprite": {
+   "type": "bat",
+   "colors": [
+    "#0f0c18",
+    "#fff36a",
+    "#b45cff"
+   ],
+   "size": 1
+  },
+  "region": "abismo_auroras"
+ },
+ "boca_abissal": {
+  "id": "boca_abissal",
+  "boss": false,
+  "pg": true,
+  "weak": [
+   "fire"
+  ],
+  "resist": [
+   "dark",
+   "ice"
+  ],
+  "drops": [
+   {
+    "item": "pocao_suprema",
+    "chance": 0.08
+   }
+  ],
+  "xp": 1456,
+  "gold": 196,
+  "name": {
+   "pt": "Boca Abissal",
+   "en": "Abyssal Maw",
+   "it": "Fauci Abissali",
+   "es": "Fauces Abisales",
+   "ja": "深淵の口"
+  },
+  "desc": {
+   "pt": "Uma flor que só tem dentes.",
+   "en": "A flower that is only teeth.",
+   "it": "Un fiore fatto solo di denti.",
+   "es": "Una flor que solo tiene dientes.",
+   "ja": "歯しかない花。"
+  },
+  "classId": "tank",
+  "level": 52,
+  "ai": "tank",
+  "stats": {
+   "hp": 2227,
+   "mp": 408,
+   "sp": 224,
+   "atk": 83,
+   "mag": 52,
+   "def": 114,
+   "res": 83,
+   "spd": 37,
+   "crit": 6
+  },
+  "skills": [
+   "e_espinhos",
+   "e_esporos",
+   "e_pg_fome"
+  ],
+  "sprite": {
+   "type": "plant",
+   "colors": [
+    "#2a1430",
+    "#ff4a6a",
+    "#fff36a"
+   ],
+   "size": 1
+  },
+  "region": "abismo_auroras"
+ },
+ "arauto_faminto": {
+  "id": "arauto_faminto",
+  "boss": false,
+  "pg": true,
+  "weak": [
+   "holy"
+  ],
+  "resist": [
+   "dark"
+  ],
+  "drops": [
+   {
+    "item": "pocao_suprema",
+    "chance": 0.08
+   }
+  ],
+  "xp": 1484,
+  "gold": 199,
+  "name": {
+   "pt": "Arauto Faminto",
+   "en": "Hungry Herald",
+   "it": "Araldo Affamato",
+   "es": "Heraldo Hambriento",
+   "ja": "飢えた先触れ"
+  },
+  "desc": {
+   "pt": "Anuncia a fome com sermões de cinza.",
+   "en": "It announces hunger with sermons of ash.",
+   "it": "Annuncia la fame con sermoni di cenere.",
+   "es": "Anuncia el hambre con sermones de ceniza.",
+   "ja": "灰の説教で飢えを告げる。"
+  },
+  "classId": "mage",
+  "level": 53,
+  "ai": "caster",
+  "stats": {
+   "hp": 1329,
+   "mp": 412,
+   "sp": 226,
+   "atk": 53,
+   "mag": 117,
+   "def": 58,
+   "res": 90,
+   "spd": 50,
+   "crit": 6
+  },
+  "skills": [
+   "e_pg_sopro_abissal",
+   "e_caelum_sermao",
+   "e_cura_sombria"
+  ],
+  "sprite": {
+   "type": "mage",
+   "colors": [
+    "#1a1424",
+    "#b45cff",
+    "#fff36a"
+   ],
+   "size": 1
+  },
+  "region": "abismo_auroras"
+ },
+ "sentinela_vazio": {
+  "id": "sentinela_vazio",
+  "boss": false,
+  "pg": true,
+  "weak": [
+   "holy",
+   "thunder"
+  ],
+  "resist": [
+   "dark"
+  ],
+  "drops": [
+   {
+    "item": "pocao_suprema",
+    "chance": 0.08
+   }
+  ],
+  "xp": 1512,
+  "gold": 202,
+  "name": {
+   "pt": "Sentinela do Vazio",
+   "en": "Void Sentinel",
+   "it": "Sentinella del Vuoto",
+   "es": "Centinela del Vacío",
+   "ja": "虚無の番人"
+  },
+  "desc": {
+   "pt": "Vigia a porta da fome. Não dorme, não pisca.",
+   "en": "It guards hunger's door. It neither sleeps nor blinks.",
+   "it": "Sorveglia la porta della fame. Non dorme, non sbatte le palpebre.",
+   "es": "Vigila la puerta del hambre. No duerme, no parpadea.",
+   "ja": "飢えの扉を守る。眠らず、瞬きもしない。"
+  },
+  "classId": "tank",
+  "level": 54,
+  "ai": "tank",
+  "stats": {
+   "hp": 2308,
+   "mp": 416,
+   "sp": 228,
+   "atk": 86,
+   "mag": 54,
+   "def": 119,
+   "res": 86,
+   "spd": 38,
+   "crit": 6
+  },
+  "skills": [
+   "e_pancada_pedra",
+   "e_pg_golpe_armadura",
+   "e_golem_couraca"
+  ],
+  "sprite": {
+   "type": "golem",
+   "colors": [
+    "#14101e",
+    "#fff36a",
+    "#b45cff"
+   ],
+   "size": 1.5
+  },
+  "region": "abismo_auroras"
+ },
+ "armadura_viva": {
+  "id": "armadura_viva",
+  "boss": false,
+  "pg": true,
+  "weak": [
+   "thunder"
+  ],
+  "resist": [
+   "ice"
+  ],
+  "drops": [
+   {
+    "item": "pocao_suprema",
+    "chance": 0.08
+   }
+  ],
+  "xp": 1344,
+  "gold": 184,
+  "name": {
+   "pt": "Armadura Viva",
+   "en": "Living Armor",
+   "it": "Armatura Vivente",
+   "es": "Armadura Viviente",
+   "ja": "生ける鎧"
+  },
+  "desc": {
+   "pt": "Uma armadura de treino que levou o treino a sério demais.",
+   "en": "Training armor that took training far too seriously.",
+   "it": "Un'armatura d'allenamento che ha preso l'allenamento troppo sul serio.",
+   "es": "Una armadura de entrenamiento que se lo tomó demasiado en serio.",
+   "ja": "稽古を真に受けすぎた稽古用の鎧。"
+  },
+  "classId": "tank",
+  "level": 48,
+  "ai": "tank",
+  "stats": {
+   "hp": 2065,
+   "mp": 392,
+   "sp": 216,
+   "atk": 77,
+   "mag": 48,
+   "def": 106,
+   "res": 77,
+   "spd": 34,
+   "crit": 6
+  },
+  "skills": [
+   "e_pg_golpe_armadura",
+   "e_postura_guarda",
+   "e_investida"
+  ],
+  "sprite": {
+   "type": "knight",
+   "colors": [
+    "#8aa0c0",
+    "#8ff0e0",
+    "#e8f4ff"
+   ],
+   "size": 1
+  },
+  "region": "torre_aurora"
+ },
+ "espelho_aurora": {
+  "id": "espelho_aurora",
+  "boss": false,
+  "pg": true,
+  "weak": [
+   "dark"
+  ],
+  "resist": [
+   "holy",
+   "ice"
+  ],
+  "drops": [
+   {
+    "item": "pocao_suprema",
+    "chance": 0.08
+   }
+  ],
+  "xp": 1372,
+  "gold": 187,
+  "name": {
+   "pt": "Espelho da Aurora",
+   "en": "Aurora Mirror",
+   "it": "Specchio dell'Aurora",
+   "es": "Espejo de la Aurora",
+   "ja": "オーロラの鏡"
+  },
+  "desc": {
+   "pt": "Mostra quem você seria sem os amigos.",
+   "en": "It shows who you would be without your friends.",
+   "it": "Mostra chi saresti senza amici.",
+   "es": "Muestra quién serías sin tus amigos.",
+   "ja": "仲間がいなければ君がどうなるかを映す。"
+  },
+  "classId": "mage",
+  "level": 49,
+  "ai": "caster",
+  "stats": {
+   "hp": 1234,
+   "mp": 396,
+   "sp": 218,
+   "atk": 49,
+   "mag": 108,
+   "def": 54,
+   "res": 83,
+   "spd": 47,
+   "crit": 6
+  },
+  "skills": [
+   "e_pg_reflexo",
+   "e_lanca_gelo",
+   "e_veu_cinzas"
+  ],
+  "sprite": {
+   "type": "spirit",
+   "colors": [
+    "#e8f4ff",
+    "#8ff0e0",
+    "#b6fff2"
+   ],
+   "size": 1
+  },
+  "region": "torre_aurora"
+ },
+ "quimera_torre": {
+  "id": "quimera_torre",
+  "boss": false,
+  "pg": true,
+  "weak": [
+   "ice"
+  ],
+  "resist": [
+   "fire"
+  ],
+  "drops": [
+   {
+    "item": "pocao_suprema",
+    "chance": 0.08
+   }
+  ],
+  "xp": 1400,
+  "gold": 190,
+  "name": {
+   "pt": "Quimera da Torre",
+   "en": "Tower Chimera",
+   "it": "Chimera della Torre",
+   "es": "Quimera de la Torre",
+   "ja": "塔のキマイラ"
+  },
+  "desc": {
+   "pt": "Três cabeças, uma só teimosia.",
+   "en": "Three heads, one stubbornness.",
+   "it": "Tre teste, una sola testardaggine.",
+   "es": "Tres cabezas, una sola terquedad.",
+   "ja": "三つの頭に一つの頑固さ。"
+  },
+  "classId": "bruiser",
+  "level": 50,
+  "ai": "aggressive",
+  "stats": {
+   "hp": 1776,
+   "mp": 400,
+   "sp": 220,
+   "atk": 105,
+   "mag": 50,
+   "def": 75,
+   "res": 60,
+   "spd": 43,
+   "crit": 6
+  },
+  "skills": [
+   "e_pg_garras_triplas",
+   "e_sopro_fogo",
+   "e_uivo"
+  ],
+  "sprite": {
+   "type": "beast",
+   "colors": [
+    "#c08a4a",
+    "#ff6a3d",
+    "#fff0c0"
+   ],
+   "size": 1.5
+  },
+  "region": "torre_aurora"
+ },
+ "cervo_dourado": {
+  "id": "cervo_dourado",
+  "boss": false,
+  "pg": true,
+  "weak": [
+   "dark"
+  ],
+  "resist": [
+   "holy",
+   "fire"
+  ],
+  "drops": [
+   {
+    "item": "centelha_aurora",
+    "chance": 0.5
+   },
+   {
+    "item": "elixir",
+    "chance": 0.3
+   }
+  ],
+  "xp": 1400,
+  "gold": 190,
+  "name": {
+   "pt": "Cervo Dourado",
+   "en": "Golden Stag",
+   "it": "Cervo Dorato",
+   "es": "Ciervo Dorado",
+   "ja": "黄金の牡鹿"
+  },
+  "desc": {
+   "pt": "Dizem que quem o vence ganha um desejo. Ele discorda.",
+   "en": "They say whoever beats it earns a wish. It disagrees.",
+   "it": "Si dice che chi lo batte ottenga un desiderio. Lui non è d'accordo.",
+   "es": "Dicen que quien lo vence gana un deseo. Él no está de acuerdo.",
+   "ja": "倒せば願いが叶うという。本人は反対している。"
+  },
+  "classId": "bruiser",
+  "level": 50,
+  "ai": "aggressive",
+  "stats": {
+   "hp": 1776,
+   "mp": 400,
+   "sp": 220,
+   "atk": 105,
+   "mag": 50,
+   "def": 75,
+   "res": 60,
+   "spd": 43,
+   "crit": 6
+  },
+  "skills": [
+   "e_pg_chifrada",
+   "e_investida",
+   "e_pg_brilho_fada"
+  ],
+  "sprite": {
+   "type": "beast",
+   "colors": [
+    "#ffd66b",
+    "#fff7c0",
+    "#b07a2a"
+   ],
+   "size": 1
+  },
+  "region": "jardim_boreal"
+ },
+ "sentinela_primeva": {
+  "id": "sentinela_primeva",
+  "boss": true,
+  "pg": true,
+  "weak": [
+   "holy"
+  ],
+  "resist": [
+   "dark",
+   "ice"
+  ],
+  "drops": [
+   {
+    "item": "centelha_aurora",
+    "chance": 1
+   },
+   {
+    "item": "megalixir",
+    "chance": 0.5
+   }
+  ],
+  "xp": 9400,
+  "gold": 5640,
+  "name": {
+   "pt": "Sentinela Primeva",
+   "en": "Primeval Sentinel",
+   "it": "Sentinella Primeva",
+   "es": "Centinela Primigenio",
+   "ja": "原初の番人"
+  },
+  "desc": {
+   "pt": "A guardiã de pedra que vigia a primeira cinza.",
+   "en": "The stone guardian watching over the first ash.",
+   "it": "La guardiana di pietra che sorveglia la prima cenere.",
+   "es": "La guardiana de piedra que vigila la primera ceniza.",
+   "ja": "最初の灰を見張る石の守護者。"
+  },
+  "classId": "tank",
+  "level": 47,
+  "ai": "tank",
+  "stats": {
+   "hp": 11000,
+   "mp": 3000,
+   "sp": 900,
+   "atk": 132,
+   "mag": 129,
+   "def": 95,
+   "res": 90,
+   "spd": 52,
+   "crit": 10
+  },
+  "skills": [
+   "e_pancada_pedra",
+   "e_pg_golpe_armadura",
+   "e_golem_couraca",
+   "e_pg_raio_sentinela"
+  ],
+  "sprite": {
+   "type": "golem",
+   "colors": [
+    "#4a4458",
+    "#fff36a",
+    "#b45cff"
+   ],
+   "size": 2
+  },
+  "region": "poco_cinza",
+  "phases": [
+   {
+    "hpBelow": 0.6,
+    "say": {
+     "pt": "...LUZ... DEVOLVAM... A LUZ...",
+     "en": "...LIGHT... RETURN... THE LIGHT...",
+     "it": "...LUCE... RESTITUITE... LA LUCE...",
+     "es": "...LUZ... DEVOLVED... LA LUZ...",
+     "ja": "……光ヲ……返セ……"
+    },
+    "addSkills": [
+     "e_pg_cinza_viva"
+    ],
+    "buff": [
+     {
+      "stat": "mag",
+      "pct": 20,
+      "turns": 99
+     }
+    ],
+    "weak": [
+     "thunder"
+    ],
+    "resist": [
+     "holy"
+    ]
+   },
+   {
+    "hpBelow": 0.25,
+    "say": {
+     "pt": "A FOME... NÃO PODE... ACORDAR...",
+     "en": "HUNGER... MUST NOT... WAKE...",
+     "it": "LA FAME... NON DEVE... SVEGLIARSI...",
+     "es": "EL HAMBRE... NO DEBE... DESPERTAR...",
+     "ja": "飢エヲ……目覚メサセテハ……"
+    },
+    "actions": 3,
+    "buff": [
+     {
+      "stat": "def",
+      "pct": -20,
+      "turns": 99
+     }
+    ],
+    "weak": [
+     "holy"
+    ],
+    "resist": [
+     "dark"
+    ]
+   }
+  ],
+  "actions_per_round": 2,
+  "hardHp": 2.2
+ },
+ "eco_lobo_alfa": {
+  "id": "eco_lobo_alfa",
+  "boss": true,
+  "pg": true,
+  "weak": [
+   "holy"
+  ],
+  "resist": [
+   "dark"
+  ],
+  "drops": [
+   {
+    "item": "centelha_aurora",
+    "chance": 1
+   },
+   {
+    "item": "elixir",
+    "chance": 1
+   }
+  ],
+  "xp": 8400,
+  "gold": 5040,
+  "name": {
+   "pt": "Eco do Lobo Alfa",
+   "en": "Echo of the Alpha Wolf",
+   "it": "Eco del Lupo Alfa",
+   "es": "Eco del Lobo Alfa",
+   "ja": "アルファウルフの残響"
+  },
+  "desc": {
+   "pt": "A cinza lembra de tudo o que tocou. Este eco lembra demais.",
+   "en": "Ash remembers everything it touched. This echo remembers too much.",
+   "it": "La cenere ricorda tutto ciò che ha toccato. Questo eco ricorda troppo.",
+   "es": "La ceniza recuerda todo lo que tocó. Este eco recuerda demasiado.",
+   "ja": "灰は触れたものすべてを覚えている。この残響は覚えすぎている。"
+  },
+  "classId": "beast",
+  "level": 42,
+  "ai": "aggressive",
+  "stats": {
+   "hp": 13000,
+   "mp": 3000,
+   "sp": 900,
+   "atk": 129,
+   "mag": 54,
+   "def": 72,
+   "res": 60,
+   "spd": 62,
+   "crit": 10
+  },
+  "skills": [
+   "e_mordida",
+   "e_alfa_dilacerar",
+   "e_alfa_uivo_cinzas",
+   "e_eco_uivo_eterno"
+  ],
+  "sprite": {
+   "type": "wolf",
+   "colors": [
+    "#3a3440",
+    "#8ff0e0",
+    "#d8d0e8"
+   ],
+   "size": 2
+  },
+  "region": "bosque_sussurrante",
+  "phases": [
+   {
+    "hpBelow": 0.6,
+    "say": {
+     "pt": "O uivo volta, mais fundo, como se viesse de debaixo da terra.",
+     "en": "The howl returns, deeper, as if from under the earth.",
+     "it": "L'ululato torna, più profondo, come da sotto terra.",
+     "es": "El aullido vuelve, más hondo, como si viniera de bajo tierra.",
+     "ja": "遠吠えが戻る。地の底から響くように深く。"
+    },
+    "addSkills": [
+     "e_alfa_frenesi",
+     "e_eco_matilha"
+    ],
+    "buff": [
+     {
+      "stat": "atk",
+      "pct": 20,
+      "turns": 99
+     }
+    ],
+    "weak": [
+     "fire"
+    ],
+    "resist": [
+     "holy"
+    ]
+   },
+   {
+    "hpBelow": 0.25,
+    "say": {
+     "pt": "O eco se divide em três sombras que correm juntas.",
+     "en": "The echo splits into three shadows running together.",
+     "it": "L'eco si divide in tre ombre che corrono insieme.",
+     "es": "El eco se divide en tres sombras que corren juntas.",
+     "ja": "残響は三つの影に分かれ、共に駆ける。"
+    },
+    "actions": 3,
+    "weak": [
+     "holy"
+    ],
+    "resist": [
+     "dark"
+    ]
+   }
+  ],
+  "actions_per_round": 2,
+  "hardHp": 2.2
+ },
+ "eco_golem": {
+  "id": "eco_golem",
+  "boss": true,
+  "pg": true,
+  "weak": [
+   "thunder"
+  ],
+  "resist": [
+   "ice",
+   "holy"
+  ],
+  "drops": [
+   {
+    "item": "centelha_aurora",
+    "chance": 1
+   },
+   {
+    "item": "elixir",
+    "chance": 1
+   }
+  ],
+  "xp": 9000,
+  "gold": 5400,
+  "name": {
+   "pt": "Eco do Golem de Cristal",
+   "en": "Echo of the Crystal Golem",
+   "it": "Eco del Golem di Cristallo",
+   "es": "Eco del Gólem de Cristal",
+   "ja": "クリスタルゴーレムの残響"
+  },
+  "desc": {
+   "pt": "A cinza lembra de tudo o que tocou. Este eco lembra demais.",
+   "en": "Ash remembers everything it touched. This echo remembers too much.",
+   "it": "La cenere ricorda tutto ciò che ha toccato. Questo eco ricorda troppo.",
+   "es": "La ceniza recuerda todo lo que tocó. Este eco recuerda demasiado.",
+   "ja": "灰は触れたものすべてを覚えている。この残響は覚えすぎている。"
+  },
+  "classId": "tank",
+  "level": 45,
+  "ai": "tank",
+  "stats": {
+   "hp": 10800,
+   "mp": 3000,
+   "sp": 900,
+   "atk": 121,
+   "mag": 124,
+   "def": 110,
+   "res": 80,
+   "spd": 44,
+   "crit": 10
+  },
+  "skills": [
+   "e_pancada_pedra",
+   "e_golem_prisma",
+   "e_golem_couraca",
+   "e_eco_prisma_final"
+  ],
+  "sprite": {
+   "type": "golem",
+   "colors": [
+    "#3a3440",
+    "#8ff0e0",
+    "#d8d0e8"
+   ],
+   "size": 2
+  },
+  "region": "cavernas_cristal",
+  "phases": [
+   {
+    "hpBelow": 0.6,
+    "say": {
+     "pt": "Os cristais do eco escurecem. A fraqueza mudou de lugar.",
+     "en": "The echo's crystals darken. Its weakness has moved.",
+     "it": "I cristalli dell'eco si scuriscono. La debolezza si è spostata.",
+     "es": "Los cristales del eco se oscurecen. Su debilidad cambió de sitio.",
+     "ja": "残響の結晶が暗くなる。弱点が移った。"
+    },
+    "addSkills": [
+     "e_golem_estilhacos"
+    ],
+    "buff": [
+     {
+      "stat": "mag",
+      "pct": 20,
+      "turns": 99
+     }
+    ],
+    "weak": [
+     "dark"
+    ],
+    "resist": [
+     "thunder"
+    ]
+   },
+   {
+    "hpBelow": 0.25,
+    "say": {
+     "pt": "RESSOAR... RESSOAR... RESSOAR...",
+     "en": "RESONATE... RESONATE... RESONATE...",
+     "it": "RISUONARE... RISUONARE... RISUONARE...",
+     "es": "RESONAR... RESONAR... RESONAR...",
+     "ja": "共鳴……共鳴……共鳴……"
+    },
+    "actions": 3,
+    "buff": [
+     {
+      "stat": "def",
+      "pct": -25,
+      "turns": 99
+     }
+    ],
+    "weak": [
+     "thunder",
+     "dark"
+    ],
+    "resist": []
+   }
+  ],
+  "actions_per_round": 2,
+  "hardHp": 2.2
+ },
+ "eco_varrick": {
+  "id": "eco_varrick",
+  "boss": true,
+  "pg": true,
+  "weak": [
+   "dark"
+  ],
+  "resist": [
+   "fire"
+  ],
+  "drops": [
+   {
+    "item": "centelha_aurora",
+    "chance": 1
+   },
+   {
+    "item": "megalixir",
+    "chance": 0.5
+   }
+  ],
+  "xp": 9600,
+  "gold": 5760,
+  "name": {
+   "pt": "Eco do Capitão Varrick",
+   "en": "Echo of Captain Varrick",
+   "it": "Eco del Capitano Varrick",
+   "es": "Eco del Capitán Varrick",
+   "ja": "ヴァリック隊長の残響"
+  },
+  "desc": {
+   "pt": "A cinza lembra de tudo o que tocou. Este eco lembra demais.",
+   "en": "Ash remembers everything it touched. This echo remembers too much.",
+   "it": "La cenere ricorda tutto ciò che ha toccato. Questo eco ricorda troppo.",
+   "es": "La ceniza recuerda todo lo que tocó. Este eco recuerda demasiado.",
+   "ja": "灰は触れたものすべてを覚えている。この残響は覚えすぎている。"
+  },
+  "classId": "knight",
+  "level": 48,
+  "ai": "aggressive",
+  "stats": {
+   "hp": 20500,
+   "mp": 3000,
+   "sp": 900,
+   "atk": 151,
+   "mag": 67,
+   "def": 90,
+   "res": 70,
+   "spd": 70,
+   "crit": 10
+  },
+  "skills": [
+   "e_varrick_corte_rubro",
+   "e_varrick_ordem",
+   "e_postura_guarda",
+   "e_eco_tormenta_rubra"
+  ],
+  "sprite": {
+   "type": "knight",
+   "colors": [
+    "#3a3440",
+    "#ff4a4a",
+    "#d8d0e8"
+   ],
+   "size": 1.5
+  },
+  "region": "fortaleza_rubra",
+  "phases": [
+   {
+    "hpBelow": 0.6,
+    "say": {
+     "pt": "\"Ordens são ordens.\" A voz do eco se repete, sem dono.",
+     "en": "\"Orders are orders.\" The echo's voice repeats, ownerless.",
+     "it": "\"Gli ordini sono ordini.\" La voce dell'eco si ripete, senza padrone.",
+     "es": "\"Las órdenes son órdenes.\" La voz del eco se repite, sin dueño.",
+     "ja": "「命令は命令だ」。主なき声が繰り返す。"
+    },
+    "addSkills": [
+     "e_varrick_execucao"
+    ],
+    "buff": [
+     {
+      "stat": "spd",
+      "pct": 20,
+      "turns": 99
+     }
+    ],
+    "weak": [
+     "holy"
+    ],
+    "resist": [
+     "dark"
+    ]
+   },
+   {
+    "hpBelow": 0.25,
+    "say": {
+     "pt": "O eco ergue a espada pela última vez, sem saber contra quem.",
+     "en": "The echo raises its sword one last time, not knowing against whom.",
+     "it": "L'eco alza la spada un'ultima volta, senza sapere contro chi.",
+     "es": "El eco alza la espada una última vez, sin saber contra quién.",
+     "ja": "残響は最後に剣を掲げる。誰に向けるかも知らずに。"
+    },
+    "actions": 3,
+    "weak": [
+     "dark",
+     "holy"
+    ],
+    "resist": [
+     "fire"
+    ]
+   }
+  ],
+  "actions_per_round": 2,
+  "hardHp": 2.2
+ },
+ "eco_lyra": {
+  "id": "eco_lyra",
+  "boss": true,
+  "pg": true,
+  "weak": [
+   "holy"
+  ],
+  "resist": [
+   "dark"
+  ],
+  "drops": [
+   {
+    "item": "centelha_aurora",
+    "chance": 1
+   },
+   {
+    "item": "megalixir",
+    "chance": 0.5
+   }
+  ],
+  "xp": 10200,
+  "gold": 6120,
+  "name": {
+   "pt": "Eco da Guardiã Partida",
+   "en": "Echo of the Broken Guardian",
+   "it": "Eco della Guardiana Spezzata",
+   "es": "Eco de la Guardiana Rota",
+   "ja": "砕けた守護者の残響"
+  },
+  "desc": {
+   "pt": "A cinza lembra de tudo o que tocou. Este eco lembra demais.",
+   "en": "Ash remembers everything it touched. This echo remembers too much.",
+   "it": "La cenere ricorda tutto ciò che ha toccato. Questo eco ricorda troppo.",
+   "es": "La ceniza recuerda todo lo que tocó. Este eco recuerda demasiado.",
+   "ja": "灰は触れたものすべてを覚えている。この残響は覚えすぎている。"
+  },
+  "classId": "mage",
+  "level": 51,
+  "ai": "caster",
+  "stats": {
+   "hp": 8000,
+   "mp": 3000,
+   "sp": 900,
+   "atk": 81,
+   "mag": 162,
+   "def": 80,
+   "res": 110,
+   "spd": 66,
+   "crit": 10
+  },
+  "skills": [
+   "e_lyra_luz_partida",
+   "e_lyra_lamento",
+   "e_lyra_lagrimas",
+   "e_eco_cancao_partida"
+  ],
+  "sprite": {
+   "type": "boss",
+   "colors": [
+    "#3a3440",
+    "#8ff0e0",
+    "#d8d0e8"
+   ],
+   "size": 1.5,
+   "weapon": "staff",
+   "look": {
+    "skin": "#c8c0d0",
+    "hair": "#8a8a9a",
+    "hairStyle": "long",
+    "eyes": "#8ff0e0",
+    "outfit": "#3a3440",
+    "outfit2": "#6a6478",
+    "accent": "#8ff0e0",
+    "build": "slim",
+    "extra": []
+   }
+  },
+  "region": "ruinas_celestes",
+  "phases": [
+   {
+    "hpBelow": 0.6,
+    "say": {
+     "pt": "O eco canta com a voz de Lyra, mas a melodia está ao contrário.",
+     "en": "The echo sings with Lyra's voice, but the melody runs backwards.",
+     "it": "L'eco canta con la voce di Lyra, ma la melodia è al contrario.",
+     "es": "El eco canta con la voz de Lyra, pero la melodía va al revés.",
+     "ja": "残響はリラの声で歌う。だが旋律は逆さまだ。"
+    },
+    "addSkills": [
+     "e_lyra_eco_irmao"
+    ],
+    "buff": [
+     {
+      "stat": "mag",
+      "pct": 20,
+      "turns": 99
+     }
+    ],
+    "weak": [
+     "wind"
+    ],
+    "resist": [
+     "holy"
+    ]
+   },
+   {
+    "hpBelow": 0.25,
+    "say": {
+     "pt": "\"Fique escondido...\" o eco sussurra, e o chão treme.",
+     "en": "\"Stay hidden...\" the echo whispers, and the floor shakes.",
+     "it": "\"Resta nascosto...\" sussurra l'eco, e il pavimento trema.",
+     "es": "\"Quédate escondido...\" susurra el eco, y el suelo tiembla.",
+     "ja": "「隠れていて……」残響が囁き、床が震える。"
+    },
+    "actions": 3,
+    "weak": [
+     "holy"
+    ],
+    "resist": [
+     "dark",
+     "wind"
+    ]
+   }
+  ],
+  "actions_per_round": 2,
+  "hardHp": 2.2
+ },
+ "eco_caelum": {
+  "id": "eco_caelum",
+  "boss": true,
+  "pg": true,
+  "weak": [
+   "holy"
+  ],
+  "resist": [
+   "dark",
+   "fire"
+  ],
+  "drops": [
+   {
+    "item": "centelha_aurora",
+    "chance": 1
+   },
+   {
+    "item": "megalixir",
+    "chance": 1
+   }
+  ],
+  "xp": 11000,
+  "gold": 6600,
+  "name": {
+   "pt": "Eco do Arauto",
+   "en": "Echo of the Herald",
+   "it": "Eco dell'Araldo",
+   "es": "Eco del Heraldo",
+   "ja": "先触れの残響"
+  },
+  "desc": {
+   "pt": "A cinza lembra de tudo o que tocou. Este eco lembra demais.",
+   "en": "Ash remembers everything it touched. This echo remembers too much.",
+   "it": "La cenere ricorda tutto ciò che ha toccato. Questo eco ricorda troppo.",
+   "es": "La ceniza recuerda todo lo que tocó. Este eco recuerda demasiado.",
+   "ja": "灰は触れたものすべてを覚えている。この残響は覚えすぎている。"
+  },
+  "classId": "mage",
+  "level": 55,
+  "ai": "caster",
+  "stats": {
+   "hp": 12700,
+   "mp": 3000,
+   "sp": 900,
+   "atk": 94,
+   "mag": 172,
+   "def": 95,
+   "res": 120,
+   "spd": 70,
+   "crit": 10
+  },
+  "skills": [
+   "e_caelum_cinza_sagrada",
+   "e_caelum_lanca_vazio",
+   "e_caelum_veu",
+   "e_eco_aurora_negra"
+  ],
+  "sprite": {
+   "type": "boss",
+   "colors": [
+    "#2a2433",
+    "#8ff0e0",
+    "#d8d0e8"
+   ],
+   "size": 2,
+   "weapon": "staff",
+   "look": {
+    "skin": "#bfb8c8",
+    "hair": "#d8d8e8",
+    "hairStyle": "long",
+    "eyes": "#8ff0e0",
+    "outfit": "#2a2433",
+    "outfit2": "#5a5668",
+    "accent": "#8ff0e0",
+    "build": "medium",
+    "extra": [
+     "beard",
+     "horns"
+    ]
+   }
+  },
+  "region": "santuario_veu",
+  "phases": [
+   {
+    "hpBelow": 0.66,
+    "say": {
+     "pt": "\"Sempre pede um guardião...\" O eco repete as últimas palavras de Caelum.",
+     "en": "\"It always asks for a guardian...\" The echo repeats Caelum's last words.",
+     "it": "\"Chiede sempre un guardiano...\" L'eco ripete le ultime parole di Caelum.",
+     "es": "\"Siempre pide un guardián...\" El eco repite las últimas palabras de Caelum.",
+     "ja": "「いつも守護者を求める……」残響がカエルムの最期の言葉を繰り返す。"
+    },
+    "addSkills": [
+     "e_caelum_noite_cinzenta"
+    ],
+    "buff": [
+     {
+      "stat": "mag",
+      "pct": 20,
+      "turns": 99
+     }
+    ],
+    "weak": [
+     "thunder"
+    ],
+    "resist": [
+     "holy"
+    ]
+   },
+   {
+    "hpBelow": 0.33,
+    "say": {
+     "pt": "A cinza do eco se ergue em espiral, como naquela noite.",
+     "en": "The echo's ash rises in a spiral, like that night.",
+     "it": "La cenere dell'eco si alza a spirale, come quella notte.",
+     "es": "La ceniza del eco se alza en espiral, como aquella noche.",
+     "ja": "あの夜のように、残響の灰が渦を巻いて昇る。"
+    },
+    "actions": 3,
+    "addSkills": [
+     "e_caelum_eclipse"
+    ],
+    "weak": [
+     "holy",
+     "wind"
+    ],
+    "resist": [
+     "dark"
+    ]
+   }
+  ],
+  "actions_per_round": 2,
+  "hardHp": 2.2
+ },
+ "mestre_forja": {
+  "id": "mestre_forja",
+  "boss": true,
+  "pg": true,
+  "weak": [
+   "thunder"
+  ],
+  "resist": [
+   "fire"
+  ],
+  "drops": [
+   {
+    "item": "megalixir",
+    "chance": 0.5
+   }
+  ],
+  "xp": 10000,
+  "gold": 6000,
+  "name": {
+   "pt": "Mestre da Forja",
+   "en": "Forge Master",
+   "it": "Maestro della Forgia",
+   "es": "Maestro de la Forja",
+   "ja": "鍛冶場の主"
+  },
+  "desc": {
+   "pt": "Uma armadura antiga que ensinava guardiãs a lutar com o que tinham à mão.",
+   "en": "An ancient armor that taught guardians to fight with whatever was at hand.",
+   "it": "Un'antica armatura che insegnava alle guardiane a lottare con ciò che avevano.",
+   "es": "Una armadura antigua que enseñaba a las guardianas a luchar con lo que tuvieran a mano.",
+   "ja": "守護者に手元の物で戦う術を教えた古の鎧。"
+  },
+  "classId": "knight",
+  "level": 50,
+  "ai": "tank",
+  "stats": {
+   "hp": 9000,
+   "mp": 3000,
+   "sp": 900,
+   "atk": 145,
+   "mag": 81,
+   "def": 100,
+   "res": 80,
+   "spd": 50,
+   "crit": 10
+  },
+  "skills": [
+   "e_pg_golpe_armadura",
+   "e_postura_guarda",
+   "e_varrick_ordem",
+   "e_pg_martelo_forja"
+  ],
+  "sprite": {
+   "type": "knight",
+   "colors": [
+    "#c08a4a",
+    "#ff6a3d",
+    "#fff0c0"
+   ],
+   "size": 1.5
+  },
+  "region": "torre_aurora",
+  "phases": [
+   {
+    "hpBelow": 0.5,
+    "say": {
+     "pt": "O metal fica rubro. O mestre ergue o martelo mais alto.",
+     "en": "The metal glows red. The master raises the hammer higher.",
+     "it": "Il metallo arrossisce. Il maestro alza il martello più in alto.",
+     "es": "El metal se pone rojo. El maestro alza el martillo más alto.",
+     "ja": "金属が赤熱し、主はさらに大槌を高く掲げる。"
+    },
+    "buff": [
+     {
+      "stat": "atk",
+      "pct": 20,
+      "turns": 99
+     }
+    ],
+    "weak": [
+     "ice"
+    ],
+    "resist": [
+     "thunder"
+    ]
+   }
+  ],
+  "actions_per_round": 2,
+  "hardHp": 1.8
+ },
+ "guardiao_corredor": {
+  "id": "guardiao_corredor",
+  "boss": true,
+  "pg": true,
+  "weak": [
+   "dark"
+  ],
+  "resist": [
+   "holy"
+  ],
+  "drops": [
+   {
+    "item": "megalixir",
+    "chance": 0.5
+   }
+  ],
+  "xp": 10000,
+  "gold": 6000,
+  "name": {
+   "pt": "Guardião do Corredor",
+   "en": "Corridor Warden",
+   "it": "Guardiano del Corridoio",
+   "es": "Guardián del Corredor",
+   "ja": "回廊の守護者"
+  },
+  "desc": {
+   "pt": "Guarda a última porta. Nunca escolheu nenhuma.",
+   "en": "It guards the last door. It never chose any.",
+   "it": "Custodisce l'ultima porta. Non ne ha mai scelta una.",
+   "es": "Guarda la última puerta. Nunca eligió ninguna.",
+   "ja": "最後の扉を守る。自らはどの扉も選ばなかった。"
+  },
+  "classId": "knight",
+  "level": 50,
+  "ai": "aggressive",
+  "stats": {
+   "hp": 14500,
+   "mp": 3000,
+   "sp": 900,
+   "atk": 140,
+   "mag": 129,
+   "def": 92,
+   "res": 92,
+   "spd": 60,
+   "crit": 10
+  },
+  "skills": [
+   "e_pg_lamina_primeva",
+   "e_pg_reflexo",
+   "e_postura_guarda",
+   "e_pg_raio_sentinela"
+  ],
+  "sprite": {
+   "type": "knight",
+   "colors": [
+    "#e8f4ff",
+    "#8ff0e0",
+    "#2f5d6e"
+   ],
+   "size": 1.5
+  },
+  "region": "torre_aurora",
+  "phases": [
+   {
+    "hpBelow": 0.5,
+    "say": {
+     "pt": "As três portas atrás dele se abrem ao mesmo tempo.",
+     "en": "The three doors behind it open at once.",
+     "it": "Le tre porte dietro di lui si aprono insieme.",
+     "es": "Las tres puertas tras él se abren a la vez.",
+     "ja": "背後の三つの扉が同時に開く。"
+    },
+    "actions": 3,
+    "weak": [
+     "thunder"
+    ],
+    "resist": [
+     "dark"
+    ]
+   }
+  ],
+  "actions_per_round": 2,
+  "hardHp": 1.8
+ },
+ "vigia_cume": {
+  "id": "vigia_cume",
+  "boss": true,
+  "pg": true,
+  "weak": [
+   "ice"
+  ],
+  "resist": [
+   "thunder",
+   "wind"
+  ],
+  "drops": [
+   {
+    "item": "megalixir",
+    "chance": 0.5
+   }
+  ],
+  "xp": 10400,
+  "gold": 6240,
+  "name": {
+   "pt": "Vigia do Cume",
+   "en": "Summit Watcher",
+   "it": "Vedetta della Vetta",
+   "es": "Vigía de la Cumbre",
+   "ja": "頂の見張り"
+  },
+  "desc": {
+   "pt": "Espera no último andar. Não sobe, não desce.",
+   "en": "It waits on the last floor. It neither climbs nor descends.",
+   "it": "Aspetta all'ultimo piano. Non sale, non scende.",
+   "es": "Espera en el último piso. Ni sube ni baja.",
+   "ja": "最上階で待つ。上りも下りもしない。"
+  },
+  "classId": "mage",
+  "level": 52,
+  "ai": "caster",
+  "stats": {
+   "hp": 15500,
+   "mp": 3000,
+   "sp": 900,
+   "atk": 135,
+   "mag": 148,
+   "def": 90,
+   "res": 100,
+   "spd": 64,
+   "crit": 10
+  },
+  "skills": [
+   "e_pg_pena_estelar",
+   "e_raio",
+   "e_guincho",
+   "e_eco_prisma_final"
+  ],
+  "sprite": {
+   "type": "drake",
+   "colors": [
+    "#3a4a8a",
+    "#ffe76a",
+    "#e0f0ff"
+   ],
+   "size": 2
+  },
+  "region": "torre_aurora",
+  "phases": [
+   {
+    "hpBelow": 0.5,
+    "say": {
+     "pt": "O vento do cume vira tempestade.",
+     "en": "The summit wind turns into a storm.",
+     "it": "Il vento della vetta diventa tempesta.",
+     "es": "El viento de la cumbre se vuelve tormenta.",
+     "ja": "頂の風が嵐に変わる。"
+    },
+    "actions": 3,
+    "buff": [
+     {
+      "stat": "spd",
+      "pct": 20,
+      "turns": 99
+     }
+    ],
+    "weak": [
+     "fire"
+    ],
+    "resist": [
+     "ice"
+    ]
+   }
+  ],
+  "actions_per_round": 2,
+  "hardHp": 1.8
+ },
+ "campeao_aurora": {
+  "id": "campeao_aurora",
+  "boss": true,
+  "pg": true,
+  "weak": [
+   "dark"
+  ],
+  "resist": [
+   "holy"
+  ],
+  "drops": [
+   {
+    "item": "megalixir",
+    "chance": 1
+   }
+  ],
+  "xp": 11000,
+  "gold": 6600,
+  "name": {
+   "pt": "Campeão da Aurora",
+   "en": "Aurora Champion",
+   "it": "Campione dell'Aurora",
+   "es": "Campeón de la Aurora",
+   "ja": "オーロラの勇者"
+  },
+  "desc": {
+   "pt": "Um desejo que virou adversário. Luta como você luta.",
+   "en": "A wish turned rival. It fights the way you fight.",
+   "it": "Un desiderio diventato rivale. Combatte come te.",
+   "es": "Un deseo convertido en rival. Lucha como tú.",
+   "ja": "願いが好敵手になった。君と同じように戦う。"
+  },
+  "classId": "spellblade",
+  "level": 55,
+  "ai": "aggressive",
+  "stats": {
+   "hp": 16000,
+   "mp": 3000,
+   "sp": 900,
+   "atk": 159,
+   "mag": 159,
+   "def": 100,
+   "res": 100,
+   "spd": 72,
+   "crit": 10
+  },
+  "skills": [
+   "e_pg_lamina_primeva",
+   "e_pg_reflexo",
+   "e_eco_tormenta_rubra",
+   "e_eco_aurora_negra"
+  ],
+  "sprite": {
+   "type": "boss",
+   "colors": [
+    "#fff3a0",
+    "#8ff0e0",
+    "#2f5d6e"
+   ],
+   "size": 2,
+   "weapon": "sword",
+   "look": {
+    "skin": "#f1c9a5",
+    "hair": "#fff3a0",
+    "hairStyle": "spiky",
+    "eyes": "#8ff0e0",
+    "outfit": "#e8f4ff",
+    "outfit2": "#2f5d6e",
+    "accent": "#8ff0e0",
+    "build": "medium",
+    "extra": []
+   }
+  },
+  "region": "jardim_boreal",
+  "phases": [
+   {
+    "hpBelow": 0.5,
+    "say": {
+     "pt": "O campeão sorri com o seu sorriso.",
+     "en": "The champion smiles with your smile.",
+     "it": "Il campione sorride col tuo sorriso.",
+     "es": "El campeón sonríe con tu sonrisa.",
+     "ja": "勇者は君と同じ笑みを浮かべる。"
+    },
+    "actions": 3,
+    "buff": [
+     {
+      "stat": "atk",
+      "pct": 20,
+      "turns": 99
+     },
+     {
+      "stat": "mag",
+      "pct": 20,
+      "turns": 99
+     }
+    ],
+    "weak": [
+     "holy"
+    ],
+    "resist": [
+     "dark"
+    ]
+   }
+  ],
+  "actions_per_round": 2,
+  "hardHp": 2.0
+ },
+ "sombra_devorador": {
+  "id": "sombra_devorador",
+  "boss": true,
+  "weak": [],
+  "resist": [
+   "fire",
+   "ice",
+   "thunder",
+   "dark"
+  ],
+  "drops": [
+   {
+    "item": "estrela_cadente",
+    "chance": 1
+   },
+   {
+    "item": "megalixir",
+    "chance": 0.5
+   }
+  ],
+  "xp": 9000,
+  "gold": 5000,
+  "name": {
+   "pt": "Sombra do Devorador",
+   "en": "Aurora Eater's Shadow",
+   "it": "Ombra del Divoratore",
+   "es": "Sombra del Devorador",
+   "ja": "喰らうものの影"
+  },
+  "desc": {
+   "pt": "Só a sombra da fome. O corpo verdadeiro come auroras muito mais ao norte.",
+   "en": "Only hunger's shadow. The true body eats auroras far to the north.",
+   "it": "Solo l'ombra della fame. Il vero corpo divora aurore molto più a nord.",
+   "es": "Solo la sombra del hambre. El cuerpo verdadero come auroras mucho más al norte.",
+   "ja": "飢えの影にすぎない。本体ははるか北でオーロラを喰らう。"
+  },
+  "classId": "mage",
+  "level": 38,
+  "ai": "caster",
+  "stats": {
+   "hp": 9000,
+   "mp": 2000,
+   "sp": 400,
+   "atk": 70,
+   "mag": 92,
+   "def": 70,
+   "res": 80,
+   "spd": 48,
+   "crit": 10
+  },
+  "skills": [
+   "e_sopro_fogo",
+   "e_raio",
+   "e_lanca_gelo",
+   "e_guincho",
+   "e_drenar"
+  ],
+  "sprite": {
+   "type": "drake",
+   "colors": [
+    "#2a2433",
+    "#8a7aa0",
+    "#b45cff"
+   ],
+   "size": 2
+  },
+  "region": "santuario_veu",
+  "phases": [
+   {
+    "hpBelow": 0.6,
+    "say": {
+     "pt": "...Luz... mais luz... dêem-me a luz de vocês...",
+     "en": "...Light... more light... give me your light...",
+     "it": "...Luce... più luce... datemi la vostra luce...",
+     "es": "...Luz... más luz... dadme vuestra luz...",
+     "ja": "……光……もっと光を……お前たちの光をよこせ……"
+    },
+    "addSkills": [
+     "e_golem_estilhacos",
+     "e_alfa_frenesi"
+    ],
+    "buff": [
+     {
+      "stat": "atk",
+      "pct": 20,
+      "turns": 99
+     }
+    ],
+    "weak": [
+     "holy"
+    ],
+    "resist": [
+     "fire",
+     "ice",
+     "dark"
+    ]
+   },
+   {
+    "hpBelow": 0.25,
+    "say": {
+     "pt": "O CÉU INTEIRO SERÁ MEU!",
+     "en": "THE WHOLE SKY WILL BE MINE!",
+     "it": "L'INTERO CIELO SARÀ MIO!",
+     "es": "¡EL CIELO ENTERO SERÁ MÍO!",
+     "ja": "空の全てを我がものに！"
+    },
+    "addSkills": [
+     "e_caelum_noite_cinzenta"
+    ],
+    "buff": [
+     {
+      "stat": "mag",
+      "pct": 30,
+      "turns": 99
+     }
+    ],
+    "weak": [
+     "wind"
+    ],
+    "resist": [
+     "holy",
+     "thunder"
+    ]
+   }
+  ],
+  "actions_per_round": 2,
+  "hardHp": 1.6,
+  "pg": true
+ },
+ "devorador_auroras": {
+  "id": "devorador_auroras",
+  "boss": true,
+  "weak": [
+   "holy"
+  ],
+  "resist": [
+   "dark",
+   "fire",
+   "ice"
+  ],
+  "drops": [
+   {
+    "item": "reliquia_olho_devorador",
+    "chance": 1
+   },
+   {
+    "item": "megalixir",
+    "chance": 1
+   }
+  ],
+  "xp": 30000,
+  "gold": 30000,
+  "name": {
+   "pt": "Devorador de Auroras",
+   "en": "Aurora Eater",
+   "it": "Divoratore di Aurore",
+   "es": "Devorador de Auroras",
+   "ja": "オーロラを喰らうもの"
+  },
+  "desc": {
+   "pt": "A fome que nasceu quando a primeira aurora se acendeu. Toda a cinza do mundo é o que ele não conseguiu engolir.",
+   "en": "The hunger born when the first aurora was lit. All the world's ash is what it could not swallow.",
+   "it": "La fame nata quando si accese la prima aurora. Tutta la cenere del mondo è ciò che non è riuscito a inghiottire.",
+   "es": "El hambre nacida cuando se encendió la primera aurora. Toda la ceniza del mundo es lo que no logró tragar.",
+   "ja": "最初のオーロラが灯った時に生まれた飢え。世界の灰は、彼が呑み込めなかった残り滓だ。"
+  },
+  "classId": "mage",
+  "level": 55,
+  "ai": "caster",
+  "stats": {
+   "hp": 7800,
+   "mp": 4000,
+   "sp": 900,
+   "atk": 162,
+   "mag": 175,
+   "def": 105,
+   "res": 110,
+   "spd": 74,
+   "crit": 12
+  },
+  "skills": [
+   "e_dev_mordida_estelar",
+   "e_dev_fome_aurora",
+   "e_dev_aurora_podre",
+   "e_dev_eclipse_boreal"
+  ],
+  "sprite": {
+   "type": "drake",
+   "colors": [
+    "#0f0c18",
+    "#fff36a",
+    "#b45cff"
+   ],
+   "size": 2
+  },
+  "region": "abismo_auroras",
+  "phases": [
+   {
+    "hpBelow": 0.66,
+    "say": {
+     "pt": "...Luz... mais luz... vocês brilham tanto...",
+     "en": "...Light... more light... you shine so brightly...",
+     "it": "...Luce... più luce... brillate così tanto...",
+     "es": "...Luz... más luz... brilláis tanto...",
+     "ja": "……光……もっと光を……お前たちはなんと眩しい……"
+    },
+    "addSkills": [
+     "e_dev_engolir",
+     "e_dev_regenerar"
+    ],
+    "buff": [
+     {
+      "stat": "atk",
+      "pct": 20,
+      "turns": 99
+     }
+    ],
+    "weak": [
+     "thunder",
+     "wind"
+    ],
+    "resist": [
+     "holy",
+     "dark"
+    ]
+   },
+   {
+    "hpBelow": 0.33,
+    "say": {
+     "pt": "O CÉU INTEIRO CABE NA MINHA BOCA!",
+     "en": "THE WHOLE SKY FITS IN MY MOUTH!",
+     "it": "IL CIELO INTERO CI STA NELLA MIA BOCCA!",
+     "es": "¡EL CIELO ENTERO CABE EN MI BOCA!",
+     "ja": "空のすべてが我が口に収まる！"
+    },
+    "actions": 3,
+    "buff": [
+     {
+      "stat": "mag",
+      "pct": 25,
+      "turns": 99
+     },
+     {
+      "stat": "def",
+      "pct": -20,
+      "turns": 99
+     }
+    ],
+    "weak": [
+     "holy"
+    ],
+    "resist": [
+     "dark",
+     "thunder"
+    ]
+   }
+  ],
+  "actions_per_round": 2,
+  "hardHp": 2.4,
+  "pg": true
+ }
+}

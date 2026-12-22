@@ -86,6 +86,10 @@ func run(t: SceneTree) -> void:
 	await flow_porto()
 	await flow_golem()
 	await flow_griffin_fasttravel()
+	await flow_costa()
+	await flow_vale()
+	await flow_ermo()
+	await flow_selo_picos()
 	await flow_varrick()
 	await flow_lyra()
 	await flow_finale()
@@ -106,11 +110,22 @@ func _quick_start(from: String) -> void:
 	Game.goto(Game.WORLD_SCENE, {"map": "vila_aurora", "x": 10, "y": 12, "dir": "down"}, 0.1)
 	await until(func() -> bool: return world() != null, 10.0)
 	await wait_idle(20.0)
-	recruit(["brann", "sef", "mira"])
-	var order := ["varrick", "lyra", "finale", "languages", "fps", "speed", "title"]
+	var order := ["costa", "vale", "ermo", "picos", "varrick", "lyra", "finale", "languages", "fps", "speed", "title"]
 	var i := order.find(from)
+	if i <= 3:
+		_setup_middle()
+	else:
+		recruit(["brann", "sef", "mira"])
 	for k in range(maxi(i, 0), order.size()):
 		match order[k]:
+			"costa":
+				await flow_costa()
+			"vale":
+				await flow_vale()
+			"ermo":
+				await flow_ermo()
+			"picos":
+				await flow_selo_picos()
 			"varrick":
 				await flow_varrick()
 			"lyra":
@@ -619,6 +634,15 @@ func talk(npc_id: String, timeout: float = 60.0) -> bool:
 	return false
 
 
+func _setup_middle() -> void:
+	complete_main_until("mq13_costa", 0)
+	for q in ["mq14_vale", "mq15_ermo"]:
+		Quests.start(q)
+	for f in ["brann_guest", "alfa_defeated", "brann_joined", "sef_conheceu", "pingente_recuperado", "mira_guest", "golem_defeated", "mira_joined", "griffin_obtained", "middle_open"]:
+		Game.set_flag(f, true)
+	recruit(["brann", "mira"])
+
+
 func run_until_idle(timeout: float = 120.0) -> bool:
 	await frames(4)
 	return await wait_idle(timeout)
@@ -650,7 +674,7 @@ func level_party(lv: int) -> void:
 
 
 func complete_main_until(qid: String, step_i: int) -> void:
-	var order := ["mq01_cinzas_vila", "mq02_trilha", "mq03_bosque", "mq04_porto", "mq05_cavernas", "mq06_asas", "mq07_picos", "mq08_fortaleza", "mq09_carta", "mq10_ruinas", "mq11_verdade", "mq12_aurora"]
+	var order := ["mq01_cinzas_vila", "mq02_trilha", "mq03_bosque", "mq04_porto", "mq05_cavernas", "mq06_asas", "mq13_costa", "mq14_vale", "mq15_ermo", "mq07_picos", "mq08_fortaleza", "mq09_carta", "mq10_ruinas", "mq11_verdade", "mq12_aurora"]
 	var st: Dictionary = Quests.store()
 	for id in order:
 		var n: int = (Db.quests[id]["steps"] as Array).size()
@@ -672,6 +696,75 @@ func recruit(ids: Array) -> void:
 		if not (Game.state.get("roster", []) as Array).has(id):
 			Party.recruit(id)
 	Game.party_changed.emit()
+
+
+func field_obj(id: String) -> Dictionary:
+	var w := world()
+	if w == null:
+		return {}
+	for o in Story.field_objects(w.def):
+		if str(o.get("id", "")) == id:
+			return o
+	return {}
+
+
+func field_use(id: String) -> bool:
+	await wait_idle(20.0)
+	var w := world()
+	var o := field_obj(id)
+	if o.is_empty():
+		print("PLAYTEST INFO | field object missing ", id)
+		return false
+	var key := Story.field_flag(w.map_id, o)
+	if Game.has_flag(key):
+		return true
+	var c := Vector2i(int(o.get("x", 0)), int(o.get("y", 0)))
+	var r := ""
+	if str(o.get("kind", "")) == "switch":
+		var fr: Array = o.get("from", [])
+		r = await walk_to(Vector2i(int(fr[0]), int(fr[1])), false, true, 60.0)
+	else:
+		r = await walk_to(c, true, true, 60.0)
+		w = world()
+		if w != null and r == "reached":
+			var d: Vector2i = c - w.hero.cell
+			for k in DIRV:
+				if DIRV[k] == d:
+					await face(k)
+	if r != "reached":
+		print("PLAYTEST INFO | field walk ", id, " -> ", r)
+		return false
+	await press("confirm")
+	await until(func() -> bool: return Game.has_flag(key), 10.0)
+	await run_until_idle(30.0)
+	return Game.has_flag(key)
+
+
+func walk_trigger(script_name: String, timeout: float = 90.0) -> String:
+	var w := world()
+	if w == null:
+		return "noworld"
+	for tg in w.def.get("triggers", []):
+		if str(tg.get("script", "")) != script_name or tg.get("block", false):
+			continue
+		var best := Vector2i(-1, -1)
+		var bd := 1 << 30
+		for yy in range(int(tg.get("y", 0)), int(tg.get("y", 0)) + int(tg.get("h", 1))):
+			for xx in range(int(tg.get("x", 0)), int(tg.get("x", 0)) + int(tg.get("w", 1))):
+				var cc := Vector2i(xx, yy)
+				if not w.passable(cc):
+					continue
+				var path := bfs(w, w.hero.cell, cc, false)
+				if path.is_empty() and cc != w.hero.cell:
+					continue
+				if path.size() < bd:
+					bd = path.size()
+					best = cc
+		if best.x >= 0:
+			var r := await walk_to(best, false, true, timeout)
+			await until(func() -> bool: return battle() == null and idle(), 200.0)
+			return r
+	return "notrigger"
 
 
 func q_step(qid: String) -> int:
@@ -1230,9 +1323,8 @@ func flow_bosque() -> void:
 	var party0 := (Game.state.get("party", []) as Array).size()
 	var r := await walk_to(Vector2i(10, 22), false, true, 90.0)
 	await until(func() -> bool: return battle() == null and idle(), 120.0)
-	step("brann event", Game.has_flag("brann_joined"), r)
-	step("ally join: brann in party", (Game.state.get("party", []) as Array).has("brann") and (Game.state.get("party", []) as Array).size() > party0)
-	step("party_join tutorial seen", Tutorial.seen("party_join"))
+	step("brann event (travels as guest)", Game.has_flag("brann_guest") and Party.is_guest("brann"), r)
+	step("guest brann in party, not yet in roster", (Game.state.get("party", []) as Array).has("brann") and (Game.state.get("party", []) as Array).size() > party0 and not (Game.state.get("roster", []) as Array).has("brann"))
 	w = world()
 	step("follower spawned", w.followers.size() >= 1, str(w.followers.size()))
 	var lv_nat := int(Party.member("aren").get("level", 1))
@@ -1249,6 +1341,8 @@ func flow_bosque() -> void:
 		r = await walk_to(Vector2i(13, 3), false, true, 120.0)
 		await until(func() -> bool: return battle() == null and idle(), 180.0)
 	step("lobo_alfa boss defeated", Game.has_flag("alfa_defeated"), r)
+	step("brann chooses to stay (joined, no longer guest)", Game.has_flag("brann_joined") and (Game.state.get("roster", []) as Array).has("brann") and not Party.is_guest("brann"))
+	step("party_join tutorial seen", Tutorial.seen("party_join"))
 	step("mq03 done -> mq04 active", Quests.status("mq03_bosque") == "done" and Quests.status("mq04_porto") == "active")
 
 
@@ -1263,10 +1357,10 @@ func flow_porto() -> void:
 	level_party(9)
 	ok = await talk("sef")
 	await until(func() -> bool: return battle() == null and idle(), 120.0)
-	step("sef joins", Game.has_flag("sef_joined") and (Game.state.get("roster", []) as Array).has("sef"))
+	step("sef duel: pendant recovered, sef leaves", Game.has_flag("pingente_recuperado") and Game.has_flag("sef_conheceu") and not (Game.state.get("roster", []) as Array).has("sef") and not Party.is_guest("sef"))
 	ok = await talk("mira")
 	await run_until_idle(60.0)
-	step("mira joins", Game.has_flag("mira_joined"))
+	step("mira travels as guest", Game.has_flag("mira_guest") and Party.is_guest("mira"))
 	step("mq04 done -> mq05", Quests.status("mq04_porto") == "done" and Quests.status("mq05_cavernas") == "active")
 	r = await walk_to(Vector2i(28, 0), false, true, 90.0)
 	await wait_idle(30.0)
@@ -1296,6 +1390,7 @@ func flow_golem() -> void:
 		r = await walk_to(Vector2i(25, 5), false, true, 60.0)
 		await until(func() -> bool: return battle() == null and idle(), 180.0)
 	step("golem_cristal defeated", Game.has_flag("golem_defeated"), r)
+	step("mira chooses to stay after golem", Game.has_flag("mira_joined") and (Game.state.get("roster", []) as Array).has("mira") and not Party.is_guest("mira"))
 	step("mq05 done (fragment collected) -> mq06", Quests.status("mq05_cavernas") == "done" and Quests.status("mq06_asas") == "active")
 	cheat = false
 
@@ -1307,7 +1402,8 @@ func flow_griffin_fasttravel() -> void:
 	step("ilsa gives griffin", Game.has_flag("griffin_obtained") and Inventory.count("grifo_brisa") >= 1)
 	step("fast travel unlocked", WorldInfo.ft_unlocked())
 	step("fasttravel tutorial seen", Tutorial.seen("fasttravel"))
-	step("mq06 done -> mq07", Quests.status("mq06_asas") == "done" and Quests.status("mq07_picos") == "active")
+	step("mq06 done -> open middle (mq13-15 active, mq07 waits)", Quests.status("mq06_asas") == "done" and Game.has_flag("middle_open") and Quests.status("mq13_costa") == "active" and Quests.status("mq14_vale") == "active" and Quests.status("mq15_ermo") == "active" and Quests.status("mq07_picos") == "")
+	step("open_middle tutorial seen", Tutorial.seen("open_middle"))
 	var w := world()
 	if w.waystone.x < 0:
 		step("porto waystone present", false)
@@ -1340,11 +1436,154 @@ func flow_griffin_fasttravel() -> void:
 	await wait_idle(20.0)
 
 
+func flow_costa() -> void:
+	var t_start := Time.get_ticks_msec()
+	level_party(14)
+	cheat = true
+	var ok := await jump("porto_lumen", 54, 9, "right")
+	var r := await walk_to(Vector2i(56, 9), false, true, 60.0)
+	await wait_idle(30.0)
+	step("porto east exit -> costa_leste", world() != null and world().map_id == "costa_leste", r)
+	await run_until_idle(30.0)
+	step("mq13 reach costa", q_step("mq13_costa") >= 1, str(q_step("mq13_costa")))
+	await wait(0.3)
+	await shot("story_costa_leste")
+	ok = await talk("sef_salina")
+	await run_until_idle(60.0)
+	step("sef travels as guest (costa)", Game.has_flag("sef_guest_costa") and Party.is_guest("sef"))
+	step("field_ability tutorial seen", Tutorial.seen("field_ability"))
+	r = await walk_to(Vector2i(37, 5), false, true, 60.0)
+	await wait_idle(30.0)
+	step("enter gruta_farol", world() != null and world().map_id == "gruta_farol", r)
+	await run_until_idle(30.0)
+	ok = await field_use("tranca1")
+	step("sef picks lock tranca1 (field ability)", ok)
+	r = await walk_trigger("ev_gruta_emboscada")
+	await run_until_idle(60.0)
+	step("ambush: sef captured and leaves party", Game.has_flag("sef_capturada") and not Party.is_guest("sef") and not (Game.state.get("party", []) as Array).has("sef"), r)
+	choice_queue = [1]
+	ok = await talk("sef_jaula")
+	await run_until_idle(60.0)
+	choice_queue = []
+	step("cage lock order puzzle -> sef rescued (guest again)", Game.has_flag("sef_resgatada") and Game.has_flag("jaula_aberta") and Party.is_guest("sef"))
+	await shot("story_gruta_farol")
+	ok = await field_use("tranca2")
+	step("sef picks lock tranca2", ok)
+	choice_queue = [2]
+	r = await walk_trigger("ev_mao_torta")
+	await run_until_idle(90.0)
+	choice_queue = []
+	step("mao_torta boss defeated (chain reversed)", Game.has_flag("mao_torta_derrotado") and Game.has_flag("canhao_travado"), r)
+	step("sef chooses to stay", Game.has_flag("sef_joined") and (Game.state.get("roster", []) as Array).has("sef") and not Party.is_guest("sef"))
+	step("mq13 done (frag_costa)", Game.has_flag("frag_costa") and Quests.status("mq13_costa") == "done")
+	cheat = false
+	print("PLAYTEST INFO | costa flow %.1fs" % ((Time.get_ticks_msec() - t_start) / 1000.0))
+
+
+func flow_vale() -> void:
+	var t_start := Time.get_ticks_msec()
+	level_party(15)
+	cheat = true
+	var ok := await jump("bosque_sussurrante", 1, 9, "left")
+	var r := await walk_to(Vector2i(0, 9), false, true, 60.0)
+	await wait_idle(30.0)
+	step("bosque west exit -> vale_fundo", world() != null and world().map_id == "vale_fundo", r)
+	await run_until_idle(30.0)
+	step("mq14 reach vale", q_step("mq14_vale") >= 1, str(q_step("mq14_vale")))
+	await wait(0.3)
+	await shot("story_vale_fundo")
+	ok = await talk("dalva")
+	await run_until_idle(60.0)
+	step("dalva talk (vale_dalva)", Game.has_flag("vale_dalva"))
+	ok = await field_use("tronco")
+	step("brann pushes log (field ability)", ok)
+	ok = await talk("ruy")
+	await run_until_idle(90.0)
+	step("ruy found (deserters beaten)", Game.has_flag("ruy_encontrado"))
+	r = await walk_to(Vector2i(4, 7), false, true, 60.0)
+	await wait_idle(30.0)
+	step("enter pedreira_funda", world() != null and world().map_id == "pedreira_funda", r)
+	await run_until_idle(30.0)
+	ok = await field_use("rocha1")
+	step("brann pushes rocha1", ok)
+	ok = await field_use("rocha2")
+	step("brann pushes rocha2", ok)
+	await shot("story_pedreira_funda")
+	choice_queue = [1]
+	r = await walk_trigger("ev_colosso")
+	await run_until_idle(90.0)
+	choice_queue = []
+	step("colosso_brasa defeated (floodgate chosen)", Game.has_flag("colosso_derrotado") and Game.has_flag("colosso_molhado"), r)
+	step("mq14 done (frag_vale)", Game.has_flag("frag_vale") and Quests.status("mq14_vale") == "done")
+	cheat = false
+	print("PLAYTEST INFO | vale flow %.1fs" % ((Time.get_ticks_msec() - t_start) / 1000.0))
+
+
+func flow_ermo() -> void:
+	var t_start := Time.get_ticks_msec()
+	level_party(16)
+	cheat = true
+	var ok := await jump("trilha_vagalumes", 12, 26, "down")
+	var r := await walk_to(Vector2i(12, 27), false, true, 60.0)
+	await wait_idle(30.0)
+	step("trilha south exit -> ermo_ambar", world() != null and world().map_id == "ermo_ambar", r)
+	await run_until_idle(30.0)
+	step("mq15 reach ermo", q_step("mq15_ermo") >= 1, str(q_step("mq15_ermo")))
+	await wait(0.3)
+	await shot("story_ermo_ambar")
+	ok = await talk("yara")
+	await run_until_idle(60.0)
+	step("yara caravan talk", Game.has_flag("yara_caravana"))
+	ok = await talk("kael_ermo")
+	await run_until_idle(120.0)
+	step("kael duel won -> kael travels as guest", Game.has_flag("kael_guest_ermo") and Party.is_guest("kael"))
+	r = await walk_to(Vector2i(40, 3), false, true, 60.0)
+	await wait_idle(30.0)
+	step("enter torre_ventos", world() != null and world().map_id == "torre_ventos", r)
+	await run_until_idle(30.0)
+	ok = await field_use("sino1")
+	step("kael rings bell 1 (switch)", ok)
+	ok = await field_use("sino2")
+	step("kael rings bell 2 (switch)", ok)
+	await shot("story_torre_ventos")
+	choice_queue = [2]
+	r = await walk_trigger("ev_harpia")
+	await run_until_idle(120.0)
+	choice_queue = []
+	step("harpia_ambar defeated (crown-bell shot)", Game.has_flag("harpia_derrotada") and Game.has_flag("harpia_sino"), r)
+	step("kael chooses to stay", Game.has_flag("kael_joined") and (Game.state.get("roster", []) as Array).has("kael") and not Party.is_guest("kael"))
+	step("mq15 done (frag_ermo)", Game.has_flag("frag_ermo") and Quests.status("mq15_ermo") == "done")
+	step("three fragments -> mq07 active", Game.has_flag("fragmentos_reunidos") and Quests.status("mq07_picos") == "active")
+	cheat = false
+	print("PLAYTEST INFO | ermo flow %.1fs" % ((Time.get_ticks_msec() - t_start) / 1000.0))
+
+
+func flow_selo_picos() -> void:
+	var ok := await jump("cavernas_cristal", 24, 3, "up")
+	var r := await walk_to(Vector2i(24, 2), false, true, 30.0)
+	hold("move_up", true)
+	await until(func() -> bool: return world() == null or world().runner.running, 3.0)
+	hold("move_up", false)
+	await run_until_idle(60.0)
+	step("north seal opens with three fragments", Game.has_flag("selo_norte_aberto"), r)
+	step("mq07 seal step done", q_step("mq07_picos") >= 1, str(q_step("mq07_picos")))
+	r = await walk_to(Vector2i(24, 0), false, true, 60.0)
+	await wait_idle(30.0)
+	step("cavernas north -> picos_gelidos", world() != null and world().map_id == "picos_gelidos", r)
+	await run_until_idle(30.0)
+	cheat = true
+	r = await walk_trigger("ev_picos_emboscada")
+	await run_until_idle(60.0)
+	cheat = false
+	step("picos ambush with sef and kael (combo_emboscada)", Game.has_flag("combo_emboscada"), r)
+
+
 func flow_varrick() -> void:
 	complete_main_until("mq08_fortaleza", 2)
-	for f in ["kael_joined", "chave_obtida", "tova_freed", "patio_limpo", "griffin_obtained"]:
+	for f in ["kael_joined", "chave_obtida", "tova_freed", "patio_limpo", "griffin_obtained", "fragmentos_reunidos", "selo_norte_aberto"]:
 		Game.set_flag(f, true)
-	recruit(["kael", "tova"])
+	recruit(["sef", "kael"])
+	Party.add_guest("tova")
 	level_party(20)
 	cheat = true
 	battle_plan = ["swap"]
@@ -1354,7 +1593,8 @@ func flow_varrick() -> void:
 	var r := await walk_to(Vector2i(23, 4), false, true, 60.0)
 	await until(func() -> bool: return battle() == null and idle(), 200.0)
 	step("capitao_varrick defeated", Game.has_flag("varrick_defeated"), r)
-	step("swap command used with 6-member party", int(cmd_counts.get("swap", 0)) > sw0, str(cmd_counts))
+	step("swap command used with reserve members", int(cmd_counts.get("swap", 0)) > sw0, str(cmd_counts))
+	step("tova chooses to stay after varrick", Game.has_flag("tova_joined") and (Game.state.get("roster", []) as Array).has("tova") and not Party.is_guest("tova"))
 	battle_plan = []
 	step("carta_lyra collected -> mq09 advanced", q_step("mq09_carta") >= 1, str(q_step("mq09_carta")))
 
@@ -1387,6 +1627,10 @@ func flow_finale() -> void:
 		Game.set_flag("lyra_freed", true)
 		Game.set_flag("caelum_revealed", true)
 		await jump("santuario_veu", 24, 12, "up")
+	if not Game.has_flag("finale_ajuda"):
+		await jump("santuario_veu", 24, 12, "up")
+		await walk_trigger("ev_santuario_entrada")
+		await run_until_idle(60.0)
 	level_party(34)
 	cheat = true
 	await jump("santuario_veu", 24, 8, "up")
@@ -1395,6 +1639,7 @@ func flow_finale() -> void:
 	var r := await walk_to(Vector2i(24, 4), false, false, 60.0, true)
 	print("PLAYTEST INFO | finale walk ", r, " map=", world().map_id if world() else "?", " cell=", world().hero.cell if world() else Vector2i.ZERO)
 	var ending := await until(func() -> bool: return Game.top_overlay() is CinematicPlayer and str(Game.top_overlay().seq_name) == "ending", 400.0)
+	step("helped NPCs return for the finale", Game.has_flag("finale_ajuda"))
 	step("both caelum fights won", battles_won >= b0 + 2, "won=%d" % (battles_won - b0))
 	step("ending cinematic plays", ending)
 	if ending:

@@ -1,0 +1,1225 @@
+{
+ "caranguejo_cinza": {
+  "id": "caranguejo_cinza",
+  "boss": false,
+  "weak": [
+   "thunder"
+  ],
+  "resist": [
+   "ice"
+  ],
+  "drops": [
+   {
+    "item": "pocao",
+    "chance": 0.1
+   }
+  ],
+  "xp": 60,
+  "gold": 52,
+  "name": {
+   "pt": "Caranguejo de Cinza",
+   "en": "Ash Crab",
+   "it": "Granchio di Cenere",
+   "es": "Cangrejo de Ceniza",
+   "ja": "灰蟹"
+  },
+  "desc": {
+   "pt": "A casca ficou cinza e dura como ardósia.",
+   "en": "Its shell turned grey and hard as slate.",
+   "it": "Il guscio è diventato grigio e duro come ardesia.",
+   "es": "Su caparazón se volvió gris y duro como pizarra.",
+   "ja": "殻は灰色に、石板のように硬くなった。"
+  },
+  "classId": "beast",
+  "level": 11,
+  "ai": "tank",
+  "skills": [
+   "e_pinca",
+   "e_endurecer"
+  ],
+  "sprite": {
+   "type": "beast",
+   "colors": [
+    "#8a8a9a",
+    "#e85a3a",
+    "#ffd66b"
+   ],
+   "size": 1
+  },
+  "stats": {
+   "hp": 300,
+   "mp": 50,
+   "sp": 60,
+   "atk": 27,
+   "mag": 10,
+   "def": 27,
+   "res": 15,
+   "spd": 14,
+   "crit": 4
+  },
+  "region": "costa_leste",
+  "area": "costa_leste"
+ },
+ "gaivota_cinza": {
+  "id": "gaivota_cinza",
+  "boss": false,
+  "weak": [
+   "thunder"
+  ],
+  "resist": [],
+  "drops": [
+   {
+    "item": "eter_menor",
+    "chance": 0.1
+   }
+  ],
+  "xp": 56,
+  "gold": 50,
+  "name": {
+   "pt": "Gaivota Cinzenta",
+   "en": "Ash Gull",
+   "it": "Gabbiano Cinereo",
+   "es": "Gaviota Cenicienta",
+   "ja": "灰かもめ"
+  },
+  "desc": {
+   "pt": "Grita como gente. Ninguém gosta.",
+   "en": "Screams like a person. Nobody likes it.",
+   "it": "Urla come una persona. Non piace a nessuno.",
+   "es": "Grita como una persona. A nadie le gusta.",
+   "ja": "人間のように叫ぶ。誰も好まない。"
+  },
+  "classId": "beast",
+  "level": 11,
+  "ai": "aggressive",
+  "skills": [
+   "e_mergulho",
+   "e_guincho"
+  ],
+  "sprite": {
+   "type": "bat",
+   "colors": [
+    "#d8d8e0",
+    "#ffb347",
+    "#4a4a5a"
+   ],
+   "size": 1
+  },
+  "stats": {
+   "hp": 200,
+   "mp": 50,
+   "sp": 60,
+   "atk": 28,
+   "mag": 10,
+   "def": 14,
+   "res": 14,
+   "spd": 25,
+   "crit": 12
+  },
+  "region": "costa_leste",
+  "area": "costa_leste"
+ },
+ "afogado": {
+  "id": "afogado",
+  "boss": false,
+  "weak": [
+   "thunder",
+   "holy"
+  ],
+  "resist": [
+   "ice",
+   "dark"
+  ],
+  "drops": [
+   {
+    "item": "tonico",
+    "chance": 0.12
+   }
+  ],
+  "xp": 66,
+  "gold": 58,
+  "name": {
+   "pt": "Afogado de Salina",
+   "en": "Salina Drowned",
+   "it": "Annegato di Salina",
+   "es": "Ahogado de Salina",
+   "ja": "サリーナの溺者"
+  },
+  "desc": {
+   "pt": "Marinheiros que a cinza não deixou descansar no fundo.",
+   "en": "Sailors the ash would not let rest on the seabed.",
+   "it": "Marinai che la cenere non ha lasciato riposare sul fondo.",
+   "es": "Marineros a los que la ceniza no dejó descansar en el fondo.",
+   "ja": "灰が海底での眠りを許さなかった船乗りたち。"
+  },
+  "classId": "knight",
+  "level": 12,
+  "ai": "aggressive",
+  "skills": [
+   "e_ancora",
+   "e_lamento_morto"
+  ],
+  "sprite": {
+   "type": "skeleton",
+   "colors": [
+    "#b8d0c8",
+    "#2a4a5a",
+    "#5ef2c9"
+   ],
+   "size": 1,
+   "weapon": "axe"
+  },
+  "stats": {
+   "hp": 290,
+   "mp": 50,
+   "sp": 60,
+   "atk": 30,
+   "mag": 14,
+   "def": 19,
+   "res": 16,
+   "spd": 15,
+   "crit": 6
+  },
+  "region": "costa_leste",
+  "area": "costa_leste"
+ },
+ "capanga_mao": {
+  "id": "capanga_mao",
+  "boss": false,
+  "weak": [
+   "thunder"
+  ],
+  "resist": [],
+  "drops": [
+   {
+    "item": "bomba_fogo",
+    "chance": 0.1
+   }
+  ],
+  "xp": 68,
+  "gold": 70,
+  "name": {
+   "pt": "Capanga do Mão-Torta",
+   "en": "Crookhand's Thug",
+   "it": "Scagnozzo di Manostorta",
+   "es": "Matón de Manotuerta",
+   "ja": "マン・トルタの手下"
+  },
+  "desc": {
+   "pt": "Paga em dia, bate em dobro.",
+   "en": "Pays on time, hits twice as hard.",
+   "it": "Paga puntuale, picchia il doppio.",
+   "es": "Paga a tiempo, pega el doble.",
+   "ja": "支払いはきっちり、殴るのは倍。"
+  },
+  "classId": "assassin",
+  "level": 12,
+  "ai": "random",
+  "skills": [
+   "e_gancho",
+   "e_faca_envenenada"
+  ],
+  "sprite": {
+   "type": "bandit",
+   "colors": [
+    "#3a2a4a",
+    "#1a1a2a",
+    "#e05a7a"
+   ],
+   "size": 1,
+   "weapon": "dagger"
+  },
+  "stats": {
+   "hp": 260,
+   "mp": 50,
+   "sp": 60,
+   "atk": 31,
+   "mag": 16,
+   "def": 18,
+   "res": 17,
+   "spd": 21,
+   "crit": 9
+  },
+  "region": "costa_leste",
+  "area": "costa_leste"
+ },
+ "canhao_cinza": {
+  "id": "canhao_cinza",
+  "boss": false,
+  "weak": [
+   "thunder"
+  ],
+  "resist": [
+   "fire"
+  ],
+  "drops": [],
+  "xp": 48,
+  "gold": 40,
+  "name": {
+   "pt": "Canhão de Cinza",
+   "en": "Ash Cannon",
+   "it": "Cannone di Cenere",
+   "es": "Cañón de Ceniza",
+   "ja": "灰の大砲"
+  },
+  "desc": {
+   "pt": "Um canhão antigo do farol, recarregado com cinza viva.",
+   "en": "An old lighthouse cannon, reloaded with living ash.",
+   "it": "Un vecchio cannone del faro, ricaricato con cenere viva.",
+   "es": "Un viejo cañón del faro, recargado con ceniza viva.",
+   "ja": "生きた灰を込め直した古い灯台の大砲。"
+  },
+  "classId": "tank",
+  "level": 13,
+  "ai": "tank",
+  "skills": [
+   "e_canhao_cinza"
+  ],
+  "sprite": {
+   "type": "golem",
+   "colors": [
+    "#4a4a5a",
+    "#ff7a3d",
+    "#c0c0c0"
+   ],
+   "size": 1
+  },
+  "stats": {
+   "hp": 520,
+   "mp": 50,
+   "sp": 60,
+   "atk": 36,
+   "mag": 10,
+   "def": 30,
+   "res": 20,
+   "spd": 8,
+   "crit": 4
+  },
+  "region": "costa_leste",
+  "area": "costa_leste"
+ },
+ "mao_torta": {
+  "id": "mao_torta",
+  "boss": true,
+  "weak": [
+   "thunder"
+  ],
+  "resist": [
+   "dark"
+  ],
+  "drops": [
+   {
+    "item": "luvas_mao_leve",
+    "chance": 1
+   },
+   {
+    "item": "eter",
+    "chance": 0.6
+   }
+  ],
+  "xp": 420,
+  "gold": 900,
+  "name": {
+   "pt": "Mão-Torta",
+   "en": "Crookhand",
+   "it": "Manostorta",
+   "es": "Manotuerta",
+   "ja": "マン・トルタ"
+  },
+  "desc": {
+   "pt": "Rei do contrabando de Porto Lumen. Usa a gruta do farol como cofre e a cinza como sócia.",
+   "en": "Smuggling king of Port Lumen. Uses the lighthouse grotto as a vault and the ash as a partner.",
+   "it": "Re del contrabbando di Porto Lumen. Usa la grotta del faro come cassaforte e la cenere come socia.",
+   "es": "Rey del contrabando de Puerto Lumen. Usa la gruta del faro como caja fuerte y la ceniza como socia.",
+   "ja": "ルーメン港の密輸王。灯台の洞窟を金庫に、灰を相棒にしている。"
+  },
+  "classId": "assassin",
+  "level": 13,
+  "ai": "aggressive",
+  "skills": [
+   "e_gancho",
+   "e_corte_bandido",
+   "e_faca_envenenada",
+   "e_rede_ancoras"
+  ],
+  "sprite": {
+   "type": "bandit",
+   "colors": [
+    "#3a2a4a",
+    "#1a1a2a",
+    "#ffd700"
+   ],
+   "size": 1.5,
+   "weapon": "axe",
+   "look": {
+    "skin": "#c49a74",
+    "hair": "#3a2a2a",
+    "hairStyle": "short",
+    "eyes": "#ffd66b",
+    "outfit": "#3a2a4a",
+    "outfit2": "#1a1a2a",
+    "accent": "#ffd700",
+    "build": "broad",
+    "extra": [
+     "eyepatch",
+     "beard"
+    ]
+   }
+  },
+  "stats": {
+   "hp": 4300,
+   "mp": 80,
+   "sp": 200,
+   "atk": 44,
+   "mag": 22,
+   "def": 30,
+   "res": 24,
+   "spd": 26,
+   "crit": 14
+  },
+  "region": "costa_leste",
+  "actions_per_round": 2,
+  "hardHp": 1.8,
+  "phases": [
+   {
+    "hpBelow": 0.5,
+    "say": {
+     "pt": "Você acha que ela fica? Ela sempre foge, garoto. Eu ensinei isso a ela!",
+     "en": "You think she'll stay? She always runs, boy. I taught her that!",
+     "it": "Credi che resterà? Lei scappa sempre, ragazzo. Gliel'ho insegnato io!",
+     "es": "¿Crees que se quedará? Ella siempre huye, chico. ¡Yo se lo enseñé!",
+     "ja": "あいつが残るとでも？いつも逃げるのさ、坊主。俺が仕込んだんだ！"
+    },
+    "addSkills": [
+     "e_ancora"
+    ],
+    "buff": [
+     {
+      "stat": "atk",
+      "pct": 20,
+      "turns": 99
+     }
+    ],
+    "weak": [
+     "wind"
+    ],
+    "resist": [
+     "thunder"
+    ]
+   }
+  ],
+  "area": "costa_leste"
+ },
+ "brasa_viva": {
+  "id": "brasa_viva",
+  "boss": false,
+  "weak": [
+   "ice"
+  ],
+  "resist": [
+   "fire"
+  ],
+  "drops": [
+   {
+    "item": "eter_menor",
+    "chance": 0.12
+   }
+  ],
+  "xp": 60,
+  "gold": 52,
+  "name": {
+   "pt": "Brasa Viva",
+   "en": "Living Ember",
+   "it": "Brace Viva",
+   "es": "Brasa Viva",
+   "ja": "生きた燠火"
+  },
+  "desc": {
+   "pt": "O que sobrou de um celeiro que ninguém apagou.",
+   "en": "What is left of a barn nobody put out.",
+   "it": "Ciò che resta di un fienile che nessuno spense.",
+   "es": "Lo que quedó de un granero que nadie apagó.",
+   "ja": "誰も消さなかった納屋の燃え残り。"
+  },
+  "classId": "mage",
+  "level": 11,
+  "ai": "caster",
+  "skills": [
+   "e_brasa",
+   "e_fumaca"
+  ],
+  "sprite": {
+   "type": "spirit",
+   "colors": [
+    "#ff7a3d",
+    "#ffd66b",
+    "#4a1a0a"
+   ],
+   "size": 1
+  },
+  "stats": {
+   "hp": 240,
+   "mp": 90,
+   "sp": 30,
+   "atk": 14,
+   "mag": 30,
+   "def": 15,
+   "res": 22,
+   "spd": 20,
+   "crit": 5
+  },
+  "region": "vale_fundo",
+  "area": "vale_fundo"
+ },
+ "lobo_carvao": {
+  "id": "lobo_carvao",
+  "boss": false,
+  "weak": [
+   "ice"
+  ],
+  "resist": [
+   "fire"
+  ],
+  "drops": [
+   {
+    "item": "tonico",
+    "chance": 0.12
+   }
+  ],
+  "xp": 64,
+  "gold": 56,
+  "name": {
+   "pt": "Lobo de Carvão",
+   "en": "Charcoal Wolf",
+   "it": "Lupo di Carbone",
+   "es": "Lobo de Carbón",
+   "ja": "炭の狼"
+  },
+  "desc": {
+   "pt": "O pelo solta faíscas quando ele corre.",
+   "en": "Its fur sheds sparks when it runs.",
+   "it": "Il pelo sprizza scintille quando corre.",
+   "es": "Su pelaje suelta chispas al correr.",
+   "ja": "走ると毛並みから火花が散る。"
+  },
+  "classId": "beast",
+  "level": 12,
+  "ai": "aggressive",
+  "skills": [
+   "e_mordida",
+   "e_garra_feroz",
+   "e_uivo"
+  ],
+  "sprite": {
+   "type": "wolf",
+   "colors": [
+    "#2a2a2a",
+    "#ff7a3d",
+    "#ffd66b"
+   ],
+   "size": 1
+  },
+  "stats": {
+   "hp": 250,
+   "mp": 50,
+   "sp": 60,
+   "atk": 31,
+   "mag": 12,
+   "def": 17,
+   "res": 16,
+   "spd": 25,
+   "crit": 11
+  },
+  "region": "vale_fundo",
+  "area": "vale_fundo"
+ },
+ "toupeira_cinza": {
+  "id": "toupeira_cinza",
+  "boss": false,
+  "weak": [
+   "ice",
+   "wind"
+  ],
+  "resist": [
+   "thunder"
+  ],
+  "drops": [
+   {
+    "item": "pocao",
+    "chance": 0.1
+   }
+  ],
+  "xp": 64,
+  "gold": 58,
+  "name": {
+   "pt": "Toupeira de Cinza",
+   "en": "Ash Mole",
+   "it": "Talpa di Cenere",
+   "es": "Topo de Ceniza",
+   "ja": "灰モグラ"
+  },
+  "desc": {
+   "pt": "Cava túneis que desabam sob os pés.",
+   "en": "Digs tunnels that collapse underfoot.",
+   "it": "Scava gallerie che crollano sotto i piedi.",
+   "es": "Cava túneles que se derrumban bajo los pies.",
+   "ja": "足元で崩れるトンネルを掘る。"
+  },
+  "classId": "beast",
+  "level": 12,
+  "ai": "tank",
+  "skills": [
+   "e_pancada_pedra",
+   "e_investida",
+   "e_endurecer"
+  ],
+  "sprite": {
+   "type": "beast",
+   "colors": [
+    "#5a4a3a",
+    "#c8a878",
+    "#ff7a3d"
+   ],
+   "size": 1
+  },
+  "stats": {
+   "hp": 320,
+   "mp": 50,
+   "sp": 60,
+   "atk": 28,
+   "mag": 10,
+   "def": 26,
+   "res": 16,
+   "spd": 13,
+   "crit": 4
+  },
+  "region": "vale_fundo",
+  "area": "vale_fundo"
+ },
+ "desertor_rubro": {
+  "id": "desertor_rubro",
+  "boss": false,
+  "weak": [
+   "ice"
+  ],
+  "resist": [],
+  "drops": [
+   {
+    "item": "bomba_fogo",
+    "chance": 0.1
+   }
+  ],
+  "xp": 70,
+  "gold": 72,
+  "name": {
+   "pt": "Desertor Rubro",
+   "en": "Crimson Deserter",
+   "it": "Disertore Cremisi",
+   "es": "Desertor Carmesí",
+   "ja": "紅の脱走兵"
+  },
+  "desc": {
+   "pt": "Fugiu da Guarda e virou saqueador. Não é o tipo de deserção que Brann fez.",
+   "en": "Fled the Guard and turned raider. Not the kind of desertion Brann chose.",
+   "it": "Fuggito dalla Guardia e diventato predone. Non il tipo di diserzione di Brann.",
+   "es": "Huyó de la Guardia y se volvió saqueador. No la clase de deserción de Brann.",
+   "ja": "衛兵から逃げて略奪者になった。ブランの離反とは違う。"
+  },
+  "classId": "knight",
+  "level": 13,
+  "ai": "random",
+  "skills": [
+   "e_corte_bandido",
+   "e_postura_guarda",
+   "e_investida"
+  ],
+  "sprite": {
+   "type": "knight",
+   "colors": [
+    "#6a2a2a",
+    "#c0c0c0",
+    "#3a3a3a"
+   ],
+   "size": 1,
+   "weapon": "sword"
+  },
+  "stats": {
+   "hp": 280,
+   "mp": 50,
+   "sp": 60,
+   "atk": 33,
+   "mag": 14,
+   "def": 22,
+   "res": 18,
+   "spd": 19,
+   "crit": 8
+  },
+  "region": "vale_fundo",
+  "area": "vale_fundo"
+ },
+ "colosso_brasa": {
+  "id": "colosso_brasa",
+  "boss": true,
+  "weak": [
+   "ice"
+  ],
+  "resist": [
+   "fire"
+  ],
+  "drops": [
+   {
+    "item": "escudo_vale",
+    "chance": 1
+   },
+   {
+    "item": "eter",
+    "chance": 0.6
+   }
+  ],
+  "xp": 420,
+  "gold": 850,
+  "name": {
+   "pt": "Colosso de Brasa",
+   "en": "Ember Colossus",
+   "it": "Colosso di Brace",
+   "es": "Coloso de Brasa",
+   "ja": "燠の巨像"
+  },
+  "desc": {
+   "pt": "Vigas queimadas da aldeia antiga, costuradas pela cinza num gigante que não para de arder.",
+   "en": "Burned beams of the old village, sewn by the ash into a giant that never stops burning.",
+   "it": "Travi bruciate del vecchio villaggio, cucite dalla cenere in un gigante che arde senza sosta.",
+   "es": "Vigas quemadas de la vieja aldea, cosidas por la ceniza en un gigante que no deja de arder.",
+   "ja": "旧村の焼けた梁を灰が縫い合わせた、燃え続ける巨人。"
+  },
+  "classId": "tank",
+  "level": 14,
+  "ai": "tank",
+  "skills": [
+   "e_punho_brasa",
+   "e_fumaca",
+   "e_pancada_pedra",
+   "e_desabar"
+  ],
+  "sprite": {
+   "type": "golem",
+   "colors": [
+    "#3a2a1a",
+    "#ff7a3d",
+    "#ffd66b"
+   ],
+   "size": 2
+  },
+  "stats": {
+   "hp": 4600,
+   "mp": 100,
+   "sp": 200,
+   "atk": 46,
+   "mag": 30,
+   "def": 32,
+   "res": 24,
+   "spd": 18,
+   "crit": 5
+  },
+  "region": "vale_fundo",
+  "actions_per_round": 2,
+  "hardHp": 3.1,
+  "phases": [
+   {
+    "hpBelow": 0.5,
+    "say": {
+     "pt": "...QUEIMA... A ORDEM ERA QUEIMAR... POR QUE NÃO QUEIMOU?",
+     "en": "...BURN... THE ORDER WAS TO BURN... WHY DID IT NOT BURN?",
+     "it": "...BRUCIA... L'ORDINE ERA BRUCIARE... PERCHÉ NON HA BRUCIATO?",
+     "es": "...QUEMA... LA ORDEN ERA QUEMAR... ¿POR QUÉ NO ARDIÓ?",
+     "ja": "……燃ヤセ……命令ハ燃ヤスコト……ナゼ燃エナカッタ？"
+    },
+    "addSkills": [
+     "e_brasa"
+    ],
+    "buff": [
+     {
+      "stat": "atk",
+      "pct": 20,
+      "turns": 99
+     }
+    ],
+    "weak": [
+     "wind"
+    ],
+    "resist": [
+     "ice"
+    ]
+   }
+  ],
+  "area": "vale_fundo"
+ },
+ "escorpiao_ambar": {
+  "id": "escorpiao_ambar",
+  "boss": false,
+  "weak": [
+   "wind"
+  ],
+  "resist": [
+   "thunder"
+  ],
+  "drops": [
+   {
+    "item": "tonico",
+    "chance": 0.12
+   }
+  ],
+  "xp": 60,
+  "gold": 52,
+  "name": {
+   "pt": "Escorpião de Âmbar",
+   "en": "Amber Scorpion",
+   "it": "Scorpione d'Ambra",
+   "es": "Escorpión de Ámbar",
+   "ja": "琥珀サソリ"
+  },
+  "desc": {
+   "pt": "Guarda insetos antigos dentro da cauda, como troféus.",
+   "en": "Keeps ancient insects inside its tail, like trophies.",
+   "it": "Tiene insetti antichi nella coda, come trofei.",
+   "es": "Guarda insectos antiguos en la cola, como trofeos.",
+   "ja": "尾の中に太古の虫を戦利品のように閉じ込めている。"
+  },
+  "classId": "beast",
+  "level": 11,
+  "ai": "aggressive",
+  "skills": [
+   "e_ferrao",
+   "e_pinca"
+  ],
+  "sprite": {
+   "type": "beast",
+   "colors": [
+    "#d8a040",
+    "#6a3a1a",
+    "#ffd66b"
+   ],
+   "size": 1
+  },
+  "stats": {
+   "hp": 270,
+   "mp": 50,
+   "sp": 60,
+   "atk": 29,
+   "mag": 10,
+   "def": 24,
+   "res": 15,
+   "spd": 18,
+   "crit": 8
+  },
+  "region": "ermo_ambar",
+  "area": "ermo_ambar"
+ },
+ "serpe_areia": {
+  "id": "serpe_areia",
+  "boss": false,
+  "weak": [
+   "wind"
+  ],
+  "resist": [
+   "thunder"
+  ],
+  "drops": [
+   {
+    "item": "eter_menor",
+    "chance": 0.12
+   }
+  ],
+  "xp": 66,
+  "gold": 58,
+  "name": {
+   "pt": "Serpe da Areia",
+   "en": "Sand Wyrm",
+   "it": "Serpe della Sabbia",
+   "es": "Sierpe de Arena",
+   "ja": "砂の飛竜"
+  },
+  "desc": {
+   "pt": "Nada na areia como se fosse água.",
+   "en": "Swims through sand as if it were water.",
+   "it": "Nuota nella sabbia come fosse acqua.",
+   "es": "Nada en la arena como si fuera agua.",
+   "ja": "砂を水のように泳ぐ。"
+  },
+  "classId": "mage",
+  "level": 12,
+  "ai": "caster",
+  "skills": [
+   "e_areia",
+   "e_mordida"
+  ],
+  "sprite": {
+   "type": "drake",
+   "colors": [
+    "#e0c070",
+    "#8a5a2a",
+    "#ff7a3d"
+   ],
+   "size": 1.5
+  },
+  "stats": {
+   "hp": 260,
+   "mp": 100,
+   "sp": 30,
+   "atk": 16,
+   "mag": 31,
+   "def": 18,
+   "res": 24,
+   "spd": 20,
+   "crit": 5
+  },
+  "region": "ermo_ambar",
+  "area": "ermo_ambar"
+ },
+ "saqueador_ambar": {
+  "id": "saqueador_ambar",
+  "boss": false,
+  "weak": [
+   "wind"
+  ],
+  "resist": [],
+  "drops": [
+   {
+    "item": "bomba_fogo",
+    "chance": 0.1
+   }
+  ],
+  "xp": 68,
+  "gold": 70,
+  "name": {
+   "pt": "Saqueador do Ermo",
+   "en": "Waste Raider",
+   "it": "Predone della Landa",
+   "es": "Saqueador del Páramo",
+   "ja": "荒野の略奪者"
+  },
+  "desc": {
+   "pt": "Vive de caravanas perdidas e de quem as procura.",
+   "en": "Lives off lost caravans and those who seek them.",
+   "it": "Vive di carovane perdute e di chi le cerca.",
+   "es": "Vive de caravanas perdidas y de quienes las buscan.",
+   "ja": "迷った隊商と、それを探す者を糧にする。"
+  },
+  "classId": "ranger",
+  "level": 12,
+  "ai": "random",
+  "skills": [
+   "e_corte_bandido",
+   "e_flecha_sombria"
+  ],
+  "sprite": {
+   "type": "bandit",
+   "colors": [
+    "#c87a3a",
+    "#4a2a1a",
+    "#2aa8a8"
+   ],
+   "size": 1,
+   "weapon": "bow"
+  },
+  "stats": {
+   "hp": 250,
+   "mp": 50,
+   "sp": 60,
+   "atk": 32,
+   "mag": 14,
+   "def": 17,
+   "res": 17,
+   "spd": 23,
+   "crit": 10
+  },
+  "region": "ermo_ambar",
+  "area": "ermo_ambar"
+ },
+ "harpia_menor": {
+  "id": "harpia_menor",
+  "boss": false,
+  "weak": [
+   "wind",
+   "thunder"
+  ],
+  "resist": [],
+  "drops": [
+   {
+    "item": "pocao",
+    "chance": 0.1
+   }
+  ],
+  "xp": 60,
+  "gold": 50,
+  "name": {
+   "pt": "Harpia do Ermo",
+   "en": "Waste Harpy",
+   "it": "Arpia della Landa",
+   "es": "Arpía del Páramo",
+   "ja": "荒野のハーピー"
+  },
+  "desc": {
+   "pt": "Filha da rainha da torre. Ataca em bando.",
+   "en": "Daughter of the tower queen. Attacks in flocks.",
+   "it": "Figlia della regina della torre. Attacca in stormi.",
+   "es": "Hija de la reina de la torre. Ataca en bandada.",
+   "ja": "塔の女王の娘。群れで襲う。"
+  },
+  "classId": "beast",
+  "level": 12,
+  "ai": "aggressive",
+  "skills": [
+   "e_mergulho",
+   "e_garra_feroz"
+  ],
+  "sprite": {
+   "type": "bat",
+   "colors": [
+    "#d8a040",
+    "#ffffff",
+    "#6a3a1a"
+   ],
+   "size": 1
+  },
+  "stats": {
+   "hp": 210,
+   "mp": 50,
+   "sp": 60,
+   "atk": 30,
+   "mag": 12,
+   "def": 14,
+   "res": 15,
+   "spd": 26,
+   "crit": 12
+  },
+  "region": "ermo_ambar",
+  "area": "ermo_ambar"
+ },
+ "harpia_ambar": {
+  "id": "harpia_ambar",
+  "boss": true,
+  "weak": [
+   "wind"
+  ],
+  "resist": [
+   "thunder"
+  ],
+  "drops": [
+   {
+    "item": "arco_ambar",
+    "chance": 1
+   },
+   {
+    "item": "eter",
+    "chance": 0.6
+   }
+  ],
+  "xp": 420,
+  "gold": 850,
+  "name": {
+   "pt": "Rainha-Harpia de Âmbar",
+   "en": "Amber Harpy Queen",
+   "it": "Regina Arpia d'Ambra",
+   "es": "Reina Arpía de Ámbar",
+   "ja": "琥珀の女王ハーピー"
+  },
+  "desc": {
+   "pt": "Fez ninho no topo da Torre dos Ventos, em volta do fragmento caído. Não divide nada.",
+   "en": "Nested atop the Tower of Winds around the fallen shard. Shares nothing.",
+   "it": "Ha fatto il nido in cima alla Torre dei Venti attorno al frammento caduto. Non divide nulla.",
+   "es": "Anidó en lo alto de la Torre de los Vientos, alrededor del fragmento caído. No comparte nada.",
+   "ja": "風の塔の頂、落ちた欠片の周りに巣を作った。何ひとつ分け与えない。"
+  },
+  "classId": "beast",
+  "level": 14,
+  "ai": "aggressive",
+  "skills": [
+   "e_garras_rainha",
+   "e_areia",
+   "e_mergulho",
+   "e_tufao"
+  ],
+  "sprite": {
+   "type": "drake",
+   "colors": [
+    "#d8a040",
+    "#ffffff",
+    "#ff7a3d"
+   ],
+   "size": 2
+  },
+  "stats": {
+   "hp": 4200,
+   "mp": 160,
+   "sp": 160,
+   "atk": 44,
+   "mag": 40,
+   "def": 26,
+   "res": 28,
+   "spd": 30,
+   "crit": 10
+  },
+  "region": "ermo_ambar",
+  "actions_per_round": 2,
+  "hardHp": 4.0,
+  "phases": [
+   {
+    "hpBelow": 0.5,
+    "say": {
+     "pt": "KRIIIIAAAA! Meu ninho! Minha luz!",
+     "en": "KREEEAAAH! My nest! My light!",
+     "it": "KRIIIIAAAA! Il mio nido! La mia luce!",
+     "es": "¡KRIIIIAAAA! ¡Mi nido! ¡Mi luz!",
+     "ja": "キィィィアァァ！我が巣！我が光！"
+    },
+    "addSkills": [
+     "e_garras_rainha"
+    ],
+    "buff": [
+     {
+      "stat": "spd",
+      "pct": 20,
+      "turns": 99
+     }
+    ],
+    "weak": [
+     "thunder"
+    ],
+    "resist": [
+     "wind"
+    ]
+   }
+  ],
+  "area": "ermo_ambar"
+ },
+ "kael_rival": {
+  "id": "kael_rival",
+  "boss": true,
+  "weak": [
+   "dark"
+  ],
+  "resist": [
+   "wind"
+  ],
+  "drops": [],
+  "xp": 150,
+  "gold": 200,
+  "name": {
+   "pt": "Kael, o Rival",
+   "en": "Kael the Rival",
+   "it": "Kael il Rivale",
+   "es": "Kael el Rival",
+   "ja": "好敵手カエル"
+  },
+  "desc": {
+   "pt": "Herdeiro fugitivo da Casa Aldren. Quer o fragmento antes de vocês.",
+   "en": "Runaway heir of House Aldren. Wants the shard before you.",
+   "it": "Erede fuggiasco di Casa Aldren. Vuole il frammento prima di voi.",
+   "es": "Heredero fugitivo de la Casa Aldren. Quiere el fragmento antes que vosotros.",
+   "ja": "アルドレン家の家出息子。先に欠片を手に入れたい。"
+  },
+  "classId": "ranger",
+  "level": 12,
+  "ai": "aggressive",
+  "skills": [
+   "e_flecha_sombria",
+   "e_lanca_aldren",
+   "e_chuva_flechas"
+  ],
+  "sprite": {
+   "type": "humanoid",
+   "colors": [
+    "#2e5e3a",
+    "#d8c690",
+    "#f1c40f"
+   ],
+   "size": 1,
+   "weapon": "bow",
+   "look": {
+    "skin": "#f0cfb0",
+    "hair": "#c0392b",
+    "hairStyle": "ponytail",
+    "eyes": "#2ecc71",
+    "outfit": "#2e5e3a",
+    "outfit2": "#d8c690",
+    "accent": "#f1c40f",
+    "build": "slim",
+    "extra": [
+     "earring",
+     "hat"
+    ]
+   }
+  },
+  "stats": {
+   "hp": 1900,
+   "mp": 60,
+   "sp": 160,
+   "atk": 36,
+   "mag": 20,
+   "def": 20,
+   "res": 20,
+   "spd": 30,
+   "crit": 14
+  },
+  "region": "ermo_ambar",
+  "actions_per_round": 2,
+  "hardHp": 1.2,
+  "area": "ermo_ambar"
+ },
+ "cavaleiro_aldren": {
+  "id": "cavaleiro_aldren",
+  "boss": false,
+  "weak": [
+   "dark"
+  ],
+  "resist": [],
+  "drops": [],
+  "xp": 68,
+  "gold": 60,
+  "name": {
+   "pt": "Cavaleiro Aldren",
+   "en": "Aldren Knight",
+   "it": "Cavaliere Aldren",
+   "es": "Caballero Aldren",
+   "ja": "アルドレン騎士"
+  },
+  "desc": {
+   "pt": "Leal à casa, não necessariamente ao filho.",
+   "en": "Loyal to the house, not necessarily to the son.",
+   "it": "Leale alla casata, non per forza al figlio.",
+   "es": "Leal a la casa, no necesariamente al hijo.",
+   "ja": "家には忠実、息子にとは限らない。"
+  },
+  "classId": "knight",
+  "level": 13,
+  "ai": "tank",
+  "skills": [
+   "e_lanca_aldren",
+   "e_postura_guarda"
+  ],
+  "sprite": {
+   "type": "knight",
+   "colors": [
+    "#2e5e3a",
+    "#f1c40f",
+    "#c8c8d0"
+   ],
+   "size": 1,
+   "weapon": "sword"
+  },
+  "stats": {
+   "hp": 300,
+   "mp": 50,
+   "sp": 60,
+   "atk": 33,
+   "mag": 12,
+   "def": 26,
+   "res": 18,
+   "spd": 17,
+   "crit": 6
+  },
+  "region": "ermo_ambar",
+  "area": "ermo_ambar"
+ }
+}

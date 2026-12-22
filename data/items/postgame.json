@@ -1,0 +1,188 @@
+{
+ "centelha_aurora": {
+  "id": "centelha_aurora",
+  "kind": "key",
+  "category": "chave",
+  "tier": "legendary",
+  "price": 0,
+  "sell": 0,
+  "icon": "star",
+  "name": {
+   "pt": "Centelha da Aurora",
+   "en": "Aurora Spark",
+   "it": "Scintilla dell'Aurora",
+   "es": "Chispa de la Aurora",
+   "ja": "オーロラの火花"
+  },
+  "desc": {
+   "pt": "Um pedaço de céu que sobreviveu à fome. Três delas realizam um desejo no Altar da Torre da Aurora.",
+   "en": "A piece of sky that survived the hunger. Three of them grant a wish at the Aurora Tower altar.",
+   "it": "Un pezzo di cielo sopravvissuto alla fame. Tre esaudiscono un desiderio all'altare della Torre dell'Aurora.",
+   "es": "Un trozo de cielo que sobrevivió al hambre. Tres conceden un deseo en el altar de la Torre de la Aurora.",
+   "ja": "飢えを生き延びた空のかけら。三つでオーロラの塔の祭壇に願いが届く。"
+  }
+ },
+ "madeira_boreal": {
+  "id": "madeira_boreal",
+  "kind": "key",
+  "category": "chave",
+  "tier": "rare",
+  "price": 0,
+  "sell": 0,
+  "icon": "bag",
+  "name": {
+   "pt": "Madeira Boreal",
+   "en": "Boreal Timber",
+   "it": "Legno Boreale",
+   "es": "Madera Boreal",
+   "ja": "ボレアル材"
+  },
+  "desc": {
+   "pt": "Tábuas leves e fortes do norte, que nunca viram cinza.",
+   "en": "Light, strong planks from the north that never saw ash.",
+   "it": "Assi leggere e robuste del nord, che non hanno mai visto la cenere.",
+   "es": "Tablas ligeras y fuertes del norte, que nunca vieron ceniza.",
+   "ja": "灰を知らぬ北の軽く丈夫な板。"
+  }
+ },
+ "amostra_cinza": {
+  "id": "amostra_cinza",
+  "kind": "key",
+  "category": "chave",
+  "tier": "rare",
+  "price": 0,
+  "sell": 0,
+  "icon": "gem",
+  "name": {
+   "pt": "Amostra da Primeira Cinza",
+   "en": "First Ash Sample",
+   "it": "Campione della Prima Cenere",
+   "es": "Muestra de la Primera Ceniza",
+   "ja": "最初の灰の標本"
+  },
+  "desc": {
+   "pt": "Um frasco com cinza do fundo do poço. Ainda morna.",
+   "en": "A vial of ash from the bottom of the well. Still warm.",
+   "it": "Una fiala di cenere dal fondo del pozzo. Ancora tiepida.",
+   "es": "Un frasco con ceniza del fondo del pozo. Aún tibia.",
+   "ja": "井戸の底の灰を詰めた小瓶。まだ温かい。"
+  }
+ },
+ "cetro_boreal": {
+  "id": "cetro_boreal",
+  "kind": "weapon",
+  "category": "equipamento",
+  "tier": "legendary",
+  "price": 0,
+  "sell": 3000,
+  "icon": "staff",
+  "req": {
+   "level": 30,
+   "classes": [
+    "mage",
+    "cleric"
+   ]
+  },
+  "stats": {
+   "mag": 52,
+   "mp": 60,
+   "res": 14,
+   "spd": 4
+  },
+  "name": {
+   "pt": "Cetro Boreal",
+   "en": "Boreal Scepter",
+   "it": "Scettro Boreale",
+   "es": "Cetro Boreal",
+   "ja": "ボレアルセプター"
+  },
+  "desc": {
+   "pt": "O cetro que Lyra deveria ter recebido no fim do treino. Oriana guardou por cinco anos.",
+   "en": "The scepter Lyra should have received at the end of her training. Oriana kept it for five years.",
+   "it": "Lo scettro che Lyra avrebbe dovuto ricevere a fine addestramento. Oriana l'ha custodito cinque anni.",
+   "es": "El cetro que Lyra debió recibir al terminar su entrenamiento. Oriana lo guardó cinco años.",
+   "ja": "修行の終わりにリラが受け取るはずだった杖。オリアナが五年守っていた。"
+  }
+ },
+ "reliquia_coroa_boreal": {
+  "id": "reliquia_coroa_boreal",
+  "kind": "relic",
+  "category": "bonus",
+  "tier": "legendary",
+  "price": 0,
+  "sell": 0,
+  "icon": "gem",
+  "relic": {
+   "xp": 0.2,
+   "ap": 0.2
+  },
+  "name": {
+   "pt": "Coroa Boreal",
+   "en": "Boreal Crown",
+   "it": "Corona Boreale",
+   "es": "Corona Boreal",
+   "ja": "ボレアルの冠"
+  },
+  "desc": {
+   "pt": "Relíquia. Uma coroa de gelo que não derrete. Mais XP e AP após as batalhas.",
+   "en": "Relic. A crown of ice that never melts. More XP and AP after battles.",
+   "it": "Reliquia. Una corona di ghiaccio che non si scioglie. Più PE e PA dopo le battaglie.",
+   "es": "Reliquia. Una corona de hielo que no se derrite. Más EXP y PA tras los combates.",
+   "ja": "遺物。溶けない氷の冠。戦闘後のXPとAPが増える。"
+  }
+ },
+ "reliquia_olho_devorador": {
+  "id": "reliquia_olho_devorador",
+  "kind": "relic",
+  "category": "bonus",
+  "tier": "divine",
+  "price": 0,
+  "sell": 0,
+  "icon": "gem",
+  "relic": {
+   "fulgor_start": 40,
+   "regen": 0.03
+  },
+  "name": {
+   "pt": "Olho do Devorador",
+   "en": "Aurora Eater's Eye",
+   "it": "Occhio del Divoratore",
+   "es": "Ojo del Devorador",
+   "ja": "喰らうものの眼"
+  },
+  "desc": {
+   "pt": "Relíquia. O que restou da fome, agora do seu lado. Começa com Fulgor e regenera vida.",
+   "en": "Relic. What remained of the hunger, now on your side. Start with Fulgor and regenerate health.",
+   "it": "Reliquia. Ciò che resta della fame, ora dalla tua parte. Inizia con Fulgore e rigenera vita.",
+   "es": "Reliquia. Lo que quedó del hambre, ahora de tu lado. Empieza con Fulgor y regenera vida.",
+   "ja": "遺物。飢えの残り、今は味方。フルゴルを持って戦闘を始め、体力が回復する。"
+  }
+ },
+ "reliquia_asa_brisa": {
+  "id": "reliquia_asa_brisa",
+  "kind": "relic",
+  "category": "bonus",
+  "tier": "superrare",
+  "price": 0,
+  "sell": 0,
+  "icon": "gem",
+  "relic": {
+   "speed_rounds": 2,
+   "gold": 0.15
+  },
+  "name": {
+   "pt": "Pena da Brisa",
+   "en": "Brisa's Feather",
+   "it": "Piuma di Brisa",
+   "es": "Pluma de Brisa",
+   "ja": "ブリーザの羽根"
+  },
+  "desc": {
+   "pt": "Relíquia. Uma pena da grifo de Ilsa. O grupo age mais rápido no início e acha mais ouro.",
+   "en": "Relic. A feather from Ilsa's griffin. The party acts faster at the start and finds more gold.",
+   "it": "Reliquia. Una piuma della grifone di Ilsa. Il gruppo agisce prima all'inizio e trova più oro.",
+   "es": "Reliquia. Una pluma de la grifo de Ilsa. El grupo actúa antes al inicio y encuentra más oro.",
+   "ja": "遺物。イルサのグリフォンの羽根。序盤の行動が速まり、金が多く手に入る。"
+  }
+ }
+}

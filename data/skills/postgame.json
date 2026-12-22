@@ -1,0 +1,1224 @@
+{
+ "lyra_luz_boreal": {
+  "id": "lyra_luz_boreal",
+  "name": {
+   "pt": "Luz Boreal",
+   "en": "Boreal Light",
+   "it": "Luce Boreale",
+   "es": "Luz Boreal",
+   "ja": "ボレアルライト"
+  },
+  "desc": {
+   "pt": "Um fio de aurora fere um inimigo.",
+   "en": "A thread of aurora strikes one foe.",
+   "it": "Un filo d'aurora colpisce un nemico.",
+   "es": "Un hilo de aurora hiere a un enemigo.",
+   "ja": "オーロラの糸が敵一体を撃つ。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 0
+  },
+  "power": 1.05,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [],
+  "anim": "holy",
+  "element": "holy",
+  "maxLevel": 5,
+  "priority": 0
+ },
+ "lyra_cancao_ninar": {
+  "id": "lyra_cancao_ninar",
+  "name": {
+   "pt": "Canção de Ninar",
+   "en": "Lullaby",
+   "it": "Ninna Nanna",
+   "es": "Canción de Cuna",
+   "ja": "子守歌"
+  },
+  "desc": {
+   "pt": "A canção da infância cura um aliado e o acalma.",
+   "en": "The childhood song heals an ally and soothes them.",
+   "it": "La canzone dell'infanzia cura un alleato e lo calma.",
+   "es": "La canción de la infancia cura a un aliado y lo calma.",
+   "ja": "幼い日の歌が仲間一人を癒やす。"
+  },
+  "type": "heal",
+  "cost": {
+   "mp": 8
+  },
+  "power": 1.4,
+  "target": "ally",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "regen",
+    "stat": "hp",
+    "pct": 4,
+    "turns": 2
+   }
+  ],
+  "anim": "heal",
+  "element": "holy",
+  "maxLevel": 5,
+  "priority": 0
+ },
+ "lyra_lanca_aurora": {
+  "id": "lyra_lanca_aurora",
+  "name": {
+   "pt": "Lança da Aurora",
+   "en": "Aurora Lance",
+   "it": "Lancia dell'Aurora",
+   "es": "Lanza de la Aurora",
+   "ja": "オーロラランス"
+  },
+  "desc": {
+   "pt": "Gelo e luz atravessam um inimigo e o deixam lento.",
+   "en": "Ice and light pierce one foe and slow it.",
+   "it": "Ghiaccio e luce trafiggono un nemico e lo rallentano.",
+   "es": "Hielo y luz atraviesan a un enemigo y lo ralentizan.",
+   "ja": "氷と光が敵を貫き、動きを鈍らせる。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 12
+  },
+  "power": 1.7,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "spd",
+    "pct": 20,
+    "turns": 2,
+    "chance": 60
+   }
+  ],
+  "anim": "ice",
+  "element": "ice",
+  "maxLevel": 5,
+  "priority": 0
+ },
+ "lyra_veu_guardia": {
+  "id": "lyra_veu_guardia",
+  "name": {
+   "pt": "Véu da Guardiã",
+   "en": "Guardian's Veil",
+   "it": "Velo della Guardiana",
+   "es": "Velo de la Guardiana",
+   "ja": "守護者のヴェール"
+  },
+  "desc": {
+   "pt": "Um véu de aurora protege o grupo: +25% de defesa e resistência.",
+   "en": "A veil of aurora shields the party: +25% defence and resistance.",
+   "it": "Un velo d'aurora protegge il gruppo: +25% difesa e resistenza.",
+   "es": "Un velo de aurora protege al grupo: +25% de defensa y resistencia.",
+   "ja": "オーロラの帳が仲間を守る。防御と抵抗+25%。"
+  },
+  "type": "buff",
+  "cost": {
+   "mp": 16
+  },
+  "power": 0,
+  "target": "allAllies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "buff",
+    "stat": "def",
+    "pct": 25,
+    "turns": 3
+   },
+   {
+    "kind": "buff",
+    "stat": "res",
+    "pct": 25,
+    "turns": 3
+   }
+  ],
+  "anim": "shield",
+  "element": "holy",
+  "maxLevel": 5,
+  "priority": 3
+ },
+ "lyra_selo_cinza": {
+  "id": "lyra_selo_cinza",
+  "name": {
+   "pt": "Selo da Cinza",
+   "en": "Ash Seal",
+   "it": "Sigillo di Cenere",
+   "es": "Sello de Ceniza",
+   "ja": "灰の封印"
+  },
+  "desc": {
+   "pt": "Lacra a força de um inimigo: -25% de ataque e magia.",
+   "en": "Seals a foe's strength: -25% attack and magic.",
+   "it": "Sigilla la forza di un nemico: -25% attacco e magia.",
+   "es": "Sella la fuerza de un enemigo: -25% de ataque y magia.",
+   "ja": "敵の力を封じる。攻撃と魔力-25%。"
+  },
+  "type": "debuff",
+  "cost": {
+   "mp": 12
+  },
+  "power": 0,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "atk",
+    "pct": 25,
+    "turns": 3,
+    "chance": 100
+   },
+   {
+    "kind": "debuff",
+    "stat": "mag",
+    "pct": 25,
+    "turns": 3,
+    "chance": 100
+   }
+  ],
+  "anim": "debuff",
+  "element": "holy",
+  "maxLevel": 5,
+  "priority": 0
+ },
+ "lyra_coro_aurora": {
+  "id": "lyra_coro_aurora",
+  "name": {
+   "pt": "Coro da Aurora",
+   "en": "Aurora Chorus",
+   "it": "Coro dell'Aurora",
+   "es": "Coro de la Aurora",
+   "ja": "オーロラの合唱"
+  },
+  "desc": {
+   "pt": "Cura todo o grupo e remove venenos.",
+   "en": "Heals the whole party and removes poison.",
+   "it": "Cura tutto il gruppo e rimuove i veleni.",
+   "es": "Cura a todo el grupo y elimina venenos.",
+   "ja": "仲間全員を癒やし、毒を消す。"
+  },
+  "type": "heal",
+  "cost": {
+   "mp": 22
+  },
+  "power": 1.0,
+  "target": "allAllies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "cleanse"
+   }
+  ],
+  "anim": "heal",
+  "element": "holy",
+  "maxLevel": 5,
+  "priority": 0
+ },
+ "lyra_chuva_estelar": {
+  "id": "lyra_chuva_estelar",
+  "name": {
+   "pt": "Chuva Estelar",
+   "en": "Starfall",
+   "it": "Pioggia Stellare",
+   "es": "Lluvia Estelar",
+   "ja": "スターフォール"
+  },
+  "desc": {
+   "pt": "Estrelas pequenas caem sobre todos os inimigos.",
+   "en": "Small stars rain on every foe.",
+   "it": "Piccole stelle cadono su tutti i nemici.",
+   "es": "Pequeñas estrellas caen sobre todos los enemigos.",
+   "ja": "小さな星が敵全体に降り注ぐ。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 26
+  },
+  "power": 1.35,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [],
+  "anim": "holy",
+  "element": "holy",
+  "maxLevel": 5,
+  "priority": 0
+ },
+ "lyra_despertar": {
+  "id": "lyra_despertar",
+  "name": {
+   "pt": "Despertar da Aurora",
+   "en": "Aurora's Awakening",
+   "it": "Risveglio dell'Aurora",
+   "es": "Despertar de la Aurora",
+   "ja": "オーロラの目覚め"
+  },
+  "desc": {
+   "pt": "A técnica de Lyra: o céu inteiro acorda de uma vez e cai sobre os inimigos.",
+   "en": "Lyra's technique: the whole sky wakes at once and falls upon the foes.",
+   "it": "La tecnica di Lyra: il cielo intero si sveglia e cade sui nemici.",
+   "es": "La técnica de Lyra: el cielo entero despierta y cae sobre los enemigos.",
+   "ja": "リラの奥義。空そのものが目覚め、敵に降り注ぐ。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 40
+  },
+  "power": 3.0,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "res",
+    "pct": 20,
+    "turns": 3,
+    "chance": 70
+   }
+  ],
+  "anim": "holy",
+  "element": "holy",
+  "maxLevel": 5,
+  "priority": 0,
+  "signature": true,
+  "ultimate_of": "lyra"
+ },
+ "e_pg_mordida_boreal": {
+  "id": "e_pg_mordida_boreal",
+  "name": {
+   "pt": "Mordida Boreal",
+   "en": "Boreal Bite",
+   "it": "Morso Boreale",
+   "es": "Mordisco Boreal",
+   "ja": "ボレアルバイト"
+  },
+  "desc": {
+   "pt": "Presas geladas.",
+   "en": "Frozen fangs.",
+   "it": "Zanne gelide.",
+   "es": "Colmillos helados.",
+   "ja": "凍てつく牙。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 4
+  },
+  "power": 1.35,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [],
+  "anim": "slash",
+  "element": "ice",
+  "maxLevel": 5,
+  "priority": 1,
+  "enemy": true
+ },
+ "e_pg_chifrada": {
+  "id": "e_pg_chifrada",
+  "name": {
+   "pt": "Chifrada",
+   "en": "Antler Charge",
+   "it": "Incornata",
+   "es": "Cornada",
+   "ja": "角突き"
+  },
+  "desc": {
+   "pt": "Uma investida pesada de chifres.",
+   "en": "A heavy antler charge.",
+   "it": "Una pesante carica di corna.",
+   "es": "Una pesada embestida de astas.",
+   "ja": "角による重い突進。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 8
+  },
+  "power": 1.8,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [],
+  "anim": "heavy",
+  "element": "none",
+  "maxLevel": 5,
+  "priority": -1,
+  "enemy": true
+ },
+ "e_pg_pena_estelar": {
+  "id": "e_pg_pena_estelar",
+  "name": {
+   "pt": "Pena Estelar",
+   "en": "Star Feather",
+   "it": "Piuma Stellare",
+   "es": "Pluma Estelar",
+   "ja": "星の羽根"
+  },
+  "desc": {
+   "pt": "Penas carregadas de raio.",
+   "en": "Feathers charged with lightning.",
+   "it": "Piume cariche di fulmine.",
+   "es": "Plumas cargadas de rayo.",
+   "ja": "雷を帯びた羽根。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 8
+  },
+  "power": 1.5,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [],
+  "anim": "thunder",
+  "element": "thunder",
+  "maxLevel": 5,
+  "priority": 0,
+  "enemy": true
+ },
+ "e_pg_raiz_musgo": {
+  "id": "e_pg_raiz_musgo",
+  "name": {
+   "pt": "Raiz de Musgo",
+   "en": "Moss Root",
+   "it": "Radice di Muschio",
+   "es": "Raíz de Musgo",
+   "ja": "苔の根"
+  },
+  "desc": {
+   "pt": "Raízes prendem as pernas.",
+   "en": "Roots bind the legs.",
+   "it": "Radici legano le gambe.",
+   "es": "Raíces atan las piernas.",
+   "ja": "根が足を縛る。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 6
+  },
+  "power": 1.3,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "spd",
+    "pct": 20,
+    "turns": 2,
+    "chance": 60
+   }
+  ],
+  "anim": "heavy",
+  "element": "none",
+  "maxLevel": 5,
+  "priority": 0,
+  "enemy": true
+ },
+ "e_pg_brilho_fada": {
+  "id": "e_pg_brilho_fada",
+  "name": {
+   "pt": "Brilho Feérico",
+   "en": "Sprite Glow",
+   "it": "Bagliore Fatato",
+   "es": "Brillo Feérico",
+   "ja": "妖精の輝き"
+  },
+  "desc": {
+   "pt": "Luz que ofusca e queima.",
+   "en": "Light that dazzles and burns.",
+   "it": "Luce che abbaglia e brucia.",
+   "es": "Luz que deslumbra y quema.",
+   "ja": "目を眩ませ焼く光。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 8
+  },
+  "power": 1.45,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [],
+  "anim": "holy",
+  "element": "holy",
+  "maxLevel": 5,
+  "priority": 0,
+  "enemy": true
+ },
+ "e_pg_cancao_fada": {
+  "id": "e_pg_cancao_fada",
+  "name": {
+   "pt": "Canção Feérica",
+   "en": "Sprite Song",
+   "it": "Canto Fatato",
+   "es": "Canción Feérica",
+   "ja": "妖精の歌"
+  },
+  "desc": {
+   "pt": "Cura um aliado com uma melodia.",
+   "en": "Heals an ally with a melody.",
+   "it": "Cura un alleato con una melodia.",
+   "es": "Cura a un aliado con una melodía.",
+   "ja": "旋律で仲間を癒やす。"
+  },
+  "type": "heal",
+  "cost": {
+   "mp": 10
+  },
+  "power": 1.0,
+  "target": "ally",
+  "hits": 1,
+  "effects": [],
+  "anim": "heal",
+  "element": "holy",
+  "maxLevel": 5,
+  "priority": 0,
+  "enemy": true
+ },
+ "e_pg_cinza_viva": {
+  "id": "e_pg_cinza_viva",
+  "name": {
+   "pt": "Cinza Viva",
+   "en": "Living Ash",
+   "it": "Cenere Viva",
+   "es": "Ceniza Viva",
+   "ja": "生ける灰"
+  },
+  "desc": {
+   "pt": "Uma nuvem de cinza com fome.",
+   "en": "A cloud of hungry ash.",
+   "it": "Una nube di cenere affamata.",
+   "es": "Una nube de ceniza hambrienta.",
+   "ja": "飢えた灰の雲。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 12
+  },
+  "power": 1.1,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [],
+  "anim": "dark",
+  "element": "dark",
+  "maxLevel": 5,
+  "priority": 0,
+  "enemy": true
+ },
+ "e_pg_fome": {
+  "id": "e_pg_fome",
+  "name": {
+   "pt": "Fome",
+   "en": "Hunger",
+   "it": "Fame",
+   "es": "Hambre",
+   "ja": "飢え"
+  },
+  "desc": {
+   "pt": "Morde a luz de um alvo e se recupera.",
+   "en": "Bites a target's light and recovers.",
+   "it": "Morde la luce di un bersaglio e si riprende.",
+   "es": "Muerde la luz de un objetivo y se recupera.",
+   "ja": "相手の光を齧って回復する。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 8
+  },
+  "power": 1.4,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "regen",
+    "stat": "hp",
+    "pct": 4,
+    "turns": 2
+   }
+  ],
+  "anim": "dark",
+  "element": "dark",
+  "maxLevel": 5,
+  "priority": 0,
+  "enemy": true
+ },
+ "e_pg_lamina_primeva": {
+  "id": "e_pg_lamina_primeva",
+  "name": {
+   "pt": "Lâmina Primeva",
+   "en": "Primeval Blade",
+   "it": "Lama Primeva",
+   "es": "Hoja Primigenia",
+   "ja": "原初の刃"
+  },
+  "desc": {
+   "pt": "Um corte que já era antigo quando a cinza nasceu.",
+   "en": "A cut that was already old when ash was born.",
+   "it": "Un fendente già antico quando nacque la cenere.",
+   "es": "Un corte que ya era antiguo cuando nació la ceniza.",
+   "ja": "灰が生まれる前から古い斬撃。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 8
+  },
+  "power": 1.7,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [],
+  "anim": "slash",
+  "element": "none",
+  "maxLevel": 5,
+  "priority": 0,
+  "enemy": true
+ },
+ "e_pg_sopro_abissal": {
+  "id": "e_pg_sopro_abissal",
+  "name": {
+   "pt": "Sopro Abissal",
+   "en": "Abyssal Breath",
+   "it": "Soffio Abissale",
+   "es": "Aliento Abisal",
+   "ja": "深淵の息"
+  },
+  "desc": {
+   "pt": "Um hálito escuro sobre todos.",
+   "en": "A dark breath over everyone.",
+   "it": "Un alito oscuro su tutti.",
+   "es": "Un aliento oscuro sobre todos.",
+   "ja": "全員を包む暗い息。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 14
+  },
+  "power": 1.25,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [],
+  "anim": "dark",
+  "element": "dark",
+  "maxLevel": 5,
+  "priority": 0,
+  "enemy": true
+ },
+ "e_pg_golpe_armadura": {
+  "id": "e_pg_golpe_armadura",
+  "name": {
+   "pt": "Golpe Blindado",
+   "en": "Armored Blow",
+   "it": "Colpo Corazzato",
+   "es": "Golpe Blindado",
+   "ja": "装甲の一撃"
+  },
+  "desc": {
+   "pt": "Amassa a defesa do alvo.",
+   "en": "Dents the target's defence.",
+   "it": "Ammacca la difesa del bersaglio.",
+   "es": "Abolla la defensa del objetivo.",
+   "ja": "相手の守りを凹ませる。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 6
+  },
+  "power": 1.6,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "def",
+    "pct": 20,
+    "turns": 3,
+    "chance": 70
+   }
+  ],
+  "anim": "heavy",
+  "element": "none",
+  "maxLevel": 5,
+  "priority": 0,
+  "enemy": true
+ },
+ "e_pg_reflexo": {
+  "id": "e_pg_reflexo",
+  "name": {
+   "pt": "Reflexo Partido",
+   "en": "Shattered Reflection",
+   "it": "Riflesso Spezzato",
+   "es": "Reflejo Roto",
+   "ja": "砕けた反射"
+  },
+  "desc": {
+   "pt": "Devolve a luz em cacos.",
+   "en": "Throws light back in shards.",
+   "it": "Restituisce la luce in frantumi.",
+   "es": "Devuelve la luz en añicos.",
+   "ja": "光を破片にして返す。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 8
+  },
+  "power": 1.55,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [],
+  "anim": "holy",
+  "element": "holy",
+  "maxLevel": 5,
+  "priority": 0,
+  "enemy": true
+ },
+ "e_pg_garras_triplas": {
+  "id": "e_pg_garras_triplas",
+  "name": {
+   "pt": "Garras Triplas",
+   "en": "Triple Claws",
+   "it": "Artigli Tripli",
+   "es": "Garras Triples",
+   "ja": "三連爪"
+  },
+  "desc": {
+   "pt": "Três cabeças, três mordidas.",
+   "en": "Three heads, three bites.",
+   "it": "Tre teste, tre morsi.",
+   "es": "Tres cabezas, tres mordiscos.",
+   "ja": "三つの頭、三つの牙。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 8
+  },
+  "power": 0.65,
+  "target": "enemy",
+  "hits": 3,
+  "effects": [],
+  "anim": "multi",
+  "element": "none",
+  "maxLevel": 5,
+  "priority": 0,
+  "enemy": true
+ },
+ "e_pg_martelo_forja": {
+  "id": "e_pg_martelo_forja",
+  "name": {
+   "pt": "Martelo da Forja",
+   "en": "Forge Hammer",
+   "it": "Martello della Forgia",
+   "es": "Martillo de la Forja",
+   "ja": "鍛冶場の大槌"
+  },
+  "desc": {
+   "pt": "Ele ergue o martelo. Algo enorme vai cair.",
+   "en": "He raises the hammer. Something huge is coming.",
+   "it": "Alza il martello. Qualcosa di enorme sta per cadere.",
+   "es": "Alza el martillo. Algo enorme va a caer.",
+   "ja": "大槌が掲げられる。巨大な一撃が来る。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 16
+  },
+  "power": 1.9,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "stun",
+    "turns": 1,
+    "chance": 25
+   }
+  ],
+  "anim": "heavy",
+  "element": "fire",
+  "maxLevel": 5,
+  "priority": -3,
+  "enemy": true,
+  "charged": true
+ },
+ "e_pg_raio_sentinela": {
+  "id": "e_pg_raio_sentinela",
+  "name": {
+   "pt": "Raio da Sentinela",
+   "en": "Sentinel Beam",
+   "it": "Raggio della Sentinella",
+   "es": "Rayo del Centinela",
+   "ja": "番人の光線"
+  },
+  "desc": {
+   "pt": "Ela acumula luz roubada. Vai disparar.",
+   "en": "It gathers stolen light. It is about to fire.",
+   "it": "Accumula luce rubata. Sta per sparare.",
+   "es": "Acumula luz robada. Va a disparar.",
+   "ja": "盗んだ光を溜めている。放たれる。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 30
+  },
+  "power": 2.0,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [],
+  "anim": "holy",
+  "element": "holy",
+  "maxLevel": 5,
+  "priority": -3,
+  "enemy": true,
+  "charged": true
+ },
+ "e_eco_uivo_eterno": {
+  "id": "e_eco_uivo_eterno",
+  "name": {
+   "pt": "Uivo Eterno",
+   "en": "Endless Howl",
+   "it": "Ululato Eterno",
+   "es": "Aullido Eterno",
+   "ja": "終わらぬ遠吠え"
+  },
+  "desc": {
+   "pt": "Um uivo que atravessa anos.",
+   "en": "A howl that crosses years.",
+   "it": "Un ululato che attraversa gli anni.",
+   "es": "Un aullido que cruza años.",
+   "ja": "年月を越える遠吠え。"
+  },
+  "type": "debuff",
+  "cost": {
+   "sp": 10
+  },
+  "power": 0,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "def",
+    "pct": 20,
+    "turns": 3,
+    "chance": 100
+   },
+   {
+    "kind": "debuff",
+    "stat": "atk",
+    "pct": 15,
+    "turns": 3,
+    "chance": 100
+   }
+  ],
+  "anim": "dark",
+  "element": "dark",
+  "maxLevel": 5,
+  "priority": 0,
+  "enemy": true
+ },
+ "e_eco_matilha": {
+  "id": "e_eco_matilha",
+  "name": {
+   "pt": "Matilha de Cinza",
+   "en": "Ash Pack",
+   "it": "Branco di Cenere",
+   "es": "Jauría de Ceniza",
+   "ja": "灰の群れ"
+  },
+  "desc": {
+   "pt": "Lobos de cinza saltam sobre todos.",
+   "en": "Ash wolves leap on everyone.",
+   "it": "Lupi di cenere saltano su tutti.",
+   "es": "Lobos de ceniza saltan sobre todos.",
+   "ja": "灰の狼が全員に飛びかかる。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 12
+  },
+  "power": 1.2,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [],
+  "anim": "multi",
+  "element": "dark",
+  "maxLevel": 5,
+  "priority": 0,
+  "enemy": true
+ },
+ "e_eco_prisma_final": {
+  "id": "e_eco_prisma_final",
+  "name": {
+   "pt": "Prisma Final",
+   "en": "Final Prism",
+   "it": "Prisma Finale",
+   "es": "Prisma Final",
+   "ja": "終の光柱"
+  },
+  "desc": {
+   "pt": "O cristal inteiro brilha. Um clarão está vindo.",
+   "en": "The whole crystal glows. A flash is coming.",
+   "it": "L'intero cristallo brilla. Arriva un lampo.",
+   "es": "Todo el cristal brilla. Viene un destello.",
+   "ja": "結晶全体が輝く。閃光が来る。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 30
+  },
+  "power": 2.2,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "res",
+    "pct": 20,
+    "turns": 3,
+    "chance": 100
+   }
+  ],
+  "anim": "holy",
+  "element": "holy",
+  "maxLevel": 5,
+  "priority": -3,
+  "enemy": true,
+  "charged": true
+ },
+ "e_eco_tormenta_rubra": {
+  "id": "e_eco_tormenta_rubra",
+  "name": {
+   "pt": "Tormenta Rubra",
+   "en": "Crimson Storm",
+   "it": "Tempesta Cremisi",
+   "es": "Tormenta Carmesí",
+   "ja": "紅の嵐"
+  },
+  "desc": {
+   "pt": "Quatro golpes de espada sem fôlego.",
+   "en": "Four sword strikes without a breath.",
+   "it": "Quattro colpi di spada senza respiro.",
+   "es": "Cuatro tajos sin respiro.",
+   "ja": "息もつかせぬ四連斬。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 12
+  },
+  "power": 0.7,
+  "target": "enemy",
+  "hits": 4,
+  "effects": [
+   {
+    "kind": "dot",
+    "pct": 5,
+    "turns": 3,
+    "chance": 50
+   }
+  ],
+  "anim": "multi",
+  "element": "none",
+  "maxLevel": 5,
+  "priority": 0,
+  "enemy": true
+ },
+ "e_eco_cancao_partida": {
+  "id": "e_eco_cancao_partida",
+  "name": {
+   "pt": "Canção Partida",
+   "en": "Broken Song",
+   "it": "Canto Spezzato",
+   "es": "Canción Rota",
+   "ja": "壊れた歌"
+  },
+  "desc": {
+   "pt": "A canção de ninar, ao contrário.",
+   "en": "The lullaby, sung backwards.",
+   "it": "La ninna nanna, al contrario.",
+   "es": "La canción de cuna, al revés.",
+   "ja": "逆さまに歌われる子守歌。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 16
+  },
+  "power": 1.3,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "stun",
+    "turns": 1,
+    "chance": 20
+   }
+  ],
+  "anim": "dark",
+  "element": "dark",
+  "maxLevel": 5,
+  "priority": 0,
+  "enemy": true
+ },
+ "e_eco_aurora_negra": {
+  "id": "e_eco_aurora_negra",
+  "name": {
+   "pt": "Aurora Negra",
+   "en": "Black Aurora",
+   "it": "Aurora Nera",
+   "es": "Aurora Negra",
+   "ja": "黒きオーロラ"
+  },
+  "desc": {
+   "pt": "O céu escurece em faixas. Algo terrível está carregando.",
+   "en": "The sky darkens in bands. Something terrible is charging.",
+   "it": "Il cielo si oscura a strisce. Qualcosa di terribile si carica.",
+   "es": "El cielo se oscurece en franjas. Algo terrible se carga.",
+   "ja": "空が帯状に暗くなる。恐ろしい力が溜まっている。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 40
+  },
+  "power": 2.4,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "spd",
+    "pct": 20,
+    "turns": 3,
+    "chance": 100
+   }
+  ],
+  "anim": "dark",
+  "element": "dark",
+  "maxLevel": 5,
+  "priority": -3,
+  "enemy": true,
+  "charged": true
+ },
+ "e_dev_mordida_estelar": {
+  "id": "e_dev_mordida_estelar",
+  "name": {
+   "pt": "Mordida Estelar",
+   "en": "Starbite",
+   "it": "Morso Stellare",
+   "es": "Mordisco Estelar",
+   "ja": "星喰らい"
+  },
+  "desc": {
+   "pt": "Três mordidas que arrancam luz.",
+   "en": "Three bites that tear out light.",
+   "it": "Tre morsi che strappano luce.",
+   "es": "Tres mordiscos que arrancan luz.",
+   "ja": "光を食いちぎる三連噛み。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 10
+  },
+  "power": 0.8,
+  "target": "enemy",
+  "hits": 3,
+  "effects": [],
+  "anim": "multi",
+  "element": "dark",
+  "maxLevel": 5,
+  "priority": 0,
+  "enemy": true
+ },
+ "e_dev_fome_aurora": {
+  "id": "e_dev_fome_aurora",
+  "name": {
+   "pt": "Fome de Aurora",
+   "en": "Aurora Hunger",
+   "it": "Fame d'Aurora",
+   "es": "Hambre de Aurora",
+   "ja": "オーロラへの飢え"
+  },
+  "desc": {
+   "pt": "Suga a luz de todos ao redor.",
+   "en": "Drinks the light of everyone around.",
+   "it": "Beve la luce di tutti intorno.",
+   "es": "Sorbe la luz de todos alrededor.",
+   "ja": "周りの全員から光を吸う。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 18
+  },
+  "power": 1.25,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "mag",
+    "pct": 15,
+    "turns": 3,
+    "chance": 100
+   }
+  ],
+  "anim": "dark",
+  "element": "dark",
+  "maxLevel": 5,
+  "priority": 0,
+  "enemy": true
+ },
+ "e_dev_eclipse_boreal": {
+  "id": "e_dev_eclipse_boreal",
+  "name": {
+   "pt": "Eclipse Boreal",
+   "en": "Boreal Eclipse",
+   "it": "Eclissi Boreale",
+   "es": "Eclipse Boreal",
+   "ja": "ボレアル蝕"
+  },
+  "desc": {
+   "pt": "A boca se abre para o céu. Toda a aurora está sendo puxada para dentro.",
+   "en": "The maw opens to the sky. Every aurora is being pulled inside.",
+   "it": "Le fauci si aprono al cielo. Ogni aurora viene risucchiata.",
+   "es": "Las fauces se abren al cielo. Toda aurora está siendo tragada.",
+   "ja": "口が空へ開く。あらゆるオーロラが吸い込まれていく。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 40
+  },
+  "power": 2.5,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "def",
+    "pct": 20,
+    "turns": 3,
+    "chance": 100
+   }
+  ],
+  "anim": "dark",
+  "element": "dark",
+  "maxLevel": 5,
+  "priority": -3,
+  "enemy": true,
+  "charged": true
+ },
+ "e_dev_engolir": {
+  "id": "e_dev_engolir",
+  "name": {
+   "pt": "Engolir",
+   "en": "Swallow Whole",
+   "it": "Inghiottire",
+   "es": "Engullir",
+   "ja": "丸呑み"
+  },
+  "desc": {
+   "pt": "Ele mira um só herói e abre a boca inteira.",
+   "en": "It fixes on a single hero and opens its whole mouth.",
+   "it": "Fissa un solo eroe e spalanca la bocca.",
+   "es": "Fija a un solo héroe y abre toda la boca.",
+   "ja": "一人の英雄を見据え、口を大きく開く。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 20
+  },
+  "power": 3.0,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "stun",
+    "turns": 1,
+    "chance": 40
+   }
+  ],
+  "anim": "heavy",
+  "element": "dark",
+  "maxLevel": 5,
+  "priority": -3,
+  "enemy": true,
+  "charged": true
+ },
+ "e_dev_aurora_podre": {
+  "id": "e_dev_aurora_podre",
+  "name": {
+   "pt": "Aurora Podre",
+   "en": "Rotten Aurora",
+   "it": "Aurora Marcia",
+   "es": "Aurora Podrida",
+   "ja": "腐ったオーロラ"
+  },
+  "desc": {
+   "pt": "Luz estragada enfraquece todos.",
+   "en": "Spoiled light weakens everyone.",
+   "it": "Luce guasta indebolisce tutti.",
+   "es": "Luz echada a perder debilita a todos.",
+   "ja": "腐った光が全員を弱らせる。"
+  },
+  "type": "debuff",
+  "cost": {
+   "mp": 16
+  },
+  "power": 0,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "def",
+    "pct": 20,
+    "turns": 3,
+    "chance": 100
+   },
+   {
+    "kind": "debuff",
+    "stat": "res",
+    "pct": 20,
+    "turns": 3,
+    "chance": 100
+   }
+  ],
+  "anim": "debuff",
+  "element": "dark",
+  "maxLevel": 5,
+  "priority": 0,
+  "enemy": true
+ },
+ "e_dev_regenerar": {
+  "id": "e_dev_regenerar",
+  "name": {
+   "pt": "Digestão",
+   "en": "Digestion",
+   "it": "Digestione",
+   "es": "Digestión",
+   "ja": "消化"
+  },
+  "desc": {
+   "pt": "Ele digere a luz roubada e se refaz.",
+   "en": "It digests stolen light and mends itself.",
+   "it": "Digerisce la luce rubata e si ricompone.",
+   "es": "Digiere la luz robada y se rehace.",
+   "ja": "盗んだ光を消化し、体を繕う。"
+  },
+  "type": "heal",
+  "cost": {
+   "mp": 20
+  },
+  "power": 1.2,
+  "target": "self",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "regen",
+    "stat": "hp",
+    "pct": 3,
+    "turns": 2
+   }
+  ],
+  "anim": "heal",
+  "element": "dark",
+  "maxLevel": 5,
+  "priority": 0,
+  "enemy": true
+ }
+}

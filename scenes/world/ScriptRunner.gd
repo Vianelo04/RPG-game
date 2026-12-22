@@ -318,6 +318,37 @@ func _exec(cmd: Dictionary, before_choice: bool) -> void:
 		if Tutorial.trigger("party_join"):
 			await Tutorial.wait_closed()
 		return
+	if cmd.has("guest"):
+		var gid := str(cmd["guest"])
+		Party.add_guest(gid)
+		Sfx.play("buff")
+		Toast.push(I18n.t("guest_joined", {"name": Db.char_name(gid)}), Db.char_color(gid), "party")
+		if _w():
+			_w().rebuild_followers(true)
+		if Tutorial.trigger("party_guest"):
+			await Tutorial.wait_closed()
+		return
+	if cmd.has("unguest"):
+		var uid := str(cmd["unguest"])
+		if Party.remove_guest(uid):
+			Toast.push(I18n.t("guest_left", {"name": Db.char_name(uid)}), UiKit.TEXT_DIM, "party")
+			if _w():
+				_w().rebuild_followers(false)
+		return
+	if cmd.has("bondFinish"):
+		var bd: Dictionary = Db.bonds.get(str(cmd["bondFinish"]), {})
+		if not bd.is_empty():
+			Story.finish_bond(bd)
+			Sfx.play("buff")
+			Toast.push(I18n.t("bond_up", {"name": Db.char_name(str(bd.get("member", "")))}), Db.char_color(str(bd.get("member", ""))), "heart")
+			_refresh_world()
+		return
+	if cmd.has("storyLocks"):
+		Story.lock_story_flags()
+		return
+	if cmd.has("bondTalk"):
+		await _bond_talk()
+		return
 	if cmd.has("leave"):
 		var id := str(cmd["leave"])
 		Party.leave(id)
@@ -463,11 +494,36 @@ func _exec(cmd: Dictionary, before_choice: bool) -> void:
 		await Towns.run(cmd, self)
 		_refresh_world()
 		return
+	if cmd.has("postgame"):
+		await Postgame.run(cmd, self)
+		_refresh_world()
+		return
 	if cmd.has("name_entry"):
 		if ResourceLoader.exists(NAME_ENTRY_SCENE):
 			var node := Game.push_overlay(NAME_ENTRY_SCENE, {"from_script": true, "overlay": true})
 			await _wait_node(node)
 		return
+
+
+func _bond_talk() -> void:
+	var list := Story.available_bonds()
+	var d := _ensure_dialog()
+	if list.is_empty():
+		await d.narrate(I18n.t("bond_none_ready"))
+		return
+	var labels := []
+	for b in list:
+		labels.append("%s: %s" % [Db.char_name(str(b.get("member", ""))), I18n.tr_obj(b.get("title", ""))])
+	labels.append(I18n.t("bond_later"))
+	await d.narrate(I18n.t("bond_prompt"))
+	var idx: int = await d.choose(labels)
+	if idx < 0 or idx >= list.size():
+		return
+	var b: Dictionary = list[idx]
+	if Tutorial.trigger("bond_talk"):
+		await Tutorial.wait_closed()
+	_push([{"bondFinish": str(b.get("id", ""))}])
+	_push(b.get("script", []))
 
 
 func _refresh_world() -> void:

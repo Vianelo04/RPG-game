@@ -51,7 +51,8 @@ func _passive(p: Variant) -> Dictionary:
 func bond(id: String) -> Dictionary:
 	var ch: Dictionary = Db.characters.get(id, {})
 	var raw = ch.get("bond")
-	var out := {"has": raw != null, "level": -1, "max": 5, "text": ""}
+	var defs := Story.bond_defs(id)
+	var out := {"has": raw != null or not defs.is_empty(), "level": 0 if not defs.is_empty() else -1, "max": defs.size() if not defs.is_empty() else 5, "text": ""}
 	if raw is Dictionary:
 		out["level"] = int(Stats.num(raw.get("level"), -1.0))
 		out["max"] = maxi(1, int(Stats.num(raw.get("max"), 5.0)))
@@ -124,6 +125,16 @@ func build() -> void:
 		var np := K.para(I18n.t("sheet_bond_none"), Vector2(dx + 8, by), dw - 16, UiKit.TEXT_DISABLED, 3)
 		add(np)
 		by += np.size.y + 2
+	if Party.is_guest(id):
+		var gp := K.para(I18n.t("guest_bond_note"), Vector2(dx + 8, by), dw - 16, UiKit.XP, 2)
+		add(gp)
+		by += gp.size.y + 2
+	for be in Story.bond_entries(id):
+		var mark := "♥ " if be["state"] == "done" else ("✦ " if be["state"] == "ready" else "· ")
+		var col: Color = UiKit.TEXT if be["state"] == "done" else (UiKit.GOLD if be["state"] == "ready" else UiKit.TEXT_DISABLED)
+		var txt: String = str(be["title"]) if be["state"] != "locked" else I18n.t("bond_locked_title")
+		add(K.lbl("%s%d. %s" % [mark, int(be["index"]), txt], col, Vector2(dx + 8, by), dw - 16))
+		by += K.LINE
 	add(K.rect(Rect2(dx + 6, by + 2, dw - 12, 1), K.SUB_BORDER))
 	by += 6
 	var bio := I18n.tr_obj(Db.characters.get(id, {}).get("bio", ""))

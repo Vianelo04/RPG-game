@@ -1,0 +1,190 @@
+{
+ "lyra": {
+  "id": "lyra",
+  "playable": true,
+  "voice": "high",
+  "name": {
+   "pt": "Lyra",
+   "en": "Lyra",
+   "it": "Lyra",
+   "es": "Lyra",
+   "ja": "リラ"
+  },
+  "title": {
+   "pt": "Guardiã da Aurora",
+   "en": "Aurora Guardian",
+   "it": "Guardiana dell'Aurora",
+   "es": "Guardiana de la Aurora",
+   "ja": "オーロラの守護者"
+  },
+  "classId": "mage",
+  "bio": {
+   "pt": "Irmã mais velha de {hero}, guardiã aprendiz da aurora. Desapareceu na Noite Cinzenta depois de mandar o irmão se esconder. Cantava para ele dormir com a mesma melodia que a aurora parecia acompanhar.",
+   "en": "{hero}'s older sister, an apprentice keeper of the aurora. She vanished on the Grey Night after telling her brother to hide. She used to sing him to sleep with a melody the aurora seemed to follow.",
+   "it": "Sorella maggiore di {hero}, custode apprendista dell'aurora. Scomparve nella Notte Grigia dopo aver detto al fratello di nascondersi. Lo cullava con una melodia che l'aurora sembrava seguire.",
+   "es": "Hermana mayor de {hero}, guardiana aprendiz de la aurora. Desapareció en la Noche Gris tras decirle a su hermano que se escondiera. Le cantaba para dormir una melodía que la aurora parecía seguir.",
+   "ja": "{hero}の姉で、オーロラの守り手見習い。灰色の夜、弟に隠れるよう言った後に姿を消した。オーロラが寄り添うかのような旋律で、弟を寝かしつけていた。"
+  },
+  "look": {
+   "skin": "#f1c9a5",
+   "hair": "#f7e08a",
+   "hairStyle": "long",
+   "eyes": "#3a8fe0",
+   "outfit": "#e8f4ff",
+   "outfit2": "#6fb7d9",
+   "accent": "#b6fff2",
+   "build": "slim",
+   "extra": []
+  },
+  "personality": {
+   "pt": "Corajosa, terna, cansada de ser forte",
+   "en": "Brave, tender, tired of being strong",
+   "it": "Coraggiosa, tenera, stanca di essere forte",
+   "es": "Valiente, tierna, cansada de ser fuerte",
+   "ja": "勇敢で優しく、強くあることに疲れている"
+  },
+  "element": "holy",
+  "joinsAt": "lyra_joined_pg",
+  "temperament": {
+   "up": "res",
+   "down": "spd",
+   "pct": 0.1,
+   "name": {
+    "pt": "Serena",
+    "en": "Serene",
+    "it": "Serena",
+    "es": "Serena",
+    "ja": "穏やか"
+   }
+  },
+  "passives": [
+   {
+    "id": "aren_lyra",
+    "role": true,
+    "value": {
+     "fulgor": 20
+    },
+    "name": {
+     "pt": "Promessa Cumprida",
+     "en": "Promise Kept",
+     "it": "Promessa Mantenuta",
+     "es": "Promesa Cumplida",
+     "ja": "果たした約束"
+    },
+    "desc": {
+     "pt": "Lyra começa cada batalha com +20 de Fulgor.",
+     "en": "Lyra starts every battle with +20 Fulgor.",
+     "it": "Lyra inizia ogni battaglia con +20 di Fulgore.",
+     "es": "Lyra empieza cada batalla con +20 de Fulgor.",
+     "ja": "リラは戦闘開始時にフルゴル+20。"
+    }
+   },
+   {
+    "id": "mira_confianca",
+    "value": {
+     "heal": 0.15
+    },
+    "name": {
+     "pt": "Voz da Aurora",
+     "en": "Voice of the Aurora",
+     "it": "Voce dell'Aurora",
+     "es": "Voz de la Aurora",
+     "ja": "オーロラの声"
+    },
+    "desc": {
+     "pt": "Curas de Lyra são 15% mais fortes.",
+     "en": "Lyra's heals are 15% stronger.",
+     "it": "Le cure di Lyra sono più forti del 15%.",
+     "es": "Las curas de Lyra son un 15% más fuertes.",
+     "ja": "リラの回復が15%強くなる。"
+    }
+   },
+   {
+    "id": "mira_anotacoes",
+    "unlock": {
+     "level": 40
+    },
+    "value": {
+     "turns": 1
+    },
+    "name": {
+     "pt": "Guardiã Paciente",
+     "en": "Patient Guardian",
+     "it": "Guardiana Paziente",
+     "es": "Guardiana Paciente",
+     "ja": "辛抱強い守護者"
+    },
+    "desc": {
+     "pt": "Os enfraquecimentos de Lyra duram 1 rodada a mais.",
+     "en": "Lyra's debuffs last 1 extra round.",
+     "it": "Gli indebolimenti di Lyra durano 1 turno in più.",
+     "es": "Los debilitamientos de Lyra duran 1 ronda más.",
+     "ja": "リラの弱体効果が1ラウンド長く続く。"
+    }
+   },
+   {
+    "id": "kael_sobrenome",
+    "unlock": {
+     "level": 48
+    },
+    "value": {
+     "dmg": 0.15
+    },
+    "name": {
+     "pt": "Memória do Casulo",
+     "en": "Memory of the Cocoon",
+     "it": "Memoria del Bozzolo",
+     "es": "Memoria del Capullo",
+     "ja": "繭の記憶"
+    },
+    "desc": {
+     "pt": "Lyra causa 15% a mais de dano em chefes.",
+     "en": "Lyra deals 15% more damage to bosses.",
+     "it": "Lyra infligge il 15% di danni in più ai boss.",
+     "es": "Lyra inflige un 15% más de daño a los jefes.",
+     "ja": "リラはボスへの与ダメージ+15%。"
+    }
+   }
+  ]
+ },
+ "oriana": {
+  "id": "oriana",
+  "playable": false,
+  "voice": "low",
+  "name": {
+   "pt": "Oriana",
+   "en": "Oriana",
+   "it": "Oriana",
+   "es": "Oriana",
+   "ja": "オリアナ"
+  },
+  "title": {
+   "pt": "Vigia da Torre",
+   "en": "Tower Warden",
+   "it": "Vedetta della Torre",
+   "es": "Vigía de la Torre",
+   "ja": "塔の番人"
+  },
+  "bio": {
+   "pt": "Anciã do norte que guarda a Torre da Aurora. Diz ter treinado guardiãs antes de a cinza ter nome.",
+   "en": "A northern elder who keeps the Aurora Tower. She claims to have trained guardians before ash had a name.",
+   "it": "Anziana del nord che custodisce la Torre dell'Aurora. Dice di aver addestrato guardiane prima che la cenere avesse un nome.",
+   "es": "Anciana del norte que guarda la Torre de la Aurora. Dice haber entrenado guardianas antes de que la ceniza tuviera nombre.",
+   "ja": "オーロラの塔を守る北の老女。灰に名がつく前から守護者を育てたという。"
+  },
+  "look": {
+   "skin": "#e8c9a8",
+   "hair": "#f2f2f8",
+   "hairStyle": "long",
+   "eyes": "#5fd8c8",
+   "outfit": "#2f5d6e",
+   "outfit2": "#d9ecf2",
+   "accent": "#8ff0e0",
+   "build": "medium",
+   "extra": [
+    "earring"
+   ]
+  },
+  "personality": "Paciente, seca, observadora"
+ }
+}

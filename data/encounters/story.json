@@ -1,0 +1,192 @@
+{
+ "costa_leste": [
+  {
+   "enemies": [
+    "caranguejo_cinza",
+    "caranguejo_cinza"
+   ],
+   "weight": 5
+  },
+  {
+   "enemies": [
+    "gaivota_cinza",
+    "gaivota_cinza"
+   ],
+   "weight": 5
+  },
+  {
+   "enemies": [
+    "caranguejo_cinza",
+    "gaivota_cinza"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "gaivota_cinza",
+    "gaivota_cinza",
+    "gaivota_cinza"
+   ],
+   "weight": 2
+  }
+ ],
+ "gruta_farol": [
+  {
+   "enemies": [
+    "afogado",
+    "afogado"
+   ],
+   "weight": 5
+  },
+  {
+   "enemies": [
+    "capanga_mao",
+    "caranguejo_cinza"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "afogado",
+    "capanga_mao"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "capanga_mao",
+    "capanga_mao"
+   ],
+   "weight": 3
+  },
+  {
+   "enemies": [
+    "afogado",
+    "caranguejo_cinza",
+    "gaivota_cinza"
+   ],
+   "weight": 2
+  }
+ ],
+ "vale_fundo": [
+  {
+   "enemies": [
+    "lobo_carvao",
+    "lobo_carvao"
+   ],
+   "weight": 5
+  },
+  {
+   "enemies": [
+    "brasa_viva",
+    "brasa_viva"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "toupeira_cinza",
+    "lobo_carvao"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "desertor_rubro"
+   ],
+   "weight": 2
+  }
+ ],
+ "pedreira_funda": [
+  {
+   "enemies": [
+    "brasa_viva",
+    "toupeira_cinza"
+   ],
+   "weight": 5
+  },
+  {
+   "enemies": [
+    "toupeira_cinza",
+    "toupeira_cinza"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "brasa_viva",
+    "brasa_viva",
+    "brasa_viva"
+   ],
+   "weight": 3
+  },
+  {
+   "enemies": [
+    "lobo_carvao",
+    "brasa_viva"
+   ],
+   "weight": 3
+  }
+ ],
+ "ermo_ambar": [
+  {
+   "enemies": [
+    "escorpiao_ambar",
+    "escorpiao_ambar"
+   ],
+   "weight": 5
+  },
+  {
+   "enemies": [
+    "serpe_areia",
+    "escorpiao_ambar"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "saqueador_ambar",
+    "saqueador_ambar"
+   ],
+   "weight": 3
+  },
+  {
+   "enemies": [
+    "harpia_menor",
+    "harpia_menor"
+   ],
+   "weight": 3
+  }
+ ],
+ "torre_ventos": [
+  {
+   "enemies": [
+    "harpia_menor",
+    "harpia_menor"
+   ],
+   "weight": 5
+  },
+  {
+   "enemies": [
+    "harpia_menor",
+    "serpe_areia"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "saqueador_ambar",
+    "harpia_menor"
+   ],
+   "weight": 3
+  },
+  {
+   "enemies": [
+    "harpia_menor",
+    "harpia_menor",
+    "escorpiao_ambar"
+   ],
+   "weight": 2
+  }
+ ]
+}

@@ -741,7 +741,8 @@
   "element": "none",
   "maxLevel": 5,
   "priority": -1,
-  "ultimate_of": "brann"
+  "ultimate_of": "brann",
+  "unlock_flag": "ult_brann"
  },
  "sef_punhalada": {
   "id": "sef_punhalada",
@@ -1073,7 +1074,8 @@
   "element": "none",
   "maxLevel": 5,
   "priority": 0,
-  "ultimate_of": "sef"
+  "ultimate_of": "sef",
+  "unlock_flag": "ult_sef"
  },
  "mira_raio_arcano": {
   "id": "mira_raio_arcano",
@@ -1436,7 +1438,8 @@
   "element": "holy",
   "maxLevel": 5,
   "priority": 0,
-  "ultimate_of": "mira"
+  "ultimate_of": "mira",
+  "unlock_flag": "ult_mira"
  },
  "kael_tiro_rapido": {
   "id": "kael_tiro_rapido",
@@ -1797,7 +1800,8 @@
   "element": "none",
   "maxLevel": 5,
   "priority": 0,
-  "ultimate_of": "kael"
+  "ultimate_of": "kael",
+  "unlock_flag": "ult_kael"
  },
  "tova_martelada": {
   "id": "tova_martelada",
@@ -2130,7 +2134,8 @@
   "element": "none",
   "maxLevel": 5,
   "priority": -1,
-  "ultimate_of": "tova"
+  "ultimate_of": "tova",
+  "unlock_flag": "ult_tova"
  },
  "e_mordida": {
   "id": "e_mordida",

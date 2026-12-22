@@ -1,0 +1,625 @@
+{
+ "inject": {
+  "vila_aurora": {
+   "npcs": [
+    {
+     "id": "ilsa_vila",
+     "char": "ilsa",
+     "x": 30,
+     "y": 22,
+     "dir": "down",
+     "script": "pg_npc_ilsa_vila",
+     "cond": {
+      "flag": "pg_started"
+     }
+    },
+    {
+     "id": "construtor_vila",
+     "char": "aldeao",
+     "x": 38,
+     "y": 12,
+     "dir": "left",
+     "script": "pg_npc_construtor",
+     "cond": {
+      "flag": "pg_started"
+     }
+    }
+   ],
+   "triggers": [
+    {
+     "id": "pg_intro",
+     "x": 18,
+     "y": 16,
+     "w": 5,
+     "h": 5,
+     "script": "pg_intro",
+     "cond": [
+      {
+       "flag": "aurora_rekindled"
+      },
+      {
+       "flag": "pg_started",
+       "is": false
+      }
+     ]
+    }
+   ],
+   "onEnterIfAbsent": {
+    "onEnter": "pg_intro",
+    "onEnterCond": [
+     {
+      "flag": "aurora_rekindled"
+     },
+     {
+      "flag": "pg_started",
+      "is": false
+     }
+    ]
+   }
+  },
+  "porto_lumen": {
+   "npcs": [
+    {
+     "id": "estudante_pg",
+     "char": "estudante",
+     "x": 12,
+     "y": 8,
+     "dir": "down",
+     "script": "pg_npc_estudante",
+     "cond": {
+      "flag": "pg_started"
+     }
+    }
+   ]
+  },
+  "picos_gelidos": {
+   "patches": [
+    {
+     "cond": {
+      "flag": "pg_norte_aberto"
+     },
+     "x": 34,
+     "y": 0,
+     "rows": [
+      "nnn"
+     ]
+    }
+   ],
+   "warps": [
+    {
+     "x": 34,
+     "y": 0,
+     "to": "norte_claro",
+     "tx": 22,
+     "ty": 28,
+     "dir": "up",
+     "cond": {
+      "flag": "pg_norte_aberto"
+     }
+    },
+    {
+     "x": 35,
+     "y": 0,
+     "to": "norte_claro",
+     "tx": 23,
+     "ty": 28,
+     "dir": "up",
+     "cond": {
+      "flag": "pg_norte_aberto"
+     }
+    },
+    {
+     "x": 36,
+     "y": 0,
+     "to": "norte_claro",
+     "tx": 24,
+     "ty": 28,
+     "dir": "up",
+     "cond": {
+      "flag": "pg_norte_aberto"
+     }
+    }
+   ]
+  },
+  "taverna": {
+   "wrapNpcs": {
+    "bartolomeu": {
+     "when": [
+      {
+       "flag": "aurora_rekindled"
+      },
+      {
+       "quest": "sq_nona_vida",
+       "status": "done"
+      }
+     ],
+     "script": "pg_npc_bartolomeu"
+    }
+   }
+  },
+  "santuario_veu": {
+   "triggerConds": {
+    "ev_devorador": {
+     "flag": "sombra_devorador_vencida",
+     "is": false
+    }
+   },
+   "npcs": [
+    {
+     "id": "eco_caelum_npc",
+     "char": "eco",
+     "x": 24,
+     "y": 3,
+     "dir": "down",
+     "script": "pg_eco_caelum",
+     "cond": [
+      {
+       "quest": "pg03_ecos",
+       "status": "started"
+      },
+      {
+       "flag": "pg_eco_caelum",
+       "is": false
+      }
+     ]
+    }
+   ]
+  },
+  "bosque_sussurrante": {
+   "npcs": [
+    {
+     "id": "eco_lobo_npc",
+     "char": "eco",
+     "x": 14,
+     "y": 3,
+     "dir": "down",
+     "script": "pg_eco_lobo",
+     "cond": [
+      {
+       "quest": "pg03_ecos",
+       "status": "started"
+      },
+      {
+       "flag": "pg_eco_lobo",
+       "is": false
+      }
+     ]
+    }
+   ]
+  },
+  "cavernas_cristal": {
+   "npcs": [
+    {
+     "id": "eco_golem_npc",
+     "char": "eco",
+     "x": 25,
+     "y": 5,
+     "dir": "down",
+     "script": "pg_eco_golem",
+     "cond": [
+      {
+       "quest": "pg03_ecos",
+       "status": "started"
+      },
+      {
+       "flag": "pg_eco_golem",
+       "is": false
+      }
+     ]
+    }
+   ]
+  },
+  "fortaleza_rubra": {
+   "npcs": [
+    {
+     "id": "eco_varrick_npc",
+     "char": "eco",
+     "x": 25,
+     "y": 3,
+     "dir": "down",
+     "script": "pg_eco_varrick",
+     "cond": [
+      {
+       "quest": "pg03_ecos",
+       "status": "started"
+      },
+      {
+       "flag": "pg_eco_varrick",
+       "is": false
+      }
+     ]
+    }
+   ]
+  },
+  "ruinas_celestes": {
+   "npcs": [
+    {
+     "id": "eco_lyra_npc",
+     "char": "eco",
+     "x": 26,
+     "y": 4,
+     "dir": "down",
+     "script": "pg_eco_lyra",
+     "cond": [
+      {
+       "quest": "pg03_ecos",
+       "status": "started"
+      },
+      {
+       "flag": "pg_eco_lyra",
+       "is": false
+      }
+     ]
+    }
+   ]
+  },
+  "casa_aren": {
+   "onEnterIfAbsent": {
+    "onEnter": "pg_intro",
+    "onEnterCond": [
+     {
+      "flag": "aurora_rekindled"
+     },
+     {
+      "flag": "pg_started",
+      "is": false
+     }
+    ]
+   }
+  }
+ },
+ "branches": {
+  "lyra_luz_boreal": {
+   "3": [
+    "power",
+    "fast"
+   ],
+   "5": [
+    "aoe",
+    "multi"
+   ]
+  },
+  "lyra_cancao_ninar": {
+   "3": [
+    "heal_power",
+    "cheap"
+   ],
+   "5": [
+    "regen",
+    "fast"
+   ]
+  },
+  "lyra_lanca_aurora": {
+   "3": [
+    "power",
+    "stun"
+   ],
+   "5": [
+    "aoe",
+    "crit"
+   ]
+  },
+  "lyra_veu_guardia": {
+   "3": [
+    "extend",
+    "cheap"
+   ],
+   "5": [
+    "cleanse",
+    "fast"
+   ]
+  },
+  "lyra_selo_cinza": {
+   "3": [
+    "linger",
+    "extend"
+   ],
+   "5": [
+    "group",
+    "cheap"
+   ]
+  },
+  "lyra_coro_aurora": {
+   "3": [
+    "heal_power",
+    "cheap"
+   ],
+   "5": [
+    "regen",
+    "mp_regen"
+   ]
+  },
+  "lyra_chuva_estelar": {
+   "3": [
+    "power",
+    "burn"
+   ],
+   "5": [
+    "multi",
+    "crit"
+   ]
+  }
+ },
+ "fastTravel": [
+  {
+   "map": "norte_claro",
+   "x": 0.6,
+   "y": 0.06,
+   "name": {
+    "pt": "Planalto Boreal",
+    "en": "Boreal Highlands",
+    "it": "Altopiano Boreale",
+    "es": "Meseta Boreal",
+    "ja": "ボレアル高原"
+   }
+  }
+ ],
+ "lyraWeapon": "cetro_boreal",
+ "ngplus": {
+  "cap": 58,
+  "levels": 26,
+  "perCycle": 4
+ },
+ "trials": {
+  "forja": {
+   "silver": {
+    "level": 46,
+    "gearTier": "legendary",
+    "party": [
+     "brann",
+     "sef",
+     "kael",
+     "tova"
+    ],
+    "items": {
+     "pocao_suprema": 3,
+     "eter_supremo": 2,
+     "pena_fenix": 2
+    },
+    "battles": [
+     [
+      "armadura_viva",
+      "espelho_aurora"
+     ],
+     [
+      "quimera_torre",
+      "armadura_viva"
+     ],
+     [
+      "espelho_aurora",
+      "quimera_torre",
+      "espelho_aurora"
+     ]
+    ],
+    "between": 0.15,
+    "gold": 3000,
+    "firstItem": "elixir"
+   },
+   "gold": {
+    "level": 50,
+    "gearTier": "divine",
+    "party": [
+     "kael",
+     "tova",
+     "mira",
+     "brann"
+    ],
+    "items": {
+     "pocao_suprema": 2,
+     "eter_supremo": 2,
+     "pena_fenix": 1
+    },
+    "battles": [
+     [
+      "armadura_viva",
+      "quimera_torre"
+     ],
+     [
+      "espelho_aurora",
+      "espelho_aurora",
+      "armadura_viva"
+     ],
+     [
+      "quimera_torre",
+      "quimera_torre"
+     ],
+     [
+      "mestre_forja"
+     ]
+    ],
+    "between": 0.1,
+    "gold": 6000,
+    "firstItem": "megalixir"
+   }
+  },
+  "corredor": {
+   "silver": {
+    "rooms": 10,
+    "weights": {
+     "fight": 5,
+     "heal": 2,
+     "trap": 3
+    },
+    "heal": 0.4,
+    "spikes": 0.15,
+    "drain": 0.3,
+    "traps": [
+     "spikes",
+     "drain",
+     "ambush"
+    ],
+    "pool": [
+     [
+      "armadura_viva"
+     ],
+     [
+      "espelho_aurora",
+      "fada_boreal"
+     ],
+     [
+      "golem_musgo",
+      "coruja_estelar"
+     ],
+     [
+      "quimera_torre"
+     ]
+    ],
+    "ambush": [
+     [
+      "armadura_viva",
+      "espelho_aurora"
+     ],
+     [
+      "quimera_torre",
+      "fada_boreal"
+     ]
+    ],
+    "guardian": [
+     "guardiao_corredor"
+    ],
+    "gold": 3000,
+    "firstItem": "lagrima_aurora"
+   },
+   "gold": {
+    "rooms": 10,
+    "weights": {
+     "fight": 5,
+     "heal": 1,
+     "trap": 4
+    },
+    "heal": 0.3,
+    "spikes": 0.25,
+    "drain": 0.4,
+    "traps": [
+     "spikes",
+     "drain",
+     "ambush"
+    ],
+    "pool": [
+     [
+      "armadura_viva",
+      "espelho_aurora"
+     ],
+     [
+      "quimera_torre",
+      "fada_boreal"
+     ],
+     [
+      "cavaleiro_primevo",
+      "espectro_faminto"
+     ]
+    ],
+    "ambush": [
+     [
+      "armadura_viva",
+      "quimera_torre"
+     ],
+     [
+      "espelho_aurora",
+      "espelho_aurora",
+      "fada_boreal"
+     ]
+    ],
+    "guardian": [
+     "guardiao_corredor",
+     "armadura_viva"
+    ],
+    "gold": 6000,
+    "firstItem": "granada_sagrada"
+   }
+  },
+  "escalada": {
+   "silver": {
+    "floors": 6,
+    "between": 0.0,
+    "pool": [
+     [
+      "lobo_aurora",
+      "cervo_boreal"
+     ],
+     [
+      "golem_musgo"
+     ],
+     [
+      "coruja_estelar",
+      "fada_boreal"
+     ],
+     [
+      "armadura_viva"
+     ],
+     [
+      "espelho_aurora"
+     ],
+     [
+      "cinza_primeva",
+      "espectro_faminto"
+     ]
+    ],
+    "guardian": [
+     "vigia_cume"
+    ],
+    "gold": 3000,
+    "firstItem": "reliquia_brasa_eterna"
+   },
+   "gold": {
+    "floors": 9,
+    "between": 0.0,
+    "pool": [
+     [
+      "armadura_viva",
+      "espelho_aurora"
+     ],
+     [
+      "quimera_torre"
+     ],
+     [
+      "cavaleiro_primevo",
+      "cinza_primeva"
+     ],
+     [
+      "serpe_abissal"
+     ],
+     [
+      "espectro_faminto",
+      "fada_boreal"
+     ],
+     [
+      "golem_musgo",
+      "centelha_errante"
+     ]
+    ],
+    "guardian": [
+     "vigia_cume",
+     "espelho_aurora"
+    ],
+    "gold": 6000,
+    "firstItem": "reliquia_selo_mestre"
+   }
+  }
+ },
+ "wish": {
+  "options": [
+   "xp",
+   "ap",
+   "relic",
+   "area",
+   "challenge"
+  ],
+  "xpLevels": 1.2,
+  "ap": 400,
+  "relics": [
+   "reliquia_coroa_boreal",
+   "reliquia_asa_brisa",
+   "reliquia_selo_mestre",
+   "reliquia_brasa_eterna",
+   "reliquia_sino_alvorada",
+   "reliquia_trevo_dourado"
+  ],
+  "relicGold": 6000,
+  "challenge": [
+   "campeao_aurora"
+  ],
+  "challengeSparks": 2,
+  "challengeItem": "lagrima_aurora"
+ }
+}

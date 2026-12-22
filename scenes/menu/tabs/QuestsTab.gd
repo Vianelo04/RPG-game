@@ -50,7 +50,10 @@ func build() -> void:
 		var done: bool = e["status"] == "done"
 		add(K.lbl("✓" if done else ("▶" if str(e["id"]) == Quests.tracked() else "▸"), UiKit.GOOD if done else UiKit.GOLD, Vector2(6, y + 1)))
 		var col := UiKit.TEXT_DISABLED if done else (UiKit.GOLD if i == index and focused else UiKit.TEXT)
-		add(K.lbl(str(e["title"]), col, Vector2(20, y + 1), LEFT_W - 26))
+		var ttl := str(e["title"])
+		if str(Db.quests.get(str(e["id"]), {}).get("type", "")) == "historia":
+			ttl = "♥ " + ttl
+		add(K.lbl(ttl, col, Vector2(20, y + 1), LEFT_W - 26))
 	K.scroll_marks(self, LEFT_W - 14, 24, H - 14, start, VISIBLE, list.size())
 	var dx := LEFT_W + 8
 	var dw := W - dx
@@ -69,6 +72,9 @@ func _detail(e: Dictionary, x: float, w: float) -> void:
 	if int(e["chapter"]) > 0:
 		add(K.lbl(I18n.t("quest_chapter", {"n": int(e["chapter"])}), UiKit.TEXT_DIM, Vector2(x + 88, y), w - 88, HORIZONTAL_ALIGNMENT_RIGHT))
 	y += K.LINE
+	if str(Db.quests.get(str(e["id"]), {}).get("type", "")) == "historia":
+		add(K.lbl(I18n.t("quest_tag_historia"), UiKit.GOLD, Vector2(x, y), w))
+		y += K.LINE
 	if e["giver"] != null and str(e["giver"]) != "":
 		add(K.lbl("» " + Db.char_name(str(e["giver"])), UiKit.TEXT_DIM, Vector2(x, y), w))
 		y += K.LINE

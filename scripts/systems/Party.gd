@@ -114,6 +114,7 @@ static func recruit(id: String, level: int = -1) -> Dictionary:
 		st["members"][id] = make_member(id, average_level() if level < 1 else level)
 	if not st["roster"].has(id):
 		st["roster"].append(id)
+	_unmark_guest(id)
 	if not st["party"].has(id) and st["party"].size() < MAX_ACTIVE:
 		st["party"].append(id)
 	if ch.get("joinsAt") is String and ch["joinsAt"] != "":
@@ -127,6 +128,7 @@ static func leave(id: String) -> bool:
 	var st := _st()
 	if st.is_empty() or id == st.get("hero", "aren"):
 		return false
+	_unmark_guest(id)
 	var m: Dictionary = st["members"].get(id, {})
 	st["party"] = st["party"].filter(func(p): return p != id)
 	st["roster"] = st["roster"].filter(func(p): return p != id)
@@ -148,17 +150,28 @@ static func set_active(ids: Array) -> bool:
 		return false
 	var seen := {}
 	var out := []
+	var g := guests()
 	for id in ids:
 		var sid := str(id)
-		if seen.has(sid) or not st["roster"].has(sid) or not st["members"].has(sid):
+		if seen.has(sid) or g.has(sid) or not st["roster"].has(sid) or not st["members"].has(sid):
 			continue
 		seen[sid] = true
 		out.append(sid)
-		if out.size() >= MAX_ACTIVE:
+		if out.size() >= MAX_ACTIVE - g.size():
 			break
 	if out.is_empty():
 		return false
-	st["party"] = out
+	var final := []
+	for id in ids:
+		var gid := str(id)
+		if g.has(gid) and not final.has(gid):
+			final.append(gid)
+		elif out.has(gid) and not final.has(gid):
+			final.append(gid)
+	for gid in g:
+		if not final.has(gid):
+			final.append(gid)
+	st["party"] = final
 	Game.party_changed.emit()
 	return true
 
@@ -184,6 +197,11 @@ static func all_members() -> Array:
 		var m := member(str(id))
 		if not m.is_empty():
 			out.append(m)
+	for id in guests():
+		if not st.get("roster", []).has(id):
+			var gm := member(str(id))
+			if not gm.is_empty():
+				out.append(gm)
 	return out
 
 
@@ -212,3 +230,74 @@ static func clamp_vitals(m: Dictionary) -> void:
 	var s := Stats.get_stats(m)
 	for k in ["hp", "mp", "sp"]:
 		m[k] = clampi(int(round(Stats.num(m.get(k), float(s[k])))), 0, int(s[k]))
+
+
+static func guests() -> Array:
+	var st := _st()
+	if st.is_empty() or not st.get("guests") is Array:
+		return []
+	return st["guests"]
+
+
+static func is_guest(id: String) -> bool:
+	return guests().has(id)
+
+
+static func _unmark_guest(id: String) -> void:
+	var st := _st()
+	if st.is_empty() or not st.get("guests") is Array:
+		return
+	st["guests"] = (st["guests"] as Array).filter(func(x): return str(x) != id)
+
+
+static func add_guest(id: String, level: int = -1) -> Dictionary:
+	var st := _st()
+	if st.is_empty() or id == "" or Db.characters.get(id, {}).is_empty():
+		return {}
+	if st["roster"].has(id):
+		if not st["party"].has(id) and st["party"].size() < MAX_ACTIVE:
+			st["party"].append(id)
+			Game.party_changed.emit()
+		return st["members"].get(id, {})
+	if not st["members"].has(id):
+		st["members"][id] = make_member(id, average_level() if level < 1 else level)
+	else:
+		var m: Dictionary = st["members"][id]
+		var want := average_level() if level < 1 else level
+		var guard := 0
+		while int(m.get("level", 1)) < want and guard < 99:
+			guard += 1
+			Stats.gain_xp(m, Stats.xp_to_next(int(m.get("level", 1))))
+		Stats.heal_full(m)
+	if not st.get("guests") is Array:
+		st["guests"] = []
+	if not st["guests"].has(id):
+		st["guests"].append(id)
+	if not st["party"].has(id):
+		if st["party"].size() >= MAX_ACTIVE:
+			var hero := str(st.get("hero", "aren"))
+			for i in range(st["party"].size() - 1, -1, -1):
+				var pid := str(st["party"][i])
+				if pid != hero and not st["guests"].has(pid):
+					st["party"].remove_at(i)
+					break
+		st["party"].append(id)
+	Game.party_changed.emit()
+	return st["members"][id]
+
+
+static func remove_guest(id: String) -> bool:
+	var st := _st()
+	if st.is_empty() or not is_guest(id):
+		return false
+	_unmark_guest(id)
+	st["party"] = st["party"].filter(func(p): return p != id)
+	for rid in st["roster"]:
+		if st["party"].size() >= MAX_ACTIVE:
+			break
+		if not st["party"].has(rid):
+			st["party"].append(rid)
+	if st["party"].is_empty() and not st["roster"].is_empty():
+		st["party"].append(st["roster"][0])
+	Game.party_changed.emit()
+	return true

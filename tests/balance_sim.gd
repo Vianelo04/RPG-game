@@ -12,9 +12,47 @@ const ALLOC := {
 	"ranger": ["atk", "spd", "hp"],
 	"bruiser": ["atk", "hp", "def"],
 }
-const RANDOM_FIGHTS := {"trilha_vagalumes": 6, "bosque_sussurrante": 7, "cavernas_cristal": 8, "picos_gelidos": 8, "fortaleza_rubra": 8, "ruinas_celestes": 8, "santuario_veu": 8}
-const AREA_ORDER := ["trilha_vagalumes", "bosque_sussurrante", "cavernas_cristal", "picos_gelidos", "fortaleza_rubra", "ruinas_celestes", "santuario_veu"]
-const JOIN := {"brann": "bosque_entry", "sef": "cavernas_entry", "mira": "cavernas_entry", "kael": "picos_entry", "tova": "fortaleza_entry"}
+const RANDOM_FIGHTS := {"trilha_vagalumes": 6, "bosque_sussurrante": 7, "cavernas_cristal": 8, "costa_leste": 4, "gruta_farol": 5, "vale_fundo": 4, "pedreira_funda": 5, "ermo_ambar": 4, "torre_ventos": 5, "picos_gelidos": 8, "fortaleza_rubra": 8, "ruinas_celestes": 8, "santuario_veu": 8}
+const AREA_ORDER := ["trilha_vagalumes", "bosque_sussurrante", "cavernas_cristal", "costa_leste", "gruta_farol", "vale_fundo", "pedreira_funda", "ermo_ambar", "torre_ventos", "picos_gelidos", "fortaleza_rubra", "ruinas_celestes", "santuario_veu"]
+const JOIN := {"brann": "bosque_entry", "sef": "costa_entry", "mira": "cavernas_entry", "kael": "ermo_entry", "tova": "fortaleza_entry"}
+const SHOPS_PG := ["mercearia_ivone", "ferraria_oswin", "emporio_pino", "ferraria_durval", "acampamento_hakon", "botica_zeferina", "loja_boreal"]
+const PG_FIGHTS := {"norte_claro": 8, "poco_cinza": 6, "abismo_auroras": 8}
+const POST_STEPS := [
+	["fight", ["caelum"]],
+	["fight", ["caelum_arauto"]],
+	["quest", "mq11_verdade"],
+	["quest", "mq12_aurora"],
+	["mark", "norte_entry"],
+	["random", "norte_claro", 8],
+	["mark", "poco_entry"],
+	["random", "poco_cinza", 6],
+	["mark", "sentinela_primeva"],
+	["fight", ["sentinela_primeva"]],
+	["quest", "pg01_depois_aurora"],
+	["mark", "eco_lobo_alfa"],
+	["fight", ["eco_lobo_alfa"]],
+	["random", "norte_claro", 3],
+	["mark", "eco_golem"],
+	["fight", ["eco_golem"]],
+	["quest", "pg06_telhas"],
+	["quest", "pg07_amostra"],
+	["mark", "torre_entry"],
+	["quest", "pg02_torre_aurora"],
+	["quest", "pg05_desejo"],
+	["mark", "eco_varrick"],
+	["fight", ["eco_varrick"]],
+	["random", "poco_cinza", 3],
+	["mark", "eco_lyra"],
+	["fight", ["eco_lyra"]],
+	["mark", "eco_caelum"],
+	["fight", ["eco_caelum"]],
+	["quest", "pg03_ecos"],
+	["quest", "pg04_ouro_torre"],
+	["mark", "abismo_entry"],
+	["random", "abismo_auroras", 8],
+	["mark", "devorador_auroras"],
+]
+const POST_AREA_OF := {"norte_entry": "norte_claro", "poco_entry": "poco_cinza", "sentinela_primeva": "poco_cinza", "eco_lobo_alfa": "norte_claro", "eco_golem": "norte_claro", "torre_entry": "norte_claro", "eco_varrick": "poco_cinza", "eco_lyra": "poco_cinza", "eco_caelum": "poco_cinza", "abismo_entry": "abismo_auroras", "devorador_auroras": "abismo_auroras"}
 const GOOD_BRANCH := ["aoe", "power", "heal_power", "multi", "crit", "drain", "amplify", "group", "stun_up", "linger", "burn", "poison", "regen"]
 
 var n_runs := 120
@@ -45,6 +83,7 @@ func run(tree: SceneTree) -> void:
 	xp_path()
 	for d in diffs:
 		scenarios(str(d))
+		postgame_scenarios(str(d))
 	if out_path != "":
 		var f := FileAccess.open(out_path, FileAccess.WRITE)
 		if f:
@@ -133,6 +172,28 @@ func xp_path() -> void:
 		["fight", ["golem_cristal"]],
 		["quest", "mq05_cavernas"],
 		["quest", "mq06_asas"],
+		["mark", "costa_entry"],
+		["random", "costa_leste", RANDOM_FIGHTS["costa_leste"]],
+		["fight", ["capanga_mao", "capanga_mao", "afogado"]],
+		["random", "gruta_farol", RANDOM_FIGHTS["gruta_farol"]],
+		["mark", "mao_torta"],
+		["fight", ["capanga_mao", "mao_torta"]],
+		["quest", "mq13_costa"],
+		["mark", "vale_entry"],
+		["random", "vale_fundo", RANDOM_FIGHTS["vale_fundo"]],
+		["fight", ["desertor_rubro", "desertor_rubro"]],
+		["random", "pedreira_funda", RANDOM_FIGHTS["pedreira_funda"]],
+		["mark", "colosso_brasa"],
+		["fight", ["colosso_brasa"]],
+		["quest", "mq14_vale"],
+		["mark", "ermo_entry"],
+		["random", "ermo_ambar", RANDOM_FIGHTS["ermo_ambar"]],
+		["fight", ["kael_rival"]],
+		["random", "torre_ventos", RANDOM_FIGHTS["torre_ventos"]],
+		["mark", "harpia_ambar"],
+		["fight", ["harpia_ambar"]],
+		["fight", ["cavaleiro_aldren", "cavaleiro_aldren"]],
+		["quest", "mq15_ermo"],
 		["mark", "picos_entry"],
 		["random", "picos_gelidos", RANDOM_FIGHTS["picos_gelidos"]],
 		["fight", ["lobo_neve", "lobo_neve"]],
@@ -154,11 +215,13 @@ func xp_path() -> void:
 		["random", "santuario_veu", RANDOM_FIGHTS["santuario_veu"]],
 		["mark", "caelum"],
 	]
+	steps.append_array(POST_STEPS)
 	emit("## XP / AP path (main story, %s random fights per area)" % JSON.stringify(RANDOM_FIGHTS))
 	emit("")
 	emit("| Point | Hero level | Area enemy levels | AP earned so far |")
 	emit("|---|---|---|---|")
-	var area_of := {"after_3_fights": "trilha_vagalumes", "bosque_entry": "bosque_sussurrante", "lobo_alfa": "bosque_sussurrante", "cavernas_entry": "cavernas_cristal", "golem_cristal": "cavernas_cristal", "picos_entry": "picos_gelidos", "fortaleza_entry": "fortaleza_rubra", "capitao_varrick": "fortaleza_rubra", "ruinas_entry": "ruinas_celestes", "lyra_corrompida": "ruinas_celestes", "santuario_entry": "santuario_veu", "caelum": "santuario_veu"}
+	var area_of := {"after_3_fights": "trilha_vagalumes", "bosque_entry": "bosque_sussurrante", "lobo_alfa": "bosque_sussurrante", "cavernas_entry": "cavernas_cristal", "golem_cristal": "cavernas_cristal", "costa_entry": "costa_leste", "mao_torta": "gruta_farol", "vale_entry": "vale_fundo", "colosso_brasa": "pedreira_funda", "ermo_entry": "ermo_ambar", "harpia_ambar": "torre_ventos", "picos_entry": "picos_gelidos", "fortaleza_entry": "fortaleza_rubra", "capitao_varrick": "fortaleza_rubra", "ruinas_entry": "ruinas_celestes", "lyra_corrompida": "ruinas_celestes", "santuario_entry": "santuario_veu", "caelum": "santuario_veu"}
+	area_of.merge(POST_AREA_OF)
 	for s in steps:
 		var kind: String = s[0]
 		var lv := float(hero["level"])
@@ -710,10 +773,19 @@ func scenarios(diff: String) -> void:
 	var p4 := ["aren", "brann", "mira", "kael"]
 	var p5 := ["aren", "brann", "mira", "tova"]
 	var p6 := ["aren", "mira", "kael", "brann"]
+	var pc := ["aren", "brann", "mira", "sef"]
+	var pv := ["aren", "brann", "mira", "sef"]
+	var pe := ["aren", "brann", "mira", "kael"]
 	var areas := [
 		["Trilha", "trilha_vagalumes", p1, int(path_levels.get("after_3_fights", 2)), SHOPS_CH1, "after_3_fights"],
 		["Bosque", "bosque_sussurrante", p2, int(path_levels.get("bosque_entry", 4)), SHOPS_CH1, "bosque_entry"],
 		["Cavernas", "cavernas_cristal", p3, int(path_levels.get("cavernas_entry", 8)), SHOPS_CH2, "cavernas_entry"],
+		["Costa", "costa_leste", pc, int(path_levels.get("costa_entry", 11)), SHOPS_CH2, "costa_entry"],
+		["Gruta", "gruta_farol", pc, int(path_levels.get("costa_entry", 11)), SHOPS_CH2, "costa_entry"],
+		["Vale", "vale_fundo", pv, int(path_levels.get("vale_entry", 12)), SHOPS_CH2, "vale_entry"],
+		["Pedreira", "pedreira_funda", pv, int(path_levels.get("vale_entry", 12)), SHOPS_CH2, "vale_entry"],
+		["Ermo", "ermo_ambar", pe, int(path_levels.get("ermo_entry", 13)), SHOPS_CH2, "ermo_entry"],
+		["Torre", "torre_ventos", pe, int(path_levels.get("ermo_entry", 13)), SHOPS_CH2, "ermo_entry"],
 		["Picos", "picos_gelidos", p4, int(path_levels.get("picos_entry", 12)), SHOPS_CH3, "picos_entry"],
 		["Fortaleza", "fortaleza_rubra", p5, int(path_levels.get("fortaleza_entry", 15)), SHOPS_CH3, "fortaleza_entry"],
 		["Ruínas", "ruinas_celestes", p6, int(path_levels.get("ruinas_entry", 20)), SHOPS_CH4, "ruinas_entry"],
@@ -742,6 +814,9 @@ func scenarios(diff: String) -> void:
 	var bosses := [
 		["Lobo Alfa", ["lobinho_cinza", "lobo_alfa", "lobinho_cinza"], p2, int(path_levels.get("lobo_alfa", 5)), SHOPS_CH1, {"pocao_menor": 3}, "lobo_alfa"],
 		["Golem de Cristal", ["golem_cristal"], p3, int(path_levels.get("golem_cristal", 10)), SHOPS_CH2, {"pocao": 4, "pocao_menor": 2, "pena_fenix": 1}, "golem_cristal"],
+		["Mão-Torta", ["capanga_mao", "mao_torta"], pc, int(path_levels.get("mao_torta", 12)), SHOPS_CH2, {"pocao": 4, "pocao_menor": 2, "pena_fenix": 1}, "mao_torta"],
+		["Colosso de Brasa", ["colosso_brasa"], pv, int(path_levels.get("colosso_brasa", 13)), SHOPS_CH2, {"pocao": 4, "pocao_menor": 2, "pena_fenix": 1}, "colosso_brasa"],
+		["Rainha-Harpia", ["harpia_ambar"], pe, int(path_levels.get("harpia_ambar", 14)), SHOPS_CH2, {"pocao": 4, "pocao_menor": 2, "pena_fenix": 1}, "harpia_ambar"],
 		["Capitão Varrick", ["soldado_rubro", "capitao_varrick", "besteiro_rubro"], p5, int(path_levels.get("capitao_varrick", 18)), SHOPS_CH3, {"pocao_maior": 4, "pocao": 3, "pena_fenix": 2}, "capitao_varrick"],
 		["Lyra corrompida", ["lyra_corrompida"], p6, int(path_levels.get("lyra_corrompida", 22)), SHOPS_CH4, {"pocao_maior": 6, "pena_fenix": 3, "eter": 2}, "lyra_corrompida"],
 		["Irmão Caelum", ["caelum"], p5, int(path_levels.get("caelum", 26)), SHOPS_CH4, {"pocao_maior": 6, "pena_fenix": 3, "pocao_suprema": 1}, "caelum"],
@@ -759,3 +834,70 @@ func scenarios(diff: String) -> void:
 				failures.append("%s %s: %.2f rounds (target 6-8)" % [diff, b[0], row2["rounds"]])
 		elif diff == "easy" and float(row2["win"]) < 85.0:
 			failures.append("%s %s: win %.1f%%" % [diff, b[0], row2["win"]])
+
+
+func postgame_scenarios(diff: String) -> void:
+	var pg := ["aren", "lyra", "brann", "mira"]
+	var pg2 := ["aren", "lyra", "kael", "tova"]
+	var areas := [
+		["Planalto Boreal", "norte_claro", pg, int(path_levels.get("norte_entry", 30)), "norte_entry"],
+		["Poço da Primeira Cinza", "poco_cinza", pg, int(path_levels.get("poco_entry", 32)), "poco_entry"],
+		["Abismo das Auroras", "abismo_auroras", pg2, int(path_levels.get("abismo_entry", 40)), "abismo_entry"],
+		["Jardim Boreal", "jardim_boreal", pg, int(path_levels.get("abismo_entry", 40)), "abismo_entry"],
+	]
+	emit("")
+	emit("### Post-game common fights, difficulty %s" % diff)
+	emit("")
+	emit("| Diff | Area | Lv | Party | win% | rounds/fight | dmg taken %maxHP | net HP lost |")
+	emit("|---|---|---|---|---|---|---|---|")
+	for a in areas:
+		if not want(str(a[0])):
+			continue
+		var row := area_scenario(diff, a[0], a[1], a[2], a[3], SHOPS_PG, a[4])
+		results["%s|%s" % [diff, a[0]]] = row
+		if diff == "normal":
+			if float(row["rounds"]) < 1.7 or float(row["rounds"]) > 3.6:
+				failures.append("%s %s: %.2f rounds per common fight (target 2-3)" % [diff, a[0], row["rounds"]])
+			if float(row["win"]) < 95.0:
+				failures.append("%s %s: common win %.1f%%" % [diff, a[0], row["win"]])
+	emit("")
+	emit("### Post-game bosses, difficulty %s" % diff)
+	emit("")
+	emit("| Diff | Boss | Lv | Party | win% | rounds | net HP lost | items/fight |")
+	emit("|---|---|---|---|---|---|---|---|")
+	var inv := {"pocao_suprema": 4, "elixir": 2, "pena_fenix": 3}
+	var bosses := [
+		["Sentinela Primeva", ["sentinela_primeva"], pg, "sentinela_primeva"],
+		["Eco do Lobo Alfa", ["eco_lobo_alfa"], pg, "eco_lobo_alfa"],
+		["Eco do Golem", ["eco_golem"], pg, "eco_golem"],
+		["Guardião do Corredor", ["guardiao_corredor"], pg, "torre_entry"],
+		["Vigia do Cume", ["vigia_cume"], pg, "torre_entry"],
+		["Eco de Varrick", ["eco_varrick"], pg2, "eco_varrick"],
+		["Eco de Lyra", ["eco_lyra"], pg, "eco_lyra"],
+		["Eco do Arauto", ["eco_caelum"], pg, "eco_caelum"],
+		["Devorador de Auroras", ["devorador_auroras"], pg, "devorador_auroras"],
+		["Campeão da Aurora", ["campeao_aurora"], pg, "devorador_auroras"],
+	]
+	for b in bosses:
+		if not want(str(b[0])):
+			continue
+		var lv := int(path_levels.get(str(b[3]), 40))
+		var row2 := boss_scenario(diff, b[0], b[1], b[2], lv, SHOPS_PG, inv, b[3])
+		results["%s|%s" % [diff, b[0]]] = row2
+		if diff == "normal":
+			if float(row2["win"]) < 60.0:
+				failures.append("%s %s: win %.1f%% at lv %d" % [diff, b[0], row2["win"], lv])
+			if float(row2["rounds"]) < 5.0 or float(row2["rounds"]) > 9.5:
+				failures.append("%s %s: %.2f rounds (target 6-8)" % [diff, b[0], row2["rounds"]])
+	emit("")
+	emit("### Tower trial presets, difficulty %s" % diff)
+	emit("")
+	emit("| Diff | Trial | Lv | Party | win% | rounds | net HP lost | items/fight |")
+	emit("|---|---|---|---|---|---|---|---|")
+	for tier in ["silver", "gold"]:
+		var tc: Dictionary = Postgame.trial_cfg("forja", tier)
+		var bl: Array = tc.get("battles", [])
+		var last: Array = bl[bl.size() - 1]
+		var row3 := boss_scenario(diff, "Forja " + tier, last, tc.get("party", []), int(tc.get("level", 46)), SHOPS_PG, tc.get("items", {}), "devorador_auroras")
+		if diff == "normal" and float(row3["win"]) < 60.0:
+			failures.append("%s Forja %s final bout: win %.1f%%" % [diff, tier, row3["win"]])

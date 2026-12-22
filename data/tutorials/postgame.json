@@ -1,0 +1,62 @@
+{
+ "pg_trials": {
+  "id": "pg_trials",
+  "portrait": "oriana",
+  "order": 80,
+  "story": false,
+  "title": {
+   "pt": "As provas da Torre",
+   "en": "The Tower trials",
+   "it": "Le prove della Torre",
+   "es": "Las pruebas de la Torre",
+   "ja": "塔の試練"
+  },
+  "text": {
+   "pt": "Cada prova tem sua regra. Forja: você luta com um grupo e equipamentos emprestados. Corredor: em cada sala, escolha uma de três portas (luta, cura ou armadilha); leia as placas para pistas. Escalada: andares seguidos sem itens da mochila. A primeira vitória dá um selo de prata; a prova de ouro é mais difícil e dá o selo de ouro.",
+   "en": "Each trial has its own rule. Forge: you fight with a borrowed party and gear. Corridor: in each room, pick one of three doors (fight, heal or trap); read the plaques for hints. Climb: consecutive floors without bag items. The first win gives a silver seal; the gold trial is harder and grants the gold seal.",
+   "it": "Ogni prova ha la sua regola. Forgia: combatti con gruppo ed equipaggiamento in prestito. Corridoio: in ogni stanza scegli una di tre porte (lotta, cura o trappola); leggi le targhe per gli indizi. Scalata: piani di fila senza oggetti della borsa. La prima vittoria dà un sigillo d'argento; la prova d'oro è più dura e dà il sigillo d'oro.",
+   "es": "Cada prueba tiene su regla. Forja: luchas con un grupo y equipo prestados. Corredor: en cada sala elige una de tres puertas (lucha, cura o trampa); lee las placas para pistas. Escalada: pisos seguidos sin objetos de la bolsa. La primera victoria da un sello de plata; la prueba de oro es más dura y da el sello de oro.",
+   "ja": "試練ごとに規則がある。鍛冶場：借りた仲間と装備で戦う。回廊：各部屋で三つの扉（戦い・回復・罠）から一つを選ぶ。銘板に手がかりがある。登攀：鞄の道具なしで階を連続で進む。初勝利で銀の印、より厳しい金の試練で金の印。"
+  }
+ },
+ "pg_seals": {
+  "id": "pg_seals",
+  "portrait": "oriana",
+  "order": 81,
+  "story": false,
+  "title": {
+   "pt": "Selos da Torre",
+   "en": "Tower seals",
+   "it": "Sigilli della Torre",
+   "es": "Sellos de la Torre",
+   "ja": "塔の印"
+  },
+  "text": {
+   "pt": "O quadro mostra seus selos. Prata conta um, ouro conta dois. Com seis, a escada para o Abismo das Auroras se abre.",
+   "en": "The board shows your seals. Silver counts as one, gold as two. With six, the stairs to the Abyss of Auroras open.",
+   "it": "La bacheca mostra i tuoi sigilli. L'argento vale uno, l'oro due. Con sei, la scala per l'Abisso delle Aurore si apre.",
+   "es": "El tablero muestra tus sellos. La plata cuenta uno, el oro dos. Con seis, se abre la escalera al Abismo de las Auroras.",
+   "ja": "掲示板に印が表示される。銀は一つ、金は二つ。六つ揃えばオーロラの深淵への階段が開く。"
+  }
+ },
+ "pg_wish": {
+  "id": "pg_wish",
+  "portrait": "oriana",
+  "order": 82,
+  "story": false,
+  "title": {
+   "pt": "O desejo da aurora",
+   "en": "The aurora wish",
+   "it": "Il desiderio dell'aurora",
+   "es": "El deseo de la aurora",
+   "ja": "オーロラの願い"
+  },
+  "text": {
+   "pt": "Junte três Centelhas da Aurora (provas, ecos, baús e criaturas raras) e faça um desejo no altar: experiência, AP, uma relíquia, um lugar novo ou um desafio. Pode desejar quantas vezes quiser.",
+   "en": "Gather three Aurora Sparks (trials, echoes, chests and rare creatures) and make a wish at the altar: experience, AP, a relic, a new place or a challenge. You may wish as often as you like.",
+   "it": "Raccogli tre Scintille dell'Aurora (prove, echi, forzieri e creature rare) ed esprimi un desiderio all'altare: esperienza, PA, una reliquia, un luogo nuovo o una sfida. Puoi desiderare quante volte vuoi.",
+   "es": "Reúne tres Chispas de la Aurora (pruebas, ecos, cofres y criaturas raras) y pide un deseo en el altar: experiencia, PA, una reliquia, un lugar nuevo o un desafío. Puedes pedir cuantas veces quieras.",
+   "ja": "オーロラの火花を三つ集め（試練、残響、宝箱、珍しい魔物）、祭壇で願う。経験値、AP、遺物、新たな場所、挑戦。何度でも願える。"
+  }
+ }
+}

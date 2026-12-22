@@ -1,0 +1,959 @@
+{
+ "norte_claro": {
+  "id": "norte_claro",
+  "name": {
+   "pt": "Planalto Boreal",
+   "en": "Boreal Highlands",
+   "it": "Altopiano Boreale",
+   "es": "Meseta Boreal",
+   "ja": "ボレアル高原"
+  },
+  "type": "route",
+  "music": "field",
+  "bg": "#1a3a34",
+  "tileset": "grass",
+  "rows": [
+   "##############################################",
+   "####rrrrr##########ppZpppZpp##########TTTTT###",
+   "###rr...rr########pp.......pp########TTTTTTT##",
+   "##rr..u..rr#######p....D....p######...TTTTTT##",
+   "##r.......r#######pp.......pp####.....TTTT..##",
+   "##rr.....rr#####....ppp=ppp.......f.........##",
+   "###rrr.rrr####..TT.L...=...L...........r....##",
+   "#####...######.TTTT....=.........TTT........##",
+   "####.....=======TT..f..=...f.....TTTT...c...##",
+   "###.TTT..=.............=..........TT.........#",
+   "##.TTTTT.=.....###.....=....###..............#",
+   "##..TTT..=....#####....=...#####.....fff.....#",
+   "##.......=.....###.....=....###.....fffff....#",
+   "###..f...==============O=================....#",
+   "###....................=..............=......#",
+   "##..r.......TTTT.......=......TTTT....=..TT..#",
+   "##.........TTTTTT......=.....TTTTTT...=.TTTT.#",
+   "##...WWWW...TTTT.......=......TTTT....=..TT..#",
+   "##..WWWWWW.............=..............=......#",
+   "##..WWWWWWW....RRRR....=....f.........=..r...#",
+   "##...WWWWW.....HHHH....=.......TTT....=......#",
+   "###...WWW......HDHH....=......TTTTT...=......#",
+   "###..........L......L..=.......TTT....=...f..#",
+   "####...f...............=..............=......#",
+   "####...........f.......=.....r........=.....##",
+   "#####..................=..............=....###",
+   "######.....r...........=..........f...=..#####",
+   "#######...........ffff=====ffff.......=.######",
+   "##########...........f=====f..........S#######",
+   "######################===#####################"
+  ],
+  "spawn": {
+   "x": 23,
+   "y": 26
+  },
+  "weather": "fireflies",
+  "battleBg": "field",
+  "waystone": {
+   "x": 26,
+   "y": 24
+  },
+  "encounters": {
+   "region": "norte_claro",
+   "rate": 0.1
+  },
+  "onEnter": "pg_norte_chegada",
+  "npcs": [
+   {
+    "id": "oriana_norte",
+    "char": "oriana",
+    "x": 17,
+    "y": 22,
+    "dir": "down",
+    "script": "pg_npc_oriana",
+    "cond": {
+     "flag": "pg_torre_aberta",
+     "is": false
+    }
+   },
+   {
+    "id": "ilsa_norte",
+    "char": "ilsa",
+    "x": 21,
+    "y": 26,
+    "dir": "right",
+    "script": "pg_npc_ilsa_norte"
+   },
+   {
+    "id": "lenhador_boreal",
+    "char": "aldeao",
+    "x": 9,
+    "y": 21,
+    "dir": "right",
+    "script": "pg_npc_lenhador"
+   }
+  ],
+  "chests": [
+   {
+    "x": 40,
+    "y": 8,
+    "id": "pg_n1",
+    "item": "centelha_aurora",
+    "count": 1
+   }
+  ],
+  "signs": [
+   {
+    "x": 39,
+    "y": 28,
+    "text": {
+     "pt": "Mirante Boreal. Ao sul, os Picos Gélidos. Ao norte, a Torre da Aurora sob um céu que nunca conheceu cinza.",
+     "en": "Boreal Lookout. To the south, the Frostbitten Peaks. To the north, the Aurora Tower under a sky that never knew ash.",
+     "it": "Belvedere Boreale. A sud, i Picchi Gelidi. A nord, la Torre dell'Aurora sotto un cielo che non ha mai conosciuto la cenere.",
+     "es": "Mirador Boreal. Al sur, los Picos Gélidos. Al norte, la Torre de la Aurora bajo un cielo que nunca conoció la ceniza.",
+     "ja": "ボレアル展望台。南に凍てつく峰、北には灰を知らぬ空の下にオーロラの塔。"
+    }
+   },
+   {
+    "x": 15,
+    "y": 20,
+    "script": "pg_pilha_madeira"
+   }
+  ],
+  "warps": [
+   {
+    "x": 6,
+    "y": 3,
+    "to": "poco_cinza",
+    "tx": 19,
+    "ty": 25,
+    "dir": "up"
+   },
+   {
+    "x": 16,
+    "y": 21,
+    "to": "casa_oriana",
+    "tx": 9,
+    "ty": 8,
+    "dir": "up"
+   },
+   {
+    "x": 23,
+    "y": 3,
+    "to": "torre_aurora",
+    "tx": 14,
+    "ty": 15,
+    "dir": "up",
+    "cond": {
+     "flag": "pg_torre_aberta"
+    }
+   },
+   {
+    "x": 45,
+    "y": 13,
+    "to": "jardim_boreal",
+    "tx": 1,
+    "ty": 10,
+    "dir": "right",
+    "cond": {
+     "flag": "pg_jardim_aberto"
+    }
+   },
+   {
+    "x": 22,
+    "y": 29,
+    "to": "picos_gelidos",
+    "tx": 34,
+    "ty": 1,
+    "dir": "down"
+   },
+   {
+    "x": 23,
+    "y": 29,
+    "to": "picos_gelidos",
+    "tx": 35,
+    "ty": 1,
+    "dir": "down"
+   },
+   {
+    "x": 24,
+    "y": 29,
+    "to": "picos_gelidos",
+    "tx": 36,
+    "ty": 1,
+    "dir": "down"
+   }
+  ],
+  "triggers": [
+   {
+    "x": 23,
+    "y": 4,
+    "w": 1,
+    "h": 1,
+    "script": "pg_torre_selada",
+    "block": true,
+    "cond": {
+     "flag": "pg_torre_aberta",
+     "is": false
+    }
+   }
+  ],
+  "patches": [
+   {
+    "cond": {
+     "flag": "pg_jardim_aberto"
+    },
+    "x": 44,
+    "y": 12,
+    "rows": [
+     "..",
+     ".=",
+     ".."
+    ]
+   }
+  ]
+ },
+ "casa_oriana": {
+  "id": "casa_oriana",
+  "name": {
+   "pt": "Casa de Oriana",
+   "en": "Oriana's House",
+   "it": "Casa di Oriana",
+   "es": "Casa de Oriana",
+   "ja": "オリアナの家"
+  },
+  "type": "town",
+  "music": "town",
+  "bg": "#221a16",
+  "tileset": "interior",
+  "rows": [
+   "wwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwww",
+   "wwwBBoYoohooooxoeww",
+   "wwwooooooooooooooww",
+   "wwwooootoooooooooww",
+   "wwwoooooooooooooBww",
+   "wwwooooooooooooooww",
+   "wwwooooooooooooooww",
+   "wwwooooooooooooooww",
+   "wwwwwwwwwDwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 9,
+   "y": 8
+  },
+  "signs": [
+   {
+    "x": 3,
+    "y": 2,
+    "text": {
+     "pt": "Livros antigos sobre as primeiras guardiãs. Numa margem, alguém escreveu: \"O céu não precisa de dono.\"",
+     "en": "Old books about the first guardians. In one margin someone wrote: \"The sky needs no owner.\"",
+     "it": "Vecchi libri sulle prime guardiane. In un margine qualcuno ha scritto: \"Il cielo non ha bisogno di un padrone.\"",
+     "es": "Libros antiguos sobre las primeras guardianas. En un margen alguien escribió: \"El cielo no necesita dueño.\"",
+     "ja": "最初の守護者たちの古い本。余白に誰かが書いている。「空に主はいらない」"
+    }
+   },
+   {
+    "x": 9,
+    "y": 2,
+    "text": {
+     "pt": "Uma lareira que nunca juntou cinza. O fogo aqui queima azul.",
+     "en": "A hearth that never gathered ash. The fire here burns blue.",
+     "it": "Un focolare che non ha mai raccolto cenere. Qui il fuoco arde blu.",
+     "es": "Un hogar que nunca juntó ceniza. Aquí el fuego arde azul.",
+     "ja": "灰の溜まらない暖炉。ここの火は青く燃える。"
+    }
+   },
+   {
+    "x": 14,
+    "y": 2,
+    "text": {
+     "pt": "Um retrato de duas meninas diante da Torre. Uma delas tem os olhos de Oriana.",
+     "en": "A portrait of two girls before the Tower. One of them has Oriana's eyes.",
+     "it": "Un ritratto di due ragazze davanti alla Torre. Una ha gli occhi di Oriana.",
+     "es": "Un retrato de dos niñas ante la Torre. Una tiene los ojos de Oriana.",
+     "ja": "塔の前に立つ二人の少女の肖像。一人はオリアナの目をしている。"
+    }
+   }
+  ],
+  "warps": [
+   {
+    "x": 9,
+    "y": 9,
+    "to": "norte_claro",
+    "tx": 16,
+    "ty": 22,
+    "dir": "down"
+   }
+  ]
+ },
+ "poco_cinza": {
+  "id": "poco_cinza",
+  "name": {
+   "pt": "Poço da Primeira Cinza",
+   "en": "Well of the First Ash",
+   "it": "Pozzo della Prima Cenere",
+   "es": "Pozo de la Primera Ceniza",
+   "ja": "最初の灰の井戸"
+  },
+  "type": "dungeon",
+  "music": "dungeon",
+  "bg": "#0c0a14",
+  "tileset": "void",
+  "rows": [
+   "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV",
+   "VVVVVVVVVVVVVCpoooZoooopCVVVVVVVVVVV",
+   "VVVVVVVVVVVVVoooooooooooVVVVVVVVVVVV",
+   "VVVVVVVVVVVVVpoooooooopoVVVVVVVVVVVV",
+   "VVVVVVVVVVVVVVVVVVooVVVVVVVVVVVVVVVV",
+   "VVVVVVVVVVVVVVVVVVooVVVVVVVVVVVVVVVV",
+   "VVVVVcooCVVVVVVVVVooVVVVVVVVVCoocVVV",
+   "VVVVVoooooVVVVVVooooooVVVVVVooooooVV",
+   "VVVVVVooooooooooooooooooooooooooVVVV",
+   "VVVVVVVoooVVVVVVVoooVVVVVVVVVoooVVVV",
+   "VVVVVVVoooVVVVVVVVVVVVVVVVVVVoooVVVV",
+   "VVVVVVooooooVVVVVVVVVVVVVVVVooooooVV",
+   "VVVVVoooCooooooooooooooooooooooCooVV",
+   "VVVVVVoooVVVVVVVVVoooVVVVVVVVVooVVVV",
+   "VVVVVVVoVVVVVVVVVVoooVVVVVVVVVVoVVVV",
+   "VVVVVVVoVVVVVVVoooooooooVVVVVVVoVVVV",
+   "VVVVVVooooVVVVVoooooooooVVVVVVoooVVV",
+   "VVVVVooooooooooooooCooooooooooooooVV",
+   "VVVVVVooooVVVVVoooooooooVVVVVVoooVVV",
+   "VVVVVVVVVVVVVVVoooooooooVVVVVVVVVVVV",
+   "VVVVVVVVVVVVVVVVVVoooVVVVVVVVVVVVVVV",
+   "VVVVVVVVVVVVVVVVVVoooVVVVVVVVVVVVVVV",
+   "VVVVVVVVVVVVVVVVVVoooVVVVVVVVVVVVVVV",
+   "VVVVVVVVVVVVVVVVVoooooVVVVVVVVVVVVVV",
+   "VVVVVVVVVVVVVVVVVoooooVVVVVVVVVVVVVV",
+   "VVVVVVVVVVVVVVVVVVoooVVVVVVVVVVVVVVV",
+   "VVVVVVVVVVVVVVVVVVVuVVVVVVVVVVVVVVVV",
+   "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV"
+  ],
+  "spawn": {
+   "x": 19,
+   "y": 24
+  },
+  "weather": "ash",
+  "battleBg": "void",
+  "encounters": {
+   "region": "poco_cinza",
+   "rate": 0.09
+  },
+  "onEnter": "pg_poco_entrada",
+  "npcs": [],
+  "chests": [
+   {
+    "x": 5,
+    "y": 6,
+    "id": "pg_p1",
+    "item": "amostra_cinza",
+    "count": 1
+   },
+   {
+    "x": 32,
+    "y": 6,
+    "id": "pg_p2",
+    "item": "elixir",
+    "count": 2
+   }
+  ],
+  "signs": [
+   {
+    "x": 18,
+    "y": 1,
+    "script": "pg_poco_mural"
+   },
+   {
+    "x": 19,
+    "y": 17,
+    "text": {
+     "pt": "Um cristal escuro pulsa. Dentro dele, uma aurora pequena se debate como um peixe na rede.",
+     "en": "A dark crystal pulses. Inside it, a tiny aurora thrashes like a fish in a net.",
+     "it": "Un cristallo scuro pulsa. Dentro, una piccola aurora si dibatte come un pesce nella rete.",
+     "es": "Un cristal oscuro late. Dentro, una pequeña aurora se agita como un pez en la red.",
+     "ja": "暗い水晶が脈打つ。中で小さなオーロラが網の魚のようにもがいている。"
+    }
+   }
+  ],
+  "warps": [
+   {
+    "x": 19,
+    "y": 26,
+    "to": "norte_claro",
+    "tx": 6,
+    "ty": 4,
+    "dir": "down"
+   }
+  ],
+  "triggers": [
+   {
+    "x": 15,
+    "y": 2,
+    "w": 7,
+    "h": 1,
+    "script": "pg_sentinela",
+    "cond": {
+     "flag": "pg_sentinela_vencida",
+     "is": false
+    }
+   }
+  ]
+ },
+ "torre_aurora": {
+  "id": "torre_aurora",
+  "name": {
+   "pt": "Torre da Aurora",
+   "en": "Aurora Tower",
+   "it": "Torre dell'Aurora",
+   "es": "Torre de la Aurora",
+   "ja": "オーロラの塔"
+  },
+  "type": "dungeon",
+  "music": "town",
+  "bg": "#151026",
+  "tileset": "ruins",
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwuwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwpopwwwwwwwwwwwww",
+   "wwwpoooopwwwwooowwwwpoooopwww",
+   "wwwoooooowwwwooowwwwoooooowww",
+   "wwwooCooobbbbbobbbbbooCooowww",
+   "wwwoooooowwwwooowwwwoooooowww",
+   "wwwpoooopwwwwooowwwwpoooopwww",
+   "wwwwwowwwwwwwooowwwwwwwowwwww",
+   "wwwwwowwwpoooooooopwwwwowwwww",
+   "wwwwwooooooooCoooooooooowwwww",
+   "wwwwwwwwwoooooooooowwwwwwwwww",
+   "wwwwwwwwwpoZoooooZpwwwwwwwwww",
+   "wwwwwwwwwooooSoooooowwwwwwwww",
+   "wwwwwwwwwpooooooooopwwwwwwwww",
+   "wwwwwwwwwwwwwooowwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwDwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 14,
+   "y": 15
+  },
+  "weather": "dust",
+  "battleBg": "ruins",
+  "encounters": null,
+  "onEnter": "pg_torre_recuperar",
+  "onEnterOnce": false,
+  "npcs": [
+   {
+    "id": "oriana_torre",
+    "char": "oriana",
+    "x": 16,
+    "y": 13,
+    "dir": "down",
+    "script": "pg_npc_oriana_torre",
+    "cond": {
+     "flag": "pg_torre_aberta"
+    }
+   }
+  ],
+  "chests": [],
+  "signs": [
+   {
+    "x": 5,
+    "y": 5,
+    "script": "pg_prova_forja"
+   },
+   {
+    "x": 13,
+    "y": 10,
+    "script": "pg_prova_corredor"
+   },
+   {
+    "x": 22,
+    "y": 5,
+    "script": "pg_prova_escalada"
+   },
+   {
+    "x": 13,
+    "y": 13,
+    "script": "pg_quadro_selos"
+   },
+   {
+    "x": 17,
+    "y": 12,
+    "script": "pg_altar"
+   },
+   {
+    "x": 11,
+    "y": 12,
+    "text": {
+     "pt": "Uma estátua de guardiã segura uma lanterna vazia. Na base: \"Quem carrega luz, carrega peso.\"",
+     "en": "A guardian statue holds an empty lantern. On the base: \"Whoever carries light carries weight.\"",
+     "it": "Una statua di guardiana regge una lanterna vuota. Sulla base: \"Chi porta luce, porta peso.\"",
+     "es": "Una estatua de guardiana sostiene un farol vacío. En la base: \"Quien carga luz, carga peso.\"",
+     "ja": "灯の消えたランタンを掲げる守護者の像。台座に「光を運ぶ者は重みを運ぶ」。"
+    }
+   }
+  ],
+  "warps": [
+   {
+    "x": 14,
+    "y": 16,
+    "to": "norte_claro",
+    "tx": 23,
+    "ty": 4,
+    "dir": "down"
+   },
+   {
+    "x": 14,
+    "y": 1,
+    "to": "abismo_auroras_1",
+    "tx": 16,
+    "ty": 13,
+    "dir": "up",
+    "cond": {
+     "flag": "pg_seis_selos"
+    }
+   }
+  ],
+  "triggers": [
+   {
+    "x": 14,
+    "y": 2,
+    "w": 1,
+    "h": 1,
+    "script": "pg_abismo_selado",
+    "block": true,
+    "cond": {
+     "flag": "pg_seis_selos",
+     "is": false
+    }
+   }
+  ]
+ },
+ "torre_corredor": {
+  "id": "torre_corredor",
+  "name": {
+   "pt": "Corredor das Portas",
+   "en": "Corridor of Doors",
+   "it": "Corridoio delle Porte",
+   "es": "Corredor de las Puertas",
+   "ja": "扉の回廊"
+  },
+  "type": "dungeon",
+  "music": "dungeon",
+  "bg": "#151026",
+  "tileset": "ruins",
+  "rows": [
+   "wwwwwwwwwwwwwww",
+   "wwwuwwwuwwwuwww",
+   "wwpopwpopwpopww",
+   "wwoooooooooooww",
+   "wwoooooooooooww",
+   "wwoooooooooooww",
+   "wwpooooooooopww",
+   "wwwooooooooooww",
+   "wwwwwwoooowwwww",
+   "wwwwwwwuwwwwwww",
+   "wwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 7,
+   "y": 7
+  },
+  "battleBg": "ruins",
+  "encounters": null,
+  "npcs": [],
+  "chests": [],
+  "signs": [
+   {
+    "x": 2,
+    "y": 2,
+    "script": "pg_dica_0"
+   },
+   {
+    "x": 6,
+    "y": 2,
+    "script": "pg_dica_1"
+   },
+   {
+    "x": 10,
+    "y": 2,
+    "script": "pg_dica_2"
+   }
+  ],
+  "warps": [],
+  "triggers": [
+   {
+    "x": 3,
+    "y": 1,
+    "w": 1,
+    "h": 1,
+    "script": "pg_porta_0"
+   },
+   {
+    "x": 7,
+    "y": 1,
+    "w": 1,
+    "h": 1,
+    "script": "pg_porta_1"
+   },
+   {
+    "x": 11,
+    "y": 1,
+    "w": 1,
+    "h": 1,
+    "script": "pg_porta_2"
+   },
+   {
+    "x": 7,
+    "y": 9,
+    "w": 1,
+    "h": 1,
+    "script": "pg_corredor_saida"
+   }
+  ]
+ },
+ "abismo_auroras_1": {
+  "id": "abismo_auroras_1",
+  "name": {
+   "pt": "Abismo das Auroras: Salão da Fome",
+   "en": "Abyss of Auroras: Hall of Hunger",
+   "it": "Abisso delle Aurore: Sala della Fame",
+   "es": "Abismo de las Auroras: Salón del Hambre",
+   "ja": "オーロラの深淵・飢えの間"
+  },
+  "type": "dungeon",
+  "music": "final",
+  "bg": "#07050e",
+  "tileset": "void",
+  "rows": [
+   "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV",
+   "VVVVVVVVVVVVVVVuVVVVVVVVVVVVVVVVVV",
+   "VVVVVVVVVVVVVVpopVVVVVVVVVVVVVVVVV",
+   "VVVVVVVVVVVVVVCooVVVVVVVVVVVVVVVVV",
+   "VVVVVVCooooooooooooooooooCVVVVVVVV",
+   "VVVVVVoooVVVVVVoooVVVVVVoooVVVVVVV",
+   "VVVVVVoooVVVVVVoooVVVVVVoooVVVVVVV",
+   "VVVcoooooVVVVVVoooVVVVVVooooocVVVV",
+   "VVVVVVoooVVVVVVoooVVVVVVoooVVVVVVV",
+   "VVVVVVoooooooooooooooooooooVVVVVVV",
+   "VVVVVVVVVVVVVVoooooVVVVVVVVVVVVVVV",
+   "VVVVVVVVVVVVVVoooooVVVVVVVVVVVVVVV",
+   "VVVVVVVVVVVVVVVoooVVVVVVVVVVVVVVVV",
+   "VVVVVVVVVVVVVVVoooVVVVVVVVVVVVVVVV",
+   "VVVVVVVVVVVVVVVVuVVVVVVVVVVVVVVVVV",
+   "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV"
+  ],
+  "spawn": {
+   "x": 16,
+   "y": 13
+  },
+  "weather": "embers",
+  "battleBg": "void",
+  "encounters": {
+   "region": "abismo_auroras",
+   "rate": 0.12
+  },
+  "onEnter": "pg_abismo1_entrada",
+  "npcs": [],
+  "chests": [
+   {
+    "x": 3,
+    "y": 7,
+    "id": "pg_a1",
+    "item": "centelha_aurora",
+    "count": 1
+   },
+   {
+    "x": 29,
+    "y": 7,
+    "id": "pg_a2",
+    "item": "megalixir",
+    "count": 1
+   }
+  ],
+  "signs": [
+   {
+    "x": 14,
+    "y": 3,
+    "script": "pg_selo_fome"
+   }
+  ],
+  "warps": [
+   {
+    "x": 16,
+    "y": 14,
+    "to": "torre_aurora",
+    "tx": 14,
+    "ty": 3,
+    "dir": "down"
+   },
+   {
+    "x": 15,
+    "y": 1,
+    "to": "abismo_auroras_2",
+    "tx": 16,
+    "ty": 14,
+    "dir": "up",
+    "cond": {
+     "flag": "pg_fome_aberta"
+    }
+   }
+  ],
+  "triggers": [
+   {
+    "x": 15,
+    "y": 3,
+    "w": 1,
+    "h": 1,
+    "script": "pg_portao_fome",
+    "block": true,
+    "cond": {
+     "flag": "pg_fome_aberta",
+     "is": false
+    }
+   }
+  ]
+ },
+ "abismo_auroras_2": {
+  "id": "abismo_auroras_2",
+  "name": {
+   "pt": "Abismo das Auroras: Galeria sem Luz",
+   "en": "Abyss of Auroras: Lightless Gallery",
+   "it": "Abisso delle Aurore: Galleria senza Luce",
+   "es": "Abismo de las Auroras: Galería sin Luz",
+   "ja": "オーロラの深淵・光なき回廊"
+  },
+  "type": "dungeon",
+  "music": "final",
+  "bg": "#040308",
+  "tileset": "void",
+  "rows": [
+   "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV",
+   "VVVVVVVVVVVVVVVVVVVVVVVVVVVVuVVVVV",
+   "VVVVVVVVVVVVVVVVVVVVVVVVVVVoooVVVV",
+   "VVVcoooooooVVVVVVVVVVVVVVVVoooVVVV",
+   "VVVVVVVVVoVVVVVVVVVVVVVVVVVVoVVVVV",
+   "VVVVVVVVVooooooooooooVVVVVooooVVVV",
+   "VVVVVVVVVVVVVVVVVVVVoVVVVVoVVVVVVV",
+   "VVVVVVoooooooooVVVVVooooooooVVVVVV",
+   "VVVVVVoVVVVVVVoVVVVVoVVVVVVoVVVVVV",
+   "VVVVVVoVVVVVVVooooooooooVVVoVVVVVV",
+   "VVVVVVoVVVVVVVVVVVVVVVVoVVVoooocVV",
+   "VVVVVVoooooooooooooooooooVVVVVVVVV",
+   "VVVVVVVVVVVVVVVVoVVVVVVVVVVVVVVVVV",
+   "VVVVVVVVVVVVVVVVoVVVVVVVVVVVVVVVVV",
+   "VVVVVVVVVVVVVVVoooVVVVVVVVVVVVVVVV",
+   "VVVVVVVVVVVVVVVVuVVVVVVVVVVVVVVVVV",
+   "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV"
+  ],
+  "spawn": {
+   "x": 16,
+   "y": 14
+  },
+  "weather": "ash",
+  "battleBg": "void",
+  "encounters": {
+   "region": "abismo_auroras",
+   "rate": 0.15
+  },
+  "onEnter": "pg_abismo2_entrada",
+  "onEnterOnce": false,
+  "npcs": [],
+  "chests": [
+   {
+    "x": 3,
+    "y": 3,
+    "id": "pg_a3",
+    "item": "reliquia_coroa_boreal",
+    "count": 1
+   },
+   {
+    "x": 31,
+    "y": 10,
+    "id": "pg_a4",
+    "item": "centelha_aurora",
+    "count": 1
+   }
+  ],
+  "signs": [],
+  "warps": [
+   {
+    "x": 16,
+    "y": 15,
+    "to": "abismo_auroras_1",
+    "tx": 15,
+    "ty": 2,
+    "dir": "down"
+   },
+   {
+    "x": 28,
+    "y": 1,
+    "to": "abismo_auroras_3",
+    "tx": 12,
+    "ty": 10,
+    "dir": "up"
+   }
+  ],
+  "triggers": []
+ },
+ "abismo_auroras_3": {
+  "id": "abismo_auroras_3",
+  "name": {
+   "pt": "Abismo das Auroras: Coração Faminto",
+   "en": "Abyss of Auroras: Hungry Heart",
+   "it": "Abisso delle Aurore: Cuore Affamato",
+   "es": "Abismo de las Auroras: Corazón Hambriento",
+   "ja": "オーロラの深淵・飢えた心臓"
+  },
+  "type": "dungeon",
+  "music": "final",
+  "bg": "#05030a",
+  "tileset": "void",
+  "rows": [
+   "VVVVVVVVVVVVVVVVVVVVVVVVV",
+   "VVVVVVVCpoooooooopCVVVVVV",
+   "VVVVVVVoooooooooooooVVVVV",
+   "VVVVVVVoooooooooooooVVVVV",
+   "VVVVVVVpoooooooooopoVVVVV",
+   "VVVVVVVVVVVoooVVVVVVVVVVV",
+   "VVVVVVVVVVVoooVVVVVVVVVVV",
+   "VVVVVVVVVVoooooVVVVVVVVVV",
+   "VVVVVVVVVVooOooVVVVVVVVVV",
+   "VVVVVVVVVVoooooVVVVVVVVVV",
+   "VVVVVVVVVVVoooVVVVVVVVVVV",
+   "VVVVVVVVVVVVuVVVVVVVVVVVV",
+   "VVVVVVVVVVVVVVVVVVVVVVVVV"
+  ],
+  "spawn": {
+   "x": 12,
+   "y": 10
+  },
+  "weather": "embers",
+  "battleBg": "void",
+  "encounters": null,
+  "onEnter": "pg_abismo3_entrada",
+  "npcs": [],
+  "chests": [],
+  "signs": [
+   {
+    "x": 12,
+    "y": 8,
+    "script": "pg_fonte_luz"
+   }
+  ],
+  "warps": [
+   {
+    "x": 12,
+    "y": 11,
+    "to": "abismo_auroras_2",
+    "tx": 28,
+    "ty": 2,
+    "dir": "down"
+   }
+  ],
+  "triggers": [
+   {
+    "x": 11,
+    "y": 5,
+    "w": 3,
+    "h": 1,
+    "script": "pg_devorador_final",
+    "cond": {
+     "flag": "devorador_verdadeiro_derrotado",
+     "is": false
+    }
+   }
+  ]
+ },
+ "jardim_boreal": {
+  "id": "jardim_boreal",
+  "name": {
+   "pt": "Jardim Boreal",
+   "en": "Boreal Garden",
+   "it": "Giardino Boreale",
+   "es": "Jardín Boreal",
+   "ja": "北方の庭園"
+  },
+  "type": "route",
+  "music": "field",
+  "bg": "#1d3d2c",
+  "tileset": "forest",
+  "rows": [
+   "##############################",
+   "########...ff...TTTT..f..#####",
+   "#####c...f....TTTTTT..TTT..###",
+   "####....TTT.....TT...TTTTT..##",
+   "###....TTTTT.f....ff..TTT...##",
+   "##...f..TTT......ffff.....f..#",
+   "#..TT.........O..ffff..r.....#",
+   "#..TTTTT..........ff....TTT..#",
+   "#...TTT..r....f........TTTTT.#",
+   "=..........ff.......c...TTT..#",
+   "=.....f....ff.TTTT..f.......##",
+   "=...........TTTTTT.........###",
+   "#####..f.....TTTT.....f...####",
+   "##############################"
+  ],
+  "spawn": {
+   "x": 1,
+   "y": 10
+  },
+  "weather": "fireflies",
+  "battleBg": "forest",
+  "encounters": {
+   "region": "jardim_boreal",
+   "rate": 0.12
+  },
+  "onEnter": "pg_jardim_chegada",
+  "npcs": [],
+  "chests": [
+   {
+    "x": 5,
+    "y": 2,
+    "id": "pg_j1",
+    "item": "centelha_aurora",
+    "count": 2
+   },
+   {
+    "x": 20,
+    "y": 9,
+    "id": "pg_j2",
+    "item": "anel_fenix",
+    "count": 1
+   }
+  ],
+  "signs": [
+   {
+    "x": 14,
+    "y": 6,
+    "script": "pg_fonte_luz"
+   }
+  ],
+  "warps": [
+   {
+    "x": 0,
+    "y": 9,
+    "to": "norte_claro",
+    "tx": 44,
+    "ty": 13,
+    "dir": "left"
+   },
+   {
+    "x": 0,
+    "y": 10,
+    "to": "norte_claro",
+    "tx": 44,
+    "ty": 13,
+    "dir": "left"
+   },
+   {
+    "x": 0,
+    "y": 11,
+    "to": "norte_claro",
+    "tx": 44,
+    "ty": 13,
+    "dir": "left"
+   }
+  ],
+  "triggers": []
+ }
+}

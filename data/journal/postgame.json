@@ -1,0 +1,36 @@
+{
+ "j_pg_norte": {
+  "id": "j_pg_norte",
+  "title": {
+   "pt": "O Mundo Depois da Aurora",
+   "en": "The World After the Aurora",
+   "it": "Il Mondo Dopo l'Aurora",
+   "es": "El Mundo Después de la Aurora",
+   "ja": "オーロラのあとの世界"
+  },
+  "text": {
+   "pt": "A cinza não era de Caelum. Era o resto do que o Devorador de Auroras não conseguiu engolir. No fundo do Poço da Primeira Cinza, Lyra leu o mural e entendeu por que a Torre guarda seis selos.",
+   "en": "The ash was never Caelum's. It was what the Aurora Eater could not swallow. At the bottom of the Well of the First Ash, Lyra read the mural and understood why the Tower keeps six seals.",
+   "it": "La cenere non era di Caelum. Era ciò che il Divoratore di Aurore non riusciva a inghiottire. In fondo al Pozzo della Prima Cenere, Lyra ha letto il murale e capito perché la Torre custodisce sei sigilli.",
+   "es": "La ceniza nunca fue de Caelum. Era lo que el Devorador de Auroras no pudo tragar. En el fondo del Pozo de la Primera Ceniza, Lyra leyó el mural y entendió por qué la Torre guarda seis sellos.",
+   "ja": "灰はカエルムのものではなかった。オーロラを喰らうものが呑み込めなかった残り滓だ。最初の灰の井戸の底で、リラは壁画を読み、塔が六つの印を守る理由を知った。"
+  }
+ },
+ "j_pg_devorador": {
+  "id": "j_pg_devorador",
+  "title": {
+   "pt": "A Nona Vida",
+   "en": "The Ninth Life",
+   "it": "La Nona Vita",
+   "es": "La Novena Vida",
+   "ja": "九つ目の命"
+  },
+  "text": {
+   "pt": "No Coração Faminto, o Devorador de Auroras caiu. Nove luzes pequenas subiram e se juntaram ao céu. Bartolomeu diz que nunca teve dúvida. Ninguém acredita, e ele finge não ouvir.",
+   "en": "In the Hungry Heart, the Aurora Eater fell. Nine small lights rose and joined the sky. Bartolomeu says he never doubted it. Nobody believes him, and he pretends not to hear.",
+   "it": "Nel Cuore Affamato, il Divoratore di Aurore è caduto. Nove piccole luci sono salite fino al cielo. Bartolomeo dice di non aver mai dubitato. Nessuno gli crede, e lui fa finta di non sentire.",
+   "es": "En el Corazón Hambriento cayó el Devorador de Auroras. Nueve lucecitas subieron y se unieron al cielo. Bartolomé dice que nunca lo dudó. Nadie le cree, y él finge no oír.",
+   "ja": "飢えた心臓で、オーロラを喰らうものは倒れた。九つの小さな光が昇り、空に溶けた。バルトロメウは疑ったことなどないと言う。誰も信じないが、彼は聞こえないふりをする。"
+  }
+ }
+}

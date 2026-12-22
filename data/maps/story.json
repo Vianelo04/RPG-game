@@ -1,0 +1,1766 @@
+{
+ "costa_leste": {
+  "id": "costa_leste",
+  "name": {
+   "pt": "Costa Leste",
+   "en": "East Coast",
+   "it": "Costa Est",
+   "es": "Costa Este",
+   "ja": "東海岸"
+  },
+  "type": "route",
+  "music": "field",
+  "bg": "#1d3a4a",
+  "tileset": "grass",
+  "rows": [
+   "##############################################",
+   "##.c..###.........####......###......L...#####",
+   "##....###...f.....####.TTTT.###......p.c.#####",
+   "####J####...........................Zp...#####",
+   "#...............==================..###..#####",
+   "#...............=................=..#u#..#####",
+   "#........S......=..........f.....=====.....###",
+   "#...............=..........................###",
+   "=================......k..k....TTTTTT......###",
+   "=================.......xe.....TTTTTT......###",
+   "=================..............TTTTTT......###",
+   "#.......TTTTT...=........N.....TTTTTT......###",
+   "#......fTTTTT...=......................#######",
+   "#.......TTTTT...===============........#S..###",
+   "#..RRRR...RRRR......=.........=........#..c###",
+   "#..HHDH...HHDH......=.........=........#...###",
+   "#...................=..k.k....=........#...###",
+   "#....O.....x.e...S..=.........=........##.####",
+   "ssssssssUsssssssssssbsssssssssssssssssssssss##",
+   "sssssssssssssssUssssbsssssssssssssssssssssss##",
+   "WWWWWWWWWWWWWWWWWWWWbWWWWWWWWWWWWWWWWWWWWWss##",
+   "WWWWWWWWWWWWWWWWWWWWbWWWWWWWWWWssEWWWWWWWWss##",
+   "WWWWWWWWWWWWWWWWWWWWPWWWWWWWWWWscsWWWWWWWWWW##",
+   "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW##",
+   "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW##"
+  ],
+  "spawn": {
+   "x": 2,
+   "y": 9
+  },
+  "encounters": {
+   "region": "costa_leste",
+   "rate": 0.1
+  },
+  "npcs": [
+   {
+    "id": "nara",
+    "char": "nara",
+    "x": 7,
+    "y": 16,
+    "dir": "down",
+    "script": "npcd_nara"
+   },
+   {
+    "id": "caco",
+    "char": "caco",
+    "x": 15,
+    "y": 16,
+    "dir": "down",
+    "script": "npcd_caco",
+    "wander": true
+   },
+   {
+    "id": "pescador",
+    "char": "pescador",
+    "x": 18,
+    "y": 19,
+    "dir": "right",
+    "script": "npcd_pescador"
+   },
+   {
+    "id": "ilda",
+    "char": "ilda",
+    "x": 40,
+    "y": 4,
+    "dir": "left",
+    "script": "npc_ilda",
+    "cond": {
+     "flag": "mira_joined"
+    }
+   },
+   {
+    "id": "sef_salina",
+    "char": "sef",
+    "x": 21,
+    "y": 18,
+    "dir": "left",
+    "script": "ev_sef_salina",
+    "cond": [
+     {
+      "quest": "mq13_costa",
+      "status": "active"
+     },
+     {
+      "flag": "sef_guest_costa",
+      "is": false
+     }
+    ]
+   }
+  ],
+  "chests": [
+   {
+    "x": 3,
+    "y": 1,
+    "id": "s1",
+    "item": "perola_negra",
+    "count": 1
+   },
+   {
+    "x": 39,
+    "y": 2,
+    "id": "s2",
+    "item": "pagina_lyra",
+    "count": 1,
+    "script": [
+     {
+      "journal": "j_lyra_p1"
+     }
+    ]
+   },
+   {
+    "x": 42,
+    "y": 14,
+    "id": "s3",
+    "item": "manto_salina",
+    "count": 1
+   },
+   {
+    "x": 32,
+    "y": 22,
+    "id": "s4",
+    "item": "lagrima_farol",
+    "count": 1
+   }
+  ],
+  "signs": [
+   {
+    "x": 17,
+    "y": 17,
+    "text": {
+     "pt": "Salina. Peixe fresco, redes remendadas, perguntas não.",
+     "en": "Salina. Fresh fish, mended nets, no questions.",
+     "it": "Salina. Pesce fresco, reti rammendate, niente domande.",
+     "es": "Salina. Pescado fresco, redes remendadas, nada de preguntas.",
+     "ja": "サリーナ。新鮮な魚、繕った網、詮索無用。"
+    }
+   },
+   {
+    "x": 9,
+    "y": 6,
+    "text": {
+     "pt": "→ Farol de Salina. Apagado desde que a cinza chegou.",
+     "en": "→ Salina Lighthouse. Dark since the ash came.",
+     "it": "→ Faro di Salina. Spento da quando è arrivata la cenere.",
+     "es": "→ Faro de Salina. Apagado desde que llegó la ceniza.",
+     "ja": "→ サリーナ灯台。灰が来てから消えたまま。"
+    }
+   },
+   {
+    "x": 40,
+    "y": 13,
+    "text": {
+     "pt": "Enseada dos Naufrágios. Tábuas de três barcos diferentes, e uma capa de pescador presa num prego.",
+     "en": "Shipwreck Cove. Planks from three different boats, and a fisher's cloak caught on a nail.",
+     "it": "Insenatura dei Naufragi. Assi di tre barche diverse e un mantello da pescatore impigliato a un chiodo.",
+     "es": "Ensenada de los Naufragios. Tablas de tres barcos distintos y una capa de pescador enganchada en un clavo.",
+     "ja": "難破の入り江。三隻の舟の板切れと、釘に掛かった漁師の外套。"
+    }
+   },
+   {
+    "x": 25,
+    "y": 11,
+    "script": "ev_fogueira"
+   },
+   {
+    "x": 13,
+    "y": 17,
+    "script": "ev_caco_barril"
+   }
+  ],
+  "triggers": [
+   {
+    "x": 37,
+    "y": 6,
+    "w": 1,
+    "h": 1,
+    "script": "ev_gruta_fechada",
+    "cond": {
+     "flag": "sef_guest_costa",
+     "is": false
+    },
+    "block": true
+   },
+   {
+    "x": 20,
+    "y": 20,
+    "w": 1,
+    "h": 2,
+    "script": "ev_sef_pier",
+    "cond": [
+     {
+      "quest": "sq_sef_3",
+      "status": "active"
+     },
+     {
+      "flag": "sef_seis_fitas",
+      "is": false
+     }
+    ]
+   }
+  ],
+  "warps": [
+   {
+    "x": 0,
+    "y": 8,
+    "to": "porto_lumen",
+    "tx": 54,
+    "ty": 8,
+    "dir": "left"
+   },
+   {
+    "x": 0,
+    "y": 9,
+    "to": "porto_lumen",
+    "tx": 54,
+    "ty": 9,
+    "dir": "left"
+   },
+   {
+    "x": 0,
+    "y": 10,
+    "to": "porto_lumen",
+    "tx": 54,
+    "ty": 10,
+    "dir": "left"
+   },
+   {
+    "x": 5,
+    "y": 15,
+    "to": "casa_nara",
+    "tx": 13,
+    "ty": 11,
+    "dir": "up"
+   },
+   {
+    "x": 12,
+    "y": 15,
+    "to": "armazem_salina",
+    "tx": 13,
+    "ty": 11,
+    "dir": "up"
+   },
+   {
+    "x": 37,
+    "y": 5,
+    "to": "gruta_farol",
+    "tx": 19,
+    "ty": 27,
+    "dir": "up"
+   }
+  ],
+  "weather": "",
+  "fastTravel": true,
+  "waystone": {
+   "x": 18,
+   "y": 11
+  },
+  "worldPos": [
+   0.9,
+   0.74
+  ],
+  "onEnter": "ev_costa_chegada",
+  "field": [
+   {
+    "id": "rocha",
+    "x": 4,
+    "y": 3,
+    "kind": "crack"
+   },
+   {
+    "id": "alvo",
+    "x": 33,
+    "y": 21,
+    "kind": "switch",
+    "from": [
+     32,
+     19
+    ]
+   }
+  ],
+  "patches": [
+   {
+    "cond": {
+     "flag": "fo_costa_leste_alvo"
+    },
+    "x": 32,
+    "y": 20,
+    "rows": [
+     "b"
+    ]
+   },
+   {
+    "cond": {
+     "flag": "frag_costa"
+    },
+    "x": 22,
+    "y": 21,
+    "rows": [
+     "P  P"
+    ]
+   }
+  ]
+ },
+ "gruta_farol": {
+  "id": "gruta_farol",
+  "name": {
+   "pt": "Gruta do Farol",
+   "en": "Lighthouse Grotto",
+   "it": "Grotta del Faro",
+   "es": "Gruta del Faro",
+   "ja": "灯台の洞窟"
+  },
+  "type": "dungeon",
+  "music": "dungeon",
+  "bg": "#0e1a2a",
+  "tileset": "cave",
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwWWWooooooooWWWwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwWWWooooooooWWWwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwWWWooooooooWWWwwwwwwwwwwwww",
+   "wwIIIooooowwwoPooooooooooPowwwwwwwwwwwww",
+   "wwIooooooowwwoooooooooooooowwwwwwwocowww",
+   "wwIoooWWoowwwoooooooooooooowwwwwwwooowww",
+   "wwooooWWoowwwwwwwwwowwwwwwwwwwwwwwooowww",
+   "wwooooWWoowwwwwwwwwowwwwwwwwwwwwwwwKwwww",
+   "wwooooWWoowwwwwwwwwowwwwwwwwwwwwooooooww",
+   "wwooooWWoowwwwwwwwwowwwwwwwwwwwwoCooooww",
+   "wwoooooooowwwwwwwwwKwwwwwwwwwwwwooooooww",
+   "wwocoooooowwoooooooooooooooowWWwooooooww",
+   "wwoooooooowwooooooooooooCooowWWwooooSoww",
+   "wwwwooooooooooooooooooooooooooooooooooww",
+   "wwwwwwwwwwwwooooCooooooooooowwwwooooooww",
+   "wwwwwwwwwwwwoooooooooooooooowwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwowwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwowwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwowwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwowwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwKwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwoooSoooooooowwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwoooooooooooowwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwoooooooooocowwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwoWWooooooooowwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwoWWooooooooowwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwoooooooooooowwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwoooooooooooowwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwooowwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 19,
+   "y": 27
+  },
+  "encounters": {
+   "region": "gruta_farol",
+   "rate": 0.08
+  },
+  "npcs": [
+   {
+    "id": "sef_jaula",
+    "char": "sef",
+    "x": 3,
+    "y": 7,
+    "dir": "right",
+    "script": "ev_sef_jaula",
+    "cond": [
+     {
+      "flag": "sef_capturada"
+     },
+     {
+      "flag": "sef_resgatada",
+      "is": false
+     }
+    ]
+   },
+   {
+    "id": "mao_torta",
+    "char": "mao_torta",
+    "x": 19,
+    "y": 2,
+    "dir": "down",
+    "script": "ev_mao_torta",
+    "cond": [
+     {
+      "flag": "sef_resgatada"
+     },
+     {
+      "flag": "mao_torta_derrotado",
+      "is": false
+     }
+    ]
+   }
+  ],
+  "chests": [
+   {
+    "x": 35,
+    "y": 5,
+    "id": "g1",
+    "item": "pagina_lyra",
+    "count": 1,
+    "script": [
+     {
+      "journal": "j_lyra_p2"
+     }
+    ]
+   },
+   {
+    "x": 24,
+    "y": 24,
+    "id": "g2",
+    "item": "amuleto_farol",
+    "count": 1
+   },
+   {
+    "x": 3,
+    "y": 12,
+    "id": "g3",
+    "item": "adaga_mare",
+    "count": 1
+   }
+  ],
+  "signs": [
+   {
+    "x": 17,
+    "y": 22,
+    "text": {
+     "pt": "Na tranca, três símbolos gravados em ordem: ÂNCORA, SINO, CHAVE. Embaixo, riscado à faca: \"M.T.\"",
+     "en": "On the lock, three symbols carved in order: ANCHOR, BELL, KEY. Below, knife-scratched: \"C.H.\"",
+     "it": "Sulla serratura, tre simboli incisi in ordine: ANCORA, CAMPANA, CHIAVE. Sotto, graffiato a coltello: \"M.S.\"",
+     "es": "En la cerradura, tres símbolos grabados en orden: ANCLA, CAMPANA, LLAVE. Debajo, rayado a cuchillo: \"M.T.\"",
+     "ja": "錠に三つの印が順に刻まれている：錨、鐘、鍵。その下にナイフで「M.T.」。"
+    }
+   },
+   {
+    "x": 36,
+    "y": 13,
+    "script": "ev_caderno"
+   }
+  ],
+  "triggers": [
+   {
+    "x": 12,
+    "y": 15,
+    "w": 16,
+    "h": 1,
+    "script": "ev_gruta_emboscada",
+    "cond": [
+     {
+      "flag": "sef_guest_costa"
+     },
+     {
+      "flag": "sef_capturada",
+      "is": false
+     }
+    ],
+    "once": true
+   },
+   {
+    "x": 13,
+    "y": 5,
+    "w": 14,
+    "h": 1,
+    "script": "ev_mao_torta",
+    "cond": [
+     {
+      "flag": "sef_resgatada"
+     },
+     {
+      "flag": "mao_torta_derrotado",
+      "is": false
+     }
+    ]
+   }
+  ],
+  "warps": [
+   {
+    "x": 18,
+    "y": 29,
+    "to": "costa_leste",
+    "tx": 37,
+    "ty": 6,
+    "dir": "down"
+   },
+   {
+    "x": 19,
+    "y": 29,
+    "to": "costa_leste",
+    "tx": 37,
+    "ty": 6,
+    "dir": "down"
+   },
+   {
+    "x": 20,
+    "y": 29,
+    "to": "costa_leste",
+    "tx": 37,
+    "ty": 6,
+    "dir": "down"
+   }
+  ],
+  "weather": "",
+  "worldPos": [
+   0.95,
+   0.6
+  ],
+  "onEnter": "ev_gruta_chegada",
+  "field": [
+   {
+    "id": "tranca1",
+    "x": 19,
+    "y": 21,
+    "kind": "lock"
+   },
+   {
+    "id": "tranca2",
+    "x": 19,
+    "y": 11,
+    "kind": "lock",
+    "cond": {
+     "flag": "sef_capturada"
+    }
+   },
+   {
+    "id": "tranca3",
+    "x": 35,
+    "y": 8,
+    "kind": "lock"
+   }
+  ]
+ },
+ "vale_fundo": {
+  "id": "vale_fundo",
+  "name": {
+   "pt": "Vale Fundo",
+   "en": "Deepvale",
+   "it": "Valle Fondo",
+   "es": "Valle Hondo",
+   "ja": "深谷の村"
+  },
+  "type": "route",
+  "music": "field",
+  "bg": "#2a2a1c",
+  "tileset": "grass",
+  "rows": [
+   "##############################################",
+   "###########.......e.....k.e.........##########",
+   "###########.........N...............##########",
+   "###########..................f......##########",
+   "######################l###########W..........#",
+   "###########.....FFFF..=..FFFF.....W.TTTTTT...#",
+   "#..###.......r........=...........W.TTTTcT...#",
+   "#..#u#................=...........W.TTTTTT...#",
+   "#....=................=...........W.TTTTTTS..#",
+   "#....=..r......f......=.......====b=TTTTTT====",
+   "####.=................=.......====b===========",
+   "##cJ.=..............Z.=.......=...W..........#",
+   "####.=...f............=....O..=...WWWWWWWW...#",
+   "#....=...........S....=.......=..............#",
+   "#....=......===================..............#",
+   "#....=......=................................#",
+   "#....=......=.RRRRR.....TTTTT...RRRRRR.......#",
+   "#....=......=.RRRRR.....TTTTT...RRRRRR.......#",
+   "#....=......=.HHDHH.....f.f.f...HHDHHH.......#",
+   "#....=......=.............xx............#Q##.#",
+   "#....========....................f......#.c#.#",
+   "#.......................................#.##.#",
+   "#########.TTTT..............TTTTTT....########",
+   "#########.TTTT..............TTTTTT....########",
+   "########....................TTTTTT....########",
+   "#########.............................########",
+   "#########.............................########",
+   "##############################################"
+  ],
+  "spawn": {
+   "x": 43,
+   "y": 9
+  },
+  "encounters": {
+   "region": "vale_fundo",
+   "rate": 0.09
+  },
+  "npcs": [
+   {
+    "id": "dalva",
+    "char": "dalva",
+    "x": 16,
+    "y": 20,
+    "dir": "down",
+    "script": "npcd_dalva"
+   },
+   {
+    "id": "jonas",
+    "char": "jonas",
+    "x": 21,
+    "y": 12,
+    "dir": "down",
+    "script": "npcd_jonas",
+    "wander": true
+   },
+   {
+    "id": "orlo",
+    "char": "orlo",
+    "x": 29,
+    "y": 19,
+    "dir": "left",
+    "script": "npcd_orlo"
+   },
+   {
+    "id": "ruy",
+    "char": "ruy",
+    "x": 22,
+    "y": 2,
+    "dir": "down",
+    "script": "ev_ruy",
+    "cond": [
+     {
+      "quest": "mq14_vale",
+      "status": "active"
+     },
+     {
+      "flag": "ruy_encontrado",
+      "is": false
+     }
+    ]
+   },
+   {
+    "id": "ruy_vila",
+    "char": "ruy",
+    "x": 25,
+    "y": 20,
+    "dir": "up",
+    "script": "npc_ruy_vila",
+    "cond": {
+     "flag": "ruy_encontrado"
+    }
+   }
+  ],
+  "chests": [
+   {
+    "x": 40,
+    "y": 6,
+    "id": "v1",
+    "item": "couraca_vale",
+    "count": 1
+   },
+   {
+    "x": 2,
+    "y": 11,
+    "id": "v2",
+    "item": "seiva_antiga",
+    "count": 1
+   },
+   {
+    "x": 42,
+    "y": 20,
+    "id": "v3",
+    "item": "pagina_lyra",
+    "count": 1,
+    "script": [
+     {
+      "journal": "j_lyra_p3"
+     }
+    ]
+   }
+  ],
+  "signs": [
+   {
+    "x": 17,
+    "y": 13,
+    "text": {
+     "pt": "Vale Fundo. Trinta famílias. Um celeiro que não queimou.",
+     "en": "Deepvale. Thirty families. One barn that did not burn.",
+     "it": "Valle Fondo. Trenta famiglie. Un granaio che non è bruciato.",
+     "es": "Valle Hondo. Treinta familias. Un granero que no ardió.",
+     "ja": "深谷の村。三十の家族。焼けなかった納屋がひとつ。"
+    }
+   },
+   {
+    "x": 42,
+    "y": 8,
+    "text": {
+     "pt": "→ Bosque Sussurrante. Leste.",
+     "en": "→ Whispering Woods. East.",
+     "it": "→ Bosco Sussurrante. Est.",
+     "es": "→ Bosque Susurrante. Este.",
+     "ja": "→ ささやきの森。東。"
+    }
+   },
+   {
+    "x": 20,
+    "y": 11,
+    "script": "ev_espantalho"
+   },
+   {
+    "x": 20,
+    "y": 2,
+    "script": "ev_fogueira"
+   },
+   {
+    "x": 13,
+    "y": 6,
+    "script": "ev_brann_toca"
+   }
+  ],
+  "triggers": [
+   {
+    "x": 4,
+    "y": 8,
+    "w": 1,
+    "h": 1,
+    "script": "ev_pedreira_fechada",
+    "cond": {
+     "flag": "ruy_encontrado",
+     "is": false
+    },
+    "block": true
+   }
+  ],
+  "warps": [
+   {
+    "x": 45,
+    "y": 9,
+    "to": "bosque_sussurrante",
+    "tx": 1,
+    "ty": 9,
+    "dir": "right"
+   },
+   {
+    "x": 45,
+    "y": 10,
+    "to": "bosque_sussurrante",
+    "tx": 1,
+    "ty": 10,
+    "dir": "right"
+   },
+   {
+    "x": 16,
+    "y": 18,
+    "to": "casa_dalva",
+    "tx": 13,
+    "ty": 11,
+    "dir": "up"
+   },
+   {
+    "x": 34,
+    "y": 18,
+    "to": "celeiro_vale",
+    "tx": 13,
+    "ty": 11,
+    "dir": "up"
+   },
+   {
+    "x": 4,
+    "y": 7,
+    "to": "pedreira_funda",
+    "tx": 20,
+    "ty": 27,
+    "dir": "up"
+   }
+  ],
+  "weather": "embers",
+  "fastTravel": true,
+  "waystone": {
+   "x": 24,
+   "y": 12
+  },
+  "worldPos": [
+   0.24,
+   0.46
+  ],
+  "onEnter": "ev_vale_chegada",
+  "field": [
+   {
+    "id": "tronco",
+    "x": 22,
+    "y": 4,
+    "kind": "push",
+    "tile": "log",
+    "to": [
+     23,
+     4
+    ]
+   },
+   {
+    "id": "rocha",
+    "x": 3,
+    "y": 11,
+    "kind": "crack"
+   },
+   {
+    "id": "selo",
+    "x": 41,
+    "y": 19,
+    "kind": "seal",
+    "then": [
+     {
+      "narrate": {
+       "pt": "As runas do selo se acendem sob a voz de Mira: \"Seis guardiões se deram à luz. O sétimo pediu para ficar com os seus. Chamaram isso de traição.\"",
+       "en": "The seal's runes light under Mira's voice: \"Six guardians gave themselves to the light. The seventh asked to stay with her own. They called it betrayal.\"",
+       "it": "Le rune del sigillo si accendono sotto la voce di Mira: \"Sei guardiani si diedero alla luce. Il settimo chiese di restare con i suoi. Lo chiamarono tradimento.\"",
+       "es": "Las runas del sello se encienden bajo la voz de Mira: \"Seis guardianes se entregaron a la luz. El séptimo pidió quedarse con los suyos. Lo llamaron traición.\"",
+       "ja": "ミラの声に封印のルーンが灯る。「六人の守護者は光に身を捧げた。七人目は自分の大切な者のそばに残りたいと願った。人はそれを裏切りと呼んだ」"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "pedreira_funda": {
+  "id": "pedreira_funda",
+  "name": {
+   "pt": "Pedreira Funda",
+   "en": "Deep Quarry",
+   "it": "Cava Profonda",
+   "es": "Cantera Honda",
+   "ja": "深き石切場"
+  },
+  "type": "dungeon",
+  "music": "dungeon",
+  "bg": "#2a140a",
+  "tileset": "cave",
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwoooXXXooooCooooXXXoowwwwwwwwww",
+   "wwwocowwwwoooXXXoooooooooXXXoowwwwwwwwww",
+   "wwwooowwwwoooooooooooooooooooowwwwwwwwww",
+   "wwoooooooooooooooooooooooooooowwwwwwwwww",
+   "wwoooooooooooowwwwwwwwWwwwwwwwwwwwwwwwww",
+   "wwooooooooooooowwwwwwwWwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwowwwwwwwWwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwowwwwwwwbwwwwwoooooowwwwww",
+   "wwwwwwwwwwwwwwrowwwwwwWwwwwwooocoowwwwww",
+   "wwwwwwwwwwwwwwowwwwwwwWwwwwwoooooowwwwww",
+   "wwwwwwwwwwwwwwowwwwwwwWwwwwwoooooowwwwww",
+   "wwwwwwwwwwwwwwowwwwwwwWwwwwwoooooowwwwww",
+   "wwwwwwwwooSooooooooooooooooooooowwwwwwww",
+   "wwwwwwwwoXXXXooooooooooooooooooowwwwwwww",
+   "wwwwwwwwoXXXXooooooooooooCoooooowwwwwwww",
+   "wwwwwwwwoooooooooooooooooooooooowwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwowwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwowwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwowwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwroowwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwowwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwowwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwooooooooowwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwooooooooowwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwooSoooooowwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwooooooooowwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwooooooooowwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwooooooooowwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwooowwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 20,
+   "y": 27
+  },
+  "encounters": {
+   "region": "pedreira_funda",
+   "rate": 0.08
+  },
+  "npcs": [],
+  "chests": [
+   {
+    "x": 31,
+    "y": 9,
+    "id": "p1",
+    "item": "escudo_vale",
+    "count": 1
+   },
+   {
+    "x": 4,
+    "y": 2,
+    "id": "p2",
+    "item": "ambar_vivo",
+    "count": 1
+   }
+  ],
+  "signs": [
+   {
+    "x": 25,
+    "y": 15,
+    "script": "ev_tova_forja_quest"
+   },
+   {
+    "x": 18,
+    "y": 25,
+    "text": {
+     "pt": "Placa da pedreira: \"Turno da noite cancelado. A pedra está quente demais. Não empurrem as rochas da comporta sem o mestre Orlo.\"",
+     "en": "Quarry sign: \"Night shift cancelled. The stone is too hot. Do not push the floodgate rocks without master Orlo.\"",
+     "it": "Cartello della cava: \"Turno di notte annullato. La pietra è troppo calda. Non spingete le rocce della chiusa senza mastro Orlo.\"",
+     "es": "Cartel de la cantera: \"Turno de noche cancelado. La piedra está demasiado caliente. No empujen las rocas de la compuerta sin el maestro Orlo.\"",
+     "ja": "石切場の札：「夜番中止。石が熱すぎる。オルロ親方抜きで水門の岩を押すな」"
+    }
+   },
+   {
+    "x": 10,
+    "y": 13,
+    "text": {
+     "pt": "O vapor sobe onde a água do riacho subterrâneo toca a lava. Do outro lado, a brasa viva estremece e encolhe. Água vence brasa.",
+     "en": "Steam rises where the underground stream touches the lava. On the far side, the living embers shiver and shrink. Water beats ember.",
+     "it": "Il vapore sale dove il ruscello sotterraneo tocca la lava. Dall'altra parte, le braci vive tremano e si rimpiccioliscono. L'acqua vince la brace.",
+     "es": "El vapor sube donde el arroyo subterráneo toca la lava. Al otro lado, las brasas vivas tiemblan y se encogen. El agua vence a la brasa.",
+     "ja": "地下の流れが溶岩に触れる所から湯気が上がる。向こうで生きた燠が震えて縮む。水は燠に勝つ。"
+    }
+   }
+  ],
+  "triggers": [
+   {
+    "x": 16,
+    "y": 1,
+    "w": 1,
+    "h": 4,
+    "script": "ev_colosso",
+    "cond": {
+     "flag": "colosso_derrotado",
+     "is": false
+    }
+   }
+  ],
+  "warps": [
+   {
+    "x": 19,
+    "y": 29,
+    "to": "vale_fundo",
+    "tx": 4,
+    "ty": 8,
+    "dir": "down"
+   },
+   {
+    "x": 20,
+    "y": 29,
+    "to": "vale_fundo",
+    "tx": 4,
+    "ty": 8,
+    "dir": "down"
+   },
+   {
+    "x": 21,
+    "y": 29,
+    "to": "vale_fundo",
+    "tx": 4,
+    "ty": 8,
+    "dir": "down"
+   }
+  ],
+  "weather": "embers",
+  "worldPos": [
+   0.13,
+   0.38
+  ],
+  "onEnter": "ev_pedreira_chegada",
+  "field": [
+   {
+    "id": "rocha1",
+    "x": 20,
+    "y": 20,
+    "kind": "push",
+    "to": [
+     21,
+     20
+    ]
+   },
+   {
+    "id": "rocha2",
+    "x": 14,
+    "y": 9,
+    "kind": "push",
+    "to": [
+     15,
+     9
+    ]
+   }
+  ]
+ },
+ "ermo_ambar": {
+  "id": "ermo_ambar",
+  "name": {
+   "pt": "Ermo de Âmbar",
+   "en": "Amber Waste",
+   "it": "Deserto d'Ambra",
+   "es": "Páramo de Ámbar",
+   "ja": "琥珀の荒野"
+  },
+  "type": "route",
+  "music": "field",
+  "bg": "#5a3a1a",
+  "tileset": "desert",
+  "rows": [
+   "wwwwwwwwwww===wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwws===swwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwws===sssssssssssssssssssssssswwwwwwww",
+   "wssssssssss===sssssssssssssssssssssssswwuwwwww",
+   "ws......wss===sssssssssssssssssssssssssp=psssw",
+   "ws.c....wss===ssssssssssssssssssssssssss=ssssw",
+   "ws......Kss====S=========sssssssssss=====ssssw",
+   "ws..g.g.wsssssssssssssss=sssssssssss=ssssssssw",
+   "ws......wsssssssssssssss=sssssppssss=ssssssssw",
+   "wswwwwwwwsssssssssssssss=sssssZsssss=ssssssssw",
+   "wsssssssssssssssssCsssss=sssssssssss=ssssssssw",
+   "wsssssssssssssssssssssss=sSsssssssss=ssssssssw",
+   "wsssssssssssssssssssssss=============ssssssssw",
+   "wsssssssssssssssssssssss=ssssssssssssssssssssw",
+   "wsssssssssssssssssssssss=sssssssssssssssssssgw",
+   "wsssssssssssssssssssssss=ssssssssssssssssssssw",
+   "wsssssssss#.....#.ssssss=ssssssssssssssswwwwsw",
+   "wsssssssss..WWW...ssssss=ssssssssssssssswscwsw",
+   "wssssessss..WWW...=======ssssssssssssssswsswsw",
+   "wsssssssks........sssssssssssssssssssssswKwwsw",
+   "wsssssNsss.......#ssssssssssrrrrrrrssssssssssw",
+   "wsssssssksssssssssssssssssssrsssssrssssssssssw",
+   "wwwssxssssssssssssssssssssssrsZcssrssssssssssw",
+   "wwcQssssssssssssssssssssssssrsssssrssssssssssw",
+   "wwwwwwwsssssssssssssssssssssrrrJrrrssswwwwwwww",
+   "wwwwwwwssssssssssssssssssssssssssssssswwwwwwww",
+   "wwwwwwwssssssssssssssssssssssssssssssswwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 12,
+   "y": 1
+  },
+  "encounters": {
+   "region": "ermo_ambar",
+   "rate": 0.09
+  },
+  "npcs": [
+   {
+    "id": "yara",
+    "char": "yara",
+    "x": 9,
+    "y": 20,
+    "dir": "left",
+    "script": "npcd_yara"
+   },
+   {
+    "id": "kael_ermo",
+    "char": "kael",
+    "x": 38,
+    "y": 6,
+    "dir": "left",
+    "script": "ev_kael_duelo",
+    "cond": [
+     {
+      "quest": "mq15_ermo",
+      "status": "active"
+     },
+     {
+      "flag": "kael_guest_ermo",
+      "is": false
+     }
+    ]
+   },
+   {
+    "id": "caravaneiro",
+    "char": "aldeao",
+    "x": 11,
+    "y": 21,
+    "dir": "up",
+    "script": "npc_caravaneiro"
+   },
+   {
+    "id": "ordo",
+    "char": "ordo",
+    "x": 14,
+    "y": 21,
+    "dir": "left",
+    "script": "npc_ordo",
+    "cond": {
+     "flag": "frag_ermo"
+    }
+   }
+  ],
+  "chests": [
+   {
+    "x": 2,
+    "y": 23,
+    "id": "e4",
+    "item": "pagina_lyra",
+    "count": 1,
+    "script": [
+     {
+      "journal": "j_lyra_p6"
+     }
+    ]
+   },
+   {
+    "x": 3,
+    "y": 5,
+    "id": "e1",
+    "item": "pagina_lyra",
+    "count": 1,
+    "script": [
+     {
+      "journal": "j_lyra_p4"
+     }
+    ]
+   },
+   {
+    "x": 31,
+    "y": 22,
+    "id": "e2",
+    "item": "ambar_vivo",
+    "count": 1
+   },
+   {
+    "x": 42,
+    "y": 17,
+    "id": "e3",
+    "item": "manto_areia",
+    "count": 1
+   }
+  ],
+  "signs": [
+   {
+    "x": 15,
+    "y": 6,
+    "text": {
+     "pt": "Pedra-guia, meio enterrada: \"Ao norte, a Trilha. A leste, a Torre dos Ventos. Ao sul, só areia e quem se perdeu nela.\"",
+     "en": "Waystone, half buried: \"North, the Trail. East, the Tower of Winds. South, only sand and those lost in it.\"",
+     "it": "Pietra guida, mezza sepolta: \"A nord, il Sentiero. A est, la Torre dei Venti. A sud, solo sabbia e chi vi si è perso.\"",
+     "es": "Piedra guía, medio enterrada: \"Al norte, el Sendero. Al este, la Torre de los Vientos. Al sur, solo arena y quienes se perdieron en ella.\"",
+     "ja": "半ば埋もれた道標：「北に小道。東に風の塔。南は砂と、そこで迷った者だけ」"
+    }
+   },
+   {
+    "x": 26,
+    "y": 11,
+    "text": {
+     "pt": "Penas cor de âmbar cravadas na areia, todas apontando para a torre. Algumas têm marcas de flecha. Nenhuma flecha acertou o centro.",
+     "en": "Amber feathers stuck in the sand, all pointing toward the tower. Some bear arrow marks. No arrow hit the center.",
+     "it": "Piume color ambra conficcate nella sabbia, tutte rivolte verso la torre. Alcune hanno segni di freccia. Nessuna freccia ha colpito il centro.",
+     "es": "Plumas color ámbar clavadas en la arena, todas apuntando hacia la torre. Algunas tienen marcas de flecha. Ninguna flecha dio en el centro.",
+     "ja": "砂に刺さった琥珀色の羽根。どれも塔を指している。矢の跡があるものも。真ん中に当たった矢はひとつもない。"
+    }
+   },
+   {
+    "x": 6,
+    "y": 20,
+    "script": "ev_fogueira_ermo"
+   }
+  ],
+  "triggers": [
+   {
+    "x": 40,
+    "y": 5,
+    "w": 1,
+    "h": 1,
+    "script": "ev_torre_fechada",
+    "cond": {
+     "flag": "kael_guest_ermo",
+     "is": false
+    },
+    "block": true
+   }
+  ],
+  "warps": [
+   {
+    "x": 11,
+    "y": 0,
+    "to": "trilha_vagalumes",
+    "tx": 11,
+    "ty": 25,
+    "dir": "up"
+   },
+   {
+    "x": 12,
+    "y": 0,
+    "to": "trilha_vagalumes",
+    "tx": 12,
+    "ty": 25,
+    "dir": "up"
+   },
+   {
+    "x": 13,
+    "y": 0,
+    "to": "trilha_vagalumes",
+    "tx": 13,
+    "ty": 25,
+    "dir": "up"
+   },
+   {
+    "x": 40,
+    "y": 3,
+    "to": "torre_ventos",
+    "tx": 20,
+    "ty": 27,
+    "dir": "up"
+   }
+  ],
+  "weather": "dust",
+  "fastTravel": true,
+  "waystone": {
+   "x": 20,
+   "y": 13
+  },
+  "worldPos": [
+   0.44,
+   0.9
+  ],
+  "onEnter": "ev_ermo_chegada",
+  "field": [
+   {
+    "id": "tumba",
+    "x": 8,
+    "y": 6,
+    "kind": "lock"
+   },
+   {
+    "id": "oasis_rocha",
+    "x": 31,
+    "y": 24,
+    "kind": "crack"
+   },
+   {
+    "id": "cofre",
+    "x": 41,
+    "y": 19,
+    "kind": "lock"
+   },
+   {
+    "id": "selo",
+    "x": 3,
+    "y": 23,
+    "kind": "seal",
+    "then": [
+     {
+      "narrate": {
+       "pt": "Mira lê em voz alta: \"O sétimo guardião não traiu a luz. Ele ensinou que a luz pode ser dividida e ainda assim voltar inteira. Quem a divide por amor não a perde.\"",
+       "en": "Mira reads aloud: \"The seventh guardian did not betray the light. She taught that light can be divided and still return whole. Whoever divides it out of love does not lose it.\"",
+       "it": "Mira legge ad alta voce: \"Il settimo guardiano non tradì la luce. Insegnò che la luce può essere divisa e tornare comunque intera. Chi la divide per amore non la perde.\"",
+       "es": "Mira lee en voz alta: \"El séptimo guardián no traicionó la luz. Enseñó que la luz puede dividirse y aun así volver entera. Quien la divide por amor no la pierde.\"",
+       "ja": "ミラが読み上げる。「七人目の守護者は光を裏切ってはいない。光は分かたれても一つに還ると教えたのだ。愛ゆえに分かつ者は、光を失わない」"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "torre_ventos": {
+  "id": "torre_ventos",
+  "name": {
+   "pt": "Torre dos Ventos",
+   "en": "Tower of Winds",
+   "it": "Torre dei Venti",
+   "es": "Torre de los Vientos",
+   "ja": "風の塔"
+  },
+  "type": "dungeon",
+  "music": "dungeon",
+  "bg": "#3a2a18",
+  "tileset": "ruins",
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwooooooooooZooooooooowwwwwwwwww",
+   "wwwwwwwwwwoopoooooooooooooopoowwwwwwwwww",
+   "wwwwwwwwwwoooooooooooooooooooowwwoooowww",
+   "wwoooooowwoooooooooooooooooooowwwoocowww",
+   "wwoocooowwoopoooooooooooooopoowwwoooowww",
+   "wwoooooowwoooooooooooooooooooowwwoooowww",
+   "wwooooooowwwwwWWWWWWWWWWWWoooooooooowwww",
+   "wwooooooowwwwwWWWWWWWWWWWWoooooEoooowwww",
+   "wwooooooowwwwwWWWWWWWWWWWWwwwwwwwwwwwwww",
+   "wwoooSooowwwwwWWWWWWWWWWWWwwwwwwwwwwwwww",
+   "wwooooooowwwwwWWWWWWWWWWWWwwwwwwwwwwwwww",
+   "wwoooooooooooooooooooooooooooooowwwwwwww",
+   "wwwwwwwwoWWWooooooooooooooooWWWowwwwwwww",
+   "wwwwwwwwoWWWooooooooooooooooWWWowwwwwwww",
+   "wwwwwwwwoooooooooooooooooooooooowwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwWwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwWwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwWwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwWwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwWwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwWwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwooooooooooowwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwooooooooooowwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwEooSooooooowwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwooooooooooowwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwooooooooooowwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwooooooooooowwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwooowwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwooowwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 20,
+   "y": 27
+  },
+  "encounters": {
+   "region": "torre_ventos",
+   "rate": 0.08
+  },
+  "npcs": [],
+  "chests": [
+   {
+    "x": 4,
+    "y": 5,
+    "id": "t1",
+    "item": "pagina_lyra",
+    "count": 1,
+    "script": [
+     {
+      "journal": "j_lyra_p5"
+     }
+    ]
+   },
+   {
+    "x": 35,
+    "y": 4,
+    "id": "t2",
+    "item": "lagrima_farol",
+    "count": 1
+   }
+  ],
+  "signs": [
+   {
+    "x": 18,
+    "y": 24,
+    "text": {
+     "pt": "Inscrição na parede: \"A torre fala com quem acerta o sino. Três sinos, três pontes. O vento leva quem erra.\"",
+     "en": "Wall inscription: \"The tower speaks to whoever strikes the bell. Three bells, three bridges. The wind takes those who miss.\"",
+     "it": "Iscrizione sul muro: \"La torre parla a chi colpisce la campana. Tre campane, tre ponti. Il vento si porta via chi sbaglia.\"",
+     "es": "Inscripción en la pared: \"La torre habla con quien acierta a la campana. Tres campanas, tres puentes. El viento se lleva a quien falla.\"",
+     "ja": "壁の碑文：「鐘を打つ者に塔は語る。三つの鐘、三つの橋。外す者は風に攫われる」"
+    }
+   },
+   {
+    "x": 5,
+    "y": 10,
+    "text": {
+     "pt": "Um ninho velho, de penas cinzentas. A rainha-harpia troca de penas quando é atingida no sino da coroa: perde o vento por um instante e cai.",
+     "en": "An old nest of grey feathers. The harpy queen molts when struck on the crown-bell: she loses the wind for a moment and falls.",
+     "it": "Un vecchio nido di piume grigie. La regina arpia muta quando è colpita alla campana della corona: perde il vento per un istante e cade.",
+     "es": "Un nido viejo, de plumas grises. La reina arpía muda cuando la golpean en la campana de la corona: pierde el viento un instante y cae.",
+     "ja": "灰色の羽根の古い巣。ハーピーの女王は冠の鐘を打たれると羽が抜け、一瞬風を失って落ちる。"
+    }
+   }
+  ],
+  "triggers": [
+   {
+    "x": 10,
+    "y": 2,
+    "w": 20,
+    "h": 1,
+    "script": "ev_kael_sino",
+    "cond": [
+     {
+      "quest": "sq_kael_3",
+      "status": "active"
+     },
+     {
+      "flag": "kael_sino",
+      "is": false
+     }
+    ]
+   },
+   {
+    "x": 10,
+    "y": 5,
+    "w": 20,
+    "h": 1,
+    "script": "ev_harpia",
+    "cond": [
+     {
+      "flag": "kael_guest_ermo"
+     },
+     {
+      "flag": "harpia_derrotada",
+      "is": false
+     }
+    ]
+   }
+  ],
+  "warps": [
+   {
+    "x": 19,
+    "y": 29,
+    "to": "ermo_ambar",
+    "tx": 40,
+    "ty": 6,
+    "dir": "down"
+   },
+   {
+    "x": 20,
+    "y": 29,
+    "to": "ermo_ambar",
+    "tx": 40,
+    "ty": 6,
+    "dir": "down"
+   },
+   {
+    "x": 21,
+    "y": 29,
+    "to": "ermo_ambar",
+    "tx": 40,
+    "ty": 6,
+    "dir": "down"
+   }
+  ],
+  "weather": "dust",
+  "worldPos": [
+   0.56,
+   0.93
+  ],
+  "onEnter": "ev_torre_chegada",
+  "field": [
+   {
+    "id": "sino1",
+    "x": 15,
+    "y": 24,
+    "kind": "switch",
+    "from": [
+     20,
+     22
+    ]
+   },
+   {
+    "id": "sino2",
+    "x": 31,
+    "y": 8,
+    "kind": "switch",
+    "from": [
+     31,
+     12
+    ]
+   }
+  ],
+  "patches": [
+   {
+    "cond": {
+     "flag": "fo_torre_ventos_sino1"
+    },
+    "x": 20,
+    "y": 16,
+    "rows": [
+     "b",
+     "b",
+     "b",
+     "b",
+     "b",
+     "b"
+    ]
+   },
+   {
+    "cond": {
+     "flag": "fo_torre_ventos_sino2"
+    },
+    "x": 20,
+    "y": 7,
+    "rows": [
+     "b",
+     "b",
+     "b",
+     "b",
+     "b"
+    ]
+   }
+  ]
+ },
+ "casa_nara": {
+  "id": "casa_nara",
+  "name": {
+   "pt": "Casa de Nara",
+   "en": "Nara's House",
+   "it": "Casa di Nara",
+   "es": "Casa de Nara",
+   "ja": "ナラの家"
+  },
+  "type": "town",
+  "music": "town",
+  "bg": "#1e2a33",
+  "tileset": "interior",
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwBBUUUUooooooooYYohoowwwww",
+   "wwwwwoooooooooooooooooooowwwww",
+   "wwwwwoooooooooooooooooooowwwww",
+   "wwwwwooooottooooooooooooowwwww",
+   "wwwwwooooottooooooooooooowwwww",
+   "wwwwwoooooooooooooooooooowwwww",
+   "wwwwwoooooooooooooooooooowwwww",
+   "wwwwwxoooooooooooooooooeewwwww",
+   "wwwwwoooooooooooooooooooowwwww",
+   "wwwwwwwwwwwwwDwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 13,
+   "y": 11
+  },
+  "npcs": [],
+  "chests": [],
+  "signs": [
+   {
+    "x": 10,
+    "y": 6,
+    "script": "ev_mesa_salina"
+   },
+   {
+    "x": 7,
+    "y": 3,
+    "text": {
+     "pt": "Redes remendadas tantas vezes que já são mais remendo que rede. Nara diz que é assim com tudo que vale a pena.",
+     "en": "Nets mended so many times they're more patch than net. Nara says that's how it is with everything worth keeping.",
+     "it": "Reti rammendate così tante volte che ormai sono più rammendo che rete. Nara dice che è così per tutto ciò che vale.",
+     "es": "Redes remendadas tantas veces que ya son más remiendo que red. Nara dice que así es todo lo que vale la pena.",
+     "ja": "繕いすぎて、もう網より継ぎのほうが多い。大事な物はみんなそうだとナラは言う。"
+    }
+   }
+  ],
+  "triggers": [],
+  "warps": [
+   {
+    "x": 13,
+    "y": 12,
+    "to": "costa_leste",
+    "tx": 5,
+    "ty": 16,
+    "dir": "down"
+   }
+  ],
+  "encounters": null
+ },
+ "armazem_salina": {
+  "id": "armazem_salina",
+  "name": {
+   "pt": "Armazém de Salina",
+   "en": "Salina Storehouse",
+   "it": "Magazzino di Salina",
+   "es": "Almacén de Salina",
+   "ja": "サリーナの倉庫"
+  },
+  "type": "town",
+  "music": "town",
+  "bg": "#22262a",
+  "tileset": "interior",
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwxxeexxoooooooeexxeecwwwww",
+   "wwwwwoooooooooooooooooooowwwww",
+   "wwwwwoooooooooooooooooooowwwww",
+   "wwwwwoooooooooooooooooooowwwww",
+   "wwwwwoxxooooooooooooeeooowwwww",
+   "wwwwwoooooooooooooooooooowwwww",
+   "wwwwwoooooooooooooooooooowwwww",
+   "wwwwweooooooooooooooooooxwwwww",
+   "wwwwwoooooooooooooooooooowwwww",
+   "wwwwwwwwwwwwwDwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 13,
+   "y": 11
+  },
+  "npcs": [
+   {
+    "id": "pescador_armazem",
+    "char": "pescador",
+    "x": 16,
+    "y": 6,
+    "dir": "down",
+    "script": "npc_armazem"
+   }
+  ],
+  "chests": [
+   {
+    "x": 24,
+    "y": 3,
+    "id": "a1",
+    "item": "pocao_maior",
+    "count": 1
+   }
+  ],
+  "signs": [],
+  "triggers": [],
+  "warps": [
+   {
+    "x": 13,
+    "y": 12,
+    "to": "costa_leste",
+    "tx": 12,
+    "ty": 16,
+    "dir": "down"
+   }
+  ],
+  "encounters": null
+ },
+ "casa_dalva": {
+  "id": "casa_dalva",
+  "name": {
+   "pt": "Casa de Dalva",
+   "en": "Dalva's House",
+   "it": "Casa di Dalva",
+   "es": "Casa de Dalva",
+   "ja": "ダルヴァの家"
+  },
+  "type": "town",
+  "music": "town",
+  "bg": "#2a2418",
+  "tileset": "interior",
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwBBBoooohoooooooYYooowwwww",
+   "wwwwwoooooooooooooooooooowwwww",
+   "wwwwwoooooooooooooooooooowwwww",
+   "wwwwwooooottooooooooooooowwwww",
+   "wwwwwooooottooooooooooooowwwww",
+   "wwwwwoooooooooooooooooooowwwww",
+   "wwwwwoooooooooooooooooooowwwww",
+   "wwwwweeooooooooooooooooxowwwww",
+   "wwwwwoooooooooooooooooooowwwww",
+   "wwwwwwwwwwwwwDwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 13,
+   "y": 11
+  },
+  "npcs": [],
+  "chests": [],
+  "signs": [
+   {
+    "x": 10,
+    "y": 6,
+    "script": "ev_mesa_vale"
+   },
+   {
+    "x": 12,
+    "y": 3,
+    "text": {
+     "pt": "Na lareira, uma panela de sopa que nunca esvazia. Dalva diz que é porque sempre tem alguém chegando.",
+     "en": "On the hearth, a pot of soup that never empties. Dalva says it's because someone is always arriving.",
+     "it": "Sul focolare, una pentola di zuppa che non si svuota mai. Dalva dice che è perché c'è sempre qualcuno che arriva.",
+     "es": "En el hogar, una olla de sopa que nunca se vacía. Dalva dice que es porque siempre llega alguien.",
+     "ja": "炉には空にならないスープ鍋。いつも誰かがやって来るからだとダルヴァは言う。"
+    }
+   }
+  ],
+  "triggers": [],
+  "warps": [
+   {
+    "x": 13,
+    "y": 12,
+    "to": "vale_fundo",
+    "tx": 16,
+    "ty": 19,
+    "dir": "down"
+   }
+  ],
+  "encounters": null
+ },
+ "celeiro_vale": {
+  "id": "celeiro_vale",
+  "name": {
+   "pt": "Celeiro que Não Queimou",
+   "en": "The Barn That Didn't Burn",
+   "it": "Il Granaio che Non Bruciò",
+   "es": "El Granero que No Ardió",
+   "ja": "焼けなかった納屋"
+  },
+  "type": "town",
+  "music": "town",
+  "bg": "#2e2414",
+  "tileset": "interior",
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwxxxxoooooooooooxxxxxwwwww",
+   "wwwwwoooooooooooooooooooowwwww",
+   "wwwwwoooooooooooooooooooowwwww",
+   "wwwwwoooeeooooooooooooooowwwww",
+   "wwwwwooooooooooooooeeoooowwwww",
+   "wwwwwoooooooooooooooooooowwwww",
+   "wwwwwoooooooooooooooooooowwwww",
+   "wwwwwxooooooooooooooooooxxwwww",
+   "wwwwwoooooooooooooooooooowwwww",
+   "wwwwwwwwwwwwwDwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 13,
+   "y": 11
+  },
+  "npcs": [
+   {
+    "id": "aldea_celeiro",
+    "char": "aldea",
+    "x": 18,
+    "y": 6,
+    "dir": "down",
+    "script": "npc_celeiro"
+   }
+  ],
+  "chests": [],
+  "signs": [
+   {
+    "x": 5,
+    "y": 3,
+    "text": {
+     "pt": "Por dentro das portas do celeiro, trinta assinaturas a carvão. Embaixo, numa letra diferente, grande e torta: \"Brann\".",
+     "en": "Inside the barn doors, thirty signatures in charcoal. Below, in a different hand, big and crooked: \"Brann\".",
+     "it": "Dentro le porte del granaio, trenta firme a carboncino. Sotto, in una calligrafia diversa, grande e storta: \"Brann\".",
+     "es": "Por dentro de las puertas del granero, treinta firmas a carbón. Debajo, con otra letra, grande y torcida: \"Brann\".",
+     "ja": "納屋の扉の内側に、木炭の署名が三十。その下に、違う筆跡で大きく歪んだ「ブラン」の文字。"
+    }
+   }
+  ],
+  "triggers": [],
+  "warps": [
+   {
+    "x": 13,
+    "y": 12,
+    "to": "vale_fundo",
+    "tx": 34,
+    "ty": 19,
+    "dir": "down"
+   }
+  ],
+  "encounters": null
+ }
+}

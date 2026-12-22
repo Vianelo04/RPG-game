@@ -1,0 +1,82 @@
+{
+ "party_guest": {
+  "id": "party_guest",
+  "portrait": "edda",
+  "order": 70,
+  "story": false,
+  "title": {
+   "pt": "Convidados",
+   "en": "Guests",
+   "it": "Ospiti",
+   "es": "Invitados",
+   "ja": "ゲスト"
+  },
+  "text": {
+   "pt": "Alguns aliados lutam ao seu lado como convidados antes de decidirem ficar. Eles entram nas batalhas, mas não podem ser trocados nem equipados, e podem ir embora quando a história pedir. Ganhe a confiança deles.",
+   "en": "Some allies fight beside you as guests before deciding to stay. They join battles but cannot be swapped out or equipped, and may leave when the story calls for it. Earn their trust.",
+   "it": "Alcuni alleati combattono con te come ospiti prima di decidere di restare. Partecipano alle battaglie ma non si possono cambiare né equipaggiare, e possono andarsene quando la storia lo richiede. Guadagna la loro fiducia.",
+   "es": "Algunos aliados luchan a tu lado como invitados antes de decidir quedarse. Entran en las batallas pero no se pueden cambiar ni equipar, y pueden irse cuando la historia lo pida. Gánate su confianza.",
+   "ja": "仲間の中には、残ると決めるまでゲストとして共に戦う者もいる。戦闘には参加するが、交代や装備変更はできず、物語の流れで去ることもある。信頼を勝ち取ろう。"
+  }
+ },
+ "bond_talk": {
+  "id": "bond_talk",
+  "portrait": "edda",
+  "order": 71,
+  "story": false,
+  "title": {
+   "pt": "Conversas de vínculo",
+   "en": "Bond talks",
+   "it": "Conversazioni di legame",
+   "es": "Conversaciones de vínculo",
+   "ja": "絆の語らい"
+  },
+  "text": {
+   "pt": "Em fogueiras e pousadas, você pode conversar com um companheiro. Cada membro tem uma conversa por capítulo. Elas são opcionais, mas abrem a história pessoal de cada um, que libera técnicas finais e golpes em dupla. Veja o progresso em Grupo > Vínculo.",
+   "en": "At campfires and inns you can talk with a companion. Each member has one talk per chapter. They are optional, but they open each one's personal story, which unlocks ultimate techniques and duo strikes. Check progress under Party > Bond.",
+   "it": "Ai fuochi e alle locande puoi parlare con un compagno. Ogni membro ha una conversazione per capitolo. Sono facoltative, ma aprono la storia personale di ciascuno, che sblocca tecniche finali e colpi in coppia. Vedi i progressi in Gruppo > Legame.",
+   "es": "En fogatas y posadas puedes hablar con un compañero. Cada miembro tiene una conversación por capítulo. Son opcionales, pero abren la historia personal de cada uno, que desbloquea técnicas finales y golpes en pareja. Mira el progreso en Grupo > Vínculo.",
+   "ja": "焚き火や宿では仲間と語らえる。各メンバーにつき章ごとに一度。任意だが、個人の物語が始まり、奥義と連携技が解放される。進み具合はパーティ＞絆で確認できる。"
+  }
+ },
+ "field_ability": {
+  "id": "field_ability",
+  "portrait": "edda",
+  "order": 72,
+  "story": false,
+  "title": {
+   "pt": "Habilidades de campo",
+   "en": "Field abilities",
+   "it": "Abilità sul campo",
+   "es": "Habilidades de campo",
+   "ja": "フィールド能力"
+  },
+  "text": {
+   "pt": "Cada companheiro ajuda fora da batalha: Brann empurra pedras, Sef abre fechaduras, Mira lê selos da aurora, Kael acerta alvos distantes e Tova quebra rocha rachada. O membro precisa estar no grupo ativo. Volte a lugares antigos: há segredos esperando.",
+   "en": "Each companion helps outside battle: Brann pushes boulders, Sef opens locks, Mira reads aurora seals, Kael hits distant targets and Tova breaks cracked rock. The member must be in the active party. Revisit old places: secrets are waiting.",
+   "it": "Ogni compagno aiuta fuori dalla battaglia: Brann spinge massi, Sef apre serrature, Mira legge i sigilli dell'aurora, Kael colpisce bersagli lontani e Tova spacca la roccia crepata. Il membro deve essere nel gruppo attivo. Torna nei luoghi vecchi: ci sono segreti.",
+   "es": "Cada compañero ayuda fuera de combate: Brann empuja rocas, Sef abre cerraduras, Mira lee sellos de la aurora, Kael acierta blancos lejanos y Tova rompe roca agrietada. El miembro debe estar en el grupo activo. Vuelve a lugares antiguos: hay secretos esperando.",
+   "ja": "仲間は戦闘外でも力になる。ブランは岩を押し、セフは錠を開け、ミラはオーロラの封印を読み、カエルは遠くの的を射抜き、トーヴァはひびの入った岩を砕く。その仲間が前衛にいる必要がある。昔の場所にも秘密が眠っている。"
+  }
+ },
+ "open_middle": {
+  "id": "open_middle",
+  "portrait": "edda",
+  "order": 73,
+  "story": false,
+  "title": {
+   "pt": "Três caminhos",
+   "en": "Three roads",
+   "it": "Tre strade",
+   "es": "Tres caminos",
+   "ja": "三つの道"
+  },
+  "text": {
+   "pt": "Os três fragmentos podem ser buscados em qualquer ordem: Costa Leste (saída leste de Porto Lumen), Vale Fundo (oeste do Bosque Sussurrante) e Ermo de Âmbar (sul da Trilha dos Vagalumes). Cada região ensina uma habilidade de campo de um companheiro. O diário de missões mostra as três.",
+   "en": "The three shards can be sought in any order: East Coast (east exit of Port Lumen), Deepvale (west of the Whispering Woods) and the Amber Waste (south of the Firefly Trail). Each region teaches a companion's field ability. The quest log shows all three.",
+   "it": "I tre frammenti si possono cercare in qualsiasi ordine: Costa Est (uscita est di Porto Lumen), Valle Fondo (a ovest del Bosco Sussurrante) e Deserto d'Ambra (a sud del Sentiero delle Lucciole). Ogni regione insegna un'abilità sul campo di un compagno. Il diario delle missioni le mostra tutte e tre.",
+   "es": "Los tres fragmentos se pueden buscar en cualquier orden: Costa Este (salida este de Puerto Lumen), Valle Hondo (al oeste del Bosque Susurrante) y el Páramo de Ámbar (al sur del Sendero de las Luciérnagas). Cada región enseña una habilidad de campo de un compañero. El diario de misiones muestra las tres.",
+   "ja": "三つの欠片はどの順番でも探せる。東海岸（ルーメン港の東出口）、深谷の村（ささやきの森の西）、琥珀の荒野（蛍の小道の南）。各地で仲間のフィールド能力を学べる。三つともクエスト日誌に載っている。"
+  }
+ }
+}

@@ -1,0 +1,1519 @@
+{
+ "mq13_costa": {
+  "id": "mq13_costa",
+  "kind": "main",
+  "chapter": 3,
+  "after": [
+   "mq06_asas"
+  ],
+  "difficulty": 3,
+  "giver": "nara",
+  "title": {
+   "pt": "A Luz que Ficou",
+   "en": "The Light That Stayed",
+   "it": "La Luce Rimasta",
+   "es": "La Luz que Se Quedó",
+   "ja": "残された光"
+  },
+  "desc": {
+   "pt": "Um fragmento caiu no farol de Salina, na Costa Leste. Lá, contrabandistas tomaram os barcos, e uma ladra conhecida se esconde entre as redes.",
+   "en": "A shard fell on Salina's lighthouse on the East Coast. There, smugglers seized the boats, and a familiar thief hides among the nets.",
+   "it": "Un frammento è caduto sul faro di Salina, sulla Costa Est. Lì i contrabbandieri hanno preso le barche, e una ladra conosciuta si nasconde tra le reti.",
+   "es": "Un fragmento cayó en el faro de Salina, en la Costa Este. Allí los contrabandistas tomaron los barcos, y una ladrona conocida se esconde entre las redes.",
+   "ja": "東海岸サリーナの灯台に欠片が落ちた。密輸人が舟を奪い、見覚えのある盗人が網の陰に隠れている。"
+  },
+  "steps": [
+   {
+    "type": "reach",
+    "target": "costa_leste",
+    "count": 1,
+    "text": {
+     "pt": "Porto Lumen: saia pela estrada do leste, depois das casas, até a Costa Leste.",
+     "en": "Port Lumen: leave by the east road past the houses to the East Coast.",
+     "it": "Porto Lumen: esci dalla strada a est, oltre le case, fino alla Costa Est.",
+     "es": "Puerto Lumen: sal por el camino del este, pasadas las casas, hasta la Costa Este.",
+     "ja": "ルーメン港：家並みの先の東の道から東海岸へ。"
+    },
+    "marker": {
+     "map": "porto_lumen",
+     "x": 50,
+     "y": 7,
+     "w": 7,
+     "h": 5
+    }
+   },
+   {
+    "type": "flag",
+    "target": "sef_guest_costa",
+    "count": 1,
+    "text": {
+     "pt": "Costa Leste: encontre Sef escondida entre as redes, no píer de Salina ao sul.",
+     "en": "East Coast: find Sef hiding among the nets on Salina's pier to the south.",
+     "it": "Costa Est: trova Sef nascosta tra le reti, sul molo di Salina a sud.",
+     "es": "Costa Este: encuentra a Sef escondida entre las redes, en el muelle de Salina al sur.",
+     "ja": "東海岸：南のサリーナの桟橋、網の陰に隠れるセフを探す。"
+    },
+    "marker": {
+     "map": "costa_leste",
+     "x": 17,
+     "y": 16,
+     "w": 7,
+     "h": 5
+    }
+   },
+   {
+    "type": "reach",
+    "target": "gruta_farol",
+    "count": 1,
+    "text": {
+     "pt": "Costa Leste: desça a escada sob o farol, no cabo a nordeste, até a Gruta do Farol.",
+     "en": "East Coast: take the stairs under the lighthouse on the northeast cape into the Lighthouse Grotto.",
+     "it": "Costa Est: scendi la scala sotto il faro, sul promontorio a nord-est, fino alla Grotta del Faro.",
+     "es": "Costa Este: baja la escalera bajo el faro, en el cabo al noreste, hasta la Gruta del Faro.",
+     "ja": "東海岸：北東の岬、灯台下の階段から灯台の洞窟へ。"
+    },
+    "marker": {
+     "map": "costa_leste",
+     "x": 34,
+     "y": 3,
+     "w": 7,
+     "h": 5
+    }
+   },
+   {
+    "type": "flag",
+    "target": "sef_resgatada",
+    "count": 1,
+    "text": {
+     "pt": "Gruta do Farol: Sef foi levada. Siga o túnel alagado a oeste até as jaulas e abra a dela.",
+     "en": "Lighthouse Grotto: Sef was taken. Follow the flooded tunnel west to the cages and open hers.",
+     "it": "Grotta del Faro: Sef è stata presa. Segui il tunnel allagato a ovest fino alle gabbie e apri la sua.",
+     "es": "Gruta del Faro: se llevaron a Sef. Sigue el túnel inundado al oeste hasta las jaulas y abre la suya.",
+     "ja": "灯台の洞窟：セフがさらわれた。西の水没した通路を進み、檻を開ける。"
+    },
+    "marker": {
+     "map": "gruta_farol",
+     "x": 2,
+     "y": 4,
+     "w": 8,
+     "h": 10
+    }
+   },
+   {
+    "type": "boss",
+    "target": "mao_torta",
+    "count": 1,
+    "text": {
+     "pt": "Gruta do Farol: abra a tranca norte com Sef e enfrente Mão-Torta no cais escondido.",
+     "en": "Lighthouse Grotto: open the north lock with Sef and face Crookhand at the hidden dock.",
+     "it": "Grotta del Faro: apri la serratura nord con Sef e affronta Manostorta al molo nascosto.",
+     "es": "Gruta del Faro: abre la cerradura norte con Sef y enfréntate a Manotuerta en el muelle escondido.",
+     "ja": "灯台の洞窟：セフと北の錠を開け、隠し波止場でマン・トルタと対決する。"
+    },
+    "marker": {
+     "map": "gruta_farol",
+     "x": 13,
+     "y": 1,
+     "w": 14,
+     "h": 6
+    }
+   },
+   {
+    "type": "flag",
+    "target": "frag_costa",
+    "count": 1,
+    "text": {
+     "pt": "Gruta do Farol: recupere o fragmento no cais escondido, ao norte.",
+     "en": "Lighthouse Grotto: recover the shard at the hidden dock to the north.",
+     "it": "Grotta del Faro: recupera il frammento al molo nascosto, a nord.",
+     "es": "Gruta del Faro: recupera el fragmento en el muelle escondido, al norte.",
+     "ja": "灯台の洞窟：北の隠し波止場で欠片を取り戻す。"
+    },
+    "marker": {
+     "map": "gruta_farol",
+     "x": 13,
+     "y": 1,
+     "w": 14,
+     "h": 6
+    }
+   }
+  ],
+  "rewards": {
+   "gold": 280,
+   "xp": 120,
+   "items": {
+    "eter": 2,
+    "pocao_maior": 1
+   }
+  }
+ },
+ "mq14_vale": {
+  "id": "mq14_vale",
+  "kind": "main",
+  "chapter": 3,
+  "after": [
+   "mq06_asas"
+  ],
+  "difficulty": 3,
+  "giver": "dalva",
+  "title": {
+   "pt": "O Sargento que Disse Não",
+   "en": "The Sergeant Who Said No",
+   "it": "Il Sergente che Disse No",
+   "es": "El Sargento que Dijo No",
+   "ja": "否と言った軍曹"
+  },
+  "desc": {
+   "pt": "Um fragmento caiu em Vale Fundo, a aldeia que Brann se recusou a queimar. A pedreira ferve, e velhos companheiros de farda rondam o morro.",
+   "en": "A shard fell on Deepvale, the village Brann refused to burn. The quarry boils, and old comrades in red prowl the hill.",
+   "it": "Un frammento è caduto su Valle Fondo, il villaggio che Brann si rifiutò di bruciare. La cava ribolle, e vecchi commilitoni si aggirano sulla collina.",
+   "es": "Un fragmento cayó en Valle Hondo, la aldea que Brann se negó a quemar. La cantera hierve, y viejos compañeros de uniforme rondan la colina.",
+   "ja": "ブランが焼くのを拒んだ村、深谷に欠片が落ちた。石切場は煮えたぎり、かつての戦友が丘をうろつく。"
+  },
+  "steps": [
+   {
+    "type": "reach",
+    "target": "vale_fundo",
+    "count": 1,
+    "text": {
+     "pt": "Bosque Sussurrante: siga a trilha a oeste, logo ao norte da entrada, até Vale Fundo.",
+     "en": "Whispering Woods: follow the trail west, just north of the entrance, to Deepvale.",
+     "it": "Bosco Sussurrante: segui il sentiero a ovest, appena a nord dell'ingresso, fino a Valle Fondo.",
+     "es": "Bosque Susurrante: sigue el sendero al oeste, al norte de la entrada, hasta Valle Hondo.",
+     "ja": "ささやきの森：入口の北、西への小道を辿って深谷の村へ。"
+    },
+    "marker": {
+     "map": "bosque_sussurrante",
+     "x": 0,
+     "y": 8,
+     "w": 6,
+     "h": 4
+    }
+   },
+   {
+    "type": "flag",
+    "target": "vale_dalva",
+    "count": 1,
+    "text": {
+     "pt": "Vale Fundo: fale com a anciã Dalva, na casa à esquerda da praça.",
+     "en": "Deepvale: speak with elder Dalva at the house left of the square.",
+     "it": "Valle Fondo: parla con l'anziana Dalva, nella casa a sinistra della piazza.",
+     "es": "Valle Hondo: habla con la anciana Dalva, en la casa a la izquierda de la plaza.",
+     "ja": "深谷の村：広場左の家の長老ダルヴァと話す。"
+    },
+    "marker": {
+     "map": "vale_fundo",
+     "x": 13,
+     "y": 18,
+     "w": 7,
+     "h": 4
+    }
+   },
+   {
+    "type": "flag",
+    "target": "ruy_encontrado",
+    "count": 1,
+    "text": {
+     "pt": "Vale Fundo: suba ao acampamento no morro norte. Brann pode empurrar o tronco caído.",
+     "en": "Deepvale: climb to the camp on the north hill. Brann can push the fallen log.",
+     "it": "Valle Fondo: sali all'accampamento sulla collina nord. Brann può spingere il tronco caduto.",
+     "es": "Valle Hondo: sube al campamento de la colina norte. Brann puede empujar el tronco caído.",
+     "ja": "深谷の村：北の丘の野営地へ。倒木はブランが押せる。"
+    },
+    "marker": {
+     "map": "vale_fundo",
+     "x": 18,
+     "y": 1,
+     "w": 9,
+     "h": 5
+    }
+   },
+   {
+    "type": "reach",
+    "target": "pedreira_funda",
+    "count": 1,
+    "text": {
+     "pt": "Vale Fundo: entre na pedreira pela escada a oeste.",
+     "en": "Deepvale: enter the quarry by the stairs to the west.",
+     "it": "Valle Fondo: entra nella cava dalla scala a ovest.",
+     "es": "Valle Hondo: entra en la cantera por la escalera al oeste.",
+     "ja": "深谷の村：西の階段から石切場へ。"
+    },
+    "marker": {
+     "map": "vale_fundo",
+     "x": 2,
+     "y": 6,
+     "w": 5,
+     "h": 4
+    }
+   },
+   {
+    "type": "boss",
+    "target": "colosso_brasa",
+    "count": 1,
+    "text": {
+     "pt": "Pedreira Funda: abra caminho empurrando rochas e enfrente o Colosso de Brasa no fundo, ao norte.",
+     "en": "Deep Quarry: push rocks to clear the way and face the Ember Colossus at the far north.",
+     "it": "Cava Profonda: spingi le rocce per aprirti la strada e affronta il Colosso di Brace in fondo, a nord.",
+     "es": "Cantera Honda: empuja rocas para abrirte paso y enfréntate al Coloso de Brasa al fondo, al norte.",
+     "ja": "深き石切場：岩を押して道を開き、北の奥で燠の巨人と戦う。"
+    },
+    "marker": {
+     "map": "pedreira_funda",
+     "x": 10,
+     "y": 1,
+     "w": 20,
+     "h": 4
+    }
+   },
+   {
+    "type": "flag",
+    "target": "frag_vale",
+    "count": 1,
+    "text": {
+     "pt": "Pedreira Funda: recolha o fragmento entre os escombros.",
+     "en": "Deep Quarry: pick up the shard among the rubble.",
+     "it": "Cava Profonda: raccogli il frammento tra le macerie.",
+     "es": "Cantera Honda: recoge el fragmento entre los escombros.",
+     "ja": "深き石切場：瓦礫の中の欠片を拾う。"
+    },
+    "marker": {
+     "map": "pedreira_funda",
+     "x": 10,
+     "y": 1,
+     "w": 20,
+     "h": 4
+    }
+   }
+  ],
+  "rewards": {
+   "gold": 280,
+   "xp": 120,
+   "items": {
+    "eter": 2,
+    "pocao_maior": 1
+   }
+  }
+ },
+ "mq15_ermo": {
+  "id": "mq15_ermo",
+  "kind": "main",
+  "chapter": 3,
+  "after": [
+   "mq06_asas"
+  ],
+  "difficulty": 3,
+  "giver": "yara",
+  "title": {
+   "pt": "Flechas ao Vento",
+   "en": "Arrows to the Wind",
+   "it": "Frecce al Vento",
+   "es": "Flechas al Viento",
+   "ja": "風に放つ矢"
+  },
+  "desc": {
+   "pt": "Um fragmento caiu na Torre dos Ventos, no Ermo de Âmbar ao sul da Trilha. Uma rainha-harpia fez ninho lá, e um arqueiro orgulhoso tenta derrubá-la sozinho.",
+   "en": "A shard fell on the Tower of Winds in the Amber Waste, south of the Trail. A harpy queen nested there, and a proud archer is trying to bring her down alone.",
+   "it": "Un frammento è caduto sulla Torre dei Venti, nel Deserto d'Ambra a sud del Sentiero. Una regina arpia vi ha fatto il nido, e un arciere orgoglioso cerca di abbatterla da solo.",
+   "es": "Un fragmento cayó en la Torre de los Vientos, en el Páramo de Ámbar al sur del Sendero. Una reina arpía anidó allí, y un arquero orgulloso intenta derribarla solo.",
+   "ja": "小道の南、琥珀の荒野の風の塔に欠片が落ちた。ハーピーの女王が巣を作り、誇り高い射手が一人で落とそうとしている。"
+  },
+  "steps": [
+   {
+    "type": "reach",
+    "target": "ermo_ambar",
+    "count": 1,
+    "text": {
+     "pt": "Trilha dos Vagalumes: siga a passagem ao sul, depois do lago, até o Ermo de Âmbar.",
+     "en": "Firefly Trail: take the southern pass past the lake to the Amber Waste.",
+     "it": "Sentiero delle Lucciole: prendi il passaggio a sud, oltre il lago, fino al Deserto d'Ambra.",
+     "es": "Sendero de las Luciérnagas: toma el paso al sur, tras el lago, hasta el Páramo de Ámbar.",
+     "ja": "蛍の小道：湖の先、南の抜け道から琥珀の荒野へ。"
+    },
+    "marker": {
+     "map": "trilha_vagalumes",
+     "x": 9,
+     "y": 23,
+     "w": 6,
+     "h": 4
+    }
+   },
+   {
+    "type": "flag",
+    "target": "yara_caravana",
+    "count": 1,
+    "text": {
+     "pt": "Ermo de Âmbar: fale com Yara no acampamento da caravana, junto ao oásis a sudoeste.",
+     "en": "Amber Waste: talk to Yara at the caravan camp by the southwest oasis.",
+     "it": "Deserto d'Ambra: parla con Yara all'accampamento della carovana, vicino all'oasi a sud-ovest.",
+     "es": "Páramo de Ámbar: habla con Yara en el campamento de la caravana, junto al oasis al suroeste.",
+     "ja": "琥珀の荒野：南西のオアシス脇、隊商の野営地でヤラと話す。"
+    },
+    "marker": {
+     "map": "ermo_ambar",
+     "x": 5,
+     "y": 16,
+     "w": 9,
+     "h": 6
+    }
+   },
+   {
+    "type": "flag",
+    "target": "kael_guest_ermo",
+    "count": 1,
+    "text": {
+     "pt": "Ermo de Âmbar: encontre o arqueiro ao pé da Torre dos Ventos, a nordeste.",
+     "en": "Amber Waste: find the archer at the foot of the Tower of Winds to the northeast.",
+     "it": "Deserto d'Ambra: trova l'arciere ai piedi della Torre dei Venti, a nord-est.",
+     "es": "Páramo de Ámbar: encuentra al arquero al pie de la Torre de los Vientos, al noreste.",
+     "ja": "琥珀の荒野：北東、風の塔の足元で射手を見つける。"
+    },
+    "marker": {
+     "map": "ermo_ambar",
+     "x": 35,
+     "y": 3,
+     "w": 8,
+     "h": 5
+    }
+   },
+   {
+    "type": "reach",
+    "target": "torre_ventos",
+    "count": 1,
+    "text": {
+     "pt": "Ermo de Âmbar: entre na Torre dos Ventos com Kael.",
+     "en": "Amber Waste: enter the Tower of Winds with Kael.",
+     "it": "Deserto d'Ambra: entra nella Torre dei Venti con Kael.",
+     "es": "Páramo de Ámbar: entra en la Torre de los Vientos con Kael.",
+     "ja": "琥珀の荒野：ケールと風の塔へ入る。"
+    },
+    "marker": {
+     "map": "ermo_ambar",
+     "x": 38,
+     "y": 2,
+     "w": 5,
+     "h": 5
+    }
+   },
+   {
+    "type": "boss",
+    "target": "harpia_ambar",
+    "count": 1,
+    "text": {
+     "pt": "Torre dos Ventos: Kael acerta os sinos para baixar as pontes. A rainha espera no topo, ao norte.",
+     "en": "Tower of Winds: Kael strikes the bells to lower the bridges. The queen waits at the top, to the north.",
+     "it": "Torre dei Venti: Kael colpisce le campane per abbassare i ponti. La regina aspetta in cima, a nord.",
+     "es": "Torre de los Vientos: Kael acierta a las campanas para bajar los puentes. La reina espera en lo alto, al norte.",
+     "ja": "風の塔：ケールが鐘を射て橋を下ろす。女王は北の頂で待つ。"
+    },
+    "marker": {
+     "map": "torre_ventos",
+     "x": 10,
+     "y": 1,
+     "w": 20,
+     "h": 6
+    }
+   },
+   {
+    "type": "flag",
+    "target": "frag_ermo",
+    "count": 1,
+    "text": {
+     "pt": "Torre dos Ventos: recupere o fragmento no ninho.",
+     "en": "Tower of Winds: recover the shard from the nest.",
+     "it": "Torre dei Venti: recupera il frammento dal nido.",
+     "es": "Torre de los Vientos: recupera el fragmento del nido.",
+     "ja": "風の塔：巣から欠片を取り戻す。"
+    },
+    "marker": {
+     "map": "torre_ventos",
+     "x": 10,
+     "y": 1,
+     "w": 20,
+     "h": 6
+    }
+   }
+  ],
+  "rewards": {
+   "gold": 280,
+   "xp": 120,
+   "items": {
+    "eter": 2,
+    "pocao_maior": 1
+   }
+  }
+ },
+ "sq_brann_1": {
+  "id": "sq_brann_1",
+  "kind": "side",
+  "type": "historia",
+  "difficulty": 2,
+  "giver": "brann",
+  "chapter": 0,
+  "title": {
+   "pt": "A Toca da Faísca",
+   "en": "Spark's Den",
+   "it": "La Tana di Scintilla",
+   "es": "La Madriguera de Chispa",
+   "ja": "スパークの巣穴"
+  },
+  "desc": {
+   "pt": "Brann nunca voltou para ver a toca da raposa que salvou em Vale Fundo. Lobos de carvão rondam o campo queimado.",
+   "en": "Brann never went back to see the den of the fox he saved in Deepvale. Coal wolves prowl the burned field.",
+   "it": "Brann non è mai tornato a vedere la tana della volpe che salvò a Valle Fondo. Lupi di carbone si aggirano nel campo bruciato.",
+   "es": "Brann nunca volvió a ver la madriguera de la zorra que salvó en Valle Hondo. Lobos de carbón rondan el campo quemado.",
+   "ja": "ブランは深谷で救った狐の巣穴を見に戻ったことがない。焼けた畑を炭の狼がうろつく。"
+  },
+  "steps": [
+   {
+    "type": "kill",
+    "target": "lobo_carvao",
+    "count": 3,
+    "text": {
+     "pt": "Vale Fundo: afaste os lobos de carvão do campo queimado.",
+     "en": "Deepvale: drive the coal wolves from the burned field.",
+     "it": "Valle Fondo: scaccia i lupi di carbone dal campo bruciato.",
+     "es": "Valle Hondo: aleja a los lobos de carbón del campo quemado.",
+     "ja": "深谷の村：焼けた畑から炭の狼を追い払う。"
+    },
+    "marker": {
+     "map": "vale_fundo",
+     "x": 6,
+     "y": 8,
+     "w": 14,
+     "h": 6
+    }
+   },
+   {
+    "type": "flag",
+    "target": "brann_toca",
+    "count": 1,
+    "text": {
+     "pt": "Vale Fundo: examine a toca entre as pedras, a noroeste do campo.",
+     "en": "Deepvale: check the den among the rocks, northwest of the field.",
+     "it": "Valle Fondo: esamina la tana tra le pietre, a nord-ovest del campo.",
+     "es": "Valle Hondo: examina la madriguera entre las piedras, al noroeste del campo.",
+     "ja": "深谷の村：畑の北西、岩の間の巣穴を調べる。"
+    },
+    "marker": {
+     "map": "vale_fundo",
+     "x": 11,
+     "y": 5,
+     "w": 5,
+     "h": 3
+    }
+   }
+  ],
+  "rewards": {
+   "gold": 150,
+   "xp": 300,
+   "items": {
+    "seiva_antiga": 1
+   }
+  }
+ },
+ "sq_brann_2": {
+  "id": "sq_brann_2",
+  "kind": "side",
+  "type": "historia",
+  "difficulty": 3,
+  "giver": "brann",
+  "chapter": 0,
+  "title": {
+   "pt": "O Apito Queimado",
+   "en": "The Burned Whistle",
+   "it": "Il Fischietto Bruciato",
+   "es": "El Silbato Quemado",
+   "ja": "焼けた笛"
+  },
+  "desc": {
+   "pt": "Ruy guardou o apito de sargento de Brann por três anos. Brann quer ouvir de Ruy o que aconteceu com o resto da esquadra.",
+   "en": "Ruy kept Brann's sergeant whistle for three years. Brann wants to hear from Ruy what became of the rest of the squad.",
+   "it": "Ruy ha conservato il fischietto da sergente di Brann per tre anni. Brann vuole sapere da Ruy che fine ha fatto il resto della squadra.",
+   "es": "Ruy guardó el silbato de sargento de Brann durante tres años. Brann quiere oír de Ruy qué fue del resto de la escuadra.",
+   "ja": "ルイは三年間ブランの軍曹笛を持っていた。ブランは隊の残りがどうなったかを聞きたい。"
+  },
+  "steps": [
+   {
+    "type": "talk",
+    "target": "ruy",
+    "count": 1,
+    "text": {
+     "pt": "Vale Fundo: fale com Ruy, perto da casa de Dalva.",
+     "en": "Deepvale: talk to Ruy, near Dalva's house.",
+     "it": "Valle Fondo: parla con Ruy, vicino alla casa di Dalva.",
+     "es": "Valle Hondo: habla con Ruy, cerca de la casa de Dalva.",
+     "ja": "深谷の村：ダルヴァの家の近くでルイと話す。"
+    },
+    "marker": {
+     "map": "vale_fundo",
+     "x": 22,
+     "y": 18,
+     "w": 6,
+     "h": 4
+    }
+   },
+   {
+    "type": "kill",
+    "target": "desertor_rubro",
+    "count": 2,
+    "text": {
+     "pt": "Vale Fundo: os últimos desertores que viraram saqueadores ainda rondam o vale. Detenha-os.",
+     "en": "Deepvale: the last deserters turned raiders still roam the vale. Stop them.",
+     "it": "Valle Fondo: gli ultimi disertori diventati predoni si aggirano ancora nella valle. Fermali.",
+     "es": "Valle Hondo: los últimos desertores convertidos en saqueadores aún rondan el valle. Detenlos.",
+     "ja": "深谷の村：略奪者に成り果てた最後の脱走兵がまだ谷をうろつく。止める。"
+    },
+    "marker": {
+     "map": "vale_fundo",
+     "x": 1,
+     "y": 13,
+     "w": 20,
+     "h": 10
+    }
+   },
+   {
+    "type": "flag",
+    "target": "brann_apito",
+    "count": 1,
+    "text": {
+     "pt": "Vale Fundo: leve o apito ao espantalho da praça.",
+     "en": "Deepvale: bring the whistle to the scarecrow in the square.",
+     "it": "Valle Fondo: porta il fischietto allo spaventapasseri della piazza.",
+     "es": "Valle Hondo: lleva el silbato al espantapájaros de la plaza.",
+     "ja": "深谷の村：笛を広場の案山子へ。"
+    },
+    "marker": {
+     "map": "vale_fundo",
+     "x": 18,
+     "y": 10,
+     "w": 5,
+     "h": 3
+    }
+   }
+  ],
+  "rewards": {
+   "gold": 250,
+   "xp": 600,
+   "items": {
+    "apito_queimado": 1
+   }
+  }
+ },
+ "sq_brann_3": {
+  "id": "sq_brann_3",
+  "kind": "side",
+  "type": "historia",
+  "difficulty": 3,
+  "giver": "brann",
+  "chapter": 0,
+  "title": {
+   "pt": "Juramento de Ferro",
+   "en": "Iron Oath",
+   "it": "Giuramento di Ferro",
+   "es": "Juramento de Hierro",
+   "ja": "鉄の誓い"
+  },
+  "desc": {
+   "pt": "Brann quer fazer um juramento novo, no mesmo vale onde quebrou o antigo.",
+   "en": "Brann wants to swear a new oath, in the same vale where he broke the old one.",
+   "it": "Brann vuole fare un nuovo giuramento, nella stessa valle dove ha infranto il vecchio.",
+   "es": "Brann quiere hacer un nuevo juramento, en el mismo valle donde rompió el viejo.",
+   "ja": "ブランは古い誓いを破った同じ谷で、新しい誓いを立てたい。"
+  },
+  "steps": [
+   {
+    "type": "reach",
+    "target": "vale_fundo",
+    "count": 1,
+    "text": {
+     "pt": "Volte a Vale Fundo com Brann.",
+     "en": "Return to Deepvale with Brann.",
+     "it": "Torna a Valle Fondo con Brann.",
+     "es": "Vuelve a Valle Hondo con Brann.",
+     "ja": "ブランと深谷の村へ戻る。"
+    },
+    "marker": {
+     "map": "bosque_sussurrante",
+     "x": 0,
+     "y": 8,
+     "w": 6,
+     "h": 4
+    }
+   },
+   {
+    "type": "flag",
+    "target": "brann_juramento",
+    "count": 1,
+    "text": {
+     "pt": "Vale Fundo: reúna-se com Brann junto à linha queimada do trigo, perto do espantalho.",
+     "en": "Deepvale: join Brann by the burned line in the wheat, near the scarecrow.",
+     "it": "Valle Fondo: raggiungi Brann presso la linea bruciata del grano, vicino allo spaventapasseri.",
+     "es": "Valle Hondo: reúnete con Brann junto a la línea quemada del trigo, cerca del espantapájaros.",
+     "ja": "深谷の村：案山子の近く、麦の焼け跡の線でブランと合流する。"
+    },
+    "marker": {
+     "map": "vale_fundo",
+     "x": 18,
+     "y": 10,
+     "w": 5,
+     "h": 3
+    }
+   }
+  ],
+  "rewards": {
+   "gold": 400,
+   "xp": 1200,
+   "items": {
+    "elixir": 1
+   }
+  }
+ },
+ "sq_sef_1": {
+  "id": "sq_sef_1",
+  "kind": "side",
+  "type": "historia",
+  "difficulty": 2,
+  "giver": "sef",
+  "chapter": 0,
+  "title": {
+   "pt": "A Fita Azul",
+   "en": "The Blue Ribbon",
+   "it": "Il Nastro Blu",
+   "es": "La Cinta Azul",
+   "ja": "青いリボン"
+  },
+  "desc": {
+   "pt": "Sef cresceu com outros cinco órfãos nas docas. Talvez alguém em Salina saiba o que aconteceu com eles.",
+   "en": "Sef grew up with five other orphans on the docks. Maybe someone in Salina knows what became of them.",
+   "it": "Sef è cresciuta con altri cinque orfani al porto. Forse qualcuno a Salina sa che fine hanno fatto.",
+   "es": "Sef creció con otros cinco huérfanos en los muelles. Quizá alguien en Salina sepa qué fue de ellos.",
+   "ja": "セフは港で他の五人の孤児と育った。サリーナの誰かが彼らの行方を知っているかもしれない。"
+  },
+  "steps": [
+   {
+    "type": "talk",
+    "target": "caco",
+    "count": 1,
+    "text": {
+     "pt": "Costa Leste: fale com o pequeno Caco, em Salina.",
+     "en": "East Coast: talk to little Caco in Salina.",
+     "it": "Costa Est: parla con il piccolo Caco, a Salina.",
+     "es": "Costa Este: habla con el pequeño Caco, en Salina.",
+     "ja": "東海岸：サリーナで小さなカコと話す。"
+    },
+    "marker": {
+     "map": "costa_leste",
+     "x": 8,
+     "y": 14,
+     "w": 8,
+     "h": 4
+    }
+   },
+   {
+    "type": "flag",
+    "target": "sef_fita_azul",
+    "count": 1,
+    "text": {
+     "pt": "Costa Leste: veja o que Caco esconde no barril junto ao poço.",
+     "en": "East Coast: see what Caco hides in the barrel by the well.",
+     "it": "Costa Est: guarda cosa nasconde Caco nel barile vicino al pozzo.",
+     "es": "Costa Este: mira qué esconde Caco en el barril junto al pozo.",
+     "ja": "東海岸：井戸のそばの樽にカコが隠した物を見る。"
+    },
+    "marker": {
+     "map": "costa_leste",
+     "x": 10,
+     "y": 16,
+     "w": 5,
+     "h": 3
+    }
+   }
+  ],
+  "rewards": {
+   "gold": 150,
+   "xp": 300,
+   "items": {
+    "perola_negra": 1
+   }
+  }
+ },
+ "sq_sef_2": {
+  "id": "sq_sef_2",
+  "kind": "side",
+  "type": "historia",
+  "difficulty": 3,
+  "giver": "sef",
+  "chapter": 0,
+  "title": {
+   "pt": "O Caderno do Mão-Torta",
+   "en": "Crookhand's Ledger",
+   "it": "Il Registro di Manostorta",
+   "es": "El Libro de Manotuerta",
+   "ja": "マン・トルタの帳簿"
+  },
+  "desc": {
+   "pt": "O caderno de contas de Mão-Torta, na Gruta do Farol, pode dizer para onde foram os últimos dois órfãos.",
+   "en": "Crookhand's ledger, in the Lighthouse Grotto, may tell where the last two orphans went.",
+   "it": "Il registro di Manostorta, nella Grotta del Faro, potrebbe dire dove sono finiti gli ultimi due orfani.",
+   "es": "El libro de cuentas de Manotuerta, en la Gruta del Faro, podría decir adónde fueron los dos últimos huérfanos.",
+   "ja": "灯台の洞窟にあるマン・トルタの帳簿に、最後の二人の行方が書かれているかもしれない。"
+  },
+  "steps": [
+   {
+    "type": "reach",
+    "target": "gruta_farol",
+    "count": 1,
+    "text": {
+     "pt": "Volte à Gruta do Farol com Sef.",
+     "en": "Return to the Lighthouse Grotto with Sef.",
+     "it": "Torna alla Grotta del Faro con Sef.",
+     "es": "Vuelve a la Gruta del Faro con Sef.",
+     "ja": "セフと灯台の洞窟へ戻る。"
+    },
+    "marker": {
+     "map": "costa_leste",
+     "x": 34,
+     "y": 3,
+     "w": 7,
+     "h": 5
+    }
+   },
+   {
+    "type": "kill",
+    "target": "capanga_mao",
+    "count": 3,
+    "text": {
+     "pt": "Gruta do Farol: os capangas que restaram guardam o cofre. Derrote-os.",
+     "en": "Lighthouse Grotto: the remaining thugs guard the vault. Defeat them.",
+     "it": "Grotta del Faro: gli scagnozzi rimasti sorvegliano la cassaforte. Sconfiggili.",
+     "es": "Gruta del Faro: los matones que quedan custodian el cofre. Derrótalos.",
+     "ja": "灯台の洞窟：残った手下が金庫を守っている。倒す。"
+    },
+    "marker": {
+     "map": "gruta_farol",
+     "x": 12,
+     "y": 12,
+     "w": 16,
+     "h": 5
+    }
+   },
+   {
+    "type": "flag",
+    "target": "sef_caderno",
+    "count": 1,
+    "text": {
+     "pt": "Gruta do Farol: leia o caderno no salão leste, atrás da tranca.",
+     "en": "Lighthouse Grotto: read the ledger in the east chamber, behind the lock.",
+     "it": "Grotta del Faro: leggi il registro nella sala est, dietro la serratura.",
+     "es": "Gruta del Faro: lee el libro en la sala este, tras la cerradura.",
+     "ja": "灯台の洞窟：東の部屋、錠の奥の帳簿を読む。"
+    },
+    "marker": {
+     "map": "gruta_farol",
+     "x": 32,
+     "y": 9,
+     "w": 6,
+     "h": 7
+    }
+   }
+  ],
+  "rewards": {
+   "gold": 300,
+   "xp": 700,
+   "items": {
+    "eter": 2
+   }
+  }
+ },
+ "sq_sef_3": {
+  "id": "sq_sef_3",
+  "kind": "side",
+  "type": "historia",
+  "difficulty": 3,
+  "giver": "sef",
+  "chapter": 0,
+  "title": {
+   "pt": "Seis Fitas",
+   "en": "Six Ribbons",
+   "it": "Sei Nastri",
+   "es": "Seis Cintas",
+   "ja": "六本のリボン"
+  },
+  "desc": {
+   "pt": "Sef quer amarrar as seis fitas num lugar onde todos possam voltar.",
+   "en": "Sef wants to tie the six ribbons somewhere they can all come back to.",
+   "it": "Sef vuole legare i sei nastri in un posto dove tutti possano tornare.",
+   "es": "Sef quiere atar las seis cintas en un lugar al que todos puedan volver.",
+   "ja": "セフは六本のリボンを、皆が帰ってこられる場所に結びたい。"
+  },
+  "steps": [
+   {
+    "type": "reach",
+    "target": "costa_leste",
+    "count": 1,
+    "text": {
+     "pt": "Volte a Salina, na Costa Leste.",
+     "en": "Return to Salina, on the East Coast.",
+     "it": "Torna a Salina, sulla Costa Est.",
+     "es": "Vuelve a Salina, en la Costa Este.",
+     "ja": "東海岸のサリーナへ戻る。"
+    },
+    "marker": {
+     "map": "porto_lumen",
+     "x": 50,
+     "y": 7,
+     "w": 7,
+     "h": 5
+    }
+   },
+   {
+    "type": "flag",
+    "target": "sef_seis_fitas",
+    "count": 1,
+    "text": {
+     "pt": "Costa Leste: encontre Sef no píer de Salina.",
+     "en": "East Coast: meet Sef on Salina's pier.",
+     "it": "Costa Est: raggiungi Sef sul molo di Salina.",
+     "es": "Costa Este: reúnete con Sef en el muelle de Salina.",
+     "ja": "東海岸：サリーナの桟橋でセフと会う。"
+    },
+    "marker": {
+     "map": "costa_leste",
+     "x": 18,
+     "y": 17,
+     "w": 5,
+     "h": 5
+    }
+   }
+  ],
+  "rewards": {
+   "gold": 400,
+   "xp": 1200,
+   "items": {
+    "elixir": 1
+   }
+  }
+ },
+ "sq_mira_1": {
+  "id": "sq_mira_1",
+  "kind": "side",
+  "type": "historia",
+  "difficulty": 2,
+  "giver": "mira",
+  "chapter": 0,
+  "title": {
+   "pt": "A Mestra do Farol",
+   "en": "The Lighthouse Master",
+   "it": "La Maestra del Faro",
+   "es": "La Maestra del Faro",
+   "ja": "灯台の師"
+  },
+  "desc": {
+   "pt": "Mestra Ilda, que reprovou a tese de Mira, foi estudar o Farol de Salina.",
+   "en": "Master Ilda, who failed Mira's thesis, went to study Salina Lighthouse.",
+   "it": "La maestra Ilda, che bocciò la tesi di Mira, è andata a studiare il Faro di Salina.",
+   "es": "La maestra Ilda, que reprobó la tesis de Mira, fue a estudiar el Faro de Salina.",
+   "ja": "ミラの論文を落としたイルダ師は、サリーナの灯台を調べに行った。"
+  },
+  "steps": [
+   {
+    "type": "reach",
+    "target": "costa_leste",
+    "count": 1,
+    "text": {
+     "pt": "Vá à Costa Leste.",
+     "en": "Go to the East Coast.",
+     "it": "Vai alla Costa Est.",
+     "es": "Ve a la Costa Este.",
+     "ja": "東海岸へ。"
+    },
+    "marker": {
+     "map": "porto_lumen",
+     "x": 50,
+     "y": 7,
+     "w": 7,
+     "h": 5
+    }
+   },
+   {
+    "type": "talk",
+    "target": "ilda",
+    "count": 1,
+    "text": {
+     "pt": "Costa Leste: fale com Mestra Ilda, ao pé do farol.",
+     "en": "East Coast: speak with Master Ilda, at the foot of the lighthouse.",
+     "it": "Costa Est: parla con la maestra Ilda, ai piedi del faro.",
+     "es": "Costa Este: habla con la maestra Ilda, al pie del faro.",
+     "ja": "東海岸：灯台のふもとでイルダ師と話す。"
+    },
+    "marker": {
+     "map": "costa_leste",
+     "x": 38,
+     "y": 3,
+     "w": 5,
+     "h": 4
+    }
+   }
+  ],
+  "rewards": {
+   "gold": 150,
+   "xp": 300,
+   "items": {
+    "eter": 1
+   }
+  }
+ },
+ "sq_mira_2": {
+  "id": "sq_mira_2",
+  "kind": "side",
+  "type": "historia",
+  "difficulty": 3,
+  "giver": "mira",
+  "chapter": 0,
+  "title": {
+   "pt": "O Capítulo Que Faltava",
+   "en": "The Missing Chapter",
+   "it": "Il Capitolo Mancante",
+   "es": "El Capítulo que Faltaba",
+   "ja": "欠けた章"
+  },
+  "desc": {
+   "pt": "Dois selos antigos, um em Vale Fundo e outro no Ermo de Âmbar, guardam o capítulo do sétimo guardião.",
+   "en": "Two ancient seals, one in Deepvale and one in the Amber Waste, hold the chapter of the seventh guardian.",
+   "it": "Due antichi sigilli, uno a Valle Fondo e uno nel Deserto d'Ambra, custodiscono il capitolo del settimo guardiano.",
+   "es": "Dos sellos antiguos, uno en Valle Hondo y otro en el Páramo de Ámbar, guardan el capítulo del séptimo guardián.",
+   "ja": "深谷と琥珀の荒野にある二つの古い封印に、七人目の守護者の章が眠る。"
+  },
+  "steps": [
+   {
+    "type": "flag",
+    "target": "fo_vale_fundo_selo",
+    "count": 1,
+    "text": {
+     "pt": "Vale Fundo: Mira lê o selo no canto sudeste do vale.",
+     "en": "Deepvale: Mira reads the seal in the southeast corner of the vale.",
+     "it": "Valle Fondo: Mira legge il sigillo nell'angolo sud-est della valle.",
+     "es": "Valle Hondo: Mira lee el sello en la esquina sureste del valle.",
+     "ja": "深谷の村：谷の南東の隅でミラが封印を読む。"
+    },
+    "marker": {
+     "map": "vale_fundo",
+     "x": 39,
+     "y": 17,
+     "w": 6,
+     "h": 5
+    }
+   },
+   {
+    "type": "flag",
+    "target": "fo_ermo_ambar_selo",
+    "count": 1,
+    "text": {
+     "pt": "Ermo de Âmbar: Mira lê o selo junto às pedras do oásis, a sudoeste.",
+     "en": "Amber Waste: Mira reads the seal by the oasis stones, to the southwest.",
+     "it": "Deserto d'Ambra: Mira legge il sigillo presso le pietre dell'oasi, a sud-ovest.",
+     "es": "Páramo de Ámbar: Mira lee el sello junto a las piedras del oasis, al suroeste.",
+     "ja": "琥珀の荒野：南西のオアシスの石のそばでミラが封印を読む。"
+    },
+    "marker": {
+     "map": "ermo_ambar",
+     "x": 1,
+     "y": 22,
+     "w": 6,
+     "h": 3
+    }
+   }
+  ],
+  "rewards": {
+   "gold": 300,
+   "xp": 700,
+   "items": {
+    "ambar_vivo": 1
+   }
+  }
+ },
+ "sq_mira_3": {
+  "id": "sq_mira_3",
+  "kind": "side",
+  "type": "historia",
+  "difficulty": 3,
+  "giver": "mira",
+  "chapter": 0,
+  "title": {
+   "pt": "Primeira Página",
+   "en": "First Page",
+   "it": "Prima Pagina",
+   "es": "Primera Página",
+   "ja": "一ページ目"
+  },
+  "desc": {
+   "pt": "Mira quer reapresentar a tese a Mestra Ilda, lendo a primeira página em voz alta.",
+   "en": "Mira wants to present her thesis to Master Ilda again, reading the first page out loud.",
+   "it": "Mira vuole ripresentare la tesi alla maestra Ilda, leggendo la prima pagina ad alta voce.",
+   "es": "Mira quiere volver a presentar la tesis a la maestra Ilda, leyendo la primera página en voz alta.",
+   "ja": "ミラはイルダ師に論文をもう一度、一ページ目を声に出して読んで提出したい。"
+  },
+  "steps": [
+   {
+    "type": "flag",
+    "target": "mira_primeira_pagina",
+    "count": 1,
+    "text": {
+     "pt": "Costa Leste: leve Mira até Mestra Ilda, junto ao farol.",
+     "en": "East Coast: bring Mira to Master Ilda by the lighthouse.",
+     "it": "Costa Est: porta Mira dalla maestra Ilda, vicino al faro.",
+     "es": "Costa Este: lleva a Mira ante la maestra Ilda, junto al faro.",
+     "ja": "東海岸：灯台のイルダ師のもとへミラを連れていく。"
+    },
+    "marker": {
+     "map": "costa_leste",
+     "x": 38,
+     "y": 3,
+     "w": 5,
+     "h": 4
+    }
+   }
+  ],
+  "rewards": {
+   "gold": 400,
+   "xp": 1200,
+   "items": {
+    "elixir": 1
+   }
+  }
+ },
+ "sq_kael_1": {
+  "id": "sq_kael_1",
+  "kind": "side",
+  "type": "historia",
+  "difficulty": 2,
+  "giver": "yara",
+  "chapter": 0,
+  "title": {
+   "pt": "Atirar com o Vento",
+   "en": "Shooting with the Wind",
+   "it": "Tirare col Vento",
+   "es": "Disparar con el Viento",
+   "ja": "風と射る"
+  },
+  "desc": {
+   "pt": "Yara prometeu ensinar Kael a atirar no vento do deserto. Primeiro, as harpias menores.",
+   "en": "Yara promised to teach Kael to shoot in the desert wind. First, the lesser harpies.",
+   "it": "Yara ha promesso di insegnare a Kael a tirare nel vento del deserto. Prima, le arpie minori.",
+   "es": "Yara prometió enseñar a Kael a disparar con el viento del desierto. Primero, las arpías menores.",
+   "ja": "ヤラはケールに砂漠の風の中で射ることを教えると約束した。まずは小さなハーピーから。"
+  },
+  "steps": [
+   {
+    "type": "kill",
+    "target": "harpia_menor",
+    "count": 3,
+    "text": {
+     "pt": "Ermo de Âmbar: derrube harpias menores no vento do deserto.",
+     "en": "Amber Waste: bring down lesser harpies in the desert wind.",
+     "it": "Deserto d'Ambra: abbatti arpie minori nel vento del deserto.",
+     "es": "Páramo de Ámbar: derriba arpías menores con el viento del desierto.",
+     "ja": "琥珀の荒野：砂漠の風の中で小ハーピーを落とす。"
+    },
+    "marker": {
+     "map": "ermo_ambar",
+     "x": 20,
+     "y": 8,
+     "w": 20,
+     "h": 10
+    }
+   },
+   {
+    "type": "talk",
+    "target": "yara",
+    "count": 1,
+    "text": {
+     "pt": "Ermo de Âmbar: volte a Yara, no acampamento.",
+     "en": "Amber Waste: return to Yara at the camp.",
+     "it": "Deserto d'Ambra: torna da Yara, all'accampamento.",
+     "es": "Páramo de Ámbar: vuelve con Yara, en el campamento.",
+     "ja": "琥珀の荒野：野営地のヤラのもとへ戻る。"
+    },
+    "marker": {
+     "map": "ermo_ambar",
+     "x": 5,
+     "y": 16,
+     "w": 9,
+     "h": 6
+    }
+   }
+  ],
+  "rewards": {
+   "gold": 150,
+   "xp": 300,
+   "items": {
+    "manto_areia": 1
+   }
+  }
+ },
+ "sq_kael_2": {
+  "id": "sq_kael_2",
+  "kind": "side",
+  "type": "historia",
+  "difficulty": 3,
+  "giver": "ordo",
+  "chapter": 0,
+  "title": {
+   "pt": "Carta ao Norte",
+   "en": "Letter to the North",
+   "it": "Lettera al Nord",
+   "es": "Carta al Norte",
+   "ja": "北への手紙"
+  },
+  "desc": {
+   "pt": "Kael precisa escrever ao pai. Sir Ordo levará a carta, se Kael conseguir terminá-la.",
+   "en": "Kael needs to write to his father. Sir Ordo will carry the letter, if Kael can finish it.",
+   "it": "Kael deve scrivere a suo padre. Sir Ordo porterà la lettera, se Kael riuscirà a finirla.",
+   "es": "Kael necesita escribirle a su padre. Sir Ordo llevará la carta, si Kael logra terminarla.",
+   "ja": "ケールは父に手紙を書かねばならない。書き上げられれば、サー・オルドが届ける。"
+  },
+  "steps": [
+   {
+    "type": "talk",
+    "target": "ordo",
+    "count": 1,
+    "text": {
+     "pt": "Ermo de Âmbar: fale com Sir Ordo no acampamento da caravana.",
+     "en": "Amber Waste: talk to Sir Ordo at the caravan camp.",
+     "it": "Deserto d'Ambra: parla con Sir Ordo all'accampamento della carovana.",
+     "es": "Páramo de Ámbar: habla con Sir Ordo en el campamento de la caravana.",
+     "ja": "琥珀の荒野：隊商の野営地でサー・オルドと話す。"
+    },
+    "marker": {
+     "map": "ermo_ambar",
+     "x": 10,
+     "y": 18,
+     "w": 8,
+     "h": 5
+    }
+   },
+   {
+    "type": "flag",
+    "target": "kael_carta",
+    "count": 1,
+    "text": {
+     "pt": "Ermo de Âmbar: ajude Kael a terminar a carta junto à fogueira da caravana.",
+     "en": "Amber Waste: help Kael finish the letter by the caravan's campfire.",
+     "it": "Deserto d'Ambra: aiuta Kael a finire la lettera presso il fuoco della carovana.",
+     "es": "Páramo de Ámbar: ayuda a Kael a terminar la carta junto a la fogata de la caravana.",
+     "ja": "琥珀の荒野：隊商の焚き火のそばで、ケールが手紙を書き上げるのを手伝う。"
+    },
+    "marker": {
+     "map": "ermo_ambar",
+     "x": 4,
+     "y": 18,
+     "w": 5,
+     "h": 5
+    }
+   }
+  ],
+  "rewards": {
+   "gold": 300,
+   "xp": 700,
+   "items": {
+    "eter": 2
+   }
+  }
+ },
+ "sq_kael_3": {
+  "id": "sq_kael_3",
+  "kind": "side",
+  "type": "historia",
+  "difficulty": 3,
+  "giver": "kael",
+  "chapter": 0,
+  "title": {
+   "pt": "O Sino da Coroa",
+   "en": "The Crown-Bell",
+   "it": "La Campana della Corona",
+   "es": "La Campana de la Corona",
+   "ja": "冠の鐘"
+  },
+  "desc": {
+   "pt": "Kael quer subir a Torre dos Ventos uma última vez e acertar o sino da coroa, com os amigos olhando.",
+   "en": "Kael wants to climb the Tower of Winds one last time and strike the crown-bell, with his friends watching.",
+   "it": "Kael vuole salire sulla Torre dei Venti un'ultima volta e colpire la campana della corona, con gli amici a guardare.",
+   "es": "Kael quiere subir a la Torre de los Vientos una última vez y acertar a la campana de la corona, con sus amigos mirando.",
+   "ja": "ケールは仲間の見守る中、もう一度風の塔に登り冠の鐘を射抜きたい。"
+  },
+  "steps": [
+   {
+    "type": "reach",
+    "target": "torre_ventos",
+    "count": 1,
+    "text": {
+     "pt": "Volte à Torre dos Ventos.",
+     "en": "Return to the Tower of Winds.",
+     "it": "Torna alla Torre dei Venti.",
+     "es": "Vuelve a la Torre de los Vientos.",
+     "ja": "風の塔へ戻る。"
+    },
+    "marker": {
+     "map": "ermo_ambar",
+     "x": 38,
+     "y": 2,
+     "w": 5,
+     "h": 5
+    }
+   },
+   {
+    "type": "flag",
+    "target": "kael_sino",
+    "count": 1,
+    "text": {
+     "pt": "Torre dos Ventos: suba ao ninho vazio no topo, ao norte.",
+     "en": "Tower of Winds: climb to the empty nest at the top, to the north.",
+     "it": "Torre dei Venti: sali al nido vuoto in cima, a nord.",
+     "es": "Torre de los Vientos: sube al nido vacío en lo alto, al norte.",
+     "ja": "風の塔：北の頂、空になった巣へ登る。"
+    },
+    "marker": {
+     "map": "torre_ventos",
+     "x": 10,
+     "y": 1,
+     "w": 20,
+     "h": 6
+    }
+   }
+  ],
+  "rewards": {
+   "gold": 400,
+   "xp": 1200,
+   "items": {
+    "elixir": 1
+   }
+  }
+ },
+ "sq_tova_1": {
+  "id": "sq_tova_1",
+  "kind": "side",
+  "type": "historia",
+  "difficulty": 2,
+  "giver": "tova",
+  "chapter": 0,
+  "title": {
+   "pt": "O Primeiro Martelo",
+   "en": "The First Hammer",
+   "it": "Il Primo Martello",
+   "es": "El Primer Martillo",
+   "ja": "最初の槌"
+  },
+  "desc": {
+   "pt": "Tova quer recuperar com Mestre Oswin o primeiro martelo que ganhou.",
+   "en": "Tova wants to recover from Master Oswin the first hammer she was given.",
+   "it": "Tova vuole riprendersi da mastro Oswin il primo martello che ricevette.",
+   "es": "Tova quiere recuperar del maestro Oswin el primer martillo que recibió.",
+   "ja": "トーヴァはオズウィン親方から、初めてもらった槌を取り戻したい。"
+  },
+  "steps": [
+   {
+    "type": "talk",
+    "target": "oswin",
+    "count": 1,
+    "text": {
+     "pt": "Vila Aurora: fale com Mestre Oswin na ferraria.",
+     "en": "Aurora Village: talk to Master Oswin at the smithy.",
+     "it": "Villa Aurora: parla con mastro Oswin alla forgia.",
+     "es": "Villa Aurora: habla con el maestro Oswin en la herrería.",
+     "ja": "オーロラ村：鍛冶場でオズウィン親方と話す。"
+    },
+    "marker": {
+     "map": "ferraria",
+     "x": 10,
+     "y": 4,
+     "w": 10,
+     "h": 6
+    }
+   },
+   {
+    "type": "flag",
+    "target": "tova_martelo",
+    "count": 1,
+    "text": {
+     "pt": "Ferraria: leia com Tova as cartas debaixo da bigorna.",
+     "en": "Smithy: read the letters under the anvil with Tova.",
+     "it": "Forgia: leggi con Tova le lettere sotto l'incudine.",
+     "es": "Herrería: lee con Tova las cartas bajo el yunque.",
+     "ja": "鍛冶場：トーヴァと金床の下の手紙を読む。"
+    },
+    "marker": {
+     "map": "ferraria",
+     "x": 10,
+     "y": 4,
+     "w": 4,
+     "h": 3
+    }
+   }
+  ],
+  "rewards": {
+   "gold": 150,
+   "xp": 400,
+   "items": {
+    "martelo_oswin": 1
+   }
+  }
+ },
+ "sq_tova_2": {
+  "id": "sq_tova_2",
+  "kind": "side",
+  "type": "historia",
+  "difficulty": 3,
+  "giver": "tova",
+  "chapter": 0,
+  "title": {
+   "pt": "Pedras Que Cantam",
+   "en": "Singing Stones",
+   "it": "Pietre che Cantano",
+   "es": "Piedras que Cantan",
+   "ja": "歌う石"
+  },
+  "desc": {
+   "pt": "Três rochas rachadas cantam pelo caminho: na Costa Leste, em Vale Fundo e no Ermo de Âmbar.",
+   "en": "Three cracked rocks sing along the road: on the East Coast, in Deepvale and in the Amber Waste.",
+   "it": "Tre rocce incrinate cantano lungo la strada: sulla Costa Est, a Valle Fondo e nel Deserto d'Ambra.",
+   "es": "Tres rocas agrietadas cantan por el camino: en la Costa Este, en Valle Hondo y en el Páramo de Ámbar.",
+   "ja": "三つのひび割れた岩が道中で歌う。東海岸、深谷、琥珀の荒野。"
+  },
+  "steps": [
+   {
+    "type": "flag",
+    "target": "fo_costa_leste_rocha",
+    "count": 1,
+    "text": {
+     "pt": "Costa Leste: Tova quebra a rocha rachada no recanto a noroeste.",
+     "en": "East Coast: Tova breaks the cracked rock in the northwest nook.",
+     "it": "Costa Est: Tova rompe la roccia incrinata nell'angolo a nord-ovest.",
+     "es": "Costa Este: Tova rompe la roca agrietada en el rincón del noroeste.",
+     "ja": "東海岸：北西の隅のひび割れた岩をトーヴァが割る。"
+    },
+    "marker": {
+     "map": "costa_leste",
+     "x": 1,
+     "y": 1,
+     "w": 8,
+     "h": 4
+    }
+   },
+   {
+    "type": "flag",
+    "target": "fo_vale_fundo_rocha",
+    "count": 1,
+    "text": {
+     "pt": "Vale Fundo: Tova quebra a rocha rachada a oeste, perto da trilha da pedreira.",
+     "en": "Deepvale: Tova breaks the cracked rock to the west, near the quarry path.",
+     "it": "Valle Fondo: Tova rompe la roccia incrinata a ovest, vicino al sentiero della cava.",
+     "es": "Valle Hondo: Tova rompe la roca agrietada al oeste, cerca del sendero de la cantera.",
+     "ja": "深谷の村：石切場への道の近く、西のひび割れた岩をトーヴァが割る。"
+    },
+    "marker": {
+     "map": "vale_fundo",
+     "x": 1,
+     "y": 10,
+     "w": 5,
+     "h": 3
+    }
+   },
+   {
+    "type": "flag",
+    "target": "fo_ermo_ambar_oasis_rocha",
+    "count": 1,
+    "text": {
+     "pt": "Ermo de Âmbar: Tova quebra o círculo de pedras ao sul.",
+     "en": "Amber Waste: Tova breaks the stone ring to the south.",
+     "it": "Deserto d'Ambra: Tova rompe il cerchio di pietre a sud.",
+     "es": "Páramo de Ámbar: Tova rompe el círculo de piedras al sur.",
+     "ja": "琥珀の荒野：南の石の輪をトーヴァが割る。"
+    },
+    "marker": {
+     "map": "ermo_ambar",
+     "x": 27,
+     "y": 20,
+     "w": 9,
+     "h": 6
+    }
+   }
+  ],
+  "rewards": {
+   "gold": 300,
+   "xp": 800,
+   "items": {
+    "seiva_antiga": 1
+   }
+  }
+ },
+ "sq_tova_3": {
+  "id": "sq_tova_3",
+  "kind": "side",
+  "type": "historia",
+  "difficulty": 3,
+  "giver": "tova",
+  "chapter": 0,
+  "title": {
+   "pt": "A Forja da Pedreira",
+   "en": "The Quarry Forge",
+   "it": "La Forgia della Cava",
+   "es": "La Forja de la Cantera",
+   "ja": "石切場の鍛冶"
+  },
+  "desc": {
+   "pt": "Na Pedreira Funda, a rocha ainda guarda o calor do colosso. Tova quer forjar ali, junto com {hero}.",
+   "en": "In the Deep Quarry, the rock still holds the colossus's heat. Tova wants to forge there, together with {hero}.",
+   "it": "Nella Cava Profonda, la roccia conserva ancora il calore del colosso. Tova vuole forgiare lì, insieme a {hero}.",
+   "es": "En la Cantera Honda, la roca aún guarda el calor del coloso. Tova quiere forjar allí, junto a {hero}.",
+   "ja": "深き石切場の岩は、まだ巨人の熱を蓄えている。トーヴァはそこで{hero}と一緒に鍛えたい。"
+  },
+  "steps": [
+   {
+    "type": "reach",
+    "target": "pedreira_funda",
+    "count": 1,
+    "text": {
+     "pt": "Volte à Pedreira Funda, em Vale Fundo.",
+     "en": "Return to the Deep Quarry, in Deepvale.",
+     "it": "Torna alla Cava Profonda, a Valle Fondo.",
+     "es": "Vuelve a la Cantera Honda, en Valle Hondo.",
+     "ja": "深谷の深き石切場へ戻る。"
+    },
+    "marker": {
+     "map": "vale_fundo",
+     "x": 2,
+     "y": 6,
+     "w": 5,
+     "h": 4
+    }
+   },
+   {
+    "type": "flag",
+    "target": "tova_forja",
+    "count": 1,
+    "text": {
+     "pt": "Pedreira Funda: forje com Tova junto ao cristal quente do salão central.",
+     "en": "Deep Quarry: forge with Tova by the hot crystal in the central hall.",
+     "it": "Cava Profonda: forgia con Tova presso il cristallo caldo della sala centrale.",
+     "es": "Cantera Honda: forja con Tova junto al cristal caliente de la sala central.",
+     "ja": "深き石切場：中央の間の熱い水晶のそばでトーヴァと鍛える。"
+    },
+    "marker": {
+     "map": "pedreira_funda",
+     "x": 22,
+     "y": 13,
+     "w": 6,
+     "h": 4
+    }
+   }
+  ],
+  "rewards": {
+   "gold": 400,
+   "xp": 1200,
+   "items": {
+    "elixir": 1
+   }
+  }
+ }
+}

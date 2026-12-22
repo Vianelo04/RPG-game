@@ -861,6 +861,11 @@
           "es": "Una pizarra: \"{hero} — 3 clavos torcidos. Tova — 0. Practica más, chico.\" La letra es de Oswin; el garabato riéndose al lado, de Tova.",
           "ja": "黒板の文字：「{hero}――曲がった釘3本。トーヴァ――0本。もっと練習しろ、坊主」オズウィンの字だ。横の笑い顔の落書きはトーヴァのもの。"
         }
+      },
+      {
+        "x": 12,
+        "y": 5,
+        "script": "ev_tova_cartas_quest"
       }
     ],
     "warps": [
@@ -1123,6 +1128,51 @@
         "tx": 1,
         "ty": 18,
         "dir": "right"
+      },
+      {
+        "x": 11,
+        "y": 27,
+        "to": "ermo_ambar",
+        "tx": 11,
+        "ty": 1,
+        "dir": "down",
+        "cond": {
+          "flag": "middle_open"
+        }
+      },
+      {
+        "x": 12,
+        "y": 27,
+        "to": "ermo_ambar",
+        "tx": 12,
+        "ty": 1,
+        "dir": "down",
+        "cond": {
+          "flag": "middle_open"
+        }
+      },
+      {
+        "x": 13,
+        "y": 27,
+        "to": "ermo_ambar",
+        "tx": 13,
+        "ty": 1,
+        "dir": "down",
+        "cond": {
+          "flag": "middle_open"
+        }
+      }
+    ],
+    "patches": [
+      {
+        "cond": {
+          "flag": "middle_open"
+        },
+        "x": 11,
+        "y": 27,
+        "rows": [
+          "==="
+        ]
       }
     ]
   },
@@ -1196,7 +1246,7 @@
         "dir": "down",
         "script": "ev_brann",
         "cond": {
-          "flag": "brann_joined",
+          "flag": "brann_guest",
           "is": false
         }
       }
@@ -1264,7 +1314,7 @@
         "script": "ev_brann",
         "once": false,
         "cond": {
-          "flag": "brann_joined",
+          "flag": "brann_guest",
           "is": false
         }
       },
@@ -1276,7 +1326,7 @@
         "script": "ev_alfa",
         "cond": [
           {
-            "flag": "brann_joined"
+            "flag": "brann_guest"
           },
           {
             "flag": "alfa_defeated",
@@ -1292,7 +1342,7 @@
         "script": "ev_alfa_sozinho",
         "block": true,
         "cond": {
-          "flag": "brann_joined",
+          "flag": "brann_guest",
           "is": false
         }
       },
@@ -1338,6 +1388,41 @@
         "tx": 11,
         "ty": 1,
         "dir": "down"
+      },
+      {
+        "x": 0,
+        "y": 9,
+        "to": "vale_fundo",
+        "tx": 44,
+        "ty": 9,
+        "dir": "left",
+        "cond": {
+          "flag": "middle_open"
+        }
+      },
+      {
+        "x": 0,
+        "y": 10,
+        "to": "vale_fundo",
+        "tx": 44,
+        "ty": 10,
+        "dir": "left",
+        "cond": {
+          "flag": "middle_open"
+        }
+      }
+    ],
+    "patches": [
+      {
+        "cond": {
+          "flag": "middle_open"
+        },
+        "x": 0,
+        "y": 9,
+        "rows": [
+          "====",
+          "==="
+        ]
       }
     ]
   },
@@ -1684,7 +1769,7 @@
         "dir": "down",
         "script": "npc_mira",
         "cond": {
-          "flag": "mira_joined",
+          "flag": "mira_guest",
           "is": false
         }
       },
@@ -1696,7 +1781,7 @@
         "dir": "down",
         "script": "npc_sef",
         "cond": {
-          "flag": "sef_joined",
+          "flag": "sef_conheceu",
           "is": false
         }
       },
@@ -1708,7 +1793,7 @@
         "dir": "down",
         "script": "npc_guarda_porto",
         "cond": {
-          "flag": "mira_joined",
+          "flag": "mira_guest",
           "is": false
         }
       },
@@ -1900,6 +1985,11 @@
             "narrate": "tw_o_pino_sign"
           }
         ]
+      },
+      {
+        "x": 11,
+        "y": 13,
+        "script": "ev_cartaz_kael"
       }
     ],
     "triggers": [
@@ -1911,7 +2001,7 @@
         "script": "ev_porto_portao",
         "block": true,
         "cond": {
-          "flag": "mira_joined",
+          "flag": "mira_guest",
           "is": false
         }
       }
@@ -2015,6 +2105,39 @@
         "cond": {
           "flag": "ash_m4"
         }
+      },
+      {
+        "x": 56,
+        "y": 8,
+        "to": "costa_leste",
+        "tx": 1,
+        "ty": 8,
+        "dir": "right",
+        "cond": {
+          "flag": "middle_open"
+        }
+      },
+      {
+        "x": 56,
+        "y": 9,
+        "to": "costa_leste",
+        "tx": 1,
+        "ty": 9,
+        "dir": "right",
+        "cond": {
+          "flag": "middle_open"
+        }
+      },
+      {
+        "x": 56,
+        "y": 10,
+        "to": "costa_leste",
+        "tx": 1,
+        "ty": 10,
+        "dir": "right",
+        "cond": {
+          "flag": "middle_open"
+        }
       }
     ],
     "patches": [
@@ -2027,6 +2150,18 @@
         "rows": [
           " S",
           "= "
+        ]
+      },
+      {
+        "cond": {
+          "flag": "middle_open"
+        },
+        "x": 55,
+        "y": 8,
+        "rows": [
+          "==",
+          "==",
+          "=="
         ]
       }
     ]
@@ -2123,7 +2258,7 @@
         "script": "npc_caelum_taverna",
         "cond": [
           {
-            "flag": "sef_joined"
+            "flag": "pingente_recuperado"
           },
           {
             "flag": "griffin_obtained",
@@ -2248,6 +2383,11 @@
           "es": "Tablón: \"Se busca: quien pagó la cuenta de Gaspar. Nadie. Nadie la pagó.\" — Rosa",
           "ja": "掲示板：「探しています――ガスパールのツケを払った人。誰も。誰も払っていない」――ローザ"
         }
+      },
+      {
+        "x": 12,
+        "y": 9,
+        "script": "ev_taverna_mesa"
       }
     ],
     "warps": [
@@ -2557,7 +2697,7 @@
         "script": "ev_mira_cavernas",
         "once": true,
         "cond": {
-          "flag": "mira_joined"
+          "flag": "mira_guest"
         }
       },
       {
@@ -2582,6 +2722,9 @@
             "flag": "pino_dica"
           },
           {
+            "flag": "sef_joined"
+          },
+          {
             "flag": "contrabando_derrotado",
             "is": false
           }
@@ -2592,12 +2735,29 @@
         "y": 1,
         "w": 3,
         "h": 1,
-        "script": "ev_cavernas_bloqueio",
+        "script": "ev_cavernas_selo",
         "block": true,
         "cond": {
-          "flag": "golem_defeated",
+          "flag": "selo_norte_aberto",
           "is": false
         }
+      },
+      {
+        "x": 20,
+        "y": 28,
+        "w": 4,
+        "h": 1,
+        "script": "ev_sef_segredo",
+        "once": true,
+        "cond": [
+          {
+            "flag": "pingente_recuperado"
+          },
+          {
+            "flag": "sef_joined",
+            "is": false
+          }
+        ]
       }
     ],
     "warps": [
@@ -2727,18 +2887,6 @@
         "shop": "acampamento_hakon"
       },
       {
-        "id": "kael",
-        "char": "kael",
-        "x": 33,
-        "y": 25,
-        "dir": "down",
-        "script": "ev_kael",
-        "cond": {
-          "flag": "kael_joined",
-          "is": false
-        }
-      },
-      {
         "id": "caelum_picos",
         "char": "caelum",
         "x": 29,
@@ -2821,12 +2969,16 @@
         "y": 24,
         "w": 4,
         "h": 3,
-        "script": "ev_kael",
+        "script": "ev_picos_emboscada",
         "once": true,
-        "cond": {
-          "flag": "kael_joined",
-          "is": false
-        }
+        "cond": [
+          {
+            "flag": "kael_joined"
+          },
+          {
+            "flag": "sef_joined"
+          }
+        ]
       },
       {
         "x": 4,

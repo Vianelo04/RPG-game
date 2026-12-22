@@ -1087,7 +1087,7 @@
   },
   "region": "picos_gelidos",
   "stats": {
-   "hp": 250,
+   "hp": 362,
    "mp": 53,
    "sp": 64,
    "atk": 37,
@@ -1154,7 +1154,7 @@
   },
   "region": "picos_gelidos",
   "stats": {
-   "hp": 250,
+   "hp": 362,
    "mp": 106,
    "sp": 32,
    "atk": 19,
@@ -1219,7 +1219,7 @@
   },
   "region": "picos_gelidos",
   "stats": {
-   "hp": 488,
+   "hp": 708,
    "mp": 52,
    "sp": 77,
    "atk": 42,
@@ -1280,7 +1280,7 @@
   },
   "region": "picos_gelidos",
   "stats": {
-   "hp": 283,
+   "hp": 410,
    "mp": 118,
    "sp": 35,
    "atk": 22,
@@ -1340,7 +1340,7 @@
   },
   "region": "picos_gelidos",
   "stats": {
-   "hp": 299,
+   "hp": 434,
    "mp": 63,
    "sp": 67,
    "atk": 38,
@@ -2630,7 +2630,7 @@
    }
   ],
   "actions_per_round": 2,
-  "hardHp": 2.3
+  "hardHp": 2.9
  },
  "lyra_corrompida": {
   "id": "lyra_corrompida",

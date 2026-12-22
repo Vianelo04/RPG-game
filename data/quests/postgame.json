@@ -1,0 +1,940 @@
+{
+ "pg01_depois_aurora": {
+  "id": "pg01_depois_aurora",
+  "kind": "main",
+  "chapter": 13,
+  "difficulty": 6,
+  "giver": "lyra",
+  "title": {
+   "pt": "O Mundo Depois da Aurora",
+   "en": "The World After the Aurora",
+   "it": "Il Mondo Dopo l'Aurora",
+   "es": "El Mundo Después de la Aurora",
+   "ja": "オーロラのあとの世界"
+  },
+  "desc": {
+   "pt": "A cinza não era do Caelum. Mira encontrou nos mapas uma terra ao norte onde nunca caiu cinza. Lyra quer descobrir o que a prendeu, agora lutando ao seu lado.",
+   "en": "The ash wasn't Caelum's. Mira found on the maps a land to the north where ash never fell. Lyra wants to learn what held her, now fighting at your side.",
+   "it": "La cenere non era di Caelum. Mira ha trovato sulle mappe una terra a nord dove la cenere non è mai caduta. Lyra vuole scoprire cosa l'ha imprigionata, ora combattendo al tuo fianco.",
+   "es": "La ceniza no era de Caelum. Mira halló en los mapas una tierra al norte donde nunca cayó ceniza. Lyra quiere descubrir qué la atrapó, ahora luchando a tu lado.",
+   "ja": "灰はカエルムのものではなかった。ミラは地図に灰の降らない北の地を見つけた。リラは自分を縛ったものの正体を知りたい。今度はあなたの隣で戦いながら。"
+  },
+  "steps": [
+   {
+    "type": "talk",
+    "target": "ilsa",
+    "count": 1,
+    "text": {
+     "pt": "Vila Aurora: fale com Ilsa na praça leste para voar ao norte com a Brisa.",
+     "en": "Aurora Village: talk to Ilsa in the east square to fly north with Brisa.",
+     "it": "Villa Aurora: parla con Ilsa nella piazza est per volare a nord con Brisa.",
+     "es": "Villa Aurora: habla con Ilsa en la plaza este para volar al norte con Brisa.",
+     "ja": "オーロラ村：東の広場のイルサと話し、ブリーザで北へ飛ぶ。"
+    },
+    "marker": {
+     "map": "vila_aurora",
+     "x": 28,
+     "y": 20,
+     "w": 5,
+     "h": 5
+    }
+   },
+   {
+    "type": "reach",
+    "target": "norte_claro",
+    "count": 1,
+    "text": {
+     "pt": "Chegue ao Planalto Boreal, além dos Picos Gélidos.",
+     "en": "Reach the Boreal Highlands, beyond the Frostbitten Peaks.",
+     "it": "Raggiungi l'Altopiano Boreale, oltre i Picchi Gelidi.",
+     "es": "Llega a la Meseta Boreal, más allá de los Picos Gélidos.",
+     "ja": "凍てつく峰の向こう、ボレアル高原へ行く。"
+    },
+    "marker": {
+     "map": "vila_aurora",
+     "x": 28,
+     "y": 20,
+     "w": 5,
+     "h": 5
+    }
+   },
+   {
+    "type": "talk",
+    "target": "oriana",
+    "count": 1,
+    "text": {
+     "pt": "Planalto Boreal: fale com a anciã que mora perto do lago.",
+     "en": "Boreal Highlands: talk to the elder who lives by the lake.",
+     "it": "Altopiano Boreale: parla con l'anziana che vive vicino al lago.",
+     "es": "Meseta Boreal: habla con la anciana que vive junto al lago.",
+     "ja": "ボレアル高原：湖のそばに住む長老と話す。"
+    },
+    "marker": {
+     "map": "norte_claro",
+     "x": 15,
+     "y": 20,
+     "w": 5,
+     "h": 5
+    }
+   },
+   {
+    "type": "reach",
+    "target": "poco_cinza",
+    "count": 1,
+    "text": {
+     "pt": "Planalto Boreal: desça ao Poço da Primeira Cinza, no círculo de pedras a noroeste.",
+     "en": "Boreal Highlands: descend into the Well of the First Ash, in the stone ring to the northwest.",
+     "it": "Altopiano Boreale: scendi nel Pozzo della Prima Cenere, nel cerchio di pietre a nord-ovest.",
+     "es": "Meseta Boreal: baja al Pozo de la Primera Ceniza, en el círculo de piedras al noroeste.",
+     "ja": "ボレアル高原：北西の石の輪にある最初の灰の井戸へ降りる。"
+    },
+    "marker": {
+     "map": "norte_claro",
+     "x": 4,
+     "y": 1,
+     "w": 5,
+     "h": 5
+    }
+   },
+   {
+    "type": "boss",
+    "target": "sentinela_primeva",
+    "count": 1,
+    "text": {
+     "pt": "Poço da Primeira Cinza: vença a Sentinela que guarda o mural no fundo.",
+     "en": "Well of the First Ash: defeat the Sentinel guarding the mural at the bottom.",
+     "it": "Pozzo della Prima Cenere: sconfiggi la Sentinella che custodisce il murale in fondo.",
+     "es": "Pozo de la Primera Ceniza: vence al Centinela que guarda el mural del fondo.",
+     "ja": "最初の灰の井戸：底の壁画を守る番人を倒す。"
+    },
+    "marker": {
+     "map": "poco_cinza",
+     "x": 14,
+     "y": 1,
+     "w": 9,
+     "h": 4
+    }
+   },
+   {
+    "type": "talk",
+    "target": "oriana",
+    "count": 1,
+    "text": {
+     "pt": "Planalto Boreal: conte a Oriana o que o mural mostrava.",
+     "en": "Boreal Highlands: tell Oriana what the mural showed.",
+     "it": "Altopiano Boreale: racconta a Oriana cosa mostrava il murale.",
+     "es": "Meseta Boreal: cuéntale a Oriana lo que mostraba el mural.",
+     "ja": "ボレアル高原：壁画のことをオリアナに伝える。"
+    },
+    "marker": {
+     "map": "norte_claro",
+     "x": 15,
+     "y": 20,
+     "w": 5,
+     "h": 5
+    }
+   }
+  ],
+  "rewards": {
+   "gold": 600,
+   "xp": 1500,
+   "items": {
+    "centelha_aurora": 1,
+    "megalixir": 1
+   }
+  }
+ },
+ "pg02_torre_aurora": {
+  "id": "pg02_torre_aurora",
+  "kind": "side",
+  "group": "historia",
+  "difficulty": 6,
+  "giver": "oriana",
+  "next": "pg04_ouro_torre",
+  "title": {
+   "pt": "História: As Provas da Torre",
+   "en": "Story: The Tower's Trials",
+   "it": "Storia: Le Prove della Torre",
+   "es": "Historia: Las Pruebas de la Torre",
+   "ja": "物語：塔の試練"
+  },
+  "desc": {
+   "pt": "Oriana abriu a Torre da Aurora. Três provas esperam lá dentro, cada uma com um selo de prata.",
+   "en": "Oriana opened the Aurora Tower. Three trials wait inside, each with a silver seal.",
+   "it": "Oriana ha aperto la Torre dell'Aurora. Dentro attendono tre prove, ognuna con un sigillo d'argento.",
+   "es": "Oriana abrió la Torre de la Aurora. Dentro esperan tres pruebas, cada una con un sello de plata.",
+   "ja": "オリアナがオーロラの塔を開いた。中では三つの試練がそれぞれ銀の印とともに待つ。"
+  },
+  "steps": [
+   {
+    "type": "reach",
+    "target": "torre_aurora",
+    "count": 1,
+    "text": {
+     "pt": "Planalto Boreal: entre na Torre da Aurora, ao norte do lago.",
+     "en": "Boreal Highlands: enter the Aurora Tower, north of the lake.",
+     "it": "Altopiano Boreale: entra nella Torre dell'Aurora, a nord del lago.",
+     "es": "Meseta Boreal: entra en la Torre de la Aurora, al norte del lago.",
+     "ja": "ボレアル高原：湖の北にあるオーロラの塔へ入る。"
+    },
+    "marker": {
+     "map": "norte_claro",
+     "x": 21,
+     "y": 2,
+     "w": 5,
+     "h": 4
+    }
+   },
+   {
+    "type": "flag",
+    "target": "pg_prata_forja",
+    "count": 1,
+    "text": {
+     "pt": "Torre da Aurora: conquiste a prata na Prova da Forja (cristal oeste).",
+     "en": "Aurora Tower: win silver in the Forge Trial (west crystal).",
+     "it": "Torre dell'Aurora: conquista l'argento nella Prova della Forgia (cristallo ovest).",
+     "es": "Torre de la Aurora: gana la plata en la Prueba de la Forja (cristal oeste).",
+     "ja": "オーロラの塔：鍛冶の試練（西の水晶）で銀を得る。"
+    },
+    "marker": {
+     "map": "torre_aurora",
+     "x": 3,
+     "y": 3,
+     "w": 5,
+     "h": 5
+    }
+   },
+   {
+    "type": "flag",
+    "target": "pg_prata_corredor",
+    "count": 1,
+    "text": {
+     "pt": "Torre da Aurora: conquiste a prata na Prova do Corredor (cristal central).",
+     "en": "Aurora Tower: win silver in the Corridor Trial (central crystal).",
+     "it": "Torre dell'Aurora: conquista l'argento nella Prova del Corridoio (cristallo centrale).",
+     "es": "Torre de la Aurora: gana la plata en la Prueba del Corredor (cristal central).",
+     "ja": "オーロラの塔：回廊の試練（中央の水晶）で銀を得る。"
+    },
+    "marker": {
+     "map": "torre_aurora",
+     "x": 11,
+     "y": 8,
+     "w": 5,
+     "h": 5
+    }
+   },
+   {
+    "type": "flag",
+    "target": "pg_prata_escalada",
+    "count": 1,
+    "text": {
+     "pt": "Torre da Aurora: conquiste a prata na Prova da Escalada (cristal leste).",
+     "en": "Aurora Tower: win silver in the Ascent Trial (east crystal).",
+     "it": "Torre dell'Aurora: conquista l'argento nella Prova della Scalata (cristallo est).",
+     "es": "Torre de la Aurora: gana la plata en la Prueba del Ascenso (cristal este).",
+     "ja": "オーロラの塔：登攀の試練（東の水晶）で銀を得る。"
+    },
+    "marker": {
+     "map": "torre_aurora",
+     "x": 20,
+     "y": 3,
+     "w": 5,
+     "h": 5
+    }
+   },
+   {
+    "type": "talk",
+    "target": "oriana",
+    "count": 1,
+    "text": {
+     "pt": "Torre da Aurora: mostre os três selos de prata a Oriana.",
+     "en": "Aurora Tower: show the three silver seals to Oriana.",
+     "it": "Torre dell'Aurora: mostra i tre sigilli d'argento a Oriana.",
+     "es": "Torre de la Aurora: muestra los tres sellos de plata a Oriana.",
+     "ja": "オーロラの塔：三つの銀の印をオリアナに見せる。"
+    },
+    "marker": {
+     "map": "torre_aurora",
+     "x": 14,
+     "y": 11,
+     "w": 5,
+     "h": 5
+    }
+   }
+  ],
+  "rewards": {
+   "gold": 800,
+   "xp": 1200,
+   "items": {
+    "centelha_aurora": 1
+   }
+  }
+ },
+ "pg04_ouro_torre": {
+  "id": "pg04_ouro_torre",
+  "kind": "side",
+  "group": "historia",
+  "difficulty": 7,
+  "giver": "oriana",
+  "title": {
+   "pt": "História: Seis Selos",
+   "en": "Story: Six Seals",
+   "it": "Storia: Sei Sigilli",
+   "es": "Historia: Seis Sellos",
+   "ja": "物語：六つの印"
+  },
+  "desc": {
+   "pt": "A prata despertou a Torre. Agora as provas ficam mais duras: o ouro completa os seis selos que prendem a fome.",
+   "en": "Silver woke the Tower. Now the trials grow harder: gold completes the six seals binding the hunger.",
+   "it": "L'argento ha risvegliato la Torre. Ora le prove si fanno più dure: l'oro completa i sei sigilli che legano la fame.",
+   "es": "La plata despertó la Torre. Ahora las pruebas se endurecen: el oro completa los seis sellos que atan el hambre.",
+   "ja": "銀が塔を目覚めさせた。試練はさらに厳しくなる。金が飢えを縛る六つの印を完成させる。"
+  },
+  "steps": [
+   {
+    "type": "flag",
+    "target": "pg_ouro_forja",
+    "count": 1,
+    "text": {
+     "pt": "Torre da Aurora: conquiste o ouro na Prova da Forja.",
+     "en": "Aurora Tower: win gold in the Forge Trial.",
+     "it": "Torre dell'Aurora: conquista l'oro nella Prova della Forgia.",
+     "es": "Torre de la Aurora: gana el oro en la Prueba de la Forja.",
+     "ja": "オーロラの塔：鍛冶の試練で金を得る。"
+    },
+    "marker": {
+     "map": "torre_aurora",
+     "x": 3,
+     "y": 3,
+     "w": 5,
+     "h": 5
+    }
+   },
+   {
+    "type": "flag",
+    "target": "pg_ouro_corredor",
+    "count": 1,
+    "text": {
+     "pt": "Torre da Aurora: conquiste o ouro na Prova do Corredor.",
+     "en": "Aurora Tower: win gold in the Corridor Trial.",
+     "it": "Torre dell'Aurora: conquista l'oro nella Prova del Corridoio.",
+     "es": "Torre de la Aurora: gana el oro en la Prueba del Corredor.",
+     "ja": "オーロラの塔：回廊の試練で金を得る。"
+    },
+    "marker": {
+     "map": "torre_aurora",
+     "x": 11,
+     "y": 8,
+     "w": 5,
+     "h": 5
+    }
+   },
+   {
+    "type": "flag",
+    "target": "pg_ouro_escalada",
+    "count": 1,
+    "text": {
+     "pt": "Torre da Aurora: conquiste o ouro na Prova da Escalada.",
+     "en": "Aurora Tower: win gold in the Ascent Trial.",
+     "it": "Torre dell'Aurora: conquista l'oro nella Prova della Scalata.",
+     "es": "Torre de la Aurora: gana el oro en la Prueba del Ascenso.",
+     "ja": "オーロラの塔：登攀の試練で金を得る。"
+    },
+    "marker": {
+     "map": "torre_aurora",
+     "x": 20,
+     "y": 3,
+     "w": 5,
+     "h": 5
+    }
+   },
+   {
+    "type": "talk",
+    "target": "oriana",
+    "count": 1,
+    "text": {
+     "pt": "Torre da Aurora: fale com Oriana diante dos seis selos acesos.",
+     "en": "Aurora Tower: talk to Oriana before the six lit seals.",
+     "it": "Torre dell'Aurora: parla con Oriana davanti ai sei sigilli accesi.",
+     "es": "Torre de la Aurora: habla con Oriana ante los seis sellos encendidos.",
+     "ja": "オーロラの塔：灯った六つの印の前でオリアナと話す。"
+    },
+    "marker": {
+     "map": "torre_aurora",
+     "x": 14,
+     "y": 11,
+     "w": 5,
+     "h": 5
+    }
+   }
+  ],
+  "rewards": {
+   "gold": 1500,
+   "xp": 1600,
+   "items": {
+    "centelha_aurora": 2,
+    "megalixir": 2
+   }
+  }
+ },
+ "pg03_ecos": {
+  "id": "pg03_ecos",
+  "kind": "side",
+  "group": "historia",
+  "difficulty": 7,
+  "giver": "lyra",
+  "title": {
+   "pt": "História: Ecos da Cinza",
+   "en": "Story: Echoes of Ash",
+   "it": "Storia: Echi di Cenere",
+   "es": "Historia: Ecos de Ceniza",
+   "ja": "物語：灰の残響"
+  },
+  "desc": {
+   "pt": "A cinza lembra de quem vocês enfrentaram. Cinco ecos esperam nos lugares antigos, mais fortes do que os originais.",
+   "en": "The ash remembers those you fought. Five echoes wait in the old places, stronger than the originals.",
+   "it": "La cenere ricorda chi avete affrontato. Cinque echi attendono nei luoghi antichi, più forti degli originali.",
+   "es": "La ceniza recuerda a quienes enfrentasteis. Cinco ecos esperan en los lugares antiguos, más fuertes que los originales.",
+   "ja": "灰はかつての敵を覚えている。五つの残響が昔の場所で、本物より強くなって待つ。"
+  },
+  "steps": [
+   {
+    "type": "boss",
+    "target": "eco_lobo_alfa",
+    "count": 1,
+    "text": {
+     "pt": "Bosque Sussurrante: apague o eco do Lobo Alfa na clareira do norte.",
+     "en": "Whispering Woods: silence the Alpha Wolf's echo in the northern clearing.",
+     "it": "Bosco Sussurrante: spegni l'eco del Lupo Alfa nella radura a nord.",
+     "es": "Bosque Susurrante: apaga el eco del Lobo Alfa en el claro del norte.",
+     "ja": "ささやきの森：北の空き地でアルファウルフの残響を鎮める。"
+    },
+    "marker": {
+     "map": "bosque_sussurrante",
+     "x": 12,
+     "y": 1,
+     "w": 5,
+     "h": 5
+    }
+   },
+   {
+    "type": "boss",
+    "target": "eco_golem",
+    "count": 1,
+    "text": {
+     "pt": "Cavernas de Cristal: apague o eco do golem no salão mais fundo.",
+     "en": "Crystal Caverns: silence the golem's echo in the deepest hall.",
+     "it": "Caverne di Cristallo: spegni l'eco del golem nella sala più profonda.",
+     "es": "Cavernas de Cristal: apaga el eco del gólem en la sala más profunda.",
+     "ja": "水晶洞窟：最深部の広間でゴーレムの残響を鎮める。"
+    },
+    "marker": {
+     "map": "cavernas_cristal",
+     "x": 23,
+     "y": 3,
+     "w": 5,
+     "h": 5
+    }
+   },
+   {
+    "type": "boss",
+    "target": "eco_varrick",
+    "count": 1,
+    "text": {
+     "pt": "Fortaleza Rubra: apague o eco do capitão no salão do trono.",
+     "en": "Crimson Fortress: silence the captain's echo in the throne hall.",
+     "it": "Fortezza Rossa: spegni l'eco del capitano nella sala del trono.",
+     "es": "Fortaleza Rubra: apaga el eco del capitán en el salón del trono.",
+     "ja": "紅の要塞：玉座の間で隊長の残響を鎮める。"
+    },
+    "marker": {
+     "map": "fortaleza_rubra",
+     "x": 23,
+     "y": 1,
+     "w": 5,
+     "h": 5
+    }
+   },
+   {
+    "type": "boss",
+    "target": "eco_lyra",
+    "count": 1,
+    "text": {
+     "pt": "Ruínas Celestes: apague o eco de Lyra diante do casulo vazio.",
+     "en": "Celestial Ruins: silence Lyra's echo before the empty cocoon.",
+     "it": "Rovine Celesti: spegni l'eco di Lyra davanti al bozzolo vuoto.",
+     "es": "Ruinas Celestes: apaga el eco de Lyra ante el capullo vacío.",
+     "ja": "天空の遺跡：空の繭の前でリラの残響を鎮める。"
+    },
+    "marker": {
+     "map": "ruinas_celestes",
+     "x": 24,
+     "y": 2,
+     "w": 5,
+     "h": 5
+    }
+   },
+   {
+    "type": "boss",
+    "target": "eco_caelum",
+    "count": 1,
+    "text": {
+     "pt": "Santuário do Véu: apague o eco do Arauto junto ao altar.",
+     "en": "Sanctum of the Veil: silence the Herald's echo by the altar.",
+     "it": "Santuario del Velo: spegni l'eco dell'Araldo presso l'altare.",
+     "es": "Santuario del Velo: apaga el eco del Heraldo junto al altar.",
+     "ja": "ヴェールの聖域：祭壇のそばで先触れの残響を鎮める。"
+    },
+    "marker": {
+     "map": "santuario_veu",
+     "x": 22,
+     "y": 1,
+     "w": 5,
+     "h": 5
+    }
+   }
+  ],
+  "rewards": {
+   "gold": 2000,
+   "xp": 1800,
+   "items": {
+    "reliquia_asa_brisa": 1
+   }
+  }
+ },
+ "pg05_desejo": {
+  "id": "pg05_desejo",
+  "kind": "side",
+  "group": "favor",
+  "difficulty": 5,
+  "giver": "oriana",
+  "title": {
+   "pt": "Favor: Um Desejo de Aurora",
+   "en": "Favor: An Aurora Wish",
+   "it": "Favore: Un Desiderio d'Aurora",
+   "es": "Favor: Un Deseo de Aurora",
+   "ja": "頼みごと：オーロラの願い"
+  },
+  "desc": {
+   "pt": "Oriana conta que três centelhas de aurora, oferecidas no altar da Torre, realizam um desejo.",
+   "en": "Oriana says three aurora sparks, offered at the Tower altar, grant a wish.",
+   "it": "Oriana racconta che tre scintille d'aurora, offerte all'altare della Torre, esaudiscono un desiderio.",
+   "es": "Oriana cuenta que tres chispas de aurora, ofrecidas en el altar de la Torre, conceden un deseo.",
+   "ja": "オリアナによれば、三つのオーロラの火花を塔の祭壇に捧げると願いが叶う。"
+  },
+  "steps": [
+   {
+    "type": "collect",
+    "target": "centelha_aurora",
+    "count": 3,
+    "text": {
+     "pt": "Reúna 3 centelhas de aurora (provas, ecos, baús do Planalto Boreal).",
+     "en": "Gather 3 aurora sparks (trials, echoes, Boreal Highlands chests).",
+     "it": "Raccogli 3 scintille d'aurora (prove, echi, forzieri dell'Altopiano Boreale).",
+     "es": "Reúne 3 chispas de aurora (pruebas, ecos, cofres de la Meseta Boreal).",
+     "ja": "オーロラの火花を3つ集める（試練、残響、高原の宝箱）。"
+    },
+    "marker": {
+     "map": "torre_aurora",
+     "x": 11,
+     "y": 8,
+     "w": 5,
+     "h": 5
+    }
+   },
+   {
+    "type": "flag",
+    "target": "pg_primeiro_desejo",
+    "count": 1,
+    "text": {
+     "pt": "Torre da Aurora: faça um desejo no altar diante de Oriana.",
+     "en": "Aurora Tower: make a wish at the altar beside Oriana.",
+     "it": "Torre dell'Aurora: esprimi un desiderio all'altare accanto a Oriana.",
+     "es": "Torre de la Aurora: pide un deseo en el altar junto a Oriana.",
+     "ja": "オーロラの塔：オリアナのそばの祭壇で願いをかける。"
+    },
+    "marker": {
+     "map": "torre_aurora",
+     "x": 15,
+     "y": 10,
+     "w": 5,
+     "h": 5
+    }
+   }
+  ],
+  "rewards": {
+   "gold": 400,
+   "xp": 500,
+   "items": {
+    "elixir": 2
+   }
+  }
+ },
+ "pg06_telhas": {
+  "id": "pg06_telhas",
+  "kind": "side",
+  "group": "favor",
+  "difficulty": 4,
+  "giver": "aldeao",
+  "title": {
+   "pt": "Favor: Telhado sem Cinza",
+   "en": "Favor: An Ashless Roof",
+   "it": "Favore: Un Tetto senza Cenere",
+   "es": "Favor: Un Tejado sin Ceniza",
+   "ja": "頼みごと：灰のつかない屋根"
+  },
+  "desc": {
+   "pt": "O construtor de Vila Aurora precisa de madeira boreal para reconstruir a casa dos Sereno.",
+   "en": "Aurora Village's builder needs boreal timber to rebuild the Sereno house.",
+   "it": "Il costruttore di Villa Aurora ha bisogno di legno boreale per ricostruire la casa dei Sereno.",
+   "es": "El constructor de Villa Aurora necesita madera boreal para reconstruir la casa de los Sereno.",
+   "ja": "オーロラ村の大工はセレーノ家を建て直すためにボレアル材を必要としている。"
+  },
+  "steps": [
+   {
+    "type": "collect",
+    "target": "madeira_boreal",
+    "count": 3,
+    "text": {
+     "pt": "Planalto Boreal: pegue 3 tábuas da pilha de madeira atrás da casa da anciã.",
+     "en": "Boreal Highlands: take 3 planks from the woodpile behind the elder's house.",
+     "it": "Altopiano Boreale: prendi 3 assi dalla catasta dietro la casa dell'anziana.",
+     "es": "Meseta Boreal: toma 3 tablas de la pila de madera tras la casa de la anciana.",
+     "ja": "ボレアル高原：長老の家の裏の薪の山から板を3枚取る。"
+    },
+    "marker": {
+     "map": "norte_claro",
+     "x": 13,
+     "y": 18,
+     "w": 5,
+     "h": 5
+    }
+   },
+   {
+    "type": "talk",
+    "target": "construtor_vila",
+    "count": 1,
+    "text": {
+     "pt": "Vila Aurora: entregue a madeira ao construtor perto da praça norte.",
+     "en": "Aurora Village: deliver the timber to the builder near the north square.",
+     "it": "Villa Aurora: consegna il legno al costruttore vicino alla piazza nord.",
+     "es": "Villa Aurora: entrega la madera al constructor cerca de la plaza norte.",
+     "ja": "オーロラ村：北の広場近くの大工に木材を届ける。"
+    },
+    "marker": {
+     "map": "vila_aurora",
+     "x": 36,
+     "y": 10,
+     "w": 5,
+     "h": 5
+    }
+   }
+  ],
+  "rewards": {
+   "gold": 500,
+   "xp": 400,
+   "items": {
+    "megalixir": 1
+   }
+  }
+ },
+ "pg07_amostra": {
+  "id": "pg07_amostra",
+  "kind": "side",
+  "group": "favor",
+  "difficulty": 5,
+  "giver": "estudante",
+  "title": {
+   "pt": "Favor: Cinza de Origem",
+   "en": "Favor: Source Ash",
+   "it": "Favore: Cenere d'Origine",
+   "es": "Favor: Ceniza de Origen",
+   "ja": "頼みごと：源の灰"
+  },
+  "desc": {
+   "pt": "Uma estudante da Academia, em Porto Lumen, precisa de uma amostra de cinza tirada do próprio Poço.",
+   "en": "A student of the Academy, in Port Lumen, needs an ash sample taken from the Well itself.",
+   "it": "Una studentessa dell'Accademia, a Porto Lumen, ha bisogno di un campione di cenere preso dal Pozzo stesso.",
+   "es": "Una estudiante de la Academia, en Puerto Lumen, necesita una muestra de ceniza tomada del propio Pozo.",
+   "ja": "ルーメン港の学院生が、井戸そのものから採った灰の標本を必要としている。"
+  },
+  "steps": [
+   {
+    "type": "collect",
+    "target": "amostra_cinza",
+    "count": 1,
+    "text": {
+     "pt": "Poço da Primeira Cinza: encontre o frasco de amostra no baú a oeste.",
+     "en": "Well of the First Ash: find the sample vial in the western chest.",
+     "it": "Pozzo della Prima Cenere: trova la fiala del campione nel forziere a ovest.",
+     "es": "Pozo de la Primera Ceniza: encuentra el frasco de muestra en el cofre del oeste.",
+     "ja": "最初の灰の井戸：西の宝箱で標本の小瓶を見つける。"
+    },
+    "marker": {
+     "map": "poco_cinza",
+     "x": 3,
+     "y": 4,
+     "w": 5,
+     "h": 5
+    }
+   },
+   {
+    "type": "talk",
+    "target": "estudante_pg",
+    "count": 1,
+    "text": {
+     "pt": "Porto Lumen: leve a amostra à estudante da Academia perto do cais.",
+     "en": "Port Lumen: bring the sample to the Academy student near the docks.",
+     "it": "Porto Lumen: porta il campione alla studentessa dell'Accademia vicino al molo.",
+     "es": "Puerto Lumen: lleva la muestra a la estudiante de la Academia junto al muelle.",
+     "ja": "ルーメン港：波止場近くの学院生に標本を届ける。"
+    },
+    "marker": {
+     "map": "porto_lumen",
+     "x": 10,
+     "y": 6,
+     "w": 5,
+     "h": 5
+    }
+   }
+  ],
+  "rewards": {
+   "gold": 500,
+   "xp": 500,
+   "items": {
+    "centelha_aurora": 1
+   }
+  }
+ },
+ "pg08_corpo_verdadeiro": {
+  "id": "pg08_corpo_verdadeiro",
+  "kind": "side",
+  "group": "historia",
+  "difficulty": 8,
+  "giver": "bartolomeu",
+  "title": {
+   "pt": "A Nona Vida: o Corpo Verdadeiro",
+   "en": "The Ninth Life: the True Body",
+   "it": "La Nona Vita: il Vero Corpo",
+   "es": "La Novena Vida: el Cuerpo Verdadero",
+   "ja": "九つ目の命：真の姿"
+  },
+  "desc": {
+   "pt": "O que caiu no Santuário era só a sombra. O Devorador de Auroras dorme sob a Torre da Aurora, preso por seis selos.",
+   "en": "What fell in the Sanctum was only the shadow. The Aurora Eater sleeps beneath the Aurora Tower, bound by six seals.",
+   "it": "Ciò che è caduto nel Santuario era solo l'ombra. Il Divoratore di Aurore dorme sotto la Torre dell'Aurora, legato da sei sigilli.",
+   "es": "Lo que cayó en el Santuario era solo la sombra. El Devorador de Auroras duerme bajo la Torre de la Aurora, atado por seis sellos.",
+   "ja": "聖域で倒れたのは影だけだった。オーロラを喰らうものは六つの印に縛られ、オーロラの塔の下で眠る。"
+  },
+  "steps": [
+   {
+    "type": "flag",
+    "target": "pg_seis_selos",
+    "count": 1,
+    "text": {
+     "pt": "Torre da Aurora: acenda os seis selos (prata e ouro nas três provas).",
+     "en": "Aurora Tower: light all six seals (silver and gold in the three trials).",
+     "it": "Torre dell'Aurora: accendi i sei sigilli (argento e oro nelle tre prove).",
+     "es": "Torre de la Aurora: enciende los seis sellos (plata y oro en las tres pruebas).",
+     "ja": "オーロラの塔：六つの印を灯す（三つの試練で銀と金）。"
+    },
+    "marker": {
+     "map": "torre_aurora",
+     "x": 11,
+     "y": 11,
+     "w": 5,
+     "h": 4
+    }
+   },
+   {
+    "type": "flag",
+    "target": "pg_fome_aberta",
+    "count": 1,
+    "text": {
+     "pt": "Abismo das Auroras: alimente o Selo da Fome no Salão da Fome para abrir o portão.",
+     "en": "Abyss of Auroras: feed the Hunger Seal in the Hall of Hunger to open the gate.",
+     "it": "Abisso delle Aurore: nutri il Sigillo della Fame nella Sala della Fame per aprire il cancello.",
+     "es": "Abismo de las Auroras: alimenta el Sello del Hambre en el Salón del Hambre para abrir la puerta.",
+     "ja": "オーロラの深淵：飢えの間で飢えの印に捧げ、門を開く。"
+    },
+    "marker": {
+     "map": "abismo_auroras_1",
+     "x": 12,
+     "y": 2,
+     "w": 6,
+     "h": 4
+    }
+   },
+   {
+    "type": "reach",
+    "target": "abismo_auroras_3",
+    "count": 1,
+    "text": {
+     "pt": "Abismo das Auroras: atravesse a Galeria sem Luz até o Coração Faminto.",
+     "en": "Abyss of Auroras: cross the Lightless Gallery to the Hungry Heart.",
+     "it": "Abisso delle Aurore: attraversa la Galleria senza Luce fino al Cuore Affamato.",
+     "es": "Abismo de las Auroras: cruza la Galería sin Luz hasta el Corazón Hambriento.",
+     "ja": "オーロラの深淵：光なき回廊を抜けて飢えた心臓へ。"
+    },
+    "marker": {
+     "map": "abismo_auroras_2",
+     "x": 26,
+     "y": 0,
+     "w": 5,
+     "h": 4
+    }
+   },
+   {
+    "type": "boss",
+    "target": "devorador_auroras",
+    "count": 1,
+    "text": {
+     "pt": "Coração Faminto: derrote o Devorador de Auroras.",
+     "en": "Hungry Heart: defeat the Aurora Eater.",
+     "it": "Cuore Affamato: sconfiggi il Divoratore di Aurore.",
+     "es": "Corazón Hambriento: derrota al Devorador de Auroras.",
+     "ja": "飢えた心臓：オーロラを喰らうものを倒す。"
+    },
+    "marker": {
+     "map": "abismo_auroras_3",
+     "x": 9,
+     "y": 3,
+     "w": 7,
+     "h": 4
+    }
+   },
+   {
+    "type": "talk",
+    "target": "bartolomeu",
+    "count": 1,
+    "text": {
+     "pt": "Porto Lumen: conte a Bartolomeu, na Taverna da Âncora Dourada, que a nona vida valeu.",
+     "en": "Port Lumen: tell Bartholomew at the Golden Anchor Tavern that the ninth life was worth it.",
+     "it": "Porto Lumen: di' a Bartolomeo, alla Taverna dell'Ancora d'Oro, che la nona vita ne è valsa la pena.",
+     "es": "Puerto Lumen: dile a Bartolomé, en la Taberna del Ancla Dorada, que la novena vida valió la pena.",
+     "ja": "ルーメン港：金の錨亭のバルトロメウに、九つ目の命は報われたと伝える。"
+    },
+    "marker": {
+     "map": "taverna",
+     "x": 18,
+     "y": 2,
+     "w": 7,
+     "h": 5
+    }
+   }
+  ],
+  "rewards": {
+   "gold": 5000,
+   "xp": 3000,
+   "items": {
+    "reliquia_olho_devorador": 1
+   }
+  }
+ },
+ "sq_nona_vida": {
+  "id": "sq_nona_vida",
+  "kind": "side",
+  "difficulty": 5,
+  "giver": "bartolomeu",
+  "title": {
+   "pt": "A Nona Vida",
+   "en": "The Ninth Life",
+   "it": "La Nona Vita",
+   "es": "La Novena Vida",
+   "ja": "九つ目の命"
+  },
+  "desc": {
+   "pt": "Bartolomeu confessa que gastou oito vidas enfrentando o Devorador de Auroras. Ele quer que a nona valha a pena.",
+   "en": "Bartolomeu confesses he spent eight lives facing the Aurora Eater. He wants the ninth to be worth it.",
+   "it": "Bartolomeu confessa di aver speso otto vite affrontando il Divoratore di Aurore. Vuole che la nona ne valga la pena.",
+   "es": "Bartolomeu confiesa que gastó ocho vidas enfrentándose al Devorador de Auroras. Quiere que la novena valga la pena.",
+   "ja": "バルトロメウは、オーロラを喰らうものとの戦いで八つの命を使い果たしたと打ち明ける。九つ目には意味を持たせたいのだ。"
+  },
+  "steps": [
+   {
+    "type": "talk",
+    "target": "bartolomeu",
+    "count": 1,
+    "text": {
+     "pt": "Porto Lumen: ouça a última profecia de Bartolomeu na Taverna da Âncora Dourada.",
+     "en": "Port Lumen: hear Bartholomew's last prophecy at the Golden Anchor Tavern.",
+     "it": "Porto Lumen: ascolta l'ultima profezia di Bartolomeo alla Taverna dell'Ancora d'Oro.",
+     "es": "Puerto Lumen: escucha la última profecía de Bartolomé en la Taberna del Ancla Dorada.",
+     "ja": "ルーメン港：金の錨亭でバルトロメウ最後の予言を聞く。"
+    },
+    "marker": {
+     "map": "taverna",
+     "x": 18,
+     "y": 2,
+     "w": 7,
+     "h": 5
+    }
+   },
+   {
+    "type": "reach",
+    "target": "santuario_veu",
+    "count": 1,
+    "text": {
+     "pt": "Ruínas Celestes: desça ao Santuário do Véu pelo selo ao norte.",
+     "en": "Celestial Ruins: descend into the Sanctum of the Veil through the northern seal.",
+     "it": "Rovine Celesti: scendi nel Santuario del Velo attraverso il sigillo a nord.",
+     "es": "Ruinas Celestes: desciende al Santuario del Velo por el sello del norte.",
+     "ja": "天空の遺跡：北の封印からヴェールの聖域へ降りる。"
+    },
+    "marker": {
+     "map": "santuario_veu",
+     "x": 20,
+     "y": 27,
+     "w": 7,
+     "h": 5
+    }
+   },
+   {
+    "type": "boss",
+    "target": "sombra_devorador",
+    "count": 1,
+    "text": {
+     "pt": "Santuário do Véu: derrote a criatura nas profundezas da ala oeste.",
+     "en": "Sanctum of the Veil: defeat the creature in the depths of the west wing.",
+     "it": "Santuario del Velo: sconfiggi la creatura nelle profondità dell'ala ovest.",
+     "es": "Santuario del Velo: derrota a la criatura en las profundidades del ala oeste.",
+     "ja": "ヴェールの聖域：西棟の深みにいる怪物を倒す。"
+    },
+    "marker": {
+     "map": "santuario_veu",
+     "x": 10,
+     "y": 13,
+     "w": 9,
+     "h": 6
+    }
+   },
+   {
+    "type": "talk",
+    "target": "bartolomeu",
+    "count": 1,
+    "text": {
+     "pt": "Porto Lumen: volte para Bartolomeu na Taverna da Âncora Dourada com a notícia.",
+     "en": "Port Lumen: return to Bartholomew at the Golden Anchor Tavern with the news.",
+     "it": "Porto Lumen: torna da Bartolomeo alla Taverna dell'Ancora d'Oro con la notizia.",
+     "es": "Puerto Lumen: vuelve con Bartolomé a la Taberna del Ancla Dorada con la noticia.",
+     "ja": "ルーメン港：知らせを持って金の錨亭のバルトロメウのもとへ戻る。"
+    },
+    "marker": {
+     "map": "taverna",
+     "x": 18,
+     "y": 2,
+     "w": 7,
+     "h": 5
+    }
+   }
+  ],
+  "rewards": {
+   "gold": 1500,
+   "xp": 2500,
+   "items": {
+    "gema_talento": 1,
+    "grifo_aurora": 1
+   }
+  }
+ }
+}

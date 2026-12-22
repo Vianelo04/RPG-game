@@ -22,6 +22,8 @@ const LIGHT_TILES := {
 	"crystal": [Color(0.45, 0.95, 0.9), 1.0, false],
 	"lava": [Color(1.0, 0.45, 0.15), 0.8, true],
 	"mushroom": [Color(0.66, 0.47, 1.0), 0.55, false],
+	"campfire": [Color(1.0, 0.62, 0.3), 1.1, true],
+	"seal": [Color(0.5, 0.95, 1.0), 0.6, false],
 }
 const MENU_SCENE := "res://scenes/menu/Menu.tscn"
 const WORLD_MAP_SCENE := "res://scenes/world/WorldMap.tscn"
@@ -329,6 +331,64 @@ func _parse_rows() -> void:
 			for xx in w:
 				if (def["walkTiles"] as Array).has(tiles[yy][xx]):
 					solid[yy][xx] = false
+	_apply_field()
+
+
+const FIELD_TILE := {"push": "rock", "lock": "lockgate", "seal": "seal", "switch": "target", "crack": "crackrock"}
+
+
+func _set_cell(c: Vector2i, nm: String, is_solid: bool) -> void:
+	if not in_bounds(c):
+		return
+	tiles[c.y][c.x] = nm
+	solid[c.y][c.x] = is_solid
+
+
+func _apply_field() -> void:
+	for o in Story.field_objects(def):
+		var c := Vector2i(int(o.get("x", 0)), int(o.get("y", 0)))
+		var kind := str(o.get("kind", "push"))
+		var tl := str(o.get("tile", FIELD_TILE.get(kind, "rock")))
+		var under := str(o.get("under", ground))
+		if not Story.field_done(map_id, o):
+			if ScriptRunner.eval_cond(o.get("cond")):
+				_set_cell(c, tl, true)
+			continue
+		if kind == "switch":
+			_set_cell(c, str(o.get("after", tl)), true)
+			continue
+		_set_cell(c, str(o.get("after", under)), false)
+		var to = o.get("to")
+		if to is Array and to.size() >= 2:
+			_set_cell(Vector2i(int(to[0]), int(to[1])), tl, true)
+
+
+func field_target() -> Dictionary:
+	var f := facing_cell()
+	var o := Story.field_at(def, map_id, f)
+	if not o.is_empty():
+		return o
+	for so in Story.field_objects(def):
+		if str(so.get("kind", "")) != "switch" or Story.field_done(map_id, so) or not ScriptRunner.eval_cond(so.get("cond")):
+			continue
+		var fr = so.get("from")
+		if fr is Array and fr.size() >= 2 and Vector2i(int(fr[0]), int(fr[1])) == hero.cell:
+			return so
+	return {}
+
+
+func use_field(o: Dictionary) -> void:
+	busy = true
+	if Story.can(str(o.get("kind", ""))) and Tutorial.trigger("field_ability"):
+		await Tutorial.wait_closed()
+	busy = false
+	var key := Story.field_flag(map_id, o)
+	await run_script(Story.field_script(map_id, o))
+	if Game.has_flag(key):
+		var c := Vector2i(int(o.get("x", 0)), int(o.get("y", 0)))
+		for k in 16:
+			fx.spawn("sparkle", Vector2(c.x * TS + 8, c.y * TS + 6))
+		await reload_map()
 
 
 func _is_tall(nm: String) -> bool:
@@ -529,7 +589,7 @@ func _build_chests() -> void:
 	for d in def.get("chests", []):
 		if not d is Dictionary:
 			continue
-		var c := {"x": int(d.get("x", 0)), "y": int(d.get("y", 0)), "id": d.get("id", null), "item": d.get("item", null), "count": int(d.get("count", 1)), "gold": int(d.get("gold", 0))}
+		var c := {"x": int(d.get("x", 0)), "y": int(d.get("y", 0)), "id": d.get("id", null), "item": d.get("item", null), "count": int(d.get("count", 1)), "gold": int(d.get("gold", 0)), "script": d.get("script", null)}
 		if c["id"] == null:
 			c.erase("id")
 		_add_chest(c)
@@ -1432,6 +1492,10 @@ func interact() -> bool:
 	if not ch.is_empty():
 		open_chest(ch)
 		return true
+	var fo := field_target()
+	if not fo.is_empty():
+		use_field(fo)
+		return true
 	if f == waystone:
 		use_waystone()
 		return true
@@ -1511,6 +1575,8 @@ func open_chest(c: Dictionary) -> void:
 			fx.spawn("coin", p)
 		Sfx.play("coin")
 		lines.append({"text": I18n.t("world_found_gold", {"n": gold})})
+	if c.get("script") != null:
+		lines.append_array(ScriptRunner.resolve(c["script"]))
 	if lines.is_empty():
 		lines.append({"text": I18n.t("world_chest_empty")})
 	busy = false

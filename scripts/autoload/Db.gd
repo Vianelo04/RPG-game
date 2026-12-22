@@ -16,6 +16,7 @@ var fast_travel_points: Array = []
 var tiers: Dictionary = {}
 var tutorials: Dictionary = {}
 var combos: Dictionary = {}
+var bonds: Dictionary = {}
 var loaded := false
 
 
@@ -39,9 +40,20 @@ func load_all() -> void:
 	tiers = _dict("tiers")
 	tutorials = _dict("tutorials")
 	combos = _dict("combos")
+	bonds = _dict("bonds")
 	Towns.register_upgrades(items)
 	var ftp = read_json("res://data/fastTravelPoints.json")
 	fast_travel_points = ftp if ftp is Array else []
+	var fdir := DirAccess.open("res://data/fastTravelPoints")
+	if fdir:
+		var ffiles := Array(fdir.get_files())
+		ffiles.sort()
+		for f in ffiles:
+			if f.ends_with(".json"):
+				var extra = read_json("res://data/fastTravelPoints/%s" % f)
+				if extra is Array:
+					fast_travel_points.append_array(extra)
+	Postgame.register(maps, skill_trees, fast_travel_points)
 	loaded = true
 
 

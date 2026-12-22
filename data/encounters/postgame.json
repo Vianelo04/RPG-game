@@ -1,0 +1,132 @@
+{
+ "norte_claro": [
+  {
+   "enemies": [
+    "lobo_aurora",
+    "lobo_aurora"
+   ],
+   "weight": 5
+  },
+  {
+   "enemies": [
+    "cervo_boreal",
+    "fada_boreal"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "coruja_estelar",
+    "lobo_aurora"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "golem_musgo"
+   ],
+   "weight": 3
+  },
+  {
+   "enemies": [
+    "golem_musgo",
+    "fada_boreal"
+   ],
+   "weight": 2
+  },
+  {
+   "enemies": [
+    "centelha_errante"
+   ],
+   "weight": 1
+  }
+ ],
+ "poco_cinza": [
+  {
+   "enemies": [
+    "cinza_primeva",
+    "cinza_primeva"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "espectro_faminto",
+    "cavaleiro_primevo"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "serpe_abissal"
+   ],
+   "weight": 3
+  },
+  {
+   "enemies": [
+    "cavaleiro_primevo",
+    "cinza_primeva"
+   ],
+   "weight": 3
+  },
+  {
+   "enemies": [
+    "espectro_faminto",
+    "espectro_faminto"
+   ],
+   "weight": 2
+  }
+ ],
+ "abismo_auroras": [
+  {
+   "enemies": [
+    "fome_alada",
+    "fome_alada"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "boca_abissal",
+    "arauto_faminto"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "sentinela_vazio"
+   ],
+   "weight": 3
+  },
+  {
+   "enemies": [
+    "arauto_faminto",
+    "fome_alada"
+   ],
+   "weight": 3
+  }
+ ],
+ "jardim_boreal": [
+  {
+   "enemies": [
+    "cervo_dourado"
+   ],
+   "weight": 3
+  },
+  {
+   "enemies": [
+    "centelha_errante",
+    "centelha_errante"
+   ],
+   "weight": 3
+  },
+  {
+   "enemies": [
+    "lobo_aurora",
+    "fada_boreal",
+    "lobo_aurora"
+   ],
+   "weight": 3
+  }
+ ]
+}

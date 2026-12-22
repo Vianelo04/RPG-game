@@ -139,7 +139,10 @@ func handle(ev: InputEvent) -> bool:
 			pick = 0
 			Sfx.play("cursor")
 		elif K.pressed(ev, "confirm"):
-			if candidates(m, Stats.SLOTS[slot]).is_empty():
+			if Party.is_guest(id):
+				Sfx.play("error")
+				toast(I18n.t("guest_no_equip", {"name": Db.char_name(id)}), false)
+			elif candidates(m, Stats.SLOTS[slot]).is_empty():
 				Sfx.play("error")
 				toast(I18n.t("equip_no_items"), false)
 			else:

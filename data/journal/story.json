@@ -1,0 +1,98 @@
+{
+ "j_lyra_p1": {
+  "title": {
+   "pt": "Diário de Lyra: o farol",
+   "en": "Lyra's Diary: the lighthouse",
+   "it": "Diario di Lyra: il faro",
+   "es": "Diario de Lyra: el faro",
+   "ja": "リラの日記：灯台"
+  },
+  "text": {
+   "pt": "\"Mestra Halen diz que os faróis antigos eram altares da aurora. Que cada luz no mar era uma guardiã esperando a manhã. Achei bonito. Achei triste também. Quem espera a manhã a noite inteira não dorme nunca.\"",
+   "en": "\"Master Halen says the old lighthouses were aurora altars. That every light at sea was a guardian waiting for morning. I found it beautiful. Sad, too. Whoever waits for morning all night never sleeps.\"",
+   "it": "\"La maestra Halen dice che i vecchi fari erano altari dell'aurora. Che ogni luce sul mare era una guardiana in attesa del mattino. L'ho trovato bello. Anche triste. Chi aspetta il mattino tutta la notte non dorme mai.\"",
+   "es": "\"La maestra Halen dice que los viejos faros eran altares de la aurora. Que cada luz en el mar era una guardiana esperando la mañana. Me pareció bonito. Triste, también. Quien espera la mañana toda la noche nunca duerme.\"",
+   "ja": "「ハレン師は言う。古い灯台はオーロラの祭壇で、海の灯はみな朝を待つ守護者だったと。美しいと思った。悲しいとも。夜通し朝を待つ人は、眠ることがない」"
+  }
+ },
+ "j_lyra_p2": {
+  "title": {
+   "pt": "Diário de Lyra: o irmão",
+   "en": "Lyra's Diary: my brother",
+   "it": "Diario di Lyra: il fratello",
+   "es": "Diario de Lyra: el hermano",
+   "ja": "リラの日記：弟"
+  },
+  "text": {
+   "pt": "\"{hero} entortou o centésimo prego hoje e chorou de raiva. Eu disse que pregos tortos seguram melhor, porque têm história. Ele não acreditou. Eu também não. Mas ele parou de chorar, e isso era o que importava.\"",
+   "en": "\"{hero} bent his hundredth nail today and cried with rage. I said bent nails hold better because they have a story. He didn't believe me. Neither did I. But he stopped crying, and that's what mattered.\"",
+   "it": "\"{hero} ha storto il centesimo chiodo oggi e ha pianto di rabbia. Gli ho detto che i chiodi storti tengono meglio, perché hanno una storia. Non mi ha creduto. Nemmeno io. Ma ha smesso di piangere, ed era quello che contava.\"",
+   "es": "\"{hero} torció su clavo número cien hoy y lloró de rabia. Le dije que los clavos torcidos sujetan mejor porque tienen historia. No me creyó. Yo tampoco. Pero dejó de llorar, y eso era lo que importaba.\"",
+   "ja": "「今日{hero}が百本目の釘を曲げて、悔し泣きした。曲がった釘には物語があるからよく留まる、と言った。信じなかった。私も信じてない。でも泣き止んだ。それが大事」"
+  }
+ },
+ "j_lyra_p3": {
+  "title": {
+   "pt": "Diário de Lyra: a febre",
+   "en": "Lyra's Diary: the fever",
+   "it": "Diario di Lyra: la febbre",
+   "es": "Diario de Lyra: la fiebre",
+   "ja": "リラの日記：熱病"
+  },
+  "text": {
+   "pt": "\"Uma aldeia no oeste está com febre de cinza. Pedi à Mestra para ir ajudar e ela disse que ainda não estou pronta. Quando é que alguém está pronto? A febre não espera ninguém ficar pronto.\"",
+   "en": "\"A village in the west has ash fever. I asked Master to let me go help and she said I'm not ready. When is anyone ready? Fever doesn't wait for anyone to be ready.\"",
+   "it": "\"Un villaggio a ovest ha la febbre di cenere. Ho chiesto alla maestra di andare ad aiutare e lei ha detto che non sono pronta. Quando si è pronti? La febbre non aspetta che qualcuno sia pronto.\"",
+   "es": "\"Una aldea del oeste tiene fiebre de ceniza. Le pedí a la maestra ir a ayudar y dijo que todavía no estoy lista. ¿Cuándo está alguien listo? La fiebre no espera a que nadie esté listo.\"",
+   "ja": "「西の村で灰熱病が出た。助けに行かせてと師に頼んだら、まだ早いと言われた。人はいつ準備ができるの？熱は誰の準備も待ってくれない」"
+  }
+ },
+ "j_lyra_p4": {
+  "title": {
+   "pt": "Diário de Lyra: o arco",
+   "en": "Lyra's Diary: the bow",
+   "it": "Diario di Lyra: l'arco",
+   "es": "Diario de Lyra: el arco",
+   "ja": "リラの日記：弓"
+  },
+  "text": {
+   "pt": "\"Errei todos os alvos do treino hoje. A Mestra disse que quem nunca erra nunca tentou nada difícil. Vou escrever isso na parede do quarto do {hero}. Ele vai fingir que não leu.\"",
+   "en": "\"I missed every training target today. Master said whoever never misses never tried anything hard. I'm going to write it on {hero}'s bedroom wall. He'll pretend he didn't read it.\"",
+   "it": "\"Oggi ho mancato tutti i bersagli d'allenamento. La maestra ha detto che chi non sbaglia mai non ha mai tentato niente di difficile. Lo scriverò sul muro della camera di {hero}. Farà finta di non averlo letto.\"",
+   "es": "\"Hoy fallé todos los blancos del entrenamiento. La maestra dijo que quien nunca falla nunca intentó nada difícil. Voy a escribirlo en la pared del cuarto de {hero}. Fingirá que no lo leyó.\"",
+   "ja": "「今日は訓練の的を全部外した。師は、外さない人は難しいことを何も試していないと言った。{hero}の部屋の壁に書いておこう。読まないふりをするだろうけど」"
+  }
+ },
+ "j_lyra_p5": {
+  "title": {
+   "pt": "Diário de Lyra: o medo",
+   "en": "Lyra's Diary: fear",
+   "it": "Diario di Lyra: la paura",
+   "es": "Diario de Lyra: el miedo",
+   "ja": "リラの日記：恐れ"
+  },
+  "text": {
+   "pt": "\"A Mestra diz que eu sou a única aprendiz que conseguiu ouvir a aurora. Eu não contei a ela que a aurora às vezes chora. Se eu contar, ela vai me olhar daquele jeito. Prefiro ser corajosa sozinha.\"",
+   "en": "\"Master says I'm the only apprentice who has heard the aurora. I didn't tell her the aurora sometimes cries. If I tell her, she'll look at me that way. I'd rather be brave alone.\"",
+   "it": "\"La maestra dice che sono l'unica apprendista ad aver sentito l'aurora. Non le ho detto che a volte l'aurora piange. Se glielo dico, mi guarderà in quel modo. Preferisco essere coraggiosa da sola.\"",
+   "es": "\"La maestra dice que soy la única aprendiz que ha oído la aurora. No le conté que la aurora a veces llora. Si se lo cuento, me mirará de esa manera. Prefiero ser valiente sola.\"",
+   "ja": "「師は、オーロラの声を聞けた弟子は私だけだと言う。オーロラが時々泣くことは言っていない。言えば、あの目で見られる。一人で勇敢でいるほうがいい」"
+  }
+ },
+ "j_lyra_p6": {
+  "title": {
+   "pt": "Diário de Lyra: a promessa",
+   "en": "Lyra's Diary: the promise",
+   "it": "Diario di Lyra: la promessa",
+   "es": "Diario de Lyra: la promesa",
+   "ja": "リラの日記：約束"
+  },
+  "text": {
+   "pt": "\"Se um dia eu tiver que escolher entre a luz e o {hero}, eu já sei o que escolho. A Mestra diria que é egoísmo. Eu acho que é só a parte da luz que ninguém escreveu ainda.\"",
+   "en": "\"If one day I have to choose between the light and {hero}, I already know what I'll choose. Master would call it selfishness. I think it's just the part of the light nobody has written down yet.\"",
+   "it": "\"Se un giorno dovrò scegliere tra la luce e {hero}, so già cosa sceglierò. La maestra direbbe che è egoismo. Io credo sia solo la parte della luce che nessuno ha ancora scritto.\"",
+   "es": "\"Si un día tengo que elegir entre la luz y {hero}, ya sé qué elegiré. La maestra diría que es egoísmo. Yo creo que es solo la parte de la luz que nadie ha escrito todavía.\"",
+   "ja": "「いつか光と{hero}のどちらかを選ばなきゃならないなら、答えはもう決まってる。師はわがままだと言うだろう。私は、まだ誰も書いていない光の一部なんだと思う」"
+  }
+ }
+}

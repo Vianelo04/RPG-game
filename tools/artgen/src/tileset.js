@@ -41,12 +41,12 @@
   };
   Object.keys(SETS).forEach(function (k) { SETS[k] = Object.assign({}, BASE, SETS[k]); });
 
-  const NAMES = ['grass', 'tree', 'water', 'path', 'house', 'door', 'rock', 'flowers', 'fence', 'bridge', 'sand', 'wall', 'floor', 'chest', 'chest_open', 'sign', 'tallgrass', 'lava', 'ice', 'pillar', 'roof', 'lamp', 'table', 'bookshelf', 'stall', 'gravestone', 'mushroom', 'crystal', 'snow', 'stairs', 'void', 'cliff', 'statue', 'counter', 'barrel', 'crate', 'waystone', 'bush', 'window', 'bed', 'anvil', 'well', 'hearth'];
-  const ANIM = { water: 4, lava: 4, flowers: 4, tallgrass: 4, crystal: 4, void: 4, waystone: 4 };
+  const NAMES = ['grass', 'tree', 'water', 'path', 'house', 'door', 'rock', 'flowers', 'fence', 'bridge', 'sand', 'wall', 'floor', 'chest', 'chest_open', 'sign', 'tallgrass', 'lava', 'ice', 'pillar', 'roof', 'lamp', 'table', 'bookshelf', 'stall', 'gravestone', 'mushroom', 'crystal', 'snow', 'stairs', 'void', 'cliff', 'statue', 'counter', 'barrel', 'crate', 'waystone', 'bush', 'window', 'bed', 'anvil', 'well', 'hearth', 'lockgate', 'seal', 'target', 'crackrock', 'bars', 'campfire', 'log', 'boat', 'net'];
+  const ANIM = { water: 4, lava: 4, flowers: 4, tallgrass: 4, crystal: 4, void: 4, waystone: 4, seal: 4, campfire: 4 };
   const TALL = ['tree', 'lamp', 'pillar', 'crystal', 'statue', 'waystone', 'house_front'];
-  const LEGEND = { '.': 'grass', '#': 'tree', 'W': 'water', '=': 'path', 'H': 'house', 'D': 'door', 'r': 'rock', 'f': 'flowers', 'F': 'fence', 'b': 'bridge', 's': 'sand', 'w': 'wall', 'o': 'floor', 'c': 'chest', 'S': 'sign', 'T': 'tallgrass', 'X': 'lava', 'i': 'ice', 'p': 'pillar', 'R': 'roof', 'L': 'lamp', 't': 'table', 'B': 'bookshelf', 'k': 'stall', 'g': 'gravestone', 'M': 'mushroom', 'C': 'crystal', 'n': 'snow', 'u': 'stairs', 'V': 'void', 'Y': 'bed', 'A': 'anvil', 'O': 'well', 'h': 'hearth', 'e': 'barrel', 'x': 'crate', 'q': 'counter', 'Z': 'statue' };
-  const OBJECTS = { rock: 1, flowers: 1, tallgrass: 1, chest: 1, chest_open: 1, sign: 1, fence: 1, gravestone: 1, mushroom: 1, stall: 1, lamp: 1, pillar: 1, crystal: 1, table: 1, counter: 1, barrel: 1, crate: 1, statue: 1, bookshelf: 0, waystone: 1, bush: 1, bed: 1, anvil: 1, well: 1, hearth: 1 };
-  const SOLID = { tree: 1, water: 1, house: 1, rock: 1, fence: 1, wall: 1, sign: 1, lava: 1, pillar: 1, roof: 1, lamp: 1, table: 1, bookshelf: 1, stall: 1, gravestone: 1, crystal: 1, cliff: 1, statue: 1, counter: 1, barrel: 1, crate: 1, chest: 1, chest_open: 1, void: 1, waystone: 1, mushroom: 1, bush: 1, window: 1, bed: 1, anvil: 1, well: 1, hearth: 1 };
+  const LEGEND = { '.': 'grass', '#': 'tree', 'W': 'water', '=': 'path', 'H': 'house', 'D': 'door', 'r': 'rock', 'f': 'flowers', 'F': 'fence', 'b': 'bridge', 's': 'sand', 'w': 'wall', 'o': 'floor', 'c': 'chest', 'S': 'sign', 'T': 'tallgrass', 'X': 'lava', 'i': 'ice', 'p': 'pillar', 'R': 'roof', 'L': 'lamp', 't': 'table', 'B': 'bookshelf', 'k': 'stall', 'g': 'gravestone', 'M': 'mushroom', 'C': 'crystal', 'n': 'snow', 'u': 'stairs', 'V': 'void', 'Y': 'bed', 'A': 'anvil', 'O': 'well', 'h': 'hearth', 'e': 'barrel', 'x': 'crate', 'q': 'counter', 'Z': 'statue', 'K': 'lockgate', 'Q': 'seal', 'E': 'target', 'J': 'crackrock', 'I': 'bars', 'N': 'campfire', 'l': 'log', 'P': 'boat', 'U': 'net' };
+  const OBJECTS = { rock: 1, flowers: 1, tallgrass: 1, chest: 1, chest_open: 1, sign: 1, fence: 1, gravestone: 1, mushroom: 1, stall: 1, lamp: 1, pillar: 1, crystal: 1, table: 1, counter: 1, barrel: 1, crate: 1, statue: 1, bookshelf: 0, waystone: 1, bush: 1, bed: 1, anvil: 1, well: 1, hearth: 1, lockgate: 1, seal: 1, target: 1, crackrock: 1, bars: 1, campfire: 1, log: 1, boat: 1, net: 1 };
+  const SOLID = { tree: 1, water: 1, house: 1, rock: 1, fence: 1, wall: 1, sign: 1, lava: 1, pillar: 1, roof: 1, lamp: 1, table: 1, bookshelf: 1, stall: 1, gravestone: 1, crystal: 1, cliff: 1, statue: 1, counter: 1, barrel: 1, crate: 1, chest: 1, chest_open: 1, void: 1, waystone: 1, mushroom: 1, bush: 1, window: 1, bed: 1, anvil: 1, well: 1, hearth: 1, lockgate: 1, seal: 1, target: 1, crackrock: 1, bars: 1, campfire: 1, log: 1, boat: 1, net: 1 };
 
   A.tileInfo = { names: NAMES, anim: ANIM, tall: TALL, legend: LEGEND, sets: Object.keys(SETS), objects: OBJECTS, solid: SOLID };
 
@@ -413,6 +413,65 @@
     b.rect(5, 12, 6, 2, '#6a3f24');
     b.poly([5, 12, 8, 7, 11, 12], null, function (x, y, u) { return u < 0.4 ? '#ffe080' : u < 0.7 ? '#ffb040' : '#e85a1c'; });
     b.set(8, 10, '#ffffff');
+  };
+  OBJ.lockgate = function (b, S) {
+    const m = S.metal;
+    b.rect(1, 1, 14, 14, m[0]);
+    for (let x = 2; x < 15; x += 3) { b.vline(x, 1, 14, m[2]); b.set(x, 1, m[3]); }
+    b.hline(1, 14, 4, m[1]); b.hline(1, 14, 11, m[1]);
+    b.rect(6, 6, 5, 5, '#c9a040'); b.hline(6, 10, 6, '#ffd66b'); b.set(8, 8, '#2a1a0a'); b.set(8, 9, '#2a1a0a');
+    b.ellipse(8, 5.5, 1.8, 1.6, null, function () { return '#8a6a2a'; }); b.set(8, 5, m[0]);
+  };
+  OBJ.seal = function (b, S, f) {
+    const c = S.stone;
+    b.rect(2, 2, 12, 13, c[1]); b.hline(2, 13, 2, c[3]); b.vline(2, 2, 14, c[2]); b.hline(2, 13, 14, c[0]);
+    const g = ['#7fe7ff', '#b6fff2', '#ffd27a', '#b6fff2'][f % 4];
+    b.ellipse(8, 8.5, 4, 4, null, function (nx, ny) { const d = nx * nx + ny * ny; return d > 0.55 ? g : null; });
+    b.vline(8, 5, 12, g); b.hline(5, 11, 8, g); b.set(8, 8, '#ffffff');
+  };
+  OBJ.target = function (b, S) {
+    const w = S.wood;
+    b.rect(7, 9, 2, 6, w[1]);
+    b.ellipse(8, 6.5, 5.5, 5.5, null, function (nx, ny) { const d = Math.sqrt(nx * nx + ny * ny); return d > 0.75 ? '#c9a040' : d > 0.45 ? '#f4efe2' : d > 0.2 ? '#c84a3a' : '#ffd66b'; });
+  };
+  OBJ.crackrock = function (b, S) {
+    const c = S.stone;
+    b.ellipse(8, 9, 7, 6, null, function (nx, ny) { const v = -0.6 * nx - 0.8 * ny; return v > 0.45 ? c[3] : v < -0.3 ? c[1] : c[2]; });
+    b.line(8, 3, 7, 7, c[0]); b.line(7, 7, 9, 10, c[0]); b.line(9, 10, 7, 14, c[0]); b.line(7, 7, 4, 9, c[0]);
+    b.set(10, 6, '#ffd27a');
+  };
+  OBJ.bars = function (b, S) {
+    const m = S.metal;
+    b.hline(0, 15, 1, m[1]); b.hline(0, 15, 14, m[1]);
+    for (let x = 1; x < 16; x += 3) { b.vline(x, 1, 14, m[2]); b.vline(x + 1, 1, 14, m[0]); b.set(x, 0, m[3]); }
+  };
+  OBJ.campfire = function (b, S, f) {
+    const w = S.wood;
+    const c = S.stone;
+    [[3, 12], [6, 14], [10, 14], [13, 12], [8, 15]].forEach(function (p) { b.set(p[0], p[1], c[2]); b.set(p[0] + 1, p[1], c[1]); });
+    b.line(4, 13, 12, 10, w[1]); b.line(4, 10, 12, 13, w[2]);
+    const fl = [[8, 4], [7, 3], [9, 5], [8, 3]][f % 4];
+    b.poly([5, 11, fl[0], fl[1], 11, 11], null, function (x, y, u) { return u < 0.35 ? '#ffe080' : u < 0.7 ? '#ffb040' : '#e85a1c'; });
+    b.set(8, 9, '#ffffff');
+  };
+  OBJ.log = function (b, S) {
+    const w = S.wood;
+    b.rect(1, 6, 14, 7, w[1]); b.hline(1, 14, 6, w[3]); b.hline(1, 14, 7, w[2]); b.hline(1, 14, 12, w[0]);
+    b.ellipse(14, 9.5, 2, 3.5, null, function (nx, ny) { return nx * nx + ny * ny < 0.3 ? w[2] : w[3]; });
+    b.set(14, 9, w[0]); b.set(5, 9, w[0]); b.set(9, 10, w[0]);
+  };
+  OBJ.boat = function (b, S) {
+    const w = S.wood;
+    b.poly([0, 7, 16, 7, 13, 13, 3, 13], null, function (x, y, u) { return u < 0.3 ? w[3] : u > 0.7 ? w[0] : w[2]; });
+    b.hline(1, 14, 8, w[3]); b.hline(3, 12, 12, w[0]);
+    b.vline(8, 1, 7, w[1]); b.poly([9, 1, 14, 6, 9, 6], null, function () { return '#f4efe2'; });
+  };
+  OBJ.net = function (b, S) {
+    const w = S.wood;
+    b.vline(1, 2, 14, w[1]); b.vline(14, 2, 14, w[1]);
+    for (let y = 3; y < 13; y += 3) b.hline(1, 14, y, '#c8b890');
+    for (let x = 3; x < 14; x += 3) b.vline(x, 3, 12, '#a89870');
+    b.set(6, 7, '#7fb2e0'); b.set(10, 10, '#ffd66b');
   };
   OBJ.waystone = function (b, S, f) {
     const c = S.stone;

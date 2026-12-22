@@ -199,7 +199,7 @@
   "steps": [
    {
     "type": "flag",
-    "target": "brann_joined",
+    "target": "brann_guest",
     "count": 1,
     "text": {
      "pt": "Bosque Sussurrante: a oeste do bosque, encontre o desconhecido que protege um animal ferido.",
@@ -226,6 +226,25 @@
      "it": "Bosco Sussurrante: sconfiggi il Lupo Grigio Alfa nella radura a nord del bosco. Porta pozioni!",
      "es": "Bosque Susurrante: derrota al Lobo Gris Alfa en el claro al norte del bosque. ¡Lleva pociones!",
      "ja": "ささやきの森：森の北の空き地で灰色狼アルファを倒す。ポーションを忘れずに！"
+    },
+    "marker": {
+     "map": "bosque_sussurrante",
+     "x": 9,
+     "y": 1,
+     "w": 10,
+     "h": 5
+    }
+   },
+   {
+    "type": "flag",
+    "target": "brann_joined",
+    "count": 1,
+    "text": {
+     "pt": "Bosque Sussurrante: ouça o que Brann tem a dizer depois da luta.",
+     "en": "Whispering Woods: hear what Brann has to say after the fight.",
+     "it": "Bosco Sussurrante: ascolta cosa ha da dire Brann dopo la battaglia.",
+     "es": "Bosque Susurrante: escucha lo que Brann tiene que decir tras la pelea.",
+     "ja": "ささやきの森：戦いの後、ブランの話を聞く。"
     },
     "marker": {
      "map": "bosque_sussurrante",
@@ -287,7 +306,7 @@
    },
    {
     "type": "flag",
-    "target": "sef_joined",
+    "target": "pingente_recuperado",
     "count": 1,
     "text": {
      "pt": "Porto Lumen: recupere o pingente roubado nas docas, no centro do porto.",
@@ -306,7 +325,7 @@
    },
    {
     "type": "flag",
-    "target": "mira_joined",
+    "target": "mira_guest",
     "count": 1,
     "text": {
      "pt": "Porto Lumen: procure a estudiosa da aurora na Academia, ao norte do porto.",
@@ -410,6 +429,25 @@
      "w": 12,
      "h": 4
     }
+   },
+   {
+    "type": "flag",
+    "target": "mira_joined",
+    "text": {
+     "pt": "Cavernas de Cristal: fale com Mira depois de recuperar o fragmento.",
+     "en": "Crystal Caverns: talk with Mira after recovering the shard.",
+     "it": "Caverne di Cristallo: parla con Mira dopo aver recuperato il frammento.",
+     "es": "Cavernas de Cristal: habla con Mira tras recuperar el fragmento.",
+     "ja": "水晶洞窟：欠片を取り戻した後、ミラと話す。"
+    },
+    "marker": {
+     "map": "cavernas_cristal",
+     "x": 19,
+     "y": 3,
+     "w": 12,
+     "h": 4
+    },
+    "count": 1
    }
   ],
   "rewards": {
@@ -479,6 +517,25 @@
      "w": 7,
      "h": 5
     }
+   },
+   {
+    "type": "flag",
+    "target": "middle_open",
+    "count": 1,
+    "text": {
+     "pt": "Porto Lumen: veja para onde o fragmento aponta, com Ilsa no estábulo.",
+     "en": "Port Lumen: see where the shard points, with Ilsa at the stable.",
+     "it": "Porto Lumen: guarda dove punta il frammento, con Ilsa alla stalla.",
+     "es": "Puerto Lumen: mira hacia dónde apunta el fragmento, con Ilsa en el establo.",
+     "ja": "ルーメン港：厩舎のイルサと、欠片が指す先を確かめる。"
+    },
+    "marker": {
+     "map": "porto_lumen",
+     "x": 43,
+     "y": 3,
+     "w": 7,
+     "h": 5
+    }
    }
   ],
   "rewards": {
@@ -487,13 +544,12 @@
    "items": {
     "pena_grifo": 3
    }
-  },
-  "next": "mq07_picos"
+  }
  },
  "mq07_picos": {
   "id": "mq07_picos",
   "kind": "main",
-  "chapter": 3,
+  "chapter": 4,
   "difficulty": 3,
   "giver": null,
   "title": {
@@ -512,6 +568,25 @@
   },
   "steps": [
    {
+    "type": "flag",
+    "target": "selo_norte_aberto",
+    "count": 1,
+    "text": {
+     "pt": "Cavernas de Cristal: leve os três fragmentos ao selo da passagem norte, além do salão do golem.",
+     "en": "Crystal Caverns: bring the three shards to the seal of the north passage, beyond the golem's hall.",
+     "it": "Caverne di Cristallo: porta i tre frammenti al sigillo del passaggio nord, oltre la sala del golem.",
+     "es": "Cavernas de Cristal: lleva los tres fragmentos al sello del paso norte, más allá de la sala del gólem.",
+     "ja": "水晶洞窟：三つの欠片を、ゴーレムの間の先、北の通路の封印へ。"
+    },
+    "marker": {
+     "map": "cavernas_cristal",
+     "x": 23,
+     "y": 0,
+     "w": 5,
+     "h": 4
+    }
+   },
+   {
     "type": "reach",
     "target": "picos_gelidos",
     "count": 1,
@@ -528,25 +603,6 @@
      "y": 30,
      "w": 7,
      "h": 5
-    }
-   },
-   {
-    "type": "flag",
-    "target": "kael_joined",
-    "count": 1,
-    "text": {
-     "pt": "Picos Gélidos: encontre o arqueiro que caça sozinho no vale a sudeste do marco.",
-     "en": "Frostbitten Peaks: find the archer hunting alone in the valley southeast of the waymarker.",
-     "it": "Picchi Gelidi: trova l'arciere che caccia da solo nella valle a sud-est della pietra miliare.",
-     "es": "Picos Gélidos: encuentra al arquero que caza solo en el valle al sureste del mojón.",
-     "ja": "凍てつく峰：道標の南東の谷で、一人で狩りをする弓使いを探す。"
-    },
-    "marker": {
-     "map": "picos_gelidos",
-     "x": 30,
-     "y": 22,
-     "w": 8,
-     "h": 7
     }
    },
    {
@@ -576,12 +632,17 @@
     "pocao_maior": 2
    }
   },
-  "next": "mq08_fortaleza"
+  "next": "mq08_fortaleza",
+  "after": [
+   "mq13_costa",
+   "mq14_vale",
+   "mq15_ermo"
+  ]
  },
  "mq08_fortaleza": {
   "id": "mq08_fortaleza",
   "kind": "main",
-  "chapter": 3,
+  "chapter": 4,
   "difficulty": 3,
   "giver": null,
   "title": {
@@ -647,6 +708,25 @@
      "it": "Fortezza Rossa: affronta il Capitano Varrick nella sala del trono, a nord.",
      "es": "Fortaleza Rubra: enfréntate al Capitán Varrick en el salón del trono, al norte.",
      "ja": "紅の要塞：北の玉座の間でヴァリック隊長と対決する。"
+    },
+    "marker": {
+     "map": "fortaleza_rubra",
+     "x": 19,
+     "y": 1,
+     "w": 10,
+     "h": 5
+    }
+   },
+   {
+    "type": "flag",
+    "target": "tova_joined",
+    "count": 1,
+    "text": {
+     "pt": "Fortaleza Rubra: depois da luta, fique com Tova nos aposentos do capitão.",
+     "en": "Red Fortress: after the fight, stay with Tova in the captain's quarters.",
+     "it": "Fortezza Rossa: dopo la battaglia, resta con Tova negli alloggi del capitano.",
+     "es": "Fortaleza Roja: tras la pelea, quédate con Tova en los aposentos del capitán.",
+     "ja": "紅の砦：戦いの後、隊長の居室でトーヴァと過ごす。"
     },
     "marker": {
      "map": "fortaleza_rubra",
@@ -757,7 +837,7 @@
  "mq10_ruinas": {
   "id": "mq10_ruinas",
   "kind": "main",
-  "chapter": 4,
+  "chapter": 5,
   "difficulty": 4,
   "giver": null,
   "title": {
