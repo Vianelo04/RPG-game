@@ -1,0 +1,1622 @@
+{
+ "tw_l_tito_s1": [
+  {
+   "say": "tito",
+   "expr": "happy",
+   "text": "tw_l_tito_s1"
+  }
+ ],
+ "tw_l_tito_s2": [
+  {
+   "say": "tito",
+   "expr": "surprised",
+   "text": "tw_l_tito_s2"
+  }
+ ],
+ "tw_l_tito_s3": [
+  {
+   "say": "tito",
+   "expr": "determined",
+   "text": "tw_l_tito_s3"
+  }
+ ],
+ "tw_l_tito_s4": [
+  {
+   "say": "tito",
+   "expr": "happy",
+   "text": "tw_l_tito_s4"
+  }
+ ],
+ "tw_l_ivone_s1": [
+  {
+   "say": "ivone",
+   "expr": "neutral",
+   "text": "tw_l_ivone_s1"
+  },
+  {
+   "choice": [
+    {
+     "text": "tw_ch_browse",
+     "then": [
+      {
+       "shop": "mercearia_ivone"
+      }
+     ]
+    },
+    {
+     "text": "tw_ch_bye",
+     "then": []
+    }
+   ]
+  }
+ ],
+ "tw_l_ivone_s2": [
+  {
+   "say": "ivone",
+   "expr": "happy",
+   "text": "tw_l_ivone_s2"
+  },
+  {
+   "choice": [
+    {
+     "text": "tw_ch_browse",
+     "then": [
+      {
+       "shop": "mercearia_ivone"
+      }
+     ]
+    },
+    {
+     "text": "tw_ch_bye",
+     "then": []
+    }
+   ]
+  }
+ ],
+ "tw_l_ivone_s3": [
+  {
+   "say": "ivone",
+   "expr": "sad",
+   "text": "tw_l_ivone_s3"
+  },
+  {
+   "choice": [
+    {
+     "text": "tw_ch_browse",
+     "then": [
+      {
+       "shop": "mercearia_ivone"
+      }
+     ]
+    },
+    {
+     "text": "tw_ch_bye",
+     "then": []
+    }
+   ]
+  }
+ ],
+ "tw_l_ivone_s4": [
+  {
+   "say": "ivone",
+   "expr": "happy",
+   "text": "tw_l_ivone_s4"
+  },
+  {
+   "choice": [
+    {
+     "text": "tw_ch_browse",
+     "then": [
+      {
+       "shop": "mercearia_ivone"
+      }
+     ]
+    },
+    {
+     "text": "tw_ch_bye",
+     "then": []
+    }
+   ]
+  }
+ ],
+ "tw_l_dario_s1": [
+  {
+   "say": "dario",
+   "expr": "neutral",
+   "text": "tw_l_dario_s1"
+  }
+ ],
+ "tw_l_dario_s2": [
+  {
+   "say": "dario",
+   "expr": "happy",
+   "text": "tw_l_dario_s2"
+  }
+ ],
+ "tw_l_dario_s3": [
+  {
+   "say": "dario",
+   "expr": "sad",
+   "text": "tw_l_dario_s3"
+  }
+ ],
+ "tw_l_dario_s4": [
+  {
+   "say": "dario",
+   "expr": "happy",
+   "text": "tw_l_dario_s4"
+  }
+ ],
+ "tw_l_aldea_vila_s1": [
+  {
+   "say": "aldea",
+   "expr": "neutral",
+   "text": "tw_l_aldea_vila_s1"
+  }
+ ],
+ "tw_l_aldea_vila_s2": [
+  {
+   "say": "aldea",
+   "expr": "happy",
+   "text": "tw_l_aldea_vila_s2"
+  }
+ ],
+ "tw_l_aldea_vila_s3": [
+  {
+   "say": "aldea",
+   "expr": "sad",
+   "text": "tw_l_aldea_vila_s3"
+  }
+ ],
+ "tw_l_aldea_vila_s4": [
+  {
+   "say": "aldea",
+   "expr": "happy",
+   "text": "tw_l_aldea_vila_s4"
+  }
+ ],
+ "tw_l_aldeao_vila_s1": [
+  {
+   "say": "aldeao",
+   "expr": "neutral",
+   "text": "tw_l_aldeao_vila_s1"
+  }
+ ],
+ "tw_l_aldeao_vila_s2": [
+  {
+   "say": "aldeao",
+   "expr": "determined",
+   "text": "tw_l_aldeao_vila_s2"
+  }
+ ],
+ "tw_l_aldeao_vila_s3": [
+  {
+   "say": "aldeao",
+   "expr": "angry",
+   "text": "tw_l_aldeao_vila_s3"
+  }
+ ],
+ "tw_l_aldeao_vila_s4": [
+  {
+   "say": "aldeao",
+   "expr": "happy",
+   "text": "tw_l_aldeao_vila_s4"
+  }
+ ],
+ "tw_l_menina_vila_s1": [
+  {
+   "say": "aldea",
+   "expr": "happy",
+   "text": "tw_l_menina_vila_s1"
+  }
+ ],
+ "tw_l_menina_vila_s2": [
+  {
+   "say": "aldea",
+   "expr": "surprised",
+   "text": "tw_l_menina_vila_s2"
+  }
+ ],
+ "tw_l_menina_vila_s3": [
+  {
+   "say": "aldea",
+   "expr": "sad",
+   "text": "tw_l_menina_vila_s3"
+  }
+ ],
+ "tw_l_menina_vila_s4": [
+  {
+   "say": "aldea",
+   "expr": "happy",
+   "text": "tw_l_menina_vila_s4"
+  }
+ ],
+ "tw_l_edda_s1": [
+  {
+   "say": "edda",
+   "expr": "neutral",
+   "text": "tw_l_edda_s1"
+  }
+ ],
+ "tw_l_edda_s2": [
+  {
+   "say": "edda",
+   "expr": "sad",
+   "text": "tw_l_edda_s2"
+  }
+ ],
+ "tw_l_edda_s3": [
+  {
+   "say": "edda",
+   "expr": "determined",
+   "text": "tw_l_edda_s3"
+  }
+ ],
+ "tw_l_edda_s4": [
+  {
+   "say": "edda",
+   "expr": "happy",
+   "text": "tw_l_edda_s4"
+  }
+ ],
+ "tw_l_oswin_s1": [
+  {
+   "say": "oswin",
+   "expr": "neutral",
+   "text": "tw_l_oswin_s1"
+  }
+ ],
+ "tw_l_oswin_s2": [
+  {
+   "say": "oswin",
+   "expr": "happy",
+   "text": "tw_l_oswin_s2"
+  }
+ ],
+ "tw_l_oswin_s3": [
+  {
+   "say": "oswin",
+   "expr": "determined",
+   "text": "tw_l_oswin_s3"
+  }
+ ],
+ "tw_l_oswin_s4": [
+  {
+   "say": "oswin",
+   "expr": "happy",
+   "text": "tw_l_oswin_s4"
+  }
+ ],
+ "tw_l_ilsa_s1": [
+  {
+   "say": "ilsa",
+   "expr": "neutral",
+   "text": "tw_l_ilsa_s1"
+  },
+  {
+   "choice": [
+    {
+     "text": "tw_ch_browse",
+     "then": [
+      {
+       "shop": "estabulo_ilsa"
+      }
+     ]
+    },
+    {
+     "text": "tw_ch_bye",
+     "then": []
+    }
+   ]
+  }
+ ],
+ "tw_l_ilsa_s2": [
+  {
+   "say": "ilsa",
+   "expr": "happy",
+   "text": "tw_l_ilsa_s2"
+  },
+  {
+   "choice": [
+    {
+     "text": "tw_ch_browse",
+     "then": [
+      {
+       "shop": "estabulo_ilsa"
+      }
+     ]
+    },
+    {
+     "text": "tw_ch_bye",
+     "then": []
+    }
+   ]
+  }
+ ],
+ "tw_l_ilsa_s3": [
+  {
+   "say": "ilsa",
+   "expr": "determined",
+   "text": "tw_l_ilsa_s3"
+  },
+  {
+   "choice": [
+    {
+     "text": "tw_ch_browse",
+     "then": [
+      {
+       "shop": "estabulo_ilsa"
+      }
+     ]
+    },
+    {
+     "text": "tw_ch_bye",
+     "then": []
+    }
+   ]
+  }
+ ],
+ "tw_l_ilsa_s4": [
+  {
+   "say": "ilsa",
+   "expr": "happy",
+   "text": "tw_l_ilsa_s4"
+  },
+  {
+   "choice": [
+    {
+     "text": "tw_ch_browse",
+     "then": [
+      {
+       "shop": "estabulo_ilsa"
+      }
+     ]
+    },
+    {
+     "text": "tw_ch_bye",
+     "then": []
+    }
+   ]
+  }
+ ],
+ "tw_l_bento_s1": [
+  {
+   "say": "bento",
+   "expr": "neutral",
+   "text": "tw_l_bento_s1"
+  }
+ ],
+ "tw_l_bento_s2": [
+  {
+   "say": "bento",
+   "expr": "happy",
+   "text": "tw_l_bento_s2"
+  }
+ ],
+ "tw_l_bento_s3": [
+  {
+   "say": "bento",
+   "expr": "determined",
+   "text": "tw_l_bento_s3"
+  }
+ ],
+ "tw_l_bento_s4": [
+  {
+   "say": "bento",
+   "expr": "happy",
+   "text": "tw_l_bento_s4"
+  }
+ ],
+ "tw_l_marisa_s1": [
+  {
+   "say": "marisa",
+   "expr": "neutral",
+   "text": "tw_l_marisa_s1"
+  }
+ ],
+ "tw_l_marisa_s2": [
+  {
+   "say": "marisa",
+   "expr": "happy",
+   "text": "tw_l_marisa_s2"
+  }
+ ],
+ "tw_l_marisa_s3": [
+  {
+   "say": "marisa",
+   "expr": "sad",
+   "text": "tw_l_marisa_s3"
+  }
+ ],
+ "tw_l_marisa_s4": [
+  {
+   "say": "marisa",
+   "expr": "happy",
+   "text": "tw_l_marisa_s4"
+  }
+ ],
+ "tw_l_durval_s1": [
+  {
+   "say": "durval",
+   "expr": "neutral",
+   "text": "tw_l_durval_s1"
+  },
+  {
+   "choice": [
+    {
+     "text": "tw_ch_browse",
+     "then": [
+      {
+       "shop": "ferraria_durval"
+      }
+     ]
+    },
+    {
+     "text": "tw_ch_upgrade",
+     "then": [
+      {
+       "towns": "smith"
+      }
+     ]
+    },
+    {
+     "text": "tw_ch_bye",
+     "then": []
+    }
+   ]
+  }
+ ],
+ "tw_l_durval_s2": [
+  {
+   "say": "durval",
+   "expr": "happy",
+   "text": "tw_l_durval_s2"
+  },
+  {
+   "choice": [
+    {
+     "text": "tw_ch_browse",
+     "then": [
+      {
+       "shop": "ferraria_durval"
+      }
+     ]
+    },
+    {
+     "text": "tw_ch_upgrade",
+     "then": [
+      {
+       "towns": "smith"
+      }
+     ]
+    },
+    {
+     "text": "tw_ch_bye",
+     "then": []
+    }
+   ]
+  }
+ ],
+ "tw_l_durval_s3": [
+  {
+   "say": "durval",
+   "expr": "determined",
+   "text": "tw_l_durval_s3"
+  },
+  {
+   "choice": [
+    {
+     "text": "tw_ch_browse",
+     "then": [
+      {
+       "shop": "ferraria_durval"
+      }
+     ]
+    },
+    {
+     "text": "tw_ch_upgrade",
+     "then": [
+      {
+       "towns": "smith"
+      }
+     ]
+    },
+    {
+     "text": "tw_ch_bye",
+     "then": []
+    }
+   ]
+  }
+ ],
+ "tw_l_durval_s4": [
+  {
+   "say": "durval",
+   "expr": "happy",
+   "text": "tw_l_durval_s4"
+  },
+  {
+   "choice": [
+    {
+     "text": "tw_ch_browse",
+     "then": [
+      {
+       "shop": "ferraria_durval"
+      }
+     ]
+    },
+    {
+     "text": "tw_ch_upgrade",
+     "then": [
+      {
+       "towns": "smith"
+      }
+     ]
+    },
+    {
+     "text": "tw_ch_bye",
+     "then": []
+    }
+   ]
+  }
+ ],
+ "tw_l_gaspar_s1": [
+  {
+   "say": "gaspar",
+   "expr": "sad",
+   "text": "tw_l_gaspar_s1"
+  }
+ ],
+ "tw_l_gaspar_s2": [
+  {
+   "say": "gaspar",
+   "expr": "happy",
+   "text": "tw_l_gaspar_s2"
+  }
+ ],
+ "tw_l_gaspar_s3": [
+  {
+   "say": "gaspar",
+   "expr": "determined",
+   "text": "tw_l_gaspar_s3"
+  }
+ ],
+ "tw_l_gaspar_s4": [
+  {
+   "say": "gaspar",
+   "expr": "happy",
+   "text": "tw_l_gaspar_s4"
+  }
+ ],
+ "tw_l_marinheiro_s1": [
+  {
+   "say": "marinheiro",
+   "expr": "neutral",
+   "text": "tw_l_marinheiro_s1"
+  }
+ ],
+ "tw_l_marinheiro_s2": [
+  {
+   "say": "marinheiro",
+   "expr": "happy",
+   "text": "tw_l_marinheiro_s2"
+  }
+ ],
+ "tw_l_marinheiro_s3": [
+  {
+   "say": "marinheiro",
+   "expr": "sad",
+   "text": "tw_l_marinheiro_s3"
+  }
+ ],
+ "tw_l_marinheiro_s4": [
+  {
+   "say": "marinheiro",
+   "expr": "happy",
+   "text": "tw_l_marinheiro_s4"
+  }
+ ],
+ "tw_l_estudante_s1": [
+  {
+   "say": "estudante",
+   "expr": "neutral",
+   "text": "tw_l_estudante_s1"
+  }
+ ],
+ "tw_l_estudante_s2": [
+  {
+   "say": "estudante",
+   "expr": "happy",
+   "text": "tw_l_estudante_s2"
+  }
+ ],
+ "tw_l_estudante_s3": [
+  {
+   "say": "estudante",
+   "expr": "surprised",
+   "text": "tw_l_estudante_s3"
+  }
+ ],
+ "tw_l_estudante_s4": [
+  {
+   "say": "estudante",
+   "expr": "happy",
+   "text": "tw_l_estudante_s4"
+  }
+ ],
+ "tw_l_crianca_porto_s1": [
+  {
+   "say": "aldea",
+   "expr": "neutral",
+   "text": "tw_l_crianca_porto_s1"
+  }
+ ],
+ "tw_l_crianca_porto_s2": [
+  {
+   "say": "aldea",
+   "expr": "happy",
+   "text": "tw_l_crianca_porto_s2"
+  }
+ ],
+ "tw_l_crianca_porto_s3": [
+  {
+   "say": "aldea",
+   "expr": "sad",
+   "text": "tw_l_crianca_porto_s3"
+  }
+ ],
+ "tw_l_crianca_porto_s4": [
+  {
+   "say": "aldea",
+   "expr": "happy",
+   "text": "tw_l_crianca_porto_s4"
+  }
+ ],
+ "tw_l_aldeao_porto_s1": [
+  {
+   "say": "aldeao",
+   "expr": "neutral",
+   "text": "tw_l_aldeao_porto_s1"
+  }
+ ],
+ "tw_l_aldeao_porto_s2": [
+  {
+   "say": "aldeao",
+   "expr": "happy",
+   "text": "tw_l_aldeao_porto_s2"
+  }
+ ],
+ "tw_l_aldeao_porto_s3": [
+  {
+   "say": "aldeao",
+   "expr": "angry",
+   "text": "tw_l_aldeao_porto_s3"
+  }
+ ],
+ "tw_l_aldeao_porto_s4": [
+  {
+   "say": "aldeao",
+   "expr": "happy",
+   "text": "tw_l_aldeao_porto_s4"
+  }
+ ],
+ "tw_l_rosa_s1": [
+  {
+   "say": "rosa",
+   "expr": "neutral",
+   "text": "tw_l_rosa_s1"
+  }
+ ],
+ "tw_l_rosa_s2": [
+  {
+   "say": "rosa",
+   "expr": "happy",
+   "text": "tw_l_rosa_s2"
+  }
+ ],
+ "tw_l_rosa_s3": [
+  {
+   "say": "rosa",
+   "expr": "determined",
+   "text": "tw_l_rosa_s3"
+  }
+ ],
+ "tw_l_rosa_s4": [
+  {
+   "say": "rosa",
+   "expr": "happy",
+   "text": "tw_l_rosa_s4"
+  }
+ ],
+ "tw_l_marinheiro_taverna_s1": [
+  {
+   "say": "marinheiro",
+   "expr": "neutral",
+   "text": "tw_l_marinheiro_taverna_s1"
+  }
+ ],
+ "tw_l_marinheiro_taverna_s2": [
+  {
+   "say": "marinheiro",
+   "expr": "happy",
+   "text": "tw_l_marinheiro_taverna_s2"
+  }
+ ],
+ "tw_l_marinheiro_taverna_s3": [
+  {
+   "say": "marinheiro",
+   "expr": "sad",
+   "text": "tw_l_marinheiro_taverna_s3"
+  }
+ ],
+ "tw_l_marinheiro_taverna_s4": [
+  {
+   "say": "marinheiro",
+   "expr": "happy",
+   "text": "tw_l_marinheiro_taverna_s4"
+  }
+ ],
+ "tw_l_aldea_taverna_s1": [
+  {
+   "say": "aldea",
+   "expr": "neutral",
+   "text": "tw_l_aldea_taverna_s1"
+  }
+ ],
+ "tw_l_aldea_taverna_s2": [
+  {
+   "say": "aldea",
+   "expr": "happy",
+   "text": "tw_l_aldea_taverna_s2"
+  }
+ ],
+ "tw_l_aldea_taverna_s3": [
+  {
+   "say": "aldea",
+   "expr": "determined",
+   "text": "tw_l_aldea_taverna_s3"
+  }
+ ],
+ "tw_l_aldea_taverna_s4": [
+  {
+   "say": "aldea",
+   "expr": "happy",
+   "text": "tw_l_aldea_taverna_s4"
+  }
+ ],
+ "tw_l_pino_s1": [
+  {
+   "say": "pino",
+   "expr": "smirk",
+   "text": "tw_l_pino_s1"
+  },
+  {
+   "choice": [
+    {
+     "text": "tw_ch_browse",
+     "then": [
+      {
+       "shop": "emporio_pino"
+      }
+     ]
+    },
+    {
+     "text": "tw_ch_bye",
+     "then": []
+    }
+   ]
+  }
+ ],
+ "tw_l_pino_s2": [
+  {
+   "say": "pino",
+   "expr": "neutral",
+   "text": "tw_l_pino_s2"
+  },
+  {
+   "choice": [
+    {
+     "text": "tw_ch_browse",
+     "then": [
+      {
+       "shop": "emporio_pino"
+      }
+     ]
+    },
+    {
+     "text": "tw_ch_bye",
+     "then": []
+    }
+   ]
+  }
+ ],
+ "tw_l_pino_s3": [
+  {
+   "say": "pino",
+   "expr": "surprised",
+   "text": "tw_l_pino_s3"
+  },
+  {
+   "choice": [
+    {
+     "text": "tw_ch_browse",
+     "then": [
+      {
+       "shop": "emporio_pino"
+      }
+     ]
+    },
+    {
+     "text": "tw_ch_bye",
+     "then": []
+    }
+   ]
+  }
+ ],
+ "tw_l_pino_s4": [
+  {
+   "say": "pino",
+   "expr": "happy",
+   "text": "tw_l_pino_s4"
+  },
+  {
+   "choice": [
+    {
+     "text": "tw_ch_browse",
+     "then": [
+      {
+       "shop": "emporio_pino"
+      }
+     ]
+    },
+    {
+     "text": "tw_ch_bye",
+     "then": []
+    }
+   ]
+  }
+ ],
+ "tw_l_zeferina_s1": [
+  {
+   "say": "zeferina",
+   "expr": "neutral",
+   "text": "tw_l_zeferina_s1"
+  },
+  {
+   "choice": [
+    {
+     "text": "tw_ch_browse",
+     "then": [
+      {
+       "shop": "botica_zeferina"
+      }
+     ]
+    },
+    {
+     "text": "tw_ch_bye",
+     "then": []
+    }
+   ]
+  }
+ ],
+ "tw_l_zeferina_s2": [
+  {
+   "say": "zeferina",
+   "expr": "happy",
+   "text": "tw_l_zeferina_s2"
+  },
+  {
+   "choice": [
+    {
+     "text": "tw_ch_browse",
+     "then": [
+      {
+       "shop": "botica_zeferina"
+      }
+     ]
+    },
+    {
+     "text": "tw_ch_bye",
+     "then": []
+    }
+   ]
+  }
+ ],
+ "tw_l_zeferina_s3": [
+  {
+   "say": "zeferina",
+   "expr": "determined",
+   "text": "tw_l_zeferina_s3"
+  },
+  {
+   "choice": [
+    {
+     "text": "tw_ch_browse",
+     "then": [
+      {
+       "shop": "botica_zeferina"
+      }
+     ]
+    },
+    {
+     "text": "tw_ch_bye",
+     "then": []
+    }
+   ]
+  }
+ ],
+ "tw_l_zeferina_s4": [
+  {
+   "say": "zeferina",
+   "expr": "happy",
+   "text": "tw_l_zeferina_s4"
+  },
+  {
+   "choice": [
+    {
+     "text": "tw_ch_browse",
+     "then": [
+      {
+       "shop": "botica_zeferina"
+      }
+     ]
+    },
+    {
+     "text": "tw_ch_bye",
+     "then": []
+    }
+   ]
+  }
+ ],
+ "tw_l_estudante_loja_s1": [
+  {
+   "say": "estudante",
+   "expr": "neutral",
+   "text": "tw_l_estudante_loja_s1"
+  }
+ ],
+ "tw_l_estudante_loja_s2": [
+  {
+   "say": "estudante",
+   "expr": "happy",
+   "text": "tw_l_estudante_loja_s2"
+  }
+ ],
+ "tw_l_estudante_loja_s3": [
+  {
+   "say": "estudante",
+   "expr": "sad",
+   "text": "tw_l_estudante_loja_s3"
+  }
+ ],
+ "tw_l_estudante_loja_s4": [
+  {
+   "say": "estudante",
+   "expr": "happy",
+   "text": "tw_l_estudante_loja_s4"
+  }
+ ],
+ "tw_pl_dario_entardecer": [
+  {
+   "say": "dario",
+   "expr": "surprised",
+   "text": "tw_p_dario_entardecer"
+  }
+ ],
+ "tw_pl_aldea_entardecer": [
+  {
+   "say": "aldea",
+   "expr": "happy",
+   "text": "tw_p_aldea_entardecer"
+  }
+ ],
+ "tw_pl_tito_noite": [
+  {
+   "say": "tito",
+   "expr": "smirk",
+   "text": "tw_p_tito_noite"
+  }
+ ],
+ "tw_pl_tito_entardecer": [
+  {
+   "say": "tito",
+   "expr": "happy",
+   "text": "tw_p_tito_entardecer"
+  }
+ ],
+ "tw_pl_anselmo_noite": [
+  {
+   "say": "anselmo",
+   "expr": "neutral",
+   "text": "tw_p_anselmo_noite"
+  },
+  {
+   "choice": [
+    {
+     "text": "tw_ch_bestiary",
+     "then": [
+      {
+       "towns": "bestiary",
+       "who": "anselmo"
+      }
+     ]
+    },
+    {
+     "text": "tw_ch_bye",
+     "then": []
+    }
+   ]
+  }
+ ],
+ "tw_pl_marinheiro_noite": [
+  {
+   "say": "marinheiro",
+   "expr": "happy",
+   "text": "tw_p_marinheiro_noite"
+  }
+ ],
+ "tw_pl_gaspar_noite": [
+  {
+   "say": "gaspar",
+   "expr": "smirk",
+   "text": "tw_p_gaspar_noite"
+  }
+ ],
+ "tw_pl_marisa_noite": [
+  {
+   "say": "marisa",
+   "expr": "sad",
+   "text": "tw_p_marisa_noite"
+  }
+ ],
+ "tw_pl_bento_entardecer": [
+  {
+   "say": "bento",
+   "expr": "happy",
+   "text": "tw_p_bento_entardecer"
+  }
+ ],
+ "tw_pl_ivone_noite": [
+  {
+   "say": "ivone",
+   "expr": "smirk",
+   "text": "tw_p_ivone_noite"
+  },
+  {
+   "choice": [
+    {
+     "text": "tw_ch_browse",
+     "then": [
+      {
+       "shop": "mercearia_ivone"
+      }
+     ]
+    },
+    {
+     "text": "tw_ch_bye",
+     "then": []
+    }
+   ]
+  }
+ ],
+ "npc_nilo": [
+  {
+   "if": {
+    "flag": "nilo_conheceu",
+    "is": false
+   },
+   "then": [
+    {
+     "say": "nilo",
+     "expr": "happy",
+     "text": "tw_nilo_intro1"
+    },
+    {
+     "say": "nilo",
+     "expr": "neutral",
+     "text": "tw_nilo_intro2"
+    },
+    {
+     "say": "nilo",
+     "expr": "determined",
+     "text": "tw_nilo_intro3"
+    },
+    {
+     "flag": "nilo_conheceu"
+    },
+    {
+     "tutorial": "towns_ash"
+    }
+   ],
+   "else": [
+    {
+     "if": {
+      "period": "noite"
+     },
+     "then": [
+      {
+       "say": "nilo",
+       "expr": "neutral",
+       "text": "tw_p_nilo_noite"
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "stage": "s4"
+       },
+       "then": [
+        {
+         "say": "nilo",
+         "expr": "happy",
+         "text": "tw_nilo_s4"
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "stage": "s3"
+         },
+         "then": [
+          {
+           "say": "nilo",
+           "expr": "neutral",
+           "text": "tw_nilo_s3"
+          }
+         ],
+         "else": [
+          {
+           "if": {
+            "stage": "s2"
+           },
+           "then": [
+            {
+             "say": "nilo",
+             "expr": "neutral",
+             "text": "tw_nilo_s2"
+            }
+           ],
+           "else": [
+            {
+             "if": {
+              "stage": "s1"
+             },
+             "then": [
+              {
+               "say": "nilo",
+               "expr": "neutral",
+               "text": "tw_nilo_s1"
+              }
+             ],
+             "else": [
+              {
+               "say": "nilo",
+               "expr": "neutral",
+               "text": "tw_nilo_s0"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "choice": [
+    {
+     "text": "tw_ch_deliver",
+     "then": [
+      {
+       "towns": "ash_deliver"
+      }
+     ]
+    },
+    {
+     "text": "tw_ch_ask_ash",
+     "then": [
+      {
+       "say": "nilo",
+       "expr": "neutral",
+       "text": "tw_nilo_explain"
+      }
+     ]
+    },
+    {
+     "text": "tw_ch_bye",
+     "then": []
+    }
+   ]
+  }
+ ],
+ "npc_lia": [
+  {
+   "if": {
+    "stage": "s4"
+   },
+   "then": [
+    {
+     "say": "lia",
+     "expr": "happy",
+     "text": "tw_lia_s4"
+    }
+   ],
+   "else": [
+    {
+     "if": {
+      "stage": "s3"
+     },
+     "then": [
+      {
+       "say": "lia",
+       "expr": "happy",
+       "text": "tw_lia_s3"
+      }
+     ],
+     "else": [
+      {
+       "say": "lia",
+       "expr": "happy",
+       "text": "tw_lia_s0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "choice": [
+    {
+     "text": "tw_ch_browse",
+     "then": [
+      {
+       "shop": "barraca_lia"
+      }
+     ]
+    },
+    {
+     "text": "tw_ch_bye",
+     "then": []
+    }
+   ]
+  }
+ ],
+ "npc_anselmo": [
+  {
+   "if": {
+    "stage": "s4"
+   },
+   "then": [
+    {
+     "say": "anselmo",
+     "expr": "happy",
+     "text": "tw_anselmo_s4"
+    }
+   ],
+   "else": [
+    {
+     "if": {
+      "stage": "s3"
+     },
+     "then": [
+      {
+       "say": "anselmo",
+       "expr": "neutral",
+       "text": "tw_anselmo_s3"
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "stage": "s2"
+       },
+       "then": [
+        {
+         "say": "anselmo",
+         "expr": "neutral",
+         "text": "tw_anselmo_s2"
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "stage": "s1"
+         },
+         "then": [
+          {
+           "say": "anselmo",
+           "expr": "neutral",
+           "text": "tw_anselmo_s1"
+          }
+         ],
+         "else": [
+          {
+           "say": "anselmo",
+           "expr": "neutral",
+           "text": "tw_anselmo_s0"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "choice": [
+    {
+     "text": "tw_ch_bestiary",
+     "then": [
+      {
+       "towns": "bestiary",
+       "who": "anselmo"
+      }
+     ]
+    },
+    {
+     "text": "tw_ch_bye",
+     "then": []
+    }
+   ]
+  }
+ ],
+ "npc_durval_forja": [
+  {
+   "if": {
+    "period": "noite"
+   },
+   "then": [
+    {
+     "say": "durval",
+     "expr": "smirk",
+     "text": "tw_p_durval_noite"
+    }
+   ]
+  },
+  {
+   "choice": [
+    {
+     "text": "tw_ch_talk",
+     "then": [
+      {
+       "script": "npc_durval"
+      }
+     ]
+    },
+    {
+     "text": "tw_ch_upgrade",
+     "then": [
+      {
+       "towns": "smith"
+      }
+     ]
+    },
+    {
+     "text": "tw_ch_browse",
+     "then": [
+      {
+       "shop": "ferraria_durval"
+      }
+     ]
+    },
+    {
+     "text": "tw_ch_bye",
+     "then": []
+    }
+   ]
+  }
+ ],
+ "tw_doente1": [
+  {
+   "say": "aldeao",
+   "expr": "sad",
+   "text": "tw_doente1"
+  }
+ ],
+ "tw_doente2": [
+  {
+   "say": "aldea",
+   "expr": "sad",
+   "text": "tw_doente2"
+  }
+ ],
+ "tw_edda_night": [
+  {
+   "say": "edda",
+   "expr": "sad",
+   "text": "tw_edda_night1"
+  },
+  {
+   "if": {
+    "flag": "edda_noite_vista",
+    "is": false
+   },
+   "then": [
+    {
+     "say": "edda",
+     "expr": "sad",
+     "text": "tw_edda_night2"
+    },
+    {
+     "flag": "edda_noite_vista"
+    }
+   ]
+  },
+  {
+   "say": "edda",
+   "expr": "neutral",
+   "text": "tw_edda_night3"
+  }
+ ],
+ "tw_m1": [
+  {
+   "narrate": "tw_m1_a"
+  },
+  {
+   "say": "nilo",
+   "expr": "happy",
+   "text": "tw_m1_b"
+  },
+  {
+   "journal": "j_tw_casa"
+  },
+  {
+   "towns": "reload"
+  }
+ ],
+ "tw_m2": [
+  {
+   "narrate": "tw_m2_a"
+  },
+  {
+   "say": "nilo",
+   "expr": "happy",
+   "text": "tw_m2_b"
+  },
+  {
+   "towns": "reload"
+  }
+ ],
+ "tw_m3": [
+  {
+   "narrate": "tw_m3_a"
+  },
+  {
+   "say": "nilo",
+   "expr": "happy",
+   "text": "tw_m3_b"
+  },
+  {
+   "towns": "reload"
+  }
+ ],
+ "tw_m4": [
+  {
+   "narrate": "tw_m4_a"
+  },
+  {
+   "say": "nilo",
+   "expr": "happy",
+   "text": "tw_m4_b"
+  },
+  {
+   "towns": "reload"
+  }
+ ],
+ "tw_m5": [
+  {
+   "narrate": "tw_m5_a"
+  },
+  {
+   "say": "nilo",
+   "expr": "happy",
+   "text": "tw_m5_b"
+  },
+  {
+   "give": {
+    "item": "coracao_cinzas",
+    "count": 1
+   }
+  },
+  {
+   "give": {
+    "item": "nucleo_estelar",
+    "count": 2
+   }
+  },
+  {
+   "towns": "reload"
+  }
+ ],
+ "tw_honesty": [
+  {
+   "narrate": "tw_o_honesty"
+  },
+  {
+   "shop": "mercearia_ivone"
+  }
+ ],
+ "tw_notebook": [
+  {
+   "towns": "notebook"
+  }
+ ],
+ "tw_sleep": [
+  {
+   "narrate": "tw_o_home_bed"
+  },
+  {
+   "towns": "sleep"
+  }
+ ],
+ "tw_storage": [
+  {
+   "towns": "storage"
+  }
+ ],
+ "tw_vazia_hearth": [
+  {
+   "narrate": "tw_o_vazia_hearth"
+  },
+  {
+   "if": {
+    "flag": "pista_sol_sete_raios",
+    "is": false
+   },
+   "then": [
+    {
+     "say": "hero",
+     "expr": "determined",
+     "text": "tw_o_vazia_hearth_hero"
+    },
+    {
+     "flag": "pista_sol_sete_raios"
+    }
+   ]
+  }
+ ],
+ "tw_anvil": [
+  {
+   "if": {
+    "period": "dia"
+   },
+   "then": [
+    {
+     "narrate": "tw_o_anvil_day"
+    }
+   ],
+   "else": [
+    {
+     "towns": "smith"
+    }
+   ]
+  }
+ ],
+ "tw_bestiary_desk": [
+  {
+   "narrate": "tw_book_desk"
+  },
+  {
+   "towns": "bestiary",
+   "who": "anselmo"
+  }
+ ],
+ "tw_marisa_log": [
+  {
+   "narrate": "tw_o_marisa_log"
+  },
+  {
+   "if": {
+    "flag": "farol_aceso"
+   },
+   "then": [
+    {
+     "narrate": "tw_o_marisa_log_after"
+    }
+   ]
+  }
+ ]
+}

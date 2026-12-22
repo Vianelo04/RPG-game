@@ -347,6 +347,8 @@ static func item_effect_lines(it: Dictionary) -> Array:
 			out.append(I18n.t("effect_revive"))
 		if eff.get("cleanse"):
 			out.append(I18n.t("effect_cleanse"))
+	if it.get("relic") is Dictionary:
+		out.append_array(Progression.relic_effect_lines(str(it.get("id", ""))))
 	var st = it.get("stats")
 	if st is Dictionary:
 		var parts := []

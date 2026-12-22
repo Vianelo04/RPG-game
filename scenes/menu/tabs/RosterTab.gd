@@ -1,6 +1,6 @@
 extends "res://scenes/menu/tabs/PartyTab.gd"
 
-const BTN_W := 132.0
+const BTN_W := 104.0
 
 var swap := false
 var request := ""
@@ -24,7 +24,7 @@ func build() -> void:
 		_card(id_at(g, 1, i), Rect2(i * (RES_W + 7), 116, RES_W, RES_H), 1, i, false)
 	var y := H - 34
 	add(K.rect(Rect2(0, y - 2, W, 1), K.SUB_BORDER))
-	var tw := W - BTN_W - 8
+	var tw := W - BTN_W * 2 - 16
 	var cur := id_at(g, row, col) if row < 2 else ""
 	if swap:
 		add(K.lbl(I18n.t("party_picked") if picked != null else I18n.t("menu_formation_hint"), UiKit.GOLD, Vector2(0, y + 8), tw))
@@ -35,7 +35,15 @@ func build() -> void:
 		add(K.lbl(ttl if ttl != "" else I18n.t("menu_group_hint"), UiKit.TEXT_DIM, Vector2(0, y + 16), tw))
 	else:
 		add(K.lbl(I18n.t("menu_group_hint"), UiKit.TEXT_DIM, Vector2(0, y + 8), tw))
-	var bsel := focused and row == 2
+	var rsel := focused and row == 2 and col == 0 and not swap
+	var rr := Rect2(W - BTN_W * 2 - 8, y + 2, BTN_W, 28)
+	add(K.box(rr, UiKit.SELECT if rsel else K.SUB_BG, UiKit.GOLD if rsel else K.SUB_BORDER, 0))
+	var ric := K.icon("star", 16)
+	ric.position = rr.position + Vector2(6, 6)
+	ric.size = Vector2(16, 16)
+	add(ric)
+	add(K.lbl(I18n.t("relic_button"), UiKit.GOLD if rsel else UiKit.TEXT, rr.position + Vector2(26, 6), BTN_W - 30))
+	var bsel := focused and row == 2 and col == 1
 	var br := Rect2(W - BTN_W, y + 2, BTN_W, 28)
 	add(K.box(br, UiKit.SELECT if bsel or swap else K.SUB_BG, UiKit.GOLD if bsel or swap else K.SUB_BORDER, 0))
 	var ic := K.icon("swap", 16)
@@ -74,20 +82,23 @@ func handle(ev: InputEvent) -> bool:
 	var ri := maxi(0, rs.find(row))
 	if K.pressed(ev, "move_up", true):
 		row = rs[posmod(ri - 1, rs.size())]
-		col = clampi(col, 0, maxi(0, _len(g, row) - 1))
+		col = 1 if row == 2 else clampi(col, 0, maxi(0, _len(g, row) - 1))
 		Sfx.play("cursor")
 	elif K.pressed(ev, "move_down", true):
 		row = rs[posmod(ri + 1, rs.size())]
-		col = clampi(col, 0, maxi(0, _len(g, row) - 1))
+		col = 1 if row == 2 else clampi(col, 0, maxi(0, _len(g, row) - 1))
 		Sfx.play("cursor")
-	elif K.pressed(ev, "move_left", true) and row < 2:
+	elif K.pressed(ev, "move_left", true):
 		col = posmod(col - 1, _len(g, row))
 		Sfx.play("cursor")
-	elif K.pressed(ev, "move_right", true) and row < 2:
+	elif K.pressed(ev, "move_right", true):
 		col = posmod(col + 1, _len(g, row))
 		Sfx.play("cursor")
 	elif K.pressed(ev, "confirm"):
-		if row == 2:
+		if row == 2 and col == 0:
+			Sfx.play("confirm")
+			request = "@relics"
+		elif row == 2:
 			swap = true
 			row = 0
 			picked = null
@@ -111,7 +122,7 @@ func _len(g: Dictionary, r: int) -> int:
 		return Party.MAX_ACTIVE
 	if r == 1:
 		return maxi(1, g["reserve"].size())
-	return 1
+	return 2
 
 
 func select_member(id: String) -> void:

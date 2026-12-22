@@ -1,7 +1,7 @@
 extends Node
 
 const MAIN := ["mq01_cinzas_vila", "mq02_trilha", "mq03_bosque", "mq04_porto", "mq05_cavernas", "mq06_asas", "mq07_picos", "mq08_fortaleza", "mq09_carta", "mq10_ruinas", "mq11_verdade", "mq12_aurora"]
-const KNOWN := ["say", "text", "expr", "side", "narrate", "choice", "label", "goto", "if", "then", "else", "end", "script", "title_card", "crowd", "fame", "flag", "value", "give", "silent", "take", "gold", "xp", "join", "leave", "quest", "questNotify", "journal", "unlockFastTravel", "sfx", "music", "shake", "face", "npcHide", "npcShow", "heal", "wait", "emote", "fade", "move", "warp", "tutorial", "shop", "save", "battle", "win", "lose", "cinematic", "name_entry", "guideHint"]
+const KNOWN := ["say", "text", "expr", "side", "narrate", "choice", "label", "goto", "if", "then", "else", "end", "script", "title_card", "crowd", "fame", "flag", "value", "give", "silent", "take", "gold", "xp", "join", "leave", "quest", "questNotify", "journal", "unlockFastTravel", "sfx", "music", "shake", "face", "npcHide", "npcShow", "heal", "wait", "emote", "fade", "move", "warp", "tutorial", "shop", "save", "battle", "win", "lose", "cinematic", "name_entry", "guideHint", "towns", "who", "difficulty", "respec"]
 const DIRS := [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
 
 var problems: Array = []
@@ -291,7 +291,7 @@ func check_geometry() -> void:
 		var m: Dictionary = Db.maps[mid]
 		for wp in m.get("warps", []):
 			var c := Vector2i(int(wp.get("x", -1)), int(wp.get("y", -1)))
-			if not seen.has(c):
+			if not seen.has(c) and not (wp.has("cond") and _patched_seen(mid, arr).has(c)):
 				bad("%s warp at %s -> %s unreachable" % [mid, str(c), wp.get("to")])
 		for n in m.get("npcs", []):
 			var c2 := Vector2i(int(n.get("x", 0)), int(n.get("y", 0)))
@@ -321,6 +321,20 @@ func check_geometry() -> void:
 
 
 var _cur_counters: Dictionary = {}
+
+
+func _patched_seen(mid: String, arr: Array) -> Dictionary:
+	var keep: Dictionary = Game.state["flags"]
+	Game.state["flags"] = {}
+	for pt in Db.maps[mid].get("patches", []):
+		var cd = pt.get("cond")
+		if cd is Dictionary and cd.has("flag"):
+			Game.state["flags"][str(cd["flag"])] = true
+	geo.erase(mid)
+	var seen := reach_from(mid, arr, false)
+	geo.erase(mid)
+	Game.state["flags"] = keep
+	return seen
 
 
 func _adj_reachable(seen: Dictionary, c: Vector2i) -> bool:

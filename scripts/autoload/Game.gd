@@ -447,6 +447,7 @@ func end_battle(result: String, data: Variant = null) -> void:
 	battle_finished.emit(result)
 	var cb: Variant = null
 	if result == "win":
+		Towns.on_battle_won(opts)
 		cb = opts.get("on_win")
 	elif result == "lose":
 		cb = on_lose
@@ -508,7 +509,12 @@ func retry_battle() -> bool:
 		gold_changed.emit(gold())
 	if snap.get("party") is Array:
 		state["party"] = (snap["party"] as Array).duplicate()
-	Party.heal_all()
+	if Progression.retry_full_heal():
+		Party.heal_all()
+	else:
+		for m in Party.all_members():
+			Party.clamp_vitals(m)
+		party_changed.emit()
 	battle_ctx = ctx
 	transitioning = true
 	await _fade_to(1.0, 0.3)

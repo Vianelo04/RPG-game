@@ -71,7 +71,7 @@ func test_level_up() -> void:
 	var before_atk: int = Stats.get_stats(hero)["atk"]
 	var ev := Stats.gain_xp(hero, need)
 	check(ev.size() == 1 and int(hero["level"]) == 2, "level up to 2")
-	check(int(hero["statPoints"]) == 3 and int(hero["skillPoints"]) == 1, "level up points")
+	check(int(hero["statPoints"]) == 3 and int(hero.get("skillPoints", 0)) == 0, "level up points")
 	check(int(Stats.get_stats(hero)["atk"]) >= before_atk, "stats grow")
 	var hp_before: int = Stats.get_stats(hero)["hp"]
 	check(Stats.allocate(hero, "hp", 1), "allocate hp")

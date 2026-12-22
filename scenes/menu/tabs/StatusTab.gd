@@ -53,7 +53,12 @@ func build() -> void:
 		ttl = I18n.t("title_heroi_aurora")
 	add(K.lbl(ttl, UiKit.TEXT_DIM, Vector2(4, 118), LEFT_W - 8, HORIZONTAL_ALIGNMENT_CENTER))
 	add(K.lbl("%s %d" % [I18n.t("ui_lv_short"), int(m.get("level", 1))], UiKit.TEXT, Vector2(4, 134), LEFT_W - 8, HORIZONTAL_ALIGNMENT_CENTER))
-	add(K.lbl(K.class_name_of(m), UiKit.GOLD_DIM, Vector2(4, 149), LEFT_W - 8, HORIZONTAL_ALIGNMENT_CENTER))
+	var temp := Progression.temperament(id)
+	if not temp.is_empty():
+		var tt := "%s  %s▲ %s▼" % [I18n.tr_obj(temp.get("name", "")), K.stat_abbr(str(temp.get("up", ""))), K.stat_abbr(str(temp.get("down", "")))]
+		add(K.lbl(tt, UiKit.GOLD_DIM, Vector2(4, 149), LEFT_W - 8, HORIZONTAL_ALIGNMENT_CENTER))
+	else:
+		add(K.lbl(K.class_name_of(m), UiKit.GOLD_DIM, Vector2(4, 149), LEFT_W - 8, HORIZONTAL_ALIGNMENT_CENTER))
 	var lv := int(m.get("level", 1))
 	var need := Stats.xp_to_next(lv)
 	add(K.lbl(I18n.t("menu_xp"), UiKit.XP, Vector2(10, 166)))
@@ -69,6 +74,7 @@ func build() -> void:
 	add(K.lbl(str(pts), UiKit.XP if pts > 0 else UiKit.TEXT_DISABLED, Vector2(dx + dw - 48, 3), 40, HORIZONTAL_ALIGNMENT_RIGHT))
 	add(K.rect(Rect2(dx + 6, 20, dw - 12, 1), K.SUB_BORDER))
 	var pv := preview(m)
+	var cap := Progression.stat_cap(m)
 	for i in ROWS.size():
 		var k: String = ROWS[i]
 		var y := 22 + i * 15
@@ -85,15 +91,23 @@ func build() -> void:
 		if k in ["hp", "mp", "sp"]:
 			cur_txt = "%d/%s" % [int(m.get(k, 0)), K.fmt_stat(k, s[k])]
 		add(K.lbl(cur_txt, UiKit.TEXT, Vector2(dx + 150, y - 1), 72, HORIZONTAL_ALIGNMENT_RIGHT))
+		if not temp.is_empty() and (str(temp.get("up", "")) == k or str(temp.get("down", "")) == k):
+			var up_t := str(temp.get("up", "")) == k
+			add(K.lbl("▲" if up_t else "▼", UiKit.GOOD if up_t else UiKit.BAD, Vector2(dx + 140, y - 1), 10))
 		var p := int(pending.get(k, 0))
+		var used := Progression.alloc_of(m, k) + p
 		if p > 0:
-			add(K.lbl("→ " + K.fmt_stat(k, pv[k]), UiKit.GOOD, Vector2(dx + 226, y - 1), dw - 232))
+			add(K.lbl("→ " + K.fmt_stat(k, pv[k]), UiKit.GOOD, Vector2(dx + 226, y - 1), dw - 260))
 		elif mode == "alloc" and i == row:
-			add(K.lbl("+%s" % K.fmt_stat(k, Stats.PER_POINT[k]), UiKit.TEXT_DISABLED, Vector2(dx + 226, y - 1), dw - 232))
+			add(K.lbl("+%s" % K.fmt_stat(k, Stats.PER_POINT[k] * Progression.temperament_mult(id, k)), UiKit.TEXT_DISABLED, Vector2(dx + 226, y - 1), dw - 260))
+		if mode == "alloc":
+			add(K.lbl("%d/%d" % [used, cap], UiKit.BAD if used >= cap else UiKit.TEXT_DISABLED, Vector2(dx + dw - 36, y - 1), 32, HORIZONTAL_ALIGNMENT_RIGHT))
 	var foot := H - 36
 	add(K.rect(Rect2(dx + 6, foot - 2, dw - 12, 1), K.SUB_BORDER))
 	if mode == "alloc":
-		add(K.lbl("%s +%d" % [I18n.t("hint_apply"), pending_total()], UiKit.GOOD if pending_total() > 0 else UiKit.TEXT_DISABLED, Vector2(dx + 8, foot + 2), dw - 16))
+		var lk2 := "stat_%s_long" % str(ROWS[row])
+		add(K.lbl(I18n.t(lk2) if I18n.has(lk2) else "", UiKit.TEXT_DIM, Vector2(dx + 8, foot + 1), dw - 16))
+		add(K.lbl("%s +%d  ·  %s" % [I18n.t("hint_apply"), pending_total(), I18n.t("prog_cap_info", {"n": cap})], UiKit.GOOD if pending_total() > 0 else UiKit.TEXT_DISABLED, Vector2(dx + 8, foot + 17), dw - 16))
 	elif focused:
 		var lk := "stat_%s_long" % str(ROWS[row])
 		add(K.para(I18n.t(lk) if I18n.has(lk) else "", Vector2(dx + 8, foot + 2), dw - 16, UiKit.TEXT_DIM, 2))
@@ -129,6 +143,7 @@ func handle(ev: InputEvent) -> bool:
 				Sfx.play("confirm")
 				mode = "alloc"
 				pending = {}
+				Tutorial.trigger("prog_attributes")
 		else:
 			return false
 		refresh()
@@ -142,9 +157,12 @@ func handle(ev: InputEvent) -> bool:
 		row = posmod(row + 1, ROWS.size())
 		Sfx.play("cursor")
 	elif K.pressed(ev, "move_right", true):
-		if avail > 0:
+		if avail > 0 and Progression.can_alloc(m, k, int(pending.get(k, 0)) + 1):
 			pending[k] = int(pending.get(k, 0)) + 1
 			Sfx.play("cursor")
+		elif avail > 0:
+			Sfx.play("error")
+			toast(I18n.t("prog_cap_reached", {"n": Progression.stat_cap(m)}), false)
 		else:
 			Sfx.play("error")
 	elif K.pressed(ev, "move_left", true):

@@ -315,6 +315,13 @@ func _run() -> void:
 	await wait(0.05)
 	await _intro()
 	started = true
+	var start_fx := Combat.battle_start(allies, enemies)
+	if not start_fx.is_empty():
+		_effect_fx(start_fx.filter(func(r): return str(r["kind"]) != "fulgor"))
+		for r in start_fx:
+			if str(r["kind"]) == "fulgor":
+				popup(r["unit"], "+%d %s" % [int(r["n"]), I18n.t("b2_cmd_fulgor")], UiKit.GOLD, false, 0.1)
+		await wait(0.5)
 	hud.refresh_all()
 	while true:
 		var end := outcome()
@@ -1057,11 +1064,31 @@ func _do_skill(actor: Dictionary, act: Dictionary) -> void:
 func _hit(actor: Dictionary, info: Dictionary, t: Dictionary, fx_kind: String = "") -> Dictionary:
 	if not t["alive"] and info.get("type") != "heal":
 		return {}
-	var r := Combat.resolve_hit(actor, info, t)
+	var r := Combat.resolve_hit(actor, info, t, allies if t["side"] == "ally" else enemies)
 	if r.get("kind") == "none":
 		return r
 	var tv := view(t)
 	var av := view(actor)
+	if r["kind"] == "heal" and r.get("def_up", false):
+		popup(t, "%s ▲" % BattleText.stat_short("def"), UiKit.stat_color("def").lightened(0.2), false, 0.2)
+	if r.get("dodged", false):
+		popup(t, I18n.t("prog_dodge"), Color("#b8f0ff"), true)
+		tv.hurt(-1.0 if t["side"] == "ally" else 1.0, 0.3)
+		Sfx.play("cursor", 1.5)
+		hud.refresh_all()
+		return r
+	if r.get("cover") is Dictionary:
+		var cu: Dictionary = r["cover"]["unit"]
+		var cv := view(cu)
+		if cv:
+			cv.hurt(-cv.facing, 0.8)
+			BattleFx.bubble(fx_root, cv.feet() + Vector2(cv.cx(), 0), BattleFx.colors("shield")[0], maxf(20.0, cv.height() * 0.45), 0.5)
+		popup(cu, str(int(r["cover"]["amount"])), Color("#ffb0b0"), false, 0.05, I18n.t("prog_cover"), Color("#8ae8ff"))
+	if r.get("rally") is Array:
+		for ru in r["rally"]:
+			popup(ru, "%s ▲" % BattleText.stat_short("atk"), UiKit.stat_color("atk").lightened(0.2), false, 0.3)
+	if int(r.get("drain", 0)) > 0:
+		popup(actor, "+%d" % int(r["drain"]), UiKit.GOOD, false, 0.15)
 	if r["kind"] == "heal":
 		var amt := int(r["amount"])
 		BattleFx.burst(fx_root, tv.center(), "heal", 14)
@@ -1110,6 +1137,9 @@ func _hit(actor: Dictionary, info: Dictionary, t: Dictionary, fx_kind: String = 
 	elif r.get("first", false) and tag == "":
 		tag = I18n.t("b2_speed_bonus")
 		tag_col = Color("#b8f0ff")
+	if tag == "" and str(r.get("passive", "")) != "":
+		tag = I18n.t("prog_ptag_" + str(r["passive"]))
+		tag_col = Color("#ffd86a")
 	popup(t, str(int(r["amount"])), col, crit or r.get("weak", false), 0.0, tag, tag_col)
 	Sfx.play("crit" if crit else "hit")
 	var ratio := clampf(float(r["amount"]) / maxf(1.0, float(t["stats"]["hp"])), 0.0, 1.0)
@@ -1856,6 +1886,15 @@ func _phase_banner(u: Dictionary, ph: Dictionary) -> void:
 	if ph.has("heal"):
 		popup(u, "+", UiKit.GOOD, false, 0.1)
 		BattleFx.burst(fx_root, v.center(), "heal", 16)
+	if ph.get("weak") is Array and not (ph["weak"] as Array).is_empty():
+		var wel := str(ph["weak"][0])
+		var wcol: Color = BattleFx.colors(wel)[0] if wel in Combat.ELEMENTS else Color("#ffd86a")
+		BattleFx.ring(fx_root, v.center(), wcol, 8, 70, 0.8, 0.5, 3)
+		BattleFx.burst(fx_root, v.center(), wel if wel in Combat.ELEMENTS else "buff", 24)
+		v.flash(wcol, 0.6, 0.8)
+		var wtxt := I18n.t("prog_weak_shift_known", {"el": I18n.t("element_" + wel)}) if u["revealed"].has(wel) else I18n.t("prog_weak_shift")
+		hud.banner(wtxt, wcol.lightened(0.3), 1.6, u)
+		await wait(0.6)
 	var tw2 := create_tween()
 	tw2.tween_property(darken, "color:a", 0.0, 0.3)
 	hud.refresh_all()
@@ -1898,6 +1937,8 @@ func _victory() -> void:
 	var res := Combat.apply_victory(allies + benched, enemies, bonus, is_boss)
 	victory_data = res
 	await tut("victory")
+	if int(res.get("rewards", {}).get("ap", 0)) > 0:
+		await tut("prog_ap")
 	await hud.show_victory(res, bonus)
 	var leveled := false
 	for row in res.get("rows", []):

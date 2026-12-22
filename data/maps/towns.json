@@ -1,0 +1,828 @@
+{
+ "mercearia_ivone": {
+  "id": "mercearia_ivone",
+  "name": {
+   "pt": "Mercearia da Ivone",
+   "en": "Ivone's Grocery",
+   "it": "Drogheria di Ivone",
+   "es": "Tienda de Ivone",
+   "ja": "イヴォーネの雑貨屋"
+  },
+  "type": "town",
+  "music": "town",
+  "bg": "#2a1e14",
+  "tileset": "interior",
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwBBeexBBhoBBfwwwYootBoofwww",
+   "wwwwoooooooooooowwwoooooooowww",
+   "wwwwoqqqoooooooowwwoooooooowww",
+   "wwwwoooooooooooowwwooxooooowww",
+   "wwwwooooooooooooooooooooooowww",
+   "wwwwooooooooottowwwoooooooowww",
+   "wwwwooooo===oooowwwwwwwwwwwwww",
+   "wwwwfoooo===ooofwwwwwwwwwwwwww",
+   "wwwwwwwwwwDwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 10,
+   "y": 10
+  },
+  "encounters": null,
+  "chests": [],
+  "signs": [
+   {
+    "x": 5,
+    "y": 5,
+    "script": "tw_honesty",
+    "cond": {
+     "period": "dia"
+    }
+   },
+   {
+    "x": 4,
+    "y": 3,
+    "script": [
+     {
+      "narrate": "tw_o_ledger"
+     }
+    ]
+   },
+   {
+    "x": 11,
+    "y": 3,
+    "script": [
+     {
+      "narrate": "tw_o_soup"
+     }
+    ]
+   },
+   {
+    "x": 8,
+    "y": 3,
+    "script": [
+     {
+      "narrate": "tw_o_crates_ivone"
+     }
+    ]
+   },
+   {
+    "x": 19,
+    "y": 3,
+    "script": [
+     {
+      "narrate": "tw_o_tito_bed"
+     }
+    ]
+   },
+   {
+    "x": 22,
+    "y": 3,
+    "script": "tw_notebook"
+   },
+   {
+    "x": 23,
+    "y": 3,
+    "script": [
+     {
+      "narrate": "tw_o_tito_drawings"
+     }
+    ]
+   },
+   {
+    "x": 21,
+    "y": 6,
+    "script": [
+     {
+      "narrate": "tw_o_tito_sword"
+     }
+    ]
+   }
+  ],
+  "warps": [
+   {
+    "x": 10,
+    "y": 11,
+    "to": "vila_aurora",
+    "tx": 5,
+    "ty": 13,
+    "dir": "down"
+   }
+  ],
+  "npcs": [
+   {
+    "id": "ivone_loja",
+    "char": "ivone",
+    "x": 6,
+    "y": 4,
+    "dir": "down",
+    "script": "npc_ivone",
+    "shop": "mercearia_ivone",
+    "schedule": {
+     "entardecer": true,
+     "noite": true
+    },
+    "lines_by_flag": [
+     {
+      "cond": {
+       "stage": "s4"
+      },
+      "script": "tw_l_ivone_s4"
+     },
+     {
+      "cond": {
+       "stage": "s3"
+      },
+      "script": "tw_l_ivone_s3"
+     },
+     {
+      "cond": {
+       "stage": "s2"
+      },
+      "script": "tw_l_ivone_s2"
+     },
+     {
+      "cond": {
+       "stage": "s1"
+      },
+      "script": "tw_l_ivone_s1"
+     }
+    ],
+    "lines_by_period": {
+     "noite": "tw_pl_ivone_noite"
+    }
+   },
+   {
+    "id": "tito_quarto",
+    "char": "tito",
+    "x": 24,
+    "y": 5,
+    "dir": "left",
+    "script": "npc_tito",
+    "schedule": {
+     "entardecer": {
+      "x": 9,
+      "y": 6,
+      "dir": "up"
+     },
+     "noite": {
+      "x": 20,
+      "y": 4,
+      "dir": "down"
+     }
+    },
+    "lines_by_flag": [
+     {
+      "cond": {
+       "stage": "s4"
+      },
+      "script": "tw_l_tito_s4"
+     },
+     {
+      "cond": {
+       "stage": "s3"
+      },
+      "script": "tw_l_tito_s3"
+     },
+     {
+      "cond": {
+       "stage": "s2"
+      },
+      "script": "tw_l_tito_s2"
+     },
+     {
+      "cond": {
+       "stage": "s1"
+      },
+      "script": "tw_l_tito_s1"
+     }
+    ],
+    "lines_by_period": {
+     "entardecer": "tw_pl_tito_entardecer",
+     "noite": "tw_pl_tito_noite"
+    }
+   }
+  ]
+ },
+ "casa_vazia": {
+  "id": "casa_vazia",
+  "name": {
+   "pt": "Casa dos Sereno",
+   "en": "The Sereno House",
+   "it": "Casa dei Sereno",
+   "es": "Casa de los Sereno",
+   "ja": "セレーノ家"
+  },
+  "type": "town",
+  "music": "town",
+  "bg": "#221a16",
+  "tileset": "interior",
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwBoYoohoooBooxeootowwwwwww",
+   "wwwwwoooooooooooooooooowwwwwww",
+   "wwwwwoooooooooooooorooowwwwwww",
+   "wwwwwoooorooooooooooooowwwwwww",
+   "wwwwwoooooooxoooooooooowwwwwww",
+   "wwwwwoooooooooorooooooowwwwwww",
+   "wwwwwoorooooooooooooooowwwwwww",
+   "wwwwwoooooooooooooooooowwwwwww",
+   "wwwwwwwwwwwwwDwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 13,
+   "y": 10
+  },
+  "encounters": null,
+  "chests": [],
+  "signs": [
+   {
+    "x": 7,
+    "y": 3,
+    "script": "tw_sleep",
+    "cond": {
+     "flag": "ash_m1"
+    }
+   },
+   {
+    "x": 7,
+    "y": 3,
+    "script": [
+     {
+      "narrate": "tw_o_vazia_bed"
+     }
+    ]
+   },
+   {
+    "x": 10,
+    "y": 3,
+    "script": "tw_vazia_hearth"
+   },
+   {
+    "x": 14,
+    "y": 3,
+    "script": [
+     {
+      "narrate": "tw_o_vazia_diary"
+     }
+    ]
+   },
+   {
+    "x": 21,
+    "y": 3,
+    "script": [
+     {
+      "narrate": "tw_o_home_drawing"
+     }
+    ],
+    "cond": {
+     "flag": "ash_m1"
+    }
+   },
+   {
+    "x": 21,
+    "y": 3,
+    "script": [
+     {
+      "narrate": "tw_o_vazia_drawing"
+     }
+    ]
+   },
+   {
+    "x": 20,
+    "y": 3,
+    "script": "tw_storage",
+    "cond": {
+     "flag": "ash_m2"
+    }
+   }
+  ],
+  "warps": [
+   {
+    "x": 13,
+    "y": 11,
+    "to": "vila_aurora",
+    "tx": 33,
+    "ty": 13,
+    "dir": "down"
+   }
+  ],
+  "npcs": [],
+  "patches": [
+   {
+    "cond": {
+     "flag": "ash_m1"
+    },
+    "x": 5,
+    "y": 5,
+    "rows": [
+     "              o   ",
+     "    o =====       ",
+     "      =====       ",
+     "      =====       ",
+     "  o               ",
+     "f                f"
+    ]
+   },
+   {
+    "cond": {
+     "flag": "ash_m2"
+    },
+    "x": 20,
+    "y": 3,
+    "rows": [
+     "e"
+    ]
+   }
+  ]
+ },
+ "academia_lumen": {
+  "id": "academia_lumen",
+  "name": {
+   "pt": "Academia de Lumen",
+   "en": "Lumen Academy",
+   "it": "Accademia di Lumen",
+   "es": "Academia de Lumen",
+   "ja": "ルーメン学院"
+  },
+  "type": "town",
+  "music": "town",
+  "bg": "#1a1c2c",
+  "tileset": "interior",
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwBBBBBBBBBBpCpBBBBBBBBBBBwww",
+   "wwwoooooooooooooooooooooooowww",
+   "wwwoooooooooooooooooooooooowww",
+   "wwwoottoottoooooooottoottoowww",
+   "wwwooooooooooqqqooooooooooowww",
+   "wwwoooooooooooooooooooooooowww",
+   "wwwBBotooooooooooooooooooBBwww",
+   "wwwoooooooooooooooooooooooowww",
+   "wwwfoooooooooooooooooooooofwww",
+   "wwwwwwwwwwwwwwDwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 14,
+   "y": 11
+  },
+  "encounters": null,
+  "chests": [],
+  "signs": [
+   {
+    "x": 4,
+    "y": 3,
+    "script": [
+     {
+      "narrate": "tw_book1"
+     }
+    ]
+   },
+   {
+    "x": 8,
+    "y": 3,
+    "script": [
+     {
+      "narrate": "tw_book2"
+     }
+    ]
+   },
+   {
+    "x": 11,
+    "y": 3,
+    "script": [
+     {
+      "narrate": "tw_book3"
+     }
+    ]
+   },
+   {
+    "x": 18,
+    "y": 3,
+    "script": [
+     {
+      "narrate": "tw_book4"
+     }
+    ]
+   },
+   {
+    "x": 21,
+    "y": 3,
+    "script": [
+     {
+      "narrate": "tw_book5"
+     }
+    ]
+   },
+   {
+    "x": 25,
+    "y": 3,
+    "script": [
+     {
+      "narrate": "tw_book6"
+     }
+    ]
+   },
+   {
+    "x": 14,
+    "y": 3,
+    "script": [
+     {
+      "narrate": "tw_book_crystal"
+     }
+    ]
+   },
+   {
+    "x": 6,
+    "y": 9,
+    "script": "tw_bestiary_desk"
+   }
+  ],
+  "warps": [
+   {
+    "x": 14,
+    "y": 12,
+    "to": "porto_lumen",
+    "tx": 22,
+    "ty": 7,
+    "dir": "down"
+   }
+  ],
+  "npcs": [
+   {
+    "id": "anselmo",
+    "char": "anselmo",
+    "x": 14,
+    "y": 6,
+    "dir": "down",
+    "script": "npc_anselmo",
+    "schedule": {
+     "dia": true,
+     "entardecer": true,
+     "noite": {
+      "x": 5,
+      "y": 5,
+      "dir": "down"
+     }
+    },
+    "lines_by_period": {
+     "noite": "tw_pl_anselmo_noite"
+    }
+   },
+   {
+    "id": "estudante_academia",
+    "char": "estudante",
+    "x": 21,
+    "y": 8,
+    "dir": "up",
+    "script": "npc_estudante",
+    "schedule": {
+     "dia": true,
+     "entardecer": true
+    },
+    "lines_by_flag": [
+     {
+      "cond": {
+       "stage": "s4"
+      },
+      "script": "tw_l_estudante_s4"
+     },
+     {
+      "cond": {
+       "stage": "s3"
+      },
+      "script": "tw_l_estudante_s3"
+     },
+     {
+      "cond": {
+       "stage": "s2"
+      },
+      "script": "tw_l_estudante_s2"
+     },
+     {
+      "cond": {
+       "stage": "s1"
+      },
+      "script": "tw_l_estudante_s1"
+     }
+    ]
+   }
+  ]
+ },
+ "forja_durval": {
+  "id": "forja_durval",
+  "name": {
+   "pt": "Forja do Durval",
+   "en": "Durval's Forge",
+   "it": "Fucina di Durval",
+   "es": "Forja de Durval",
+   "ja": "ドゥルヴァルの鍛冶場"
+  },
+  "type": "town",
+  "music": "town",
+  "bg": "#2e1a12",
+  "tileset": "interior",
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwohhooooooBBBoooeeowwwwwww",
+   "wwwwwoooooooooooooooooxwwwwwww",
+   "wwwwwooooAooooooooooooowwwwwww",
+   "wwwwwoooooooooooooooooowwwwwww",
+   "wwwwwooooooooooooottooowwwwwww",
+   "wwwwwoooooooooooooooooowwwwwww",
+   "wwwwwoooooooooooooooooowwwwwww",
+   "wwwwweooooooooooooooooxwwwwwww",
+   "wwwwwwwwwwwwwDwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 13,
+   "y": 10
+  },
+  "encounters": null,
+  "chests": [],
+  "signs": [
+   {
+    "x": 6,
+    "y": 3,
+    "script": [
+     {
+      "narrate": "tw_o_forge_fire"
+     }
+    ]
+   },
+   {
+    "x": 7,
+    "y": 3,
+    "script": [
+     {
+      "narrate": "tw_o_forge_fire"
+     }
+    ]
+   },
+   {
+    "x": 9,
+    "y": 5,
+    "script": "tw_anvil"
+   },
+   {
+    "x": 14,
+    "y": 3,
+    "script": [
+     {
+      "narrate": "tw_o_durval_sword"
+     }
+    ]
+   },
+   {
+    "x": 15,
+    "y": 3,
+    "script": [
+     {
+      "narrate": "tw_o_durval_board"
+     }
+    ]
+   },
+   {
+    "x": 18,
+    "y": 7,
+    "script": [
+     {
+      "narrate": "tw_o_durval_letters"
+     }
+    ]
+   }
+  ],
+  "warps": [
+   {
+    "x": 13,
+    "y": 11,
+    "to": "porto_lumen",
+    "tx": 44,
+    "ty": 14,
+    "dir": "down"
+   }
+  ],
+  "npcs": [
+   {
+    "id": "durval_forja",
+    "char": "durval",
+    "x": 10,
+    "y": 5,
+    "dir": "left",
+    "script": "npc_durval_forja",
+    "shop": "ferraria_durval",
+    "schedule": {
+     "entardecer": true,
+     "noite": true
+    }
+   }
+  ],
+  "weather": "embers"
+ },
+ "casa_marisa": {
+  "id": "casa_marisa",
+  "name": {
+   "pt": "Casa de Marisa e Bento",
+   "en": "Marisa and Bento's House",
+   "it": "Casa di Marisa e Bento",
+   "es": "Casa de Marisa y Bento",
+   "ja": "マリーザとベントの家"
+  },
+  "type": "town",
+  "music": "town",
+  "bg": "#1c2430",
+  "tileset": "interior",
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwBoooooYooohooxoowwwwwwww",
+   "wwwwwwoooooooooooooooowwwwwwww",
+   "wwwwwwoooooooooooooooowwwwwwww",
+   "wwwwwwottooooooooooooowwwwwwww",
+   "wwwwwwooooooooooooooeowwwwwwww",
+   "wwwwwwoooooooooooooooowwwwwwww",
+   "wwwwwwfoooooooooooooofwwwwwwww",
+   "wwwwwwwwwwwwwDwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 13,
+   "y": 9
+  },
+  "encounters": null,
+  "chests": [],
+  "signs": [
+   {
+    "x": 9,
+    "y": 2,
+    "script": [
+     {
+      "narrate": "tw_o_marisa_portrait"
+     }
+    ]
+   },
+   {
+    "x": 15,
+    "y": 2,
+    "script": [
+     {
+      "narrate": "tw_o_marisa_clock_after"
+     }
+    ],
+    "cond": {
+     "flag": "farol_aceso"
+    }
+   },
+   {
+    "x": 15,
+    "y": 2,
+    "script": [
+     {
+      "narrate": "tw_o_marisa_clock"
+     }
+    ]
+   },
+   {
+    "x": 19,
+    "y": 3,
+    "script": [
+     {
+      "narrate": "tw_o_marisa_lens"
+     }
+    ]
+   },
+   {
+    "x": 7,
+    "y": 6,
+    "script": "tw_marisa_log"
+   },
+   {
+    "x": 8,
+    "y": 6,
+    "script": "tw_marisa_log"
+   },
+   {
+    "x": 12,
+    "y": 3,
+    "script": [
+     {
+      "narrate": "tw_o_marisa_drawing_after"
+     }
+    ],
+    "cond": {
+     "flag": "farol_aceso"
+    }
+   },
+   {
+    "x": 12,
+    "y": 3,
+    "script": [
+     {
+      "narrate": "tw_o_marisa_drawing"
+     }
+    ]
+   },
+   {
+    "x": 20,
+    "y": 7,
+    "script": [
+     {
+      "narrate": "tw_o_marisa_net"
+     }
+    ]
+   }
+  ],
+  "warps": [
+   {
+    "x": 13,
+    "y": 10,
+    "to": "porto_lumen",
+    "tx": 7,
+    "ty": 22,
+    "dir": "down"
+   }
+  ],
+  "npcs": [
+   {
+    "id": "marisa_casa",
+    "char": "marisa",
+    "x": 11,
+    "y": 5,
+    "dir": "down",
+    "script": "npc_marisa",
+    "schedule": {
+     "noite": true
+    },
+    "lines_by_period": {
+     "noite": "tw_pl_marisa_noite"
+    }
+   },
+   {
+    "id": "bento_casa",
+    "char": "bento",
+    "x": 9,
+    "y": 7,
+    "dir": "left",
+    "script": "npc_bento",
+    "schedule": {
+     "entardecer": true
+    },
+    "cond": {
+     "quest": "sq_farol_bento",
+     "status": "done"
+    },
+    "lines_by_period": {
+     "entardecer": "tw_pl_bento_entardecer"
+    }
+   }
+  ]
+ }
+}

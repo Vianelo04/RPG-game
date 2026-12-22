@@ -60,8 +60,7 @@
   "id": "limo_orvalho",
   "boss": false,
   "weak": [
-   "fire",
-   "thunder"
+   "fire"
   ],
   "resist": [
    "ice"
@@ -125,7 +124,7 @@
   "id": "morcego_vaga",
   "boss": false,
   "weak": [
-   "wind"
+   "fire"
   ],
   "resist": [],
   "drops": [
@@ -361,7 +360,7 @@
   "id": "lobo_cinzento",
   "boss": false,
   "weak": [
-   "fire"
+   "holy"
   ],
   "resist": [],
   "drops": [
@@ -549,12 +548,11 @@
   "id": "espirito_folha",
   "boss": false,
   "weak": [
-   "holy",
-   "fire"
+   "holy"
   ],
   "resist": [
    "dark",
-   "wind"
+   "fire"
   ],
   "drops": [
    {
@@ -612,7 +610,7 @@
   "id": "javali_cinza",
   "boss": false,
   "weak": [
-   "ice"
+   "holy"
   ],
   "resist": [],
   "drops": [
@@ -792,8 +790,7 @@
   "id": "golem_seixo",
   "boss": false,
   "weak": [
-   "thunder",
-   "ice"
+   "thunder"
   ],
   "resist": [
    "fire"
@@ -853,12 +850,10 @@
   "id": "esqueleto_mineiro",
   "boss": false,
   "weak": [
-   "holy",
-   "fire"
+   "thunder"
   ],
   "resist": [
-   "dark",
-   "ice"
+   "dark"
   ],
   "drops": [
    {
@@ -982,7 +977,7 @@
   "id": "contrabandista",
   "boss": false,
   "weak": [
-   "holy"
+   "dark"
   ],
   "resist": [],
   "drops": [
@@ -1046,7 +1041,7 @@
   "id": "lobo_neve",
   "boss": false,
   "weak": [
-   "fire"
+   "wind"
   ],
   "resist": [
    "ice"
@@ -1107,8 +1102,8 @@
   "id": "espirito_geada",
   "boss": false,
   "weak": [
-   "fire",
-   "holy"
+   "wind",
+   "fire"
   ],
   "resist": [
    "ice",
@@ -1239,8 +1234,7 @@
   "id": "serpe_gelo",
   "boss": false,
   "weak": [
-   "fire",
-   "thunder"
+   "wind"
   ],
   "resist": [
    "ice"
@@ -1301,7 +1295,7 @@
   "id": "cacador_cinza",
   "boss": false,
   "weak": [
-   "holy"
+   "wind"
   ],
   "resist": [],
   "drops": [
@@ -1361,7 +1355,7 @@
   "id": "soldado_rubro",
   "boss": false,
   "weak": [
-   "thunder"
+   "dark"
   ],
   "resist": [],
   "drops": [
@@ -1424,7 +1418,7 @@
   "id": "besteiro_rubro",
   "boss": false,
   "weak": [
-   "wind"
+   "fire"
   ],
   "resist": [],
   "drops": [
@@ -1483,7 +1477,7 @@
   "id": "mago_rubro",
   "boss": false,
   "weak": [
-   "ice"
+   "dark"
   ],
   "resist": [
    "fire"
@@ -1607,10 +1601,10 @@
   "id": "sacerdote_rubro",
   "boss": false,
   "weak": [
-   "holy"
+   "dark"
   ],
   "resist": [
-   "dark"
+   "holy"
   ],
   "drops": [
    {
@@ -1673,8 +1667,7 @@
   "id": "sentinela_celeste",
   "boss": false,
   "weak": [
-   "thunder",
-   "dark"
+   "thunder"
   ],
   "resist": [
    "holy"
@@ -1801,7 +1794,7 @@
   "id": "draco_cinza",
   "boss": false,
   "weak": [
-   "ice"
+   "wind"
   ],
   "resist": [
    "fire"
@@ -1866,7 +1859,7 @@
   "id": "cavaleiro_ossos",
   "boss": false,
   "weak": [
-   "holy"
+   "thunder"
   ],
   "resist": [
    "dark"
@@ -2055,7 +2048,7 @@
   "id": "cavaleiro_veu",
   "boss": false,
   "weak": [
-   "holy"
+   "thunder"
   ],
   "resist": [
    "dark"
@@ -2120,7 +2113,7 @@
   "id": "devorador_cinzas",
   "boss": false,
   "weak": [
-   "holy"
+   "wind"
   ],
   "resist": [
    "dark",
@@ -2251,7 +2244,7 @@
   "id": "serpe_cinzas",
   "boss": false,
   "weak": [
-   "holy"
+   "thunder"
   ],
   "resist": [
    "fire",
@@ -2317,7 +2310,7 @@
   "id": "lobo_alfa",
   "boss": true,
   "weak": [
-   "fire"
+   "holy"
   ],
   "resist": [
    "dark"
@@ -2397,10 +2390,17 @@
       "pct": 20,
       "turns": 99
      }
+    ],
+    "weak": [
+     "fire"
+    ],
+    "resist": [
+     "dark"
     ]
    }
   ],
-  "actions_per_round": 2
+  "actions_per_round": 2,
+  "hardHp": 2.4
  },
  "golem_cristal": {
   "id": "golem_cristal",
@@ -2486,16 +2486,23 @@
       "pct": 20,
       "turns": 99
      }
+    ],
+    "weak": [
+     "dark"
+    ],
+    "resist": [
+     "thunder"
     ]
    }
   ],
-  "actions_per_round": 2
+  "actions_per_round": 2,
+  "hardHp": 1.8
  },
  "capitao_varrick": {
   "id": "capitao_varrick",
   "boss": true,
   "weak": [
-   "thunder"
+   "dark"
   ],
   "resist": [
    "fire"
@@ -2590,6 +2597,12 @@
       "pct": 25,
       "turns": 99
      }
+    ],
+    "weak": [
+     "fire"
+    ],
+    "resist": [
+     "dark"
     ]
    },
    {
@@ -2607,10 +2620,17 @@
       "pct": 30,
       "turns": 99
      }
+    ],
+    "weak": [
+     "thunder"
+    ],
+    "resist": [
+     "fire"
     ]
    }
   ],
-  "actions_per_round": 2
+  "actions_per_round": 2,
+  "hardHp": 2.3
  },
  "lyra_corrompida": {
   "id": "lyra_corrompida",
@@ -2705,6 +2725,12 @@
       "pct": 20,
       "turns": 99
      }
+    ],
+    "weak": [
+     "wind"
+    ],
+    "resist": [
+     "holy"
     ]
    },
    {
@@ -2722,10 +2748,17 @@
       "pct": -20,
       "turns": 99
      }
+    ],
+    "weak": [
+     "holy"
+    ],
+    "resist": [
+     "dark"
     ]
    }
   ],
-  "actions_per_round": 2
+  "actions_per_round": 2,
+  "hardHp": 1.5
  },
  "caelum": {
   "id": "caelum",
@@ -2821,10 +2854,17 @@
       "pct": 25,
       "turns": 99
      }
+    ],
+    "weak": [
+     "thunder"
+    ],
+    "resist": [
+     "holy"
     ]
    }
   ],
-  "actions_per_round": 2
+  "actions_per_round": 2,
+  "hardHp": 2.5
  },
  "caelum_arauto": {
   "id": "caelum_arauto",
@@ -2928,6 +2968,12 @@
       "pct": 20,
       "turns": 99
      }
+    ],
+    "weak": [
+     "wind"
+    ],
+    "resist": [
+     "holy"
     ]
    },
    {
@@ -2954,7 +3000,13 @@
       "turns": 99
      }
     ],
-    "actions": 3
+    "actions": 3,
+    "weak": [
+     "thunder"
+    ],
+    "resist": [
+     "wind"
+    ]
    },
    {
     "hpBelow": 0.1,
@@ -2971,10 +3023,17 @@
       "pct": -25,
       "turns": 99
      }
+    ],
+    "weak": [
+     "holy"
+    ],
+    "resist": [
+     "dark"
     ]
    }
   ],
-  "actions_per_round": 2
+  "actions_per_round": 2,
+  "hardHp": 3.3
  },
  "rainha_cogumelo": {
   "id": "rainha_cogumelo",
@@ -3054,7 +3113,13 @@
     "addSkills": [
      "e_veu_cinzas"
     ],
-    "heal": 15
+    "heal": 15,
+    "weak": [
+     "holy"
+    ],
+    "resist": [
+     "fire"
+    ]
    }
   ],
   "actions_per_round": 2
@@ -3063,8 +3128,7 @@
   "id": "chefe_contrabando",
   "boss": true,
   "weak": [
-   "holy",
-   "thunder"
+   "dark"
   ],
   "resist": [],
   "drops": [
@@ -3145,6 +3209,12 @@
       "pct": 15,
       "turns": 99
      }
+    ],
+    "weak": [
+     "thunder"
+    ],
+    "resist": [
+     "dark"
     ]
    }
   ],
@@ -3234,6 +3304,12 @@
       "pct": 25,
       "turns": 99
      }
+    ],
+    "weak": [
+     "wind"
+    ],
+    "resist": [
+     "fire"
     ]
    }
   ],
@@ -3323,6 +3399,12 @@
       "pct": 25,
       "turns": 99
      }
+    ],
+    "weak": [
+     "dark"
+    ],
+    "resist": [
+     "holy"
     ]
    }
   ],
@@ -3415,6 +3497,14 @@
       "pct": 20,
       "turns": 99
      }
+    ],
+    "weak": [
+     "holy"
+    ],
+    "resist": [
+     "fire",
+     "ice",
+     "dark"
     ]
    },
    {
@@ -3435,6 +3525,13 @@
       "pct": 30,
       "turns": 99
      }
+    ],
+    "weak": [
+     "wind"
+    ],
+    "resist": [
+     "holy",
+     "thunder"
     ]
    }
   ],

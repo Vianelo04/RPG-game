@@ -3395,7 +3395,7 @@
   "cost": {
    "mp": 16
   },
-  "power": 1.5,
+  "power": 1.05,
   "target": "allEnemies",
   "hits": 1,
   "effects": [],
@@ -3477,14 +3477,14 @@
   "cost": {
    "mp": 14
   },
-  "power": 1.2,
+  "power": 0.8,
   "target": "self",
   "hits": 1,
   "effects": [
    {
     "kind": "regen",
     "stat": "hp",
-    "pct": 5,
+    "pct": 3,
     "turns": 3
    }
   ],
@@ -3636,7 +3636,7 @@
   "cost": {
    "mp": 18
   },
-  "power": 1.6,
+  "power": 1.15,
   "target": "allEnemies",
   "hits": 1,
   "effects": [],
@@ -3666,7 +3666,7 @@
   "cost": {
    "mp": 30
   },
-  "power": 2.2,
+  "power": 1.7,
   "target": "allEnemies",
   "hits": 1,
   "effects": [

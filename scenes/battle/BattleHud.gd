@@ -1206,12 +1206,16 @@ func show_victory(res: Dictionary, bonus: Dictionary) -> void:
 	line.add_child(xh)
 	v.add_child(line)
 	var bparts := []
-	if float(bonus["gold"]) > 0.0:
-		bparts.append(BattleText.tx("bonus_gold", {"p": int(round(float(bonus["gold"]) * 100.0))}))
-	if float(bonus["xp"]) > 0.0:
-		bparts.append(BattleText.tx("bonus_xp", {"p": int(round(float(bonus["xp"]) * 100.0))}))
+	var gb := float(rw.get("gold_bonus", bonus["gold"]))
+	var xb := float(rw.get("xp_bonus", bonus["xp"]))
+	if gb > 0.0:
+		bparts.append(BattleText.tx("bonus_gold", {"p": int(round(gb * 100.0))}))
+	if xb > 0.0:
+		bparts.append(BattleText.tx("bonus_xp", {"p": int(round(xb * 100.0))}))
+	if float(rw.get("ap_bonus", 0.0)) > 0.0:
+		bparts.append(I18n.t("prog_bonus_ap_pct", {"p": int(round(float(rw["ap_bonus"]) * 100.0))}))
 	if int(rw.get("skill_pts", 0)) > 0:
-		bparts.append(BattleText.tx("bonus_skill", {"n": int(rw["skill_pts"])}))
+		bparts.append(I18n.t("prog_bonus_ap", {"n": int(rw["skill_pts"]) * Progression.STAT_BONUS_AP}))
 	if int(rw.get("stat_pts", 0)) > 0:
 		bparts.append(BattleText.tx("bonus_stat", {"n": int(rw["stat_pts"])}))
 	if not bparts.is_empty():
@@ -1530,9 +1534,12 @@ class VictoryRow extends Control:
 		lv_l = UiKit.label("", UiKit.FONT_SIZE, UiKit.GOLD)
 		lv_l.position = Vector2(160, 0)
 		add_child(lv_l)
-		gain_l = UiKit.label("+%d %s" % [int(row["gain"]), BattleText.tx("exp")], UiKit.FONT_SIZE, UiKit.XP)
-		gain_l.position = Vector2(300, 0)
-		gain_l.size = Vector2(128, 16)
+		var gtx := "+%d %s" % [int(row["gain"]), BattleText.tx("exp")]
+		if int(row.get("ap", 0)) > 0:
+			gtx += "  +%d %s" % [int(row["ap"]), I18n.t("prog_ap")]
+		gain_l = UiKit.label(gtx, UiKit.FONT_SIZE, UiKit.XP)
+		gain_l.position = Vector2(236, 0)
+		gain_l.size = Vector2(192, 16)
 		gain_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		add_child(gain_l)
 		bar = UiKit.bar("xp", 0, 1, 388, 5)
@@ -1552,7 +1559,7 @@ class VictoryRow extends Control:
 				sk += int(e.get("gained_skill_points", 0))
 				for s in e.get("new_skills", []):
 					news.append(Db.skill_name(str(s)))
-			var txt := BattleText.tx("points_gain", {"a": sp, "s": sk})
+			var txt := I18n.t("prog_points_gain", {"a": sp})
 			if not news.is_empty():
 				txt += "\n" + BattleText.tx("new_skill", {"name": ", ".join(news)})
 			extra = UiKit.label(txt, UiKit.FONT_SIZE, Color("#b8f0ff"))

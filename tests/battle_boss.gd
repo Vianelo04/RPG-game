@@ -38,6 +38,8 @@ func run(t: SceneTree) -> void:
 	Party.recruit("brann", 5)
 	Party.set_active(["aren", "brann"])
 	Party.member("aren")["skills"]["aren_lamina_rubra"] = 1
+	Progression.set_difficulty("easy")
+	Progression.auto_fill(Party.member("aren"))
 	var hero: Dictionary = Party.member("aren")
 	hero["xp"] = Stats.xp_to_next(5) - 30
 	for m in Party.active():

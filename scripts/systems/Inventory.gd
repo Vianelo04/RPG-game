@@ -2,7 +2,7 @@ class_name Inventory
 extends RefCounted
 
 const TIER_RANK := {"common": 1, "rare": 2, "superrare": 3, "legendary": 4, "divine": 5}
-const KIND_ORDER := {"consumable": 1, "weapon": 2, "armor": 3, "clothes": 4, "griffin": 5, "accessory": 6, "key": 7}
+const KIND_ORDER := {"consumable": 1, "weapon": 2, "armor": 3, "clothes": 4, "griffin": 5, "accessory": 6, "relic": 7, "key": 8}
 const FAST_TRAVEL_SCENE := "res://scenes/world/FastTravel.tscn"
 const CATEGORIES := ["cura", "batalha", "exploracao", "bonus", "equipamento", "chave"]
 const EQUIP_KINDS := ["weapon", "armor", "clothes", "griffin", "accessory"]
@@ -346,6 +346,14 @@ static func use_field(item_id: String, target_member_ids: Variant = []) -> Dicti
 	else:
 		ids = [target_member_ids]
 	ids = ids.filter(func(id): return not Party.member(str(id)).is_empty())
+	if eff.get("bonus") is Dictionary:
+		var br := Progression.use_bonus_item(item_id, ids)
+		if not br.get("ok", false):
+			return {"ok": false, "msg": say("no_effect")}
+		remove(item_id, 1)
+		mark_used(item_id)
+		Game.party_changed.emit()
+		return {"ok": true, "msg": str(br.get("msg", say("used", {"item": Db.item_name(item_id)}))), "action": "bonus"}
 	if ids.is_empty():
 		return {"ok": false, "msg": say("no_effect")}
 	var changed := false

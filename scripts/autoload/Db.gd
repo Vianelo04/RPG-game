@@ -39,6 +39,7 @@ func load_all() -> void:
 	tiers = _dict("tiers")
 	tutorials = _dict("tutorials")
 	combos = _dict("combos")
+	Towns.register_upgrades(items)
 	var ftp = read_json("res://data/fastTravelPoints.json")
 	fast_travel_points = ftp if ftp is Array else []
 	loaded = true

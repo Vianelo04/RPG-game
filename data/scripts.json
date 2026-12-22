@@ -5450,6 +5450,10 @@
        "heal": true
       },
       {
+       "towns": "sleep",
+       "heal": false
+      },
+      {
        "sfx": "heal"
       },
       {

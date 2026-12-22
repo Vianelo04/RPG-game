@@ -21,8 +21,11 @@ static func make_member(id: String, level: int = 1) -> Dictionary:
 		"sp": 0,
 		"equip": {"weapon": null, "armor": null, "clothes": null, "griffin": null, "accessory": null},
 		"skills": {},
-		"skillPoints": maxi(0, lv - 1),
+		"skillPoints": 0,
+		"ap": maxi(0, lv - 1) * Progression.JOIN_AP_PER_LEVEL,
 		"statPoints": maxi(0, (lv - 1) * 3),
+		"statBonus": 0,
+		"branches": {},
 	}
 	var cls: Dictionary = Db.classes.get(class_id, {})
 	var starter: Dictionary = cls.get("starter", {}) if cls.get("starter") is Dictionary else {}
@@ -59,6 +62,10 @@ static func new_game(hero_name: String = "Aren") -> Dictionary:
 		"repel": 0,
 		"fieldBuffs": [],
 		"fame": 0,
+		"difficulty": "normal",
+		"relics": {"main": "", "support": ["", ""]},
+		"bonusBuffs": {},
+		"discovered": {},
 	}
 	for id in st["inventory"].keys():
 		if not Db.items.has(id):

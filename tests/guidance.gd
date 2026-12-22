@@ -101,7 +101,7 @@ func check_data() -> void:
 	check(str(gm.get("map", "")) == "picos_gelidos" and Rect2i(int(gm["x"]), int(gm["y"]), int(gm["w"]), int(gm["h"])).has_point(Vector2i(36, 2)), "griffin step marker covers the nest")
 	var fm: Dictionary = Db.quests["sq_fera_branca"]["steps"][1].get("marker", {})
 	check(str(fm.get("map", "")) == "picos_gelidos", "white beast step marker on picos_gelidos")
-	check(Db.items.has("sardinha") and str(Db.item("sardinha").get("category", "")) == "exploration", "sardine item with exploration category")
+	check(Db.items.has("sardinha") and str(Db.item("sardinha").get("category", "")) in ["exploration", "exploracao"], "sardine item with exploration category")
 	var sold := false
 	for sid in Db.shops:
 		if (Db.shops[sid].get("items", []) as Array).has("sardinha"):

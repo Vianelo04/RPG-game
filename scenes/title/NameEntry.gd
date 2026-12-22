@@ -459,7 +459,7 @@ func _confirm() -> void:
 	Music.stop(0.6)
 	Game.new_game(n)
 	finished.emit(n)
-	Game.goto(Game.WORLD_SCENE, {"script": "intro"}, 0.6)
+	Game.goto(Game.WORLD_SCENE, {"script": "new_game_difficulty"}, 0.6)
 
 
 func autotest_type(s: String) -> void:

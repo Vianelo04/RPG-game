@@ -54,7 +54,10 @@
    "aldeao": "res://assets/walk/aldeao.png",
    "marinheiro": "res://assets/walk/marinheiro.png",
    "estudante": "res://assets/walk/estudante.png",
-   "eco": "res://assets/walk/eco.png"
+   "eco": "res://assets/walk/eco.png",
+   "nilo": "res://assets/walk/nilo.png",
+   "anselmo": "res://assets/walk/anselmo.png",
+   "lia": "res://assets/walk/lia.png"
   }
  },
  "battler": {
@@ -361,6 +364,30 @@
    },
    "eco": {
     "file": "res://assets/battlers/eco.png",
+    "frame": [
+     48,
+     48
+    ],
+    "facing": "left"
+   },
+   "nilo": {
+    "file": "res://assets/battlers/nilo.png",
+    "frame": [
+     48,
+     48
+    ],
+    "facing": "left"
+   },
+   "anselmo": {
+    "file": "res://assets/battlers/anselmo.png",
+    "frame": [
+     48,
+     48
+    ],
+    "facing": "left"
+   },
+   "lia": {
+    "file": "res://assets/battlers/lia.png",
     "frame": [
      48,
      48
@@ -794,7 +821,10 @@
    "aldeao": "res://assets/portraits/aldeao.png",
    "marinheiro": "res://assets/portraits/marinheiro.png",
    "estudante": "res://assets/portraits/estudante.png",
-   "eco": "res://assets/portraits/eco.png"
+   "eco": "res://assets/portraits/eco.png",
+   "nilo": "res://assets/portraits/nilo.png",
+   "anselmo": "res://assets/portraits/anselmo.png",
+   "lia": "res://assets/portraits/lia.png"
   },
   "hd_dir": "res://assets/portraits_hd"
  },
@@ -968,6 +998,22 @@
    "window": {
     "row": 38,
     "frames": 1
+   },
+   "bed": {
+    "row": 39,
+    "frames": 1
+   },
+   "anvil": {
+    "row": 40,
+    "frames": 1
+   },
+   "well": {
+    "row": 41,
+    "frames": 1
+   },
+   "hearth": {
+    "row": 42,
+    "frames": 1
    }
   },
   "legend": {
@@ -1000,7 +1046,15 @@
    "C": "crystal",
    "n": "snow",
    "u": "stairs",
-   "V": "void"
+   "V": "void",
+   "Y": "bed",
+   "A": "anvil",
+   "O": "well",
+   "h": "hearth",
+   "e": "barrel",
+   "x": "crate",
+   "q": "counter",
+   "Z": "statue"
   },
   "solid": [
    "tree",
@@ -1030,7 +1084,11 @@
    "waystone",
    "mushroom",
    "bush",
-   "window"
+   "window",
+   "bed",
+   "anvil",
+   "well",
+   "hearth"
   ],
   "objects": [
    "rock",
@@ -1052,7 +1110,11 @@
    "crate",
    "statue",
    "waystone",
-   "bush"
+   "bush",
+   "bed",
+   "anvil",
+   "well",
+   "hearth"
   ],
   "anim_fps": 4
  },

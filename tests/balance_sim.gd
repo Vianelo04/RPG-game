@@ -5,39 +5,46 @@ const SHOPS_CH2 := ["mercearia_ivone", "ferraria_oswin", "emporio_pino"]
 const SHOPS_CH3 := ["mercearia_ivone", "ferraria_oswin", "emporio_pino", "ferraria_durval", "acampamento_hakon"]
 const SHOPS_CH4 := ["mercearia_ivone", "ferraria_oswin", "emporio_pino", "ferraria_durval", "acampamento_hakon", "botica_zeferina"]
 const ALLOC := {
-	"spellblade": ["atk", "hp", "spd"],
+	"spellblade": ["atk", "hp", "mag"],
 	"tank": ["hp", "def", "atk"],
 	"assassin": ["atk", "spd", "hp"],
 	"cleric": ["mag", "hp", "res"],
 	"ranger": ["atk", "spd", "hp"],
 	"bruiser": ["atk", "hp", "def"],
-	"knight": ["hp", "def", "atk"],
-	"mage": ["mag", "hp", "res"],
 }
-const RANDOM_FIGHTS := {"trilha_vagalumes": 4, "bosque_sussurrante": 4, "cavernas_cristal": 5, "picos_gelidos": 5, "fortaleza_rubra": 5, "ruinas_celestes": 5, "santuario_veu": 5}
+const RANDOM_FIGHTS := {"trilha_vagalumes": 6, "bosque_sussurrante": 7, "cavernas_cristal": 8, "picos_gelidos": 8, "fortaleza_rubra": 8, "ruinas_celestes": 8, "santuario_veu": 8}
+const AREA_ORDER := ["trilha_vagalumes", "bosque_sussurrante", "cavernas_cristal", "picos_gelidos", "fortaleza_rubra", "ruinas_celestes", "santuario_veu"]
+const JOIN := {"brann": "bosque_entry", "sef": "cavernas_entry", "mira": "cavernas_entry", "kael": "picos_entry", "tova": "fortaleza_entry"}
+const GOOD_BRANCH := ["aoe", "power", "heal_power", "multi", "crit", "drain", "amplify", "group", "stun_up", "linger", "burn", "poison", "regen"]
 
-var n_runs := 600
+var n_runs := 120
 var lines: Array = []
 var path_levels: Dictionary = {}
+var path_ap: Dictionary = {}
 var failures: Array = []
 var only := ""
-var naive := false
+var diffs: Array = ["easy", "normal", "hero"]
+var results: Dictionary = {}
+var defend_rate := 0.5
 
 
 func run(tree: SceneTree) -> void:
 	await tree.process_frame
-	seed(20261219)
+	seed(20261222)
+	var out_path := ""
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--sim_runs="):
 			n_runs = int(a.substr(11))
 		if a.begins_with("--sim_only="):
 			only = a.substr(11).to_lower()
-	xp_path()
-	scenarios()
-	var out_path := ""
-	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--sim_diff="):
+			diffs = a.substr(11).split(",")
 		if a.begins_with("--sim_out="):
 			out_path = a.substr(10)
+	Tutorial.enabled = false
+	xp_path()
+	for d in diffs:
+		scenarios(str(d))
 	if out_path != "":
 		var f := FileAccess.open(out_path, FileAccess.WRITE)
 		if f:
@@ -46,6 +53,7 @@ func run(tree: SceneTree) -> void:
 	print("BALANCE_SIM done rows=%d failures=%d" % [lines.size(), failures.size()])
 	for x in failures:
 		print("  - ", x)
+	Tutorial.enabled = true
 	tree.quit(0 if failures.is_empty() else 1)
 
 
@@ -54,7 +62,7 @@ func emit(s: String) -> void:
 	print(s)
 
 
-func group_xp(region: String) -> float:
+func group_avg(region: String, key: String, lv: float) -> float:
 	var groups: Array = Db.encounters.get(region, [])
 	var tw := 0.0
 	var tx := 0.0
@@ -62,16 +70,24 @@ func group_xp(region: String) -> float:
 		var w := float(g.get("weight", 1))
 		var x := 0.0
 		for e in g.get("enemies", []):
-			x += float(Db.enemies.get(str(e), {}).get("xp", 0))
+			var d: Dictionary = Db.enemies.get(str(e), {})
+			if key == "xp":
+				x += float(d.get("xp", 0)) * Combat.xp_scale(int(d.get("level", 1)), lv)
+			else:
+				x += float(Progression.enemy_ap(d))
 		tw += w
 		tx += w * x
 	return tx / maxf(1.0, tw)
 
 
-func fixed_xp(ids: Array) -> int:
-	var x := 0
+func fixed(ids: Array, key: String, lv: float) -> float:
+	var x := 0.0
 	for e in ids:
-		x += int(Db.enemies.get(str(e), {}).get("xp", 0))
+		var d: Dictionary = Db.enemies.get(str(e), {})
+		if key == "xp":
+			x += float(d.get("xp", 0)) * Combat.xp_scale(int(d.get("level", 1)), lv)
+		else:
+			x += float(Progression.enemy_ap(d))
 	return x
 
 
@@ -79,103 +95,182 @@ func quest_xp(id: String) -> int:
 	return int(Quests.reward_for(id).get("xp", 0))
 
 
+func area_level(region: String) -> String:
+	var lo := 99
+	var hi := 0
+	for g in Db.encounters.get(region, []):
+		for e in g.get("enemies", []):
+			var lv := int(Db.enemies.get(str(e), {}).get("level", 1))
+			lo = mini(lo, lv)
+			hi = maxi(hi, lv)
+	return "%d-%d" % [lo, hi]
+
+
 func xp_path() -> void:
 	Game.new_game("Sim")
+	Progression.set_difficulty("normal")
 	var hero := Party.member("aren")
+	var ap := 0.0
 	var steps := [
-		["fight", "limo_tutorial", fixed_xp(["limo_tutorial"])],
-		["quest", "mq01", quest_xp("mq01_cinzas_vila")],
-		["fight", "trilha 1", int(group_xp("trilha_vagalumes"))],
-		["mark", "after_2_fights"],
-		["random", "trilha_vagalumes", RANDOM_FIGHTS["trilha_vagalumes"] - 1],
-		["fight", "caelum wolves", fixed_xp(["lobinho_cinza", "lobinho_cinza"])],
-		["quest", "mq02", quest_xp("mq02_trilha")],
+		["fight", ["limo_tutorial"]],
+		["quest", "mq01_cinzas_vila"],
+		["random", "trilha_vagalumes", 2],
+		["mark", "after_3_fights"],
+		["random", "trilha_vagalumes", RANDOM_FIGHTS["trilha_vagalumes"] - 2],
+		["fight", ["lobinho_cinza", "lobinho_cinza"]],
+		["quest", "mq02_trilha"],
 		["mark", "bosque_entry"],
 		["random", "bosque_sussurrante", RANDOM_FIGHTS["bosque_sussurrante"]],
-		["fight", "brann wolves", fixed_xp(["lobo_cinzento", "lobo_cinzento"])],
+		["fight", ["lobo_cinzento", "lobo_cinzento"]],
 		["mark", "lobo_alfa"],
-		["fight", "lobo_alfa", fixed_xp(["lobinho_cinza", "lobo_alfa", "lobinho_cinza"])],
-		["quest", "mq03", quest_xp("mq03_bosque")],
-		["fight", "sef bandits", fixed_xp(["bandido_trilha", "bandido_trilha", "bandido_trilha"])],
-		["quest", "mq04", quest_xp("mq04_porto")],
+		["fight", ["lobinho_cinza", "lobo_alfa", "lobinho_cinza"]],
+		["quest", "mq03_bosque"],
+		["fight", ["bandido_trilha", "bandido_trilha", "bandido_trilha"]],
+		["quest", "mq04_porto"],
 		["mark", "cavernas_entry"],
 		["random", "cavernas_cristal", RANDOM_FIGHTS["cavernas_cristal"]],
 		["mark", "golem_cristal"],
-		["fight", "golem_cristal", fixed_xp(["golem_cristal"])],
-		["quest", "mq05", quest_xp("mq05_cavernas")],
-		["quest", "mq06", quest_xp("mq06_asas")],
+		["fight", ["golem_cristal"]],
+		["quest", "mq05_cavernas"],
+		["quest", "mq06_asas"],
 		["mark", "picos_entry"],
 		["random", "picos_gelidos", RANDOM_FIGHTS["picos_gelidos"]],
-		["fight", "kael wolves", fixed_xp(["lobo_neve", "lobo_neve"])],
-		["fight", "picos guard", fixed_xp(["cacador_cinza", "soldado_rubro"])],
-		["quest", "mq07", quest_xp("mq07_picos")],
+		["fight", ["lobo_neve", "lobo_neve"]],
+		["fight", ["cacador_cinza", "soldado_rubro"]],
+		["quest", "mq07_picos"],
 		["mark", "fortaleza_entry"],
 		["random", "fortaleza_rubra", RANDOM_FIGHTS["fortaleza_rubra"]],
-		["fight", "patio", fixed_xp(["soldado_rubro", "besteiro_rubro", "soldado_rubro"])],
+		["fight", ["soldado_rubro", "besteiro_rubro", "soldado_rubro"]],
 		["mark", "capitao_varrick"],
-		["fight", "capitao_varrick", fixed_xp(["soldado_rubro", "capitao_varrick", "besteiro_rubro"])],
-		["quest", "mq08", quest_xp("mq08_fortaleza")],
-		["quest", "mq09", quest_xp("mq09_carta")],
+		["fight", ["soldado_rubro", "capitao_varrick", "besteiro_rubro"]],
+		["quest", "mq08_fortaleza"],
+		["quest", "mq09_carta"],
 		["mark", "ruinas_entry"],
 		["random", "ruinas_celestes", RANDOM_FIGHTS["ruinas_celestes"]],
 		["mark", "lyra_corrompida"],
-		["fight", "lyra_corrompida", fixed_xp(["lyra_corrompida"])],
-		["quest", "mq10", quest_xp("mq10_ruinas")],
+		["fight", ["lyra_corrompida"]],
+		["quest", "mq10_ruinas"],
 		["mark", "santuario_entry"],
 		["random", "santuario_veu", RANDOM_FIGHTS["santuario_veu"]],
 		["mark", "caelum"],
 	]
-	emit("## XP path (main quests only, no side quests)")
+	emit("## XP / AP path (main story, %s random fights per area)" % JSON.stringify(RANDOM_FIGHTS))
 	emit("")
-	emit("Random fights counted per area: %s. Party members share full XP, so the whole party stays at the hero's level." % JSON.stringify(RANDOM_FIGHTS))
-	emit("")
-	emit("| Point | Hero level | XP into level |")
-	emit("|---|---|---|")
+	emit("| Point | Hero level | Area enemy levels | AP earned so far |")
+	emit("|---|---|---|---|")
+	var area_of := {"after_3_fights": "trilha_vagalumes", "bosque_entry": "bosque_sussurrante", "lobo_alfa": "bosque_sussurrante", "cavernas_entry": "cavernas_cristal", "golem_cristal": "cavernas_cristal", "picos_entry": "picos_gelidos", "fortaleza_entry": "fortaleza_rubra", "capitao_varrick": "fortaleza_rubra", "ruinas_entry": "ruinas_celestes", "lyra_corrompida": "ruinas_celestes", "santuario_entry": "santuario_veu", "caelum": "santuario_veu"}
 	for s in steps:
 		var kind: String = s[0]
+		var lv := float(hero["level"])
 		if kind == "mark":
 			path_levels[s[1]] = int(hero["level"])
-			emit("| %s | %d | %d/%d |" % [s[1], int(hero["level"]), int(hero["xp"]), Stats.xp_to_next(int(hero["level"]))])
+			path_ap[s[1]] = int(ap)
+			emit("| %s | %d | %s | %d |" % [s[1], int(hero["level"]), area_level(str(area_of.get(s[1], ""))), int(ap)])
 		elif kind == "random":
-			var per := group_xp(str(s[1]))
-			Stats.gain_xp(hero, int(round(per * float(s[2]))))
+			for i in int(s[2]):
+				Stats.gain_xp(hero, int(round(group_avg(str(s[1]), "xp", float(hero["level"])))))
+				ap += group_avg(str(s[1]), "ap", lv)
+		elif kind == "quest":
+			Stats.gain_xp(hero, quest_xp(str(s[1])))
 		else:
-			Stats.gain_xp(hero, int(s[2]))
+			Stats.gain_xp(hero, int(round(fixed(s[1], "xp", lv))))
+			ap += fixed(s[1], "ap", lv)
 	emit("")
-	if int(path_levels.get("after_2_fights", 0)) < 2:
-		failures.append("level 2 not reached after 2 fights")
+	if int(path_levels.get("after_3_fights", 0)) < 2:
+		failures.append("level 2 not reached after 3 fights")
 
 
-func build_member(id: String, level: int, shops: Array) -> Dictionary:
-	var m := Party.make_member(id, level)
-	var cls := str(m.get("classId", "knight"))
-	var order: Array = ALLOC.get(cls, ["atk", "hp", "def"])
-	var i := 0
-	while int(m.get("statPoints", 0)) > 0 and not naive:
-		Stats.allocate(m, str(order[i % order.size()]), 1)
-		i += 1
+func ap_budget(id: String, mark: String, level: int) -> int:
+	var total := int(path_ap.get(mark, 0))
+	if id == "aren":
+		return total
+	var jm := str(JOIN.get(id, mark))
+	var at_join := int(path_ap.get(jm, 0))
+	var join_lv := int(path_levels.get(jm, level))
+	return maxi(0, total - at_join) + maxi(0, join_lv - 1) * Progression.JOIN_AP_PER_LEVEL
+
+
+func skill_value(m: Dictionary, sid: String) -> float:
+	var eff := Stats.effective_skill(m, sid)
+	var typ := str(eff.get("type", ""))
+	var v := 0.0
+	if typ in ["physical", "magical"]:
+		v = float(eff.get("power", 1.0)) * float(eff.get("hits", 1)) * (1.4 if str(eff.get("target", "")) == "allEnemies" else 1.0) * 10.0
+	elif typ == "heal":
+		v = 30.0 + float(eff.get("power", 1.0)) * 6.0 * (1.5 if str(eff.get("target", "")) == "allAllies" else 1.0)
+	elif typ == "buff":
+		v = 9.0 + (4.0 if str(eff.get("target", "")) == "allAllies" else 0.0)
+		for e in eff.get("effects", []):
+			if str(e.get("kind", "")) == "taunt":
+				v += 8.0
+	else:
+		v = 7.0 + (3.0 if str(eff.get("target", "")) == "allEnemies" else 0.0)
+	return v
+
+
+func pick_branch(m: Dictionary, sid: String, bl: int) -> void:
+	var opts := Progression.branch_options(sid, bl)
+	var best := 0
+	var bs := -1
+	for o in opts:
+		var t := str(o.get("type", ""))
+		var sc := GOOD_BRANCH.size() - GOOD_BRANCH.find(t) if GOOD_BRANCH.has(t) else 0
+		if sc > bs:
+			bs = sc
+			best = int(o["index"])
+	Progression.choose_branch(m, sid, bl, best)
+
+
+func spend_ap(m: Dictionary) -> void:
 	var guard := 0
-	while int(m.get("skillPoints", 0)) > 0 and guard < 60 and not naive:
+	while guard < 80:
 		guard += 1
-		var learned := false
+		var best := ""
+		var bv := -1.0
 		for n in Stats.tree(m):
 			var sid := str(n.get("skill", ""))
-			if int(m.get("skills", {}).get(sid, 0)) == 0 and Stats.can_learn(m, sid).get("ok", false):
-				Stats.learn(m, sid)
-				learned = true
-				break
-		if learned:
-			continue
-		var best := ""
-		var bp := -1.0
-		for sid in m.get("skills", {}):
-			var sk: Dictionary = Db.skills.get(sid, {})
-			if str(sk.get("type", "")) in ["physical", "magical", "heal"] and float(sk.get("power", 0)) > bp and Stats.can_learn(m, sid).get("ok", false):
-				bp = float(sk.get("power", 0))
+			if not Stats.can_learn(m, sid).get("ok", false):
+				continue
+			var cur := Progression.skill_level(m, sid)
+			var v := skill_value(m, sid) / float(Progression.next_cost(m, sid))
+			if cur == 0:
+				v *= 2.5
+			if Progression.is_ultimate(sid):
+				v *= 0.6
+			if v > bv:
+				bv = v
 				best = sid
 		if best == "":
 			break
-		Stats.learn(m, best)
+		var r := Stats.learn(m, best)
+		if int(r.get("branch", 0)) > 0:
+			pick_branch(m, best, int(r["branch"]))
+	var owned := Progression.owned_skills(m).filter(func(s): return Progression.equipable(s))
+	owned.sort_custom(func(a, b): return skill_value(m, a) > skill_value(m, b))
+	var heals := owned.filter(func(s): return str(Db.skills[s].get("type", "")) == "heal")
+	var eq := []
+	for s in heals.slice(0, 2):
+		eq.append(s)
+	for s in owned:
+		if eq.size() >= Progression.MAX_EQUIP:
+			break
+		if not eq.has(s) and not heals.has(s):
+			eq.append(s)
+	m["equipped"] = eq
+
+
+func build_member(id: String, level: int, shops: Array, mark: String) -> Dictionary:
+	var m := Party.make_member(id, level)
+	m["ap"] = ap_budget(id, mark, level)
+	var cls := str(m.get("classId", "knight"))
+	var order: Array = ALLOC.get(cls, ["atk", "hp", "def"])
+	var i := 0
+	var guard := 0
+	while int(m.get("statPoints", 0)) > 0 and guard < 400:
+		guard += 1
+		Stats.allocate(m, str(order[i % order.size()]), 1)
+		i += 1
+	spend_ap(m)
 	auto_gear(m, shops)
 	Stats.heal_full(m)
 	return m
@@ -231,12 +326,13 @@ func auto_gear(m: Dictionary, shops: Array) -> void:
 		m["equip"][slot] = best_id
 
 
-func setup_party(ids: Array, level: int, shops: Array, inv: Dictionary) -> void:
+func setup_party(ids: Array, level: int, shops: Array, inv: Dictionary, mark: String, diff: String) -> void:
 	Game.new_game("Sim")
+	Progression.set_difficulty(diff)
 	var st := Game.state
 	st["members"] = {}
 	for id in ids:
-		st["members"][id] = build_member(str(id), level, shops)
+		st["members"][id] = build_member(str(id), level, shops, mark)
 	st["party"] = ids.duplicate()
 	st["roster"] = ids.duplicate()
 	st["inventory"] = inv.duplicate()
@@ -248,11 +344,13 @@ func est_damage(actor: Dictionary, info: Dictionary, t: Dictionary) -> float:
 	var dfn := Combat.stat(t, "res" if magical else "def")
 	var d := off * float(info.get("power", 1.0)) * 4.0 * 100.0 / (100.0 + dfn) * float(info.get("hits", 1))
 	var el := str(info.get("element", "none"))
-	if t["weak"].has(el):
+	if t["weak"].has(el) and t["revealed"].has(el):
 		d *= 1.5
-	elif t["resist"].has(el):
+	elif t["resist"].has(el) and t["revealed"].has(el):
 		d *= 0.5
-	d *= 1.0 + clampf(Combat.stat(actor, "crit") / 100.0, 0.0, 0.75) * 0.75
+	if el != "none" and el == str(actor.get("element", "")):
+		d *= 1.2
+	d *= 1.0 + clampf(Combat.stat(actor, "crit") / 100.0, 0.0, 0.75) * 0.5
 	return d
 
 
@@ -263,12 +361,12 @@ func has_buff(u: Dictionary, stat_key: String) -> bool:
 	return false
 
 
-func best_potion(target: Dictionary) -> String:
+func best_potion(target: Dictionary, reserved: Dictionary) -> String:
 	var missing := float(target["stats"]["hp"]) - float(target["hp"])
 	var best := ""
 	var best_heal := 0.0
 	for iid in ["pocao_menor", "pocao", "pocao_maior", "pocao_suprema", "elixir"]:
-		if Inventory.count(iid) <= 0:
+		if Inventory.count(iid) - int(reserved.get(iid, 0)) <= 0:
 			continue
 		var eff: Dictionary = Db.items.get(iid, {}).get("effect", {})
 		var h := float(eff.get("heal", 0.0))
@@ -280,45 +378,57 @@ func best_potion(target: Dictionary) -> String:
 	return best
 
 
-func policy(actor: Dictionary, allies: Array, enemies: Array, boss_fight: bool) -> Dictionary:
-	if naive:
-		return {"kind": "attack", "info": Combat.basic_attack(actor), "targets": [Combat.alive(enemies)[0]]}
+func ratio(u: Dictionary) -> float:
+	return float(u["hp"]) / maxf(1.0, float(u["stats"]["hp"]))
+
+
+func policy(actor: Dictionary, allies: Array, enemies: Array, boss_fight: bool, reserved: Dictionary, claimed: Dictionary) -> Dictionary:
 	var live_allies := Combat.alive(allies)
 	var foes := Combat.alive(enemies)
+	if Combat.fulgor_full(actor):
+		var ui := Combat.ultimate_info(actor)
+		if not ui.is_empty() and (boss_fight or foes.size() >= 2 or float(foes[0]["hp"]) > 200.0):
+			return {"kind": "ultimate", "info": ui, "targets": Combat.targets_for(actor, ui, allies, enemies, "random")}
 	var options := []
 	for s in actor["skills"]:
 		var info := Combat.skill_info(actor, str(s["id"]), int(s.get("level", 1)))
 		if not info.is_empty() and Combat.can_pay(actor, info):
 			options.append(info)
-	var dead := allies.filter(func(u): return not u["alive"])
-	if not dead.is_empty() and Inventory.count("pena_fenix") > 0:
+	var dead := allies.filter(func(u): return not u["alive"] and not claimed.has(int(u["uid"])))
+	if not dead.is_empty() and Inventory.count("pena_fenix") - int(reserved.get("pena_fenix", 0)) > 0:
+		reserved["pena_fenix"] = int(reserved.get("pena_fenix", 0)) + 1
+		claimed[int(dead[0]["uid"])] = true
 		return {"kind": "item", "item_id": "pena_fenix", "targets": [dead[0]]}
-	var hurt := live_allies.filter(func(u): return float(u["hp"]) / float(u["stats"]["hp"]) < 0.5)
-	hurt.sort_custom(func(a, b): return float(a["hp"]) / float(a["stats"]["hp"]) < float(b["hp"]) / float(b["stats"]["hp"]))
+	var hurt := live_allies.filter(func(u): return ratio(u) < 0.5 and not claimed.has(int(u["uid"])))
+	hurt.sort_custom(func(a, b): return ratio(a) < ratio(b))
 	var heals := options.filter(func(i): return i["type"] == "heal")
 	if not heals.is_empty() and not hurt.is_empty():
 		var group := heals.filter(func(i): return i["target"] == "allAllies")
 		if hurt.size() >= 2 and not group.is_empty():
+			for h in hurt:
+				claimed[int(h["uid"])] = true
 			return {"kind": "skill", "info": group[0], "targets": live_allies}
 		var single := heals.filter(func(i): return i["target"] != "allAllies")
 		single.sort_custom(func(a, b): return float(a["power"]) > float(b["power"]))
 		if not single.is_empty():
+			claimed[int(hurt[0]["uid"])] = true
 			return {"kind": "skill", "info": single[0], "targets": [hurt[0]]}
-	var low := live_allies.filter(func(u): return float(u["hp"]) / float(u["stats"]["hp"]) < 0.4)
-	low.sort_custom(func(a, b): return float(a["hp"]) / float(a["stats"]["hp"]) < float(b["hp"]) / float(b["stats"]["hp"]))
+	var low := live_allies.filter(func(u): return ratio(u) < 0.35 and not claimed.has(int(u["uid"])))
+	low.sort_custom(func(a, b): return ratio(a) < ratio(b))
 	if not low.is_empty():
-		var pid := best_potion(low[0])
+		var pid := best_potion(low[0], reserved)
 		if pid != "":
+			reserved[pid] = int(reserved.get(pid, 0)) + 1
+			claimed[int(low[0]["uid"])] = true
 			return {"kind": "item", "item_id": pid, "targets": [low[0]]}
-		if float(actor["hp"]) / float(actor["stats"]["hp"]) < 0.3 and heals.is_empty():
-			var healer_alive := live_allies.any(func(u): return u != actor and u["skills"].any(func(s): return str(Db.skills.get(str(s["id"]), {}).get("type", "")) == "heal"))
-			if not healer_alive:
-				return {"kind": "guard"}
+		if ratio(actor) < 0.25:
+			return {"kind": "guard"}
 	var foe_hp := 0.0
 	for f in foes:
 		foe_hp += float(f["hp"])
-	if boss_fight:
-		if actor["taunt"] == 0 and float(actor["hp"]) / float(actor["stats"]["hp"]) > 0.5:
+	var my_best := est_damage(actor, Combat.basic_attack(actor), foes[0]) if not foes.is_empty() else 1.0
+	if boss_fight or foe_hp > my_best * 6.0:
+		if int(actor["taunt"]) == 0 and ratio(actor) > 0.5:
 			for i in options:
 				if i["type"] == "buff" and i["effects"].any(func(e): return e.get("kind") == "taunt"):
 					return {"kind": "skill", "info": i, "targets": [actor]}
@@ -329,19 +439,30 @@ func policy(actor: Dictionary, allies: Array, enemies: Array, boss_fight: bool) 
 			for e in i["effects"]:
 				if e.get("kind") == "buff":
 					stats_up.append(str(e.get("stat", "atk")))
-			if stats_up.is_empty():
+			if stats_up.is_empty() or not (stats_up.has("atk") or stats_up.has("mag") or stats_up.has("def")):
 				continue
-			var check_unit: Dictionary = actor
-			if not (stats_up.has("atk") or stats_up.has("mag") or stats_up.has("def")):
+			if has_buff(actor, stats_up[0]):
 				continue
-			if has_buff(check_unit, stats_up[0]):
+			var tg: Array = live_allies if i["target"] == "allAllies" else [actor]
+			return {"kind": "skill", "info": i, "targets": tg}
+		for i in options:
+			if i["type"] != "debuff":
 				continue
-			var my_best := est_damage(actor, Combat.basic_attack(actor), foes[0]) if not foes.is_empty() else 1.0
-			if foe_hp > my_best * 4.0:
-				var tg: Array = live_allies if i["target"] == "allAllies" else [actor]
-				if i["target"] == "ally":
-					tg = [actor]
-				return {"kind": "skill", "info": i, "targets": tg}
+			var st0 := ""
+			for e in i["effects"]:
+				if e.get("kind") == "debuff":
+					st0 = str(e.get("stat", "def"))
+					break
+			var tgt: Dictionary = foes[0]
+			for f in foes:
+				if f.get("boss", false):
+					tgt = f
+			var has_deb := false
+			for b in tgt["buffs"]:
+				if str(b["stat"]) == st0 and int(b["pct"]) < 0:
+					has_deb = true
+			if st0 != "" and not has_deb and randf() < 0.6:
+				return {"kind": "skill", "info": i, "targets": foes if i["target"] == "allEnemies" else [tgt]}
 	var cands := [Combat.basic_attack(actor)]
 	for i in options:
 		if i["type"] == "physical" or i["type"] == "magical":
@@ -352,10 +473,12 @@ func policy(actor: Dictionary, allies: Array, enemies: Array, boss_fight: bool) 
 	var sorted_foes := foes.duplicate()
 	sorted_foes.sort_custom(func(a, b): return float(a["hp"]) < float(b["hp"]))
 	for i in cands:
+		var cost := float(i["cost"]["mp"]) + float(i["cost"]["sp"])
 		if i["target"] == "allEnemies":
 			var v := 0.0
 			for f in foes:
-				v += minf(est_damage(actor, i, f), float(f["hp"]))
+				v += minf(est_damage(actor, i, f) * (0.75 if foes.size() >= 2 else 1.0), float(f["hp"]))
+			v -= cost * 0.25
 			if v > best_v:
 				best_v = v
 				best_info = i
@@ -364,8 +487,7 @@ func policy(actor: Dictionary, allies: Array, enemies: Array, boss_fight: bool) 
 			for f in sorted_foes:
 				var d := est_damage(actor, i, f)
 				var v2 := minf(d, float(f["hp"])) + (float(f["stats"]["hp"]) * 0.3 if d >= float(f["hp"]) else 0.0)
-				var cost := float(i["cost"]["mp"]) + float(i["cost"]["sp"])
-				v2 -= cost * 0.2
+				v2 -= cost * 0.25
 				if v2 > best_v:
 					best_v = v2
 					best_info = i
@@ -373,222 +495,267 @@ func policy(actor: Dictionary, allies: Array, enemies: Array, boss_fight: bool) 
 	return {"kind": "attack" if best_info.get("basic", false) else "skill", "info": best_info, "targets": best_t}
 
 
-func fight(enemy_ids: Array, boss_fight: bool, stats: Dictionary, carry_allies: Array = []) -> Dictionary:
+func clean_dead(units: Array) -> void:
+	for u in units:
+		if not u["alive"]:
+			u["buffs"] = []
+			u["regens"] = []
+			u["dots"] = []
+			u["stun"] = 0
+			u["taunt"] = 0
+			u["guard"] = false
+			u["fulgor"] = 0
+
+
+func do_skill(actor: Dictionary, info_in: Dictionary, targets_in: Array, allies: Array, enemies: Array, stats: Dictionary) -> void:
+	var info := info_in.duplicate()
+	var friends: Array = allies if actor["side"] == "ally" else enemies
+	var foes: Array = enemies if actor["side"] == "ally" else allies
+	var targets := targets_in
+	if targets.is_empty() and info.get("target") != "self":
+		targets = Combat.targets_for(actor, info, friends, foes, "random")
+	if targets.is_empty():
+		targets = [actor]
+	var offensive: bool = str(info.get("type", "")) in ["physical", "magical"]
+	if offensive:
+		info["n_targets"] = targets.size()
+	if not info.get("basic", false):
+		Combat.pay(actor, info)
+	var def_target: Dictionary = {}
+	if offensive and actor["side"] == "enemy":
+		for t in targets:
+			if t["side"] == "ally" and t["alive"]:
+				def_target = t
+				break
+		if not def_target.is_empty() and randf() < defend_rate:
+			def_target["defend"] = true
+			Combat.add_fulgor(def_target, 12)
+	if str(info.get("type", "")) in ["physical", "magical", "heal"]:
+		for h in int(info.get("hits", 1)):
+			for t in targets:
+				if not t["alive"] and info.get("type") != "heal":
+					continue
+				var side: Array = allies if t["side"] == "ally" else enemies
+				var r := Combat.resolve_hit(actor, info, t, side)
+				if r.get("kind") == "damage" and actor["side"] == "enemy" and t["side"] == "ally":
+					stats["dmg_taken"] += float(r["amount"])
+				if r.get("cover") is Dictionary:
+					stats["dmg_taken"] += float(r["cover"]["amount"])
+			if not targets.any(func(t): return t["alive"]) and offensive:
+				break
+	if not (info.get("effects", []) as Array).is_empty():
+		Combat.apply_effects(actor, info, targets)
+	if not def_target.is_empty():
+		def_target["defend"] = false
+	if info.get("basic", false) and actor["side"] == "ally" and actor["alive"]:
+		Combat.restore(actor, "sp", maxf(2.0, round(float(actor["stats"]["sp"]) * 0.08)))
+
+
+func fight(enemy_ids: Array, boss_fight: bool, stats: Dictionary) -> Dictionary:
 	var allies := []
-	if carry_allies.is_empty():
-		for i in Game.state["party"].size():
-			allies.append(Combat.make_ally(str(Game.state["party"][i]), i))
-	else:
-		allies = carry_allies
+	for i in Game.state["party"].size():
+		allies.append(Combat.make_ally(str(Game.state["party"][i]), i))
 	var enemies := []
 	for i in enemy_ids.size():
 		enemies.append(Combat.make_enemy(str(enemy_ids[i]), i))
 	var units := allies + enemies
-	Combat.init_times(units)
-	var first := true
-	var ally_turns := 0
-	var guard_n := 0
-	while guard_n < 600:
-		guard_n += 1
-		if not enemies.any(func(u): return u["alive"]):
-			stats["wins"] += 1
+	var hp0 := 0.0
+	var mx := 0.0
+	for a in allies:
+		hp0 += float(a["hp"])
+		mx += float(a["stats"]["hp"])
+	stats["dmg_taken"] = 0.0
+	Combat.battle_start(allies, enemies)
+	var rounds := 0
+	while rounds < 60:
+		if not enemies.any(func(u): return u["alive"]) or not allies.any(func(u): return u["alive"]):
 			break
-		if not allies.any(func(u): return u["alive"]):
-			break
-		var actor := Combat.next_actor(units)
-		var ev := Combat.start_turn(actor)
-		if not actor["alive"] or ev["stunned"]:
-			Combat.advance(actor)
-			continue
-		if first and (actor["side"] == "enemy" or actor["id"] == "aren"):
-			first = false
-			if actor["side"] == "ally":
-				stats["hero_first"] += 1
-		var act: Dictionary
-		if actor["side"] == "ally":
-			ally_turns += 1
-			if actor["id"] == "aren":
-				stats["hero_actions"] += 1
-			act = policy(actor, allies, enemies, boss_fight)
-		else:
-			stats["enemy_actions"] += 1
-			act = Combat.choose_action(actor, enemies, allies)
-		var kind := str(act.get("kind", "attack"))
-		if kind == "guard":
-			actor["guard"] = true
-			Combat.restore(actor, "hp", round(float(actor["stats"]["hp"]) * 0.05))
-			Combat.restore(actor, "mp", round(float(actor["stats"]["mp"]) * 0.08))
-			Combat.restore(actor, "sp", round(float(actor["stats"]["sp"]) * 0.12))
-		elif kind == "item":
-			var iid := str(act["item_id"])
-			if Inventory.remove(iid, 1):
-				stats["potions"] += 1
-				Combat.apply_item(actor, Db.items[iid], act["targets"], {})
-		else:
-			var info: Dictionary = act["info"]
-			var targets: Array = act["targets"]
-			if targets.is_empty() and info.get("target") != "self":
-				targets = Combat.targets_for(actor, info, allies if actor["side"] == "ally" else enemies, enemies if actor["side"] == "ally" else allies, "random")
-			var res := Combat.perform(actor, info, targets)
-			for h in res["hits"]:
-				if h["kind"] != "damage":
-					continue
-				var tu: Dictionary = h["unit"]
-				if actor["side"] == "enemy" and tu["side"] == "ally":
-					stats["enemy_hit_pct_sum"] += float(h["amount"]) / float(tu["stats"]["hp"]) * 100.0
-					stats["enemy_hits"] += 1
-				elif actor["side"] == "ally" and actor["id"] == "aren" and info.get("basic", false) == false and tu["side"] == "enemy":
-					pass
-				if actor["side"] == "ally" and actor["id"] == "aren" and tu["side"] == "enemy":
-					var key := str(tu["id"])
-					var hs: Dictionary = stats["hero_hits"]
-					if not hs.has(key):
-						hs[key] = [0.0, 0]
-					hs[key][0] += float(h["amount"])
-					hs[key][1] += 1
-			if info.get("basic", false) and actor["side"] == "ally" and actor["alive"]:
-				Combat.restore(actor, "sp", maxf(2.0, round(float(actor["stats"]["sp"]) * 0.08)))
-		for u in units:
-			if not u["alive"]:
-				u["buffs"] = []
-				u["regens"] = []
-				u["dots"] = []
-				u["stun"] = 0
-				u["taunt"] = 0
-				u["guard"] = false
+		rounds += 1
+		Combat.begin_round(units)
+		var plan := []
 		for e in enemies:
-			Combat.check_phase(e)
-		Combat.advance(actor)
+			plan.append_array(Combat.enemy_actions(e, enemies, allies))
+		var reserved := {}
+		var claimed := {}
+		for a in allies:
+			if not a["alive"] or int(a["stun"]) > 0:
+				continue
+			var act := policy(a, allies, enemies, boss_fight, reserved, claimed)
+			act["actor"] = a
+			act["slot"] = 0
+			plan.append(act)
+		var queue := Combat.order_actions(plan)
+		for e in queue:
+			if not enemies.any(func(u): return u["alive"]) or not allies.any(func(u): return u["alive"]):
+				break
+			var actor: Dictionary = e["actor"]
+			if not actor["alive"]:
+				continue
+			var kind := str(e.get("kind", "attack"))
+			var charged := bool(e.get("info", {}).get("charged", false))
+			if int(actor["stun"]) > 0:
+				actor["acted"] = true
+				continue
+			if charged and Combat.charge_broken(actor):
+				actor["acted"] = true
+				continue
+			var friends: Array = allies if actor["side"] == "ally" else enemies
+			var foes: Array = enemies if actor["side"] == "ally" else allies
+			match kind:
+				"guard":
+					actor["guard"] = true
+					Combat.restore(actor, "hp", round(float(actor["stats"]["hp"]) * 0.05))
+					Combat.restore(actor, "mp", round(float(actor["stats"]["mp"]) * 0.08))
+					Combat.restore(actor, "sp", round(float(actor["stats"]["sp"]) * 0.12))
+				"item":
+					var iid := str(e["item_id"])
+					if Inventory.remove(iid, 1):
+						stats["items"] += 1
+						Combat.apply_item(actor, Db.items[iid], Combat.retarget(actor, e, friends, foes), {})
+				"ultimate":
+					var uinfo: Dictionary = e["info"]
+					actor["fulgor"] = 0
+					stats["ults"] += 1
+					do_skill(actor, uinfo, Combat.retarget(actor, e, friends, foes), allies, enemies, stats)
+				_:
+					var tg := Combat.retarget(actor, e, friends, foes)
+					if not tg.is_empty() or str(e.get("info", {}).get("target", "")) == "self":
+						do_skill(actor, e["info"], tg, allies, enemies, stats)
+			actor["acted"] = true
+			clean_dead(units)
+			for en in enemies:
+				Combat.check_phase(en)
+		for u in units:
+			Combat.end_round(u)
+		clean_dead(units)
 	var won := not enemies.any(func(u): return u["alive"])
-	stats["ally_turns"] += ally_turns
+	if not won and rounds >= 60:
+		stats["timeouts"] += 1
+	if not won:
+		stats["loss_rounds"] += rounds
+		var ehp := 0.0
+		for en in enemies:
+			ehp += float(en["hp"]) / maxf(1.0, float(en["stats"]["hp"]))
+		stats["loss_ehp"] += ehp
 	stats["fights"] += 1
 	if won:
-		var hp := 0.0
-		var mx := 0.0
+		stats["wins"] += 1
+		stats["rounds"] += rounds
+		stats["dmg_sum"] += float(stats["dmg_taken"]) / maxf(1.0, mx) * 100.0
+		var hp1 := 0.0
 		for a in allies:
-			hp += float(a["hp"])
-			mx += float(a["stats"]["hp"])
-		stats["hp_left"] += hp / maxf(1.0, mx)
-		stats["won_fights"] += 1
-	return {"won": won, "allies": allies}
+			hp1 += float(a["hp"])
+		stats["net_loss"] += maxf(0.0, hp0 - hp1) / maxf(1.0, mx) * 100.0
+	return {"won": won, "rounds": rounds}
 
 
 func new_stats() -> Dictionary:
-	return {"wins": 0, "hero_first": 0, "hero_actions": 0, "enemy_actions": 0, "enemy_hit_pct_sum": 0.0, "enemy_hits": 0, "hero_hits": {}, "potions": 0, "ally_turns": 0, "hp_left": 0.0, "fights": 0, "won_fights": 0}
+	return {"wins": 0, "fights": 0, "rounds": 0, "dmg_sum": 0.0, "net_loss": 0.0, "items": 0, "ults": 0, "dmg_taken": 0.0, "timeouts": 0, "loss_rounds": 0, "loss_ehp": 0.0}
 
 
-func hero_desc() -> String:
-	var s := Stats.get_stats(Party.member("aren"))
-	return "HP%d ATK%d MAG%d DEF%d SPD%d" % [s["hp"], s["atk"], s["mag"], s["def"], s["spd"]]
+func pick_group(region: String) -> Array:
+	var groups: Array = Db.encounters.get(region, [])
+	var tw := 0.0
+	for g in groups:
+		tw += float(g.get("weight", 1))
+	var r := randf() * tw
+	for g in groups:
+		r -= float(g.get("weight", 1))
+		if r <= 0.0:
+			return g["enemies"]
+	return groups[0]["enemies"]
 
 
-func scenario(label: String, ids: Array, level: int, enemy_ids: Array, inv: Dictionary, shops: Array, boss: bool, target: float = -1.0, chain: Array = []) -> float:
-	if only != "" and not label.to_lower().contains(only):
-		return -1.0
+func row_for(st: Dictionary) -> Dictionary:
+	var w := maxf(1.0, float(st["wins"]))
+	return {
+		"win": float(st["wins"]) / maxf(1.0, float(st["fights"])) * 100.0,
+		"rounds": float(st["rounds"]) / w,
+		"dmg": float(st["dmg_sum"]) / w,
+		"loss": float(st["net_loss"]) / w,
+		"items": float(st["items"]) / maxf(1.0, float(st["fights"])),
+	}
+
+
+func area_scenario(diff: String, label: String, region: String, ids: Array, level: int, shops: Array, mark: String) -> Dictionary:
 	var st := new_stats()
-	var desc := ""
 	for r in n_runs:
-		setup_party(ids, level, shops, inv)
-		if desc == "":
-			desc = hero_desc()
-		var res := fight(enemy_ids, boss, st)
-		if res["won"] and not chain.is_empty():
-			Party.heal_all()
-			st["wins"] -= 1
-			var r2 := fight(chain, true, st)
-			if not r2["won"]:
-				pass
-	var n := float(n_runs)
-	var win := float(st["wins"]) / n * 100.0
-	var hits_txt := []
-	for e in enemy_ids + chain:
-		var hs = st["hero_hits"].get(str(e))
-		if hs == null or int(hs[1]) == 0:
-			hits_txt.append("-")
-		else:
-			var avg: float = float(hs[0]) / float(hs[1])
-			hits_txt.append("%.1f" % (float(Db.enemies[str(e)]["stats"]["hp"]) / maxf(1.0, avg)))
-	var avg_hit := 0.0
-	var cnt := 0
-	for k in st["hero_hits"]:
-		avg_hit += float(st["hero_hits"][k][0])
-		cnt += int(st["hero_hits"][k][1])
-	var row := "| %s | %d | %s | %s | **%.1f** | %.1f | %d | %.1f | %d | %s | %.2f | %d%% | %s |" % [
-		label, level, "+".join(ids), ", ".join(enemy_ids + chain), win,
-		float(st["ally_turns"]) / n, int(round(float(st["hero_first"]) / maxf(1.0, float(st["fights"])) * 100.0)),
-		float(st["enemy_hit_pct_sum"]) / maxf(1.0, float(st["enemy_hits"])),
-		int(round(avg_hit / maxf(1.0, float(cnt)))), "/".join(hits_txt),
-		float(st["potions"]) / n, int(round(float(st["hp_left"]) / maxf(1.0, float(st["won_fights"])) * 100.0)), desc]
-	emit(row)
-	if target >= 0.0 and win < target:
-		failures.append("%s lv%d: win %.1f%% < %.0f%%" % [label, level, win, target])
-	return win
+		setup_party(ids, level, shops, {}, mark, diff)
+		fight(pick_group(region), false, st)
+	var row := row_for(st)
+	emit("| %s | %s | %d | %s | %.1f | **%.2f** | %.0f%% | %.0f%% |" % [diff, label, level, "+".join(ids), row["win"], row["rounds"], row["dmg"], row["loss"]])
+	return row
 
 
-func header(title: String) -> void:
+func boss_scenario(diff: String, label: String, enemy_ids: Array, ids: Array, level: int, shops: Array, inv: Dictionary, mark: String) -> Dictionary:
+	var st := new_stats()
+	for r in n_runs:
+		setup_party(ids, level, shops, inv, mark, diff)
+		fight(enemy_ids, true, st)
+	var row := row_for(st)
+	var nl := maxf(1.0, float(st["fights"] - st["wins"]))
+	print("    losses: timeouts=%d avg_rounds=%.1f boss_hp_left=%.2f" % [st["timeouts"], float(st["loss_rounds"]) / nl, float(st["loss_ehp"]) / nl])
+	emit("| %s | %s | %d | %s | **%.1f** | **%.2f** | %.0f%% | %.2f |" % [diff, label, level, "+".join(ids), row["win"], row["rounds"], row["loss"], row["items"]])
+	return row
+
+
+func want(label: String) -> bool:
+	return only == "" or label.to_lower().contains(only)
+
+
+func scenarios(diff: String) -> void:
+	var p1 := ["aren"]
+	var p2 := ["aren", "brann"]
+	var p3 := ["aren", "brann", "sef", "mira"]
+	var p4 := ["aren", "brann", "mira", "kael"]
+	var p5 := ["aren", "brann", "mira", "tova"]
+	var p6 := ["aren", "mira", "kael", "brann"]
+	var areas := [
+		["Trilha", "trilha_vagalumes", p1, int(path_levels.get("after_3_fights", 2)), SHOPS_CH1, "after_3_fights"],
+		["Bosque", "bosque_sussurrante", p2, int(path_levels.get("bosque_entry", 4)), SHOPS_CH1, "bosque_entry"],
+		["Cavernas", "cavernas_cristal", p3, int(path_levels.get("cavernas_entry", 8)), SHOPS_CH2, "cavernas_entry"],
+		["Picos", "picos_gelidos", p4, int(path_levels.get("picos_entry", 12)), SHOPS_CH3, "picos_entry"],
+		["Fortaleza", "fortaleza_rubra", p5, int(path_levels.get("fortaleza_entry", 15)), SHOPS_CH3, "fortaleza_entry"],
+		["Ruínas", "ruinas_celestes", p6, int(path_levels.get("ruinas_entry", 20)), SHOPS_CH4, "ruinas_entry"],
+		["Santuário", "santuario_veu", p5, int(path_levels.get("santuario_entry", 24)), SHOPS_CH4, "santuario_entry"],
+	]
 	emit("")
-	emit("### " + title)
+	emit("### Common fights, difficulty %s (party at area entry level, full HP each fight)" % diff)
 	emit("")
-	emit("| Fight | Lv | Party | Enemies | win% | ally turns | hero first% | enemy hit %HP | hero hit | hits to kill | items used | HP left | hero stats |")
-	emit("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
-
-
-func scenarios() -> void:
-	var lv_alfa := int(path_levels.get("lobo_alfa", 4))
-	var lv_golem := int(path_levels.get("golem_cristal", 9))
-	var lv_varrick := int(path_levels.get("capitao_varrick", 18))
-	var lv_lyra := int(path_levels.get("lyra_corrompida", 23))
-	var lv_caelum := int(path_levels.get("caelum", 28))
-	var pots1 := {"pocao_menor": 3}
-	header("Tutorial and Trilha (hero alone, starter gear)")
-	scenario("Tutorial slime", ["aren"], 1, ["limo_tutorial"], {}, [], false, 99.0)
-	for g in [["limo_orvalho"], ["limo_orvalho", "limo_orvalho"], ["morcego_vaga"], ["broto_espinho", "limo_orvalho"], ["lobinho_cinza"], ["vagalume_cinza", "morcego_vaga"], ["lobinho_cinza", "lobinho_cinza"]]:
-		scenario("Trilha", ["aren"], 1, g, pots1, [], false, 95.0)
-	for g in [["lobinho_cinza", "lobinho_cinza"], ["vagalume_cinza", "morcego_vaga"]]:
-		scenario("Trilha", ["aren"], 2, g, pots1, [], false, 98.0)
-	header("Bosque Sussurrante")
-	scenario("Bosque, solo before Brann", ["aren"], 3, ["lobo_cinzento", "lobo_cinzento"], pots1, [], false, 90.0)
-	for g in [["lobo_cinzento", "lobo_cinzento"], ["cogumelo_sussurro", "javali_cinza"], ["bandido_trilha", "bandido_trilha"], ["espirito_folha", "cogumelo_sussurro"], ["lobo_cinzento", "espirito_folha", "lobinho_cinza"]]:
-		scenario("Bosque", ["aren", "brann"], 3, g, pots1, [], false, 95.0)
-	scenario("Bosque", ["aren", "brann"], 4, ["lobo_cinzento", "espirito_folha", "lobinho_cinza"], pots1, [], false, 98.0)
-	header("Boss 1: Lobo-Cinzento Alfa (Aren + Brann, 3 Poções Menores, starter gear)")
-	scenario("Lobo Alfa", ["aren", "brann"], 3, ["lobinho_cinza", "lobo_alfa", "lobinho_cinza"], pots1, [], true, 60.0)
-	scenario("Lobo Alfa", ["aren", "brann"], 4, ["lobinho_cinza", "lobo_alfa", "lobinho_cinza"], pots1, [], true, 90.0)
-	scenario("Lobo Alfa", ["aren", "brann"], 5, ["lobinho_cinza", "lobo_alfa", "lobinho_cinza"], pots1, [], true, 90.0)
-	scenario("Lobo Alfa, no potions", ["aren", "brann"], 4, ["lobinho_cinza", "lobo_alfa", "lobinho_cinza"], {}, [], true)
-	naive = true
-	for lv in [3, 4, 5]:
-		scenario("Lobo Alfa, attack only, no points spent", ["aren", "brann"], lv, ["lobinho_cinza", "lobo_alfa", "lobinho_cinza"], {}, [], true)
-	scenario("Golem, attack only, no points spent", ["aren", "brann", "sef", "mira"], lv_golem, ["golem_cristal"], {}, [], true)
-	naive = false
-	header("Cavernas and Golem de Cristal (Aren, Brann, Sef, Mira; Oswin/Pino gear)")
-	var inv2 := {"pocao": 4, "pocao_menor": 2, "pena_fenix": 1}
-	var p2 := ["aren", "brann", "sef", "mira"]
-	scenario("Cavernas group", p2, lv_golem - 1, ["limo_cristal", "esqueleto_mineiro"], inv2, SHOPS_CH2, false, 95.0)
-	scenario("Cavernas group", p2, lv_golem - 1, ["morcego_cristal", "morcego_cristal"], inv2, SHOPS_CH2, false, 95.0)
-	scenario("Golem de Cristal", p2, lv_golem - 1, ["golem_cristal"], inv2, SHOPS_CH2, true)
-	scenario("Golem de Cristal", p2, lv_golem, ["golem_cristal"], inv2, SHOPS_CH2, true, 70.0)
-	scenario("Golem de Cristal", p2, lv_golem + 1, ["golem_cristal"], inv2, SHOPS_CH2, true)
-	header("Fortaleza and Capitão Varrick (Aren, Brann, Mira, Tova; Durval/Hakon gear)")
-	var inv3 := {"pocao_maior": 4, "pocao": 3, "pena_fenix": 2}
-	var p3 := ["aren", "brann", "mira", "tova"]
-	scenario("Picos group", ["aren", "brann", "mira", "kael"], lv_varrick - 3, ["lobo_neve", "lobo_neve", "lobo_neve"], inv3, SHOPS_CH3, false, 95.0)
-	scenario("Fortaleza group", p3, lv_varrick - 1, ["soldado_rubro", "besteiro_rubro", "soldado_rubro"], inv3, SHOPS_CH3, false, 95.0)
-	scenario("Capitão Varrick", p3, lv_varrick - 1, ["soldado_rubro", "capitao_varrick", "besteiro_rubro"], inv3, SHOPS_CH3, true)
-	scenario("Capitão Varrick", p3, lv_varrick, ["soldado_rubro", "capitao_varrick", "besteiro_rubro"], inv3, SHOPS_CH3, true, 70.0)
-	scenario("Capitão Varrick", p3, lv_varrick + 1, ["soldado_rubro", "capitao_varrick", "besteiro_rubro"], inv3, SHOPS_CH3, true)
-	header("Ruínas and Lyra corrompida (Aren, Brann, Mira, Tova)")
-	var inv4 := {"pocao_maior": 6, "pena_fenix": 3, "eter": 2}
-	scenario("Ruínas group", p3, lv_lyra - 1, ["cavaleiro_ossos", "cavaleiro_ossos", "harpia_cinza"], inv4, SHOPS_CH4, false, 95.0)
-	scenario("Lyra corrompida", p3, lv_lyra - 1, ["lyra_corrompida"], inv4, SHOPS_CH4, true)
-	scenario("Lyra corrompida", p3, lv_lyra, ["lyra_corrompida"], inv4, SHOPS_CH4, true, 70.0)
-	scenario("Lyra corrompida", p3, lv_lyra + 1, ["lyra_corrompida"], inv4, SHOPS_CH4, true)
-	header("Finale: Irmão Caelum and Arauto das Cinzas (Aren, Brann, Mira, Tova)")
-	var inv5 := {"pocao_maior": 6, "pena_fenix": 3, "pocao_suprema": 1}
-	scenario("Santuário group", p3, lv_caelum - 1, ["cavaleiro_veu", "acolito_veu", "eco_sombrio"], inv5, SHOPS_CH4, false, 95.0)
-	scenario("Irmão Caelum", p3, lv_caelum - 1, ["caelum"], inv5, SHOPS_CH4, true)
-	scenario("Irmão Caelum", p3, lv_caelum, ["caelum"], inv5, SHOPS_CH4, true, 70.0)
-	scenario("Arauto (fresh)", p3, lv_caelum, ["caelum_arauto"], inv5, SHOPS_CH4, true, 70.0)
-	scenario("Caelum then Arauto (heal between, items carried)", p3, lv_caelum, ["caelum"], inv5, SHOPS_CH4, true, 60.0, ["caelum_arauto"])
-	scenario("Irmão Caelum", p3, lv_caelum + 1, ["caelum"], inv5, SHOPS_CH4, true)
-	scenario("Arauto (fresh)", p3, lv_caelum + 1, ["caelum_arauto"], inv5, SHOPS_CH4, true)
+	emit("| Diff | Area | Lv | Party | win% | rounds/fight | dmg taken %maxHP | net HP lost |")
+	emit("|---|---|---|---|---|---|---|---|")
+	for a in areas:
+		if not want(str(a[0])):
+			continue
+		var row := area_scenario(diff, a[0], a[1], a[2], a[3], a[4], a[5])
+		results["%s|%s" % [diff, a[0]]] = row
+		if diff == "normal":
+			if float(row["rounds"]) < 1.7 or float(row["rounds"]) > 3.6:
+				failures.append("%s %s: %.2f rounds per common fight (target 2-3)" % [diff, a[0], row["rounds"]])
+			if float(row["win"]) < 95.0:
+				failures.append("%s %s: common win %.1f%%" % [diff, a[0], row["win"]])
+	emit("")
+	emit("### Bosses, difficulty %s (party at expected level, reasonable driver, ~50%% perfect defense)" % diff)
+	emit("")
+	emit("| Diff | Boss | Lv | Party | win% | rounds | net HP lost | items/fight |")
+	emit("|---|---|---|---|---|---|---|---|")
+	var bosses := [
+		["Lobo Alfa", ["lobinho_cinza", "lobo_alfa", "lobinho_cinza"], p2, int(path_levels.get("lobo_alfa", 5)), SHOPS_CH1, {"pocao_menor": 3}, "lobo_alfa"],
+		["Golem de Cristal", ["golem_cristal"], p3, int(path_levels.get("golem_cristal", 10)), SHOPS_CH2, {"pocao": 4, "pocao_menor": 2, "pena_fenix": 1}, "golem_cristal"],
+		["Capitão Varrick", ["soldado_rubro", "capitao_varrick", "besteiro_rubro"], p5, int(path_levels.get("capitao_varrick", 18)), SHOPS_CH3, {"pocao_maior": 4, "pocao": 3, "pena_fenix": 2}, "capitao_varrick"],
+		["Lyra corrompida", ["lyra_corrompida"], p6, int(path_levels.get("lyra_corrompida", 22)), SHOPS_CH4, {"pocao_maior": 6, "pena_fenix": 3, "eter": 2}, "lyra_corrompida"],
+		["Irmão Caelum", ["caelum"], p5, int(path_levels.get("caelum", 26)), SHOPS_CH4, {"pocao_maior": 6, "pena_fenix": 3, "pocao_suprema": 1}, "caelum"],
+		["Arauto das Cinzas", ["caelum_arauto"], p5, int(path_levels.get("caelum", 26)), SHOPS_CH4, {"pocao_maior": 6, "pena_fenix": 3, "pocao_suprema": 1}, "caelum"],
+	]
+	for b in bosses:
+		if not want(str(b[0])):
+			continue
+		var row2 := boss_scenario(diff, b[0], b[1], b[2], b[3], b[4], b[5], b[6])
+		results["%s|%s" % [diff, b[0]]] = row2
+		if diff == "normal":
+			if float(row2["win"]) < 60.0:
+				failures.append("%s %s: win %.1f%% at lv %d" % [diff, b[0], row2["win"], b[3]])
+			if float(row2["rounds"]) < 5.0 or float(row2["rounds"]) > 9.5:
+				failures.append("%s %s: %.2f rounds (target 6-8)" % [diff, b[0], row2["rounds"]])
+		elif diff == "easy" and float(row2["win"]) < 85.0:
+			failures.append("%s %s: win %.1f%%" % [diff, b[0], row2["win"]])

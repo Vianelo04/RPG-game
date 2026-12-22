@@ -1052,8 +1052,8 @@
   "tier": "rare",
   "price": 150,
   "icon": "coin",
-  "use": "battle",
-  "target": "self",
+  "use": "field",
+  "target": "party",
   "effect": {
    "bonus": {
     "gold": 0.5
@@ -1067,11 +1067,11 @@
    "ja": "幸運のコイン"
   },
   "desc": {
-   "pt": "Usada em batalha: +50% de ouro ao vencer.",
-   "en": "Use in battle: +50% gold on victory.",
-   "it": "Da usare in battaglia: +50% di oro alla vittoria.",
-   "es": "Úsala en combate: +50% de oro al ganar.",
-   "ja": "戦闘中に使用：勝利時の獲得ゴールド+50%。"
+   "pt": "Use fora de batalha: +50% de ouro nas próximas 5 vitórias.",
+   "en": "Use outside battle: +50% gold for the next 5 victories.",
+   "it": "Usa fuori dalla battaglia: +50% d'oro per le prossime 5 vittorie.",
+   "es": "Úsala fuera de combate: +50% de oro en las próximas 5 victorias.",
+   "ja": "戦闘外で使用：次の5勝で獲得ゴールド+50%。"
   },
   "sell": 75
  },
@@ -1082,8 +1082,8 @@
   "tier": "superrare",
   "price": 420,
   "icon": "coin",
-  "use": "battle",
-  "target": "self",
+  "use": "field",
+  "target": "party",
   "effect": {
    "bonus": {
     "gold": 1
@@ -1097,11 +1097,11 @@
    "ja": "商人の財布"
   },
   "desc": {
-   "pt": "Usada em batalha: dobra o ouro ganho.",
-   "en": "Use in battle: doubles the gold earned.",
-   "it": "Da usare in battaglia: raddoppia l'oro ottenuto.",
-   "es": "Úsala en combate: duplica el oro obtenido.",
-   "ja": "戦闘中に使用：獲得ゴールドが2倍になる。"
+   "pt": "Use fora de batalha: dobra o ouro das próximas 5 vitórias.",
+   "en": "Use outside battle: doubles gold for the next 5 victories.",
+   "it": "Usa fuori dalla battaglia: raddoppia l'oro delle prossime 5 vittorie.",
+   "es": "Úsala fuera de combate: duplica el oro de las próximas 5 victorias.",
+   "ja": "戦闘外で使用：次の5勝の獲得ゴールドが2倍。"
   },
   "sell": 210
  },
@@ -1112,8 +1112,8 @@
   "tier": "rare",
   "price": 180,
   "icon": "tome",
-  "use": "battle",
-  "target": "self",
+  "use": "field",
+  "target": "party",
   "effect": {
    "bonus": {
     "xp": 0.5
@@ -1127,11 +1127,11 @@
    "ja": "知恵の書"
   },
   "desc": {
-   "pt": "Usado em batalha: +50% de experiência ao vencer.",
-   "en": "Use in battle: +50% experience on victory.",
-   "it": "Da usare in battaglia: +50% di esperienza alla vittoria.",
-   "es": "Úsalo en combate: +50% de experiencia al ganar.",
-   "ja": "戦闘中に使用：勝利時の経験値+50%。"
+   "pt": "Use fora de batalha: +50% de experiência nas próximas 5 vitórias.",
+   "en": "Use outside battle: +50% experience for the next 5 victories.",
+   "it": "Usa fuori dalla battaglia: +50% di esperienza per le prossime 5 vittorie.",
+   "es": "Úsalo fuera de combate: +50% de experiencia en las próximas 5 victorias.",
+   "ja": "戦闘外で使用：次の5勝で獲得経験値+50%。"
   },
   "sell": 90
  },
@@ -1142,8 +1142,8 @@
   "tier": "superrare",
   "price": 480,
   "icon": "tome",
-  "use": "battle",
-  "target": "self",
+  "use": "field",
+  "target": "party",
   "effect": {
    "bonus": {
     "xp": 1
@@ -1157,11 +1157,11 @@
    "ja": "古の書"
   },
   "desc": {
-   "pt": "Usado em batalha: dobra a experiência ganha.",
-   "en": "Use in battle: doubles the experience earned.",
-   "it": "Da usare in battaglia: raddoppia l'esperienza ottenuta.",
-   "es": "Úsalo en combate: duplica la experiencia obtenida.",
-   "ja": "戦闘中に使用：獲得経験値が2倍になる。"
+   "pt": "Use fora de batalha: dobra a experiência das próximas 5 vitórias.",
+   "en": "Use outside battle: doubles experience for the next 5 victories.",
+   "it": "Usa fuori dalla battaglia: raddoppia l'esperienza delle prossime 5 vittorie.",
+   "es": "Úsalo fuera de combate: duplica la experiencia de las próximas 5 victorias.",
+   "ja": "戦闘外で使用：次の5勝の獲得経験値が2倍。"
   },
   "sell": 240
  },
@@ -1172,8 +1172,8 @@
   "tier": "superrare",
   "price": 650,
   "icon": "gem",
-  "use": "battle",
-  "target": "self",
+  "use": "field",
+  "target": "ally",
   "effect": {
    "bonus": {
     "skillPts": 1
@@ -1187,11 +1187,11 @@
    "ja": "才能の宝石"
   },
   "desc": {
-   "pt": "Usada em batalha: o grupo ganha +1 ponto de habilidade ao vencer.",
-   "en": "Use in battle: the party gains +1 skill point on victory.",
-   "it": "Da usare in battaglia: il gruppo ottiene +1 punto abilità alla vittoria.",
-   "es": "Úsala en combate: el grupo gana +1 punto de habilidad al ganar.",
-   "ja": "戦闘中に使用：勝利時に仲間全員がスキルポイント+1。"
+   "pt": "Use em um membro do grupo: concede 60 AP para técnicas.",
+   "en": "Use on a party member: grants 60 AP for techniques.",
+   "it": "Usa su un membro del gruppo: concede 60 PA per le tecniche.",
+   "es": "Úsala en un miembro del grupo: otorga 60 PA para técnicas.",
+   "ja": "仲間1人に使用：技用のAPを60獲得。"
   },
   "sell": 325
  },
@@ -1202,8 +1202,8 @@
   "tier": "superrare",
   "price": 550,
   "icon": "gem",
-  "use": "battle",
-  "target": "self",
+  "use": "field",
+  "target": "ally",
   "effect": {
    "bonus": {
     "statPts": 2
@@ -1217,11 +1217,11 @@
    "ja": "潜在の宝石"
   },
   "desc": {
-   "pt": "Usada em batalha: o grupo ganha +2 pontos de atributo ao vencer.",
-   "en": "Use in battle: the party gains +2 stat points on victory.",
-   "it": "Da usare in battaglia: il gruppo ottiene +2 punti attributo alla vittoria.",
-   "es": "Úsala en combate: el grupo gana +2 puntos de atributo al ganar.",
-   "ja": "戦闘中に使用：勝利時に仲間全員がステータスポイント+2。"
+   "pt": "Use em um membro do grupo: concede 2 pontos de atributo.",
+   "en": "Use on a party member: grants 2 stat points.",
+   "it": "Usa su un membro del gruppo: concede 2 punti attributo.",
+   "es": "Úsala en un miembro del grupo: otorga 2 puntos de atributo.",
+   "ja": "仲間1人に使用：能力ポイントを2獲得。"
   },
   "sell": 275
  },
@@ -1232,8 +1232,8 @@
   "tier": "divine",
   "price": 3000,
   "icon": "gem",
-  "use": "battle",
-  "target": "self",
+  "use": "field",
+  "target": "ally",
   "effect": {
    "bonus": {
     "gold": 1,
@@ -1250,11 +1250,11 @@
    "ja": "流れ星のかけら"
   },
   "desc": {
-   "pt": "Usada em batalha: dobra ouro e experiência e concede pontos extras ao grupo.",
-   "en": "Use in battle: doubles gold and experience and grants extra points to the party.",
-   "it": "Da usare in battaglia: raddoppia oro ed esperienza e concede punti extra al gruppo.",
-   "es": "Úsala en combate: duplica oro y experiencia y otorga puntos extra al grupo.",
-   "ja": "戦闘中に使用：ゴールドと経験値が2倍になり、仲間に追加ポイントを与える。"
+   "pt": "Use em um membro: 120 AP e 4 pontos de atributo, e o grupo dobra ouro e experiência por 5 vitórias.",
+   "en": "Use on a member: 120 AP and 4 stat points, and the party doubles gold and experience for 5 victories.",
+   "it": "Usa su un membro: 120 PA e 4 punti attributo, e il gruppo raddoppia oro ed esperienza per 5 vittorie.",
+   "es": "Úsala en un miembro: 120 PA y 4 puntos de atributo, y el grupo duplica oro y experiencia durante 5 victorias.",
+   "ja": "仲間1人に使用：AP120と能力ポイント4、さらに5勝の間ゴールドと経験値が2倍。"
   },
   "sell": 1500
  },

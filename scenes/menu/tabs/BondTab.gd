@@ -3,6 +3,7 @@ extends "res://scenes/menu/tabs/TabBase.gd"
 const COL_W := 220.0
 
 var mi := 0
+var sel := 0
 
 
 func member_id() -> String:
@@ -32,8 +33,16 @@ func passives(id: String) -> Array:
 
 func _passive(p: Variant) -> Dictionary:
 	if p is Dictionary and (p.has("name") or p.has("desc")):
-		var lv = p.get("level", p.get("unlock", null))
-		return {"name": I18n.tr_obj(p.get("name", "")), "desc": I18n.tr_obj(p.get("desc", p.get("text", ""))), "level": lv}
+		var m := Party.member(member_id())
+		var ok := Progression.passive_unlocked(m, p) if not m.is_empty() else true
+		var req := ""
+		var u = p.get("unlock")
+		if u is Dictionary and not ok:
+			if u.has("level"):
+				req = "%s%d" % [I18n.t("ui_lv_short"), int(u["level"])]
+			else:
+				req = I18n.t("prog_passive_story")
+		return {"name": I18n.tr_obj(p.get("name", "")), "desc": I18n.tr_obj(p.get("desc", p.get("text", ""))), "level": p.get("level", null), "unlocked": ok, "req": req, "role": bool(p.get("role", false))}
 	if p is Dictionary or p is String:
 		return {"name": I18n.tr_obj(p), "desc": "", "level": null}
 	return {"name": str(p), "desc": "", "level": null}
@@ -70,17 +79,22 @@ func build() -> void:
 	var y := 48.0
 	if ps.is_empty():
 		add(K.para(I18n.t("sheet_passives_none"), Vector2(x, y), COL_W - 16, UiKit.TEXT_DISABLED, 4))
-	for p in ps:
-		if y > H - 20:
-			break
-		add(K.lbl("◆ " + str(p["name"]), UiKit.TEXT, Vector2(x, y), COL_W - 16))
-		y += K.LINE
-		if str(p["desc"]) != "":
-			var lines := clampi(int((H - 4 - y) / K.LINE), 1, 2)
-			var d := K.para(str(p["desc"]), Vector2(x + 12, y), COL_W - 28, UiKit.TEXT_DIM, lines)
-			add(d)
-			y += d.size.y
-		y += 3
+	sel = clampi(sel, 0, maxi(0, ps.size() - 1))
+	for i in ps.size():
+		var p: Dictionary = ps[i]
+		var unl: bool = p.get("unlocked", true)
+		add(K.row_bg(Rect2(2, y, COL_W - 4, K.ROW), i == sel, focused))
+		var mk := "★ " if p.get("role", false) else ("◆ " if unl else "◇ ")
+		add(K.lbl(mk + str(p["name"]), (UiKit.GOLD if p.get("role", false) else UiKit.TEXT) if unl else UiKit.TEXT_DISABLED, Vector2(x, y + 1), COL_W - 56))
+		if str(p.get("req", "")) != "":
+			add(K.lbl(str(p["req"]), UiKit.TEXT_DISABLED, Vector2(COL_W - 52, y + 1), 44, HORIZONTAL_ALIGNMENT_RIGHT))
+		y += K.ROW
+	if not ps.is_empty():
+		add(K.rect(Rect2(6, y + 2, COL_W - 12, 1), K.SUB_BORDER))
+		y += 5
+		var cur: Dictionary = ps[sel]
+		var lines := maxi(1, int((H - 4 - y) / K.LINE))
+		add(K.para(str(cur["desc"]), Vector2(x, y), COL_W - 16, UiKit.TEXT if cur.get("unlocked", true) else UiKit.TEXT_DIM, lines))
 	var dx := COL_W + 8
 	var dw := W - dx
 	add(K.box(Rect2(dx, 24, dw, H - 24)))
@@ -123,8 +137,14 @@ func handle(ev: InputEvent) -> bool:
 		return false
 	if K.pressed(ev, "move_left", true):
 		mi = posmod(mi - 1, ids.size())
+		sel = 0
 	elif K.pressed(ev, "move_right", true):
 		mi = posmod(mi + 1, ids.size())
+		sel = 0
+	elif K.pressed(ev, "move_up", true):
+		sel = posmod(sel - 1, maxi(1, passives(member_id()).size()))
+	elif K.pressed(ev, "move_down", true):
+		sel = posmod(sel + 1, maxi(1, passives(member_id()).size()))
 	else:
 		return false
 	Sfx.play("cursor")
@@ -137,4 +157,4 @@ func highlight_member() -> String:
 
 
 func hints() -> Array:
-	return [["←→", I18n.t("hint_member")], ["X", I18n.t("ui_back")]]
+	return [["←→", I18n.t("hint_member")], ["↑↓", I18n.t("hint_select")], ["X", I18n.t("ui_back")]]

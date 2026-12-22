@@ -75,6 +75,7 @@ func normalize_state(st: Dictionary) -> Dictionary:
 	if not st.get("roster") is Array:
 		st["roster"] = (st["party"] as Array).duplicate()
 	st["playtime"] = float(st["playtime"])
+	Progression.migrate(st)
 	return st
 
 

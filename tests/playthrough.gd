@@ -99,6 +99,7 @@ func run(t: SceneTree) -> void:
 
 func _quick_start(from: String) -> void:
 	Game.new_game(HERO)
+	Progression.set_difficulty("easy")
 	Tutorial.enabled = true
 	Game.set_flag("intro_started", true)
 	Settings.set_value("speed", 4, false)
@@ -639,6 +640,11 @@ func level_party(lv: int) -> void:
 		while int(m.get("level", 1)) < lv and guard < 200:
 			guard += 1
 			Stats.gain_xp(m, Stats.xp_to_next(int(m.get("level", 1))))
+		var keys := ["atk", "hp", "def", "mag", "spd"]
+		var k := 0
+		while int(m.get("statPoints", 0)) > 0 and k < 400:
+			Stats.allocate(m, keys[k % keys.size()], 1)
+			k += 1
 	Party.heal_all()
 	Game.party_changed.emit()
 
@@ -760,7 +766,7 @@ func flow_gameover() -> void:
 	await press("confirm")
 	var ok := await until(func() -> bool: return world() != null and not Game.transitioning, 15.0)
 	await wait_idle(15.0)
-	step("title continue loads latest save", ok and Game.hero_name() == HERO)
+	step("title continue loads latest save", ok and Game.hero_name() == HERO, Progression.difficulty())
 	manual_battle = true
 	world().run_script([{"battle": {"enemies": ["caelum"], "boss": true, "canFlee": false}}])
 	ok = await until(func() -> bool: return battle() != null and battle().started, 20.0)
@@ -778,7 +784,7 @@ func flow_gameover() -> void:
 		await press("confirm")
 		ok = await until(func() -> bool: return battle() != null and battle().started, 20.0)
 		var full: bool = ok and battle().allies.all(func(a): return int(a["hp"]) == int(a["stats"]["hp"]))
-		step("retry restarts the boss fight with the party restored", full)
+		step("retry restarts the boss fight with the party restored", full, "%s %s" % [Progression.difficulty(), str(battle().allies.map(func(a): return "%d/%d" % [a["hp"], a["stats"]["hp"]])) if ok else ""])
 		if ok:
 			await _lose_battle()
 		go = await until(func() -> bool: var cs = get_tree().current_scene; return cs != null and str(cs.scene_file_path).ends_with("GameOver.tscn") and cs != gs0, 30.0)
@@ -853,9 +859,12 @@ func flow_name_entry() -> void:
 		await type_char(HERO[i])
 	step("name entry typed Lucas", ne.current_name() == HERO, ne.current_name())
 	await shot("02_name")
+	choice_queue = [1]
 	await press("confirm")
 	var ok := await until(func() -> bool: return world() != null, 15.0)
 	step("name entry -> world", ok)
+	await until(func() -> bool: return Progression.difficulty() == "easy", 20.0)
+	step("difficulty chosen at new game (easy)", Progression.difficulty() == "easy", Progression.difficulty())
 	step("hero name stored", Game.hero_name() == HERO, Game.hero_name())
 
 
@@ -1234,12 +1243,11 @@ func flow_bosque() -> void:
 		level_party(7)
 		r = await walk_to(Vector2i(13, 3), false, true, 120.0)
 		await until(func() -> bool: return battle() == null and idle(), 180.0)
+		print("PLAYTEST INFO | lobo_alfa at lv 7 (attack-only AI, easy): %s" % ("WIN" if Game.has_flag("alfa_defeated") else "LOSS"))
 	if not Game.has_flag("alfa_defeated"):
-		print("PLAYTEST INFO | lobo_alfa at lv 7 (attack-only AI): LOSS, retry with cheat")
-		cheat = true
+		level_party(8)
 		r = await walk_to(Vector2i(13, 3), false, true, 120.0)
 		await until(func() -> bool: return battle() == null and idle(), 180.0)
-		cheat = false
 	step("lobo_alfa boss defeated", Game.has_flag("alfa_defeated"), r)
 	step("mq03 done -> mq04 active", Quests.status("mq03_bosque") == "done" and Quests.status("mq04_porto") == "active")
 
@@ -1277,7 +1285,12 @@ func flow_golem() -> void:
 	await until(func() -> bool: return battle() == null and idle(), 180.0)
 	print("PLAYTEST INFO | honest golem_cristal at hero lv %d, party %d (attack-only AI): %s" % [lv_nat, (Game.state.get("party", []) as Array).size(), "WIN" if Game.has_flag("golem_defeated") else "LOSS"])
 	if not Game.has_flag("golem_defeated"):
-		level_party(12)
+		level_party(14)
+		await jump("cavernas_cristal", 25, 8, "up")
+		r = await walk_to(Vector2i(25, 5), false, true, 60.0)
+		await until(func() -> bool: return battle() == null and idle(), 180.0)
+		print("PLAYTEST INFO | golem_cristal at lv 14 (attack-only AI, easy): %s" % ("WIN" if Game.has_flag("golem_defeated") else "LOSS"))
+	if not Game.has_flag("golem_defeated"):
 		cheat = true
 		await jump("cavernas_cristal", 25, 8, "up")
 		r = await walk_to(Vector2i(25, 5), false, true, 60.0)

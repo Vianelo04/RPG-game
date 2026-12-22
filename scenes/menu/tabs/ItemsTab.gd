@@ -254,7 +254,7 @@ func handle(ev: InputEvent) -> bool:
 		var field_ok: bool = it.get("kind") == "consumable" and (it.get("use") == "field" or it.get("use") == "both") and it.get("target") != "enemy" and it.get("target") != "allEnemies"
 		if not field_ok:
 			Sfx.play("error")
-			toast(I18n.t("menu_cannot_use_here"), false)
+			toast(I18n.t("relic_use_hint") if str(it.get("kind", "")) == "relic" else I18n.t("menu_cannot_use_here"), false)
 			return true
 		Sfx.play("confirm")
 		var eff = it.get("effect", {})

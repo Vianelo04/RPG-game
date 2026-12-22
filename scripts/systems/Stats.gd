@@ -19,6 +19,8 @@ const MSG := {
 	"skill_req_level": {"pt": "Requer nível {level}", "en": "Requires Level {level}", "it": "Richiede livello {level}", "es": "Requiere nivel {level}", "ja": "レベル{level}以上が必要"},
 	"skill_req_skill": {"pt": "Requer: {skill}", "en": "Requires: {skill}", "it": "Richiede: {skill}", "es": "Requiere: {skill}", "ja": "前提スキル：{skill}"},
 	"skill_no_points": {"pt": "Pontos insuficientes", "en": "Not enough points", "it": "Punti insufficienti", "es": "Puntos insuficientes", "ja": "ポイントが足りません"},
+	"skill_no_ap": {"pt": "AP insuficiente ({n})", "en": "Not enough AP ({n})", "it": "PA insufficienti ({n})", "es": "PA insuficientes ({n})", "ja": "APが足りない（{n}）"},
+	"skill_branch_pending": {"pt": "Escolha uma ramificação primeiro", "en": "Choose a branch first", "it": "Scegli prima un ramo", "es": "Elige primero una rama", "ja": "先に派生を選ぼう"},
 }
 
 
@@ -108,6 +110,10 @@ static func get_stats(member: Variant) -> Dictionary:
 				flat[k] += num(ist[k], 0.0)
 			elif regen.has(k):
 				regen[k] += num(ist[k], 0.0)
+	var mid := str(member.get("id", ""))
+	if mid != "":
+		for k in KEYS:
+			flat[k] = float(flat[k]) * Progression.temperament_mult(mid, k)
 	var pct := {}
 	for b in field_buffs(member):
 		var p := num(b.get("pct"), 0.0)
@@ -167,12 +173,17 @@ static func gain_xp(member: Dictionary, amount: Variant) -> Array:
 	while member["level"] < MAX_LEVEL and member["xp"] >= xp_to_next(member["level"]):
 		member["xp"] -= xp_to_next(member["level"])
 		member["level"] += 1
+		var before := get_stats(member)
 		member["base"] = class_base(str(member.get("classId", "knight")), member["level"])
-		var skp := 1 + (1 if member["level"] % 5 == 0 else 0)
 		member["statPoints"] = int(num(member.get("statPoints"), 0.0)) + 3
-		member["skillPoints"] = int(num(member.get("skillPoints"), 0.0)) + skp
-		heal_full(member)
-		events.append({"level": member["level"], "gained_stat_points": 3, "gained_skill_points": skp, "new_skills": unlocked_at(member, member["level"]), "member_id": str(member.get("id", ""))})
+		if Progression.full_heal_on_level():
+			heal_full(member)
+		else:
+			var after := get_stats(member)
+			for k in ["hp", "mp", "sp"]:
+				var gain := maxi(0, int(after[k]) - int(before[k]))
+				member[k] = clampi(int(num(member.get(k), 0.0)) + gain, 0, int(after[k]))
+		events.append({"level": member["level"], "gained_stat_points": 3, "gained_skill_points": 0, "new_skills": unlocked_at(member, member["level"]), "member_id": str(member.get("id", ""))})
 	if member["level"] >= MAX_LEVEL:
 		member["xp"] = 0
 	return events
@@ -183,6 +194,8 @@ static func allocate(member: Dictionary, stat: String, n: int = 1) -> bool:
 	if member.is_empty() or not PER_POINT.has(stat):
 		return false
 	if int(num(member.get("statPoints"), 0.0)) < k:
+		return false
+	if not Progression.can_alloc(member, stat, k):
 		return false
 	var before := get_stats(member)
 	if not member.get("alloc") is Dictionary:
@@ -243,11 +256,17 @@ static func effective_skill(member: Dictionary, skill_id: String) -> Dictionary:
 	if member.get("skills") is Dictionary:
 		owned = int(num(member["skills"].get(skill_id), 0.0))
 	var level := clampi(owned if owned > 0 else 1, 1, int(num(sk.get("maxLevel"), 5.0)))
-	var power := roundf(num(sk.get("power"), 1.0) * (1.0 + float(level - 1) * 0.12) * 1000.0) / 1000.0
+	var power := num(sk.get("power"), 1.0) * (1.0 + float(level - 1) * 0.12)
 	var out := sk.duplicate(true)
 	out["level"] = level
 	out["power"] = power
-	out["cost"] = (sk.get("cost", {}) as Dictionary).duplicate() if sk.get("cost") is Dictionary else {}
+	var cost: Dictionary = (sk.get("cost", {}) as Dictionary).duplicate() if sk.get("cost") is Dictionary else {}
+	for ck in cost:
+		var cv := num(cost[ck], 0.0)
+		cost[ck] = int(ceil(cv * Progression.level_cost_mult(level))) if cv > 0.0 else 0
+	out["cost"] = cost
+	Progression.apply_mods(out, Progression.active_mods(member, skill_id))
+	out["power"] = roundf(num(out.get("power"), 1.0) * 1000.0) / 1000.0
 	return out
 
 
@@ -275,9 +294,11 @@ static func can_learn(member: Dictionary, skill_id: String) -> Dictionary:
 		for id in need:
 			if int(num(skills.get(id), 0.0)) <= 0:
 				return {"ok": false, "reason": say("skill_req_skill", {"skill": Db.skill_name(str(id))})}
-	var cost := maxi(1, int(num(node.get("cost"), 1.0)))
-	if int(num(member.get("skillPoints"), 0.0)) < cost:
-		return {"ok": false, "reason": say("skill_no_points")}
+	if cur > 0 and Progression.pending_branch(member, skill_id) > 0:
+		return {"ok": false, "reason": say("skill_branch_pending")}
+	var cost := Progression.next_cost(member, skill_id)
+	if Progression.ap_of(member) < cost:
+		return {"ok": false, "reason": say("skill_no_ap", {"n": cost}), "cost": cost, "short": true}
 	return {"ok": true, "reason": "", "cost": cost}
 
 
@@ -287,9 +308,14 @@ static func learn(member: Dictionary, skill_id: String) -> Dictionary:
 		return r
 	if not member.get("skills") is Dictionary:
 		member["skills"] = {}
-	member["skills"][skill_id] = int(num(member["skills"].get(skill_id), 0.0)) + 1
-	member["skillPoints"] = int(member["skillPoints"]) - int(r["cost"])
-	return {"ok": true, "level": member["skills"][skill_id]}
+	var was := int(num(member["skills"].get(skill_id), 0.0))
+	member["skills"][skill_id] = was + 1
+	Progression.add_ap(member, -int(r["cost"]))
+	if was == 0 and Progression.equipable(skill_id) and Progression.equipped(member).size() < Progression.MAX_EQUIP:
+		var eq := Progression.equipped(member)
+		eq.append(skill_id)
+		member["equipped"] = eq
+	return {"ok": true, "level": member["skills"][skill_id], "branch": Progression.pending_branch(member, skill_id)}
 
 
 static func starter_skills(member: Dictionary) -> void:
@@ -303,3 +329,4 @@ static func starter_skills(member: Dictionary) -> void:
 		if is_starter and _node_level(n) <= int(num(member.get("level"), 1.0)) and Db.skills.has(sid):
 			if int(num(member["skills"].get(sid), 0.0)) <= 0:
 				member["skills"][sid] = 1
+	Progression.auto_fill(member)

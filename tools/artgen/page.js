@@ -24,7 +24,16 @@ function savePng(file, dataUrl) {
 }
 
 function loadData(root) {
-  const d = (n) => JSON.parse(fs.readFileSync(path.join(root, 'data', n + '.json'), 'utf8'));
+  const d = (n) => {
+    const out = JSON.parse(fs.readFileSync(path.join(root, 'data', n + '.json'), 'utf8'));
+    const dir = path.join(root, 'data', n);
+    if (fs.existsSync(dir)) {
+      fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort().forEach((f) => {
+        Object.assign(out, JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
+      });
+    }
+    return out;
+  };
   return { characters: d('characters'), enemies: d('enemies'), maps: d('maps'), items: d('items') };
 }
 

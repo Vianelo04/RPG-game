@@ -36,6 +36,110 @@
    "it": "Gentile, esitante, testardo quando conta",
    "es": "Amable, vacilante, terco cuando importa",
    "ja": "優しく迷いがちだが、大事な時には頑固"
+  },
+  "passives": [
+   {
+    "id": "aren_alternancia",
+    "role": true,
+    "value": {
+     "dmg": 0.2
+    },
+    "name": {
+     "pt": "Lâmina e Faísca",
+     "en": "Blade and Spark",
+     "it": "Lama e Scintilla",
+     "es": "Hoja y Chispa",
+     "ja": "刃と火花"
+    },
+    "desc": {
+     "pt": "Alternar golpe físico e mágico fortalece o próximo ataque em 20%.",
+     "en": "Alternating physical and magic attacks empowers the next hit by 20%.",
+     "it": "Alternare attacchi fisici e magici potenzia il colpo successivo del 20%.",
+     "es": "Alternar ataques físicos y mágicos potencia el siguiente golpe un 20%.",
+     "ja": "物理と魔法を交互に使うと次の攻撃が20%強化される。"
+    }
+   },
+   {
+    "id": "aren_teimosia",
+    "unlock": {
+     "level": 8
+    },
+    "value": {
+     "dmg": 0.2
+    },
+    "name": {
+     "pt": "Teimosia",
+     "en": "Stubborn Streak",
+     "it": "Testardaggine",
+     "es": "Terquedad",
+     "ja": "意地"
+    },
+    "desc": {
+     "pt": "Com menos de 30% de PV, causa 20% a mais de dano. Ele não desiste quando importa.",
+     "en": "Below 30% HP, deals 20% more damage. He won't give up when it matters.",
+     "it": "Sotto il 30% di PV infligge il 20% di danni in più. Non si arrende quando conta.",
+     "es": "Con menos del 30% de PV, inflige un 20% más de daño. No se rinde cuando importa.",
+     "ja": "HP30%未満で与ダメージ20%上昇。大事な時は諦めない。"
+    }
+   },
+   {
+    "id": "aren_forja",
+    "unlock": {
+     "level": 15
+    },
+    "value": {
+     "dmg": 0.1
+    },
+    "name": {
+     "pt": "Calor da Bigorna",
+     "en": "Anvil Heat",
+     "it": "Calore dell'Incudine",
+     "es": "Calor del Yunque",
+     "ja": "金床の熱"
+    },
+    "desc": {
+     "pt": "Técnicas de fogo causam 10% a mais de dano. Anos de forja ensinam a domar a chama.",
+     "en": "Fire techniques deal 10% more damage. Years at the forge taught him to tame flame.",
+     "it": "Le tecniche di fuoco infliggono il 10% di danni in più. Anni di forgia insegnano a domare la fiamma.",
+     "es": "Las técnicas de fuego infligen un 10% más de daño. Años de forja enseñan a domar la llama.",
+     "ja": "炎の技のダメージ10%上昇。鍛冶場の年月が炎の扱いを教えた。"
+    }
+   },
+   {
+    "id": "aren_lyra",
+    "unlock": {
+     "flag": "lyra_freed"
+    },
+    "value": {
+     "fulgor": 15
+    },
+    "name": {
+     "pt": "Promessa à Irmã",
+     "en": "Promise to a Sister",
+     "it": "Promessa alla Sorella",
+     "es": "Promesa a la Hermana",
+     "ja": "妹への約束"
+    },
+    "desc": {
+     "pt": "Depois de libertar Lyra, começa cada batalha com 15 de Fulgor.",
+     "en": "After freeing Lyra, starts every battle with 15 Fulgor.",
+     "it": "Dopo aver liberato Lyra, inizia ogni battaglia con 15 di Fulgore.",
+     "es": "Tras liberar a Lyra, empieza cada combate con 15 de Fulgor.",
+     "ja": "リラを解放した後、戦闘開始時にフルゴール15を得る。"
+    }
+   }
+  ],
+  "temperament": {
+   "up": "res",
+   "down": "spd",
+   "pct": 0.1,
+   "name": {
+    "pt": "Hesitante",
+    "en": "Hesitant",
+    "it": "Esitante",
+    "es": "Vacilante",
+    "ja": "ためらいがち"
+   }
   }
  },
  "brann": {
@@ -85,7 +189,86 @@
    "es": "Gruñón por fuera, tierno por dentro",
    "ja": "外は無愛想、中は情に厚い"
   },
-  "joinsAt": "brann_joined"
+  "joinsAt": "brann_joined",
+  "passives": [
+   {
+    "id": "brann_muralha_viva",
+    "role": true,
+    "value": {
+     "share": 0.4
+    },
+    "name": {
+     "pt": "Muralha Viva",
+     "en": "Living Wall",
+     "it": "Muro Vivente",
+     "es": "Muralla Viva",
+     "ja": "生ける城壁"
+    },
+    "desc": {
+     "pt": "Quando um aliado com menos de 35% de PV é atingido, Brann recebe 40% do dano no lugar dele.",
+     "en": "When an ally below 35% HP is hit, Brann takes 40% of the damage instead.",
+     "it": "Quando un alleato sotto il 35% di PV viene colpito, Brann subisce il 40% del danno al suo posto.",
+     "es": "Cuando un aliado con menos del 35% de PV recibe un golpe, Brann absorbe el 40% del daño.",
+     "ja": "HP35%未満の味方が攻撃されると、ブランがダメージの40%を肩代わりする。"
+    }
+   },
+   {
+    "id": "brann_coracao_mole",
+    "unlock": {
+     "level": 10
+    },
+    "value": {},
+    "name": {
+     "pt": "Coração Mole",
+     "en": "Soft Heart",
+     "it": "Cuore Tenero",
+     "es": "Corazón Blando",
+     "ja": "情に厚い"
+    },
+    "desc": {
+     "pt": "Quando um aliado cai, Brann fica furioso: ATQ e DEF sobem um nível.",
+     "en": "When an ally falls, Brann gets angry: ATK and DEF rise one stage.",
+     "it": "Quando un alleato cade, Brann si infuria: ATT e DIF salgono di un livello.",
+     "es": "Cuando un aliado cae, Brann se enfurece: ATQ y DEF suben un nivel.",
+     "ja": "味方が倒れるとブランが激怒し、攻撃と防御が1段階上がる。"
+    }
+   },
+   {
+    "id": "brann_veterano",
+    "unlock": {
+     "level": 18
+    },
+    "value": {
+     "cut": 0.15
+    },
+    "name": {
+     "pt": "Veterano da Guarda",
+     "en": "Guard Veteran",
+     "it": "Veterano della Guardia",
+     "es": "Veterano de la Guardia",
+     "ja": "古参の衛兵"
+    },
+    "desc": {
+     "pt": "Anos de serviço: recebe 15% menos dano de chefes.",
+     "en": "Years of service: takes 15% less damage from bosses.",
+     "it": "Anni di servizio: subisce il 15% di danni in meno dai boss.",
+     "es": "Años de servicio: recibe un 15% menos de daño de los jefes.",
+     "ja": "長年の軍務で、ボスから受けるダメージが15%減る。"
+    }
+   }
+  ],
+  "temperament": {
+   "up": "def",
+   "down": "spd",
+   "pct": 0.1,
+   "name": {
+    "pt": "Rabugento",
+    "en": "Grumpy",
+    "it": "Brontolone",
+    "es": "Gruñón",
+    "ja": "頑固"
+   }
+  }
  },
  "sef": {
   "id": "sef",
@@ -134,7 +317,88 @@
    "es": "Sarcástica, leal sin admitirlo",
    "ja": "皮肉屋だが、認めずとも誠実"
   },
-  "joinsAt": "sef_joined"
+  "joinsAt": "sef_joined",
+  "passives": [
+   {
+    "id": "sef_primeiro_golpe",
+    "role": true,
+    "value": {
+     "dmg": 0.25
+    },
+    "name": {
+     "pt": "Primeiro Golpe",
+     "en": "First Strike",
+     "it": "Primo Colpo",
+     "es": "Primer Golpe",
+     "ja": "先手必殺"
+    },
+    "desc": {
+     "pt": "Causa 25% a mais de dano em alvos que ainda não agiram na rodada.",
+     "en": "Deals 25% more damage to targets that haven't acted yet this round.",
+     "it": "Infligge il 25% di danni in più ai bersagli che non hanno ancora agito nel turno.",
+     "es": "Inflige un 25% más de daño a objetivos que aún no actuaron en la ronda.",
+     "ja": "そのラウンドでまだ行動していない相手へのダメージ25%上昇。"
+    }
+   },
+   {
+    "id": "sef_maos_leves",
+    "unlock": {
+     "level": 12
+    },
+    "value": {
+     "gold": 0.1
+    },
+    "name": {
+     "pt": "Mãos Leves",
+     "en": "Light Fingers",
+     "it": "Mani Leste",
+     "es": "Manos Ligeras",
+     "ja": "手癖"
+    },
+    "desc": {
+     "pt": "Com Sef no grupo, as batalhas rendem 10% a mais de ouro. Ninguém pergunta de onde veio.",
+     "en": "With Sef in the party, battles yield 10% more gold. Nobody asks where it came from.",
+     "it": "Con Sef nel gruppo, le battaglie fruttano il 10% d'oro in più. Nessuno chiede da dove venga.",
+     "es": "Con Sef en el grupo, los combates dan un 10% más de oro. Nadie pregunta de dónde sale.",
+     "ja": "セフがいると戦闘のゴールドが10%増える。出所は誰も聞かない。"
+    }
+   },
+   {
+    "id": "sef_esquiva",
+    "unlock": {
+     "level": 20
+    },
+    "value": {
+     "chance": 0.12
+    },
+    "name": {
+     "pt": "Sempre Pronta pra Fugir",
+     "en": "Always Ready to Run",
+     "it": "Sempre Pronta a Scappare",
+     "es": "Siempre Lista para Huir",
+     "ja": "逃げ足"
+    },
+    "desc": {
+     "pt": "12% de chance de esquivar completamente de um ataque inimigo.",
+     "en": "12% chance to completely dodge an enemy attack.",
+     "it": "12% di probabilità di schivare del tutto un attacco nemico.",
+     "es": "12% de probabilidad de esquivar por completo un ataque enemigo.",
+     "ja": "12%の確率で敵の攻撃を完全に回避する。"
+    }
+   }
+  ],
+  "temperament": {
+   "up": "spd",
+   "down": "def",
+   "pct": 0.1,
+   "name": {
+    "pt": "Arisca",
+    "en": "Skittish",
+    "it": "Sfuggente",
+    "es": "Arisca",
+    "ja": "すばしこい"
+   }
+  }
  },
  "mira": {
   "id": "mira",
@@ -183,7 +447,88 @@
    "es": "Ansiosa, brillante, aprende a confiar en sí misma",
    "ja": "不安がりで聡明、自分を信じることを学ぶ"
   },
-  "joinsAt": "mira_joined"
+  "joinsAt": "mira_joined",
+  "passives": [
+   {
+    "id": "mira_escudo_estudioso",
+    "role": true,
+    "value": {
+     "turns": 2
+    },
+    "name": {
+     "pt": "Cuidado Meticuloso",
+     "en": "Meticulous Care",
+     "it": "Cura Meticolosa",
+     "es": "Cuidado Meticuloso",
+     "ja": "念入りな手当て"
+    },
+    "desc": {
+     "pt": "Suas curas também dão +1 nível de DEF ao alvo por 2 rodadas.",
+     "en": "Her heals also give the target +1 DEF stage for 2 rounds.",
+     "it": "Le sue cure danno anche +1 livello di DIF al bersaglio per 2 turni.",
+     "es": "Sus curas también dan +1 nivel de DEF al objetivo durante 2 rondas.",
+     "ja": "回復した味方の防御も2ラウンド1段階上げる。"
+    }
+   },
+   {
+    "id": "mira_anotacoes",
+    "unlock": {
+     "level": 12
+    },
+    "value": {
+     "turns": 1
+    },
+    "name": {
+     "pt": "Notas de Rodapé",
+     "en": "Footnotes",
+     "it": "Note a Piè di Pagina",
+     "es": "Notas al Pie",
+     "ja": "脚注"
+    },
+    "desc": {
+     "pt": "Os enfraquecimentos que Mira aplica duram 1 rodada a mais.",
+     "en": "Debuffs Mira applies last 1 extra round.",
+     "it": "Gli indebolimenti applicati da Mira durano 1 turno in più.",
+     "es": "Los debilitamientos que aplica Mira duran 1 ronda más.",
+     "ja": "ミラがかける弱体効果が1ラウンド長く続く。"
+    }
+   },
+   {
+    "id": "mira_confianca",
+    "unlock": {
+     "level": 20
+    },
+    "value": {
+     "heal": 0.15
+    },
+    "name": {
+     "pt": "Confiança Própria",
+     "en": "Self-Belief",
+     "it": "Fiducia in Sé",
+     "es": "Confianza Propia",
+     "ja": "自信"
+    },
+    "desc": {
+     "pt": "Ela enfim acredita em si: curas 15% mais fortes.",
+     "en": "She finally believes in herself: heals are 15% stronger.",
+     "it": "Finalmente crede in sé: cure più forti del 15%.",
+     "es": "Por fin cree en sí misma: curas un 15% más fuertes.",
+     "ja": "ついに自分を信じられた。回復量15%上昇。"
+    }
+   }
+  ],
+  "temperament": {
+   "up": "mag",
+   "down": "def",
+   "pct": 0.1,
+   "name": {
+    "pt": "Ansiosa",
+    "en": "Anxious",
+    "it": "Ansiosa",
+    "es": "Ansiosa",
+    "ja": "心配性"
+   }
+  }
  },
  "kael": {
   "id": "kael",
@@ -232,7 +577,88 @@
    "es": "Engreído, encantador, más frágil de lo que parece",
    "ja": "自信過剰で魅力的、見た目より脆い"
   },
-  "joinsAt": "kael_joined"
+  "joinsAt": "kael_joined",
+  "passives": [
+   {
+    "id": "kael_presa_marcada",
+    "role": true,
+    "value": {
+     "dmg": 0.3
+    },
+    "name": {
+     "pt": "Presa Marcada",
+     "en": "Marked Prey",
+     "it": "Preda Marchiata",
+     "es": "Presa Marcada",
+     "ja": "獲物の印"
+    },
+    "desc": {
+     "pt": "Causa 30% a mais de dano em alvos marcados (com DEF reduzida).",
+     "en": "Deals 30% more damage to marked targets (with lowered DEF).",
+     "it": "Infligge il 30% di danni in più ai bersagli marchiati (con DIF ridotta).",
+     "es": "Inflige un 30% más de daño a objetivos marcados (con DEF reducida).",
+     "ja": "印のついた（防御低下中の）相手へのダメージ30%上昇。"
+    }
+   },
+   {
+    "id": "kael_pose",
+    "unlock": {
+     "level": 18
+    },
+    "value": {
+     "crit": 0.1
+    },
+    "name": {
+     "pt": "Pose de Herdeiro",
+     "en": "Heir's Poise",
+     "it": "Posa da Erede",
+     "es": "Pose de Heredero",
+     "ja": "御曹司の構え"
+    },
+    "desc": {
+     "pt": "Com PV cheios, +10% de chance de crítico. Mais frágil do que parece.",
+     "en": "At full HP, +10% critical chance. More fragile than he looks.",
+     "it": "Con PV pieni, +10% di probabilità di critico. Più fragile di quanto sembri.",
+     "es": "Con los PV llenos, +10% de probabilidad de crítico. Más frágil de lo que parece.",
+     "ja": "HP満タンの時、会心率+10%。見た目より脆い。"
+    }
+   },
+   {
+    "id": "kael_sobrenome",
+    "unlock": {
+     "level": 24
+    },
+    "value": {
+     "dmg": 0.15
+    },
+    "name": {
+     "pt": "Mais que um Sobrenome",
+     "en": "More Than a Surname",
+     "it": "Più di un Cognome",
+     "es": "Más que un Apellido",
+     "ja": "名字以上のもの"
+    },
+    "desc": {
+     "pt": "Contra chefes, causa 15% a mais de dano. Ele quer provar quem é.",
+     "en": "Against bosses, deals 15% more damage. He wants to prove who he is.",
+     "it": "Contro i boss infligge il 15% di danni in più. Vuole dimostrare chi è.",
+     "es": "Contra jefes, inflige un 15% más de daño. Quiere demostrar quién es.",
+     "ja": "ボスへのダメージ15%上昇。自分が何者かを証明したい。"
+    }
+   }
+  ],
+  "temperament": {
+   "up": "atk",
+   "down": "hp",
+   "pct": 0.1,
+   "name": {
+    "pt": "Convencido",
+    "en": "Cocky",
+    "it": "Spavaldo",
+    "es": "Engreído",
+    "ja": "うぬぼれ屋"
+   }
+  }
  },
  "tova": {
   "id": "tova",
@@ -281,7 +707,89 @@
    "es": "Alegre, competitiva, protectora feroz",
    "ja": "陽気で負けず嫌い、仲間思いの猛者"
   },
-  "joinsAt": "tova_freed"
+  "joinsAt": "tova_freed",
+  "passives": [
+   {
+    "id": "tova_sangue_quente",
+    "role": true,
+    "value": {
+     "dmg": 0.08,
+     "max": 5
+    },
+    "name": {
+     "pt": "Sangue Quente",
+     "en": "Hot Blood",
+     "it": "Sangue Caldo",
+     "es": "Sangre Caliente",
+     "ja": "熱血"
+    },
+    "desc": {
+     "pt": "Cada golpe recebido na batalha aumenta seu dano em 8% (até +40%).",
+     "en": "Each hit taken in the fight raises her damage by 8% (up to +40%).",
+     "it": "Ogni colpo subito in battaglia aumenta i suoi danni dell'8% (fino a +40%).",
+     "es": "Cada golpe recibido en el combate aumenta su daño un 8% (hasta +40%).",
+     "ja": "戦闘中に攻撃を受けるたび与ダメージ8%上昇（最大+40%）。"
+    }
+   },
+   {
+    "id": "tova_risada",
+    "unlock": {
+     "level": 20
+    },
+    "value": {
+     "fulgor": 10
+    },
+    "name": {
+     "pt": "Risada Contagiante",
+     "en": "Contagious Laugh",
+     "it": "Risata Contagiosa",
+     "es": "Risa Contagiosa",
+     "ja": "豪快な笑い"
+    },
+    "desc": {
+     "pt": "Suas técnicas de reforço também dão +10 de Fulgor a quem recebe.",
+     "en": "Her buff techniques also give +10 Fulgor to whoever they affect.",
+     "it": "Le sue tecniche di potenziamento danno anche +10 di Fulgore a chi le riceve.",
+     "es": "Sus técnicas de refuerzo también dan +10 de Fulgor a quien las recibe.",
+     "ja": "強化技を受けた味方のフルゴールも10増える。"
+    }
+   },
+   {
+    "id": "tova_bigorna",
+    "unlock": {
+     "level": 26
+    },
+    "value": {
+     "cut": 0.1
+    },
+    "name": {
+     "pt": "Couro de Bigorna",
+     "en": "Anvil Hide",
+     "it": "Pelle d'Incudine",
+     "es": "Piel de Yunque",
+     "ja": "金床の肌"
+    },
+    "desc": {
+     "pt": "Com menos de 50% de PV, recebe 10% menos dano.",
+     "en": "Below 50% HP, takes 10% less damage.",
+     "it": "Sotto il 50% di PV subisce il 10% di danni in meno.",
+     "es": "Con menos del 50% de PV, recibe un 10% menos de daño.",
+     "ja": "HP50%未満の時、受けるダメージが10%減る。"
+    }
+   }
+  ],
+  "temperament": {
+   "up": "hp",
+   "down": "res",
+   "pct": 0.1,
+   "name": {
+    "pt": "Competitiva",
+    "en": "Competitive",
+    "it": "Competitiva",
+    "es": "Competitiva",
+    "ja": "負けず嫌い"
+   }
+  }
  },
  "lyra": {
   "id": "lyra",

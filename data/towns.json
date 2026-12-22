@@ -1,0 +1,199 @@
+{
+ "periodsCond": {
+  "quest": "mq02_trilha",
+  "status": "started"
+ },
+ "stepsPerPeriod": 160,
+ "outdoorSets": [
+  "town",
+  "grass",
+  "forest",
+  "snow",
+  "desert"
+ ],
+ "tints": {
+  "outdoor": {
+   "dia": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "entardecer": [
+    0.94,
+    0.72,
+    0.58
+   ],
+   "noite": [
+    0.46,
+    0.52,
+    0.78
+   ]
+  },
+  "interior": {
+   "dia": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "entardecer": [
+    1.0,
+    0.92,
+    0.84
+   ],
+   "noite": [
+    0.82,
+    0.8,
+    0.92
+   ]
+  }
+ },
+ "stages": [
+  {
+   "id": "s4",
+   "cond": {
+    "flag": "aurora_rekindled"
+   }
+  },
+  {
+   "id": "s3",
+   "cond": {
+    "flag": "lyra_freed"
+   }
+  },
+  {
+   "id": "s2",
+   "cond": {
+    "flag": "tova_freed"
+   }
+  },
+  {
+   "id": "s1",
+   "cond": {
+    "flag": "alfa_defeated"
+   }
+  },
+  {
+   "id": "s0"
+  }
+ ],
+ "ash": {
+  "perEnemy": 1,
+  "boss": 5
+ },
+ "drops": [
+  {
+   "item": "minerio_bruto",
+   "chance": 0.22,
+   "minLevel": 0
+  },
+  {
+   "item": "aco_lumen",
+   "chance": 0.1,
+   "minLevel": 12
+  },
+  {
+   "item": "nucleo_estelar",
+   "chance": 0.0,
+   "minLevel": 18,
+   "bossOnly": true,
+   "bossSure": true
+  }
+ ],
+ "milestones": [
+  {
+   "at": 20,
+   "script": "tw_m1"
+  },
+  {
+   "at": 60,
+   "script": "tw_m2"
+  },
+  {
+   "at": 120,
+   "script": "tw_m3"
+  },
+  {
+   "at": 200,
+   "script": "tw_m4"
+  },
+  {
+   "at": 300,
+   "script": "tw_m5"
+  }
+ ],
+ "upgrade": [
+  {
+   "goldFactor": 0.4,
+   "minGold": 60,
+   "mats": {
+    "minerio_bruto": 1
+   }
+  },
+  {
+   "goldFactor": 0.7,
+   "minGold": 150,
+   "mats": {
+    "minerio_bruto": 2,
+    "aco_lumen": 1
+   }
+  },
+  {
+   "goldFactor": 1.1,
+   "minGold": 400,
+   "mats": {
+    "aco_lumen": 2,
+    "nucleo_estelar": 1
+   }
+  }
+ ],
+ "notebook": [
+  {
+   "quest": "mq01_cinzas_vila",
+   "text": "tw_nb_1"
+  },
+  {
+   "quest": "mq02_trilha",
+   "text": "tw_nb_2"
+  },
+  {
+   "quest": "mq03_bosque",
+   "text": "tw_nb_3"
+  },
+  {
+   "quest": "mq04_porto",
+   "text": "tw_nb_4"
+  },
+  {
+   "quest": "mq05_cavernas",
+   "text": "tw_nb_5"
+  },
+  {
+   "quest": "mq06_asas",
+   "text": "tw_nb_6"
+  },
+  {
+   "quest": "mq07_picos",
+   "text": "tw_nb_7"
+  },
+  {
+   "quest": "mq08_fortaleza",
+   "text": "tw_nb_8"
+  },
+  {
+   "quest": "mq09_carta",
+   "text": "tw_nb_9"
+  },
+  {
+   "quest": "mq10_ruinas",
+   "text": "tw_nb_10"
+  },
+  {
+   "quest": "mq11_verdade",
+   "text": "tw_nb_11"
+  },
+  {
+   "quest": "mq12_aurora",
+   "text": "tw_nb_12"
+  }
+ ]
+}

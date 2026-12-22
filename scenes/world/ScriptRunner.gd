@@ -8,7 +8,7 @@ const DIALOG_SCENE := "res://scenes/world/Dialog.tscn"
 const CINEMATIC_SCENE := "res://scenes/title/Cinematic.tscn"
 const NAME_ENTRY_SCENE := "res://scenes/title/NameEntry.tscn"
 const SHOP_SCENE := "res://scenes/menu/Shop.tscn"
-const PAUSE_CMDS := ["wait", "emote", "fade", "move", "warp", "tutorial", "shop", "save", "battle", "cinematic", "name_entry", "title_card", "shake", "heal"]
+const PAUSE_CMDS := ["towns", "wait", "emote", "fade", "move", "warp", "tutorial", "shop", "save", "battle", "cinematic", "name_entry", "title_card", "shake", "heal"]
 
 static var active_count := 0
 
@@ -73,6 +73,12 @@ static func eval_cond(c: Variant) -> bool:
 			if eval_cond(x):
 				return true
 		return false
+	if c.has("period"):
+		return Towns.period_is(c["period"])
+	if c.has("stage"):
+		return Towns.stage() == str(c["stage"])
+	if c.has("ash"):
+		return Towns.ash_given() >= int(c["ash"])
 	return true
 
 
@@ -415,6 +421,22 @@ func _exec(cmd: Dictionary, before_choice: bool) -> void:
 			Game.state["y"] = int(wp.get("y", 0))
 			Game.state["dir"] = str(wp.get("dir", "down"))
 		return
+	if cmd.has("difficulty"):
+		Progression.set_difficulty(str(cmd["difficulty"]))
+		Toast.push(I18n.t("diff_set", {"name": Progression.diff_name()}), UiKit.GOLD)
+		return
+	if cmd.has("respec"):
+		var rr := Progression.respec_party()
+		if rr.get("ok", false):
+			Sfx.play("coin")
+			Toast.push(I18n.t("respec_done", {"n": int(rr["cost"])}), UiKit.GOOD)
+		elif str(rr.get("reason", "")) == "gold":
+			Sfx.play("error")
+			Toast.push(I18n.t("respec_no_gold", {"n": int(rr["cost"])}), UiKit.BAD)
+		else:
+			Sfx.play("error")
+			Toast.push(I18n.t("respec_nothing"), UiKit.BAD)
+		return
 	if cmd.has("tutorial"):
 		if Tutorial.trigger(str(cmd["tutorial"])):
 			await Tutorial.wait_closed()
@@ -436,6 +458,10 @@ func _exec(cmd: Dictionary, before_choice: bool) -> void:
 		if ResourceLoader.exists(CINEMATIC_SCENE):
 			var node := Game.push_overlay(CINEMATIC_SCENE, {"name": cname, "overlay": true})
 			await _wait_node(node)
+		return
+	if cmd.has("towns"):
+		await Towns.run(cmd, self)
+		_refresh_world()
 		return
 	if cmd.has("name_entry"):
 		if ResourceLoader.exists(NAME_ENTRY_SCENE):

@@ -112,6 +112,8 @@ func label_for(id: String) -> String:
 			return I18n.t("settings_fullscreen")
 		"defense":
 			return I18n.t("settings_defense_window")
+		"difficulty":
+			return I18n.t("settings_difficulty")
 		"controls":
 			return I18n.t("settings_controls")
 		"reset":
@@ -141,19 +143,23 @@ func value_for(id: String) -> String:
 			return I18n.t("ui_on") if Settings.fullscreen else I18n.t("ui_off")
 		"defense":
 			return I18n.t("settings_defense_" + Settings.defense_window)
+		"difficulty":
+			return Progression.diff_name()
 	return ""
 
 
 func _build_rows() -> void:
 	var vx := 216.0
 	var vw := AREA_W - vx - 8
-	for i in ROWS.size():
-		var id: String = ROWS[i]
-		var y := i * (18 if ROWS.size() <= 11 else 17)
+	var rl := rows()
+	var step := mini(18, int(floor(AREA_H / float(rl.size()))))
+	for i in rl.size():
+		var id: String = rl[i]
+		var y := i * step
 		var sel := focused and i == row
 		if i % 2 == 1:
-			_add(K.rect(Rect2(0, y, AREA_W, 18), Color(1, 1, 1, 0.045)))
-		_add(K.row_bg(Rect2(0, y, AREA_W, 18), sel, true))
+			_add(K.rect(Rect2(0, y, AREA_W, step), Color(1, 1, 1, 0.045)))
+		_add(K.row_bg(Rect2(0, y, AREA_W, step), sel, true))
 		var lc := UiKit.GOLD if sel else UiKit.TEXT
 		_add(K.lbl(label_for(id), lc, Vector2(10, y + 1), vx - 16))
 		if id == "controls" or id == "reset":
@@ -186,8 +192,16 @@ func _build_controls() -> void:
 		_add(K.lbl(I18n.t(str(CONTROLS[i][1])), UiKit.TEXT, Vector2(184, y + 1), AREA_W - 192))
 
 
+func rows() -> Array:
+	if Game.state.is_empty() or not Game.in_game():
+		return ROWS
+	var out := ROWS.duplicate()
+	out.insert(out.find("defense") + 1, "difficulty")
+	return out
+
+
 func _change(dir: int) -> void:
-	var id: String = ROWS[row]
+	var id: String = rows()[clampi(row, 0, rows().size() - 1)]
 	match id:
 		"lang":
 			var idx := 0
@@ -213,13 +227,18 @@ func _change(dir: int) -> void:
 			Settings.set_value("fullscreen", not Settings.fullscreen)
 		"defense":
 			Settings.set_value("defense_window", "large" if Settings.defense_window == "normal" else "normal")
+		"difficulty":
+			var di := Progression.DIFFS.find(Progression.difficulty())
+			Progression.set_difficulty(Progression.DIFFS[posmod(di + dir, Progression.DIFFS.size())])
+			Tutorial.trigger("prog_difficulty")
+			Toast.push(I18n.t("diff_desc_" + Progression.difficulty()), UiKit.GOLD)
 		_:
 			return
 	Sfx.play("cursor")
 
 
 func _activate() -> void:
-	var id: String = ROWS[row]
+	var id: String = rows()[clampi(row, 0, rows().size() - 1)]
 	if id == "controls":
 		Sfx.play("open")
 		view = "controls"
@@ -257,10 +276,10 @@ func handle(ev: InputEvent) -> bool:
 			return true
 		return K.pressed(ev, "move_up", true) or K.pressed(ev, "move_down", true) or K.pressed(ev, "move_left", true) or K.pressed(ev, "move_right", true)
 	if K.pressed(ev, "move_up", true):
-		row = posmod(row - 1, ROWS.size())
+		row = posmod(row - 1, rows().size())
 		Sfx.play("cursor")
 	elif K.pressed(ev, "move_down", true):
-		row = posmod(row + 1, ROWS.size())
+		row = posmod(row + 1, rows().size())
 		Sfx.play("cursor")
 	elif K.pressed(ev, "move_left", true):
 		_change(-1)

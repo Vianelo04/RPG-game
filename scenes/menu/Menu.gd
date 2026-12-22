@@ -208,7 +208,7 @@ func member_card(id: String, r: Rect2, selected: bool) -> Control:
 	if int(m.get("hp", 0)) <= 0:
 		f.modulate = Color(1.0, 0.45, 0.45, 0.8)
 	c.add_child(f)
-	if int(m.get("statPoints", 0)) > 0 or int(m.get("skillPoints", 0)) > 0:
+	if int(m.get("statPoints", 0)) > 0 or Progression.has_pending(m) or Progression.can_afford_any(m):
 		c.add_child(K.rect(Rect2(40, 17, 8, 8), UiKit.OUTLINE))
 		c.add_child(K.rect(Rect2(41, 18, 6, 6), UiKit.XP))
 	var bx := 54.0

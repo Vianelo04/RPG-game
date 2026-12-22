@@ -6,7 +6,10 @@ const PAGES := [
 	{"id": "equip", "key": "sheet_equip", "icon": "equip", "script": "res://scenes/menu/tabs/EquipTab.gd", "tut": "menu_sheet_equip"},
 	{"id": "skills", "key": "sheet_skills", "icon": "skills", "script": "res://scenes/menu/tabs/SkillsTab.gd", "tut": "menu_sheet_skills"},
 	{"id": "bond", "key": "sheet_bond_page", "icon": "heart", "script": "res://scenes/menu/tabs/BondTab.gd", "tut": "menu_sheet_bond"},
+	{"id": "relics", "key": "relic_title", "icon": "star", "script": "res://scenes/menu/tabs/RelicTab.gd", "tut": "prog_relics"},
 ]
+const SHEET_PAGES := 4
+const RELIC_PAGE := 5
 
 
 func page_defs() -> Array:
@@ -14,7 +17,22 @@ func page_defs() -> Array:
 
 
 func in_sheet() -> bool:
-	return page > 0
+	return page > 0 and page <= SHEET_PAGES
+
+
+func in_relics() -> bool:
+	return page == RELIC_PAGE
+
+
+func open_relics() -> void:
+	_ensure_pages()
+	var r := roster()
+	if r.focused:
+		r.leave()
+	page = RELIC_PAGE
+	pages[RELIC_PAGE].focused = true
+	refresh()
+	Tutorial.trigger("prog_relics")
 
 
 func handles_pages() -> bool:
@@ -62,7 +80,7 @@ func set_page(i: int) -> void:
 	var old := current_page()
 	if old.focused:
 		old.leave()
-	var n := pages.size() - 1
+	var n := SHEET_PAGES
 	page = 1 + posmod(i - 1, n)
 	var idx := maxi(0, K.member_ids().find(id))
 	current_page().mi = idx
@@ -72,16 +90,30 @@ func set_page(i: int) -> void:
 
 func _sync_member() -> void:
 	var mi: int = current_page().mi
-	for i in range(1, pages.size()):
+	for i in range(1, SHEET_PAGES + 1):
 		pages[i].mi = mi
 
 
 func handle(ev: InputEvent) -> bool:
 	_ensure_pages()
+	if in_relics():
+		var rp := current_page()
+		if rp.handle(ev):
+			return true
+		if K.pressed(ev, "cancel"):
+			Sfx.play("cancel")
+			rp.leave()
+			page = 0
+			refresh()
+			return true
+		return false
 	if not in_sheet():
 		var r := roster()
 		var ok: bool = r.handle(ev)
-		if ok and str(r.request) != "":
+		if ok and str(r.request) == "@relics":
+			r.request = ""
+			open_relics()
+		elif ok and str(r.request) != "":
 			var id := str(r.request)
 			r.request = ""
 			open_sheet(id)
@@ -102,7 +134,7 @@ func handle(ev: InputEvent) -> bool:
 
 
 func leave() -> void:
-	if in_sheet():
+	if in_sheet() or in_relics():
 		var p := current_page()
 		if p.focused:
 			p.leave()
@@ -111,7 +143,7 @@ func leave() -> void:
 
 
 func hints() -> Array:
-	if in_sheet():
+	if in_sheet() or in_relics():
 		return current_page().hints()
 	return roster().hints()
 
@@ -123,6 +155,14 @@ func highlight_member() -> String:
 func draw_header(parent: Control, r: Rect2) -> bool:
 	_ensure_pages()
 	parent.add_child(K.box(r, UiKit.NAVY, UiKit.GOLD_DIM))
+	if in_relics():
+		var ric := K.icon("star", 32)
+		ric.position = r.position + Vector2(10, 16)
+		ric.size = Vector2(32, 32)
+		parent.add_child(ric)
+		parent.add_child(K.lbl(I18n.t("relic_title"), UiKit.GOLD, r.position + Vector2(50, 10), 240))
+		parent.add_child(K.lbl(I18n.t("relic_sub"), UiKit.TEXT_DIM, r.position + Vector2(50, 30), r.size.x - 60))
+		return true
 	if not in_sheet():
 		var ic := K.icon("party", 32)
 		ic.position = r.position + Vector2(10, 16)
@@ -154,7 +194,7 @@ func draw_header(parent: Control, r: Rect2) -> bool:
 		b.position = Vector2(bx + 24, r.position.y + 27)
 		parent.add_child(b)
 	var y := r.position.y + 42
-	var defs := PAGES.slice(1)
+	var defs := PAGES.slice(1, SHEET_PAGES + 1)
 	parent.add_child(K.lbl("Q", UiKit.GOLD_DIM if focused else UiKit.TEXT_DISABLED, Vector2(x, y + 1)))
 	var end := pill_row(parent, Vector2(x + 14, y), defs, page - 1, focused)
 	parent.add_child(K.lbl("E", UiKit.GOLD_DIM if focused else UiKit.TEXT_DISABLED, Vector2(end, y + 1)))

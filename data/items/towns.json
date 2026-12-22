@@ -1,0 +1,135 @@
+{
+ "minerio_bruto": {
+  "id": "minerio_bruto",
+  "kind": "consumable",
+  "category": "exploracao",
+  "tier": "common",
+  "price": 40,
+  "sell": 20,
+  "icon": "gem",
+  "name": {
+   "pt": "Minério Bruto",
+   "en": "Raw Ore",
+   "it": "Minerale Grezzo",
+   "es": "Mineral en Bruto",
+   "ja": "粗鉱石"
+  },
+  "desc": {
+   "pt": "Pedaço de minério tirado das criaturas de cinza. Ferreiros usam para melhorar equipamentos até +2.",
+   "en": "A lump of ore taken from ash creatures. Blacksmiths use it to upgrade gear up to +2.",
+   "it": "Un pezzo di minerale preso dalle creature di cenere. I fabbri lo usano per migliorare l'equipaggiamento fino a +2.",
+   "es": "Un trozo de mineral sacado de las criaturas de ceniza. Los herreros lo usan para mejorar equipo hasta +2.",
+   "ja": "灰の魔物から取れた鉱石の塊。鍛冶屋が装備を+2まで強化するのに使う。"
+  },
+  "use": "none",
+  "target": "none",
+  "effect": {}
+ },
+ "aco_lumen": {
+  "id": "aco_lumen",
+  "kind": "consumable",
+  "category": "exploracao",
+  "tier": "rare",
+  "price": 160,
+  "sell": 80,
+  "icon": "gem",
+  "name": {
+   "pt": "Aço de Lumen",
+   "en": "Lumen Steel",
+   "it": "Acciaio di Lumen",
+   "es": "Acero de Lumen",
+   "ja": "ルーメン鋼"
+  },
+  "desc": {
+   "pt": "Lingote temperado com água do mar e cinza purificada. Necessário para melhorias +2 e +3.",
+   "en": "An ingot tempered with seawater and purified ash. Needed for +2 and +3 upgrades.",
+   "it": "Un lingotto temprato con acqua di mare e cenere purificata. Necessario per i miglioramenti +2 e +3.",
+   "es": "Un lingote templado con agua de mar y ceniza purificada. Necesario para mejoras +2 y +3.",
+   "ja": "海水と浄化の灰で鍛えた鋼塊。+2と+3の強化に必要。"
+  },
+  "use": "none",
+  "target": "none",
+  "effect": {}
+ },
+ "nucleo_estelar": {
+  "id": "nucleo_estelar",
+  "kind": "consumable",
+  "category": "exploracao",
+  "tier": "superrare",
+  "price": 600,
+  "sell": 300,
+  "icon": "star",
+  "name": {
+   "pt": "Núcleo Estelar",
+   "en": "Star Core",
+   "it": "Nucleo Stellare",
+   "es": "Núcleo Estelar",
+   "ja": "星の核"
+  },
+  "desc": {
+   "pt": "Um coração de metal que brilha sozinho, deixado por criaturas poderosas. Permite a melhoria +3.",
+   "en": "A metal heart that glows on its own, left by powerful creatures. Allows the +3 upgrade.",
+   "it": "Un cuore di metallo che brilla da solo, lasciato da creature potenti. Permette il miglioramento +3.",
+   "es": "Un corazón de metal que brilla solo, dejado por criaturas poderosas. Permite la mejora +3.",
+   "ja": "強大な魔物が残す、ひとりでに光る金属の心臓。+3強化に使う。"
+  },
+  "use": "none",
+  "target": "none",
+  "effect": {}
+ },
+ "caderno_heroi": {
+  "id": "caderno_heroi",
+  "kind": "key",
+  "category": "chave",
+  "tier": "rare",
+  "price": 0,
+  "sell": 0,
+  "icon": "journal",
+  "name": {
+   "pt": "Caderno do Herói",
+   "en": "Hero's Notebook",
+   "it": "Quaderno dell'Eroe",
+   "es": "Cuaderno del Héroe",
+   "ja": "英雄ノート"
+  },
+  "desc": {
+   "pt": "O caderno do Tito com as aventuras do herói. Ganha uma página a cada capítulo concluído. Leia no quarto dele, na mercearia.",
+   "en": "Tito's notebook of the hero's adventures. It gains a page with every chapter completed. Read it in his room at the grocery.",
+   "it": "Il quaderno di Tito con le avventure dell'eroe. Si aggiunge una pagina a ogni capitolo concluso. Leggilo nella sua stanza, in drogheria.",
+   "es": "El cuaderno de Tito con las aventuras del héroe. Gana una página por cada capítulo completado. Léelo en su cuarto, en la tienda.",
+   "ja": "ティトが書く英雄の冒険ノート。章を終えるごとにページが増える。雑貨屋の彼の部屋で読める。"
+  }
+ },
+ "coracao_cinzas": {
+  "id": "coracao_cinzas",
+  "kind": "accessory",
+  "category": "equipamento",
+  "tier": "legendary",
+  "price": 6000,
+  "sell": 1500,
+  "icon": "orb",
+  "name": {
+   "pt": "Coração de Cinza Purificada",
+   "en": "Heart of Purified Ash",
+   "it": "Cuore di Cenere Purificata",
+   "es": "Corazón de Ceniza Purificada",
+   "ja": "浄化の灰の心臓"
+  },
+  "desc": {
+   "pt": "Nasceu de trezentos punhados de cinza devolvidos à vila. Aquece sem queimar e fortalece tudo em quem o carrega.",
+   "en": "Born of three hundred handfuls of ash returned to the village. It warms without burning and strengthens everything in its bearer.",
+   "it": "Nato da trecento manciate di cenere restituite al villaggio. Scalda senza bruciare e rafforza tutto in chi lo porta.",
+   "es": "Nació de trescientos puñados de ceniza devueltos al pueblo. Calienta sin quemar y fortalece todo en quien lo lleva.",
+   "ja": "村に返された三百握りの灰から生まれた。燃やさずに温め、持ち主のすべてを強める。"
+  },
+  "stats": {
+   "hp": 120,
+   "atk": 8,
+   "mag": 8,
+   "def": 6,
+   "res": 6,
+   "spd": 4,
+   "hpRegen": 0.02
+  }
+ }
+}

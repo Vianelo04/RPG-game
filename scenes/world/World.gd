@@ -268,8 +268,31 @@ func _banner_sub() -> String:
 	return I18n.t(key) if I18n.has(key) else ""
 
 
+func _patched_rows() -> Array:
+	var rows: Array = (def.get("rows", []) as Array).duplicate()
+	for pt in def.get("patches", []):
+		if not pt is Dictionary or not ScriptRunner.eval_cond(pt.get("cond")):
+			continue
+		var px := int(pt.get("x", 0))
+		var py := int(pt.get("y", 0))
+		var prow: Array = pt.get("rows", [])
+		for i in prow.size():
+			var ry := py + i
+			if ry < 0 or ry >= rows.size():
+				continue
+			var line := str(rows[ry])
+			var src := str(prow[i])
+			for j in src.length():
+				var rx := px + j
+				if src[j] == " " or rx < 0 or rx >= line.length():
+					continue
+				line = line.substr(0, rx) + src[j] + line.substr(rx + 1)
+			rows[ry] = line
+	return rows
+
+
 func _parse_rows() -> void:
-	var rows: Array = def.get("rows", [])
+	var rows: Array = _patched_rows()
 	h = rows.size()
 	w = 0
 	for r in rows:
@@ -541,15 +564,56 @@ func _build_npcs() -> void:
 		n.home = n.cell
 		n.base_dir = n.dir
 		n.grass_tex = Art.tile(tileset, "tallgrass", 0)
+		_apply_schedule(n)
 		_refresh_npc(n)
 		entities.add_child(n)
 		npcs.append(n)
+
+
+func _apply_schedule(n: WorldActor) -> void:
+	var slot = Towns.schedule_slot(n.def)
+	n.set_meta("sched_hidden", slot is bool and slot == false)
+	var c := Vector2i(int(n.def.get("x", 0)), int(n.def.get("y", 0)))
+	var d := str(n.def.get("dir", "down"))
+	var wd := bool(n.def.get("wander", false))
+	if slot is Dictionary:
+		c = Vector2i(int(slot.get("x", c.x)), int(slot.get("y", c.y)))
+		d = str(slot.get("dir", d))
+		wd = bool(slot.get("wander", wd))
+	n.path.clear()
+	n.moving = false
+	n.place(c, d)
+	n.home = c
+	n.base_dir = d
+	n.wander = wd
+
+
+func apply_period() -> void:
+	if hero == null:
+		return
+	for n in npcs:
+		if not n.talking:
+			_apply_schedule(n)
+	for c in lights_root.get_children():
+		lights_root.remove_child(c)
+		c.queue_free()
+	_build_lights()
+	refresh_state()
+
+
+func reload_map() -> void:
+	var keep: bool = params.get("no_banner", false)
+	params["no_banner"] = true
+	await warp_to(map_id, hero.cell.x, hero.cell.y, hero.dir, true)
+	params["no_banner"] = keep
 
 
 func _refresh_npc(n: WorldActor) -> void:
 	var hid = Game.get_flag("npcHidden_" + n.id)
 	n.cloaked = not ScriptRunner.eval_cond(n.def.get("cond")) or (hid is bool and hid)
 	if n.def.get("hideIf") != null and ScriptRunner.eval_cond(n.def["hideIf"]):
+		n.cloaked = true
+	if n.has_meta("sched_hidden") and n.get_meta("sched_hidden"):
 		n.cloaked = true
 	n.visible = not n.cloaked
 
@@ -614,6 +678,7 @@ func _build_lights() -> void:
 	var amb := ambient()
 	canvas_mod.color = amb
 	var dark := amb.v < 0.8
+	var dusk := tileset != "interior" and Towns.tint(tileset) != Color(1, 1, 1)
 	if _light_tex == null:
 		var g := Gradient.new()
 		g.set_color(0, Color(1, 1, 1, 1))
@@ -633,8 +698,8 @@ func _build_lights() -> void:
 		var l := PointLight2D.new()
 		l.texture = _light_tex
 		l.color = info[0]
-		l.texture_scale = float(info[1]) * (1.4 if dark else 1.0)
-		l.energy = 0.9 if dark else 0.45
+		l.texture_scale = float(info[1]) * (0.8 if dusk else (1.4 if dark else 1.0))
+		l.energy = (0.7 if dark else 0.35) if dusk else (0.9 if dark else 0.45)
 		l.position = lp[0]
 		l.set_meta("flick", info[2])
 		l.set_meta("base", l.energy)
@@ -645,12 +710,16 @@ func _build_lights() -> void:
 		hero_light = PointLight2D.new()
 		hero_light.texture = _light_tex
 		hero_light.color = Color(1.0, 0.92, 0.8)
-		hero_light.texture_scale = 2.6
-		hero_light.energy = 0.75
+		hero_light.texture_scale = 1.8 if dusk else 2.6
+		hero_light.energy = 0.6 if dusk else 0.75
 		lights_root.add_child(hero_light)
 
 
 func ambient() -> Color:
+	return _base_ambient() * Towns.tint(tileset)
+
+
+func _base_ambient() -> Color:
 	match tileset:
 		"interior":
 			return Color(0.9, 0.84, 0.8)
@@ -741,7 +810,7 @@ func chest_at(c: Vector2i) -> Dictionary:
 
 func sign_at(c: Vector2i) -> Dictionary:
 	for s in def.get("signs", []):
-		if int(s.get("x", -1)) == c.x and int(s.get("y", -1)) == c.y:
+		if int(s.get("x", -1)) == c.x and int(s.get("y", -1)) == c.y and ScriptRunner.eval_cond(s.get("cond")):
 			return s
 	if tile_at(c) == "sign":
 		return {"x": c.x, "y": c.y}
@@ -1109,6 +1178,7 @@ func _on_arrive() -> bool:
 		st["stats"] = {"battles": 0, "steps": 0}
 	st["stats"]["steps"] = int(st["stats"].get("steps", 0)) + 1
 	walked_steps += 1
+	var period_tut := Towns.on_step(self)
 	if int(st.get("repel", 0)) > 0:
 		st["repel"] = int(st["repel"]) - 1
 		if int(st["repel"]) <= 0:
@@ -1125,6 +1195,8 @@ func _on_arrive() -> bool:
 		_do_warp(wp)
 		return true
 	if _check_triggers():
+		return true
+	if period_tut:
 		return true
 	if _check_encounter():
 		return true
@@ -1333,6 +1405,7 @@ func refresh_state() -> void:
 		n2.marker = obj_npc != "" and (n2.id == obj_npc or n2.char_id == obj_npc) and not n2.cloaked
 	GuideMarks.refresh(self)
 	rebuild_followers(false)
+	Towns.check_pages()
 	hud.refresh()
 
 
@@ -1385,7 +1458,7 @@ func talk_to(n: WorldActor) -> void:
 	Quests.notify({"type": "talk", "npc": n.id})
 	if n.char_id != n.id:
 		Quests.notify({"type": "talk", "npc": n.char_id})
-	var script := ScriptRunner.resolve(n.def.get("script", ""))
+	var script := ScriptRunner.resolve(Towns.npc_script(n.def))
 	var shop = n.def.get("shop")
 	if script.is_empty():
 		if shop != null:
