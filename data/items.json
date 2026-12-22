@@ -2,6 +2,7 @@
  "pocao_menor": {
   "id": "pocao_menor",
   "kind": "consumable",
+  "category": "cura",
   "tier": "common",
   "price": 20,
   "icon": "potion",
@@ -29,6 +30,7 @@
  "pocao": {
   "id": "pocao",
   "kind": "consumable",
+  "category": "cura",
   "tier": "common",
   "price": 60,
   "icon": "potion",
@@ -56,6 +58,7 @@
  "pocao_maior": {
   "id": "pocao_maior",
   "kind": "consumable",
+  "category": "cura",
   "tier": "rare",
   "price": 150,
   "icon": "potion",
@@ -83,6 +86,7 @@
  "pocao_suprema": {
   "id": "pocao_suprema",
   "kind": "consumable",
+  "category": "cura",
   "tier": "superrare",
   "price": 420,
   "icon": "potion",
@@ -110,6 +114,7 @@
  "eter_menor": {
   "id": "eter_menor",
   "kind": "consumable",
+  "category": "cura",
   "tier": "common",
   "price": 40,
   "icon": "ether",
@@ -137,6 +142,7 @@
  "eter": {
   "id": "eter",
   "kind": "consumable",
+  "category": "cura",
   "tier": "rare",
   "price": 120,
   "icon": "ether",
@@ -164,6 +170,7 @@
  "eter_supremo": {
   "id": "eter_supremo",
   "kind": "consumable",
+  "category": "cura",
   "tier": "superrare",
   "price": 380,
   "icon": "ether",
@@ -191,6 +198,7 @@
  "tonico": {
   "id": "tonico",
   "kind": "consumable",
+  "category": "cura",
   "tier": "common",
   "price": 35,
   "icon": "tonic",
@@ -218,6 +226,7 @@
  "tonico_forte": {
   "id": "tonico_forte",
   "kind": "consumable",
+  "category": "cura",
   "tier": "rare",
   "price": 110,
   "icon": "tonic",
@@ -245,6 +254,7 @@
  "elixir": {
   "id": "elixir",
   "kind": "consumable",
+  "category": "cura",
   "tier": "legendary",
   "price": 1500,
   "icon": "elixir",
@@ -275,6 +285,7 @@
  "megalixir": {
   "id": "megalixir",
   "kind": "consumable",
+  "category": "cura",
   "tier": "divine",
   "price": 4500,
   "icon": "elixir",
@@ -305,6 +316,7 @@
  "pena_fenix": {
   "id": "pena_fenix",
   "kind": "consumable",
+  "category": "cura",
   "tier": "rare",
   "price": 220,
   "icon": "feather",
@@ -332,6 +344,7 @@
  "lagrima_aurora": {
   "id": "lagrima_aurora",
   "kind": "consumable",
+  "category": "cura",
   "tier": "legendary",
   "price": 1800,
   "icon": "gem",
@@ -360,6 +373,7 @@
  "erva_regenerante": {
   "id": "erva_regenerante",
   "kind": "consumable",
+  "category": "cura",
   "tier": "common",
   "price": 45,
   "icon": "tonic",
@@ -390,6 +404,7 @@
  "incenso_mana": {
   "id": "incenso_mana",
   "kind": "consumable",
+  "category": "cura",
   "tier": "rare",
   "price": 95,
   "icon": "ether",
@@ -420,6 +435,7 @@
  "cha_vigor": {
   "id": "cha_vigor",
   "kind": "consumable",
+  "category": "cura",
   "tier": "common",
   "price": 50,
   "icon": "tonic",
@@ -450,6 +466,7 @@
  "orvalho_santo": {
   "id": "orvalho_santo",
   "kind": "consumable",
+  "category": "cura",
   "tier": "superrare",
   "price": 320,
   "icon": "potion",
@@ -481,6 +498,7 @@
  "panaceia": {
   "id": "panaceia",
   "kind": "consumable",
+  "category": "cura",
   "tier": "common",
   "price": 30,
   "icon": "potion",
@@ -508,6 +526,7 @@
  "extrato_forca": {
   "id": "extrato_forca",
   "kind": "consumable",
+  "category": "batalha",
   "tier": "rare",
   "price": 90,
   "icon": "tonic",
@@ -541,6 +560,7 @@
  "extrato_arcano": {
   "id": "extrato_arcano",
   "kind": "consumable",
+  "category": "batalha",
   "tier": "rare",
   "price": 90,
   "icon": "ether",
@@ -574,6 +594,7 @@
  "extrato_ferro": {
   "id": "extrato_ferro",
   "kind": "consumable",
+  "category": "batalha",
   "tier": "rare",
   "price": 90,
   "icon": "tonic",
@@ -612,6 +633,7 @@
  "extrato_vento": {
   "id": "extrato_vento",
   "kind": "consumable",
+  "category": "batalha",
   "tier": "rare",
   "price": 90,
   "icon": "tonic",
@@ -645,6 +667,7 @@
  "estandarte_guerra": {
   "id": "estandarte_guerra",
   "kind": "consumable",
+  "category": "batalha",
   "tier": "superrare",
   "price": 280,
   "icon": "scroll",
@@ -683,6 +706,7 @@
  "pergaminho_egide": {
   "id": "pergaminho_egide",
   "kind": "consumable",
+  "category": "batalha",
   "tier": "superrare",
   "price": 260,
   "icon": "scroll",
@@ -721,6 +745,7 @@
  "pergaminho_vendaval": {
   "id": "pergaminho_vendaval",
   "kind": "consumable",
+  "category": "batalha",
   "tier": "rare",
   "price": 200,
   "icon": "scroll",
@@ -754,6 +779,7 @@
  "po_fraqueza": {
   "id": "po_fraqueza",
   "kind": "consumable",
+  "category": "batalha",
   "tier": "common",
   "price": 70,
   "icon": "bomb",
@@ -787,6 +813,7 @@
  "acido_corrosivo": {
   "id": "acido_corrosivo",
   "kind": "consumable",
+  "category": "batalha",
   "tier": "rare",
   "price": 110,
   "icon": "bomb",
@@ -820,6 +847,7 @@
  "po_ruina": {
   "id": "po_ruina",
   "kind": "consumable",
+  "category": "batalha",
   "tier": "superrare",
   "price": 240,
   "icon": "bomb",
@@ -858,6 +886,7 @@
  "nevoa_lenta": {
   "id": "nevoa_lenta",
   "kind": "consumable",
+  "category": "batalha",
   "tier": "rare",
   "price": 150,
   "icon": "bomb",
@@ -891,6 +920,7 @@
  "bomba_fogo": {
   "id": "bomba_fogo",
   "kind": "consumable",
+  "category": "batalha",
   "tier": "common",
   "price": 80,
   "icon": "bomb",
@@ -922,6 +952,7 @@
  "bomba_gelo": {
   "id": "bomba_gelo",
   "kind": "consumable",
+  "category": "batalha",
   "tier": "rare",
   "price": 160,
   "icon": "bomb",
@@ -953,6 +984,7 @@
  "bomba_trovao": {
   "id": "bomba_trovao",
   "kind": "consumable",
+  "category": "batalha",
   "tier": "superrare",
   "price": 360,
   "icon": "bomb",
@@ -984,6 +1016,7 @@
  "granada_sagrada": {
   "id": "granada_sagrada",
   "kind": "consumable",
+  "category": "batalha",
   "tier": "legendary",
   "price": 900,
   "icon": "bomb",
@@ -1015,6 +1048,7 @@
  "moeda_sorte": {
   "id": "moeda_sorte",
   "kind": "consumable",
+  "category": "bonus",
   "tier": "rare",
   "price": 150,
   "icon": "coin",
@@ -1044,6 +1078,7 @@
  "bolsa_mercador": {
   "id": "bolsa_mercador",
   "kind": "consumable",
+  "category": "bonus",
   "tier": "superrare",
   "price": 420,
   "icon": "coin",
@@ -1073,6 +1108,7 @@
  "tomo_sabedoria": {
   "id": "tomo_sabedoria",
   "kind": "consumable",
+  "category": "bonus",
   "tier": "rare",
   "price": 180,
   "icon": "tome",
@@ -1102,6 +1138,7 @@
  "tomo_ancestral": {
   "id": "tomo_ancestral",
   "kind": "consumable",
+  "category": "bonus",
   "tier": "superrare",
   "price": 480,
   "icon": "tome",
@@ -1131,6 +1168,7 @@
  "gema_talento": {
   "id": "gema_talento",
   "kind": "consumable",
+  "category": "bonus",
   "tier": "superrare",
   "price": 650,
   "icon": "gem",
@@ -1160,6 +1198,7 @@
  "gema_potencial": {
   "id": "gema_potencial",
   "kind": "consumable",
+  "category": "bonus",
   "tier": "superrare",
   "price": 550,
   "icon": "gem",
@@ -1189,6 +1228,7 @@
  "estrela_cadente": {
   "id": "estrela_cadente",
   "kind": "consumable",
+  "category": "bonus",
   "tier": "divine",
   "price": 3000,
   "icon": "gem",
@@ -1221,6 +1261,7 @@
  "tenda": {
   "id": "tenda",
   "kind": "consumable",
+  "category": "exploracao",
   "tier": "common",
   "price": 150,
   "icon": "scroll",
@@ -1252,6 +1293,7 @@
  "repelente": {
   "id": "repelente",
   "kind": "consumable",
+  "category": "exploracao",
   "tier": "common",
   "price": 60,
   "icon": "tonic",
@@ -1279,6 +1321,7 @@
  "repelente_forte": {
   "id": "repelente_forte",
   "kind": "consumable",
+  "category": "exploracao",
   "tier": "rare",
   "price": 140,
   "icon": "tonic",
@@ -1306,6 +1349,7 @@
  "pena_grifo": {
   "id": "pena_grifo",
   "kind": "consumable",
+  "category": "exploracao",
   "tier": "rare",
   "price": 90,
   "icon": "feather",
@@ -1333,6 +1377,7 @@
  "espada_treino": {
   "id": "espada_treino",
   "kind": "weapon",
+  "category": "equipamento",
   "tier": "common",
   "price": 50,
   "icon": "sword",
@@ -1362,6 +1407,7 @@
  "espada_ferro": {
   "id": "espada_ferro",
   "kind": "weapon",
+  "category": "equipamento",
   "tier": "common",
   "price": 160,
   "icon": "sword",
@@ -1391,6 +1437,7 @@
  "espada_aco": {
   "id": "espada_aco",
   "kind": "weapon",
+  "category": "equipamento",
   "tier": "rare",
   "price": 480,
   "icon": "sword",
@@ -1421,6 +1468,7 @@
  "lamina_rubra": {
   "id": "lamina_rubra",
   "kind": "weapon",
+  "category": "equipamento",
   "tier": "superrare",
   "price": 1200,
   "icon": "sword",
@@ -1454,6 +1502,7 @@
  "espada_cristal": {
   "id": "espada_cristal",
   "kind": "weapon",
+  "category": "equipamento",
   "tier": "superrare",
   "price": 1750,
   "icon": "sword",
@@ -1488,6 +1537,7 @@
  "lamina_aurora": {
   "id": "lamina_aurora",
   "kind": "weapon",
+  "category": "equipamento",
   "tier": "legendary",
   "price": 4800,
   "icon": "sword",
@@ -1523,6 +1573,7 @@
  "espada_alvorada": {
   "id": "espada_alvorada",
   "kind": "weapon",
+  "category": "equipamento",
   "tier": "divine",
   "price": 15000,
   "icon": "sword",
@@ -1561,6 +1612,7 @@
  "arco_curto": {
   "id": "arco_curto",
   "kind": "weapon",
+  "category": "equipamento",
   "tier": "common",
   "price": 60,
   "icon": "bow",
@@ -1591,6 +1643,7 @@
  "arco_longo": {
   "id": "arco_longo",
   "kind": "weapon",
+  "category": "equipamento",
   "tier": "common",
   "price": 200,
   "icon": "bow",
@@ -1621,6 +1674,7 @@
  "arco_composto": {
   "id": "arco_composto",
   "kind": "weapon",
+  "category": "equipamento",
   "tier": "rare",
   "price": 520,
   "icon": "bow",
@@ -1655,6 +1709,7 @@
  "arco_vento": {
   "id": "arco_vento",
   "kind": "weapon",
+  "category": "equipamento",
   "tier": "superrare",
   "price": 1400,
   "icon": "bow",
@@ -1689,6 +1744,7 @@
  "arco_tempestade": {
   "id": "arco_tempestade",
   "kind": "weapon",
+  "category": "equipamento",
   "tier": "legendary",
   "price": 4600,
   "icon": "bow",
@@ -1723,6 +1779,7 @@
  "arco_celestial": {
   "id": "arco_celestial",
   "kind": "weapon",
+  "category": "equipamento",
   "tier": "divine",
   "price": 14500,
   "icon": "bow",
@@ -1761,6 +1818,7 @@
  "cajado_carvalho": {
   "id": "cajado_carvalho",
   "kind": "weapon",
+  "category": "equipamento",
   "tier": "common",
   "price": 55,
   "icon": "staff",
@@ -1791,6 +1849,7 @@
  "cajado_safira": {
   "id": "cajado_safira",
   "kind": "weapon",
+  "category": "equipamento",
   "tier": "rare",
   "price": 450,
   "icon": "staff",
@@ -1825,6 +1884,7 @@
  "cetro_lunar": {
   "id": "cetro_lunar",
   "kind": "weapon",
+  "category": "equipamento",
   "tier": "rare",
   "price": 700,
   "icon": "staff",
@@ -1861,6 +1921,7 @@
  "cajado_brasa": {
   "id": "cajado_brasa",
   "kind": "weapon",
+  "category": "equipamento",
   "tier": "superrare",
   "price": 1500,
   "icon": "staff",
@@ -1895,6 +1956,7 @@
  "cajado_sabio": {
   "id": "cajado_sabio",
   "kind": "weapon",
+  "category": "equipamento",
   "tier": "legendary",
   "price": 4700,
   "icon": "staff",
@@ -1930,6 +1992,7 @@
  "cetro_aurora": {
   "id": "cetro_aurora",
   "kind": "weapon",
+  "category": "equipamento",
   "tier": "divine",
   "price": 15000,
   "icon": "staff",
@@ -1969,6 +2032,7 @@
  "adaga_ferro": {
   "id": "adaga_ferro",
   "kind": "weapon",
+  "category": "equipamento",
   "tier": "common",
   "price": 55,
   "icon": "dagger",
@@ -2000,6 +2064,7 @@
  "punhal_sombra": {
   "id": "punhal_sombra",
   "kind": "weapon",
+  "category": "equipamento",
   "tier": "rare",
   "price": 500,
   "icon": "dagger",
@@ -2034,6 +2099,7 @@
  "adaga_vibora": {
   "id": "adaga_vibora",
   "kind": "weapon",
+  "category": "equipamento",
   "tier": "superrare",
   "price": 1450,
   "icon": "dagger",
@@ -2069,6 +2135,7 @@
  "presa_noturna": {
   "id": "presa_noturna",
   "kind": "weapon",
+  "category": "equipamento",
   "tier": "legendary",
   "price": 4500,
   "icon": "dagger",
@@ -2103,6 +2170,7 @@
  "adaga_eclipse": {
   "id": "adaga_eclipse",
   "kind": "weapon",
+  "category": "equipamento",
   "tier": "divine",
   "price": 14000,
   "icon": "dagger",
@@ -2140,6 +2208,7 @@
  "machado_lenhador": {
   "id": "machado_lenhador",
   "kind": "weapon",
+  "category": "equipamento",
   "tier": "common",
   "price": 70,
   "icon": "axe",
@@ -2170,6 +2239,7 @@
  "machado_guerra": {
   "id": "machado_guerra",
   "kind": "weapon",
+  "category": "equipamento",
   "tier": "rare",
   "price": 560,
   "icon": "axe",
@@ -2203,6 +2273,7 @@
  "machado_brutal": {
   "id": "machado_brutal",
   "kind": "weapon",
+  "category": "equipamento",
   "tier": "superrare",
   "price": 1550,
   "icon": "axe",
@@ -2241,6 +2312,7 @@
  "machado_tita": {
   "id": "machado_tita",
   "kind": "weapon",
+  "category": "equipamento",
   "tier": "legendary",
   "price": 5000,
   "icon": "axe",
@@ -2275,6 +2347,7 @@
  "machado_forja_estelar": {
   "id": "machado_forja_estelar",
   "kind": "weapon",
+  "category": "equipamento",
   "tier": "divine",
   "price": 15500,
   "icon": "axe",
@@ -2313,6 +2386,7 @@
  "escudo_madeira": {
   "id": "escudo_madeira",
   "kind": "weapon",
+  "category": "equipamento",
   "tier": "common",
   "price": 60,
   "icon": "shield",
@@ -2344,6 +2418,7 @@
  "escudo_ferro": {
   "id": "escudo_ferro",
   "kind": "weapon",
+  "category": "equipamento",
   "tier": "rare",
   "price": 520,
   "icon": "shield",
@@ -2378,6 +2453,7 @@
  "escudo_torre": {
   "id": "escudo_torre",
   "kind": "weapon",
+  "category": "equipamento",
   "tier": "superrare",
   "price": 1500,
   "icon": "shield",
@@ -2414,6 +2490,7 @@
  "egide_sagrada": {
   "id": "egide_sagrada",
   "kind": "weapon",
+  "category": "equipamento",
   "tier": "legendary",
   "price": 4700,
   "icon": "shield",
@@ -2451,6 +2528,7 @@
  "escudo_firmamento": {
   "id": "escudo_firmamento",
   "kind": "weapon",
+  "category": "equipamento",
   "tier": "divine",
   "price": 15000,
   "icon": "shield",
@@ -2489,6 +2567,7 @@
  "couraca_couro": {
   "id": "couraca_couro",
   "kind": "armor",
+  "category": "equipamento",
   "tier": "common",
   "price": 80,
   "icon": "armor",
@@ -2518,6 +2597,7 @@
  "cota_malha": {
   "id": "cota_malha",
   "kind": "armor",
+  "category": "equipamento",
   "tier": "common",
   "price": 240,
   "icon": "armor",
@@ -2548,6 +2628,7 @@
  "armadura_ferro": {
   "id": "armadura_ferro",
   "kind": "armor",
+  "category": "equipamento",
   "tier": "rare",
   "price": 560,
   "icon": "armor",
@@ -2585,6 +2666,7 @@
  "gibao_cacador": {
   "id": "gibao_cacador",
   "kind": "armor",
+  "category": "equipamento",
   "tier": "rare",
   "price": 500,
   "icon": "armor",
@@ -2616,6 +2698,7 @@
  "armadura_cristal": {
   "id": "armadura_cristal",
   "kind": "armor",
+  "category": "equipamento",
   "tier": "superrare",
   "price": 1600,
   "icon": "armor",
@@ -2649,6 +2732,7 @@
  "armadura_rubra": {
   "id": "armadura_rubra",
   "kind": "armor",
+  "category": "equipamento",
   "tier": "superrare",
   "price": 1800,
   "icon": "armor",
@@ -2686,6 +2770,7 @@
  "armadura_draconica": {
   "id": "armadura_draconica",
   "kind": "armor",
+  "category": "equipamento",
   "tier": "legendary",
   "price": 5200,
   "icon": "armor",
@@ -2723,6 +2808,7 @@
  "armadura_aurora": {
   "id": "armadura_aurora",
   "kind": "armor",
+  "category": "equipamento",
   "tier": "divine",
   "price": 16000,
   "icon": "armor",
@@ -2757,6 +2843,7 @@
  "roupa_aprendiz": {
   "id": "roupa_aprendiz",
   "kind": "clothes",
+  "category": "equipamento",
   "tier": "common",
   "price": 40,
   "icon": "robe",
@@ -2786,6 +2873,7 @@
  "tunica_viajante": {
   "id": "tunica_viajante",
   "kind": "clothes",
+  "category": "equipamento",
   "tier": "common",
   "price": 140,
   "icon": "robe",
@@ -2816,6 +2904,7 @@
  "manto_mago": {
   "id": "manto_mago",
   "kind": "clothes",
+  "category": "equipamento",
   "tier": "rare",
   "price": 480,
   "icon": "robe",
@@ -2852,6 +2941,7 @@
  "capa_sombra": {
   "id": "capa_sombra",
   "kind": "clothes",
+  "category": "equipamento",
   "tier": "rare",
   "price": 520,
   "icon": "robe",
@@ -2886,6 +2976,7 @@
  "veste_sacerdotal": {
   "id": "veste_sacerdotal",
   "kind": "clothes",
+  "category": "equipamento",
   "tier": "superrare",
   "price": 1500,
   "icon": "robe",
@@ -2922,6 +3013,7 @@
  "sobretudo_nobre": {
   "id": "sobretudo_nobre",
   "kind": "clothes",
+  "category": "equipamento",
   "tier": "superrare",
   "price": 1400,
   "icon": "robe",
@@ -2953,6 +3045,7 @@
  "manto_estelar": {
   "id": "manto_estelar",
   "kind": "clothes",
+  "category": "equipamento",
   "tier": "legendary",
   "price": 4900,
   "icon": "robe",
@@ -2987,6 +3080,7 @@
  "veste_aurora": {
   "id": "veste_aurora",
   "kind": "clothes",
+  "category": "equipamento",
   "tier": "divine",
   "price": 15000,
   "icon": "robe",
@@ -3019,6 +3113,7 @@
  "grifo_brisa": {
   "id": "grifo_brisa",
   "kind": "griffin",
+  "category": "equipamento",
   "tier": "common",
   "price": 0,
   "icon": "griffin",
@@ -3049,6 +3144,7 @@
  "grifo_pardo": {
   "id": "grifo_pardo",
   "kind": "griffin",
+  "category": "equipamento",
   "tier": "common",
   "price": 900,
   "icon": "griffin",
@@ -3079,6 +3175,7 @@
  "grifo_tempestade": {
   "id": "grifo_tempestade",
   "kind": "griffin",
+  "category": "equipamento",
   "tier": "rare",
   "price": 2200,
   "icon": "griffin",
@@ -3109,6 +3206,7 @@
  "grifo_neve": {
   "id": "grifo_neve",
   "kind": "griffin",
+  "category": "equipamento",
   "tier": "rare",
   "price": 2400,
   "icon": "griffin",
@@ -3139,6 +3237,7 @@
  "grifo_rubi": {
   "id": "grifo_rubi",
   "kind": "griffin",
+  "category": "equipamento",
   "tier": "superrare",
   "price": 5200,
   "icon": "griffin",
@@ -3170,6 +3269,7 @@
  "grifo_solar": {
   "id": "grifo_solar",
   "kind": "griffin",
+  "category": "equipamento",
   "tier": "legendary",
   "price": 9800,
   "icon": "griffin",
@@ -3202,6 +3302,7 @@
  "grifo_aurora": {
   "id": "grifo_aurora",
   "kind": "griffin",
+  "category": "equipamento",
   "tier": "divine",
   "price": 24000,
   "icon": "griffin",
@@ -3236,6 +3337,7 @@
  "anel_cobre": {
   "id": "anel_cobre",
   "kind": "accessory",
+  "category": "equipamento",
   "tier": "common",
   "price": 90,
   "icon": "ring",
@@ -3265,6 +3367,7 @@
  "anel_vigor": {
   "id": "anel_vigor",
   "kind": "accessory",
+  "category": "equipamento",
   "tier": "common",
   "price": 180,
   "icon": "ring",
@@ -3294,6 +3397,7 @@
  "amuleto_peregrino": {
   "id": "amuleto_peregrino",
   "kind": "accessory",
+  "category": "equipamento",
   "tier": "rare",
   "price": 400,
   "icon": "ring",
@@ -3324,6 +3428,7 @@
  "anel_safira": {
   "id": "anel_safira",
   "kind": "accessory",
+  "category": "equipamento",
   "tier": "rare",
   "price": 600,
   "icon": "ring",
@@ -3354,6 +3459,7 @@
  "anel_rubi": {
   "id": "anel_rubi",
   "kind": "accessory",
+  "category": "equipamento",
   "tier": "rare",
   "price": 600,
   "icon": "ring",
@@ -3383,6 +3489,7 @@
  "amuleto_coruja": {
   "id": "amuleto_coruja",
   "kind": "accessory",
+  "category": "equipamento",
   "tier": "superrare",
   "price": 1600,
   "icon": "ring",
@@ -3416,6 +3523,7 @@
  "anel_sombra": {
   "id": "anel_sombra",
   "kind": "accessory",
+  "category": "equipamento",
   "tier": "superrare",
   "price": 1700,
   "icon": "ring",
@@ -3449,6 +3557,7 @@
  "anel_fenix": {
   "id": "anel_fenix",
   "kind": "accessory",
+  "category": "equipamento",
   "tier": "legendary",
   "price": 5500,
   "icon": "ring",
@@ -3479,6 +3588,7 @@
  "pingente_aurora": {
   "id": "pingente_aurora",
   "kind": "accessory",
+  "category": "equipamento",
   "tier": "divine",
   "price": 20000,
   "icon": "ring",
@@ -3516,6 +3626,7 @@
  "pingente_partido": {
   "id": "pingente_partido",
   "kind": "key",
+  "category": "chave",
   "tier": "rare",
   "price": 0,
   "icon": "ring",
@@ -3538,6 +3649,7 @@
  "fragmento_aurora": {
   "id": "fragmento_aurora",
   "kind": "key",
+  "category": "chave",
   "tier": "rare",
   "price": 0,
   "icon": "gem",
@@ -3560,6 +3672,7 @@
  "chave_fortaleza": {
   "id": "chave_fortaleza",
   "kind": "key",
+  "category": "chave",
   "tier": "rare",
   "price": 0,
   "icon": "key",
@@ -3582,6 +3695,7 @@
  "mapa_valdoria": {
   "id": "mapa_valdoria",
   "kind": "key",
+  "category": "chave",
   "tier": "rare",
   "price": 0,
   "icon": "scroll",
@@ -3604,6 +3718,7 @@
  "carta_lyra": {
   "id": "carta_lyra",
   "kind": "key",
+  "category": "chave",
   "tier": "rare",
   "price": 0,
   "icon": "scroll",
@@ -3626,6 +3741,7 @@
  "cristal_eco": {
   "id": "cristal_eco",
   "kind": "key",
+  "category": "chave",
   "tier": "rare",
   "price": 0,
   "icon": "gem",

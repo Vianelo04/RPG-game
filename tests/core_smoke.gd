@@ -198,7 +198,7 @@ func test_combat() -> void:
 	var fire := Combat.calc_damage(ally, foe, {"type": "magical", "power": 1.0, "element": "fire"})
 	check(fire["weak"], "weakness detected")
 	Combat.add_buff(ally, "atk", 30, 2)
-	check(is_equal_approx(Combat.stat(ally, "atk"), float(ally["stats"]["atk"]) * 1.3), "buff applies")
+	check(is_equal_approx(Combat.stat(ally, "atk"), float(ally["stats"]["atk"]) * (1.0 + Combat.STAGE_PCT / 100.0)), "buff applies")
 	Combat.add_buff(ally, "atk", 90, 2)
 	check(Combat.buff_total(ally, "atk") <= Combat.BUFF_CAP, "buff cap")
 	Combat.start_turn(ally)

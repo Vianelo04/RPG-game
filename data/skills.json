@@ -25,7 +25,8 @@
   "effects": [],
   "anim": "slash",
   "element": "none",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 1
  },
  "aren_faisca": {
   "id": "aren_faisca",
@@ -53,7 +54,8 @@
   "effects": [],
   "anim": "fire",
   "element": "fire",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 0
  },
  "aren_lamina_rubra": {
   "id": "aren_lamina_rubra",
@@ -88,7 +90,8 @@
   ],
   "anim": "slash",
   "element": "fire",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 0
  },
  "aren_lampejo": {
   "id": "aren_lampejo",
@@ -116,7 +119,8 @@
   "effects": [],
   "anim": "holy",
   "element": "holy",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 0
  },
  "aren_coragem": {
   "id": "aren_coragem",
@@ -157,7 +161,8 @@
   ],
   "anim": "buff",
   "element": "none",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 0
  },
  "aren_marca_solar": {
   "id": "aren_marca_solar",
@@ -200,7 +205,8 @@
   ],
   "anim": "debuff",
   "element": "holy",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 0
  },
  "aren_promessa": {
   "id": "aren_promessa",
@@ -241,7 +247,8 @@
   ],
   "anim": "buff",
   "element": "none",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 0
  },
  "aren_clarao": {
   "id": "aren_clarao",
@@ -284,7 +291,8 @@
   ],
   "anim": "holy",
   "element": "holy",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 0
  },
  "aren_onda_brasas": {
   "id": "aren_onda_brasas",
@@ -312,7 +320,8 @@
   "effects": [],
   "anim": "fire",
   "element": "fire",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 0
  },
  "aren_chama_aurora": {
   "id": "aren_chama_aurora",
@@ -349,7 +358,9 @@
   "anim": "holy",
   "element": "holy",
   "maxLevel": 5,
-  "signature": true
+  "signature": true,
+  "priority": 0,
+  "ultimate_of": "aren"
  },
  "brann_golpe_escudo": {
   "id": "brann_golpe_escudo",
@@ -383,7 +394,8 @@
   ],
   "anim": "heavy",
   "element": "none",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": -1
  },
  "brann_provocar": {
   "id": "brann_provocar",
@@ -422,7 +434,8 @@
   ],
   "anim": "shield",
   "element": "none",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 4
  },
  "brann_muralha": {
   "id": "brann_muralha",
@@ -463,7 +476,8 @@
   ],
   "anim": "shield",
   "element": "none",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 4
  },
  "brann_baluarte": {
   "id": "brann_baluarte",
@@ -504,7 +518,8 @@
   ],
   "anim": "shield",
   "element": "none",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 4
  },
  "brann_quebra_armadura": {
   "id": "brann_quebra_armadura",
@@ -540,7 +555,8 @@
   ],
   "anim": "heavy",
   "element": "none",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": -1
  },
  "brann_rugido": {
   "id": "brann_rugido",
@@ -583,7 +599,8 @@
   ],
   "anim": "debuff",
   "element": "none",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 0
  },
  "brann_segundo_folego": {
   "id": "brann_segundo_folego",
@@ -618,7 +635,8 @@
   ],
   "anim": "heal",
   "element": "none",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 0
  },
  "brann_martelo_sagrado": {
   "id": "brann_martelo_sagrado",
@@ -646,7 +664,8 @@
   "effects": [],
   "anim": "holy",
   "element": "holy",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": -1
  },
  "brann_terremoto": {
   "id": "brann_terremoto",
@@ -680,7 +699,8 @@
   ],
   "anim": "heavy",
   "element": "none",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": -1
  },
  "brann_juramento": {
   "id": "brann_juramento",
@@ -719,7 +739,9 @@
   ],
   "anim": "heavy",
   "element": "none",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": -1,
+  "ultimate_of": "brann"
  },
  "sef_punhalada": {
   "id": "sef_punhalada",
@@ -747,7 +769,8 @@
   "effects": [],
   "anim": "thrust",
   "element": "none",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 1
  },
  "sef_areia_olhos": {
   "id": "sef_areia_olhos",
@@ -790,7 +813,8 @@
   ],
   "anim": "debuff",
   "element": "none",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 1
  },
  "sef_lamina_venenosa": {
   "id": "sef_lamina_venenosa",
@@ -825,7 +849,8 @@
   ],
   "anim": "poison",
   "element": "none",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 0
  },
  "sef_rajada": {
   "id": "sef_rajada",
@@ -853,7 +878,8 @@
   "effects": [],
   "anim": "multi",
   "element": "none",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 1
  },
  "sef_foco_letal": {
   "id": "sef_foco_letal",
@@ -894,7 +920,8 @@
   ],
   "anim": "buff",
   "element": "none",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 0
  },
  "sef_bomba_fumaca": {
   "id": "sef_bomba_fumaca",
@@ -935,7 +962,8 @@
   ],
   "anim": "wind",
   "element": "wind",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 2
  },
  "sef_nuvem_toxica": {
   "id": "sef_nuvem_toxica",
@@ -977,7 +1005,8 @@
   ],
   "anim": "poison",
   "element": "none",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 0
  },
  "sef_lamina_sombria": {
   "id": "sef_lamina_sombria",
@@ -1005,7 +1034,8 @@
   "effects": [],
   "anim": "dark",
   "element": "dark",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 0
  },
  "sef_execucao": {
   "id": "sef_execucao",
@@ -1041,7 +1071,9 @@
   ],
   "anim": "thrust",
   "element": "none",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 0,
+  "ultimate_of": "sef"
  },
  "mira_raio_arcano": {
   "id": "mira_raio_arcano",
@@ -1069,7 +1101,8 @@
   "effects": [],
   "anim": "thunder",
   "element": "thunder",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 0
  },
  "mira_toque_cura": {
   "id": "mira_toque_cura",
@@ -1097,7 +1130,8 @@
   "effects": [],
   "anim": "heal",
   "element": "holy",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 1
  },
  "mira_golpe_cajado": {
   "id": "mira_golpe_cajado",
@@ -1131,7 +1165,8 @@
   ],
   "anim": "heavy",
   "element": "none",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": -1
  },
  "mira_cura": {
   "id": "mira_cura",
@@ -1163,7 +1198,8 @@
   ],
   "anim": "heal",
   "element": "holy",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 0
  },
  "mira_cura_coletiva": {
   "id": "mira_cura_coletiva",
@@ -1191,7 +1227,8 @@
   "effects": [],
   "anim": "heal",
   "element": "holy",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 0
  },
  "mira_escudo_luz": {
   "id": "mira_escudo_luz",
@@ -1232,7 +1269,8 @@
   ],
   "anim": "shield",
   "element": "holy",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 4
  },
  "mira_bencao": {
   "id": "mira_bencao",
@@ -1279,7 +1317,8 @@
   ],
   "anim": "buff",
   "element": "holy",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 0
  },
  "mira_maldicao": {
   "id": "mira_maldicao",
@@ -1322,7 +1361,8 @@
   ],
   "anim": "dark",
   "element": "dark",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 0
  },
  "mira_nevoa_gelida": {
   "id": "mira_nevoa_gelida",
@@ -1365,7 +1405,8 @@
   ],
   "anim": "ice",
   "element": "ice",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 0
  },
  "mira_julgamento": {
   "id": "mira_julgamento",
@@ -1393,7 +1434,9 @@
   "effects": [],
   "anim": "holy",
   "element": "holy",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 0,
+  "ultimate_of": "mira"
  },
  "kael_tiro_rapido": {
   "id": "kael_tiro_rapido",
@@ -1421,7 +1464,8 @@
   "effects": [],
   "anim": "arrow",
   "element": "none",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 1
  },
  "kael_olho_aguia": {
   "id": "kael_olho_aguia",
@@ -1462,7 +1506,8 @@
   ],
   "anim": "buff",
   "element": "none",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 0
  },
  "kael_marcar_presa": {
   "id": "kael_marcar_presa",
@@ -1505,7 +1550,8 @@
   ],
   "anim": "debuff",
   "element": "none",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 0
  },
  "kael_flecha_perfurante": {
   "id": "kael_flecha_perfurante",
@@ -1533,7 +1579,8 @@
   "effects": [],
   "anim": "arrow",
   "element": "none",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 0
  },
  "kael_chuva_flechas": {
   "id": "kael_chuva_flechas",
@@ -1561,7 +1608,8 @@
   "effects": [],
   "anim": "rain",
   "element": "none",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 0
  },
  "kael_flecha_vento": {
   "id": "kael_flecha_vento",
@@ -1589,7 +1637,8 @@
   "effects": [],
   "anim": "wind",
   "element": "wind",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 0
  },
  "kael_grito_cacada": {
   "id": "kael_grito_cacada",
@@ -1630,7 +1679,8 @@
   ],
   "anim": "buff",
   "element": "none",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 0
  },
  "kael_flechas_enredantes": {
   "id": "kael_flechas_enredantes",
@@ -1673,7 +1723,8 @@
   ],
   "anim": "rain",
   "element": "none",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 0
  },
  "kael_flecha_trovao": {
   "id": "kael_flecha_trovao",
@@ -1707,7 +1758,8 @@
   ],
   "anim": "thunder",
   "element": "thunder",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 0
  },
  "kael_tiro_nobre": {
   "id": "kael_tiro_nobre",
@@ -1743,7 +1795,9 @@
   ],
   "anim": "arrow",
   "element": "none",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 0,
+  "ultimate_of": "kael"
  },
  "tova_martelada": {
   "id": "tova_martelada",
@@ -1771,7 +1825,8 @@
   "effects": [],
   "anim": "heavy",
   "element": "none",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": -1
  },
  "tova_gargalhada": {
   "id": "tova_gargalhada",
@@ -1806,7 +1861,8 @@
   ],
   "anim": "buff",
   "element": "none",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 0
  },
  "tova_esmagar": {
   "id": "tova_esmagar",
@@ -1842,7 +1898,8 @@
   ],
   "anim": "heavy",
   "element": "none",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": -1
  },
  "tova_quebra_ossos": {
   "id": "tova_quebra_ossos",
@@ -1885,7 +1942,8 @@
   ],
   "anim": "debuff",
   "element": "none",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 0
  },
  "tova_redemoinho": {
   "id": "tova_redemoinho",
@@ -1913,7 +1971,8 @@
   "effects": [],
   "anim": "multi",
   "element": "none",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 0
  },
  "tova_brado_forja": {
   "id": "tova_brado_forja",
@@ -1954,7 +2013,8 @@
   ],
   "anim": "buff",
   "element": "fire",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 0
  },
  "tova_intimidar": {
   "id": "tova_intimidar",
@@ -1997,7 +2057,8 @@
   ],
   "anim": "debuff",
   "element": "none",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 0
  },
  "tova_forja_ardente": {
   "id": "tova_forja_ardente",
@@ -2032,7 +2093,8 @@
   ],
   "anim": "fire",
   "element": "fire",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": 0
  },
  "tova_golpe_titanico": {
   "id": "tova_golpe_titanico",
@@ -2066,7 +2128,9 @@
   ],
   "anim": "heavy",
   "element": "none",
-  "maxLevel": 5
+  "maxLevel": 5,
+  "priority": -1,
+  "ultimate_of": "tova"
  },
  "e_mordida": {
   "id": "e_mordida",
@@ -2095,7 +2159,8 @@
   "anim": "slash",
   "element": "none",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": 1
  },
  "e_garra_feroz": {
   "id": "e_garra_feroz",
@@ -2131,7 +2196,8 @@
   "anim": "slash",
   "element": "none",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": 0
  },
  "e_uivo": {
   "id": "e_uivo",
@@ -2167,7 +2233,8 @@
   "anim": "buff",
   "element": "none",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": 0
  },
  "e_golpe_lodo": {
   "id": "e_golpe_lodo",
@@ -2204,7 +2271,8 @@
   "anim": "heavy",
   "element": "none",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": -1
  },
  "e_acido": {
   "id": "e_acido",
@@ -2240,7 +2308,8 @@
   "anim": "poison",
   "element": "none",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": 0
  },
  "e_corte_bandido": {
   "id": "e_corte_bandido",
@@ -2269,7 +2338,8 @@
   "anim": "slash",
   "element": "none",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": 1
  },
  "e_faca_envenenada": {
   "id": "e_faca_envenenada",
@@ -2305,7 +2375,8 @@
   "anim": "thrust",
   "element": "none",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": 0
  },
  "e_osso_lancado": {
   "id": "e_osso_lancado",
@@ -2334,7 +2405,8 @@
   "anim": "arrow",
   "element": "none",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": 0
  },
  "e_lamento_morto": {
   "id": "e_lamento_morto",
@@ -2378,7 +2450,8 @@
   "anim": "dark",
   "element": "dark",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": 0
  },
  "e_pancada_pedra": {
   "id": "e_pancada_pedra",
@@ -2413,7 +2486,8 @@
   "anim": "heavy",
   "element": "none",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": -1
  },
  "e_endurecer": {
   "id": "e_endurecer",
@@ -2449,7 +2523,8 @@
   "anim": "shield",
   "element": "none",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": 3
  },
  "e_drenar": {
   "id": "e_drenar",
@@ -2485,7 +2560,8 @@
   "anim": "dark",
   "element": "dark",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": 0
  },
  "e_guincho": {
   "id": "e_guincho",
@@ -2522,7 +2598,8 @@
   "anim": "wind",
   "element": "none",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": 0
  },
  "e_bola_fogo": {
   "id": "e_bola_fogo",
@@ -2551,7 +2628,8 @@
   "anim": "fire",
   "element": "fire",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": 0
  },
  "e_raio": {
   "id": "e_raio",
@@ -2580,7 +2658,8 @@
   "anim": "thunder",
   "element": "thunder",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": 0
  },
  "e_lanca_gelo": {
   "id": "e_lanca_gelo",
@@ -2617,7 +2696,8 @@
   "anim": "ice",
   "element": "ice",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": 0
  },
  "e_cura_sombria": {
   "id": "e_cura_sombria",
@@ -2646,7 +2726,8 @@
   "anim": "heal",
   "element": "dark",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": 0
  },
  "e_veu_cinzas": {
   "id": "e_veu_cinzas",
@@ -2688,7 +2769,8 @@
   "anim": "shield",
   "element": "dark",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": 2
  },
  "e_espinhos": {
   "id": "e_espinhos",
@@ -2724,7 +2806,8 @@
   "anim": "thrust",
   "element": "none",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": 0
  },
  "e_esporos": {
   "id": "e_esporos",
@@ -2765,7 +2848,8 @@
   "anim": "poison",
   "element": "none",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": 0
  },
  "e_toque_espectral": {
   "id": "e_toque_espectral",
@@ -2802,7 +2886,8 @@
   "anim": "dark",
   "element": "dark",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": 0
  },
  "e_sopro_fogo": {
   "id": "e_sopro_fogo",
@@ -2831,7 +2916,8 @@
   "anim": "fire",
   "element": "fire",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": 0
  },
  "e_investida": {
   "id": "e_investida",
@@ -2860,7 +2946,8 @@
   "anim": "heavy",
   "element": "none",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": -1
  },
  "e_postura_guarda": {
   "id": "e_postura_guarda",
@@ -2900,7 +2987,8 @@
   "anim": "shield",
   "element": "none",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": 4
  },
  "e_flecha_sombria": {
   "id": "e_flecha_sombria",
@@ -2929,7 +3017,8 @@
   "anim": "arrow",
   "element": "dark",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": 0
  },
  "e_alfa_dilacerar": {
   "id": "e_alfa_dilacerar",
@@ -2965,7 +3054,9 @@
   "anim": "multi",
   "element": "none",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": -3,
+  "charged": true
  },
  "e_alfa_uivo_cinzas": {
   "id": "e_alfa_uivo_cinzas",
@@ -3009,7 +3100,8 @@
   "anim": "dark",
   "element": "dark",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": 0
  },
  "e_alfa_frenesi": {
   "id": "e_alfa_frenesi",
@@ -3051,7 +3143,8 @@
   "anim": "buff",
   "element": "none",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": 0
  },
  "e_golem_prisma": {
   "id": "e_golem_prisma",
@@ -3080,7 +3173,8 @@
   "anim": "holy",
   "element": "holy",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": 0
  },
  "e_golem_couraca": {
   "id": "e_golem_couraca",
@@ -3122,7 +3216,8 @@
   "anim": "shield",
   "element": "none",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": 3
  },
  "e_golem_estilhacos": {
   "id": "e_golem_estilhacos",
@@ -3157,7 +3252,9 @@
   "anim": "rain",
   "element": "none",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": -3,
+  "charged": true
  },
  "e_varrick_corte_rubro": {
   "id": "e_varrick_corte_rubro",
@@ -3193,7 +3290,8 @@
   "anim": "slash",
   "element": "none",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": 0
  },
  "e_varrick_ordem": {
   "id": "e_varrick_ordem",
@@ -3235,7 +3333,8 @@
   "anim": "buff",
   "element": "none",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": 0
  },
  "e_varrick_execucao": {
   "id": "e_varrick_execucao",
@@ -3272,7 +3371,9 @@
   "anim": "heavy",
   "element": "none",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": -3,
+  "charged": true
  },
  "e_lyra_luz_partida": {
   "id": "e_lyra_luz_partida",
@@ -3301,7 +3402,8 @@
   "anim": "dark",
   "element": "dark",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": 0
  },
  "e_lyra_lamento": {
   "id": "e_lyra_lamento",
@@ -3352,7 +3454,8 @@
   "anim": "debuff",
   "element": "none",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": 0
  },
  "e_lyra_lagrimas": {
   "id": "e_lyra_lagrimas",
@@ -3388,7 +3491,8 @@
   "anim": "heal",
   "element": "dark",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": 0
  },
  "e_lyra_eco_irmao": {
   "id": "e_lyra_eco_irmao",
@@ -3423,7 +3527,9 @@
   "anim": "holy",
   "element": "holy",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": -3,
+  "charged": true
  },
  "e_caelum_bencao": {
   "id": "e_caelum_bencao",
@@ -3462,7 +3568,8 @@
   "anim": "holy",
   "element": "holy",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": 0
  },
  "e_caelum_sermao": {
   "id": "e_caelum_sermao",
@@ -3506,7 +3613,8 @@
   "anim": "debuff",
   "element": "dark",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": 0
  },
  "e_caelum_cinza_sagrada": {
   "id": "e_caelum_cinza_sagrada",
@@ -3535,7 +3643,8 @@
   "anim": "dark",
   "element": "dark",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": 0
  },
  "e_caelum_noite_cinzenta": {
   "id": "e_caelum_noite_cinzenta",
@@ -3572,7 +3681,9 @@
   "anim": "dark",
   "element": "dark",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": -3,
+  "charged": true
  },
  "e_caelum_eclipse": {
   "id": "e_caelum_eclipse",
@@ -3614,7 +3725,8 @@
   "anim": "dark",
   "element": "dark",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": 0
  },
  "e_caelum_veu": {
   "id": "e_caelum_veu",
@@ -3659,7 +3771,8 @@
   "anim": "shield",
   "element": "dark",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": 3
  },
  "e_caelum_arauto": {
   "id": "e_caelum_arauto",
@@ -3695,7 +3808,9 @@
   "anim": "dark",
   "element": "dark",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": -3,
+  "charged": true
  },
  "e_caelum_lanca_vazio": {
   "id": "e_caelum_lanca_vazio",
@@ -3732,6 +3847,8 @@
   "anim": "dark",
   "element": "dark",
   "maxLevel": 5,
-  "enemy": true
+  "enemy": true,
+  "priority": -3,
+  "charged": true
  }
 }

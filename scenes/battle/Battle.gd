@@ -3,8 +3,12 @@ extends Node2D
 signal menu_opened(actor: Dictionary)
 signal turn_started(actor: Dictionary)
 signal battle_ended(result: String)
+signal round_started(n: int)
+signal action_started(entry: Dictionary)
+signal defense_prompt(ally: Dictionary)
+signal confirm_opened
 
-const ALLY_SLOTS := [Vector2(462, 236), Vector2(512, 256), Vector2(560, 232), Vector2(606, 252)]
+const ALLY_SLOTS := [Vector2(444, 234), Vector2(500, 258), Vector2(556, 232), Vector2(608, 256)]
 const ENEMY_SLOTS := {
 	1: [Vector2(190, 252)],
 	2: [Vector2(224, 240), Vector2(126, 258)],
@@ -56,6 +60,27 @@ var shake_t := 0.0
 var shake_amp := 0.0
 var time := 0.0
 var _popup_stack: Dictionary = {}
+var phase := ""
+var round_n := 0
+var queue: Array = []
+var queue_index := -1
+var enemy_plan: Array = []
+var command_choices: Dictionary = {}
+var reserved_items: Dictionary = {}
+var reserved_swaps: Dictionary = {}
+var reserved_fulgor: Dictionary = {}
+var auto_defense := ""
+var defense_open := false
+var defense_armed := false
+var defense_pressed := false
+var defense_early := false
+var defense_target: Dictionary = {}
+var defense_count := 0
+var ultimates_used := 0
+var combos_used := 0
+var hitstop_until := 0
+var cam_z := 1.0
+var cam_focus := Vector2(320, 200)
 
 
 func setup(params: Dictionary) -> void:
@@ -92,12 +117,13 @@ func view(u: Dictionary) -> BattleUnit:
 
 func _process(delta: float) -> void:
 	time += delta
+	var sh := Vector2.ZERO
 	if shake_t > 0.0:
 		shake_t -= delta
 		var a := shake_amp * clampf(shake_t / 0.3, 0.0, 1.0)
-		stage.position = Vector2(randf_range(-a, a), randf_range(-a, a)).round()
-		if shake_t <= 0.0:
-			stage.position = Vector2.ZERO
+		sh = Vector2(randf_range(-a, a), randf_range(-a, a))
+	stage.scale = Vector2(cam_z, cam_z)
+	stage.position = (cam_focus * (1.0 - cam_z) + sh).round()
 	for i in range(1, bg_layers.size() - 1):
 		var par: Array = Art.battle_bg_parallax()
 		var f: float = float(par[i]) if i < par.size() else 0.5
@@ -226,10 +252,21 @@ func _build_units() -> void:
 
 func _make_view(u: Dictionary) -> BattleUnit:
 	var v := BattleUnit.new()
-	v.setup(u, 2.0)
+	v.setup(u, unit_scale(u))
 	units_root.add_child(v)
 	views[int(u["uid"])] = v
 	return v
+
+
+func unit_scale(u: Dictionary) -> float:
+	var id := str(u.get("member_id", u.get("id", ""))) if u.get("side") == "ally" else str(u.get("id", ""))
+	var sz := Art.battler_size(id)
+	if u.get("side") == "ally":
+		return 2.5 if sz.y <= 48 else 2.0
+	var crowded: bool = enemies.size() > 4 or enemies.any(func(e): return e.get("boss", false))
+	if sz.y <= 64 and not crowded:
+		return 2.5
+	return 2.0
 
 
 func layout() -> void:
@@ -278,66 +315,530 @@ func _run() -> void:
 	await wait(0.05)
 	await _intro()
 	started = true
-	Combat.init_times(all_units())
-	if opts.get("preemptive", false):
-		for a in allies:
-			a["next"] = float(a["next"]) * 0.25
 	hud.refresh_all()
 	while true:
 		var end := outcome()
 		if end != "":
 			await _finish(end)
 			return
-		var actor := Combat.next_actor(all_units())
-		if actor.is_empty():
-			await _finish("win")
+		round_n += 1
+		Combat.begin_round(all_units())
+		queue = []
+		queue_index = -1
+		phase = "command"
+		round_started.emit(round_n)
+		_plan_enemies()
+		hud.refresh_all()
+		await _show_telegraphs()
+		var plan: Array = await _command_phase()
+		if finished:
 			return
+		phase = "resolve"
+		hud.close_menu()
+		await _resolve_round(plan + enemy_plan)
+		if finished:
+			return
+		if outcome() != "":
+			continue
+		await _end_round()
+		phase = ""
+		current = {}
+		hud.refresh_all()
+		await wait(0.1)
+
+
+func _plan_enemies() -> void:
+	enemy_plan = []
+	if opts.get("preemptive", false) and round_n == 1:
+		return
+	for e in enemies:
+		enemy_plan.append_array(Combat.enemy_actions(e, enemies, allies))
+	for act in enemy_plan:
+		if bool(act["info"].get("charged", false)):
+			var v := view(act["actor"])
+			if v:
+				v.telegraph(str(act["info"].get("name", "")))
+
+
+func charged_plans() -> Array:
+	return enemy_plan.filter(func(a): return bool(a["info"].get("charged", false)) and a["actor"]["alive"])
+
+
+func _show_telegraphs() -> void:
+	var list := charged_plans()
+	if list.is_empty():
+		return
+	for act in list:
+		var u: Dictionary = act["actor"]
+		var v := view(u)
+		hud.banner(I18n.t("b2_charging", {"name": u["name"], "skill": act["info"].get("name", "")}), Color("#ff6a6a"), 1.4, u)
+		if v:
+			BattleFx.ring(fx_root, v.feet() + Vector2(v.cx(), 0), Color("#ff4a5a"), 8, maxf(60.0, v.width() * 0.7), 0.7, 0.3, 2)
+			v.flash(Color("#ff4a5a"), 0.5, 0.7)
+		Sfx.play("debuff")
+		shake(2.0, 0.3)
+		await wait(0.7)
+
+
+func _prev_index(members: Array, choices: Dictionary, i: int) -> int:
+	var j := i - 1
+	while j >= 0:
+		var ch: Dictionary = choices.get(int(members[j]["uid"]), {})
+		if not str(ch.get("kind", "")) in ["combo_part", "stunned"]:
+			return j
+		j -= 1
+	return -1
+
+
+func _reserve(act: Dictionary, sign_v: int) -> void:
+	match str(act.get("kind", "")):
+		"item":
+			var id := str(act.get("item_id", ""))
+			reserved_items[id] = maxi(0, int(reserved_items.get(id, 0)) + sign_v)
+		"swap":
+			if sign_v > 0:
+				reserved_swaps[str(act.get("member_id", ""))] = true
+			else:
+				reserved_swaps.erase(str(act.get("member_id", "")))
+		"ultimate":
+			var a: Dictionary = act.get("actor", {})
+			if sign_v > 0:
+				reserved_fulgor[int(a.get("uid", -1))] = true
+			else:
+				reserved_fulgor.erase(int(a.get("uid", -1)))
+		"combo":
+			for u in act.get("members", []):
+				if sign_v > 0:
+					reserved_fulgor[int(u["uid"])] = true
+				else:
+					reserved_fulgor.erase(int(u["uid"]))
+
+
+func _clear_choice(members: Array, choices: Dictionary, j: int) -> int:
+	var uid := int(members[j]["uid"])
+	var act: Dictionary = choices.get(uid, {})
+	var low := j
+	_reserve(act, -1)
+	choices.erase(uid)
+	if str(act.get("kind", "")) == "combo":
+		for u in act.get("members", []):
+			var k := members.find(u)
+			if k >= 0 and k != j:
+				choices.erase(int(u["uid"]))
+				low = mini(low, k)
+	if str(act.get("kind", "")) == "flee":
+		for k in range(j + 1, members.size()):
+			if str(choices.get(int(members[k]["uid"]), {}).get("kind", "")) == "none":
+				choices.erase(int(members[k]["uid"]))
+	return low
+
+
+func _command_phase() -> Array:
+	var members: Array = allies.filter(func(u): return u["alive"])
+	var choices: Dictionary = {}
+	reserved_items.clear()
+	reserved_swaps.clear()
+	reserved_fulgor.clear()
+	for a in members:
+		if int(a["stun"]) > 0:
+			choices[int(a["uid"])] = {"kind": "stunned"}
+	await tut("battle")
+	await tut("battle_rounds")
+	var i := 0
+	var guard := 0
+	while guard < 400:
+		guard += 1
+		if finished:
+			return []
+		if i >= members.size():
+			current = {}
+			command_choices = choices
+			hud.refresh_all()
+			var res: String = await hud.ask_confirm(members, choices)
+			if res == "ok":
+				break
+			var pj := _prev_index(members, choices, members.size())
+			if pj < 0:
+				break
+			i = _clear_choice(members, choices, pj)
+			continue
+		var a: Dictionary = members[i]
+		var uid := int(a["uid"])
+		if choices.has(uid):
+			i += 1
+			continue
+		current = a
+		command_choices = choices
+		hud.refresh_all()
+		var act: Dictionary = await _ask(a, _prev_index(members, choices, i) >= 0)
+		if str(act.get("kind", "")) == "back":
+			var pi := _prev_index(members, choices, i)
+			if pi >= 0:
+				i = _clear_choice(members, choices, pi)
+			continue
+		act["actor"] = a
+		choices[uid] = act
+		_reserve(act, 1)
+		if str(act.get("kind", "")) == "combo":
+			for u in act.get("members", []):
+				if u == a:
+					continue
+				var old: Dictionary = choices.get(int(u["uid"]), {})
+				_reserve(old, -1)
+				choices[int(u["uid"])] = {"kind": "combo_part", "lead": a}
+		if str(act.get("kind", "")) == "flee":
+			for k in range(i + 1, members.size()):
+				if not choices.has(int(members[k]["uid"])):
+					choices[int(members[k]["uid"])] = {"kind": "none"}
+		i += 1
+	current = {}
+	command_choices = choices
+	var plan := []
+	for a in members:
+		var ch: Dictionary = choices.get(int(a["uid"]), {})
+		if ch.is_empty() or str(ch.get("kind", "")) in ["combo_part", "stunned", "none"]:
+			continue
+		var e := ch.duplicate()
+		e["actor"] = a
+		e["slot"] = 0
+		plan.append(e)
+	return plan
+
+
+func _resolve_round(entries: Array) -> void:
+	queue = Combat.order_actions(entries)
+	queue_index = -1
+	hud.refresh_all()
+	await wait(0.15)
+	for qi in queue.size():
+		if finished:
+			return
+		queue_index = qi
+		if outcome() != "":
+			break
+		var e: Dictionary = queue[qi]
+		var actor: Dictionary = e["actor"]
+		var on_field: bool = allies.has(actor) or enemies.has(actor)
+		if not actor["alive"] or not on_field:
+			continue
+		var kind := str(e.get("kind", "attack"))
+		var charged := bool(e.get("info", {}).get("charged", false))
+		if int(actor["stun"]) > 0:
+			actor["acted"] = true
+			_clear_telegraph(actor)
+			hud.refresh_all()
+			hud.banner(I18n.t("b2_charge_broken", {"name": actor["name"]}) if charged else I18n.t("b2_stunned_skip", {"name": actor["name"]}), Color("#ffe14a"), 1.0)
+			_stars(view(actor))
+			await wait(0.8)
+			continue
+		if charged and Combat.charge_broken(actor):
+			actor["acted"] = true
+			_clear_telegraph(actor)
+			var bv := view(actor)
+			if bv:
+				bv.hurt(-bv.facing, 0.6)
+				BattleFx.burst(fx_root, bv.center(), "hit", 14, 1.2)
+			hud.banner(I18n.t("b2_charge_broken", {"name": actor["name"]}), Color("#ffe14a"), 1.2)
+			Sfx.play("crit")
+			await wait(0.8)
+			continue
 		current = actor
 		hud.refresh_all()
 		turn_started.emit(actor)
-		var can_act: bool = await _begin_turn(actor)
-		var next := actor
-		if can_act and actor["alive"]:
-			var act: Dictionary = {}
-			if actor["side"] == "ally":
-				act = await _ask(actor)
-			else:
-				await wait(0.3)
-				act = Combat.choose_action(actor, enemies, allies)
-			var kind := str(act.get("kind", "guard"))
-			match kind:
-				"guard":
-					await _do_guard(actor)
-				"item":
-					await _do_item(actor, act)
-				"swap":
-					var nu: Dictionary = await _do_swap(actor, act)
-					if not nu.is_empty():
-						next = nu
-				"flee":
-					var fled: bool = await _do_flee()
-					if fled:
-						await _finish("flee")
-						return
-				_:
-					await _do_skill(actor, act)
-			await _death_check()
-			await _phase_check()
-		Combat.advance(next)
+		action_started.emit(e)
+		var friends: Array = allies if actor["side"] == "ally" else enemies
+		var foes: Array = enemies if actor["side"] == "ally" else allies
+		match kind:
+			"guard":
+				await _do_guard(actor)
+			"item":
+				var it_act := e.duplicate()
+				it_act["targets"] = Combat.retarget(actor, e, friends, foes)
+				await _do_item(actor, it_act)
+			"swap":
+				var nu: Dictionary = await _do_swap(actor, e)
+				if not nu.is_empty():
+					nu["acted"] = true
+			"flee":
+				var fled: bool = await _do_flee()
+				if fled:
+					await _finish("flee")
+					return
+			"combo":
+				await _do_combo(actor, e)
+			"ultimate":
+				await _do_ultimate(actor, e)
+			_:
+				var sk_act := e.duplicate()
+				sk_act["targets"] = Combat.retarget(actor, e, friends, foes)
+				if not sk_act["targets"].is_empty() or str(e.get("info", {}).get("target", "")) == "self":
+					await _do_skill(actor, sk_act)
+		actor["acted"] = true
+		if charged:
+			_clear_telegraph(actor)
+		await _death_check()
+		await _phase_check()
 		current = {}
 		hud.refresh_all()
-		await wait(0.12)
+		await wait(0.08)
+	queue_index = queue.size()
 
 
-func _ask(actor: Dictionary) -> Dictionary:
+func _clear_telegraph(u: Dictionary) -> void:
+	var v := view(u)
+	if v:
+		v.telegraph("")
+
+
+func _end_round() -> void:
+	var any := false
+	for u in all_units():
+		if not u["alive"]:
+			Combat.end_round(u)
+			continue
+		var ev := Combat.end_round(u)
+		var v := view(u)
+		var i := 0
+		if int(ev["hp"]) > 0:
+			popup(u, "+%d" % int(ev["hp"]), UiKit.GOOD, false, 0.08 * i)
+			i += 1
+		if int(ev["mp"]) > 0 and u["side"] == "ally":
+			popup(u, "+%d MP" % int(ev["mp"]), Color("#8cc8ff"), false, 0.08 * i)
+			i += 1
+		if int(ev["sp"]) > 0 and u["side"] == "ally":
+			popup(u, "+%d SP" % int(ev["sp"]), Color("#b8f07a"), false, 0.08 * i)
+			i += 1
+		if int(ev["dot"]) > 0 and v:
+			BattleFx.burst(fx_root, v.center(), "poison", 14)
+			v.hurt(-v.facing, 0.5)
+			v.flash(Color("#a8e04a"), 0.3)
+			popup(u, str(int(ev["dot"])), Color("#c8ff6a"), false, 0.05)
+			Sfx.play("debuff")
+			any = true
+		for b in ev["expired"]:
+			popup(u, "%s %s %s" % [BattleText.stat_short(str(b["stat"])), "▲" if int(b["pct"]) > 0 else "▼", BattleText.tx("ends")], Color("#a69cc4"), false, 0.1 * (i + 1))
+			i += 1
+		if i > 0:
+			any = true
+	for e in enemies:
+		_clear_telegraph(e)
+	hud.refresh_all()
+	if any:
+		await wait(0.5)
+	await _death_check()
+
+
+func _ask(actor: Dictionary, can_back: bool = false) -> Dictionary:
 	var v := view(actor)
 	if v:
 		v.pose("idle")
-	await tut("battle")
-	hud.open_menu(actor)
+	hud.open_menu(actor, can_back)
 	menu_opened.emit(actor)
 	var act: Dictionary = await hud.action_chosen
 	return act
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not event.is_action_pressed("confirm"):
+		return
+	if defense_open:
+		defense_pressed = true
+		get_viewport().set_input_as_handled()
+	elif defense_armed:
+		defense_early = true
+		get_viewport().set_input_as_handled()
+
+
+func press_defense() -> bool:
+	if defense_open:
+		defense_pressed = true
+		return true
+	return false
+
+
+func _defense_window(t: Dictionary) -> bool:
+	var tv := view(t)
+	if tv == null or not t["alive"]:
+		return false
+	defense_pressed = false
+	defense_early = false
+	defense_armed = true
+	defense_target = t
+	await wait(randf_range(0.1, 0.25))
+	defense_armed = false
+	if defense_early and auto_defense != "perfect":
+		defense_target = {}
+		return false
+	defense_open = true
+	tv.defense_prompt(true)
+	Sfx.play("cursor", 1.6)
+	defense_prompt.emit(t)
+	if auto_defense == "perfect":
+		defense_pressed = true
+	var win := Settings.defense_window_secs()
+	var t0 := Time.get_ticks_msec()
+	while not defense_pressed and float(Time.get_ticks_msec() - t0) / 1000.0 < win and not finished:
+		await get_tree().process_frame
+	defense_open = false
+	tv.defense_prompt(false)
+	var ok := defense_pressed and auto_defense != "fail"
+	defense_target = {}
+	if ok:
+		defense_count += 1
+		popup(t, I18n.t("b2_perfect"), Color("#8ae8ff"), true)
+		BattleFx.bubble(fx_root, tv.feet() + Vector2(tv.cx(), 0), BattleFx.colors("shield")[0], maxf(20.0, tv.height() * 0.45), 0.6)
+		tv.flash(Color("#bfe8ff"), 0.25, 0.7)
+		Sfx.play("buff")
+		Combat.add_fulgor(t, 12)
+		hud.refresh_all()
+	return ok
+
+
+func _windup(actor: Dictionary, big: bool = false) -> void:
+	var v := view(actor)
+	if v == null:
+		return
+	v.frame("attack", 0)
+	v.squash(0.9, 1.08, 0.2)
+	BattleFx.burst(fx_root, v.feet(), "dust", 4, 0.5)
+	await v.move_to(Vector2(-v.facing * (10.0 if big else 6.0), 0), 0.12 if not big else 0.2, 0.0, Tween.TRANS_QUAD, Tween.EASE_OUT).finished
+	if big:
+		v.flash(Color("#fff3c8"), 0.2, 0.5)
+	await wait(0.06)
+
+
+func hitstop(t: float = 0.06) -> void:
+	hitstop_until += 1
+	var token := hitstop_until
+	stage.process_mode = Node.PROCESS_MODE_DISABLED
+	await get_tree().create_timer(t, true, false, true).timeout
+	if token == hitstop_until and is_instance_valid(stage):
+		stage.process_mode = Node.PROCESS_MODE_INHERIT
+
+
+func cam_zoom(focus: Vector2, z: float, dur: float = 0.3) -> void:
+	cam_focus = focus
+	var tw := create_tween()
+	tw.tween_property(self, "cam_z", z, dur).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	await tw.finished
+
+
+func cam_reset(dur: float = 0.3) -> void:
+	var tw := create_tween()
+	tw.tween_property(self, "cam_z", 1.0, dur).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	await tw.finished
+
+
+func _focus_of(units: Array) -> Vector2:
+	var p := Vector2.ZERO
+	var n := 0
+	for u in units:
+		var v := view(u)
+		if v:
+			p += v.center()
+			n += 1
+	return p / float(maxi(1, n)) if n > 0 else Vector2(320, 200)
+
+
+func _do_ultimate(actor: Dictionary, e: Dictionary) -> void:
+	var info: Dictionary = (e.get("info", {}) as Dictionary).duplicate()
+	if info.is_empty() or not Combat.fulgor_full(actor):
+		info = Combat.basic_attack(actor)
+	var friends: Array = allies
+	var act := e.duplicate()
+	act["info"] = info
+	act["targets"] = Combat.retarget(actor, e, friends, enemies)
+	var v := view(actor)
+	ultimates_used += 1
+	var tw := create_tween()
+	tw.tween_property(darken, "color:a", 0.45, 0.2)
+	if v:
+		BattleFx.beam(fx_root, v.feet() + Vector2(v.cx(), 0), BattleFx.colors("buff"), 26, 220, 0.8)
+		BattleFx.ring(fx_root, v.feet() + Vector2(v.cx(), 0), UiKit.GOLD, 6, 70, 0.6, 0.3, 3)
+	await cam_zoom(_focus_of([actor]), 1.25, 0.3)
+	hud.banner("%s · %s" % [I18n.t("b2_ultimate"), info.get("name", "")], UiKit.GOLD, 1.4, actor)
+	Sfx.play("magic")
+	await wait(0.45)
+	await cam_zoom(_focus_of(act["targets"]), 1.15, 0.25)
+	if bool(info.get("ultimate", false)):
+		actor["fulgor"] = 0
+	await _do_skill(actor, act)
+	actor["fulgor"] = 0 if bool(info.get("ultimate", false)) else actor["fulgor"]
+	await cam_reset(0.3)
+	var tw2 := create_tween()
+	tw2.tween_property(darken, "color:a", 0.0, 0.25)
+	hud.refresh_all()
+
+
+func _do_combo(lead: Dictionary, e: Dictionary) -> void:
+	var units: Array = (e.get("members", []) as Array).filter(func(u): return u["alive"] and allies.has(u))
+	if units.size() < (e.get("members", []) as Array).size() or not units.has(lead):
+		var fb := {"kind": "attack", "info": Combat.basic_attack(lead), "targets": Combat.retarget(lead, {"info": Combat.basic_attack(lead), "targets": e.get("targets", [])}, allies, enemies)}
+		if not fb["targets"].is_empty():
+			await _do_skill(lead, fb)
+		return
+	var info := Combat.combo_info(str(e.get("combo_id", "")), units)
+	if info.is_empty():
+		return
+	var targets := Combat.retarget(lead, {"info": info, "targets": e.get("targets", [])}, allies, enemies)
+	if targets.is_empty():
+		return
+	info["n_targets"] = targets.size()
+	combos_used += 1
+	for u in units:
+		u["fulgor"] = 0
+	var tw := create_tween()
+	tw.tween_property(darken, "color:a", 0.5, 0.2)
+	hud.banner("%s · %s (%s)" % [I18n.t("b2_combo"), info.get("name", ""), Combat.combo_names(Db.combos.get(str(e.get("combo_id", "")), {}))], UiKit.GOLD, 1.8, lead)
+	await cam_zoom(_focus_of(units), 1.2, 0.3)
+	Sfx.play("magic")
+	var el := elem_of(info)
+	for u in units:
+		var uv := view(u)
+		if uv == null:
+			continue
+		uv.frame("attack", 0)
+		BattleFx.ring(fx_root, uv.feet() + Vector2(uv.cx(), 0), BattleFx.colors(el if el != "none" else "buff")[0], 4, 40, 0.4, 0.3, 2)
+		BattleFx.burst(fx_root, uv.center(), el if el != "none" else "buff", 12)
+		uv.flash(UiKit.GOLD, 0.3, 0.6)
+		await wait(0.18)
+	await cam_zoom(_focus_of(targets), 1.25, 0.25)
+	for k in units.size():
+		var u2: Dictionary = units[k]
+		var uv2 := view(u2)
+		if uv2 == null:
+			continue
+		uv2.move_to(approach_offset(u2, targets, 0.25 + 0.35 * k), 0.22, 18.0, Tween.TRANS_QUAD, Tween.EASE_IN)
+	await wait(0.24)
+	for h in int(info.get("hits", 1)):
+		for u3 in units:
+			var uv3 := view(u3)
+			if uv3:
+				uv3.frame("attack", 1 + (h % 2))
+		if el != "none":
+			for t in targets:
+				var tv := view(t)
+				if tv:
+					BattleFx.burst(fx_root, tv.center(), el, 18)
+					BattleFx.ring(fx_root, tv.center(), BattleFx.colors(el)[0], 4, 44, 0.35, 0.8, 3)
+		_hit_all(lead, info, targets, "heavy" if h == 0 else "slash")
+		shake(4.0, 0.2)
+		await wait(0.2)
+		if not targets.any(func(t): return t["alive"]):
+			break
+	var res := Combat.apply_effects(lead, info, targets)
+	if not res.is_empty():
+		_effect_fx(res)
+		await wait(0.4)
+	for u in units:
+		u["fulgor"] = 0
+		u["acted"] = true
+		_retreat(u, 0.3, 14.0)
+	await wait(0.35)
+	await cam_reset(0.3)
+	var tw2 := create_tween()
+	tw2.tween_property(darken, "color:a", 0.0, 0.25)
+	hud.refresh_all()
 
 
 func _intro() -> void:
@@ -371,42 +872,6 @@ func _intro() -> void:
 		var label := BattleText.tx("appears", {"name": enemies[0]["name"]}) if enemies.size() == 1 else BattleText.tx("enemies_appear")
 		hud.banner(label, Color("#ffe9a8"), 1.1)
 		await wait(0.6)
-
-
-func _begin_turn(u: Dictionary) -> bool:
-	var ev := Combat.start_turn(u)
-	var v := view(u)
-	var i := 0
-	if int(ev["hp"]) > 0:
-		popup(u, "+%d" % int(ev["hp"]), UiKit.GOOD, false, 0.08 * i)
-		i += 1
-	if int(ev["mp"]) > 0 and u["side"] == "ally":
-		popup(u, "+%d MP" % int(ev["mp"]), Color("#8cc8ff"), false, 0.08 * i)
-		i += 1
-	if int(ev["sp"]) > 0 and u["side"] == "ally":
-		popup(u, "+%d SP" % int(ev["sp"]), Color("#b8f07a"), false, 0.08 * i)
-		i += 1
-	if int(ev["dot"]) > 0:
-		BattleFx.burst(fx_root, v.center(), "poison", 14)
-		v.hurt(-v.facing, 0.5)
-		v.flash(Color("#a8e04a"), 0.3)
-		popup(u, str(int(ev["dot"])), Color("#c8ff6a"), false, 0.05)
-		Sfx.play("debuff")
-	for b in ev["expired"]:
-		popup(u, "%s %s %s" % [BattleText.stat_short(str(b["stat"])), "▲" if int(b["pct"]) > 0 else "▼", BattleText.tx("ends")], Color("#a69cc4"), false, 0.1 * (i + 1))
-		i += 1
-	hud.refresh_all()
-	if int(ev["dot"]) > 0 or i > 0:
-		await wait(0.45)
-	if not u["alive"]:
-		await _death_check()
-		return false
-	if ev["stunned"]:
-		hud.banner(BattleText.tx("stunned", {"name": u["name"]}), Color("#ffe14a"), 1.0)
-		_stars(v)
-		await wait(0.9)
-		return false
-	return true
 
 
 func _stars(v: BattleUnit) -> void:
@@ -505,6 +970,12 @@ func _do_skill(actor: Dictionary, act: Dictionary) -> void:
 		info = Combat.basic_attack(actor)
 	if targets.is_empty() and info.get("target") != "self":
 		targets = Combat.targets_for(actor, info, allies if actor["side"] == "ally" else enemies, enemies if actor["side"] == "ally" else allies, "random")
+	if targets.is_empty():
+		targets = [actor]
+	info = info.duplicate()
+	var offensive: bool = str(info.get("type", "")) in ["physical", "magical"]
+	if offensive:
+		info["n_targets"] = targets.size()
 	if actor["side"] == "ally":
 		await tut("battle_attack" if info.get("basic", false) else "battle_skill")
 	if info.get("basic", false):
@@ -529,6 +1000,17 @@ func _do_skill(actor: Dictionary, act: Dictionary) -> void:
 		hud.banner(str(info.get("name", "")), col, 1.4, actor)
 		await wait(0.2)
 	var motion := Combat.motion_for(actor, info)
+	if offensive and motion in ["melee", "lunge", "leap", "slam", "bounce", "swoop", "whip"]:
+		await _windup(actor, bool(info.get("ultimate", false)) or str(info.get("anim", "")) == "heavy")
+	var def_target: Dictionary = {}
+	if offensive and actor["side"] == "enemy":
+		for t in targets:
+			if t["side"] == "ally" and t["alive"]:
+				def_target = t
+				break
+		if not def_target.is_empty():
+			if await _defense_window(def_target):
+				def_target["defend"] = true
 	match motion:
 		"shoot":
 			await _m_shoot(actor, info, targets)
@@ -559,6 +1041,8 @@ func _do_skill(actor: Dictionary, act: Dictionary) -> void:
 			_effect_fx(res)
 			hud.refresh_all()
 			await wait(0.5)
+	if not def_target.is_empty():
+		def_target["defend"] = false
 	if info.get("basic", false) and actor["side"] == "ally" and actor["alive"]:
 		var gain := Combat.restore(actor, "sp", maxf(2.0, round(float(actor["stats"]["sp"]) * 0.08)))
 		if gain > 0:
@@ -620,13 +1104,22 @@ func _hit(actor: Dictionary, info: Dictionary, t: Dictionary, fx_kind: String = 
 		tag_col = Color("#a8a8b8")
 	if t["side"] == "ally" and not crit:
 		col = Color("#ffb0b0") if col == Color.WHITE else col
+	if r.get("defended", false) and tag == "":
+		tag = I18n.t("b2_act_guard")
+		tag_col = Color("#8ae8ff")
+	elif r.get("first", false) and tag == "":
+		tag = I18n.t("b2_speed_bonus")
+		tag_col = Color("#b8f0ff")
 	popup(t, str(int(r["amount"])), col, crit or r.get("weak", false), 0.0, tag, tag_col)
 	Sfx.play("crit" if crit else "hit")
+	var ratio := clampf(float(r["amount"]) / maxf(1.0, float(t["stats"]["hp"])), 0.0, 1.0)
+	var amp := 1.0 + ratio * 12.0 + (2.0 if crit else 0.0)
+	if t["side"] == "enemy" and not crit and ratio < 0.08:
+		amp *= 0.5
+	shake(minf(amp, 9.0), 0.1 + ratio * 0.3)
 	if crit:
-		shake(3.0, 0.2)
 		BattleFx.flash_rect(fx_root, Color(1, 1, 1, 0.25), 0.12)
-	elif t["side"] == "ally":
-		shake(1.5, 0.12)
+	hitstop(0.06 if not crit else 0.09)
 	hud.refresh_all()
 	return r
 
@@ -1323,7 +1816,9 @@ func _death_check() -> void:
 		u["dots"] = []
 		u["stun"] = 0
 		u["taunt"] = 0
+		u["fulgor"] = 0
 		var v := view(u)
+		v.telegraph("")
 		v.die(fx_root)
 		log_add(I18n.t("battle_log_defeated" if u["side"] == "enemy" else "battle_log_ally_down", {"target": u["name"]}))
 		if u["side"] == "enemy":
@@ -1372,6 +1867,11 @@ func _finish(result: String) -> void:
 		return
 	finished = true
 	outcome_result = result
+	phase = "end"
+	defense_open = false
+	defense_armed = false
+	stage.process_mode = Node.PROCESS_MODE_INHERIT
+	cam_z = 1.0
 	hud.close_menu()
 	await wait(0.3)
 	if result == "win":

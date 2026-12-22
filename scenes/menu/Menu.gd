@@ -5,16 +5,12 @@ signal closed
 const K := preload("res://scenes/menu/MenuKit.gd")
 const PromptScript := preload("res://scenes/menu/Prompt.gd")
 const TABS := [
+	{"id": "group", "key": "menu_group", "icon": "party", "script": "res://scenes/menu/tabs/GroupTab.gd"},
 	{"id": "items", "key": "menu_items", "icon": "bag", "script": "res://scenes/menu/tabs/ItemsTab.gd"},
-	{"id": "equip", "key": "menu_tab_equip", "icon": "equip", "script": "res://scenes/menu/tabs/EquipTab.gd"},
-	{"id": "skills", "key": "menu_skills", "icon": "skills", "script": "res://scenes/menu/tabs/SkillsTab.gd"},
-	{"id": "status", "key": "menu_status", "icon": "status", "script": "res://scenes/menu/tabs/StatusTab.gd"},
-	{"id": "quests", "key": "menu_quests", "icon": "quests", "script": "res://scenes/menu/tabs/QuestsTab.gd"},
-	{"id": "party", "key": "menu_party", "icon": "party", "script": "res://scenes/menu/tabs/PartyTab.gd"},
-	{"id": "journal", "key": "menu_journal", "icon": "journal", "script": "res://scenes/menu/tabs/JournalTab.gd"},
+	{"id": "missions", "key": "menu_quests", "icon": "quests", "script": "res://scenes/menu/tabs/MissionsTab.gd"},
 	{"id": "map", "key": "menu_map", "icon": "map", "script": "res://scenes/menu/tabs/MapTab.gd"},
-	{"id": "settings", "key": "menu_settings", "icon": "settings", "script": "res://scenes/menu/tabs/SettingsTab.gd"},
 	{"id": "save", "key": "menu_save", "icon": "save", "script": "res://scenes/menu/tabs/SaveTab.gd"},
+	{"id": "settings", "key": "menu_options", "icon": "settings", "script": "res://scenes/menu/tabs/SettingsTab.gd"},
 ]
 const COL := Rect2(8, 8, 152, 312)
 const CONTENT := Rect2(168, 80, 464, 240)
@@ -22,6 +18,9 @@ const BOTTOM := Rect2(8, 328, 624, 24)
 const TAB_ORIGIN := Vector2(176, 88)
 const CARD_W := 110.0
 const CARD_H := 64.0
+const STRIP := Rect2(168, 8, 464, 64)
+const ENTRY_H := 28.0
+const ENTRY_STEP := 36.0
 
 var tab := 0
 var focus := "tabs"
@@ -150,18 +149,27 @@ func tab_label(i: int) -> String:
 func _build_col() -> void:
 	UiKit.clear(_col)
 	for i in TABS.size():
-		var y := COL.position.y + 16 + i * 28
-		var r := Rect2(COL.position.x + 6, y, COL.size.x - 12, 24)
+		var y := COL.position.y + 12 + i * ENTRY_STEP
+		var r := Rect2(COL.position.x + 6, y, COL.size.x - 12, ENTRY_H)
 		var sel := i == tab
 		if sel:
 			_col.add_child(K.rect(r, UiKit.SELECT if focus == "tabs" else UiKit.NAVY_LIGHT))
 			_col.add_child(K.rect(Rect2(r.position, Vector2(2, r.size.y)), UiKit.GOLD if focus == "tabs" else UiKit.GOLD_DIM))
 		var ic := K.icon(str(TABS[i]["icon"]), 16)
-		ic.position = Vector2(r.position.x + 7, y + 4)
+		ic.position = Vector2(r.position.x + 8, y + 6)
 		ic.size = Vector2(16, 16)
 		ic.modulate = Color.WHITE if sel else Color(0.8, 0.82, 0.9)
 		_col.add_child(ic)
-		_col.add_child(K.lbl(tab_label(i), UiKit.GOLD if sel else UiKit.TEXT, Vector2(r.position.x + 27, y + 4), r.size.x - 28))
+		_col.add_child(K.lbl(tab_label(i), UiKit.GOLD if sel else UiKit.TEXT, Vector2(r.position.x + 30, y + 6), r.size.x - 44))
+		if str(TABS[i]["id"]) == "items" and not Game.state.is_empty() and Inventory.new_count() > 0:
+			_col.add_child(K.rect(Rect2(r.end.x - 11, y + 10, 8, 8), UiKit.OUTLINE))
+			_col.add_child(K.rect(Rect2(r.end.x - 10, y + 11, 6, 6), UiKit.GOOD))
+		if i < TABS.size() - 1 and not sel and i + 1 != tab:
+			_col.add_child(K.rect(Rect2(r.position.x + 8, y + ENTRY_STEP - 4, r.size.x - 16, 1), K.SUB_BORDER))
+
+
+func badge_anchor() -> Vector2:
+	return Vector2(COL.position.x + 10, COL.end.y - 22)
 
 
 func _build_strip() -> void:
@@ -169,6 +177,8 @@ func _build_strip() -> void:
 	var ids: Array = Game.state.get("party", []) if not Game.state.is_empty() else []
 	var hl := ""
 	var node := current()
+	if node and node.has_method("draw_header") and node.draw_header(_strip, STRIP):
+		return
 	if node:
 		hl = node.highlight_member()
 	for i in Party.MAX_ACTIVE:
@@ -308,6 +318,12 @@ func handle_input(ev: InputEvent) -> void:
 	if K.pressed(ev, "menu"):
 		close()
 		return
+	if focus == "content" and (K.pressed(ev, "page_left", true) or K.pressed(ev, "page_right", true)):
+		var pn := current()
+		if pn.has_method("handles_pages") and pn.handles_pages() and pn.handle(ev):
+			if not closing:
+				_after_input()
+			return
 	if K.pressed(ev, "page_left", true):
 		switch_tab(-1)
 		return
@@ -336,6 +352,7 @@ func handle_input(ev: InputEvent) -> void:
 
 
 func _after_input() -> void:
+	_build_col()
 	_build_strip()
 	_build_hints()
 

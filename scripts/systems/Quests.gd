@@ -251,13 +251,76 @@ static func status(id: String) -> String:
 
 
 static func objective() -> String:
-	var list := active("main")
-	if list.is_empty():
-		list = active()
+	var e := tracked_entry()
+	if e.is_empty():
+		return ""
+	return e["step_text"] if e["step_text"] != "" else e["title"]
+
+
+static func trackable() -> Array:
+	var mains := []
+	var sides := []
+	for id in store().keys():
+		if status(str(id)) != "active" or not defs().has(id):
+			continue
+		if str(defs()[id].get("kind", "side")) == "main":
+			mains.append(str(id))
+		else:
+			sides.append(str(id))
+	return mains + sides
+
+
+static func default_tracked() -> String:
+	var list := trackable()
+	return str(list[0]) if not list.is_empty() else ""
+
+
+static func track(id: String) -> bool:
+	if Game.state.is_empty() or status(id) != "active":
+		return false
+	Game.state["tracked_quest"] = id
+	return true
+
+
+static func tracked() -> String:
+	if Game.state.is_empty():
+		return ""
+	var id := str(Game.state.get("tracked_quest", ""))
+	if id != "" and status(id) == "active":
+		return id
+	return default_tracked()
+
+
+static func tracked_entry() -> Dictionary:
+	var id := tracked()
+	return entry(id) if id != "" else {}
+
+
+static func cycle(dir: int = 1) -> String:
+	var list := trackable()
 	if list.is_empty():
 		return ""
-	var e: Dictionary = list[0]
-	return e["step_text"] if e["step_text"] != "" else e["title"]
+	var i := list.find(tracked())
+	var nid := str(list[posmod(i + dir, list.size())]) if i >= 0 else str(list[0])
+	track(nid)
+	return nid
+
+
+static func current_step(id: String) -> Dictionary:
+	var q: Dictionary = defs().get(id, {})
+	var s: Dictionary = store().get(id, {})
+	if q.is_empty() or s.is_empty() or s.get("status") != "active":
+		return {}
+	var steps: Array = q.get("steps", []) if q.get("steps") is Array else []
+	var si := int(s.get("step", 0))
+	return steps[si] if si >= 0 and si < steps.size() and steps[si] is Dictionary else {}
+
+
+static func step_marker(id: String) -> Dictionary:
+	var m = current_step(id).get("marker")
+	if not m is Dictionary or not Db.maps.has(str(m.get("map", ""))):
+		return {}
+	return {"map": str(m["map"]), "x": int(m.get("x", 0)), "y": int(m.get("y", 0)), "w": maxi(1, int(m.get("w", 1))), "h": maxi(1, int(m.get("h", 1)))}
 
 
 static func pop_notice() -> Variant:

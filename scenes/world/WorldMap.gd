@@ -271,17 +271,33 @@ func _rebuild_info() -> void:
 	info_box.add_child(UiKit.spacer(4))
 	info_box.add_child(UiKit.separator())
 	info_box.add_child(UiKit.spacer(2))
-	info_box.add_child(UiKit.label(I18n.t("world_objective"), UiKit.FONT_SIZE, UiKit.GOLD))
+	var otitle := WorldInfo.objective_title()
+	var th := UiKit.label(otitle if otitle != "" else I18n.t("world_objective"), UiKit.FONT_SIZE, UiKit.GOLD)
+	th.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	th.custom_minimum_size = Vector2(info_w, 0)
+	th.max_lines_visible = 2
+	info_box.add_child(th)
 	var ot := WorldInfo.objective_text()
 	var ol := UiKit.label(ot if ot != "" else I18n.t("world_no_objective"), UiKit.FONT_SIZE, UiKit.TEXT)
 	ol.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	ol.custom_minimum_size = Vector2(info_w, 0)
 	ol.max_lines_visible = 6
 	info_box.add_child(ol)
+	var dest := WorldInfo.objective_dest()
+	if dest != "":
+		var dl := UiKit.label(I18n.t("guide_dest", {"map": dest}), UiKit.FONT_SIZE, UiKit.GOLD_DIM)
+		dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		dl.custom_minimum_size = Vector2(info_w, 0)
+		info_box.add_child(dl)
+	if Quests.trackable().size() > 1:
+		var ql := UiKit.label(I18n.t("guide_cycle_hint"), UiKit.FONT_SIZE, UiKit.TEXT_DIM)
+		ql.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		ql.custom_minimum_size = Vector2(info_w, 0)
+		info_box.add_child(ql)
 	info_box.add_child(UiKit.spacer(4))
 	info_box.add_child(UiKit.separator())
 	info_box.add_child(UiKit.spacer(2))
-	for row in [["you", I18n.t("ft_current")], ["way", I18n.t("waystones")], ["obj", I18n.t("world_objective")], ["fog", I18n.t("worldmap_unexplored")]]:
+	for row in [["you", I18n.t("ft_current")], ["way", I18n.t("waystones")], ["obj", I18n.t("guide_area")], ["fog", I18n.t("worldmap_unexplored")]]:
 		var h := UiKit.hbox(6)
 		var ic := LegendIcon.new()
 		ic.kind = row[0]
@@ -307,6 +323,8 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("cancel") or Input.is_action_just_pressed("menu"):
 		_close()
 		return
+	if not travel and InputMap.has_action("track_quest") and Input.is_action_just_pressed("track_quest"):
+		cycle_tracked()
 	if selectable.size() > 1:
 		var d := 0
 		if Input.is_action_just_pressed("move_down") or Input.is_action_just_pressed("move_right"):
@@ -327,6 +345,43 @@ func _process(delta: float) -> void:
 		_close()
 		if world and world.has_method("travel_to"):
 			world.travel_to(id)
+
+
+func cycle_tracked() -> void:
+	if Quests.trackable().size() < 2:
+		Sfx.play("error")
+		return
+	Quests.cycle(1)
+	Sfx.play("cursor")
+	obj_map = WorldInfo.parent_map(WorldInfo.objective_map())
+	_rebuild_info()
+	var world := get_tree().current_scene
+	if world and world.has_method("refresh_state"):
+		world.refresh_state()
+
+
+func region_center(on: Dictionary) -> Vector2:
+	var center: Vector2 = on["pos"] * PX
+	var mk := WorldInfo.objective_marker()
+	if mk.is_empty() or WorldInfo.parent_map(str(mk["map"])) != str(mk["map"]):
+		return center
+	var sz := WorldInfo.map_size(str(mk["map"]))
+	var rc := Vector2(WorldInfo.marker_rect(mk).get_center())
+	return (center + Vector2((rc.x / float(sz.x) - 0.5) * 30.0, (rc.y / float(sz.y) - 0.5) * 22.0)).round()
+
+
+func _draw_region(c: CanvasItem, on: Dictionary) -> void:
+	var rc := region_center(on)
+	var k := 0.5 + 0.5 * sin(t * 4.0)
+	var r := 11.0 + 3.0 * k
+	c.draw_circle(rc, r, Color(1.0, 0.45, 0.12, 0.22 + 0.2 * k))
+	c.draw_arc(rc, r + 1.0, 0, TAU, 28, UiKit.OUTLINE, 4.0)
+	var segs := 16
+	for i in segs:
+		if i % 2 == 1:
+			continue
+		var a0 := TAU * float(i) / segs + t * 0.8
+		c.draw_arc(rc, r + 1.0, a0, a0 + TAU / segs, 4, Color(1.0, 0.62, 0.2).lerp(Color("#ffe080"), k), 2.0)
 
 
 func _close() -> void:
@@ -363,6 +418,7 @@ func _draw_map() -> void:
 		_draw_node(c, n)
 	var on := _node(obj_map)
 	if not on.is_empty():
+		_draw_region(c, on)
 		var p: Vector2 = on["pos"] * PX + Vector2(10, -22 - roundf(absf(sin(t * 3.0)) * 3.0))
 		c.draw_rect(Rect2(p + Vector2(-1, -1), Vector2(10, 16)), UiKit.OUTLINE)
 		c.draw_rect(Rect2(p, Vector2(8, 14)), UiKit.GOLD)
@@ -472,6 +528,7 @@ class LegendIcon extends Control:
 				draw_colored_polygon(PackedVector2Array([p + Vector2(0, -7), p + Vector2(6, 0), p + Vector2(0, 7), p + Vector2(-6, 0)]), UiKit.OUTLINE)
 				draw_colored_polygon(PackedVector2Array([p + Vector2(0, -5), p + Vector2(4, 0), p + Vector2(0, 5), p + Vector2(-4, 0)]), Color("#5ff0e0"))
 			"obj":
+				draw_circle(p, 7, Color(1.0, 0.45, 0.12, 0.35))
 				draw_rect(Rect2(3, 0, 10, 16), UiKit.OUTLINE)
 				draw_rect(Rect2(4, 1, 8, 14), UiKit.GOLD)
 				PixelGlyph.draw_glyph(self, "!", Vector2(3, 2), 2.0, Color("#3a2000"))

@@ -7,7 +7,7 @@ const PromptScript := preload("res://scenes/menu/Prompt.gd")
 const AREA_W := 448.0
 const AREA_H := 200.0
 const PANEL := Rect2(88, 48, 464, 264)
-const ROWS := ["lang", "fps", "show_fps", "speed", "text_speed", "volume", "music", "shake", "fullscreen", "controls", "reset"]
+const ROWS := ["lang", "fps", "show_fps", "speed", "text_speed", "volume", "music", "shake", "fullscreen", "controls", "defense", "reset"]
 const CONTROLS := [
 	["↑↓←→ / WASD", "controls_move"],
 	["Z / Enter / Space", "controls_confirm"],
@@ -110,6 +110,8 @@ func label_for(id: String) -> String:
 			return I18n.t("settings_shake")
 		"fullscreen":
 			return I18n.t("settings_fullscreen")
+		"defense":
+			return I18n.t("settings_defense_window")
 		"controls":
 			return I18n.t("settings_controls")
 		"reset":
@@ -137,6 +139,8 @@ func value_for(id: String) -> String:
 			return I18n.t("ui_on") if Settings.screen_shake else I18n.t("ui_off")
 		"fullscreen":
 			return I18n.t("ui_on") if Settings.fullscreen else I18n.t("ui_off")
+		"defense":
+			return I18n.t("settings_defense_" + Settings.defense_window)
 	return ""
 
 
@@ -145,7 +149,7 @@ func _build_rows() -> void:
 	var vw := AREA_W - vx - 8
 	for i in ROWS.size():
 		var id: String = ROWS[i]
-		var y := i * 18
+		var y := i * (18 if ROWS.size() <= 11 else 17)
 		var sel := focused and i == row
 		if i % 2 == 1:
 			_add(K.rect(Rect2(0, y, AREA_W, 18), Color(1, 1, 1, 0.045)))
@@ -207,6 +211,8 @@ func _change(dir: int) -> void:
 			Settings.set_value("screen_shake", not Settings.screen_shake)
 		"fullscreen":
 			Settings.set_value("fullscreen", not Settings.fullscreen)
+		"defense":
+			Settings.set_value("defense_window", "large" if Settings.defense_window == "normal" else "normal")
 		_:
 			return
 	Sfx.play("cursor")

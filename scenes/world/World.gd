@@ -42,6 +42,8 @@ var grass_count := 0
 var hero: WorldActor
 var followers: Array[WorldActor] = []
 var npcs: Array[WorldActor] = []
+var creatures: Array = []
+var decals: Node2D
 var chests: Array = []
 var waystone := Vector2i(-1, -1)
 var waystone_sprite: Sprite2D
@@ -201,6 +203,7 @@ func load_map(id: String, x: int = -1, y: int = -1, facing: String = "down", fro
 	_build_waystone()
 	_build_chests()
 	_build_npcs()
+	GuideMarks.build(self)
 	var sp: Dictionary = def.get("spawn", {"x": w / 2, "y": h / 2})
 	var hx := x if x >= 0 else int(sp.get("x", w / 2))
 	var hy := y if y >= 0 else int(sp.get("y", h / 2))
@@ -780,6 +783,8 @@ func passable(c: Vector2i, for_npc: bool = false) -> bool:
 		return false
 	if npc_at(c) != null:
 		return false
+	if GuideMarks.creature_at(self, c) != null:
+		return false
 	if for_npc:
 		if hero.cell == c or (hero.moving and hero.from == c):
 			return false
@@ -857,6 +862,21 @@ func _handle_map_key(delta: float) -> void:
 		if can_control():
 			hud.toggle_minimap()
 	m_prev = down
+
+
+func cycle_tracked() -> String:
+	var list := Quests.trackable()
+	if list.size() < 2:
+		Sfx.play("error")
+		Toast.push(I18n.t("guide_no_other") if not list.is_empty() else I18n.t("world_no_objective"), UiKit.TEXT_DIM, "quests")
+		return Quests.tracked()
+	var id := Quests.cycle(1)
+	Sfx.play("cursor")
+	var e := Quests.entry(id)
+	Toast.push(I18n.t("guide_tracking", {"quest": str(e.get("title", id))}), UiKit.GOLD if str(e.get("kind", "")) == "main" else Color("#8ff0e0"), "quests")
+	refresh_state()
+	Tutorial.trigger("quest_track")
+	return id
 
 
 func open_world_map() -> Node:
@@ -1031,6 +1051,9 @@ func _update_hero(delta: float) -> void:
 			hero.carry = clampf(over, 0.0, 0.5)
 	if Input.is_action_just_pressed("menu"):
 		open_menu()
+		return
+	if InputMap.has_action("track_quest") and Input.is_action_just_pressed("track_quest") and not hero.moving:
+		cycle_tracked()
 		return
 	if Input.is_action_just_pressed("confirm") and not hero.moving:
 		if interact():
@@ -1308,6 +1331,7 @@ func refresh_state() -> void:
 	var obj_npc := WorldInfo.objective_npc()
 	for n2 in npcs:
 		n2.marker = obj_npc != "" and (n2.id == obj_npc or n2.char_id == obj_npc) and not n2.cloaked
+	GuideMarks.refresh(self)
 	rebuild_followers(false)
 	hud.refresh()
 
@@ -1326,6 +1350,10 @@ func interact() -> bool:
 	var n := npc_at(f)
 	if n != null:
 		talk_to(n)
+		return true
+	var cr := GuideMarks.creature_at(self, f)
+	if cr != null:
+		run_script(cr.script_id())
 		return true
 	var ch := chest_at(f)
 	if not ch.is_empty():

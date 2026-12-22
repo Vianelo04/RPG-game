@@ -213,6 +213,14 @@ func _exec(cmd: Dictionary, before_choice: bool) -> void:
 		elif pick.has("script"):
 			_push(pick["script"])
 		return
+	if cmd.has("guideHint"):
+		var qid := Quests.tracked()
+		var htxt := WorldInfo.hint_text(qid) if qid != "" else I18n.t("guide_hint_nothing")
+		var gd := _ensure_dialog()
+		await gd.say(str(cmd["guideHint"]), "happy", htxt, "", not before_choice)
+		if world and world.has_method("refresh_state"):
+			world.refresh_state()
+		return
 	if cmd.has("narrate"):
 		var d := _ensure_dialog()
 		await d.narrate(_text(cmd["narrate"]))

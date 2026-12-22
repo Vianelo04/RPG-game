@@ -1,0 +1,21 @@
+{
+ "guide_dest": "Destino: {map}",
+ "guide_tracking": "Siguiendo: {quest}",
+ "guide_no_other": "No hay otra misión activa que seguir.",
+ "guide_cycle_hint": "Q: cambiar misión seguida",
+ "guide_area": "Zona del objetivo",
+ "guide_hint": "{quest}: busca en {place}, {side}.",
+ "guide_hint_map": "{quest}: tu camino pasa por {place}.",
+ "guide_hint_none": "{quest}: ni las estrellas lo saben. Sigue las pistas que ya tienes.",
+ "guide_hint_nothing": "No sigues ninguna misión. Duerme tranquilo, entonces.",
+ "guide_dir_n": "en la parte norte",
+ "guide_dir_s": "en la parte sur",
+ "guide_dir_e": "en la parte este",
+ "guide_dir_w": "en la parte oeste",
+ "guide_dir_ne": "al noreste",
+ "guide_dir_nw": "al noroeste",
+ "guide_dir_se": "al sureste",
+ "guide_dir_sw": "al suroeste",
+ "guide_dir_c": "en el centro",
+ "quest_track": "Seguir"
+}

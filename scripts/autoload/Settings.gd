@@ -15,6 +15,7 @@ var volume := 0.6
 var music_volume := 0.7
 var screen_shake := true
 var fullscreen := false
+var defense_window := "normal"
 
 var _layer: CanvasLayer
 var _fps_label: Label
@@ -34,11 +35,11 @@ func _ready() -> void:
 
 
 func defaults() -> Dictionary:
-	return {"lang": "pt", "fps_cap": 60, "show_fps": false, "speed": 1, "text_speed": 2, "volume": 0.6, "music_volume": 0.7, "screen_shake": true, "fullscreen": false}
+	return {"lang": "pt", "fps_cap": 60, "show_fps": false, "speed": 1, "text_speed": 2, "volume": 0.6, "music_volume": 0.7, "screen_shake": true, "fullscreen": false, "defense_window": "normal"}
 
 
 func to_dict() -> Dictionary:
-	return {"lang": lang, "fps_cap": fps_cap, "show_fps": show_fps, "speed": speed, "text_speed": text_speed, "volume": volume, "music_volume": music_volume, "screen_shake": screen_shake, "fullscreen": fullscreen}
+	return {"lang": lang, "fps_cap": fps_cap, "show_fps": show_fps, "speed": speed, "text_speed": text_speed, "volume": volume, "music_volume": music_volume, "screen_shake": screen_shake, "fullscreen": fullscreen, "defense_window": defense_window}
 
 
 func from_dict(d: Dictionary) -> void:
@@ -60,6 +61,8 @@ func from_dict(d: Dictionary) -> void:
 		screen_shake = d["screen_shake"]
 	if d.get("fullscreen") is bool:
 		fullscreen = d["fullscreen"]
+	if str(d.get("defense_window", "")) in ["normal", "large"]:
+		defense_window = str(d["defense_window"])
 
 
 func load_settings() -> void:
@@ -132,6 +135,10 @@ func cycle_speed() -> int:
 	return speed
 
 
+func defense_window_secs() -> float:
+	return 0.9 if defense_window == "large" else 0.5
+
+
 func effective_speed() -> int:
 	return _effective
 
@@ -201,7 +208,9 @@ func _place_badge() -> void:
 	var top: Node = Game.top_overlay() if Game.overlay_layer != null else null
 	var pos := Vector2(6, 2)
 	if top != null and is_instance_valid(top):
-		if top.has_method("switch_tab"):
+		if top.has_method("badge_anchor"):
+			pos = top.badge_anchor()
+		elif top.has_method("switch_tab"):
 			pos = Vector2(22, 300)
 		elif top.has_method("_commit"):
 			pos = Vector2(632.0 - _badge.size.x, 334)

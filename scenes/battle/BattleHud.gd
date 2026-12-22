@@ -3,10 +3,11 @@ extends Control
 
 signal action_chosen(act: Dictionary)
 signal victory_closed
+signal confirm_done(res: String)
 
-const CMDS := ["attack", "skills", "items", "guard", "swap", "flee"]
-const CMD_ICONS := {"attack": "attack", "skills": "skills", "items": "bag", "guard": "guard", "swap": "swap", "flee": "flee"}
-const CMD_KEYS := {"attack": "battle_attack", "skills": "battle_skills", "items": "battle_items", "guard": "battle_guard", "swap": "battle_swap", "flee": "battle_flee"}
+const CMDS := ["attack", "skills", "items", "guard", "swap", "flee", "fulgor"]
+const CMD_ICONS := {"attack": "attack", "skills": "skills", "items": "bag", "guard": "guard", "swap": "swap", "flee": "flee", "fulgor": "star"}
+const CMD_KEYS := {"attack": "battle_attack", "skills": "battle_skills", "items": "battle_items", "guard": "battle_guard", "swap": "battle_swap", "flee": "battle_flee", "fulgor": "b2_cmd_fulgor"}
 const HUD_Y := 272.0
 const HUD_H := 84.0
 const CMD_W := 232.0
@@ -40,6 +41,11 @@ var victory_open := false
 var _victory_ready := false
 var _line_wait := false
 var _banner_id := 0
+var can_back := false
+var confirm_panel: PanelContainer
+var combo_panel: PanelContainer
+var confirm_members: Array = []
+var confirm_choices: Dictionary = {}
 
 
 func _ready() -> void:
@@ -61,6 +67,9 @@ func _ready() -> void:
 	add_child(banner_box)
 	cmd_panel = UiKit.panel_at(Rect2(4, HUD_Y, CMD_W, HUD_H))
 	add_child(cmd_panel)
+	combo_panel = UiKit.panel_at(Rect2(4, HUD_Y - 24, CMD_W, 20), 0.94)
+	combo_panel.visible = false
+	add_child(combo_panel)
 	root_cards = Control.new()
 	root_cards.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root_cards)
@@ -142,6 +151,7 @@ func refresh_all() -> void:
 	_draw_timeline()
 	_update_cards()
 	_update_bonus()
+	_draw_combos()
 	if state == "target":
 		_draw_info(_cur_target())
 	if state == "closed":
@@ -219,34 +229,53 @@ func _draw_timeline() -> void:
 	UiKit.clear(timeline)
 	if not battle.started or victory_open:
 		return
-	var order: Array = Combat.predict(battle.all_units(), 8)
-	var cur: Dictionary = battle.current
-	if not cur.is_empty() and (order.is_empty() or order[0] != cur):
-		order.push_front(cur)
-		order.resize(mini(order.size(), 8))
-	var n := order.size()
-	var w := 48 + 26 + (n - 1) * 22
+	var entries: Array = []
+	var title := I18n.t("b2_round", {"n": battle.round_n})
+	if battle.phase == "resolve":
+		var q: Array = battle.queue
+		for i in range(maxi(0, battle.queue_index), q.size()):
+			var e: Dictionary = q[i]
+			if e["actor"]["alive"] or i == battle.queue_index:
+				entries.append({"u": e["actor"], "cur": i == battle.queue_index, "pri": float(e.get("pri", 0.0)), "kind": str(e.get("kind", "")), "charged": bool(e.get("info", {}).get("charged", false))})
+			if entries.size() >= 10:
+				break
+	elif battle.phase == "command":
+		for a in battle.allies:
+			if a["alive"]:
+				entries.append({"u": a, "cur": a == battle.current, "pri": 0.0, "kind": "", "charged": false})
+		for e in battle.charged_plans():
+			entries.append({"u": e["actor"], "cur": false, "pri": -3.0, "kind": "", "charged": true})
+	var n := entries.size()
+	var lab := UiKit.label(title, UiKit.FONT_SIZE, UiKit.GOLD_DIM)
+	var tw := maxf(48.0, lab.get_minimum_size().x + 10.0)
+	var w := tw + 26.0 + maxf(0.0, float(n - 1)) * 22.0
 	var x := floorf((640.0 - w) * 0.5)
 	var bg := UiKit.panel_at(Rect2(x, 2, w, 30), 0.88)
 	timeline.add_child(bg)
-	var lab := UiKit.label(BattleText.tx("order"), UiKit.FONT_SIZE, UiKit.GOLD_DIM)
 	lab.position = Vector2(x + 6, 9)
 	timeline.add_child(lab)
-	var xx := x + 48.0
+	var xx := x + tw
 	for i in n:
-		var u: Dictionary = order[i]
-		var big := i == 0
+		var en: Dictionary = entries[i]
+		var u: Dictionary = en["u"]
+		var big: bool = en["cur"]
 		var s := 24 if big else 18
 		var col: Color = Color("#5aa0ff") if u["side"] == "ally" else Color("#ff5a5a")
+		if en["charged"]:
+			col = Color("#ff9a3a")
 		if big:
 			col = UiKit.GOLD
 		var fr := face_rect(face_of(u, s), s, col, u["side"] == "ally")
 		fr.position = Vector2(xx, 5 if big else 8)
+		if battle.phase == "command" and u["side"] == "ally" and battle.command_choices.has(int(u["uid"])) and not big:
+			fr.modulate = Color(0.6, 0.6, 0.7)
 		timeline.add_child(fr)
-		if big:
-			var arrow := UiKit.label("▸", UiKit.FONT_SIZE, UiKit.GOLD)
-			arrow.position = Vector2(xx + s + 3, 9)
-			timeline.add_child(arrow)
+		var pri: float = en["pri"]
+		if battle.phase == "resolve" and absf(pri) > 0.01:
+			var pl := UiKit.label(("+%d" % int(ceilf(pri))) if pri > 0.0 else str(int(pri)), UiKit.FONT_SIZE, Color("#8affa0") if pri > 0.0 else Color("#ff9a6a"), true)
+			pl.add_theme_font_size_override("font_size", 8)
+			pl.position = Vector2(xx + s - 10, 22 if big else 22)
+			timeline.add_child(pl)
 		xx += (s + 2 + (6 if big else 2))
 
 
@@ -279,8 +308,9 @@ func banner(text: String, col: Color = Color("#ffe9a8"), life: float = 1.2, who:
 	tw.tween_callback(p.queue_free)
 
 
-func open_menu(a: Dictionary) -> void:
+func open_menu(a: Dictionary, back_ok: bool = false) -> void:
 	actor = a
+	can_back = back_ok
 	state = "command"
 	cmd_index = 0
 	list_index = 0
@@ -296,7 +326,9 @@ func close_menu() -> void:
 	state = "closed"
 	_close_sub()
 	_hide_info()
+	_close_confirm()
 	_draw_cmd()
+	_draw_combos()
 
 
 func submit(act: Dictionary) -> void:
@@ -304,6 +336,7 @@ func submit(act: Dictionary) -> void:
 	_close_sub()
 	_hide_info()
 	_draw_cmd()
+	_draw_combos()
 	cursor_layer.queue_redraw()
 	action_chosen.emit(act)
 
@@ -313,51 +346,67 @@ func _cmd_enabled(c: String) -> bool:
 		"skills":
 			return not (actor.get("skills", []) as Array).is_empty()
 		"items":
-			return not Combat.item_list().is_empty()
+			return not item_rows().is_empty()
 		"swap":
-			return not battle.reserve_ids().is_empty()
+			return not swap_ids().is_empty()
 		"flee":
 			return battle.can_flee
+		"fulgor":
+			return not fulgor_rows().is_empty()
 	return true
 
 
 func _draw_cmd() -> void:
 	UiKit.clear(cmd_panel)
+	var has_fulgor: bool = state != "closed" and state != "confirm" and not actor.is_empty() and _cmd_enabled("fulgor")
+	var extra := 20.0 if has_fulgor else 0.0
+	cmd_panel.position = Vector2(4, HUD_Y - extra)
+	cmd_panel.size = Vector2(CMD_W, HUD_H + extra)
+	cmd_panel.custom_minimum_size = Vector2(CMD_W, HUD_H + extra)
 	var v := UiKit.vbox(2)
 	cmd_panel.add_child(v)
-	var cur: Dictionary = actor if state != "closed" else battle.current
+	var cur: Dictionary = actor if state != "closed" and state != "confirm" else battle.current
+	if state == "confirm":
+		var hc := UiKit.label(I18n.t("b2_confirm_title"), UiKit.FONT_SIZE, UiKit.GOLD)
+		v.add_child(hc)
+		v.add_child(UiKit.separator())
+		v.add_child(UiKit.label(I18n.t("b2_confirm_hint"), UiKit.FONT_SIZE, UiKit.GOLD_DIM))
+		return
 	if cur.is_empty():
-		v.add_child(UiKit.label("", UiKit.FONT_SIZE))
+		if battle.phase == "resolve" or battle.phase == "command":
+			v.add_child(UiKit.label(I18n.t("b2_round", {"n": battle.round_n}), UiKit.FONT_SIZE, UiKit.GOLD_DIM))
+		else:
+			v.add_child(UiKit.label("", UiKit.FONT_SIZE))
+		if state == "closed":
+			_draw_log(v)
 		return
 	var head := UiKit.hbox(4)
 	head.add_child(UiKit.label(BattleText.tx("turn_of", {"name": cur.get("name", "")}), UiKit.FONT_SIZE, UiKit.GOLD if cur.get("side") == "ally" else Color("#ff8a8a")))
+	if state != "closed" and can_back:
+		var bl := UiKit.label(I18n.t("b2_cmd_hint_back"), UiKit.FONT_SIZE, UiKit.TEXT_DIM)
+		bl.add_theme_font_size_override("font_size", 8)
+		head.add_child(bl)
 	v.add_child(head)
 	v.add_child(UiKit.separator())
 	if state == "closed":
-		var lines: Array = battle.log_lines
-		var n := lines.size()
-		var rows: Array = []
-		var i := n - 1
-		while i >= 0 and rows.size() < 3:
-			var wl: PackedStringArray = preload("res://scenes/menu/MenuKit.gd").wrap_text(str(lines[i]), CMD_W - 16)
-			var chunk: Array = []
-			for t in wl:
-				chunk.append([t, i == n - 1])
-			while rows.size() + chunk.size() > 3 and chunk.size() > 1:
-				chunk.pop_back()
-				var lt: Array = chunk[chunk.size() - 1]
-				lt[0] = str(lt[0]) + "…"
-			if rows.size() + chunk.size() > 3:
-				break
-			rows = chunk + rows
-			i -= 1
-		for r in rows:
-			var ll := UiKit.label(str(r[0]), UiKit.FONT_SIZE, UiKit.TEXT if r[1] else UiKit.TEXT_DIM)
-			ll.clip_text = true
-			ll.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-			ll.custom_minimum_size = Vector2(CMD_W - 16, 0)
-			v.add_child(ll)
+		_draw_log(v)
 		return
+	if has_fulgor:
+		var fsel: bool = state == "command" and cmd_index == 6
+		var frow := UiKit.list_row(fsel)
+		frow.custom_minimum_size = Vector2(CMD_W - 12, 18)
+		var fh := UiKit.hbox(4)
+		fh.add_child(UiKit.icon_rect("star", 16))
+		var rows := fulgor_rows()
+		var names := []
+		for r in rows:
+			names.append(str(r["info"].get("name", "")))
+		var fl := UiKit.label("%s: %s" % [I18n.t("b2_cmd_fulgor"), ", ".join(names)], UiKit.FONT_SIZE, UiKit.GOLD if fsel else Color("#ffd86a"))
+		fl.clip_text = true
+		fl.custom_minimum_size = Vector2(CMD_W - 40, 0)
+		fh.add_child(fl)
+		frow.add_child(fh)
+		v.add_child(frow)
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 2)
@@ -377,6 +426,179 @@ func _draw_cmd() -> void:
 		h.add_child(UiKit.label(I18n.t(CMD_KEYS[c]), UiKit.FONT_SIZE, (UiKit.GOLD if sel else UiKit.TEXT) if en else UiKit.TEXT_DISABLED))
 		row.add_child(h)
 		grid.add_child(row)
+
+
+func _draw_combos() -> void:
+	if combo_panel == null:
+		return
+	UiKit.clear(combo_panel)
+	var show: bool = state in ["command", "fulgor"] and not victory_open
+	var list: Array = Combat.combos_available(battle.allies, battle.reserved_fulgor) if show else []
+	if list.is_empty():
+		combo_panel.visible = false
+		return
+	var v := UiKit.vbox(0)
+	combo_panel.add_child(v)
+	var cw := 380.0
+	for c in list:
+		var h := UiKit.hbox(4)
+		h.add_child(UiKit.icon_rect("star", 16))
+		var l := UiKit.label("%s: %s" % [I18n.t("b2_combo"), I18n.tr_obj(c["def"].get("name", c["id"]))], UiKit.FONT_SIZE, UiKit.GOLD)
+		l.clip_text = true
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		h.add_child(l)
+		for cu in c["units"]:
+			var cid := str(cu.get("member_id", ""))
+			h.add_child(face_rect(face(cid, false, 16), 16, Db.char_color(cid)))
+		var nl := UiKit.label(Combat.combo_names(c["def"]), UiKit.FONT_SIZE, UiKit.TEXT_DIM)
+		h.add_child(nl)
+		l.custom_minimum_size = Vector2(maxf(60.0, cw - 44.0 - 20.0 * float((c["units"] as Array).size()) - nl.get_minimum_size().x), 0)
+		h.custom_minimum_size = Vector2(cw - 12, 0)
+		v.add_child(h)
+	var hh := 4 + 18 * list.size()
+	var top := cmd_panel.position.y - hh - 2
+	combo_panel.position = Vector2(4, top)
+	combo_panel.size = Vector2(cw, hh)
+	combo_panel.custom_minimum_size = Vector2(cw, hh)
+	combo_panel.visible = true
+
+
+func item_rows() -> Array:
+	var out := []
+	for r in Combat.item_list():
+		var left := int(r["count"]) - int(battle.reserved_items.get(str(r["id"]), 0))
+		if left > 0:
+			var rr: Dictionary = r.duplicate()
+			rr["count"] = left
+			out.append(rr)
+	return out
+
+
+func swap_ids() -> Array:
+	return battle.reserve_ids().filter(func(id): return not battle.reserved_swaps.has(str(id)))
+
+
+func fulgor_rows() -> Array:
+	var out := []
+	if actor.is_empty():
+		return out
+	if Combat.fulgor_full(actor) and not battle.reserved_fulgor.has(int(actor["uid"])):
+		var ui := Combat.ultimate_info(actor)
+		if not ui.is_empty():
+			out.append({"kind": "ultimate", "info": ui, "enabled": true})
+	for c in Combat.combos_available(battle.allies, battle.reserved_fulgor):
+		if (c["units"] as Array).has(actor):
+			out.append({"kind": "combo", "id": c["id"], "def": c["def"], "units": c["units"], "info": Combat.combo_info(str(c["id"]), c["units"]), "enabled": true})
+	return out
+
+
+func _draw_log(v: VBoxContainer) -> void:
+	var lines: Array = battle.log_lines
+	var n := lines.size()
+	var rows: Array = []
+	var i := n - 1
+	while i >= 0 and rows.size() < 3:
+		var wl: PackedStringArray = preload("res://scenes/menu/MenuKit.gd").wrap_text(str(lines[i]), CMD_W - 16)
+		var chunk: Array = []
+		for t in wl:
+			chunk.append([t, i == n - 1])
+		while rows.size() + chunk.size() > 3 and chunk.size() > 1:
+			chunk.pop_back()
+			var lt: Array = chunk[chunk.size() - 1]
+			lt[0] = str(lt[0]) + "…"
+		if rows.size() + chunk.size() > 3:
+			break
+		rows = chunk + rows
+		i -= 1
+	for r in rows:
+		var ll := UiKit.label(str(r[0]), UiKit.FONT_SIZE, UiKit.TEXT if r[1] else UiKit.TEXT_DIM)
+		ll.clip_text = true
+		ll.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		ll.custom_minimum_size = Vector2(CMD_W - 16, 0)
+		v.add_child(ll)
+
+
+func ask_confirm(members: Array, choices: Dictionary) -> String:
+	confirm_members = members
+	confirm_choices = choices
+	actor = {}
+	state = "confirm"
+	_close_sub()
+	_hide_info()
+	_draw_cmd()
+	_draw_combos()
+	_draw_confirm()
+	battle.confirm_opened.emit()
+	var res: String = await confirm_done
+	_close_confirm()
+	return res
+
+
+func confirm_round(ok: bool = true) -> void:
+	if state != "confirm":
+		return
+	state = "closed"
+	Sfx.play("confirm" if ok else "cancel")
+	_close_confirm()
+	_draw_cmd()
+	confirm_done.emit("ok" if ok else "back")
+
+
+func _close_confirm() -> void:
+	if confirm_panel and is_instance_valid(confirm_panel):
+		confirm_panel.queue_free()
+	confirm_panel = null
+
+
+func describe_choice(u: Dictionary, ch: Dictionary) -> String:
+	match str(ch.get("kind", "")):
+		"attack":
+			var t: Array = ch.get("targets", [])
+			return "%s → %s" % [I18n.t("b2_act_attack"), t[0]["name"] if t.size() == 1 else I18n.t("battle_all_enemies")]
+		"skill", "ultimate":
+			var t2: Array = ch.get("targets", [])
+			var tn := ""
+			if t2.size() == 1 and t2[0] != u:
+				tn = " → " + str(t2[0]["name"])
+			return str(ch.get("info", {}).get("name", "")) + tn
+		"combo":
+			return "%s: %s" % [I18n.t("b2_combo"), ch.get("info", {}).get("name", "")]
+		"combo_part":
+			return I18n.t("b2_combo_part", {"name": ch.get("lead", {}).get("name", "")})
+		"item":
+			return Db.item_name(str(ch.get("item_id", "")))
+		"guard":
+			return I18n.t("b2_act_guard")
+		"swap":
+			return I18n.t("b2_act_swap", {"name": Db.char_name(str(ch.get("member_id", "")))})
+		"flee":
+			return I18n.t("b2_act_flee")
+		"stunned":
+			return BattleText.tx("stun")
+	return I18n.t("b2_act_none")
+
+
+func _draw_confirm() -> void:
+	_close_confirm()
+	var n := confirm_members.size()
+	confirm_panel = UiKit.panel_at(Rect2(4, 268 - 26 - 20 * n, 320, 26 + 20 * n), 0.97)
+	add_child(confirm_panel)
+	var v := UiKit.vbox(2)
+	confirm_panel.add_child(v)
+	v.add_child(UiKit.title_bar(I18n.t("b2_command_phase"), "skills"))
+	for u in confirm_members:
+		var h := UiKit.hbox(6)
+		var mid := str(u.get("member_id", ""))
+		h.add_child(face_rect(face(mid, false, 16), 16, Db.char_color(mid)))
+		var nm := UiKit.label(str(u["name"]), UiKit.FONT_SIZE, UiKit.TEXT)
+		nm.custom_minimum_size = Vector2(80, 0)
+		nm.clip_text = true
+		h.add_child(nm)
+		var dl := UiKit.label(describe_choice(u, confirm_choices.get(int(u["uid"]), {})), UiKit.FONT_SIZE, UiKit.GOLD)
+		dl.clip_text = true
+		dl.custom_minimum_size = Vector2(200, 0)
+		h.add_child(dl)
+		v.add_child(h)
 
 
 func _close_sub() -> void:
@@ -403,11 +625,13 @@ func _open_list(kind: String) -> void:
 				continue
 			list_rows.append({"kind": "skill", "info": info, "enabled": Combat.can_pay(actor, info)})
 	elif kind == "items":
-		for r in Combat.item_list():
+		for r in item_rows():
 			list_rows.append({"kind": "item", "id": r["id"], "count": r["count"], "item": r["item"], "enabled": true})
 	elif kind == "swap":
-		for id in battle.reserve_ids():
+		for id in swap_ids():
 			list_rows.append({"kind": "swap", "id": id, "enabled": true})
+	elif kind == "fulgor":
+		list_rows = fulgor_rows()
 	_draw_list()
 
 
@@ -417,8 +641,8 @@ func _draw_list() -> void:
 	add_child(sub_panel)
 	var v := UiKit.vbox(2)
 	sub_panel.add_child(v)
-	var title_key := {"skills": "battle_choose_skill", "items": "battle_choose_item", "swap": "battle_choose_swap"}
-	var icon_key := {"skills": "skills", "items": "bag", "swap": "swap"}
+	var title_key := {"skills": "battle_choose_skill", "items": "battle_choose_item", "swap": "battle_choose_swap", "fulgor": "b2_choose_fulgor"}
+	var icon_key := {"skills": "skills", "items": "bag", "swap": "swap", "fulgor": "star"}
 	var tb := UiKit.title_bar(I18n.t(title_key.get(state, "")), icon_key.get(state, ""))
 	v.add_child(tb)
 	if list_rows.size() > 5:
@@ -428,7 +652,7 @@ func _draw_list() -> void:
 		tb.add_child(UiKit.label("%d/%d" % [list_index + 1, list_rows.size()], UiKit.FONT_SIZE, UiKit.TEXT_DIM))
 	v.add_child(UiKit.separator())
 	if list_rows.is_empty():
-		var empty_key := {"skills": "battle_no_skills", "items": "battle_no_items", "swap": "battle_no_reserve"}
+		var empty_key := {"skills": "battle_no_skills", "items": "battle_no_items", "swap": "battle_no_reserve", "fulgor": "b2_act_none"}
 		v.add_child(UiKit.label(I18n.t(empty_key.get(state, "")), UiKit.FONT_SIZE, UiKit.TEXT_DIM))
 		return
 	var vis := 5
@@ -442,9 +666,12 @@ func _draw_list() -> void:
 	var cur: Dictionary = list_rows[list_index]
 	var desc := ""
 	match str(cur["kind"]):
-		"skill":
+		"skill", "ultimate":
 			var info: Dictionary = cur["info"]
 			desc = "[color=#98a0b8]%s · %s[/color]  %s" % [I18n.t("skill_type_" + str(info["type"])), I18n.t("target_" + str(info["target"])), str(info["desc"])]
+		"combo":
+			var cinfo: Dictionary = cur["info"]
+			desc = "[color=#ffd86a]%s[/color]  [color=#98a0b8]%s[/color]  %s" % [Combat.combo_names(cur["def"]), I18n.t("target_" + str(cinfo["target"])), str(cinfo["desc"])]
 		"item":
 			var it: Dictionary = cur["item"]
 			desc = I18n.tr_obj(it.get("desc", ""))
@@ -465,6 +692,17 @@ func _list_row(r: Dictionary, sel: bool) -> PanelContainer:
 	var h := UiKit.hbox(4)
 	row.add_child(h)
 	match str(r["kind"]):
+		"ultimate", "combo":
+			var finfo: Dictionary = r["info"]
+			h.add_child(UiKit.icon_rect("star", 16))
+			var fnm := UiKit.label("%s: %s" % [I18n.t("b2_ultimate") if r["kind"] == "ultimate" else I18n.t("b2_combo"), str(finfo["name"])], UiKit.FONT_SIZE, UiKit.GOLD if sel else Color("#ffd86a"))
+			fnm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			fnm.clip_text = true
+			h.add_child(fnm)
+			if r["kind"] == "combo":
+				for cu in r["units"]:
+					var cid := str(cu.get("member_id", ""))
+					h.add_child(face_rect(face(cid, false, 16), 16, Db.char_color(cid)))
 		"skill":
 			var info: Dictionary = r["info"]
 			var el: String = battle.elem_of(info)
@@ -662,22 +900,46 @@ func _unhandled_input(event: InputEvent) -> void:
 	match state:
 		"command":
 			_input_command(up, down, left, right, ok, back)
-		"skills", "items", "swap":
+		"skills", "items", "swap", "fulgor":
 			_input_list(up, down, ok, back)
+		"confirm":
+			if ok:
+				confirm_round(true)
+			elif back:
+				confirm_round(false)
 		"target":
 			_input_target(up, down, left, right, ok, back)
 
 
 func _input_command(up: bool, down: bool, left: bool, right: bool, ok: bool, back: bool) -> void:
-	var col := 0 if cmd_index < 3 else 1
-	var row := cmd_index % 3
-	if up:
-		row = (row + 2) % 3
-	if down:
-		row = (row + 1) % 3
-	if left or right:
-		col = 1 - col
-	var ni := col * 3 + row
+	if back:
+		if can_back:
+			Sfx.play("cancel")
+			submit({"kind": "back"})
+		return
+	var has_f := _cmd_enabled("fulgor")
+	var ni := cmd_index
+	if cmd_index == 6:
+		if down or left or right:
+			ni = 0
+		elif up:
+			ni = 2
+	else:
+		var col := 0 if cmd_index < 3 else 1
+		var row := cmd_index % 3
+		if up:
+			if row == 0 and has_f:
+				row = -1
+			else:
+				row = (row + 2) % 3
+		if down:
+			if row == 2 and has_f:
+				row = -1
+			else:
+				row = (row + 1) % 3
+		if left or right:
+			col = 1 - col
+		ni = 6 if row < 0 else col * 3 + row
 	if ni != cmd_index:
 		cmd_index = ni
 		Sfx.play("cursor")
@@ -691,7 +953,7 @@ func choose_command(c: String) -> void:
 	cmd_index = CMDS.find(c)
 	if not _cmd_enabled(c) and c != "flee":
 		Sfx.play("error")
-		var msg := {"skills": "battle_no_skills", "items": "battle_no_items", "swap": "battle_no_reserve"}
+		var msg := {"skills": "battle_no_skills", "items": "battle_no_items", "swap": "battle_no_reserve", "fulgor": "b2_act_none"}
 		banner(I18n.t(msg.get(c, "")), Color("#ff8a8a"), 1.0)
 		return
 	Sfx.play("confirm")
@@ -706,6 +968,9 @@ func choose_command(c: String) -> void:
 			_draw_cmd()
 		"swap":
 			_open_list("swap")
+			_draw_cmd()
+		"fulgor":
+			_open_list("fulgor")
 			_draw_cmd()
 		"guard":
 			submit({"kind": "guard"})
@@ -764,6 +1029,14 @@ func choose_row(i: int) -> void:
 		"swap":
 			Sfx.play("confirm")
 			submit({"kind": "swap", "member_id": r["id"]})
+		"ultimate":
+			Sfx.play("confirm")
+			var uinfo: Dictionary = r["info"]
+			_begin_target(str(uinfo["target"]), {"kind": "ultimate", "info": uinfo}, from)
+		"combo":
+			Sfx.play("confirm")
+			var cinfo: Dictionary = r["info"]
+			_begin_target(str(cinfo["target"]), {"kind": "combo", "combo_id": r["id"], "info": cinfo, "members": r["units"]}, from)
 
 
 func _input_target(up: bool, down: bool, left: bool, right: bool, ok: bool, back: bool) -> void:
@@ -1040,7 +1313,7 @@ class Cursors extends Control:
 
 	func _process(delta: float) -> void:
 		t += delta
-		if hud and (hud.state == "target" or hud.state == "command" or hud.state == "skills" or hud.state == "items" or hud.state == "swap"):
+		if hud and hud.state in ["target", "command", "skills", "items", "swap", "fulgor", "confirm"]:
 			queue_redraw()
 
 	func _draw() -> void:
@@ -1169,6 +1442,11 @@ class PartyCard extends Control:
 		ko_l.position = Vector2(42, 19)
 		ko_l.visible = false
 		add_child(ko_l)
+		var fb := FulgorBar.new()
+		fb.u = u
+		fb.position = Vector2(42, 36)
+		fb.size = Vector2(w - 46, 3)
+		add_child(fb)
 		refresh(false)
 
 	func refresh(animate: bool = true) -> void:
@@ -1201,6 +1479,30 @@ class PartyCard extends Control:
 			raise = target_y
 			var tw := create_tween()
 			tw.tween_property(self, "position:y", 272.0 + target_y, 0.12)
+
+
+class FulgorBar extends Control:
+	var u: Dictionary = {}
+	var t := 0.0
+
+	func _ready() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _process(delta: float) -> void:
+		t += delta
+		queue_redraw()
+
+	func _draw() -> void:
+		if u.is_empty() or not u.get("alive", false):
+			return
+		var f := clampf(float(u.get("fulgor", 0)) / float(Combat.FULGOR_MAX), 0.0, 1.0)
+		draw_rect(Rect2(-1, -1, size.x + 2, size.y + 2), Color(0.02, 0.02, 0.05))
+		draw_rect(Rect2(0, 0, size.x, size.y), Color(0.2, 0.16, 0.08))
+		var col := Color("#ffb83a")
+		if f >= 1.0:
+			col = Color("#ffe27a").lerp(Color.WHITE, 0.5 + 0.5 * sin(t * 8.0))
+		if f > 0.0:
+			draw_rect(Rect2(0, 0, floorf(size.x * f), size.y), col)
 
 
 class VictoryRow extends Control:

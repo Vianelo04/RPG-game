@@ -25,7 +25,8 @@
    "panaceia",
    "repelente",
    "tenda",
-   "bomba_fogo"
+   "bomba_fogo",
+   "sardinha"
   ],
   "buyRate": 1,
   "sellRate": 0.5
@@ -99,7 +100,8 @@
    "repelente_forte",
    "tenda",
    "amuleto_peregrino",
-   "elixir"
+   "elixir",
+   "sardinha"
   ],
   "buyRate": 1.3,
   "sellRate": 0.3

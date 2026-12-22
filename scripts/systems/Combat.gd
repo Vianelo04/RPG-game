@@ -3,6 +3,21 @@ extends RefCounted
 
 const STAT_KEYS := ["hp", "mp", "sp", "atk", "mag", "def", "res", "spd", "crit"]
 const BUFF_CAP := 60.0
+const STAGE_PCT := 20
+const STAGE_MAX := 3
+const PRI_ITEM := 5.0
+const PRI_COMBO := 4.5
+const PRI_GUARD := 4.0
+const PRI_CHARGED := -3.0
+const FULGOR_MAX := 100
+const CRIT_MULT := 1.5
+const WEAK_MULT := 1.5
+const RESIST_MULT := 0.5
+const STAB_MULT := 1.2
+const AOE_MULT := 0.75
+const FIRST_MULT := 1.15
+const DEFEND_MULT := 0.6
+const CHARGE_BREAK := 0.15
 const ELEMENTS := ["fire", "ice", "thunder", "holy", "dark", "wind"]
 const MAGIC_ANIMS := ["fire", "ice", "thunder", "holy", "dark", "wind", "poison"]
 const SUPPORT_ANIMS := ["heal", "buff", "debuff", "shield"]
@@ -71,6 +86,13 @@ static func base_unit(side: String, slot: int) -> Dictionary:
 		"boss": false,
 		"phases": [],
 		"phase_index": 0,
+		"fulgor": 0,
+		"acted": true,
+		"defend": false,
+		"stun_fresh": false,
+		"dmg_round": 0,
+		"element": "none",
+		"actions": 1,
 	}
 
 
@@ -124,6 +146,7 @@ static func make_ally(member_id: String, slot: int = 0) -> Dictionary:
 		"sprite": {},
 		"ai": "",
 	}, true)
+	u["element"] = str(ch.get("element", "")) if ch.get("element") is String else unit_element(skills)
 	return u
 
 
@@ -177,7 +200,41 @@ static func make_enemy(enemy_id: String, slot: int = 0) -> Dictionary:
 		"phases": phases,
 		"phase_index": 0,
 	}, true)
+	u["element"] = str(e.get("element")) if e.get("element") is String else unit_element(skills)
+	u["actions"] = maxi(1, int(num(e.get("actions_per_round"), 2.0 if is_boss else 1.0)))
 	return u
+
+
+static func unit_element(skills: Array) -> String:
+	var counts := {}
+	var order := []
+	for s in skills:
+		var sk := skill_def(str(s.get("id", "")))
+		if not str(sk.get("type", "")) in ["physical", "magical"]:
+			continue
+		var el := str(sk.get("element", "none"))
+		if el == "" or el == "none" or el == "poison":
+			continue
+		if not counts.has(el):
+			order.append(el)
+		counts[el] = int(counts.get(el, 0)) + 1
+	var best := "none"
+	var bn := 0
+	for el in order:
+		if int(counts[el]) > bn:
+			bn = int(counts[el])
+			best = el
+	return best
+
+
+static func actions_for(u: Dictionary) -> int:
+	var n := int(u.get("actions", 1))
+	var phases: Array = u.get("phases", [])
+	for i in mini(int(u.get("phase_index", 0)), phases.size()):
+		var ph = phases[i]
+		if ph is Dictionary and ph.has("actions"):
+			n = maxi(n, int(num(ph["actions"], 1.0)))
+	return maxi(1, n)
 
 
 static func buff_total(u: Dictionary, stat_key: String) -> float:
@@ -194,30 +251,50 @@ static func stat(u: Dictionary, key: String) -> float:
 	return maxf(0.0 if key == "crit" else 1.0, base * (1.0 + pct / 100.0))
 
 
-static func add_buff(u: Dictionary, stat_key: String, pct: float, turns: Variant = 3) -> void:
-	var p := int(round(pct))
-	if p == 0:
-		return
-	var t := maxi(1, int(round(num(turns, 3.0))))
-	for b in u["buffs"]:
-		if b["stat"] == stat_key and int(b["pct"]) == p:
-			b["turns"] = maxi(int(b["turns"]), t)
-			return
-	u["buffs"].append({"stat": stat_key, "pct": p, "turns": t})
-	var total := 0
+static func stage_of(u: Dictionary, stat_key: String) -> int:
 	for b in u["buffs"]:
 		if b["stat"] == stat_key:
-			total += int(b["pct"])
-	while absf(total) > BUFF_CAP + 40.0 and not u["buffs"].is_empty():
-		var idx := -1
-		for i in u["buffs"].size():
-			if u["buffs"][i]["stat"] == stat_key:
-				idx = i
-				break
-		if idx < 0:
+			return int(b.get("stage", int(b["pct"]) / STAGE_PCT))
+	return 0
+
+
+static func steps_for_pct(pct: float) -> int:
+	if is_zero_approx(pct):
+		return 0
+	var n := 2 if absf(pct) >= 35.0 else 1
+	return n if pct > 0.0 else -n
+
+
+static func add_stage(u: Dictionary, stat_key: String, steps: int, turns: Variant = 3) -> int:
+	if steps == 0:
+		return 0
+	var t := maxi(1, int(round(num(turns, 3.0))))
+	var idx := -1
+	for i in u["buffs"].size():
+		if u["buffs"][i]["stat"] == stat_key:
+			idx = i
 			break
-		total -= int(u["buffs"][idx]["pct"])
-		u["buffs"].remove_at(idx)
+	var old := 0
+	var old_turns := 0
+	if idx >= 0:
+		old = int(u["buffs"][idx].get("stage", 0))
+		old_turns = int(u["buffs"][idx]["turns"])
+	var nv := clampi(old + steps, -STAGE_MAX, STAGE_MAX)
+	if nv == 0:
+		if idx >= 0:
+			u["buffs"].remove_at(idx)
+		return nv - old
+	var nt := t if signi(nv) != signi(old) else maxi(old_turns, t)
+	var entry := {"stat": stat_key, "pct": nv * STAGE_PCT, "stage": nv, "turns": nt}
+	if idx >= 0:
+		u["buffs"][idx] = entry
+	else:
+		u["buffs"].append(entry)
+	return nv - old
+
+
+static func add_buff(u: Dictionary, stat_key: String, pct: float, turns: Variant = 3) -> void:
+	add_stage(u, stat_key, steps_for_pct(pct), turns)
 
 
 static func buff_summary(u: Dictionary) -> Array:
@@ -229,6 +306,7 @@ static func buff_summary(u: Dictionary) -> Array:
 			seen[key] = {"stat": b["stat"], "up": b["pct"] > 0, "turns": b["turns"], "pct": 0}
 			out.append(seen[key])
 		seen[key]["pct"] += b["pct"]
+		seen[key]["stage"] = int(seen[key].get("stage", 0)) + int(b.get("stage", int(b["pct"]) / STAGE_PCT))
 		seen[key]["turns"] = maxi(seen[key]["turns"], b["turns"])
 	if not u["regens"].is_empty():
 		var mt := 0
@@ -283,6 +361,9 @@ static func skill_info(u: Dictionary, sid: String, level: int = 1) -> Dictionary
 		"effects": sk.get("effects", []) if sk.get("effects") is Array else [],
 		"cost": {"mp": maxi(0, int(round(num(cost.get("mp"), 0.0)))), "sp": maxi(0, int(round(num(cost.get("sp"), 0.0))))},
 		"level": lvl,
+		"priority": int(num(sk.get("priority"), 0.0)),
+		"charged": bool(sk.get("charged", false)),
+		"crit_bonus": num(sk.get("crit_bonus"), 0.0),
 	}
 
 
@@ -335,6 +416,9 @@ static func basic_attack(u: Dictionary) -> Dictionary:
 		"effects": [],
 		"cost": {"mp": 0, "sp": 0},
 		"level": 1,
+		"priority": 0,
+		"charged": false,
+		"crit_bonus": 0.0,
 	}
 
 
@@ -371,28 +455,49 @@ static func fx_for(info: Dictionary) -> String:
 	return a if a != "" else "hit"
 
 
+static func damage_mult(actor: Dictionary, target: Dictionary, info: Dictionary, crit: bool) -> Dictionary:
+	var m := 1.0
+	var weak := false
+	var resist := false
+	var stab := false
+	var first := false
+	var el := str(info.get("element", "none"))
+	if crit:
+		m *= CRIT_MULT
+	if el != "" and el != "none":
+		if target["weak"].has(el):
+			m *= WEAK_MULT
+			weak = true
+		elif target["resist"].has(el):
+			m *= RESIST_MULT
+			resist = true
+		if el == str(actor.get("element", "none")):
+			m *= STAB_MULT
+			stab = true
+	if int(info.get("n_targets", 1)) >= 2:
+		m *= AOE_MULT
+	if actor.get("side") != target.get("side") and not bool(target.get("acted", true)):
+		m *= FIRST_MULT
+		first = true
+	if target.get("guard", false):
+		m *= 0.5
+	if target.get("defend", false):
+		m *= DEFEND_MULT
+	return {"mult": m, "weak": weak, "resist": resist, "stab": stab, "first": first}
+
+
 static func calc_damage(actor: Dictionary, target: Dictionary, info: Dictionary) -> Dictionary:
 	var magical: bool = info.get("type") == "magical"
 	var off := stat(actor, "mag") if magical else stat(actor, "atk")
+	if info.has("off_override"):
+		off = num(info["off_override"], off)
 	var dfn := stat(target, "res") if magical else stat(target, "def")
 	var dmg := off * num(info.get("power"), 1.0) * (100.0 / (100.0 + dfn)) * randf_range(0.9, 1.1) * 4.0
-	var crit_chance := clampf(stat(actor, "crit") / 100.0, 0.0, 0.75)
+	var crit_chance := clampf(stat(actor, "crit") / 100.0 + num(info.get("crit_bonus"), 0.0), 0.0, 0.9)
 	var crit := randf() < crit_chance
-	if crit:
-		dmg *= 1.75
-	var weak := false
-	var resist := false
-	var el := str(info.get("element", "none"))
-	if el != "" and el != "none":
-		if target["weak"].has(el):
-			dmg *= 1.5
-			weak = true
-		elif target["resist"].has(el):
-			dmg *= 0.5
-			resist = true
-	if target.get("guard", false):
-		dmg *= 0.5
-	return {"amount": maxi(1, int(round(dmg))), "crit": crit, "weak": weak, "resist": resist}
+	var mm := damage_mult(actor, target, info, crit)
+	dmg *= float(mm["mult"])
+	return {"amount": maxi(1, int(round(dmg))), "crit": crit, "weak": mm["weak"], "resist": mm["resist"], "stab": mm["stab"], "first": mm["first"], "defended": bool(target.get("defend", false))}
 
 
 static func heal_amount(actor: Dictionary, target: Dictionary, info: Dictionary) -> int:
@@ -408,7 +513,9 @@ static func item_damage(user: Dictionary, target: Dictionary, dmg: Dictionary) -
 	var v := base * (100.0 / (100.0 + dfn)) * randf_range(0.9, 1.1)
 	var el = dmg.get("element")
 	if el is String and target["weak"].has(el):
-		v *= 1.5
+		v *= WEAK_MULT
+	elif el is String and target["resist"].has(el):
+		v *= RESIST_MULT
 	if target.get("guard", false):
 		v *= 0.5
 	return maxi(1, int(round(v)))
@@ -487,7 +594,10 @@ static func apply_effects(actor: Dictionary, info: Dictionary, targets: Array) -
 		var recipients := effect_recipients(actor, info, targets, kind)
 		var chance := norm_chance(eff.get("chance"))
 		for t in recipients:
-			if randf() > chance:
+			var c := chance
+			if t.get("defend", false) and kind in ["debuff", "dot", "stun"]:
+				c *= 0.5
+			if randf() > c:
 				continue
 			if kind == "buff" or kind == "shield":
 				var st := str(eff.get("stat", "def" if kind == "shield" else "atk"))
@@ -513,6 +623,8 @@ static func apply_effects(actor: Dictionary, info: Dictionary, targets: Array) -
 					out.append({"unit": t, "kind": "resist_stun"})
 					continue
 				t["stun"] = maxi(int(t["stun"]), maxi(1, int(num(eff.get("turns"), 1.0))))
+				if bool(t.get("acted", true)):
+					t["stun_fresh"] = true
 				out.append({"unit": t, "kind": "stun"})
 			elif kind == "taunt":
 				t["taunt"] = maxi(int(t["taunt"]), maxi(1, int(num(eff.get("turns"), 2.0))))
@@ -711,9 +823,46 @@ static func check_phase(u: Dictionary) -> Dictionary:
 	return {}
 
 
+static var _inv_api := -1
+
+
+static func _has_battle_items_api() -> bool:
+	if _inv_api < 0:
+		_inv_api = 0
+		var scr: Script = load("res://scripts/systems/Inventory.gd")
+		if scr:
+			for m in scr.get_script_method_list():
+				if str(m.get("name", "")) == "battle_items":
+					_inv_api = 1
+					break
+	return _inv_api == 1
+
+
 static func item_list() -> Array:
-	var l := Inventory.list(func(it, _id): return it.get("kind") == "consumable" and (it.get("use") == "battle" or it.get("use") == "both"))
-	return l.filter(func(r): return int(r["count"]) > 0)
+	var rows := []
+	var used_api := false
+	if _has_battle_items_api():
+		var scr: Script = load("res://scripts/systems/Inventory.gd")
+		var got = scr.call("battle_items")
+		if got is Array:
+			used_api = true
+			for r in got:
+				var id := ""
+				if r is Dictionary:
+					id = str(r.get("id", ""))
+				elif r is String:
+					id = r
+				var it: Dictionary = Db.items.get(id, {})
+				if id == "" or it.is_empty() or not _battle_usable(it):
+					continue
+				rows.append({"id": id, "count": Inventory.count(id), "item": it})
+	if not used_api:
+		rows = Inventory.list(func(it, _id): return _battle_usable(it))
+	return rows.filter(func(r): return int(r["count"]) > 0)
+
+
+static func _battle_usable(it: Dictionary) -> bool:
+	return it.get("kind") == "consumable" and (it.get("use") == "battle" or it.get("use") == "both")
 
 
 static func new_bonus() -> Dictionary:
@@ -807,9 +956,10 @@ static func rewards(enemies: Array, bonus: Dictionary = {}) -> Dictionary:
 	var xp := 0.0
 	var gold := 0.0
 	var drops := {}
+	var lv := party_level()
 	for u in enemies:
 		var d: Dictionary = u.get("def", {}) if u.get("def") is Dictionary else {}
-		xp += num(d.get("xp"), 5.0)
+		xp += num(d.get("xp"), 5.0) * xp_scale(int(u.get("level", 1)), lv)
 		gold += num(d.get("gold"), 3.0)
 		for dr in d.get("drops", []):
 			if dr is Dictionary and dr.get("item") is String and randf() < norm_chance(dr.get("chance")):
@@ -820,6 +970,7 @@ static func rewards(enemies: Array, bonus: Dictionary = {}) -> Dictionary:
 		"xp": int(round(xp * (1.0 + float(b["xp"])))),
 		"gold": int(round(gold * (1.0 + float(b["gold"])))),
 		"drops": drops,
+		"xp_bonus": float(b["xp"]),
 		"skill_pts": int(b["skill_pts"]),
 		"stat_pts": int(b["stat_pts"]),
 	}
@@ -835,6 +986,11 @@ static func resolve_hit(actor: Dictionary, info: Dictionary, target: Dictionary)
 		return {"unit": target, "kind": "none"}
 	var r := calc_damage(actor, target, info)
 	apply_hp(target, -float(r["amount"]))
+	target["dmg_round"] = int(target.get("dmg_round", 0)) + int(r["amount"])
+	if actor.get("side") == "ally" and not bool(info.get("spends_fulgor", false)):
+		add_fulgor(actor, 6 + (4 if r["crit"] else 0) + (3 if r["weak"] else 0))
+	if target.get("side") == "ally":
+		add_fulgor(target, 4 + int(round(20.0 * float(r["amount"]) / maxf(1.0, float(target["stats"]["hp"])))))
 	var el := str(info.get("element", "none"))
 	if el != "none" and el != "poison" and (r["weak"] or r["resist"]):
 		target["revealed"][el] = true
@@ -882,7 +1038,8 @@ static func apply_victory(allies: Array, enemies: Array, bonus: Dictionary = {},
 			continue
 		var start_level := int(m.get("level", 1))
 		var start_xp := int(m.get("xp", 0))
-		var share: int = int(rw["xp"]) if u["alive"] else int(floor(float(rw["xp"]) / 2.0))
+		var mxp := member_xp(enemies, start_level, float(rw.get("xp_bonus", 0.0)))
+		var share: int = mxp if u["alive"] else int(floor(float(mxp) / 2.0))
 		var events := Stats.gain_xp(m, share)
 		if int(rw["skill_pts"]) > 0:
 			m["skillPoints"] = int(m.get("skillPoints", 0)) + int(rw["skill_pts"])
@@ -898,3 +1055,297 @@ static func apply_victory(allies: Array, enemies: Array, bonus: Dictionary = {},
 			Quests.notify({"type": "boss", "enemy": u["id"]})
 	Game.party_changed.emit()
 	return {"rewards": rw, "rows": rows}
+
+
+static func party_level() -> float:
+	var act := Party.active()
+	if act.is_empty():
+		return 1.0
+	var t := 0.0
+	for m in act:
+		t += num(m.get("level"), 1.0)
+	return t / float(act.size())
+
+
+static func xp_scale(enemy_level: int, member_level: float) -> float:
+	return clampf(1.0 + (float(enemy_level) - member_level) * 0.1, 0.5, 1.5)
+
+
+static func member_xp(enemies: Array, level: int, xp_bonus: float = 0.0) -> int:
+	var t := 0.0
+	for u in enemies:
+		var d: Dictionary = u.get("def", {}) if u.get("def") is Dictionary else {}
+		t += num(d.get("xp"), 5.0) * xp_scale(int(u.get("level", 1)), float(level))
+	return int(round(t * (1.0 + xp_bonus)))
+
+
+static func begin_round(units: Array) -> void:
+	for u in units:
+		u["acted"] = not u["alive"]
+		u["dmg_round"] = 0
+		u["defend"] = false
+		u["stun_fresh"] = false
+
+
+static func end_round(u: Dictionary) -> Dictionary:
+	var ev := {"hp": 0, "mp": 0, "sp": 0, "dot": 0, "expired": []}
+	u["guard"] = false
+	u["defend"] = false
+	var hp_gain := float(u["regen"]["hp"])
+	var mp_gain := float(u["regen"]["mp"])
+	var sp_gain := float(u["regen"]["sp"])
+	for r in u["regens"]:
+		if r["stat"] == "mp":
+			mp_gain += float(r["amount"])
+		elif r["stat"] == "sp":
+			sp_gain += float(r["amount"])
+		else:
+			hp_gain += float(r["amount"])
+		r["turns"] = int(r["turns"]) - 1
+	u["regens"] = u["regens"].filter(func(r): return r["turns"] > 0)
+	var dot := 0
+	for d in u["dots"]:
+		dot += int(d["amount"])
+		d["turns"] = int(d["turns"]) - 1
+	u["dots"] = u["dots"].filter(func(d): return d["turns"] > 0)
+	if not u["alive"]:
+		return ev
+	ev["hp"] = restore(u, "hp", hp_gain)
+	ev["mp"] = restore(u, "mp", mp_gain)
+	ev["sp"] = restore(u, "sp", sp_gain)
+	if dot > 0:
+		ev["dot"] = -apply_hp(u, -float(mini(dot, int(u["hp"]) - (1 if u.get("boss", false) else 0))))
+	for b in u["buffs"]:
+		b["turns"] = int(b["turns"]) - 1
+	ev["expired"] = u["buffs"].filter(func(b): return b["turns"] <= 0)
+	u["buffs"] = u["buffs"].filter(func(b): return b["turns"] > 0)
+	if u["taunt"] > 0:
+		u["taunt"] = int(u["taunt"]) - 1
+	if u["stun"] > 0 and not bool(u.get("stun_fresh", false)):
+		u["stun"] = int(u["stun"]) - 1
+	u["stun_fresh"] = false
+	return ev
+
+
+static func action_priority(act: Dictionary) -> float:
+	var kind := str(act.get("kind", ""))
+	if kind in ["item", "swap", "flee"]:
+		return PRI_ITEM
+	if kind == "combo":
+		return PRI_COMBO
+	if kind == "guard":
+		return PRI_GUARD
+	var info: Dictionary = act.get("info", {})
+	if bool(info.get("charged", false)):
+		return PRI_CHARGED
+	return float(int(num(info.get("priority"), 0.0)))
+
+
+static func order_actions(entries: Array) -> Array:
+	for e in entries:
+		e["pri"] = action_priority(e)
+		var u: Dictionary = e["actor"]
+		e["spd"] = speed_of(u) / float(1 + int(e.get("slot", 0)))
+		e["rnd"] = randf()
+	var out := entries.duplicate()
+	out.sort_custom(func(a, b):
+		if not is_equal_approx(float(a["pri"]), float(b["pri"])):
+			return float(a["pri"]) > float(b["pri"])
+		if not is_equal_approx(float(a["spd"]), float(b["spd"])):
+			return float(a["spd"]) > float(b["spd"])
+		return float(a["rnd"]) < float(b["rnd"]))
+	return out
+
+
+static func retarget(actor: Dictionary, act: Dictionary, friends: Array, foes: Array) -> Array:
+	var info: Dictionary = act.get("info", {})
+	var kind := str(act.get("kind", ""))
+	var targets: Array = act.get("targets", [])
+	var mode := str(info.get("target", "enemy"))
+	if kind == "item":
+		var it: Dictionary = Db.items.get(str(act.get("item_id", "")), {})
+		mode = item_target_mode(it)
+		var eff: Dictionary = it.get("effect", {}) if it.get("effect") is Dictionary else {}
+		if eff.has("revive"):
+			return targets
+		if mode == "allAllies":
+			return alive(friends)
+		if mode == "allEnemies":
+			return alive(foes)
+		if mode == "self" or mode == "none":
+			return [actor]
+	if mode == "self":
+		return [actor]
+	if mode == "allAllies":
+		return alive(friends)
+	if mode == "allEnemies":
+		return alive(foes)
+	var live := targets.filter(func(t): return t["alive"])
+	if mode == "enemy" and kind != "item":
+		var taunters := alive(foes).filter(func(u): return int(u["taunt"]) > 0)
+		if not taunters.is_empty() and (live.is_empty() or not taunters.has(live[0])) and randf() < 0.8:
+			return [_pick(taunters)]
+	if not live.is_empty():
+		return live
+	if mode == "ally":
+		var hurt := alive(friends)
+		hurt.sort_custom(func(a, b): return float(a["hp"]) / float(a["stats"]["hp"]) < float(b["hp"]) / float(b["stats"]["hp"]))
+		return [hurt[0]] if not hurt.is_empty() else []
+	var one := pick_target(foes, "random")
+	return [one] if not one.is_empty() else []
+
+
+static func enemy_actions(u: Dictionary, friends: Array, foes: Array) -> Array:
+	var out := []
+	if not u["alive"] or int(u["stun"]) > 0:
+		return out
+	var n := actions_for(u)
+	var charged_used := false
+	for i in n:
+		var act := choose_action(u, friends, foes)
+		var tries := 0
+		while bool(act["info"].get("charged", false)) and charged_used and tries < 4:
+			act = choose_action(u, friends, foes)
+			tries += 1
+		if bool(act["info"].get("charged", false)):
+			if charged_used:
+				act = {"kind": "attack", "info": basic_attack(u), "targets": targets_for(u, basic_attack(u), friends, foes, "random")}
+			charged_used = true
+		act["actor"] = u
+		act["slot"] = i
+		out.append(act)
+	return out
+
+
+static func charge_broken(u: Dictionary) -> bool:
+	if int(u.get("stun", 0)) > 0:
+		return true
+	return float(u.get("dmg_round", 0)) >= float(u["stats"]["hp"]) * CHARGE_BREAK
+
+
+static func add_fulgor(u: Dictionary, n: int) -> void:
+	if u.get("side") != "ally" or not u.get("alive", false):
+		return
+	u["fulgor"] = clampi(int(u.get("fulgor", 0)) + n, 0, FULGOR_MAX)
+
+
+static func fulgor_full(u: Dictionary) -> bool:
+	return int(u.get("fulgor", 0)) >= FULGOR_MAX
+
+
+static func ultimate_id(member_id: String) -> String:
+	for sid in Db.skills:
+		var sk: Dictionary = Db.skills[sid]
+		if str(sk.get("ultimate_of", "")) == member_id:
+			var fl = sk.get("unlock_flag")
+			if fl is String and fl != "" and Game.get_flag(fl) == false:
+				return ""
+			return str(sid)
+	return ""
+
+
+static func ultimate_info(u: Dictionary) -> Dictionary:
+	var sid := ultimate_id(str(u.get("member_id", "")))
+	if sid == "":
+		return {}
+	var lvl := 1
+	for s in u.get("skills", []):
+		if str(s["id"]) == sid:
+			lvl = int(s.get("level", 1))
+	var info := skill_info(u, sid, lvl)
+	if info.is_empty():
+		return {}
+	info["power"] = float(info["power"]) * 1.25
+	info["cost"] = {"mp": 0, "sp": 0}
+	info["ultimate"] = true
+	info["spends_fulgor"] = true
+	return info
+
+
+static func combo_unlocked(c: Dictionary) -> bool:
+	var fl = c.get("unlock_flag")
+	if fl is String and fl != "":
+		return Game.get_flag(fl) != false
+	return true
+
+
+static func combo_member_ids(c: Dictionary) -> Array:
+	var out := []
+	for m in c.get("members", []):
+		var id := str(m)
+		if id == "hero":
+			id = str(Game.state.get("hero", "aren")) if not Game.state.is_empty() else "aren"
+		out.append(id)
+	return out
+
+
+static func combo_units(c: Dictionary, allies: Array) -> Array:
+	var out := []
+	for id in combo_member_ids(c):
+		var found: Dictionary = {}
+		for a in allies:
+			if str(a.get("member_id", "")) == id:
+				found = a
+		if found.is_empty():
+			return []
+		out.append(found)
+	return out
+
+
+static func combos_available(allies: Array, reserved: Dictionary = {}) -> Array:
+	var out := []
+	var ids := Db.combos.keys()
+	ids.sort()
+	for cid in ids:
+		var c: Dictionary = Db.combos[cid]
+		if not combo_unlocked(c):
+			continue
+		var units := combo_units(c, allies)
+		if units.is_empty():
+			continue
+		var ok := true
+		for u in units:
+			if not u["alive"] or not fulgor_full(u) or int(u["stun"]) > 0 or reserved.has(int(u["uid"])):
+				ok = false
+		if ok:
+			out.append({"id": str(cid), "def": c, "units": units})
+	return out
+
+
+static func combo_info(cid: String, units: Array) -> Dictionary:
+	var c: Dictionary = Db.combos.get(cid, {})
+	if c.is_empty() or units.is_empty():
+		return {}
+	var typ := str(c.get("type", "physical"))
+	var off := 0.0
+	for u in units:
+		off += maxf(stat(u, "atk"), stat(u, "mag"))
+	off = off / float(units.size()) * (1.0 + 0.25 * float(units.size() - 1))
+	return {
+		"id": cid,
+		"basic": false,
+		"combo": true,
+		"spends_fulgor": true,
+		"name": I18n.tr_obj(c.get("name", cid)),
+		"desc": I18n.tr_obj(c.get("desc", "")),
+		"type": typ,
+		"target": str(c.get("target", "enemy")),
+		"power": num(c.get("power"), 2.0),
+		"hits": maxi(1, int(num(c.get("hits"), 1.0))),
+		"anim": str(c.get("anim", "slash")),
+		"element": str(c.get("element", "none")),
+		"effects": c.get("effects", []) if c.get("effects") is Array else [],
+		"cost": {"mp": 0, "sp": 0},
+		"level": 1,
+		"priority": int(num(c.get("priority"), 0.0)),
+		"charged": false,
+		"crit_bonus": num(c.get("crit_bonus"), 0.0),
+		"off_override": off,
+	}
+
+
+static func combo_names(c: Dictionary) -> String:
+	var parts := []
+	for id in combo_member_ids(c):
+		parts.append(Db.char_name(id))
+	return "+".join(parts)

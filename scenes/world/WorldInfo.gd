@@ -166,10 +166,68 @@ static func npc_map(npc: String) -> String:
 
 
 static func objective_entry() -> Dictionary:
-	var list := Quests.active("main")
-	if list.is_empty():
-		list = Quests.active()
-	return list[0] if not list.is_empty() else {}
+	return Quests.tracked_entry()
+
+
+static func objective_marker() -> Dictionary:
+	var id := Quests.tracked()
+	return Quests.step_marker(id) if id != "" else {}
+
+
+static func objective_title() -> String:
+	var e := objective_entry()
+	return str(e.get("title", "")) if not e.is_empty() else ""
+
+
+static func objective_dest() -> String:
+	var om := objective_map()
+	var cur := str(Game.state.get("map", ""))
+	if om == "" or cur == "" or om == cur:
+		return ""
+	return Db.map_name(om)
+
+
+static func marker_rect(mk: Dictionary) -> Rect2i:
+	if mk.is_empty():
+		return Rect2i()
+	return Rect2i(int(mk["x"]), int(mk["y"]), int(mk["w"]), int(mk["h"]))
+
+
+static func map_size(id: String) -> Vector2i:
+	var rows = Db.map(id).get("rows", [])
+	if not rows is Array or rows.is_empty():
+		return Vector2i.ONE
+	return Vector2i(maxi(1, str(rows[0]).length()), rows.size())
+
+
+static func compass(id: String, rect: Rect2i) -> String:
+	var sz := map_size(id)
+	var c := Vector2(rect.position) + Vector2(rect.size) * 0.5
+	var fx := c.x / float(sz.x)
+	var fy := c.y / float(sz.y)
+	var ns := "n" if fy < 0.36 else ("s" if fy > 0.64 else "")
+	var ew := "w" if fx < 0.36 else ("e" if fx > 0.64 else "")
+	var k := ns + ew
+	return k if k != "" else "c"
+
+
+static func hint_text(quest_id: String) -> String:
+	var mk := Quests.step_marker(quest_id)
+	var e := Quests.entry(quest_id)
+	if e.is_empty():
+		return ""
+	var title := str(e.get("title", ""))
+	if mk.is_empty():
+		var om := objective_map() if quest_id == Quests.tracked() else ""
+		if om == "":
+			return I18n.t("guide_hint_none", {"quest": title})
+		return I18n.t("guide_hint_map", {"quest": title, "place": Db.map_name(om)})
+	var place := Db.map_name(str(mk["map"]))
+	var parent := parent_map(str(mk["map"]))
+	if parent != str(mk["map"]):
+		place = "%s (%s)" % [place, Db.map_name(parent)]
+	var side := I18n.t("guide_dir_" + compass(str(mk["map"]), marker_rect(mk)))
+	return I18n.t("guide_hint", {"quest": title, "place": place, "side": side})
 
 
 static func objective_text() -> String:
@@ -194,6 +252,9 @@ static func objective_map() -> String:
 	var t := str(step.get("type", ""))
 	var tg = step.get("target")
 	var target := str(tg[0]) if tg is Array and not tg.is_empty() else str(tg)
+	var mk := objective_marker()
+	if not mk.is_empty():
+		return str(mk["map"])
 	if step.has("map") and Db.maps.has(str(step["map"])):
 		return str(step["map"])
 	match t:

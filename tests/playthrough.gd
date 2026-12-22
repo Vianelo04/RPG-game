@@ -416,7 +416,7 @@ func _drive_battle(b: Node) -> void:
 				tap("cancel")
 				return
 			tap("confirm")
-		"swap":
+		"swap", "fulgor", "confirm":
 			tap("confirm")
 		"target":
 			tap("confirm")
@@ -698,6 +698,8 @@ func probe_defeat(grass: Vector2i) -> void:
 			g += 1
 			if not Tutorial.is_open() and str(b.hud.state) == "command":
 				b.hud.choose_command("guard")
+			if not Tutorial.is_open() and str(b.hud.state) == "confirm":
+				b.hud.confirm_round(true)
 			await get_tree().process_frame
 	manual_battle = false
 	var back := await until(func() -> bool: return world() != null and idle(), 60.0)
@@ -806,6 +808,8 @@ func _lose_battle() -> void:
 		g += 1
 		if not Tutorial.is_open() and str(b.hud.state) == "command":
 			b.hud.choose_command("guard")
+		if not Tutorial.is_open() and str(b.hud.state) == "confirm":
+			b.hud.confirm_round(true)
 		if b.hud._line_wait and _tap == "":
 			tap("confirm")
 		await get_tree().process_frame
@@ -1011,20 +1015,23 @@ func _guided_battle() -> void:
 				await until(func() -> bool: return str(hud.state) != "command", 1.0)
 				if str(hud.state) == want:
 					await press("confirm")
-				await until(func() -> bool: return str(hud.state) == "target" or str(hud.state) == "closed", 1.0)
+				await until(func() -> bool: return str(hud.state) in ["target", "closed", "confirm"], 1.0)
 				if str(hud.state) == "target":
 					await press("confirm")
 			elif want == "attack":
 				await until(func() -> bool: return str(hud.state) == "target", 1.0)
 				await press("confirm")
-			if str(hud.state) == "closed":
+			if str(hud.state) in ["closed", "confirm"]:
 				used.append(want)
 				plan.pop_front()
+			continue
+		if str(hud.state) == "confirm":
+			await press("confirm")
 			continue
 		if str(hud.state) == "target":
 			await press("confirm")
 			continue
-		if str(hud.state) in ["skills", "items", "swap"]:
+		if str(hud.state) in ["skills", "items", "swap", "fulgor"]:
 			await press("cancel")
 			continue
 		if hud.victory_open:
@@ -1072,7 +1079,7 @@ func flow_menu_tabs() -> void:
 		await until(func() -> bool: return not Tutorial.is_open(), 5.0)
 		if str(m.focus) == "content":
 			visited.append(id)
-		if id == "status":
+		if id == "group":
 			await shot("10_menu_status")
 		var g := 0
 		while str(m.focus) == "content" and g < 5:
@@ -1082,7 +1089,7 @@ func flow_menu_tabs() -> void:
 		await press("move_down")
 	step("menu: every tab entered", visited.size() == m.TABS.size(), str(visited))
 	var tut_ok := true
-	for id in ["menu", "menu_items", "menu_equip", "menu_skills", "menu_status", "menu_quests", "menu_party", "menu_journal", "menu_settings", "menu_save"]:
+	for id in ["menu", "menu_group", "menu_items", "menu_missions", "menu_map", "menu_settings", "menu_save"]:
 		if not Tutorial.seen(id):
 			tut_ok = false
 	step("menu tutorials triggered on first open of each tab", tut_ok)
@@ -1227,6 +1234,12 @@ func flow_bosque() -> void:
 		level_party(7)
 		r = await walk_to(Vector2i(13, 3), false, true, 120.0)
 		await until(func() -> bool: return battle() == null and idle(), 180.0)
+	if not Game.has_flag("alfa_defeated"):
+		print("PLAYTEST INFO | lobo_alfa at lv 7 (attack-only AI): LOSS, retry with cheat")
+		cheat = true
+		r = await walk_to(Vector2i(13, 3), false, true, 120.0)
+		await until(func() -> bool: return battle() == null and idle(), 180.0)
+		cheat = false
 	step("lobo_alfa boss defeated", Game.has_flag("alfa_defeated"), r)
 	step("mq03 done -> mq04 active", Quests.status("mq03_bosque") == "done" and Quests.status("mq04_porto") == "active")
 

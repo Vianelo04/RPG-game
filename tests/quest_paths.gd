@@ -1,7 +1,7 @@
 extends Node
 
 const MAIN := ["mq01_cinzas_vila", "mq02_trilha", "mq03_bosque", "mq04_porto", "mq05_cavernas", "mq06_asas", "mq07_picos", "mq08_fortaleza", "mq09_carta", "mq10_ruinas", "mq11_verdade", "mq12_aurora"]
-const KNOWN := ["say", "text", "expr", "side", "narrate", "choice", "label", "goto", "if", "then", "else", "end", "script", "title_card", "crowd", "fame", "flag", "value", "give", "silent", "take", "gold", "xp", "join", "leave", "quest", "questNotify", "journal", "unlockFastTravel", "sfx", "music", "shake", "face", "npcHide", "npcShow", "heal", "wait", "emote", "fade", "move", "warp", "tutorial", "shop", "save", "battle", "win", "lose", "cinematic", "name_entry"]
+const KNOWN := ["say", "text", "expr", "side", "narrate", "choice", "label", "goto", "if", "then", "else", "end", "script", "title_card", "crowd", "fame", "flag", "value", "give", "silent", "take", "gold", "xp", "join", "leave", "quest", "questNotify", "journal", "unlockFastTravel", "sfx", "music", "shake", "face", "npcHide", "npcShow", "heal", "wait", "emote", "fade", "move", "warp", "tutorial", "shop", "save", "battle", "win", "lose", "cinematic", "name_entry", "guideHint"]
 const DIRS := [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
 
 var problems: Array = []
@@ -108,6 +108,9 @@ func check_references() -> void:
 		if q.get("next") is String and not Db.quests.has(str(q["next"])):
 			bad("quest %s next '%s' missing" % [qid, q["next"]])
 		for st in q.get("steps", []):
+			var mk = st.get("marker")
+			if mk != null and (not mk is Dictionary or not Db.maps.has(str(mk.get("map", "")))):
+				bad("quest %s step marker map '%s' missing" % [qid, mk.get("map") if mk is Dictionary else mk])
 			var tg = st.get("target")
 			var t := str(tg[0] if tg is Array else tg)
 			match str(st.get("type", "")):

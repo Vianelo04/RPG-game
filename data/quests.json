@@ -25,11 +25,18 @@
     "target": "oswin",
     "count": 1,
     "text": {
-     "pt": "Pegue sua espada na ferraria de Mestre Oswin (casa grande a nordeste da praça).",
-     "en": "Fetch your sword at Master Oswin's forge (big house northeast of the square).",
-     "it": "Prendi la tua spada alla fucina di Mastro Oswin (casa grande a nord-est della piazza).",
-     "es": "Recoge tu espada en la herrería del maestro Oswin (casa grande al noreste de la plaza).",
-     "ja": "オズウィン親方の鍛冶場（広場の北東の大きな家）で剣を受け取る。"
+     "pt": "Vila Aurora: pegue sua espada na Ferraria de Oswin, a casa grande a nordeste da praça.",
+     "en": "Aurora Village: fetch your sword at Oswin's Forge, the big house northeast of the square.",
+     "it": "Villa Aurora: prendi la spada alla Fucina di Oswin, la casa grande a nord-est della piazza.",
+     "es": "Villa Aurora: recoge tu espada en la Herrería de Oswin, la casa grande al noreste de la plaza.",
+     "ja": "オーロラ村：広場の北東の大きな家、オズウィンの鍛冶場で剣を受け取る。"
+    },
+    "marker": {
+     "map": "ferraria",
+     "x": 8,
+     "y": 4,
+     "w": 7,
+     "h": 5
     }
    },
    {
@@ -37,11 +44,18 @@
     "target": "tutorial_battle_done",
     "count": 1,
     "text": {
-     "pt": "Expulse a criatura de cinza do cercado do Dario (ao sul da praça) antes do anoitecer.",
-     "en": "Drive the ash creature out of Dario's pen (south of the square) before nightfall.",
-     "it": "Scaccia la creatura di cenere dal recinto di Dario (a sud della piazza) prima del tramonto.",
-     "es": "Echa a la criatura de ceniza del corral de Dario (al sur de la plaza) antes del anochecer.",
-     "ja": "日暮れまでに、ダリオの囲い（広場の南）から灰の化け物を追い払う。"
+     "pt": "Vila Aurora: expulse a criatura de cinza do cercado do Dario, ao sudeste da praça, antes do anoitecer.",
+     "en": "Aurora Village: drive the ash creature out of Dario's pen, southeast of the square, before nightfall.",
+     "it": "Villa Aurora: scaccia la creatura di cenere dal recinto di Dario, a sud-est della piazza, prima del tramonto.",
+     "es": "Villa Aurora: expulsa a la criatura de ceniza del corral de Dario, al sureste de la plaza, antes del anochecer.",
+     "ja": "オーロラ村：日暮れまでに、広場の南東にあるダリオの囲いから灰の化け物を追い払う。"
+    },
+    "marker": {
+     "map": "vila_aurora",
+     "x": 24,
+     "y": 19,
+     "w": 7,
+     "h": 5
     }
    },
    {
@@ -49,11 +63,18 @@
     "target": "edda",
     "count": 1,
     "text": {
-     "pt": "Volte para casa (noroeste da vila) e conte tudo à Vó Edda.",
-     "en": "Go back home (northwest of the village) and tell Granny Edda everything.",
-     "it": "Torna a casa (a nord-ovest del villaggio) e racconta tutto a Nonna Edda.",
-     "es": "Vuelve a casa (al noroeste del pueblo) y cuéntaselo todo a la abuela Edda.",
-     "ja": "家（村の北西）に戻り、エッダばあちゃんに報告する。"
+     "pt": "Vila Aurora: volte à Casa dos Valcor, a noroeste da vila, e conte tudo à Vó Edda.",
+     "en": "Aurora Village: go back to Valcor House, northwest of the village, and tell Granny Edda everything.",
+     "it": "Villa Aurora: torna a Casa Valcor, a nord-ovest del villaggio, e racconta tutto a Nonna Edda.",
+     "es": "Villa Aurora: vuelve a la Casa de los Valcor, al noroeste de la aldea, y cuéntaselo todo a la Abuela Edda.",
+     "ja": "オーロラ村：村の北西のヴァルコア家に戻り、エッダばあちゃんにすべて話す。"
+    },
+    "marker": {
+     "map": "casa_aren",
+     "x": 10,
+     "y": 9,
+     "w": 7,
+     "h": 5
     }
    }
   ],
@@ -92,11 +113,18 @@
     "target": "trilha_vagalumes",
     "count": 1,
     "text": {
-     "pt": "Saia da vila pela estrada do leste e entre na Trilha dos Vagalumes.",
-     "en": "Leave the village by the east road and enter the Firefly Trail.",
-     "it": "Esci dal villaggio dalla strada a est ed entra nel Sentiero delle Lucciole.",
-     "es": "Sal del pueblo por el camino del este y entra en el Sendero de las Luciérnagas.",
-     "ja": "村の東の道から出て、蛍の小径に入る。"
+     "pt": "Saia de Vila Aurora pela estrada do leste e entre na Trilha dos Vagalumes.",
+     "en": "Leave Aurora Village by the east road and enter the Firefly Trail.",
+     "it": "Lascia Villa Aurora dalla strada a est ed entra nel Sentiero delle Lucciole.",
+     "es": "Sal de Villa Aurora por el camino del este y entra en el Sendero de las Luciérnagas.",
+     "ja": "オーロラ村を東の道から出て、蛍の小径に入る。"
+    },
+    "marker": {
+     "map": "trilha_vagalumes",
+     "x": 0,
+     "y": 10,
+     "w": 7,
+     "h": 5
     }
    },
    {
@@ -104,11 +132,18 @@
     "target": "caelum",
     "count": 1,
     "text": {
-     "pt": "Fale com o monge que descansa junto ao lampião, no meio da trilha.",
-     "en": "Talk to the monk resting by the lamp in the middle of the trail.",
-     "it": "Parla con il monaco che riposa accanto al lampione, a metà sentiero.",
-     "es": "Habla con el monje que descansa junto al farol, en mitad del sendero.",
-     "ja": "小径の中ほど、街灯のそばで休む修道士に話しかける。"
+     "pt": "Trilha dos Vagalumes: fale com o monge que descansa junto ao lampião, no meio da trilha.",
+     "en": "Firefly Trail: talk to the monk resting by the lamp in the middle of the trail.",
+     "it": "Sentiero delle Lucciole: parla con il monaco che riposa accanto alla lanterna, a metà sentiero.",
+     "es": "Sendero de las Luciérnagas: habla con el monje que descansa junto al farol, en mitad del sendero.",
+     "ja": "蛍の小径：小径の中ほど、街灯のそばで休む修道士に話しかける。"
+    },
+    "marker": {
+     "map": "trilha_vagalumes",
+     "x": 27,
+     "y": 9,
+     "w": 8,
+     "h": 6
     }
    },
    {
@@ -116,11 +151,18 @@
     "target": "bosque_sussurrante",
     "count": 1,
     "text": {
-     "pt": "Siga a passagem ao norte da trilha até o Bosque Sussurrante.",
-     "en": "Follow the northern pass of the trail into the Whispering Woods.",
-     "it": "Segui il passaggio a nord del sentiero fino al Bosco Sussurrante.",
-     "es": "Sigue el paso al norte del sendero hasta el Bosque Susurrante.",
-     "ja": "小径の北の抜け道を進み、ささやきの森へ入る。"
+     "pt": "Trilha dos Vagalumes: siga a passagem ao norte até o Bosque Sussurrante.",
+     "en": "Firefly Trail: take the northern pass into the Whispering Woods.",
+     "it": "Sentiero delle Lucciole: prendi il passo a nord fino al Bosco Sussurrante.",
+     "es": "Sendero de las Luciérnagas: toma el paso del norte hasta el Bosque Susurrante.",
+     "ja": "蛍の小径：北の抜け道を進み、ささやきの森へ入る。"
+    },
+    "marker": {
+     "map": "trilha_vagalumes",
+     "x": 7,
+     "y": 0,
+     "w": 7,
+     "h": 4
     }
    }
   ],
@@ -160,11 +202,18 @@
     "target": "brann_joined",
     "count": 1,
     "text": {
-     "pt": "No Bosque Sussurrante, encontre o desconhecido que protege um animal ferido.",
-     "en": "In the Whispering Woods, find the stranger protecting a wounded animal.",
-     "it": "Nel Bosco Sussurrante, trova lo sconosciuto che protegge un animale ferito.",
-     "es": "En el Bosque Susurrante, encuentra al desconocido que protege a un animal herido.",
-     "ja": "ささやきの森で、傷ついた動物を守る見知らぬ男を探す。"
+     "pt": "Bosque Sussurrante: a oeste do bosque, encontre o desconhecido que protege um animal ferido.",
+     "en": "Whispering Woods: in the west of the woods, find the stranger protecting a wounded animal.",
+     "it": "Bosco Sussurrante: a ovest del bosco, trova lo sconosciuto che protegge un animale ferito.",
+     "es": "Bosque Susurrante: al oeste del bosque, encuentra al desconocido que protege a un animal herido.",
+     "ja": "ささやきの森：森の西で、傷ついた動物を守る見知らぬ男を探す。"
+    },
+    "marker": {
+     "map": "bosque_sussurrante",
+     "x": 7,
+     "y": 20,
+     "w": 7,
+     "h": 7
     }
    },
    {
@@ -172,11 +221,18 @@
     "target": "lobo_alfa",
     "count": 1,
     "text": {
-     "pt": "Derrote o Lobo-Cinzento Alfa no coração do bosque, ao norte. Leve poções!",
-     "en": "Defeat the Grey Alpha Wolf in the heart of the woods, to the north. Bring potions!",
-     "it": "Sconfiggi il Lupo Grigio Alfa nel cuore del bosco, a nord. Porta pozioni!",
-     "es": "Derrota al Lobo Gris Alfa en el corazón del bosque, al norte. ¡Lleva pociones!",
-     "ja": "森の奥、北にいる灰色狼アルファを倒す。ポーションを忘れずに！"
+     "pt": "Bosque Sussurrante: derrote o Lobo-Cinzento Alfa na clareira ao norte do bosque. Leve poções!",
+     "en": "Whispering Woods: defeat the Grey Alpha Wolf in the clearing at the north of the woods. Bring potions!",
+     "it": "Bosco Sussurrante: sconfiggi il Lupo Grigio Alfa nella radura a nord del bosco. Porta pozioni!",
+     "es": "Bosque Susurrante: derrota al Lobo Gris Alfa en el claro al norte del bosque. ¡Lleva pociones!",
+     "ja": "ささやきの森：森の北の空き地で灰色狼アルファを倒す。ポーションを忘れずに！"
+    },
+    "marker": {
+     "map": "bosque_sussurrante",
+     "x": 9,
+     "y": 1,
+     "w": 10,
+     "h": 5
     }
    }
   ],
@@ -215,11 +271,18 @@
     "target": "porto_lumen",
     "count": 1,
     "text": {
-     "pt": "Volte à trilha e siga a estrada do leste até Porto Lumen.",
-     "en": "Return to the trail and follow the east road to Port Lumen.",
-     "it": "Torna al sentiero e segui la strada a est fino a Porto Lumen.",
-     "es": "Vuelve al sendero y sigue el camino del este hasta Puerto Lumen.",
-     "ja": "小径に戻り、東の道を進んでルーメン港へ向かう。"
+     "pt": "Trilha dos Vagalumes: siga a estrada do leste até Porto Lumen.",
+     "en": "Firefly Trail: follow the east road to Port Lumen.",
+     "it": "Sentiero delle Lucciole: segui la strada a est fino a Porto Lumen.",
+     "es": "Sendero de las Luciérnagas: sigue el camino del este hasta Puerto Lumen.",
+     "ja": "蛍の小径：東の道を進み、ルーメン港へ向かう。"
+    },
+    "marker": {
+     "map": "porto_lumen",
+     "x": 0,
+     "y": 14,
+     "w": 7,
+     "h": 5
     }
    },
    {
@@ -227,11 +290,18 @@
     "target": "sef_joined",
     "count": 1,
     "text": {
-     "pt": "Recupere o pingente roubado nas docas.",
-     "en": "Recover the pendant stolen at the docks.",
-     "it": "Recupera il ciondolo rubato ai moli.",
-     "es": "Recupera el colgante robado en los muelles.",
-     "ja": "波止場で盗まれたペンダントを取り戻す。"
+     "pt": "Porto Lumen: recupere o pingente roubado nas docas, no centro do porto.",
+     "en": "Port Lumen: recover the pendant stolen at the docks in the middle of the port.",
+     "it": "Porto Lumen: recupera il pendente rubato ai moli, al centro del porto.",
+     "es": "Puerto Lumen: recupera el colgante robado en los muelles, en el centro del puerto.",
+     "ja": "ルーメン港：港の中央の波止場で盗まれたペンダントを取り戻す。"
+    },
+    "marker": {
+     "map": "porto_lumen",
+     "x": 30,
+     "y": 15,
+     "w": 8,
+     "h": 6
     }
    },
    {
@@ -239,11 +309,18 @@
     "target": "mira_joined",
     "count": 1,
     "text": {
-     "pt": "Procure a estudiosa da aurora na Academia.",
-     "en": "Seek the aurora scholar at the Academy.",
-     "it": "Cerca la studiosa dell'aurora all'Accademia.",
-     "es": "Busca a la erudita de la aurora en la Academia.",
-     "ja": "学院でオーロラ研究者を探す。"
+     "pt": "Porto Lumen: procure a estudiosa da aurora na Academia, ao norte do porto.",
+     "en": "Port Lumen: seek the aurora scholar at the Academy in the north of the port.",
+     "it": "Porto Lumen: cerca la studiosa dell'aurora all'Accademia, a nord del porto.",
+     "es": "Puerto Lumen: busca a la estudiosa de la aurora en la Academia, al norte del puerto.",
+     "ja": "ルーメン港：港の北の学院でオーロラ研究者を探す。"
+    },
+    "marker": {
+     "map": "porto_lumen",
+     "x": 12,
+     "y": 5,
+     "w": 8,
+     "h": 5
     }
    }
   ],
@@ -282,11 +359,18 @@
     "target": "cavernas_cristal",
     "count": 1,
     "text": {
-     "pt": "Entre nas Cavernas de Cristal.",
-     "en": "Enter the Crystal Caverns.",
-     "it": "Entra nelle Caverne di Cristallo.",
-     "es": "Entra en las Cavernas de Cristal.",
-     "ja": "水晶洞窟に入る。"
+     "pt": "Porto Lumen: atravesse o portão norte e entre nas Cavernas de Cristal.",
+     "en": "Port Lumen: go through the north gate and enter the Crystal Caverns.",
+     "it": "Porto Lumen: attraversa la porta nord ed entra nelle Caverne di Cristallo.",
+     "es": "Puerto Lumen: cruza la puerta norte y entra en las Cavernas de Cristal.",
+     "ja": "ルーメン港：北門を抜けて水晶洞窟に入る。"
+    },
+    "marker": {
+     "map": "cavernas_cristal",
+     "x": 21,
+     "y": 29,
+     "w": 7,
+     "h": 5
     }
    },
    {
@@ -294,11 +378,18 @@
     "target": "golem_cristal",
     "count": 1,
     "text": {
-     "pt": "Derrote o Golem de Cristal que guarda o fragmento.",
-     "en": "Defeat the Crystal Golem guarding the fragment.",
-     "it": "Sconfiggi il Golem di Cristallo che custodisce il frammento.",
-     "es": "Derrota al Gólem de Cristal que custodia el fragmento.",
-     "ja": "欠片を守るクリスタルゴーレムを倒す。"
+     "pt": "Cavernas de Cristal: derrote o Golem de Cristal no salão mais ao norte.",
+     "en": "Crystal Caverns: defeat the Crystal Golem in the northernmost hall.",
+     "it": "Caverne di Cristallo: sconfiggi il Golem di Cristallo nella sala più a nord.",
+     "es": "Cavernas de Cristal: derrota al Gólem de Cristal en la sala más al norte.",
+     "ja": "水晶洞窟：最も北の広間でクリスタルゴーレムを倒す。"
+    },
+    "marker": {
+     "map": "cavernas_cristal",
+     "x": 19,
+     "y": 3,
+     "w": 12,
+     "h": 4
     }
    },
    {
@@ -306,11 +397,18 @@
     "target": "fragmento_aurora",
     "count": 1,
     "text": {
-     "pt": "Pegue o Fragmento da Aurora.",
-     "en": "Take the Aurora Fragment.",
-     "it": "Prendi il Frammento dell'Aurora.",
-     "es": "Toma el Fragmento de la Aurora.",
-     "ja": "オーロラの欠片を手に入れる。"
+     "pt": "Cavernas de Cristal: pegue o Fragmento da Aurora no salão ao norte.",
+     "en": "Crystal Caverns: take the Aurora Shard in the northern hall.",
+     "it": "Caverne di Cristallo: prendi il Frammento dell'Aurora nella sala a nord.",
+     "es": "Cavernas de Cristal: toma el Fragmento de la Aurora en la sala del norte.",
+     "ja": "水晶洞窟：北の広間でオーロラの欠片を手に入れる。"
+    },
+    "marker": {
+     "map": "cavernas_cristal",
+     "x": 19,
+     "y": 3,
+     "w": 12,
+     "h": 4
     }
    }
   ],
@@ -349,11 +447,18 @@
     "target": "ilsa",
     "count": 1,
     "text": {
-     "pt": "Fale com Ilsa no estábulo de grifos.",
-     "en": "Talk to Ilsa at the griffin stable.",
-     "it": "Parla con Ilsa alla scuderia dei grifoni.",
-     "es": "Habla con Ilsa en el establo de grifos.",
-     "ja": "グリフォン厩舎でイルサと話す。"
+     "pt": "Porto Lumen: fale com Ilsa no estábulo de grifos, a nordeste do porto.",
+     "en": "Port Lumen: talk to Ilsa at the griffin stable, northeast of the port.",
+     "it": "Porto Lumen: parla con Ilsa alla stalla dei grifoni, a nord-est del porto.",
+     "es": "Puerto Lumen: habla con Ilsa en el establo de grifos, al noreste del puerto.",
+     "ja": "ルーメン港：港の北東のグリフォン厩舎でイルサと話す。"
+    },
+    "marker": {
+     "map": "porto_lumen",
+     "x": 43,
+     "y": 3,
+     "w": 7,
+     "h": 5
     }
    },
    {
@@ -361,11 +466,18 @@
     "target": "griffin_obtained",
     "count": 1,
     "text": {
-     "pt": "Conquiste a confiança do grifo Brisa.",
-     "en": "Earn the trust of the griffin Breeze.",
-     "it": "Conquista la fiducia del grifone Brezza.",
-     "es": "Gánate la confianza del grifo Brisa.",
-     "ja": "グリフォンのブリーズに認められる。"
+     "pt": "Porto Lumen: conquiste a confiança do grifo Brisa no estábulo de Ilsa.",
+     "en": "Port Lumen: earn the trust of the griffin Breeze at Ilsa's stable.",
+     "it": "Porto Lumen: conquista la fiducia del grifone Brezza alla stalla di Ilsa.",
+     "es": "Puerto Lumen: gánate la confianza del grifo Brisa en el establo de Ilsa.",
+     "ja": "ルーメン港：イルサの厩舎でグリフォンのブリーズに認められる。"
+    },
+    "marker": {
+     "map": "porto_lumen",
+     "x": 43,
+     "y": 3,
+     "w": 7,
+     "h": 5
     }
    }
   ],
@@ -404,11 +516,18 @@
     "target": "picos_gelidos",
     "count": 1,
     "text": {
-     "pt": "Suba aos Picos Gélidos.",
-     "en": "Climb to the Frozen Peaks.",
-     "it": "Sali ai Picchi Gelidi.",
-     "es": "Sube a los Picos Gélidos.",
-     "ja": "氷峰へ登る。"
+     "pt": "Cavernas de Cristal: suba pela saída norte até os Picos Gélidos.",
+     "en": "Crystal Caverns: climb through the north exit to the Frostbitten Peaks.",
+     "it": "Caverne di Cristallo: sali dall'uscita nord fino ai Picchi Gelidi.",
+     "es": "Cavernas de Cristal: sube por la salida norte hasta los Picos Gélidos.",
+     "ja": "水晶洞窟：北の出口から凍てつく峰へ登る。"
+    },
+    "marker": {
+     "map": "picos_gelidos",
+     "x": 16,
+     "y": 30,
+     "w": 7,
+     "h": 5
     }
    },
    {
@@ -416,11 +535,18 @@
     "target": "kael_joined",
     "count": 1,
     "text": {
-     "pt": "Encontre o arqueiro que caça sozinho na nevasca.",
-     "en": "Find the archer hunting alone in the blizzard.",
-     "it": "Trova l'arciere che caccia da solo nella tormenta.",
-     "es": "Encuentra al arquero que caza solo en la ventisca.",
-     "ja": "吹雪の中で一人狩りをする弓使いを探す。"
+     "pt": "Picos Gélidos: encontre o arqueiro que caça sozinho no vale a sudeste do marco.",
+     "en": "Frostbitten Peaks: find the archer hunting alone in the valley southeast of the waymarker.",
+     "it": "Picchi Gelidi: trova l'arciere che caccia da solo nella valle a sud-est della pietra miliare.",
+     "es": "Picos Gélidos: encuentra al arquero que caza solo en el valle al sureste del mojón.",
+     "ja": "凍てつく峰：道標の南東の谷で、一人で狩りをする弓使いを探す。"
+    },
+    "marker": {
+     "map": "picos_gelidos",
+     "x": 30,
+     "y": 22,
+     "w": 8,
+     "h": 7
     }
    },
    {
@@ -428,11 +554,18 @@
     "target": "chave_fortaleza",
     "count": 1,
     "text": {
-     "pt": "Obtenha a Chave da Fortaleza.",
-     "en": "Obtain the Fortress Key.",
-     "it": "Ottieni la Chiave della Fortezza.",
-     "es": "Consigue la Llave de la Fortaleza.",
-     "ja": "要塞の鍵を手に入れる。"
+     "pt": "Picos Gélidos: obtenha a Chave da Fortaleza com o guarda na estrada do leste.",
+     "en": "Frostbitten Peaks: obtain the Fortress Key from the guard on the east road.",
+     "it": "Picchi Gelidi: ottieni la Chiave della Fortezza dalla guardia sulla strada a est.",
+     "es": "Picos Gélidos: consigue la Llave de la Fortaleza del guardia del camino del este.",
+     "ja": "凍てつく峰：東の道の見張りから要塞の鍵を手に入れる。"
+    },
+    "marker": {
+     "map": "picos_gelidos",
+     "x": 42,
+     "y": 9,
+     "w": 8,
+     "h": 6
     }
    }
   ],
@@ -471,11 +604,18 @@
     "target": "fortaleza_rubra",
     "count": 1,
     "text": {
-     "pt": "Infiltre-se na Fortaleza Rubra.",
-     "en": "Infiltrate the Crimson Fortress.",
-     "it": "Infiltrati nella Fortezza Cremisi.",
-     "es": "Infíltrate en la Fortaleza Carmesí.",
-     "ja": "紅の要塞に潜入する。"
+     "pt": "Picos Gélidos: siga a estrada do leste e infiltre-se na Fortaleza Rubra.",
+     "en": "Frostbitten Peaks: follow the east road and infiltrate the Crimson Fortress.",
+     "it": "Picchi Gelidi: segui la strada a est e infiltrati nella Fortezza Rossa.",
+     "es": "Picos Gélidos: sigue el camino del este e infíltrate en la Fortaleza Rubra.",
+     "ja": "凍てつく峰：東の道を進み、紅の要塞に潜入する。"
+    },
+    "marker": {
+     "map": "fortaleza_rubra",
+     "x": 22,
+     "y": 31,
+     "w": 7,
+     "h": 5
     }
    },
    {
@@ -483,11 +623,18 @@
     "target": "tova_freed",
     "count": 1,
     "text": {
-     "pt": "Liberte a ferreira presa nas masmorras.",
-     "en": "Free the blacksmith imprisoned in the dungeons.",
-     "it": "Libera la fabbra imprigionata nelle segrete.",
-     "es": "Libera a la herrera presa en las mazmorras.",
-     "ja": "地下牢に囚われた女鍛冶を解放する。"
+     "pt": "Fortaleza Rubra: liberte a ferreira presa nas masmorras da ala oeste.",
+     "en": "Crimson Fortress: free the blacksmith imprisoned in the west wing dungeons.",
+     "it": "Fortezza Rossa: libera la fabbra prigioniera nelle segrete dell'ala ovest.",
+     "es": "Fortaleza Rubra: libera a la herrera presa en las mazmorras del ala oeste.",
+     "ja": "紅の要塞：西棟の地下牢に囚われた女鍛冶を解放する。"
+    },
+    "marker": {
+     "map": "fortaleza_rubra",
+     "x": 1,
+     "y": 12,
+     "w": 6,
+     "h": 8
     }
    },
    {
@@ -495,11 +642,18 @@
     "target": "capitao_varrick",
     "count": 1,
     "text": {
-     "pt": "Enfrente o Capitão Varrick no salão do trono.",
-     "en": "Face Captain Varrick in the throne hall.",
-     "it": "Affronta il Capitano Varrick nella sala del trono.",
-     "es": "Enfréntate al Capitán Varrick en la sala del trono.",
-     "ja": "玉座の間でヴァリック隊長と対決する。"
+     "pt": "Fortaleza Rubra: enfrente o Capitão Varrick no salão do trono, ao norte.",
+     "en": "Crimson Fortress: face Captain Varrick in the throne hall to the north.",
+     "it": "Fortezza Rossa: affronta il Capitano Varrick nella sala del trono, a nord.",
+     "es": "Fortaleza Rubra: enfréntate al Capitán Varrick en el salón del trono, al norte.",
+     "ja": "紅の要塞：北の玉座の間でヴァリック隊長と対決する。"
+    },
+    "marker": {
+     "map": "fortaleza_rubra",
+     "x": 19,
+     "y": 1,
+     "w": 10,
+     "h": 5
     }
    }
   ],
@@ -538,11 +692,18 @@
     "target": "carta_lyra",
     "count": 1,
     "text": {
-     "pt": "Leia a carta encontrada nos aposentos de Varrick.",
-     "en": "Read the letter found in Varrick's quarters.",
-     "it": "Leggi la lettera trovata negli alloggi di Varrick.",
-     "es": "Lee la carta hallada en los aposentos de Varrick.",
-     "ja": "ヴァリックの居室で見つけた手紙を読む。"
+     "pt": "Fortaleza Rubra: leia a carta encontrada nos aposentos de Varrick, junto ao trono.",
+     "en": "Crimson Fortress: read the letter found in Varrick's quarters by the throne.",
+     "it": "Fortezza Rossa: leggi la lettera trovata negli alloggi di Varrick, accanto al trono.",
+     "es": "Fortaleza Rubra: lee la carta hallada en los aposentos de Varrick, junto al trono.",
+     "ja": "紅の要塞：玉座のそば、ヴァリックの居室で見つけた手紙を読む。"
+    },
+    "marker": {
+     "map": "fortaleza_rubra",
+     "x": 19,
+     "y": 1,
+     "w": 10,
+     "h": 5
     }
    },
    {
@@ -550,11 +711,18 @@
     "target": "caelum",
     "count": 1,
     "text": {
-     "pt": "Peça conselho ao Irmão Caelum.",
-     "en": "Ask Brother Caelum for advice.",
-     "it": "Chiedi consiglio a Fratello Caelum.",
-     "es": "Pide consejo al Hermano Caelum.",
-     "ja": "カエルム修道士に助言を求める。"
+     "pt": "Picos Gélidos: peça conselho ao Irmão Caelum, que espera junto à estrada do norte.",
+     "en": "Frostbitten Peaks: ask Brother Caelum for advice; he waits by the north road.",
+     "it": "Picchi Gelidi: chiedi consiglio a Fratello Caelum, che aspetta presso la strada a nord.",
+     "es": "Picos Gélidos: pide consejo al Hermano Caelum, que espera junto al camino del norte.",
+     "ja": "凍てつく峰：北の道のそばで待つカエルム修道士に助言を求める。"
+    },
+    "marker": {
+     "map": "picos_gelidos",
+     "x": 26,
+     "y": 5,
+     "w": 7,
+     "h": 5
     }
    },
    {
@@ -562,11 +730,18 @@
     "target": "ruinas_celestes",
     "count": 1,
     "text": {
-     "pt": "Voe até as Ruínas Celestes.",
-     "en": "Fly to the Celestial Ruins.",
-     "it": "Vola fino alle Rovine Celesti.",
-     "es": "Vuela hasta las Ruinas Celestes.",
-     "ja": "天空の遺跡へ飛ぶ。"
+     "pt": "Picos Gélidos: suba a estrada do norte até as Ruínas Celestes.",
+     "en": "Frostbitten Peaks: climb the north road to the Celestial Ruins.",
+     "it": "Picchi Gelidi: sali la strada a nord fino alle Rovine Celesti.",
+     "es": "Picos Gélidos: sube el camino del norte hasta las Ruinas Celestes.",
+     "ja": "凍てつく峰：北の道を登り、天空の遺跡へ向かう。"
+    },
+    "marker": {
+     "map": "ruinas_celestes",
+     "x": 22,
+     "y": 26,
+     "w": 7,
+     "h": 5
     }
    }
   ],
@@ -605,11 +780,18 @@
     "target": "lyra_corrompida",
     "count": 1,
     "text": {
-     "pt": "Alcance Lyra e liberte-a das cinzas sem perdê-la.",
-     "en": "Reach Lyra and free her from the ash without losing her.",
-     "it": "Raggiungi Lyra e liberala dalla cenere senza perderla.",
-     "es": "Alcanza a Lyra y libérala de la ceniza sin perderla.",
-     "ja": "リラのもとへ辿り着き、彼女を失わずに灰から解き放つ。"
+     "pt": "Ruínas Celestes: alcance Lyra no altar ao norte e liberte-a das cinzas sem perdê-la.",
+     "en": "Celestial Ruins: reach Lyra at the northern altar and free her from the ash without losing her.",
+     "it": "Rovine Celesti: raggiungi Lyra all'altare a nord e liberala dalla cenere senza perderla.",
+     "es": "Ruinas Celestes: alcanza a Lyra en el altar del norte y libérala de la ceniza sin perderla.",
+     "ja": "天空の遺跡：北の祭壇でリラのもとへ辿り着き、彼女を失わずに灰から解き放つ。"
+    },
+    "marker": {
+     "map": "ruinas_celestes",
+     "x": 19,
+     "y": 1,
+     "w": 10,
+     "h": 6
     }
    },
    {
@@ -617,11 +799,18 @@
     "target": "lyra_freed",
     "count": 1,
     "text": {
-     "pt": "Fique ao lado de Lyra até ela despertar.",
-     "en": "Stay by Lyra's side until she wakes.",
-     "it": "Resta accanto a Lyra finché non si sveglia.",
-     "es": "Quédate junto a Lyra hasta que despierte.",
-     "ja": "リラが目覚めるまでそばにいる。"
+     "pt": "Ruínas Celestes: fique ao lado de Lyra no altar até ela despertar.",
+     "en": "Celestial Ruins: stay by Lyra's side at the altar until she wakes.",
+     "it": "Rovine Celesti: resta accanto a Lyra all'altare finché non si sveglia.",
+     "es": "Ruinas Celestes: quédate junto a Lyra en el altar hasta que despierte.",
+     "ja": "天空の遺跡：祭壇でリラが目覚めるまでそばにいる。"
+    },
+    "marker": {
+     "map": "ruinas_celestes",
+     "x": 19,
+     "y": 1,
+     "w": 10,
+     "h": 6
     }
    }
   ],
@@ -660,11 +849,18 @@
     "target": "caelum_revealed",
     "count": 1,
     "text": {
-     "pt": "Descubra a verdade sobre o Irmão Caelum.",
-     "en": "Uncover the truth about Brother Caelum.",
-     "it": "Scopri la verità su Fratello Caelum.",
-     "es": "Descubre la verdad sobre el Hermano Caelum.",
-     "ja": "カエルム修道士の真実を知る。"
+     "pt": "Ruínas Celestes: descubra a verdade sobre o Irmão Caelum junto de Lyra, no altar.",
+     "en": "Celestial Ruins: uncover the truth about Brother Caelum with Lyra at the altar.",
+     "it": "Rovine Celesti: scopri la verità su Fratello Caelum insieme a Lyra, all'altare.",
+     "es": "Ruinas Celestes: descubre la verdad sobre el Hermano Caelum junto a Lyra, en el altar.",
+     "ja": "天空の遺跡：祭壇でリラと共にカエルム修道士の真実を知る。"
+    },
+    "marker": {
+     "map": "ruinas_celestes",
+     "x": 19,
+     "y": 1,
+     "w": 10,
+     "h": 6
     }
    },
    {
@@ -672,11 +868,18 @@
     "target": "lyra",
     "count": 1,
     "text": {
-     "pt": "Converse com Lyra antes da batalha final.",
-     "en": "Talk with Lyra before the final battle.",
-     "it": "Parla con Lyra prima della battaglia finale.",
-     "es": "Habla con Lyra antes de la batalla final.",
-     "ja": "最後の戦いの前にリラと話す。"
+     "pt": "Ruínas Celestes: converse com Lyra no altar antes da batalha final.",
+     "en": "Celestial Ruins: talk with Lyra at the altar before the final battle.",
+     "it": "Rovine Celesti: parla con Lyra all'altare prima della battaglia finale.",
+     "es": "Ruinas Celestes: habla con Lyra en el altar antes de la batalla final.",
+     "ja": "天空の遺跡：最後の戦いの前に祭壇でリラと話す。"
+    },
+    "marker": {
+     "map": "ruinas_celestes",
+     "x": 19,
+     "y": 1,
+     "w": 10,
+     "h": 6
     }
    },
    {
@@ -684,11 +887,18 @@
     "target": "santuario_veu",
     "count": 1,
     "text": {
-     "pt": "Entre no Santuário do Véu.",
-     "en": "Enter the Sanctuary of the Veil.",
-     "it": "Entra nel Santuario del Velo.",
-     "es": "Entra en el Santuario del Velo.",
-     "ja": "ヴェールの聖域に入る。"
+     "pt": "Ruínas Celestes: atravesse o selo ao norte e entre no Santuário do Véu.",
+     "en": "Celestial Ruins: pass the northern seal and enter the Sanctum of the Veil.",
+     "it": "Rovine Celesti: oltrepassa il sigillo a nord ed entra nel Santuario del Velo.",
+     "es": "Ruinas Celestes: cruza el sello del norte y entra en el Santuario del Velo.",
+     "ja": "天空の遺跡：北の封印を越えてヴェールの聖域に入る。"
+    },
+    "marker": {
+     "map": "santuario_veu",
+     "x": 20,
+     "y": 27,
+     "w": 7,
+     "h": 5
     }
    }
   ],
@@ -727,11 +937,18 @@
     "target": "caelum",
     "count": 1,
     "text": {
-     "pt": "Enfrente o Irmão Caelum.",
-     "en": "Confront Brother Caelum.",
-     "it": "Affronta Fratello Caelum.",
-     "es": "Enfréntate al Hermano Caelum.",
-     "ja": "カエルム修道士と対峙する。"
+     "pt": "Santuário do Véu: enfrente o Irmão Caelum no altar ao norte.",
+     "en": "Sanctum of the Veil: confront Brother Caelum at the northern altar.",
+     "it": "Santuario del Velo: affronta Fratello Caelum all'altare a nord.",
+     "es": "Santuario del Velo: enfréntate al Hermano Caelum en el altar del norte.",
+     "ja": "ヴェールの聖域：北の祭壇でカエルム修道士と対峙する。"
+    },
+    "marker": {
+     "map": "santuario_veu",
+     "x": 19,
+     "y": 0,
+     "w": 12,
+     "h": 6
     }
    },
    {
@@ -739,11 +956,18 @@
     "target": "caelum_arauto",
     "count": 1,
     "text": {
-     "pt": "Derrote o Arauto das Cinzas.",
-     "en": "Defeat the Herald of Ash.",
-     "it": "Sconfiggi l'Araldo della Cenere.",
-     "es": "Derrota al Heraldo de las Cenizas.",
-     "ja": "灰の使者を倒す。"
+     "pt": "Santuário do Véu: derrote o Arauto das Cinzas no altar ao norte.",
+     "en": "Sanctum of the Veil: defeat the Herald of Ash at the northern altar.",
+     "it": "Santuario del Velo: sconfiggi l'Araldo della Cenere all'altare a nord.",
+     "es": "Santuario del Velo: derrota al Heraldo de las Cenizas en el altar del norte.",
+     "ja": "ヴェールの聖域：北の祭壇で灰の使者を倒す。"
+    },
+    "marker": {
+     "map": "santuario_veu",
+     "x": 19,
+     "y": 0,
+     "w": 12,
+     "h": 6
     }
    },
    {
@@ -751,11 +975,18 @@
     "target": "aurora_rekindled",
     "count": 1,
     "text": {
-     "pt": "Reacenda a aurora.",
-     "en": "Rekindle the aurora.",
-     "it": "Riaccendi l'aurora.",
-     "es": "Reaviva la aurora.",
-     "ja": "オーロラを再び灯す。"
+     "pt": "Santuário do Véu: reacenda a aurora no altar ao norte.",
+     "en": "Sanctum of the Veil: rekindle the aurora at the northern altar.",
+     "it": "Santuario del Velo: riaccendi l'aurora all'altare a nord.",
+     "es": "Santuario del Velo: reaviva la aurora en el altar del norte.",
+     "ja": "ヴェールの聖域：北の祭壇でオーロラを再び灯す。"
+    },
+    "marker": {
+     "map": "santuario_veu",
+     "x": 19,
+     "y": 0,
+     "w": 12,
+     "h": 6
     }
    }
   ],
@@ -792,11 +1023,18 @@
     "target": "limo_orvalho",
     "count": 4,
     "text": {
-     "pt": "Derrote Limos de Orvalho na Trilha dos Vagalumes.",
-     "en": "Defeat Dew Slimes on the Firefly Trail.",
-     "it": "Sconfiggi le Melme di Rugiada sul Sentiero delle Lucciole.",
-     "es": "Derrota Limos de Rocío en el Sendero de las Luciérnagas.",
-     "ja": "蛍の小道で露スライムを倒す。"
+     "pt": "Trilha dos Vagalumes: derrote Limos de Orvalho no capim alto a oeste da trilha.",
+     "en": "Firefly Trail: defeat Dew Slimes in the tall grass on the west side of the trail.",
+     "it": "Sentiero delle Lucciole: sconfiggi le Melme di Rugiada nell'erba alta a ovest del sentiero.",
+     "es": "Sendero de las Luciérnagas: derrota a los Limos de Rocío en la hierba alta al oeste del sendero.",
+     "ja": "蛍の小径：小径の西の草むらで露スライムを倒す。"
+    },
+    "marker": {
+     "map": "trilha_vagalumes",
+     "x": 2,
+     "y": 3,
+     "w": 12,
+     "h": 14
     }
    },
    {
@@ -804,11 +1042,18 @@
     "target": "dario",
     "count": 1,
     "text": {
-     "pt": "Conte a Dario que as galinhas estão seguras.",
-     "en": "Tell Dario the hens are safe.",
-     "it": "Di' a Dario che le galline sono al sicuro.",
-     "es": "Dile a Dario que las gallinas están a salvo.",
-     "ja": "鶏たちはもう安全だとダリオに伝える。"
+     "pt": "Vila Aurora: conte a Dario, no cercado ao sul da praça, que as galinhas estão seguras.",
+     "en": "Aurora Village: tell Dario, at the pen south of the square, that the hens are safe.",
+     "it": "Villa Aurora: di' a Dario, al recinto a sud della piazza, che le galline sono al sicuro.",
+     "es": "Villa Aurora: dile a Dario, en el corral al sur de la plaza, que las gallinas están a salvo.",
+     "ja": "オーロラ村：広場の南の囲いにいるダリオに、鶏たちはもう安全だと伝える。"
+    },
+    "marker": {
+     "map": "vila_aurora",
+     "x": 16,
+     "y": 17,
+     "w": 7,
+     "h": 5
     }
    }
   ],
@@ -846,11 +1091,18 @@
     "target": "lobinho_cinza",
     "count": 3,
     "text": {
-     "pt": "Derrote Lobinhos Cinzentos na trilha.",
-     "en": "Defeat Grey Pups on the trail.",
-     "it": "Sconfiggi i Lupacchiotti Grigi sul sentiero.",
-     "es": "Derrota Lobeznos Grises en el sendero.",
-     "ja": "小道で灰色の子狼を倒す。"
+     "pt": "Trilha dos Vagalumes: derrote Lobinhos Cinzentos no capim alto a leste da ponte.",
+     "en": "Firefly Trail: defeat Grey Pups in the tall grass east of the bridge.",
+     "it": "Sentiero delle Lucciole: sconfiggi i Lupacchiotti Grigi nell'erba alta a est del ponte.",
+     "es": "Sendero de las Luciérnagas: derrota a los Lobeznos Grises en la hierba alta al este del puente.",
+     "ja": "蛍の小径：橋の東の草むらで灰色の子狼を倒す。"
+    },
+    "marker": {
+     "map": "trilha_vagalumes",
+     "x": 28,
+     "y": 13,
+     "w": 14,
+     "h": 11
     }
    },
    {
@@ -858,11 +1110,18 @@
     "target": "tito",
     "count": 1,
     "text": {
-     "pt": "Conte a aventura para Tito.",
-     "en": "Tell Tito about the adventure.",
-     "it": "Racconta l'avventura a Tito.",
-     "es": "Cuéntale la aventura a Tito.",
-     "ja": "ティトに冒険の話をする。"
+     "pt": "Vila Aurora: conte a aventura para Tito, perto da praça.",
+     "en": "Aurora Village: tell Tito about the adventure near the square.",
+     "it": "Villa Aurora: racconta l'avventura a Tito, vicino alla piazza.",
+     "es": "Villa Aurora: cuéntale la aventura a Tito, cerca de la plaza.",
+     "ja": "オーロラ村：広場の近くでティトに冒険の話をする。"
+    },
+    "marker": {
+     "map": "vila_aurora",
+     "x": 7,
+     "y": 12,
+     "w": 7,
+     "h": 5
     }
    }
   ],
@@ -899,11 +1158,18 @@
     "target": "flores_vagalume",
     "count": 1,
     "text": {
-     "pt": "Colha flores de vagalume na Trilha dos Vagalumes.",
-     "en": "Pick firefly blossoms on the Firefly Trail.",
-     "it": "Raccogli fiori di lucciola sul Sentiero delle Lucciole.",
-     "es": "Recoge flores de luciérnaga en el Sendero de las Luciérnagas.",
-     "ja": "蛍の小道で蛍花を摘む。"
+     "pt": "Trilha dos Vagalumes: colha flores de vagalume no canteiro a nordeste da trilha.",
+     "en": "Firefly Trail: pick firefly blossoms in the flower patch northeast of the trail.",
+     "it": "Sentiero delle Lucciole: raccogli i fiori di lucciola nell'aiuola a nord-est del sentiero.",
+     "es": "Sendero de las Luciérnagas: recoge flores de luciérnaga en el parterre al noreste del sendero.",
+     "ja": "蛍の小径：小径の北東の花畑で蛍花を摘む。"
+    },
+    "marker": {
+     "map": "trilha_vagalumes",
+     "x": 42,
+     "y": 7,
+     "w": 6,
+     "h": 5
     }
    },
    {
@@ -911,11 +1177,18 @@
     "target": "edda",
     "count": 1,
     "text": {
-     "pt": "Entregue as flores para Vó Edda.",
-     "en": "Give the flowers to Grandma Edda.",
-     "it": "Consegna i fiori a Nonna Edda.",
-     "es": "Entrega las flores a la abuela Edda.",
-     "ja": "エッダおばあちゃんに花を渡す。"
+     "pt": "Vila Aurora: entregue as flores para Vó Edda na Casa dos Valcor.",
+     "en": "Aurora Village: give the flowers to Granny Edda at Valcor House.",
+     "it": "Villa Aurora: porta i fiori a Nonna Edda a Casa Valcor.",
+     "es": "Villa Aurora: entrega las flores a la Abuela Edda en la Casa de los Valcor.",
+     "ja": "オーロラ村：ヴァルコア家のエッダばあちゃんに花を渡す。"
+    },
+    "marker": {
+     "map": "casa_aren",
+     "x": 10,
+     "y": 9,
+     "w": 7,
+     "h": 5
     }
    }
   ],
@@ -953,11 +1226,18 @@
     "target": "marisa",
     "count": 1,
     "text": {
-     "pt": "Peça as melhores sardinhas para Marisa, a peixeira.",
-     "en": "Ask Marisa the fishmonger for her best sardines.",
-     "it": "Chiedi a Marisa la pescivendola le sue sardine migliori.",
-     "es": "Pide a Marisa, la pescadera, sus mejores sardinas.",
-     "ja": "魚売りのマリサに一番いいイワシを頼む。"
+     "pt": "Porto Lumen: peça as melhores sardinhas para Marisa, a peixeira da praça.",
+     "en": "Port Lumen: ask Marisa, the fishmonger in the square, for her best sardines.",
+     "it": "Porto Lumen: chiedi a Marisa, la pescivendola della piazza, le sue sardine migliori.",
+     "es": "Puerto Lumen: pide a Marisa, la pescadera de la plaza, sus mejores sardinas.",
+     "ja": "ルーメン港：広場の魚売りマリサに一番いいイワシを頼む。"
+    },
+    "marker": {
+     "map": "porto_lumen",
+     "x": 15,
+     "y": 16,
+     "w": 7,
+     "h": 5
     }
    },
    {
@@ -965,11 +1245,18 @@
     "target": "bartolomeu",
     "count": 1,
     "text": {
-     "pt": "Leve as sardinhas para Bartolomeu.",
-     "en": "Bring the sardines to Bartolomeu.",
-     "it": "Porta le sardine a Bartolomeu.",
-     "es": "Lleva las sardinas a Bartolomeu.",
-     "ja": "バルトロメウにイワシを届ける。"
+     "pt": "Porto Lumen: leve as sardinhas para Bartolomeu na Taverna da Âncora Dourada.",
+     "en": "Port Lumen: bring the sardines to Bartholomew at the Golden Anchor Tavern.",
+     "it": "Porto Lumen: porta le sardine a Bartolomeo alla Taverna dell'Ancora d'Oro.",
+     "es": "Puerto Lumen: lleva las sardinas a Bartolomé en la Taberna del Ancla Dorada.",
+     "ja": "ルーメン港：金の錨亭のバルトロメウにイワシを届ける。"
+    },
+    "marker": {
+     "map": "taverna",
+     "x": 18,
+     "y": 2,
+     "w": 7,
+     "h": 5
     }
    }
   ],
@@ -1006,11 +1293,18 @@
     "target": "gaspar",
     "count": 1,
     "text": {
-     "pt": "Cobre a conta de Gaspar.",
-     "en": "Collect Gaspar's tab.",
-     "it": "Riscuoti il conto di Gaspar.",
-     "es": "Cobra la cuenta de Gaspar.",
-     "ja": "ガスパールのツケを取り立てる。"
+     "pt": "Porto Lumen: cobre a conta de Gaspar, perto do cais ao sul.",
+     "en": "Port Lumen: collect Gaspar's tab near the southern quay.",
+     "it": "Porto Lumen: riscuoti il conto di Gaspar, vicino alla banchina a sud.",
+     "es": "Puerto Lumen: cobra la cuenta de Gaspar, cerca del muelle sur.",
+     "ja": "ルーメン港：南の岸壁近くでガスパールのツケを取り立てる。"
+    },
+    "marker": {
+     "map": "porto_lumen",
+     "x": 19,
+     "y": 26,
+     "w": 7,
+     "h": 5
     }
    },
    {
@@ -1018,11 +1312,18 @@
     "target": "marinheiro",
     "count": 1,
     "text": {
-     "pt": "Cobre a conta do marinheiro nas docas.",
-     "en": "Collect the sailor's tab at the docks.",
-     "it": "Riscuoti il conto del marinaio ai moli.",
-     "es": "Cobra la cuenta del marinero en los muelles.",
-     "ja": "波止場の船乗りのツケを取り立てる。"
+     "pt": "Porto Lumen: cobre a conta do marinheiro nas docas.",
+     "en": "Port Lumen: collect the sailor's tab at the docks.",
+     "it": "Porto Lumen: riscuoti il conto del marinaio ai moli.",
+     "es": "Puerto Lumen: cobra la cuenta del marinero en los muelles.",
+     "ja": "ルーメン港：波止場で船乗りのツケを取り立てる。"
+    },
+    "marker": {
+     "map": "porto_lumen",
+     "x": 26,
+     "y": 21,
+     "w": 7,
+     "h": 5
     }
    },
    {
@@ -1030,11 +1331,18 @@
     "target": "rosa",
     "count": 1,
     "text": {
-     "pt": "Volte à taverna e fale com Rosa.",
-     "en": "Return to the tavern and talk to Rosa.",
-     "it": "Torna alla taverna e parla con Rosa.",
-     "es": "Vuelve a la taberna y habla con Rosa.",
-     "ja": "酒場に戻りロサと話す。"
+     "pt": "Porto Lumen: volte à Taverna da Âncora Dourada e fale com Rosa.",
+     "en": "Port Lumen: return to the Golden Anchor Tavern and talk to Rosa.",
+     "it": "Porto Lumen: torna alla Taverna dell'Ancora d'Oro e parla con Rosa.",
+     "es": "Puerto Lumen: vuelve a la Taberna del Ancla Dorada y habla con Rosa.",
+     "ja": "ルーメン港：金の錨亭に戻りローザと話す。"
+    },
+    "marker": {
+     "map": "taverna",
+     "x": 7,
+     "y": 3,
+     "w": 7,
+     "h": 5
     }
    }
   ],
@@ -1071,11 +1379,18 @@
     "target": "cogumelo_sussurro",
     "count": 5,
     "text": {
-     "pt": "Derrote Cogumelos Sussurrantes no bosque.",
-     "en": "Defeat Whispering Shrooms in the woods.",
-     "it": "Sconfiggi i Funghi Sussurranti nel bosco.",
-     "es": "Derrota Hongos Susurrantes en el bosque.",
-     "ja": "森でささやきキノコを倒す。"
+     "pt": "Bosque Sussurrante: derrote Cogumelos Sussurrantes entre os fungos a leste da estrada.",
+     "en": "Whispering Woods: defeat Whispering Shrooms among the fungi east of the road.",
+     "it": "Bosco Sussurrante: sconfiggi i Funghi Sussurranti tra i funghi a est della strada.",
+     "es": "Bosque Susurrante: derrota a las Setas Susurrantes entre los hongos al este del camino.",
+     "ja": "ささやきの森：道の東のキノコの群れでささやきキノコを倒す。"
+    },
+    "marker": {
+     "map": "bosque_sussurrante",
+     "x": 24,
+     "y": 22,
+     "w": 12,
+     "h": 8
     }
    },
    {
@@ -1083,11 +1398,18 @@
     "target": "rainha_cogumelo",
     "count": 1,
     "text": {
-     "pt": "Derrote a Rainha dos Cogumelos no círculo de fungos.",
-     "en": "Defeat the Mushroom Queen in the fungal ring.",
-     "it": "Sconfiggi la Regina dei Funghi nel cerchio di funghi.",
-     "es": "Derrota a la Reina de los Hongos en el círculo de hongos.",
-     "ja": "キノコの輪でキノコの女王を倒す。"
+     "pt": "Bosque Sussurrante: derrote a Rainha dos Cogumelos no círculo de fungos, a nordeste.",
+     "en": "Whispering Woods: defeat the Mushroom Queen in the fungal ring to the northeast.",
+     "it": "Bosco Sussurrante: sconfiggi la Regina dei Funghi nel cerchio di funghi a nord-est.",
+     "es": "Bosque Susurrante: derrota a la Reina de las Setas en el círculo de hongos, al noreste.",
+     "ja": "ささやきの森：北東のキノコの輪でキノコの女王を倒す。"
+    },
+    "marker": {
+     "map": "bosque_sussurrante",
+     "x": 30,
+     "y": 2,
+     "w": 12,
+     "h": 7
     }
    },
    {
@@ -1095,11 +1417,18 @@
     "target": "ivone",
     "count": 1,
     "text": {
-     "pt": "Conte a Ivone que o bosque está calmo.",
-     "en": "Tell Ivone the woods are calm.",
-     "it": "Di' a Ivone che il bosco è tranquillo.",
-     "es": "Dile a Ivone que el bosque está en calma.",
-     "ja": "森は静かになったとイヴォネに伝える。"
+     "pt": "Vila Aurora: conte a Dona Ivone, na mercearia a oeste, que o bosque está calmo.",
+     "en": "Aurora Village: tell Mrs. Ivone, at the grocery to the west, that the woods are calm.",
+     "it": "Villa Aurora: di' alla Signora Ivone, alla drogheria a ovest, che il bosco è tranquillo.",
+     "es": "Villa Aurora: dile a Doña Ivone, en la tienda del oeste, que el bosque está en calma.",
+     "ja": "オーロラ村：西の雑貨屋のイヴォーネさんに、森は静かになったと伝える。"
+    },
+    "marker": {
+     "map": "vila_aurora",
+     "x": 1,
+     "y": 12,
+     "w": 7,
+     "h": 5
     }
    }
   ],
@@ -1136,11 +1465,18 @@
     "target": "limo_cristal",
     "count": 4,
     "text": {
-     "pt": "Colete gel de Limos Cristalinos nas Cavernas de Cristal.",
-     "en": "Gather gel from Crystalline Slimes in the Crystal Caverns.",
-     "it": "Raccogli il gel delle Melme Cristalline nelle Caverne di Cristallo.",
-     "es": "Recoge gel de Limos Cristalinos en las Cavernas de Cristal.",
-     "ja": "水晶洞窟で結晶スライムからゲルを集める。"
+     "pt": "Cavernas de Cristal: colete gel de Limos Cristalinos nos salões centrais.",
+     "en": "Crystal Caverns: gather gel from Crystalline Slimes in the central halls.",
+     "it": "Caverne di Cristallo: raccogli gel dalle Melme Cristalline nelle sale centrali.",
+     "es": "Cavernas de Cristal: recoge gel de los Limos Cristalinos en las salas centrales.",
+     "ja": "水晶洞窟：中央の広間で結晶スライムからゲルを集める。"
+    },
+    "marker": {
+     "map": "cavernas_cristal",
+     "x": 14,
+     "y": 14,
+     "w": 18,
+     "h": 8
     }
    },
    {
@@ -1148,11 +1484,18 @@
     "target": "marisa",
     "count": 1,
     "text": {
-     "pt": "Convide Marisa para ver o farol aceso.",
-     "en": "Invite Marisa to see the lighthouse lit.",
-     "it": "Invita Marisa a vedere il faro acceso.",
-     "es": "Invita a Marisa a ver el faro encendido.",
-     "ja": "灯った灯台を見に来るようマリサを誘う。"
+     "pt": "Porto Lumen: convide Marisa, na praça, para ver o farol aceso.",
+     "en": "Port Lumen: invite Marisa, in the square, to see the lighthouse lit.",
+     "it": "Porto Lumen: invita Marisa, in piazza, a vedere il faro acceso.",
+     "es": "Puerto Lumen: invita a Marisa, en la plaza, a ver el faro encendido.",
+     "ja": "ルーメン港：広場のマリサを、灯った灯台を見に来るよう誘う。"
+    },
+    "marker": {
+     "map": "porto_lumen",
+     "x": 15,
+     "y": 16,
+     "w": 7,
+     "h": 5
     }
    },
    {
@@ -1160,11 +1503,18 @@
     "target": "farol_aceso",
     "count": 1,
     "text": {
-     "pt": "Acenda o farol junto com Bento.",
-     "en": "Light the lighthouse with Bento.",
-     "it": "Accendi il faro insieme a Bento.",
-     "es": "Enciende el faro junto a Bento.",
-     "ja": "ベントと一緒に灯台に火を灯す。"
+     "pt": "Porto Lumen: acenda o farol junto com Bento, no extremo sudeste do porto.",
+     "en": "Port Lumen: light the lighthouse with Bento at the southeast tip of the port.",
+     "it": "Porto Lumen: accendi il faro insieme a Bento, all'estremità sud-est del porto.",
+     "es": "Puerto Lumen: enciende el faro con Bento, en el extremo sureste del puerto.",
+     "ja": "ルーメン港：港の南東の端でベントと一緒に灯台に火を灯す。"
+    },
+    "marker": {
+     "map": "porto_lumen",
+     "x": 45,
+     "y": 30,
+     "w": 7,
+     "h": 5
     }
    },
    {
@@ -1172,11 +1522,18 @@
     "target": "bento",
     "count": 1,
     "text": {
-     "pt": "Fale com Bento sob a luz do farol.",
-     "en": "Talk to Bento under the lighthouse light.",
-     "it": "Parla con Bento sotto la luce del faro.",
-     "es": "Habla con Bento bajo la luz del faro.",
-     "ja": "灯台の光の下でベントと話す。"
+     "pt": "Porto Lumen: fale com Bento sob a luz do farol, a sudeste.",
+     "en": "Port Lumen: talk to Bento under the lighthouse light to the southeast.",
+     "it": "Porto Lumen: parla con Bento sotto la luce del faro, a sud-est.",
+     "es": "Puerto Lumen: habla con Bento bajo la luz del faro, al sureste.",
+     "ja": "ルーメン港：南東の灯台の光の下でベントと話す。"
+    },
+    "marker": {
+     "map": "porto_lumen",
+     "x": 45,
+     "y": 30,
+     "w": 7,
+     "h": 5
     }
    }
   ],
@@ -1213,11 +1570,18 @@
     "target": "pino",
     "count": 1,
     "text": {
-     "pt": "Pergunte a Pino sobre a dívida de Gaspar.",
-     "en": "Ask Pino about Gaspar's debt.",
-     "it": "Chiedi a Pino del debito di Gaspar.",
-     "es": "Pregunta a Pino por la deuda de Gaspar.",
-     "ja": "ガスパールの借金についてピノに尋ねる。"
+     "pt": "Porto Lumen: pergunte a Pino, no Empório do Pino, sobre a dívida de Gaspar.",
+     "en": "Port Lumen: ask Pino at Pino's Emporium about Gaspar's debt.",
+     "it": "Porto Lumen: chiedi a Pino, all'Emporio di Pino, del debito di Gaspar.",
+     "es": "Puerto Lumen: pregunta a Pino, en el Emporio de Pino, por la deuda de Gaspar.",
+     "ja": "ルーメン港：ピーノの雑貨店でガスパールの借金についてピーノに尋ねる。"
+    },
+    "marker": {
+     "map": "loja_porto",
+     "x": 6,
+     "y": 3,
+     "w": 7,
+     "h": 5
     }
    },
    {
@@ -1225,11 +1589,18 @@
     "target": "contrabandista",
     "count": 4,
     "text": {
-     "pt": "Derrote os contrabandistas nas Cavernas de Cristal.",
-     "en": "Defeat the smugglers in the Crystal Caverns.",
-     "it": "Sconfiggi i contrabbandieri nelle Caverne di Cristallo.",
-     "es": "Derrota a los contrabandistas en las Cavernas de Cristal.",
-     "ja": "水晶洞窟の密輸人を倒す。"
+     "pt": "Cavernas de Cristal: derrote os contrabandistas nas galerias a leste.",
+     "en": "Crystal Caverns: defeat the smugglers in the eastern galleries.",
+     "it": "Caverne di Cristallo: sconfiggi i contrabbandieri nelle gallerie a est.",
+     "es": "Cavernas de Cristal: derrota a los contrabandistas en las galerías del este.",
+     "ja": "水晶洞窟：東の坑道で密輸人を倒す。"
+    },
+    "marker": {
+     "map": "cavernas_cristal",
+     "x": 30,
+     "y": 10,
+     "w": 14,
+     "h": 9
     }
    },
    {
@@ -1237,11 +1608,18 @@
     "target": "chefe_contrabando",
     "count": 1,
     "text": {
-     "pt": "Derrote Mão-Torta, o chefe dos contrabandistas.",
-     "en": "Defeat Crookhand, the smugglers' boss.",
-     "it": "Sconfiggi Manostorta, il capo dei contrabbandieri.",
-     "es": "Derrota a Manotuerta, el jefe de los contrabandistas.",
-     "ja": "密輸頭ねじれ手を倒す。"
+     "pt": "Cavernas de Cristal: derrote Mão-Torta, o chefe dos contrabandistas, no esconderijo a leste.",
+     "en": "Crystal Caverns: defeat Crookhand, the smugglers' boss, in the eastern hideout.",
+     "it": "Caverne di Cristallo: sconfiggi Manostorta, il capo dei contrabbandieri, nel covo a est.",
+     "es": "Cavernas de Cristal: derrota a Manotuerta, el jefe de los contrabandistas, en el escondite del este.",
+     "ja": "水晶洞窟：東の隠れ家で密輸頭ねじれ手を倒す。"
+    },
+    "marker": {
+     "map": "cavernas_cristal",
+     "x": 32,
+     "y": 12,
+     "w": 8,
+     "h": 6
     }
    },
    {
@@ -1249,11 +1627,18 @@
     "target": "gaspar",
     "count": 1,
     "text": {
-     "pt": "Dê a boa notícia a Gaspar.",
-     "en": "Give Gaspar the good news.",
-     "it": "Dai la buona notizia a Gaspar.",
-     "es": "Dale la buena noticia a Gaspar.",
-     "ja": "ガスパールに朗報を伝える。"
+     "pt": "Porto Lumen: dê a boa notícia a Gaspar, perto do cais ao sul.",
+     "en": "Port Lumen: give Gaspar the good news near the southern quay.",
+     "it": "Porto Lumen: da' la buona notizia a Gaspar, vicino alla banchina a sud.",
+     "es": "Puerto Lumen: dale la buena noticia a Gaspar, cerca del muelle sur.",
+     "ja": "ルーメン港：南の岸壁近くのガスパールに朗報を伝える。"
+    },
+    "marker": {
+     "map": "porto_lumen",
+     "x": 19,
+     "y": 26,
+     "w": 7,
+     "h": 5
     }
    }
   ],
@@ -1291,11 +1676,18 @@
     "target": "espirito_geada",
     "count": 4,
     "text": {
-     "pt": "Recolha essência de Espíritos da Geada nos Picos Gélidos.",
-     "en": "Gather essence from Frost Spirits on the Frozen Peaks.",
-     "it": "Raccogli l'essenza degli Spiriti del Gelo sui Picchi Gelidi.",
-     "es": "Recoge esencia de Espíritus de la Escarcha en los Picos Gélidos.",
-     "ja": "氷峰で霜の精のエッセンスを集める。"
+     "pt": "Picos Gélidos: recolha essência de Espíritos da Geada perto do lago gelado.",
+     "en": "Frostbitten Peaks: gather essence from Frost Spirits near the frozen lake.",
+     "it": "Picchi Gelidi: raccogli essenza dagli Spiriti del Gelo vicino al lago ghiacciato.",
+     "es": "Picos Gélidos: recoge esencia de Espíritus de Escarcha junto al lago helado.",
+     "ja": "凍てつく峰：凍った湖の近くで霜の精のエッセンスを集める。"
+    },
+    "marker": {
+     "map": "picos_gelidos",
+     "x": 14,
+     "y": 3,
+     "w": 12,
+     "h": 9
     }
    },
    {
@@ -1303,11 +1695,18 @@
     "target": "escaravelho_cristal",
     "count": 3,
     "text": {
-     "pt": "Obtenha pó de carapaça de Escaravelhos Prismáticos.",
-     "en": "Obtain shell dust from Prismatic Beetles.",
-     "it": "Ottieni polvere di carapace dagli Scarabei Prismatici.",
-     "es": "Consigue polvo de caparazón de Escarabajos Prismáticos.",
-     "ja": "プリズム甲虫から甲殻の粉を手に入れる。"
+     "pt": "Cavernas de Cristal: obtenha pó de carapaça de Escaravelhos Prismáticos nos salões centrais.",
+     "en": "Crystal Caverns: obtain shell dust from Prismatic Beetles in the central halls.",
+     "it": "Caverne di Cristallo: ottieni polvere di carapace dagli Scarabei Prismatici nelle sale centrali.",
+     "es": "Cavernas de Cristal: consigue polvo de caparazón de Escarabajos Prismáticos en las salas centrales.",
+     "ja": "水晶洞窟：中央の広間でプリズム甲虫から甲殻の粉を手に入れる。"
+    },
+    "marker": {
+     "map": "cavernas_cristal",
+     "x": 14,
+     "y": 14,
+     "w": 18,
+     "h": 8
     }
    },
    {
@@ -1315,11 +1714,18 @@
     "target": "zeferina",
     "count": 1,
     "text": {
-     "pt": "Leve os ingredientes para Zeferina.",
-     "en": "Bring the ingredients to Zeferina.",
-     "it": "Porta gli ingredienti a Zeferina.",
-     "es": "Lleva los ingredientes a Zeferina.",
-     "ja": "ゼフェリナに材料を届ける。"
+     "pt": "Porto Lumen: leve os ingredientes para Zeferina, no Empório do Pino.",
+     "en": "Port Lumen: bring the ingredients to Zeferina at Pino's Emporium.",
+     "it": "Porto Lumen: porta gli ingredienti a Zeferina, all'Emporio di Pino.",
+     "es": "Puerto Lumen: lleva los ingredientes a Zeferina, en el Emporio de Pino.",
+     "ja": "ルーメン港：ピーノの雑貨店のゼフェリーナに材料を届ける。"
+    },
+    "marker": {
+     "map": "loja_porto",
+     "x": 18,
+     "y": 3,
+     "w": 7,
+     "h": 5
     }
    }
   ],
@@ -1357,11 +1763,18 @@
     "target": "golem_seixo",
     "count": 4,
     "text": {
-     "pt": "Extraia minério de Golems de Seixo nas cavernas.",
-     "en": "Extract ore from Pebble Golems in the caverns.",
-     "it": "Estrai minerale dai Golem di Ciottoli nelle caverne.",
-     "es": "Extrae mineral de Gólems de Guijarro en las cavernas.",
-     "ja": "洞窟で小石のゴーレムから鉱石を採る。"
+     "pt": "Cavernas de Cristal: extraia minério de Golems de Seixo nos salões centrais.",
+     "en": "Crystal Caverns: extract ore from Pebble Golems in the central halls.",
+     "it": "Caverne di Cristallo: estrai minerale dai Golem di Ciottolo nelle sale centrali.",
+     "es": "Cavernas de Cristal: extrae mineral de los Gólems de Guijarro en las salas centrales.",
+     "ja": "水晶洞窟：中央の広間で小石のゴーレムから鉱石を採る。"
+    },
+    "marker": {
+     "map": "cavernas_cristal",
+     "x": 14,
+     "y": 14,
+     "w": 18,
+     "h": 8
     }
    },
    {
@@ -1369,11 +1782,18 @@
     "target": "oswin",
     "count": 1,
     "text": {
-     "pt": "Leve metade do minério para Oswin, em Vila Aurora.",
-     "en": "Bring half the ore to Oswin in Aurora Village.",
-     "it": "Porta metà del minerale a Oswin, a Villa Aurora.",
-     "es": "Lleva la mitad del mineral a Oswin, en Villa Aurora.",
-     "ja": "鉱石の半分をオーロラ村のオズウィンに届ける。"
+     "pt": "Vila Aurora: leve metade do minério para Oswin, na Ferraria de Oswin.",
+     "en": "Aurora Village: bring half the ore to Oswin at Oswin's Forge.",
+     "it": "Villa Aurora: porta metà del minerale a Oswin, alla Fucina di Oswin.",
+     "es": "Villa Aurora: lleva la mitad del mineral a Oswin, en la Herrería de Oswin.",
+     "ja": "オーロラ村：オズウィンの鍛冶場に鉱石の半分を届ける。"
+    },
+    "marker": {
+     "map": "ferraria",
+     "x": 8,
+     "y": 4,
+     "w": 7,
+     "h": 5
     }
    },
    {
@@ -1381,11 +1801,18 @@
     "target": "durval",
     "count": 1,
     "text": {
-     "pt": "Entregue a outra metade a Durval e veja quem venceu.",
-     "en": "Give the other half to Durval and see who won.",
-     "it": "Consegna l'altra metà a Durval e scopri chi ha vinto.",
-     "es": "Entrega la otra mitad a Durval y mira quién ganó.",
-     "ja": "残りをドゥルヴァルに渡し、勝負の行方を見届ける。"
+     "pt": "Porto Lumen: entregue a outra metade a Durval, na forja da praça, e veja quem venceu.",
+     "en": "Port Lumen: give the other half to Durval at the square's forge and see who won.",
+     "it": "Porto Lumen: consegna l'altra metà a Durval, alla forgia della piazza, e scopri chi ha vinto.",
+     "es": "Puerto Lumen: entrega la otra mitad a Durval, en la forja de la plaza, y mira quién ganó.",
+     "ja": "ルーメン港：広場の鍛冶場のドゥルヴァルに残りを渡し、勝負の行方を見届ける。"
+    },
+    "marker": {
+     "map": "porto_lumen",
+     "x": 23,
+     "y": 16,
+     "w": 7,
+     "h": 5
     }
    }
   ],
@@ -1423,11 +1850,18 @@
     "target": "lobo_neve",
     "count": 5,
     "text": {
-     "pt": "Afaste a matilha de Lobos das Neves que guarda o covil.",
-     "en": "Drive off the Snow Wolf pack guarding the lair.",
-     "it": "Scaccia il branco di Lupi delle Nevi che sorveglia la tana.",
-     "es": "Ahuyenta a la manada de Lobos de las Nieves que guarda la guarida.",
-     "ja": "巣を守る雪狼の群れを追い払う。"
+     "pt": "Picos Gélidos: afaste a matilha de Lobos das Neves que guarda o covil, no paredão a oeste.",
+     "en": "Frostbitten Peaks: drive off the Snow Wolf pack guarding the den at the western cliff.",
+     "it": "Picchi Gelidi: scaccia il branco di Lupi delle Nevi che sorveglia la tana, alla parete a ovest.",
+     "es": "Picos Gélidos: ahuyenta a la manada de Lobos de Nieve que guarda la guarida, en el paredón del oeste.",
+     "ja": "凍てつく峰：西の崖の巣を守る雪狼の群れを追い払う。"
+    },
+    "marker": {
+     "map": "picos_gelidos",
+     "x": 2,
+     "y": 12,
+     "w": 11,
+     "h": 9
     }
    },
    {
@@ -1435,11 +1869,18 @@
     "target": "fera_branca",
     "count": 1,
     "text": {
-     "pt": "Enfrente a Fera Branca junto com Hakon.",
-     "en": "Face the White Beast together with Hakon.",
-     "it": "Affronta la Bestia Bianca insieme a Hakon.",
-     "es": "Enfréntate a la Bestia Blanca junto a Hakon.",
-     "ja": "ハーコンと共に白き獣に立ち向かう。"
+     "pt": "Picos Gélidos: enfrente a Fera Branca junto com Hakon no covil do paredão a oeste.",
+     "en": "Frostbitten Peaks: face the White Beast with Hakon at the den in the western cliff.",
+     "it": "Picchi Gelidi: affronta la Bestia Bianca con Hakon nella tana della parete a ovest.",
+     "es": "Picos Gélidos: enfréntate a la Fiera Blanca con Hakon en la guarida del paredón oeste.",
+     "ja": "凍てつく峰：西の崖の巣でハーコンと共に白き獣に立ち向かう。"
+    },
+    "marker": {
+     "map": "picos_gelidos",
+     "x": 1,
+     "y": 13,
+     "w": 7,
+     "h": 6
     }
    },
    {
@@ -1447,11 +1888,18 @@
     "target": "hakon",
     "count": 1,
     "text": {
-     "pt": "Fique com Hakon diante do túmulo do irmão.",
-     "en": "Stand with Hakon before his brother's grave.",
-     "it": "Resta con Hakon davanti alla tomba del fratello.",
-     "es": "Acompaña a Hakon ante la tumba de su hermano.",
-     "ja": "兄弟の墓前でハーコンと共に立つ。"
+     "pt": "Picos Gélidos: fique com Hakon diante do túmulo do irmão, no acampamento central.",
+     "en": "Frostbitten Peaks: stand with Hakon before his brother's grave at the central camp.",
+     "it": "Picchi Gelidi: resta con Hakon davanti alla tomba del fratello, all'accampamento centrale.",
+     "es": "Picos Gélidos: acompaña a Hakon ante la tumba de su hermano, en el campamento central.",
+     "ja": "凍てつく峰：中央の野営地で、兄弟の墓前にハーコンと共に立つ。"
+    },
+    "marker": {
+     "map": "picos_gelidos",
+     "x": 20,
+     "y": 17,
+     "w": 7,
+     "h": 5
     }
    }
   ],
@@ -1489,11 +1937,18 @@
     "target": "picos_gelidos",
     "count": 1,
     "text": {
-     "pt": "Voe até os Picos Gélidos.",
-     "en": "Fly to the Frozen Peaks.",
-     "it": "Vola fino ai Picchi Gelidi.",
-     "es": "Vuela hasta los Picos Gélidos.",
-     "ja": "氷峰へ飛ぶ。"
+     "pt": "Voe ou suba pelas Cavernas de Cristal até os Picos Gélidos.",
+     "en": "Fly, or climb through the Crystal Caverns, to the Frostbitten Peaks.",
+     "it": "Vola, o sali attraverso le Caverne di Cristallo, fino ai Picchi Gelidi.",
+     "es": "Vuela, o sube por las Cavernas de Cristal, hasta los Picos Gélidos.",
+     "ja": "飛ぶか水晶洞窟を抜けて、凍てつく峰へ向かう。"
+    },
+    "marker": {
+     "map": "picos_gelidos",
+     "x": 16,
+     "y": 30,
+     "w": 7,
+     "h": 5
     }
    },
    {
@@ -1501,11 +1956,18 @@
     "target": "grifo_negro",
     "count": 1,
     "text": {
-     "pt": "Encontre o Grifo Negro no planalto nevado a nordeste dos Picos Gélidos e acalme-o.",
-     "en": "Find the Black Griffin on the snowy plateau northeast of the Frozen Peaks and calm it.",
-     "it": "Trova il Grifone Nero sull'altopiano innevato a nord-est dei Picchi Gelidi e calmalo.",
-     "es": "Encuentra al Grifo Negro en la meseta nevada al noreste de los Picos Gélidos y cálmalo.",
-     "ja": "氷峰の北東、雪の台地で黒きグリフォンを見つけて鎮める。"
+     "pt": "Picos Gélidos: siga as penas negras até o ninho no planalto a nordeste e acalme o Grifo Negro.",
+     "en": "Frostbitten Peaks: follow the black feathers to the nest on the northeast plateau and calm the Black Griffin.",
+     "it": "Picchi Gelidi: segui le piume nere fino al nido sull'altopiano a nord-est e calma il Grifone Nero.",
+     "es": "Picos Gélidos: sigue las plumas negras hasta el nido en la meseta del noreste y calma al Grifo Negro.",
+     "ja": "凍てつく峰：黒い羽をたどって北東の台地の巣へ行き、黒きグリフォンを鎮める。"
+    },
+    "marker": {
+     "map": "picos_gelidos",
+     "x": 31,
+     "y": 1,
+     "w": 11,
+     "h": 5
     }
    },
    {
@@ -1513,11 +1975,18 @@
     "target": "ilsa",
     "count": 1,
     "text": {
-     "pt": "Leve notícias do grifo para Ilsa.",
-     "en": "Bring Ilsa news of the griffin.",
-     "it": "Porta a Ilsa notizie del grifone.",
-     "es": "Lleva a Ilsa noticias del grifo.",
-     "ja": "イルサにグリフォンの知らせを届ける。"
+     "pt": "Porto Lumen: leve notícias do grifo para Ilsa, no estábulo a nordeste.",
+     "en": "Port Lumen: bring Ilsa news of the griffin at the stable to the northeast.",
+     "it": "Porto Lumen: porta a Ilsa notizie del grifone, alla stalla a nord-est.",
+     "es": "Puerto Lumen: lleva a Ilsa noticias del grifo, al establo del noreste.",
+     "ja": "ルーメン港：北東の厩舎のイルサにグリフォンの知らせを届ける。"
+    },
+    "marker": {
+     "map": "porto_lumen",
+     "x": 43,
+     "y": 3,
+     "w": 7,
+     "h": 5
     }
    }
   ],
@@ -1554,11 +2023,18 @@
     "target": "espectro_ruina",
     "count": 6,
     "text": {
-     "pt": "Derrote Espectros das Ruínas e liberte as lembranças presas.",
-     "en": "Defeat Ruin Specters and free the trapped memories.",
-     "it": "Sconfiggi gli Spettri delle Rovine e libera i ricordi imprigionati.",
-     "es": "Derrota Espectros de las Ruinas y libera los recuerdos atrapados.",
-     "ja": "遺跡の亡霊を倒し、囚われた思い出を解き放つ。"
+     "pt": "Ruínas Celestes: derrote Espectros das Ruínas pelos pátios e liberte as lembranças presas.",
+     "en": "Celestial Ruins: defeat Ruin Specters across the courtyards and free the trapped memories.",
+     "it": "Rovine Celesti: sconfiggi gli Spettri delle Rovine nei cortili e libera i ricordi intrappolati.",
+     "es": "Ruinas Celestes: derrota a los Espectros de las Ruinas en los patios y libera los recuerdos atrapados.",
+     "ja": "天空の遺跡：中庭の遺跡の亡霊を倒し、囚われた思い出を解き放つ。"
+    },
+    "marker": {
+     "map": "ruinas_celestes",
+     "x": 10,
+     "y": 8,
+     "w": 30,
+     "h": 16
     }
    },
    {
@@ -1566,11 +2042,18 @@
     "target": "vulto_lembranca",
     "count": 1,
     "text": {
-     "pt": "Compartilhe com o Vulto uma lembrança sua de Lyra.",
-     "en": "Share one of your memories of Lyra with the Shade.",
-     "it": "Condividi con l'Ombra un tuo ricordo di Lyra.",
-     "es": "Comparte con la Sombra un recuerdo tuyo de Lyra.",
-     "ja": "リラとの思い出を一つ、幽霊商人に分け与える。"
+     "pt": "Ruínas Celestes: compartilhe com o Vulto, na ala leste, uma lembrança sua de Lyra.",
+     "en": "Celestial Ruins: share one of your memories of Lyra with the Wisp in the east wing.",
+     "it": "Rovine Celesti: condividi con l'Ombra, nell'ala est, un tuo ricordo di Lyra.",
+     "es": "Ruinas Celestes: comparte con el Bulto, en el ala este, un recuerdo tuyo de Lyra.",
+     "ja": "天空の遺跡：東棟の影売りに、リラとの思い出を一つ分け与える。"
+    },
+    "marker": {
+     "map": "ruinas_celestes",
+     "x": 42,
+     "y": 15,
+     "w": 7,
+     "h": 5
     }
    },
    {
@@ -1578,11 +2061,18 @@
     "target": "vulto",
     "count": 1,
     "text": {
-     "pt": "Despeça-se do mercador fantasma.",
-     "en": "Say farewell to the ghost merchant.",
-     "it": "Congedati dal mercante fantasma.",
-     "es": "Despídete del mercader fantasma.",
-     "ja": "幽霊商人に別れを告げる。"
+     "pt": "Ruínas Celestes: despeça-se do mercador fantasma na ala leste.",
+     "en": "Celestial Ruins: say farewell to the ghost merchant in the east wing.",
+     "it": "Rovine Celesti: congedati dal mercante fantasma nell'ala est.",
+     "es": "Ruinas Celestes: despídete del mercader fantasma en el ala este.",
+     "ja": "天空の遺跡：東棟の幽霊商人に別れを告げる。"
+    },
+    "marker": {
+     "map": "ruinas_celestes",
+     "x": 42,
+     "y": 15,
+     "w": 7,
+     "h": 5
     }
    }
   ],
@@ -1620,11 +2110,18 @@
     "target": "bartolomeu",
     "count": 1,
     "text": {
-     "pt": "Ouça a última profecia de Bartolomeu.",
-     "en": "Hear Bartolomeu's last prophecy.",
-     "it": "Ascolta l'ultima profezia di Bartolomeu.",
-     "es": "Escucha la última profecía de Bartolomeu.",
-     "ja": "バルトロメウ最後の予言を聞く。"
+     "pt": "Porto Lumen: ouça a última profecia de Bartolomeu na Taverna da Âncora Dourada.",
+     "en": "Port Lumen: hear Bartholomew's last prophecy at the Golden Anchor Tavern.",
+     "it": "Porto Lumen: ascolta l'ultima profezia di Bartolomeo alla Taverna dell'Ancora d'Oro.",
+     "es": "Puerto Lumen: escucha la última profecía de Bartolomé en la Taberna del Ancla Dorada.",
+     "ja": "ルーメン港：金の錨亭でバルトロメウ最後の予言を聞く。"
+    },
+    "marker": {
+     "map": "taverna",
+     "x": 18,
+     "y": 2,
+     "w": 7,
+     "h": 5
     }
    },
    {
@@ -1632,11 +2129,18 @@
     "target": "santuario_veu",
     "count": 1,
     "text": {
-     "pt": "Desça às profundezas do Santuário do Véu.",
-     "en": "Descend into the depths of the Sanctuary of the Veil.",
-     "it": "Scendi nelle profondità del Santuario del Velo.",
-     "es": "Desciende a las profundidades del Santuario del Velo.",
-     "ja": "ヴェールの聖域の深部へ降りる。"
+     "pt": "Ruínas Celestes: desça ao Santuário do Véu pelo selo ao norte.",
+     "en": "Celestial Ruins: descend into the Sanctum of the Veil through the northern seal.",
+     "it": "Rovine Celesti: scendi nel Santuario del Velo attraverso il sigillo a nord.",
+     "es": "Ruinas Celestes: desciende al Santuario del Velo por el sello del norte.",
+     "ja": "天空の遺跡：北の封印からヴェールの聖域へ降りる。"
+    },
+    "marker": {
+     "map": "santuario_veu",
+     "x": 20,
+     "y": 27,
+     "w": 7,
+     "h": 5
     }
    },
    {
@@ -1644,11 +2148,18 @@
     "target": "devorador_auroras",
     "count": 1,
     "text": {
-     "pt": "Derrote o Devorador de Auroras.",
-     "en": "Defeat the Aurora Eater.",
-     "it": "Sconfiggi il Divoratore di Aurore.",
-     "es": "Derrota al Devorador de Auroras.",
-     "ja": "オーロラを喰らうものを倒す。"
+     "pt": "Santuário do Véu: derrote o Devorador de Auroras nas profundezas da ala oeste.",
+     "en": "Sanctum of the Veil: defeat the Aurora Devourer in the depths of the west wing.",
+     "it": "Santuario del Velo: sconfiggi il Divoratore di Aurore nelle profondità dell'ala ovest.",
+     "es": "Santuario del Velo: derrota al Devorador de Auroras en las profundidades del ala oeste.",
+     "ja": "ヴェールの聖域：西棟の深部でオーロラを喰らう者を倒す。"
+    },
+    "marker": {
+     "map": "santuario_veu",
+     "x": 10,
+     "y": 13,
+     "w": 9,
+     "h": 6
     }
    },
    {
@@ -1656,11 +2167,18 @@
     "target": "bartolomeu",
     "count": 1,
     "text": {
-     "pt": "Volte para Bartolomeu com a notícia.",
-     "en": "Return to Bartolomeu with the news.",
-     "it": "Torna da Bartolomeu con la notizia.",
-     "es": "Vuelve con Bartolomeu con la noticia.",
-     "ja": "知らせを持ってバルトロメウのもとへ戻る。"
+     "pt": "Porto Lumen: volte para Bartolomeu na Taverna da Âncora Dourada com a notícia.",
+     "en": "Port Lumen: return to Bartholomew at the Golden Anchor Tavern with the news.",
+     "it": "Porto Lumen: torna da Bartolomeo alla Taverna dell'Ancora d'Oro con la notizia.",
+     "es": "Puerto Lumen: vuelve con Bartolomé a la Taberna del Ancla Dorada con la noticia.",
+     "ja": "ルーメン港：知らせを持って金の錨亭のバルトロメウのもとへ戻る。"
+    },
+    "marker": {
+     "map": "taverna",
+     "x": 18,
+     "y": 2,
+     "w": 7,
+     "h": 5
     }
    }
   ],

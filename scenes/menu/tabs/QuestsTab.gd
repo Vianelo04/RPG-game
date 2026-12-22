@@ -48,7 +48,7 @@ func build() -> void:
 		var y := 28 + r * K.ROW
 		add(K.row_bg(Rect2(2, y, LEFT_W - 4, K.ROW), i == index, focused))
 		var done: bool = e["status"] == "done"
-		add(K.lbl("✓" if done else "▸", UiKit.GOOD if done else UiKit.GOLD, Vector2(6, y + 1)))
+		add(K.lbl("✓" if done else ("▶" if str(e["id"]) == Quests.tracked() else "▸"), UiKit.GOOD if done else UiKit.GOLD, Vector2(6, y + 1)))
 		var col := UiKit.TEXT_DISABLED if done else (UiKit.GOLD if i == index and focused else UiKit.TEXT)
 		add(K.lbl(str(e["title"]), col, Vector2(20, y + 1), LEFT_W - 26))
 	K.scroll_marks(self, LEFT_W - 14, 24, H - 14, start, VISIBLE, list.size())
@@ -138,6 +138,8 @@ func handle(ev: InputEvent) -> bool:
 	elif K.pressed(ev, "move_down", true):
 		index = posmod(index + 1, maxi(1, list.size()))
 		Sfx.play("cursor")
+	elif K.pressed(ev, "confirm") and not list.is_empty() and Quests.track(str(list[index]["id"])):
+		Sfx.play("confirm")
 	else:
 		return false
 	refresh()
@@ -145,4 +147,4 @@ func handle(ev: InputEvent) -> bool:
 
 
 func hints() -> Array:
-	return [["←→", I18n.t("hint_category")], ["↑↓", I18n.t("hint_select")], ["X", I18n.t("ui_back")]]
+	return [["←→", I18n.t("hint_category")], ["↑↓", I18n.t("hint_select")], ["Z", I18n.t("quest_track")], ["X", I18n.t("ui_back")]]

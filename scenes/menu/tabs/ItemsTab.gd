@@ -1,51 +1,96 @@
 extends "res://scenes/menu/tabs/TabBase.gd"
 
+const CATS := [
+	{"id": "cura", "key": "icat_cura", "icon": "potion"},
+	{"id": "batalha", "key": "icat_batalha", "icon": "bomb"},
+	{"id": "exploracao", "key": "icat_exploracao", "icon": "feather"},
+	{"id": "bonus", "key": "icat_bonus", "icon": "star"},
+	{"id": "equipamento", "key": "icat_equipamento", "icon": "sword"},
+	{"id": "chave", "key": "icat_chave", "icon": "key"},
+]
+const SUBS := [
+	{"id": "", "key": "menu_filter_all", "icon": "equip"},
+	{"id": "weapon", "key": "slot_weapon", "icon": "sword"},
+	{"id": "armor", "key": "slot_armor", "icon": "armor"},
+	{"id": "clothes", "key": "slot_clothes", "icon": "robe"},
+	{"id": "griffin", "key": "slot_griffin", "icon": "griffin"},
+	{"id": "accessory", "key": "slot_accessory", "icon": "ring"},
+]
 const EQUIP_KINDS := ["weapon", "armor", "clothes", "griffin", "accessory"]
-const VISIBLE := 9
 const LIST_W := 216.0
+const ROW_SORT := -1
+const ROW_SUB := -2
 
 var cat := 0
+var sub := 0
 var index := 0
 var mode := "list"
 var target := 0
 
 
-func cats() -> Array:
-	return [
-		{"label": I18n.t("menu_filter_all"), "fn": func(_it, _id): return true},
-		{"label": I18n.t("kind_consumable"), "fn": func(it, _id): return it.get("kind") == "consumable"},
-		{"label": I18n.t("menu_equip"), "fn": func(it, _id): return EQUIP_KINDS.has(str(it.get("kind", "")))},
-		{"label": I18n.t("kind_key"), "fn": func(it, _id): return it.get("kind") == "key"},
-	]
+func cat_id() -> String:
+	return str(CATS[cat]["id"])
+
+
+func is_equip() -> bool:
+	return cat_id() == "equipamento"
+
+
+func set_category(id: String) -> void:
+	for i in CATS.size():
+		if str(CATS[i]["id"]) == id:
+			cat = i
+	index = 0
+	sub = 0
+
+
+func visible_rows() -> int:
+	return 8 if is_equip() else 9
 
 
 func entries() -> Array:
-	return Inventory.list(cats()[cat]["fn"])
+	var sid := str(SUBS[sub]["id"]) if is_equip() else ""
+	return Inventory.sorted(Inventory.by_category(cat_id(), sid))
 
 
 func targets() -> Array:
 	return Party.active()
 
 
+func sort_label() -> String:
+	return "⇅ %s" % I18n.t("sort_" + Inventory.sort_mode())
+
+
 func build() -> void:
-	var cs := cats()
-	var x := 0.0
-	for i in cs.size():
-		var w := K.text_width(str(cs[i]["label"])) + 16
-		var sel := i == cat
-		add(K.box(Rect2(x, 0, w, 20), UiKit.SELECT if sel else K.SUB_BG, UiKit.GOLD if sel else K.SUB_BORDER, 0))
-		add(K.lbl(str(cs[i]["label"]), UiKit.GOLD if sel else UiKit.TEXT_DIM, Vector2(x, 2), w, HORIZONTAL_ALIGNMENT_CENTER))
-		x += w + 4
+	var dots := []
+	for c in CATS:
+		dots.append(not Game.state.is_empty() and Inventory.new_count(str(c["id"])) > 0)
+	K.pills(self, Vector2(0, 0), CATS, cat, focused and mode == "list" and index >= 0, dots)
+	var sl := sort_label()
+	var sw := K.text_width(sl) + 16
+	var ssel := focused and mode == "list" and index == ROW_SORT
+	add(K.box(Rect2(W - sw, 0, sw, 18), UiKit.SELECT if ssel else K.SUB_BG, UiKit.GOLD if ssel else K.SUB_BORDER, 0))
+	add(K.lbl(sl, UiKit.GOLD if ssel else UiKit.TEXT_DIM, Vector2(W - sw, 1), sw, HORIZONTAL_ALIGNMENT_CENTER))
 	var list := entries()
-	index = clampi(index, 0, maxi(0, list.size() - 1))
+	if index >= 0:
+		index = clampi(index, 0, maxi(0, list.size() - 1))
 	add(K.box(Rect2(0, 24, LIST_W, H - 24)))
+	var top := 28.0
+	if is_equip():
+		var rsel := focused and mode == "list" and index == ROW_SUB
+		add(K.row_bg(Rect2(2, 27, LIST_W - 4, 20), rsel, true))
+		K.pills(self, Vector2(6, 28), SUBS, sub, rsel or (focused and mode == "list"), [], false)
+		add(K.rect(Rect2(6, 48, LIST_W - 12, 1), K.SUB_BORDER))
+		top = 50.0
+	var vis := visible_rows()
 	if list.is_empty():
-		add(K.lbl(I18n.t("menu_no_items"), UiKit.TEXT_DISABLED, Vector2(0, 90), LIST_W, HORIZONTAL_ALIGNMENT_CENTER))
-	var start := K.window_start(index, list.size(), VISIBLE)
-	for r in mini(VISIBLE, list.size() - start):
+		add(K.lbl(I18n.t("menu_no_items"), UiKit.TEXT_DISABLED, Vector2(0, 100), LIST_W, HORIZONTAL_ALIGNMENT_CENTER))
+	var start := K.window_start(maxi(0, index), list.size(), vis)
+	for r in mini(vis, list.size() - start):
 		var i := start + r
 		var e: Dictionary = list[i]
-		var y := 28 + r * K.ROW
+		var id := str(e["id"])
+		var y := top + r * K.ROW
 		var sel := i == index
 		add(K.row_bg(Rect2(2, y, LIST_W - 4, K.ROW), sel, focused and mode == "list"))
 		var ic := K.icon(str(e["item"].get("icon", "potion")))
@@ -53,16 +98,28 @@ func build() -> void:
 		ic.size = Vector2(16, 16)
 		add(ic)
 		var col := UiKit.tier_color(str(e["item"].get("tier", "common")))
-		add(K.lbl(Db.item_name(str(e["id"])), col, Vector2(28, y + 1), LIST_W - 70))
+		var nw := LIST_W - 70
+		if Inventory.is_new(id):
+			var tag := I18n.t("item_new")
+			var tw := K.text_width(tag) + 6
+			nw -= tw + 8
+			add(K.box(Rect2(LIST_W - 46 - tw, y + 2, tw, 14), Color("#1f4a2a"), UiKit.GOOD, 0))
+			add(K.lbl(tag, UiKit.GOOD, Vector2(LIST_W - 46 - tw, y), tw, HORIZONTAL_ALIGNMENT_CENTER))
+		add(K.lbl(Db.item_name(id), col, Vector2(28, y + 1), nw))
 		add(K.lbl("x%d" % int(e["count"]), UiKit.TEXT_DIM, Vector2(LIST_W - 44, y + 1), 36, HORIZONTAL_ALIGNMENT_RIGHT))
-	K.scroll_marks(self, LIST_W - 14, 24, H - 16, start, VISIBLE, list.size())
+	K.scroll_marks(self, LIST_W - 14, top - 4, H - 16, start, vis, list.size())
 	var dx := LIST_W + 8
 	var dw := W - dx
 	add(K.box(Rect2(dx, 24, dw, H - 24)))
+	if index < 0:
+		_build_toolbar_help(dx, dw)
+		return
 	if list.is_empty():
 		return
 	var cur: Dictionary = list[index]
 	var it: Dictionary = cur["item"]
+	if focused and mode == "list":
+		Inventory.mark_seen(str(cur["id"]))
 	if mode == "target":
 		_build_target(dx, dw, cur)
 		return
@@ -72,8 +129,9 @@ func build() -> void:
 	add(big)
 	add(K.lbl(Db.item_name(str(cur["id"])), UiKit.tier_color(str(it.get("tier", "common"))), Vector2(dx + 48, 32), dw - 56))
 	var kind := str(it.get("kind", ""))
-	var sub := "%s · %s" % [Db.tier_name(str(it.get("tier", "common"))), I18n.t("kind_" + kind) if I18n.has("kind_" + kind) else kind]
-	add(K.lbl(sub, UiKit.TEXT_DIM, Vector2(dx + 48, 48), dw - 56))
+	var kind_txt := I18n.t("slot_" + kind) if EQUIP_KINDS.has(kind) else I18n.t("icat_" + Inventory.category_of(it))
+	var subtxt := "%s · %s" % [Db.tier_name(str(it.get("tier", "common"))), kind_txt]
+	add(K.lbl(subtxt, UiKit.TEXT_DIM, Vector2(dx + 48, 48), dw - 56))
 	var y := 70.0
 	var desc := K.para(I18n.tr_obj(it.get("desc", "")), Vector2(dx + 8, y), dw - 16, UiKit.TEXT, 3)
 	add(desc)
@@ -87,7 +145,30 @@ func build() -> void:
 		var ok := use == "field" or use == "both"
 		add(K.lbl(I18n.t("use_" + use) if I18n.has("use_" + use) else use, UiKit.TEXT_DIM if ok else UiKit.TEXT_DISABLED, Vector2(dx + 8, foot), dw - 16))
 	elif EQUIP_KINDS.has(kind):
-		add(K.lbl(I18n.t("slot_" + kind), UiKit.TEXT_DIM, Vector2(dx + 8, foot), dw - 16))
+		add(K.lbl(I18n.t("item_equip_where"), UiKit.TEXT_DIM, Vector2(dx + 8, foot), dw - 16))
+
+
+func _build_toolbar_help(dx: float, dw: float) -> void:
+	if index == ROW_SORT:
+		add(K.lbl(I18n.t("sort_label"), UiKit.GOLD, Vector2(dx + 8, 30), dw - 16))
+		for i in Inventory.SORTS.size():
+			var m := str(Inventory.SORTS[i])
+			var on := m == Inventory.sort_mode()
+			add(K.row_bg(Rect2(dx + 4, 50 + i * K.ROW, dw - 8, K.ROW), on, true))
+			add(K.lbl(I18n.t("sort_" + m), UiKit.GOLD if on else UiKit.TEXT, Vector2(dx + 12, 51 + i * K.ROW), dw - 24))
+		add(K.para(I18n.t("sort_help"), Vector2(dx + 8, 130), dw - 16, UiKit.TEXT_DIM, 4))
+	else:
+		add(K.lbl(I18n.t("icat_equipamento"), UiKit.GOLD, Vector2(dx + 8, 30), dw - 16))
+		for i in SUBS.size():
+			var on := i == sub
+			var n := Inventory.by_category("equipamento", str(SUBS[i]["id"])).size()
+			add(K.row_bg(Rect2(dx + 4, 50 + i * K.ROW, dw - 8, K.ROW), on, true))
+			var ic := K.icon(str(SUBS[i]["icon"]))
+			ic.position = Vector2(dx + 10, 51 + i * K.ROW)
+			ic.size = Vector2(16, 16)
+			add(ic)
+			add(K.lbl(I18n.t(str(SUBS[i]["key"])), UiKit.GOLD if on else UiKit.TEXT, Vector2(dx + 30, 51 + i * K.ROW), dw - 80))
+			add(K.lbl(str(n), UiKit.TEXT_DIM, Vector2(dx + dw - 48, 51 + i * K.ROW), 40, HORIZONTAL_ALIGNMENT_RIGHT))
 
 
 func _build_target(dx: float, dw: float, cur: Dictionary) -> void:
@@ -133,24 +214,40 @@ func handle(ev: InputEvent) -> bool:
 			return false
 		refresh()
 		return true
-	if K.pressed(ev, "move_left", true):
-		cat = posmod(cat - 1, cats().size())
+	var rows := []
+	rows.append(ROW_SORT)
+	if is_equip():
+		rows.append(ROW_SUB)
+	for i in list.size():
+		rows.append(i)
+	var pos := maxi(0, rows.find(index))
+	if K.pressed(ev, "move_up", true):
+		index = rows[posmod(pos - 1, rows.size())]
+		Sfx.play("cursor")
+	elif K.pressed(ev, "move_down", true):
+		index = rows[posmod(pos + 1, rows.size())]
+		Sfx.play("cursor")
+	elif index == ROW_SORT and (K.pressed(ev, "move_left", true) or K.pressed(ev, "move_right", true) or K.pressed(ev, "confirm")):
+		var d := -1 if K.pressed(ev, "move_left", true) else 1
+		var si := Inventory.SORTS.find(Inventory.sort_mode())
+		Inventory.set_sort_mode(str(Inventory.SORTS[posmod(si + d, Inventory.SORTS.size())]))
+		Sfx.play("cursor")
+	elif index == ROW_SUB and (K.pressed(ev, "move_left", true) or K.pressed(ev, "move_right", true) or K.pressed(ev, "confirm")):
+		var d2 := -1 if K.pressed(ev, "move_left", true) else 1
+		sub = posmod(sub + d2, SUBS.size())
+		Sfx.play("cursor")
+	elif K.pressed(ev, "move_left", true):
+		cat = posmod(cat - 1, CATS.size())
 		index = 0
+		sub = 0
 		Sfx.play("cursor")
 	elif K.pressed(ev, "move_right", true):
-		cat = posmod(cat + 1, cats().size())
+		cat = posmod(cat + 1, CATS.size())
 		index = 0
+		sub = 0
 		Sfx.play("cursor")
-	elif K.pressed(ev, "move_up", true):
-		if list.size() > 0:
-			index = posmod(index - 1, list.size())
-			Sfx.play("cursor")
-	elif K.pressed(ev, "move_down", true):
-		if list.size() > 0:
-			index = posmod(index + 1, list.size())
-			Sfx.play("cursor")
 	elif K.pressed(ev, "confirm"):
-		if list.is_empty():
+		if list.is_empty() or index < 0:
 			Sfx.play("error")
 			return true
 		var it: Dictionary = list[index]["item"]
@@ -177,6 +274,9 @@ func _use(list: Array) -> void:
 		mode = "list"
 		return
 	var e: Dictionary = list[clampi(index, 0, list.size() - 1)]
+	if index < 0:
+		mode = "list"
+		return
 	var ts := targets()
 	var ids := []
 	if not ts.is_empty():
@@ -212,4 +312,8 @@ func leave() -> void:
 func hints() -> Array:
 	if mode == "target":
 		return [["↑↓", I18n.t("hint_select")], ["Z", I18n.t("menu_use")], ["X", I18n.t("ui_back")]]
+	if index == ROW_SORT:
+		return [["←→", I18n.t("sort_label")], ["↑↓", I18n.t("hint_select")], ["X", I18n.t("ui_back")]]
+	if index == ROW_SUB:
+		return [["←→", I18n.t("hint_category")], ["↑↓", I18n.t("hint_select")], ["X", I18n.t("ui_back")]]
 	return [["←→", I18n.t("hint_category")], ["↑↓", I18n.t("hint_select")], ["Z", I18n.t("menu_use")], ["X", I18n.t("ui_back")]]

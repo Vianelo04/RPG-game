@@ -2399,7 +2399,8 @@
      }
     ]
    }
-  ]
+  ],
+  "actions_per_round": 2
  },
  "golem_cristal": {
   "id": "golem_cristal",
@@ -2487,7 +2488,8 @@
      }
     ]
    }
-  ]
+  ],
+  "actions_per_round": 2
  },
  "capitao_varrick": {
   "id": "capitao_varrick",
@@ -2607,7 +2609,8 @@
      }
     ]
    }
-  ]
+  ],
+  "actions_per_round": 2
  },
  "lyra_corrompida": {
   "id": "lyra_corrompida",
@@ -2721,7 +2724,8 @@
      }
     ]
    }
-  ]
+  ],
+  "actions_per_round": 2
  },
  "caelum": {
   "id": "caelum",
@@ -2819,7 +2823,8 @@
      }
     ]
    }
-  ]
+  ],
+  "actions_per_round": 2
  },
  "caelum_arauto": {
   "id": "caelum_arauto",
@@ -2948,7 +2953,8 @@
       "pct": 15,
       "turns": 99
      }
-    ]
+    ],
+    "actions": 3
    },
    {
     "hpBelow": 0.1,
@@ -2967,7 +2973,8 @@
      }
     ]
    }
-  ]
+  ],
+  "actions_per_round": 2
  },
  "rainha_cogumelo": {
   "id": "rainha_cogumelo",
@@ -3049,7 +3056,8 @@
     ],
     "heal": 15
    }
-  ]
+  ],
+  "actions_per_round": 2
  },
  "chefe_contrabando": {
   "id": "chefe_contrabando",
@@ -3139,7 +3147,8 @@
      }
     ]
    }
-  ]
+  ],
+  "actions_per_round": 2
  },
  "fera_branca": {
   "id": "fera_branca",
@@ -3227,7 +3236,8 @@
      }
     ]
    }
-  ]
+  ],
+  "actions_per_round": 2
  },
  "grifo_negro": {
   "id": "grifo_negro",
@@ -3315,7 +3325,8 @@
      }
     ]
    }
-  ]
+  ],
+  "actions_per_round": 2
  },
  "devorador_auroras": {
   "id": "devorador_auroras",
@@ -3426,6 +3437,7 @@
      }
     ]
    }
-  ]
+  ],
+  "actions_per_round": 2
  }
 }

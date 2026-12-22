@@ -4,6 +4,10 @@ extends RefCounted
 const TIER_RANK := {"common": 1, "rare": 2, "superrare": 3, "legendary": 4, "divine": 5}
 const KIND_ORDER := {"consumable": 1, "weapon": 2, "armor": 3, "clothes": 4, "griffin": 5, "accessory": 6, "key": 7}
 const FAST_TRAVEL_SCENE := "res://scenes/world/FastTravel.tscn"
+const CATEGORIES := ["cura", "batalha", "exploracao", "bonus", "equipamento", "chave"]
+const EQUIP_KINDS := ["weapon", "armor", "clothes", "griffin", "accessory"]
+const BATTLE_CATEGORIES := ["cura", "batalha"]
+const SORTS := ["recent", "type", "rarity", "name"]
 
 const MSG := {
 	"used": {"pt": "{item} usado.", "en": "Used {item}.", "it": "{item} usato.", "es": "Usaste {item}.", "ja": "{item}を使った。"},
@@ -37,6 +41,9 @@ static func add(id: String, n: int = 1) -> int:
 		return 0
 	var b := bag()
 	b[id] = int(b.get(id, 0)) + n
+	var md := meta()
+	md["tick"] = int(md.get("tick", 0)) + 1
+	md["order"][id] = md["tick"]
 	Quests.recheck()
 	return b[id]
 
@@ -83,6 +90,153 @@ static func _sort_entries(a: Dictionary, b: Dictionary) -> bool:
 	if pa != pb:
 		return pa < pb
 	return str(a["id"]) < str(b["id"])
+
+
+static func meta() -> Dictionary:
+	var st: Dictionary = Game.state
+	if st.is_empty():
+		return {"seen": {}, "order": {}, "used": {}, "tick": 0, "sort": "recent"}
+	if not st.get("itemMeta") is Dictionary:
+		var seen := {}
+		var inv = st.get("inventory")
+		if inv is Dictionary:
+			for id in inv:
+				seen[str(id)] = true
+		st["itemMeta"] = {"seen": seen, "order": {}, "used": {}, "tick": 0, "sort": "recent"}
+	var md: Dictionary = st["itemMeta"]
+	for k in ["seen", "order", "used"]:
+		if not md.get(k) is Dictionary:
+			md[k] = {}
+	if not md.has("tick"):
+		md["tick"] = 0
+	if not SORTS.has(str(md.get("sort", ""))):
+		md["sort"] = "recent"
+	return md
+
+
+static func category_of(it: Dictionary) -> String:
+	var c := str(it.get("category", ""))
+	if CATEGORIES.has(c):
+		return c
+	var kind := str(it.get("kind", ""))
+	if EQUIP_KINDS.has(kind):
+		return "equipamento"
+	if kind == "key":
+		return "chave"
+	var eff: Dictionary = it.get("effect", {}) if it.get("effect") is Dictionary else {}
+	if eff.has("bonus"):
+		return "bonus"
+	if str(it.get("use", "")) == "field":
+		return "exploracao"
+	if eff.has("damage") or eff.has("buff") or eff.has("debuff"):
+		return "batalha"
+	return "cura"
+
+
+static func by_category(cat: String, sub: String = "") -> Array:
+	return list(func(it, _id):
+		if category_of(it) != cat:
+			return false
+		return sub == "" or str(it.get("kind", "")) == sub)
+
+
+static func is_new(id: String) -> bool:
+	return count(id) > 0 and not meta()["seen"].has(id)
+
+
+static func mark_seen(id: String) -> void:
+	if id == "" or Game.state.is_empty():
+		return
+	meta()["seen"][id] = true
+
+
+static func new_count(cat: String = "") -> int:
+	var n := 0
+	for id in bag():
+		if not is_new(str(id)):
+			continue
+		if cat == "" or category_of(Db.items.get(id, {})) == cat:
+			n += 1
+	return n
+
+
+static func sort_mode() -> String:
+	return str(meta()["sort"])
+
+
+static func set_sort_mode(mode: String) -> void:
+	if SORTS.has(mode):
+		meta()["sort"] = mode
+
+
+static func sorted(entries: Array, mode: String = "") -> Array:
+	var m := mode if mode != "" else sort_mode()
+	var out := entries.duplicate()
+	var md := meta()
+	var names := {}
+	for e in out:
+		names[str(e["id"])] = Db.item_name(str(e["id"])).to_lower()
+	match m:
+		"recent":
+			out.sort_custom(func(a, b):
+				var oa := int(md["order"].get(str(a["id"]), 0))
+				var ob := int(md["order"].get(str(b["id"]), 0))
+				if oa != ob:
+					return oa > ob
+				return _sort_entries(a, b))
+		"rarity":
+			out.sort_custom(func(a, b):
+				var ta: int = TIER_RANK.get(a["item"].get("tier", ""), 0)
+				var tb: int = TIER_RANK.get(b["item"].get("tier", ""), 0)
+				if ta != tb:
+					return ta > tb
+				return str(names[str(a["id"])]) < str(names[str(b["id"])]))
+		"name":
+			out.sort_custom(func(a, b):
+				var na := str(names[str(a["id"])])
+				var nb := str(names[str(b["id"])])
+				if na != nb:
+					return na < nb
+				return str(a["id"]) < str(b["id"]))
+		_:
+			out.sort_custom(func(a, b):
+				var ca := CATEGORIES.find(category_of(a["item"]))
+				var cb := CATEGORIES.find(category_of(b["item"]))
+				if ca != cb:
+					return ca < cb
+				return _sort_entries(a, b))
+	return out
+
+
+static func battle_items() -> Array:
+	var out := list(func(it, _id):
+		if str(it.get("kind", "")) != "consumable":
+			return false
+		if not BATTLE_CATEGORIES.has(category_of(it)):
+			return false
+		var use := str(it.get("use", "battle"))
+		return use == "battle" or use == "both")
+	var used: Dictionary = meta()["used"]
+	out.sort_custom(func(a, b):
+		var ua := int(used.get(str(a["id"]), 0))
+		var ub := int(used.get(str(b["id"]), 0))
+		if ua != ub:
+			return ua > ub
+		var ca := BATTLE_CATEGORIES.find(category_of(a["item"]))
+		var cb := BATTLE_CATEGORIES.find(category_of(b["item"]))
+		if ca != cb:
+			return ca < cb
+		return _sort_entries(a, b))
+	return out
+
+
+static func mark_used(id: String) -> void:
+	if id == "" or Game.state.is_empty():
+		return
+	var md := meta()
+	md["tick"] = int(md.get("tick", 0)) + 1
+	md["used"][id] = md["tick"]
+	md["seen"][id] = true
 
 
 static func equip(member_id: String, item_id: String) -> Dictionary:
@@ -201,6 +355,7 @@ static func use_field(item_id: String, target_member_ids: Variant = []) -> Dicti
 	if not changed:
 		return {"ok": false, "msg": say("no_effect")}
 	remove(item_id, 1)
+	mark_used(item_id)
 	Game.party_changed.emit()
 	if eff.get("camp"):
 		return {"ok": true, "msg": say("camp"), "action": "camp"}

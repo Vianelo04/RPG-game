@@ -30,6 +30,9 @@ var hover_t := 0.0
 var _flash_tw: Tween
 var _pose_lock := 0.0
 var dissolve_v := 0.0
+var telegraph_text := ""
+var prompt_on := false
+var prompt_t := 0.0
 
 
 func setup(unit: Dictionary, scale_px: float = 2.0) -> void:
@@ -135,6 +138,10 @@ func front_point() -> Vector2:
 
 func _process(delta: float) -> void:
 	hover_t += delta
+	if telegraph_text != "" and not dead_done:
+		mat.set_shader_parameter("glow", 0.55 + 0.45 * sin(hover_t * 9.0))
+	if prompt_on:
+		prompt_t += delta
 	var r := hp_ratio()
 	bar_shown = move_toward(bar_shown, r, delta * 1.6)
 	bar_ghost = move_toward(bar_ghost, r, delta * (0.45 if bar_ghost > r else 1.6))
@@ -192,6 +199,20 @@ func rest_pose() -> void:
 		pose("guard")
 	else:
 		pose("idle")
+
+
+func telegraph(text: String) -> void:
+	telegraph_text = text
+	if mat:
+		mat.set_shader_parameter("glow_color", Color("#ff3a4a"))
+		mat.set_shader_parameter("glow", 0.0 if text == "" else 0.8)
+
+
+func defense_prompt(on: bool) -> void:
+	prompt_on = on
+	prompt_t = 0.0
+	if on:
+		flash(Color("#8ae8ff"), 0.25, 0.6)
 
 
 func flash(col: Color = Color.WHITE, time: float = 0.18, strength: float = 1.0) -> void:
@@ -284,6 +305,12 @@ class Overhead extends Node2D:
 		if unit == null or unit.gone or not unit.show_overhead:
 			return
 		var uu := unit.u
+		if uu.get("alive", false):
+			_draw_stages(uu)
+			if unit.prompt_on:
+				_draw_prompt()
+			if unit.telegraph_text != "":
+				_draw_telegraph()
 		if uu.get("side") != "enemy" or not uu.get("alive", false):
 			return
 		var t := unit.top() - unit.position
@@ -310,3 +337,56 @@ class Overhead extends Node2D:
 		if n > 0:
 			var sw := mini(n, 4) * 18 - 2
 			BattleFx.draw_status(self, Vector2(floorf(t.x - sw * 0.5), y - 19), uu, 4, 18)
+
+	func _draw_stages(uu: Dictionary) -> void:
+		var list := []
+		for b in uu.get("buffs", []):
+			var st := int(b.get("stage", 0))
+			if st != 0:
+				list.append([str(b["stat"]), st])
+		if list.is_empty():
+			return
+		var side := -1.0 if uu.get("side") == "enemy" else 1.0
+		var c := unit.center() - unit.position
+		var x := floorf(c.x + side * (unit.width() * 0.5 + 4.0))
+		if side < 0.0:
+			x -= 30.0
+		var y := floorf(c.y - list.size() * 8.0)
+		for e in list:
+			var up: bool = int(e[1]) > 0
+			var col := Color("#5cf07a") if up else Color("#ff5a5a")
+			var tex := Art.icon(str(BattleFx.STAT_ICONS.get(str(e[0]), "star")))
+			if tex:
+				draw_texture_rect(tex, Rect2(x, y, 16, 16), false)
+			for k in absi(int(e[1])):
+				BattleFx.draw_arrow(self, Vector2(x + 17 + k * 6, y + 5), up, col)
+			y += 16.0
+
+	func _draw_prompt() -> void:
+		var t := unit.top() - unit.position
+		var k := clampf(unit.prompt_t / 0.5, 0.0, 1.0)
+		var r := lerpf(30.0, 10.0, k)
+		var p := Vector2(floorf(t.x), floorf(t.y - 20.0))
+		var pulse := 0.6 + 0.4 * sin(unit.prompt_t * 30.0)
+		draw_arc(p, r, 0.0, TAU, 24, Color(0.55, 0.92, 1.0, 0.9), 2.0, false)
+		draw_circle(p, 9.0, Color(0.02, 0.05, 0.12, 0.9))
+		draw_arc(p, 9.0, 0.0, TAU, 20, Color(1.0, 1.0, 1.0, pulse), 2.0, false)
+		var f := UiKit.font()
+		draw_string_outline(f, p + Vector2(-4, 5), "Z", HORIZONTAL_ALIGNMENT_LEFT, 16, 16, 3, Color(0.02, 0.03, 0.06))
+		draw_string(f, p + Vector2(-4, 5), "Z", HORIZONTAL_ALIGNMENT_LEFT, 16, 16, Color("#8ae8ff"))
+		var txt := I18n.t("b2_defend_prompt")
+		draw_string_outline(f, p + Vector2(-60, -14), txt, HORIZONTAL_ALIGNMENT_CENTER, 120, 16, 3, Color(0.02, 0.03, 0.06))
+		draw_string(f, p + Vector2(-60, -14), txt, HORIZONTAL_ALIGNMENT_CENTER, 120, 16, Color(0.6, 0.95, 1.0, pulse))
+
+	func _draw_telegraph() -> void:
+		var t := unit.top() - unit.position
+		var f := UiKit.font()
+		var y := floorf(maxf(t.y - 30.0, 96.0 - unit.position.y))
+		var txt := "! %s !" % unit.telegraph_text
+		var w := f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 12.0
+		var x := floorf(t.x - w * 0.5)
+		var pulse := 0.65 + 0.35 * sin(unit.hover_t * 9.0)
+		draw_rect(Rect2(x, y - 14, w, 18), Color(0.25, 0.02, 0.05, 0.85))
+		draw_rect(Rect2(x, y - 14, w, 18), Color(1.0, 0.3, 0.35, pulse), false, 1.0)
+		draw_string_outline(f, Vector2(x + 6, y), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, 3, Color(0.02, 0.03, 0.06))
+		draw_string(f, Vector2(x + 6, y), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(1.0, 0.75, 0.6))

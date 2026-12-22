@@ -12,6 +12,7 @@ var map_size := Vector2i.ZERO
 var t := 0.0
 var exit_cell := Vector2i(-1, -1)
 var target_cell := Vector2i(-1, -1)
+var region := Rect2i()
 var redraw_t := 0.0
 
 
@@ -87,11 +88,15 @@ func build() -> void:
 func _update_targets() -> void:
 	exit_cell = Vector2i(-1, -1)
 	target_cell = Vector2i(-1, -1)
+	region = Rect2i()
 	if world == null:
 		return
 	var om := WorldInfo.objective_map()
 	var npc := WorldInfo.objective_npc()
-	if npc != "" and om == world.map_id:
+	var mk := WorldInfo.objective_marker()
+	if not mk.is_empty() and str(mk["map"]) == world.map_id:
+		region = WorldInfo.marker_rect(mk)
+	if npc != "" and om == world.map_id and region.size == Vector2i.ZERO:
 		for n in world.npcs:
 			if (n.id == npc or n.char_id == npc) and not n.cloaked:
 				target_cell = n.cell
@@ -113,7 +118,9 @@ func _process(delta: float) -> void:
 		redraw_t = 0.08
 		if world and world.hero and str(world.tileset) != "interior" and Tutorial.seen("move") and not Tutorial.seen("minimap") and not Game.input_blocked():
 			Tutorial.trigger("minimap")
-		if world and world.hero:
+		elif world and world.hero and Tutorial.seen("minimap") and not Tutorial.seen("quest_track") and not Game.input_blocked() and not ScriptRunner.is_busy() and Quests.trackable().size() >= 2:
+			Tutorial.trigger("quest_track")
+		if world and world.hero and region.size == Vector2i.ZERO and target_cell.x >= 0:
 			for n in world.npcs:
 				if (WorldInfo.objective_npc() != "") and (n.id == WorldInfo.objective_npc() or n.char_id == WorldInfo.objective_npc()) and not n.cloaked:
 					target_cell = n.cell
@@ -154,6 +161,8 @@ func _draw() -> void:
 		if n.cloaked:
 			continue
 		_dot(inner, origin + Vector2(n.cell) * PX, Vector2(PX, PX), Color("#e8eef8"))
+	if region.size != Vector2i.ZERO:
+		_draw_region(inner, origin)
 	if target_cell.x >= 0:
 		var tc := origin + Vector2(target_cell) * PX
 		if blink:
@@ -162,7 +171,9 @@ func _draw() -> void:
 	if exit_cell.x >= 0:
 		var ec := origin + Vector2(exit_cell) * PX + Vector2(1, 1)
 		var cl := Vector2(clampf(ec.x, inner.position.x + 3, inner.end.x - 3), clampf(ec.y, inner.position.y + 3, inner.end.y - 3))
-		if blink:
+		if not inner.grow(-2).has_point(ec):
+			_edge_arrow(inner, ec, UiKit.GOLD)
+		elif blink:
 			draw_rect(Rect2(cl - Vector2(3, 3), Vector2(6, 6)), UiKit.OUTLINE)
 			draw_rect(Rect2(cl - Vector2(2, 2), Vector2(4, 4)), UiKit.GOLD)
 	var hp := origin + hero_px
@@ -176,3 +187,46 @@ func _dot(inner: Rect2, p: Vector2, s: Vector2, c: Color) -> void:
 	var r := Rect2(p, s)
 	if inner.encloses(r):
 		draw_rect(r, c)
+
+
+func pulse_alpha() -> float:
+	return 0.5 + 0.5 * sin(t * 4.0)
+
+
+func _draw_region(inner: Rect2, origin: Vector2) -> void:
+	var r := Rect2(origin + Vector2(region.position) * PX, Vector2(region.size) * PX)
+	var k := pulse_alpha()
+	var grow := roundf(k * 2.0)
+	var vis := r.grow(grow).intersection(inner)
+	if vis.size.x > 0 and vis.size.y > 0:
+		draw_rect(vis, Color(1.0, 0.82, 0.25, 0.16 + 0.22 * k))
+		var outline := r.grow(grow)
+		for e in [Rect2(outline.position, Vector2(outline.size.x, 1)), Rect2(Vector2(outline.position.x, outline.end.y - 1), Vector2(outline.size.x, 1)), Rect2(outline.position, Vector2(1, outline.size.y)), Rect2(Vector2(outline.end.x - 1, outline.position.y), Vector2(1, outline.size.y))]:
+			var cut: Rect2 = e.intersection(inner)
+			if cut.size.x > 0 and cut.size.y > 0:
+				draw_rect(cut, Color(1.0, 0.9, 0.4, 0.55 + 0.45 * k))
+	var c := r.get_center()
+	if not inner.grow(-2).has_point(c) and not inner.intersects(r):
+		_edge_arrow(inner, c, Color(1.0, 0.85, 0.3))
+
+
+func _edge_arrow(inner: Rect2, target: Vector2, col: Color) -> void:
+	var center := inner.get_center()
+	var d := target - center
+	if d.length() < 0.5:
+		return
+	var box := inner.grow(-5)
+	var s := INF
+	if absf(d.x) > 0.001:
+		s = minf(s, (box.size.x * 0.5) / absf(d.x))
+	if absf(d.y) > 0.001:
+		s = minf(s, (box.size.y * 0.5) / absf(d.y))
+	var p := (center + d * minf(s, 1.0)).round()
+	var n := d.normalized()
+	var side := Vector2(-n.y, n.x)
+	var bob := roundf(pulse_alpha() * 1.5)
+	var tip := p + n * (3.0 + bob)
+	var pts := PackedVector2Array([tip, p - n * 2.0 + side * 3.5, p - n * 2.0 - side * 3.5])
+	var o := PackedVector2Array([tip + n * 1.5, p - n * 3.0 + side * 5.0, p - n * 3.0 - side * 5.0])
+	draw_colored_polygon(o, UiKit.OUTLINE)
+	draw_colored_polygon(pts, col)

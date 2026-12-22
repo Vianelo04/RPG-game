@@ -385,3 +385,26 @@ static func preview_equip(m: Dictionary, slot: String, item_id: Variant) -> Dict
 	eq[slot] = item_id
 	copy["equip"] = eq
 	return Stats.get_stats(copy)
+
+
+static func pills(parent: Control, pos: Vector2, defs: Array, sel: int, active: bool = true, dots: Array = [], labels: bool = true) -> float:
+	var x := pos.x
+	for i in defs.size():
+		var d: Dictionary = defs[i]
+		var on := i == sel and labels
+		var hi := i == sel
+		var label := I18n.t(str(d["key"])) if on else ""
+		var w := 24.0 if not on else 30.0 + text_width(label)
+		parent.add_child(box(Rect2(x, pos.y, w, 18), UiKit.SELECT if hi and active else (UiKit.NAVY_LIGHT if hi else SUB_BG), UiKit.GOLD if hi and active else (UiKit.GOLD_DIM if hi else SUB_BORDER), 0))
+		var ic := icon(str(d["icon"]), 16)
+		ic.position = Vector2(x + 4, pos.y + 1)
+		ic.size = Vector2(16, 16)
+		ic.modulate = Color.WHITE if hi else Color(0.7, 0.72, 0.82)
+		parent.add_child(ic)
+		if on:
+			parent.add_child(lbl(label, UiKit.GOLD if active else UiKit.TEXT, Vector2(x + 24, pos.y + 1)))
+		if i < dots.size() and bool(dots[i]):
+			parent.add_child(rect(Rect2(x + w - 6, pos.y + 1, 5, 5), UiKit.OUTLINE))
+			parent.add_child(rect(Rect2(x + w - 5, pos.y + 2, 3, 3), UiKit.GOOD))
+		x += w + 4
+	return x

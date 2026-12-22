@@ -1,0 +1,38 @@
+{
+ "menu_group": {
+  "id": "menu_group",
+  "portrait": "edda",
+  "order": 200,
+  "story": false
+ },
+ "menu_missions": {
+  "id": "menu_missions",
+  "portrait": "edda",
+  "order": 201,
+  "story": false
+ },
+ "menu_sheet_status": {
+  "id": "menu_sheet_status",
+  "portrait": "edda",
+  "order": 202,
+  "story": false
+ },
+ "menu_sheet_equip": {
+  "id": "menu_sheet_equip",
+  "portrait": "oswin",
+  "order": 203,
+  "story": false
+ },
+ "menu_sheet_skills": {
+  "id": "menu_sheet_skills",
+  "portrait": "edda",
+  "order": 204,
+  "story": false
+ },
+ "menu_sheet_bond": {
+  "id": "menu_sheet_bond",
+  "portrait": "edda",
+  "order": 205,
+  "story": false
+ }
+}

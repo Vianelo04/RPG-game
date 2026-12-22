@@ -1271,7 +1271,7 @@
     "x": 21,
     "y": 4,
     "dir": "down",
-    "script": "npc_bartolomeu"
+    "script": "npc_bartolomeu_guia"
    },
    {
     "id": "caelum_taverna",
@@ -1980,6 +1980,165 @@
     "tx": 26,
     "ty": 29,
     "dir": "up"
+   }
+  ],
+  "creatures": [
+   {
+    "id": "grifo_negro",
+    "battler": "grifo_negro",
+    "x": 36,
+    "y": 2,
+    "w": 2,
+    "h": 1,
+    "scale": 0.5,
+    "facing": "left",
+    "nest": true,
+    "script": "ev_grifo_negro",
+    "cond": [
+     {
+      "quest": "sq_grifo_negro",
+      "status": "active"
+     },
+     {
+      "flag": "grifo_negro_derrotado",
+      "is": false
+     }
+    ]
+   },
+   {
+    "id": "fera_branca",
+    "battler": "fera_branca",
+    "x": 2,
+    "y": 15,
+    "w": 2,
+    "h": 1,
+    "scale": 0.4,
+    "facing": "right",
+    "den": true,
+    "script": "ev_fera",
+    "cond": [
+     {
+      "quest": "sq_fera_branca",
+      "status": "active"
+     },
+     {
+      "flag": "fera_derrotada",
+      "is": false
+     }
+    ]
+   }
+  ],
+  "decals": [
+   {
+    "kind": "feather",
+    "cond": [
+     {
+      "quest": "sq_grifo_negro",
+      "status": "active"
+     },
+     {
+      "flag": "grifo_negro_derrotado",
+      "is": false
+     }
+    ],
+    "cells": [
+     [
+      20,
+      29
+     ],
+     [
+      18,
+      24
+     ],
+     [
+      21,
+      16
+     ],
+     [
+      25,
+      12
+     ],
+     [
+      27,
+      10
+     ],
+     [
+      28,
+      8
+     ],
+     [
+      27,
+      7
+     ],
+     [
+      28,
+      6
+     ],
+     [
+      29,
+      5
+     ],
+     [
+      30,
+      4
+     ],
+     [
+      32,
+      3
+     ],
+     [
+      34,
+      4
+     ],
+     [
+      39,
+      3
+     ]
+    ]
+   },
+   {
+    "kind": "tracks",
+    "dir": "left",
+    "cond": [
+     {
+      "quest": "sq_fera_branca",
+      "status": "active"
+     },
+     {
+      "flag": "fera_derrotada",
+      "is": false
+     }
+    ],
+    "cells": [
+     [
+      17,
+      18
+     ],
+     [
+      15,
+      18
+     ],
+     [
+      13,
+      18
+     ],
+     [
+      11,
+      18
+     ],
+     [
+      9,
+      18
+     ],
+     [
+      7,
+      17
+     ],
+     [
+      6,
+      16
+     ]
+    ]
    }
   ]
  },

@@ -12,6 +12,8 @@ var tut_seen := {}
 var test_name := "battle_smoke"
 var done := false
 var result := ""
+var confirms := 0
+var defenses := 0
 
 
 func shot(tag: String = "") -> void:
@@ -76,6 +78,8 @@ func run(t: SceneTree) -> void:
 		return
 	battle.menu_opened.connect(_on_menu)
 	battle.turn_started.connect(_on_turn)
+	battle.confirm_opened.connect(_on_confirm)
+	battle.defense_prompt.connect(_on_defense)
 	await sleep(0.6)
 	shot("intro")
 	var guard := 0
@@ -90,7 +94,7 @@ func run(t: SceneTree) -> void:
 			battle.hud._close_victory()
 			break
 	await sleep(1.5)
-	print("BATTLE_SMOKE result=", result, " gold=", Game.gold(), " aren_lv=", Party.member("aren")["level"], " bonus_ok=", result == "win")
+	print("BATTLE_SMOKE result=", result, " gold=", Game.gold(), " aren_lv=", Party.member("aren")["level"], " bonus_ok=", result == "win", " rounds=", confirms, " defenses=", defenses, " perfect=", battle.defense_count if is_instance_valid(battle) else -1)
 	tree.quit(0 if result == "win" else 1)
 
 
@@ -104,6 +108,23 @@ func _tutorial_watch() -> void:
 				await sleep(0.25)
 				shot("tut_" + id)
 			Tutorial.close_now()
+
+
+func _on_confirm() -> void:
+	await sleep(0.25)
+	if confirms == 0:
+		shot("confirm")
+	confirms += 1
+	if is_instance_valid(battle):
+		battle.hud.confirm_round(true)
+
+
+func _on_defense(_ally: Dictionary) -> void:
+	defenses += 1
+	if defenses == 1:
+		shot("defense_prompt")
+	if defenses % 2 == 1 and is_instance_valid(battle):
+		battle.press_defense()
 
 
 func _on_turn(actor: Dictionary) -> void:

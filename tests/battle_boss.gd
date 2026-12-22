@@ -10,6 +10,8 @@ var result := ""
 var phase_shot := false
 var tut_seen := {}
 var turns := 0
+var telegraphs := 0
+var max_boss_acts := 0
 
 
 func shot(tag: String = "") -> void:
@@ -49,7 +51,10 @@ func run(t: SceneTree) -> void:
 		printerr("BATTLE scene missing")
 		tree.quit(1)
 		return
+	battle.auto_defense = "perfect"
 	battle.menu_opened.connect(_on_menu)
+	battle.confirm_opened.connect(_auto_confirm)
+	battle.round_started.connect(_on_round)
 	await sleep(0.55)
 	shot("boss_banner")
 	var guard := 0
@@ -69,7 +74,7 @@ func run(t: SceneTree) -> void:
 			break
 	await sleep(1.5)
 	await _flee_run()
-	print("BATTLE_BOSS result=", result, " aren_lv=", Party.member("aren")["level"], " turns=", turns, " phase=", phase_shot, " tuts=", tut_seen.keys())
+	print("BATTLE_BOSS result=", result, " aren_lv=", Party.member("aren")["level"], " turns=", turns, " phase=", phase_shot, " boss_acts=", max_boss_acts, " telegraphs=", telegraphs, " tuts=", tut_seen.keys())
 	await _defeat_run()
 
 
@@ -81,6 +86,7 @@ func _flee_run() -> void:
 	if battle == null or not battle.has_signal("menu_opened"):
 		return
 	battle.menu_opened.connect(func(_a): _flee_only())
+	battle.confirm_opened.connect(_auto_confirm)
 	battle.battle_ended.connect(func(r): res["r"] = r)
 	var g := 0
 	while res["r"] == "" and g < 300:
@@ -110,6 +116,7 @@ func _defeat_run() -> void:
 	battle = tree.current_scene
 	if battle and battle.has_signal("menu_opened"):
 		battle.menu_opened.connect(func(_a): _guard_only())
+		battle.confirm_opened.connect(_auto_confirm)
 	var g := 0
 	while g < 400:
 		await sleep(0.1)
@@ -118,11 +125,37 @@ func _defeat_run() -> void:
 		if cs and cs.scene_file_path.ends_with("GameOver.tscn") and cs.get("ready_input"):
 			await sleep(0.3)
 			shot("screen")
-			print("BATTLE_GAMEOVER ok options=", cs.options.size())
+			print("BATTLE_GAMEOVER ok options=", cs.options.size(), " retry=", cs.options.any(func(o): return o["id"] == "retry"))
 			tree.quit(0 if result == "win" else 1)
 			return
 	printerr("gameover not reached")
 	tree.quit(1)
+
+
+func _auto_confirm() -> void:
+	await sleep(0.2)
+	if is_instance_valid(battle) and battle.hud.state == "confirm":
+		if not tut_seen.has("_confirm_shot"):
+			tut_seen["_confirm_shot"] = true
+			shot("confirm")
+		battle.hud.confirm_round(true)
+
+
+func _on_round(_n: int) -> void:
+	await tree.process_frame
+	if not is_instance_valid(battle):
+		return
+	var tele: Array = battle.charged_plans()
+	if not tele.is_empty():
+		telegraphs += 1
+		if telegraphs == 1:
+			await sleep(0.6)
+			shot("telegraph")
+	var acts := 0
+	for e in battle.enemy_plan:
+		if e["actor"].get("boss", false):
+			acts += 1
+	max_boss_acts = maxi(max_boss_acts, acts)
 
 
 func _guard_only() -> void:

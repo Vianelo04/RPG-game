@@ -15,6 +15,7 @@ var shops: Dictionary = {}
 var fast_travel_points: Array = []
 var tiers: Dictionary = {}
 var tutorials: Dictionary = {}
+var combos: Dictionary = {}
 var loaded := false
 
 
@@ -37,6 +38,7 @@ func load_all() -> void:
 	shops = _dict("shops")
 	tiers = _dict("tiers")
 	tutorials = _dict("tutorials")
+	combos = _dict("combos")
 	var ftp = read_json("res://data/fastTravelPoints.json")
 	fast_travel_points = ftp if ftp is Array else []
 	loaded = true

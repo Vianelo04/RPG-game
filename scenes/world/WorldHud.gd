@@ -13,6 +13,8 @@ var obj_text: Label
 var obj_style: StyleBoxFlat
 var obj_sep: Control
 var obj_icon: Control
+var obj_dest: Label
+var guide_arrow: GuideArrow
 var expand_t := 0.0
 var expanded := false
 var minimap: Minimap
@@ -70,10 +72,16 @@ func _ready() -> void:
 	obj_text.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	row.add_child(obj_text)
 	ov.add_child(row)
+	obj_dest = UiKit.label("", UiKit.FONT_SIZE, UiKit.GOLD)
+	obj_dest.visible = false
+	ov.add_child(obj_dest)
 	obj_panel.add_child(ov)
 	add_child(obj_panel)
 	obj_head.get_parent().visible = false
 	obj_sep.visible = false
+	guide_arrow = GuideArrow.new()
+	guide_arrow.hud = self
+	add_child(guide_arrow)
 	minimap = Minimap.new()
 	minimap.world = world
 	minimap.position = Vector2(640 - 8 - minimap.size.x, 360 - 8 - minimap.size.y)
@@ -130,16 +138,21 @@ func on_map_loaded() -> void:
 func refresh() -> void:
 	if world == null:
 		return
-	obj_head.text = I18n.t("world_objective")
+	var title := WorldInfo.objective_title()
+	obj_head.text = title if title != "" else I18n.t("world_objective")
 	var txt := WorldInfo.objective_text()
 	if txt == "":
 		txt = I18n.t("world_no_objective")
-	if txt != last_obj:
+	var dest := WorldInfo.objective_dest()
+	var dtxt := I18n.t("guide_dest", {"map": dest}) if dest != "" else ""
+	if txt + dtxt != last_obj:
 		if last_obj != "":
 			pulse = 1.6
 			expand_t = 4.5
-		last_obj = txt
+		last_obj = txt + dtxt
 		obj_text.text = txt
+		obj_dest.text = dtxt
+		obj_dest.visible = dtxt != ""
 		_fit_obj()
 		obj_panel.size.x = OBJ_W
 	minimap.refresh()
@@ -221,6 +234,8 @@ func _process(delta: float) -> void:
 	if banner.visible and banner.get_rect().intersects(obj_panel.get_rect()):
 		cover = 1.0
 	obj_panel.modulate.a = alpha * (1.0 - cover)
+	guide_arrow.modulate.a = alpha
+	guide_arrow.visible = alpha > 0.01
 	minimap.visible = minimap_on and alpha > 0.01
 	minimap.modulate.a = alpha
 	map_tag.visible = minimap.visible
@@ -245,3 +260,70 @@ func _process(delta: float) -> void:
 	else:
 		obj_style.border_color = UiKit.GOLD
 		obj_style.bg_color = Color(UiKit.NAVY.r, UiKit.NAVY.g, UiKit.NAVY.b, 0.84)
+
+
+func guide_target() -> Vector2:
+	if world == null or world.hero == null or minimap == null:
+		return Vector2(-1, -1)
+	if minimap.exit_cell.x >= 0:
+		return Vector2(minimap.exit_cell) * 16.0 + Vector2(8, 8)
+	if minimap.region.size != Vector2i.ZERO:
+		var r := Rect2(Vector2(minimap.region.position) * 16.0, Vector2(minimap.region.size) * 16.0)
+		var hp: Vector2 = world.hero.position
+		if r.grow(8).has_point(hp):
+			return Vector2(-1, -1)
+		return r.get_center()
+	return Vector2(-1, -1)
+
+
+func screen_of(world_px: Vector2) -> Vector2:
+	return (world_px - world.cam_screen_origin()) * 2.0
+
+
+class GuideArrow extends Control:
+	var hud: Node
+	var t := 0.0
+
+	func _init() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		size = Vector2(640, 360)
+
+	func _process(delta: float) -> void:
+		t += delta / maxf(Engine.time_scale, 0.001)
+		queue_redraw()
+
+	func arrow_point() -> Vector2:
+		if hud == null or hud.world == null or hud.world.hero == null or hud.script_mode:
+			return Vector2(-1, -1)
+		var tg: Vector2 = hud.guide_target()
+		if tg.x < 0:
+			return Vector2(-1, -1)
+		var sp: Vector2 = hud.screen_of(tg)
+		var view := Rect2(Vector2(24, 24), Vector2(640 - 48, 360 - 48))
+		if view.has_point(sp):
+			return Vector2(-1, -1)
+		return sp
+
+	func _draw() -> void:
+		var sp := arrow_point()
+		if sp.x < 0 and sp.y < 0:
+			return
+		var center := Vector2(320, 180)
+		var d := sp - center
+		if d.length() < 1.0:
+			return
+		var box := Rect2(Vector2(20, 40), Vector2(600, 290))
+		var s := INF
+		if absf(d.x) > 0.001:
+			s = minf(s, (box.size.x * 0.5) / absf(d.x))
+		if absf(d.y) > 0.001:
+			s = minf(s, (box.size.y * 0.5) / absf(d.y))
+		var bob := roundf((0.5 + 0.5 * sin(t * 5.0)) * 3.0)
+		var n := d.normalized()
+		var p := (box.get_center() + d * minf(s, 1.0) - n * bob).round()
+		var side := Vector2(-n.y, n.x)
+		var tip := p + n * 8.0
+		var o := PackedVector2Array([tip + n * 2.5, p - n * 6.0 + side * 9.0, p - n * 2.0, p - n * 6.0 - side * 9.0])
+		var f := PackedVector2Array([tip, p - n * 4.5 + side * 6.5, p - n * 1.0, p - n * 4.5 - side * 6.5])
+		draw_colored_polygon(o, UiKit.OUTLINE)
+		draw_colored_polygon(f, UiKit.GOLD.lerp(Color.WHITE, 0.35 * (0.5 + 0.5 * sin(t * 5.0))))
