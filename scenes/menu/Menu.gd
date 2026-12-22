@@ -157,11 +157,11 @@ func _build_col() -> void:
 			_col.add_child(K.rect(r, UiKit.SELECT if focus == "tabs" else UiKit.NAVY_LIGHT))
 			_col.add_child(K.rect(Rect2(r.position, Vector2(2, r.size.y)), UiKit.GOLD if focus == "tabs" else UiKit.GOLD_DIM))
 		var ic := K.icon(str(TABS[i]["icon"]), 16)
-		ic.position = Vector2(r.position.x + 8, y + 4)
+		ic.position = Vector2(r.position.x + 7, y + 4)
 		ic.size = Vector2(16, 16)
 		ic.modulate = Color.WHITE if sel else Color(0.8, 0.82, 0.9)
 		_col.add_child(ic)
-		_col.add_child(K.lbl(tab_label(i), UiKit.GOLD if sel else UiKit.TEXT, Vector2(r.position.x + 30, y + 4), r.size.x - 32))
+		_col.add_child(K.lbl(tab_label(i), UiKit.GOLD if sel else UiKit.TEXT, Vector2(r.position.x + 27, y + 4), r.size.x - 28))
 
 
 func _build_strip() -> void:

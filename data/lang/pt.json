@@ -472,7 +472,7 @@
   "battle_reserve": "Reserva",
   "gameover_title": "Fim de Jogo",
   "gameover_text": "A aurora se apaga... mas ainda há esperança.",
-  "gameover_retry": "Tentar de novo",
+  "gameover_retry": "Tentar novamente",
   "gameover_load": "Carregar último save",
   "gameover_title_screen": "Voltar ao título",
   "ft_title": "Viagem Rápida",
@@ -622,5 +622,10 @@
   "credits_created": "Criado por",
   "credits_cast": "Elenco",
   "credits_thanks": "Obrigado por jogar!",
-  "effect_restore_pct": "Recupera {n}% de {stat}"
+  "effect_restore_pct": "Recupera {n}% de {stat}",
+  "tut_minimap_title": "Minimapa",
+  "tut_minimap_text": "No canto inferior direito fica o minimapa da área. O ponto piscante vermelho é você; o quadrado dourado piscante marca o objetivo ou a saída que leva até ele. Toque M para esconder ou mostrar.",
+  "tut_worldmap_title": "Mapa do mundo",
+  "tut_worldmap_text": "Segure M para abrir o mapa do mundo. Ele mostra onde você está, o próximo objetivo, as pedras-guia e as regiões ainda inexploradas (???). Use as setas para ver cada lugar e X ou M para fechar.",
+  "gameover_retry_hint": "A batalha recomeça com o grupo restaurado."
 }

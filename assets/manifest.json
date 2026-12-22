@@ -170,8 +170,8 @@
    "caelum": {
     "file": "res://assets/battlers/enemy_caelum.png",
     "frame": [
-     96,
-     96
+     128,
+     128
     ],
     "facing": "right"
    },
@@ -682,24 +682,24 @@
    "capitao_varrick": {
     "file": "res://assets/battlers/enemy_capitao_varrick.png",
     "frame": [
-     96,
-     96
+     128,
+     128
     ],
     "facing": "right"
    },
    "lyra_corrompida": {
     "file": "res://assets/battlers/enemy_lyra_corrompida.png",
     "frame": [
-     96,
-     96
+     128,
+     128
     ],
     "facing": "right"
    },
    "caelum_arauto": {
     "file": "res://assets/battlers/enemy_caelum_arauto.png",
     "frame": [
-     96,
-     96
+     128,
+     128
     ],
     "facing": "right"
    },
@@ -714,8 +714,8 @@
    "chefe_contrabando": {
     "file": "res://assets/battlers/enemy_chefe_contrabando.png",
     "frame": [
-     96,
-     96
+     128,
+     128
     ],
     "facing": "right"
    },
@@ -999,7 +999,8 @@
    "M": "mushroom",
    "C": "crystal",
    "n": "snow",
-   "u": "stairs"
+   "u": "stairs",
+   "V": "void"
   },
   "solid": [
    "tree",

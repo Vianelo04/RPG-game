@@ -212,6 +212,7 @@ func load_map(id: String, x: int = -1, y: int = -1, facing: String = "down", fro
 	rebuild_followers(false)
 	_build_lights()
 	weather.setup(str(def.get("weather", "")))
+	weather.room = _room_rect()
 	_setup_camera()
 	update_camera(true)
 	grace = 4 + randi() % 4
@@ -229,11 +230,39 @@ func load_map(id: String, x: int = -1, y: int = -1, facing: String = "down", fro
 		Music.play(mus)
 	hud.on_map_loaded()
 	if not params.get("no_banner", false):
-		hud.show_banner(Db.map_name(map_id), I18n.t("region_" + str(def.get("type", "route"))) if I18n.has("region_" + str(def.get("type", "route"))) else "")
+		hud.show_banner(Db.map_name(map_id), _banner_sub())
 	Quests.notify({"type": "reach", "map": map_id})
 	pending_enter = not from_script
 	refresh_state()
 	map_loaded.emit(map_id)
+
+
+func _room_rect() -> Rect2:
+	var x0 := w
+	var y0 := h
+	var x1 := -1
+	var y1 := -1
+	for yy in h:
+		for xx in w:
+			if tiles[yy][xx] != "wall":
+				x0 = mini(x0, xx)
+				y0 = mini(y0, yy)
+				x1 = maxi(x1, xx)
+				y1 = maxi(y1, yy)
+	if x1 < 0:
+		return Rect2(0, 0, w * TS, h * TS)
+	return Rect2(x0 * TS, (y0 - 1) * TS, (x1 - x0 + 1) * TS, (y1 - y0 + 2) * TS)
+
+
+func _banner_sub() -> String:
+	var ty := str(def.get("type", "route"))
+	if tileset == "interior":
+		var par := WorldInfo.parent_map(map_id)
+		return Db.map_name(par) if par != map_id else ""
+	if ty == "town" or tileset == "forest":
+		return ""
+	var key := "region_" + ty
+	return I18n.t(key) if I18n.has(key) else ""
 
 
 func _parse_rows() -> void:
@@ -541,7 +570,7 @@ func rebuild_followers(animate: bool) -> void:
 			var prev: WorldActor = list[i - 1] if i > 0 else hero
 			f = WorldActor.new()
 			f.follower = true
-			f.setup(fid, fid, prev.cell, hero.dir)
+			f.setup(fid, fid, _follower_spawn(prev.cell, list), hero.dir)
 			f.grass_tex = Art.tile(tileset, "tallgrass", 0)
 			entities.add_child(f)
 			if animate:
@@ -555,6 +584,27 @@ func rebuild_followers(animate: bool) -> void:
 		var gone: WorldActor = old[k]
 		gone.queue_free()
 	followers = list
+	if hero.get_parent() == entities:
+		entities.move_child(hero, -1)
+
+
+func _follower_spawn(from: Vector2i, taken: Array) -> Vector2i:
+	var back: Vector2i = Vector2i.ZERO - (DIRS.get(hero.dir, Vector2i(0, 1)) as Vector2i)
+	var cands: Array = [from + back]
+	for k in ["up", "down", "left", "right"]:
+		var c: Vector2i = from + DIRS[k]
+		if not cands.has(c):
+			cands.append(c)
+	for c in cands:
+		if c == hero.cell or not passable(c) or not warp_at(c).is_empty():
+			continue
+		var used := false
+		for o in taken:
+			if (o as WorldActor).cell == c:
+				used = true
+		if not used and absi(c.y - hero.cell.y) + absi(c.x - hero.cell.x) <= 3:
+			return c
+	return from
 
 
 func _build_lights() -> void:
@@ -857,6 +907,7 @@ func _animate(delta: float) -> void:
 			var s2: Sprite2D = ch["sprite"]
 			s2.offset.y = -TS - roundf(sin(float(ch["bump"]) / 0.3 * PI) * 3.0)
 	var cam_o := cam_screen_origin()
+	weather.clip = Rect2((weather.room.position - cam_o) * 2.0, weather.room.size * 2.0)
 	weather.advance(delta, cam_o)
 	for a in [hero] + followers + npcs:
 		var wa: WorldActor = a
@@ -1580,6 +1631,8 @@ class WeatherLayer extends Node2D:
 	var parts: Array = []
 	var last_cam := Vector2.ZERO
 	var has_cam := false
+	var room := Rect2()
+	var clip := Rect2()
 
 	func setup(k: String) -> void:
 		kind = k
@@ -1678,8 +1731,11 @@ class WeatherLayer extends Node2D:
 	func _draw() -> void:
 		if kind == "":
 			return
+		var use_clip := clip.size.x > 0.0
 		for p in parts:
 			var pos := Vector2(p["x"], p["y"]).round()
+			if use_clip and not clip.has_point(pos):
+				continue
 			match kind:
 				"rain":
 					draw_line(pos, pos + Vector2(-2, p["s"]), p["c"], 1.0)

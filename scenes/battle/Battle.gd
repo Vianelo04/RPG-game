@@ -4,7 +4,7 @@ signal menu_opened(actor: Dictionary)
 signal turn_started(actor: Dictionary)
 signal battle_ended(result: String)
 
-const ALLY_SLOTS := [Vector2(470, 240), Vector2(516, 258), Vector2(560, 236), Vector2(602, 256)]
+const ALLY_SLOTS := [Vector2(462, 236), Vector2(512, 256), Vector2(560, 232), Vector2(606, 252)]
 const ENEMY_SLOTS := {
 	1: [Vector2(190, 252)],
 	2: [Vector2(224, 240), Vector2(126, 258)],
@@ -13,8 +13,8 @@ const ENEMY_SLOTS := {
 	5: [Vector2(252, 236), Vector2(196, 262), Vector2(140, 236), Vector2(90, 262), Vector2(44, 236)],
 	6: [Vector2(256, 236), Vector2(206, 262), Vector2(156, 236), Vector2(110, 262), Vector2(64, 236), Vector2(30, 262)],
 }
-const BOSS_SLOT := Vector2(136, 262)
-const BOSS_ESCORTS := [Vector2(272, 240), Vector2(282, 264), Vector2(40, 238), Vector2(30, 264)]
+const BOSS_SLOT := Vector2(132, 262)
+const BOSS_ESCORTS := [Vector2(302, 234), Vector2(372, 262), Vector2(286, 270), Vector2(36, 238)]
 const AMBIENT := {
 	"field": {"colors": [Color("#fff6c8"), Color("#e8f0a0")], "gravity": Vector2(6, -4), "amount": 14},
 	"forest": {"colors": [Color("#e8ff9a"), Color("#a8f06a")], "gravity": Vector2(0, -3), "amount": 18, "add": true},
@@ -432,6 +432,7 @@ func popup(u: Dictionary, text: String, col: Color, big: bool = false, delay: fl
 	var base := v.top() + Vector2(randf_range(-6, 6), -6 - n * 14)
 	if u["side"] == "ally" or v.height() < 60:
 		base.y = minf(base.y, v.center().y - 20 - n * 14)
+	base.y = maxf(base.y, 84.0 + n * 14)
 	var holder := Node2D.new()
 	holder.position = base.round()
 	holder.visible = delay <= 0.0

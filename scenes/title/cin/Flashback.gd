@@ -435,12 +435,6 @@ func _b5(stage: Node2D) -> void:
 		ci.draw_rect(Rect2(20, 30, 12, 34), Color("#2a1a10"))
 		ci.draw_rect(Rect2(21, 31, dw, 33), Color("#cfc6e0"))
 		ci.draw_rect(Rect2(21, 52, dw, 12), Color("#8a849e"))
-		var kid := K.art("kid_open" if t >= 3.2 else "kid_shut")
-		var tremble := 0.0
-		if t < 3.2:
-			tremble = 1.0 if int(t * 12.0) % 2 == 0 else 0.0
-		var jolt := -2.0 * (1.0 - K.seg(t, 3.2, 3.5)) if t >= 3.2 else 0.0
-		ci.draw_texture_rect(kid, Rect2(50 + tremble, 25 + jolt, 60, 54), false)
 		ci.draw_rect(Rect2(0, 0, 160, 20), Color("#3a2416"))
 		for i in 6:
 			ci.draw_rect(Rect2(i * 28 + 6, 0, 1, 20), Color("#2a180c"))
@@ -451,6 +445,29 @@ func _b5(stage: Node2D) -> void:
 		ci.draw_rect(Rect2(147, 20, 7, 62), Color("#4a2e1a"))
 		ci.draw_rect(Rect2(147, 20, 2, 62), Color("#2a1a10"))
 	))
+	var kidp := K.painter(stage, func(ci: CanvasItem) -> void:
+		var t := float(v.get("t", 0.0))
+		var hd := Art.portrait("aren", "neutral")
+		if hd == null:
+			return
+		var tremble := 0.0
+		if t < 3.2:
+			tremble = 2.0 if int(t * 12.0) % 2 == 0 else 0.0
+		var jolt := -6.0 * (1.0 - K.seg(t, 3.2, 3.5)) if t >= 3.2 else 0.0
+		var r := Rect2(212 + tremble, 92 + jolt, 216, 216)
+		ci.draw_rect(r.grow(2), Color(0.05, 0.03, 0.08, 0.9))
+		var tint := Color(0.5, 0.52, 0.7) if t < 3.2 else Color(0.66, 0.66, 0.84)
+		ci.draw_texture_rect(hd, r, false, tint)
+		ci.draw_rect(r, Color(0.08, 0.06, 0.2, 0.25))
+		ci.draw_rect(Rect2(r.position, Vector2(r.size.x, 34)), Color(0.02, 0.02, 0.08, 0.35))
+		for k in 2:
+			var tear := fmod(t * 0.7 + k * 0.45, 1.0)
+			var tx := r.position.x + (88.0 if k == 0 else 134.0)
+			var ty := r.position.y + 104.0 + tear * 40.0
+			ci.draw_rect(Rect2(roundf(tx), roundf(ty), 3, 6), Color(0.75, 0.9, 1.0, 0.9 * (1.0 - tear)))
+	)
+	kidp.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	paint.append(kidp)
 	var a := K.Ash.new()
 	a.vel = Vector2(12, 5)
 	a.sway = 4.0
@@ -706,8 +723,23 @@ func _b8(stage: Node2D) -> void:
 			continue
 		specks.append(Vector3(round(sx), round(sy), rng.randf()))
 	paint.append(K.painter(stage, func(ci: CanvasItem) -> void:
+		var tints := [Color(0.35, 0.22, 0.15, 0.28), Color(0.2, 0.24, 0.35, 0.22), Color(0.3, 0.3, 0.2, 0.2), Color(0.05, 0.04, 0.05, 0.4)]
+		var hi := 0
 		for hs in houses:
 			K.draw_house(ci, hs, pal, 0.0, 0.0)
+			var hx := float(hs["x"])
+			var hw := float(hs["w"])
+			var top := float(hs["base"]) - float(hs["h"]) - float(hs["roof"])
+			ci.draw_rect(Rect2(hx, top, hw, float(hs["base"]) - top), tints[hi % tints.size()])
+			if hi % 4 == 3:
+				ci.draw_colored_polygon(PackedVector2Array([Vector2(hx + hw * 0.3, top + 2), Vector2(hx + hw * 0.55, top + 10), Vector2(hx + hw * 0.4, top + 16)]), Color(0.08, 0.07, 0.09))
+			hi += 1
+		var tsm := float(v.get("t", 0.0))
+		for k in 3:
+			var sx2 := 120.0 + k * 190.0
+			for j in 6:
+				var ph := fmod(tsm * 0.25 + j / 6.0 + k * 0.3, 1.0)
+				ci.draw_circle(Vector2(roundf(sx2 + ph * 18.0 + sin(ph * 6.0 + k) * 4.0), roundf(170.0 - ph * 120.0)), 4.0 + ph * 10.0, Color(0.32, 0.33, 0.36, 0.35 * (1.0 - ph)))
 		ci.draw_rect(Rect2(-40, 206, 720, 30), Color("#56625c"))
 		ci.draw_rect(Rect2(-40, 206, 720, 1), Color("#7a8a80"))
 		ci.draw_rect(Rect2(-40, 226, 720, 40), Color("#767c74"))
@@ -725,7 +757,21 @@ func _b8(stage: Node2D) -> void:
 		var t := float(v.get("t", 0.0))
 		var pulse := 0.5 + 0.5 * sin(t * 2.2)
 		K.dither_disc(ci, Vector2(318, 244), 20.0 + 2.0 * pulse, Color(0.6, 1.0, 0.75, 0.12 + 0.12 * pulse))
-		ci.draw_texture_rect(K.art("pendant_half"), Rect2(302, 222, 34, 40), false)
+		ci.draw_colored_polygon(PackedVector2Array([Vector2(290, 262), Vector2(300, 254), Vector2(318, 250), Vector2(338, 254), Vector2(348, 262)]), Color("#9a9aa2"))
+		ci.draw_rect(Rect2(298, 255, 40, 1), Color("#c2c2ca"))
+		ci.draw_texture_rect(K.art("pendant_half"), Rect2(302, 216, 34, 40), false)
+		var fg := Color("#1c1612")
+		ci.draw_rect(Rect2(86, 230, 6, 90), fg)
+		ci.draw_line(Vector2(89, 250), Vector2(64, 222), fg, 3.0)
+		ci.draw_line(Vector2(89, 262), Vector2(118, 236), fg, 3.0)
+		ci.draw_line(Vector2(70, 229), Vector2(60, 230), fg, 2.0)
+		ci.draw_line(Vector2(110, 243), Vector2(122, 230), fg, 2.0)
+		for k in 7:
+			var fx := 430.0 + k * 22.0
+			var fh := 26.0 - float((k * 7) % 11)
+			ci.draw_rect(Rect2(fx, 318 - fh, 5, fh + 4), fg)
+		ci.draw_line(Vector2(430, 304), Vector2(520, 300), fg, 3.0)
+		ci.draw_line(Vector2(540, 306), Vector2(570, 312), fg, 3.0)
 		ci.draw_rect(Rect2(312, 250, 2, 1), Color("#d2d2da"))
 		ci.draw_rect(Rect2(322, 236, 1, 1), Color("#d2d2da"))
 		ci.draw_rect(Rect2(-40, -40, 86, 420), Color("#2e2218"))

@@ -126,7 +126,7 @@
   ],
   "rewards": {
    "gold": 120,
-   "xp": 80,
+   "xp": 120,
    "items": {
     "erva_regenerante": 2,
     "tonico": 2
@@ -1501,11 +1501,11 @@
     "target": "grifo_negro",
     "count": 1,
     "text": {
-     "pt": "Acalme o Grifo Negro enfraquecendo as cinzas nele.",
-     "en": "Calm the Black Griffin by weakening the ash within it.",
-     "it": "Calma il Grifone Nero indebolendo la cenere in lui.",
-     "es": "Calma al Grifo Negro debilitando la ceniza en su interior.",
-     "ja": "黒きグリフォンの中の灰を弱らせ、鎮める。"
+     "pt": "Encontre o Grifo Negro no planalto nevado a nordeste dos Picos Gélidos e acalme-o.",
+     "en": "Find the Black Griffin on the snowy plateau northeast of the Frozen Peaks and calm it.",
+     "it": "Trova il Grifone Nero sull'altopiano innevato a nord-est dei Picchi Gelidi e calmalo.",
+     "es": "Encuentra al Grifo Negro en la meseta nevada al noreste de los Picos Gélidos y cálmalo.",
+     "ja": "氷峰の北東、雪の台地で黒きグリフォンを見つけて鎮める。"
     }
    },
    {

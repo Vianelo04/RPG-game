@@ -14,6 +14,7 @@ const SEQUENCES := {
 const W := 640.0
 const H := 360.0
 const BAR := 24.0
+const BAR_BOT := 48.0
 const HOLD_SKIP := 1.0
 
 var seq_name := ""
@@ -132,8 +133,9 @@ func _build() -> void:
 	_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_text.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
-	_text.position = Vector2(48, H - BAR - 8 - 56)
-	_text.size = Vector2(W - 96, 56)
+	_text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_text.position = Vector2(40, H - BAR_BOT + 2)
+	_text.size = Vector2(W - 80, BAR_BOT - 4)
 	_text.add_theme_constant_override("line_spacing", 2)
 	_text.modulate.a = 0.0
 	add_child(_text)
@@ -145,10 +147,12 @@ func _build() -> void:
 	add_child(_bar_top)
 	_bar_bot = ColorRect.new()
 	_bar_bot.color = Color.BLACK
-	_bar_bot.position = Vector2(0, H - BAR)
-	_bar_bot.size = Vector2(W, BAR)
+	_bar_bot.position = Vector2(0, H - BAR_BOT)
+	_bar_bot.size = Vector2(W, BAR_BOT)
 	_bar_bot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_bar_bot)
+	remove_child(_text)
+	add_child(_text)
 	_cover = ColorRect.new()
 	_cover.color = Color(0, 0, 0, 1)
 	_cover.size = Vector2(W, H)
@@ -202,7 +206,7 @@ func _build_say() -> void:
 	var st := UiKit.panel_style(0.9, UiKit.GOLD_DIM, UiKit.NAVY_DARK)
 	st.set_content_margin_all(6)
 	_say_box.add_theme_stylebox_override("panel", st)
-	_say_box.position = Vector2(56, H - BAR - 84)
+	_say_box.position = Vector2(56, H - BAR_BOT - 84)
 	_say_box.size = Vector2(W - 112, 76)
 	_say_box.custom_minimum_size = Vector2(W - 112, 76)
 	_say_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -273,7 +277,7 @@ func _start_shot(i: int) -> void:
 		_say_name.add_theme_color_override("font_color", Color(str(cc)) if cc is String and str(cc).begins_with("#") else UiKit.GOLD)
 		_say_text.text = I18n.t(say.get("key", ""))
 		_say_text.visible_characters = 0
-		_say_box.position.y = BAR + 8.0 if bool(say.get("top", false)) else H - BAR - 84.0
+		_say_box.position.y = BAR + 8.0 if bool(say.get("top", false)) else H - BAR_BOT - 84.0
 	_say_box.modulate.a = 0.0
 	var b: Callable = shot.get("build", Callable())
 	if b.is_valid():
@@ -345,7 +349,7 @@ func _update(delta: float) -> void:
 	else:
 		stage_holder.position = Vector2.ZERO
 	_bar_top.position.y = -BAR * (1.0 - bars_visible)
-	_bar_bot.position.y = H - BAR * bars_visible
+	_bar_bot.position.y = H - BAR_BOT * bars_visible
 
 
 func _update_text(dur: float) -> void:
@@ -359,7 +363,7 @@ func _update_text(dur: float) -> void:
 	if t >= at and t <= end:
 		a = minf(seg(t, at, at + 0.4), 1.0 - seg(t, end - 0.4, end))
 	_text.modulate.a = a
-	_text_back.modulate.a = a * 0.9
+	_text_back.modulate.a = 0.0
 
 
 func _update_say() -> void:

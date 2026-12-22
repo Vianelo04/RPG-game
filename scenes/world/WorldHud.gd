@@ -2,6 +2,7 @@ class_name WorldHud
 extends Control
 
 const OBJ_W := 232.0
+const BANNER_Y := 270.0
 
 var world: Node
 var gold_panel: PanelContainer
@@ -10,6 +11,10 @@ var obj_panel: PanelContainer
 var obj_head: Label
 var obj_text: Label
 var obj_style: StyleBoxFlat
+var obj_sep: Control
+var obj_icon: Control
+var expand_t := 0.0
+var expanded := false
 var minimap: Minimap
 var map_tag: PanelContainer
 var banner: PanelContainer
@@ -50,19 +55,25 @@ func _ready() -> void:
 	obj_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var ov := UiKit.vbox(2)
 	var oh := UiKit.hbox(4)
-	oh.add_child(UiKit.icon_rect("quests", 16))
 	obj_head = UiKit.label(I18n.t("world_objective"), UiKit.FONT_SIZE, UiKit.GOLD)
 	oh.add_child(obj_head)
 	ov.add_child(oh)
-	ov.add_child(UiKit.separator(0.0, UiKit.GOLD_DIM))
+	obj_sep = UiKit.separator(0.0, UiKit.GOLD_DIM)
+	ov.add_child(obj_sep)
+	var row := UiKit.hbox(4)
+	obj_icon = UiKit.icon_rect("quests", 16)
+	row.add_child(obj_icon)
 	obj_text = UiKit.label("", UiKit.FONT_SIZE, UiKit.TEXT)
 	obj_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	obj_text.custom_minimum_size = Vector2(OBJ_W - 12.0, 0)
-	obj_text.max_lines_visible = 4
+	obj_text.custom_minimum_size = Vector2(OBJ_W - 24.0, 0)
+	obj_text.max_lines_visible = 1
 	obj_text.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	ov.add_child(obj_text)
+	row.add_child(obj_text)
+	ov.add_child(row)
 	obj_panel.add_child(ov)
 	add_child(obj_panel)
+	obj_head.get_parent().visible = false
+	obj_sep.visible = false
 	minimap = Minimap.new()
 	minimap.world = world
 	minimap.position = Vector2(640 - 8 - minimap.size.x, 360 - 8 - minimap.size.y)
@@ -126,6 +137,7 @@ func refresh() -> void:
 	if txt != last_obj:
 		if last_obj != "":
 			pulse = 1.6
+			expand_t = 4.5
 		last_obj = txt
 		obj_text.text = txt
 		_fit_obj()
@@ -135,11 +147,17 @@ func refresh() -> void:
 
 
 func _fit_obj() -> void:
+	expanded = expand_t > 0.0
+	obj_head.get_parent().visible = expanded
+	obj_sep.visible = expanded
 	var f := UiKit.font()
 	var lh := f.get_height(UiKit.FONT_SIZE) + obj_text.get_theme_constant("line_spacing")
-	var sz := f.get_multiline_string_size(obj_text.text, HORIZONTAL_ALIGNMENT_LEFT, OBJ_W - 12.0, UiKit.FONT_SIZE, 4, TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE)
-	var lines := clampi(int(round(sz.y / maxf(lh, 1.0))), 1, 4)
-	obj_text.custom_minimum_size = Vector2(OBJ_W - 12.0, lines * lh)
+	var tw := OBJ_W - 24.0
+	var cap := 4 if expanded else 2
+	var sz := f.get_multiline_string_size(obj_text.text, HORIZONTAL_ALIGNMENT_LEFT, tw, UiKit.FONT_SIZE, 4, TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE)
+	var lines := clampi(int(round(sz.y / maxf(lh, 1.0))), 1, cap)
+	obj_text.max_lines_visible = lines
+	obj_text.custom_minimum_size = Vector2(tw, lines * lh)
 	obj_text.size = obj_text.custom_minimum_size
 	obj_panel.reset_size()
 	obj_panel.size.x = OBJ_W
@@ -165,13 +183,13 @@ func show_banner(nm: String, sub: String) -> void:
 	banner.visible = true
 	banner.reset_size()
 	var x := roundf((640.0 - banner.size.x) * 0.5)
-	banner.position = Vector2(x, 100)
+	banner.position = Vector2(x, BANNER_Y + 10.0)
 	banner.modulate.a = 0.0
 	if banner_tw and banner_tw.is_valid():
 		banner_tw.kill()
 	banner_tw = create_tween()
 	banner_tw.tween_property(banner, "modulate:a", 1.0, 0.35)
-	banner_tw.parallel().tween_property(banner, "position:y", 110.0, 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	banner_tw.parallel().tween_property(banner, "position:y", BANNER_Y, 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	banner_tw.tween_interval(2.0)
 	banner_tw.tween_property(banner, "modulate:a", 0.0, 0.5)
 	banner_tw.tween_callback(func(): banner.visible = false)
@@ -191,9 +209,17 @@ func _process(delta: float) -> void:
 		var bp := banner_pending
 		show_banner(str(bp[0]), str(bp[1]))
 	gold_panel.modulate.a = alpha
+	if expand_t > 0.0 and want > 0.5:
+		expand_t -= real
+		if expand_t <= 0.0:
+			_fit_obj()
+			_layout()
+	elif expanded != (expand_t > 0.0):
+		_fit_obj()
+		_layout()
 	var cover := 0.0
 	if banner.visible and banner.get_rect().intersects(obj_panel.get_rect()):
-		cover = banner.modulate.a * 0.85
+		cover = 1.0
 	obj_panel.modulate.a = alpha * (1.0 - cover)
 	minimap.visible = minimap_on and alpha > 0.01
 	minimap.modulate.a = alpha

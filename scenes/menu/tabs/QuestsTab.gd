@@ -62,40 +62,15 @@ func build() -> void:
 
 func _detail(e: Dictionary, x: float, w: float) -> void:
 	var done: bool = e["status"] == "done"
-	add(K.lbl(str(e["title"]), UiKit.GOLD, Vector2(x, 26), w - (104 if done else 0)))
-	add(K.stars(int(e["difficulty"]), Vector2(x, 42)))
-	var meta := ""
+	var tp := K.para(str(e["title"]), Vector2(x, 26), w - (104 if done else 0), UiKit.GOLD, 2)
+	add(tp)
+	var y := 26.0 + tp.size.y
+	add(K.stars(int(e["difficulty"]), Vector2(x, y)))
 	if int(e["chapter"]) > 0:
-		meta = I18n.t("quest_chapter", {"n": int(e["chapter"])})
-	if e["giver"] != null and str(e["giver"]) != "":
-		meta = (meta + " · " if meta != "" else "") + Db.char_name(str(e["giver"]))
-	add(K.lbl(meta, UiKit.TEXT_DIM, Vector2(x + 88, 42), w - 88, HORIZONTAL_ALIGNMENT_RIGHT))
-	var d := K.para(str(e["desc"]), Vector2(x, 60), w, UiKit.TEXT, 2)
-	add(d)
-	var y := 60 + d.size.y + 4
-	add(K.lbl(I18n.t("quest_steps"), UiKit.TEXT_DIM, Vector2(x, y), w))
+		add(K.lbl(I18n.t("quest_chapter", {"n": int(e["chapter"])}), UiKit.TEXT_DIM, Vector2(x + 88, y), w - 88, HORIZONTAL_ALIGNMENT_RIGHT))
 	y += K.LINE
-	var steps: Array = e["def"].get("steps", []) if e["def"].get("steps") is Array else []
-	var si := int(e["step_index"])
-	var first := maxi(0, mini(si, steps.size()) - 1)
-	var last := mini(steps.size(), first + 3)
-	if done:
-		first = maxi(0, steps.size() - 2)
-		last = steps.size()
-	for i in range(first, last):
-		var st: Dictionary = steps[i]
-		var txt := I18n.tr_obj(st.get("text", ""))
-		if i < si or done:
-			add(K.lbl("✓ " + txt, UiKit.TEXT_DISABLED, Vector2(x, y), w))
-		elif i == si:
-			var need := maxi(1, int(Stats.num(st.get("count"), 1.0)))
-			var prog := "%d/%d" % [int(e["progress"]), need]
-			var pw := K.text_width(prog) if need > 1 else 0.0
-			add(K.lbl("▸ " + txt, UiKit.TEXT, Vector2(x, y), w - pw - 6))
-			if need > 1:
-				add(K.lbl(prog, UiKit.GOLD, Vector2(x + w - pw, y)))
-		else:
-			add(K.lbl("· ???", UiKit.TEXT_DISABLED, Vector2(x, y), w))
+	if e["giver"] != null and str(e["giver"]) != "":
+		add(K.lbl("» " + Db.char_name(str(e["giver"])), UiKit.TEXT_DIM, Vector2(x, y), w))
 		y += K.LINE
 	var r: Dictionary = e["rewards"]
 	var parts := []
@@ -105,13 +80,47 @@ func _detail(e: Dictionary, x: float, w: float) -> void:
 		parts.append(I18n.t("quest_reward_xp", {"n": r["xp"]}))
 	for iid in r.get("items", {}):
 		parts.append(I18n.t("quest_reward_item", {"item": Db.item_name(str(iid)), "n": r["items"][iid]}))
-	var ry := H - 20
+	var rtxt := " · ".join(parts)
+	var rlines := mini(2, K.wrap_text(rtxt, w - 20).size())
+	var ry := H - 4 - rlines * K.LINE
+	var d := K.para(str(e["desc"]), Vector2(x, y + 2), w, UiKit.TEXT, 3)
+	add(d)
+	y += d.size.y + 6
+	var steps: Array = e["def"].get("steps", []) if e["def"].get("steps") is Array else []
+	var si := int(e["step_index"])
+	var first := maxi(0, mini(si, steps.size()) - 1)
+	var last := mini(steps.size(), first + 3)
+	if done:
+		first = maxi(0, steps.size() - 2)
+		last = steps.size()
+	var room := ry - 4
+	for i in range(first, last):
+		if y + K.LINE > room:
+			break
+		var st: Dictionary = steps[i]
+		var txt := I18n.tr_obj(st.get("text", ""))
+		if i < si or done:
+			add(K.lbl("✓ " + txt, UiKit.TEXT_DISABLED, Vector2(x, y), w))
+			y += K.LINE
+		elif i == si:
+			var need := maxi(1, int(Stats.num(st.get("count"), 1.0)))
+			var prog := "%d/%d" % [int(e["progress"]), need]
+			var pw := K.text_width(prog) if need > 1 else 0.0
+			var maxl := clampi(int((room - y) / K.LINE), 1, 2)
+			var sp := K.para("▸ " + txt, Vector2(x, y), w - pw - 6, UiKit.TEXT, maxl)
+			add(sp)
+			if need > 1:
+				add(K.lbl(prog, UiKit.GOLD, Vector2(x + w - pw, y)))
+			y += sp.size.y
+		else:
+			add(K.lbl("· ???", UiKit.TEXT_DISABLED, Vector2(x, y), w))
+			y += K.LINE
 	add(K.rect(Rect2(x - 4, ry - 3, w + 8, 1), K.SUB_BORDER))
 	var ic := K.icon("chest")
 	ic.position = Vector2(x, ry)
 	ic.size = Vector2(16, 16)
 	add(ic)
-	add(K.lbl(" · ".join(parts), UiKit.GOLD if not done else UiKit.TEXT_DISABLED, Vector2(x + 20, ry), w - 20))
+	add(K.para(rtxt, Vector2(x + 20, ry), w - 20, UiKit.GOLD if not done else UiKit.TEXT_DISABLED, 2))
 	if done:
 		var stamp := K.lbl(I18n.t("quest_stamp_done"), UiKit.GOOD, Vector2(x + w - 100, 26), 100, HORIZONTAL_ALIGNMENT_RIGHT)
 		add(stamp)

@@ -287,6 +287,12 @@ class Overhead extends Node2D:
 		if uu.get("side") != "enemy" or not uu.get("alive", false):
 			return
 		var t := unit.top() - unit.position
+		if uu.get("boss", false):
+			var nb := BattleFx.status_entries(uu).size()
+			if nb > 0:
+				var sw0 := mini(nb, 4) * 18 - 2
+				BattleFx.draw_status(self, Vector2(floorf(t.x - sw0 * 0.5), maxf(t.y, 72.0 - unit.position.y) - 6.0), uu, 4, 18)
+			return
 		var w := clampf(unit.width() * 0.6, 28.0, 64.0)
 		w = floorf(w)
 		var x := floorf(t.x - w * 0.5)

@@ -763,23 +763,26 @@ func flow_gameover() -> void:
 	world().run_script([{"battle": {"enemies": ["caelum"], "boss": true, "canFlee": false}}])
 	ok = await until(func() -> bool: return battle() != null and battle().started, 20.0)
 	if ok:
-		var b := battle()
-		for a in b.allies:
-			a["hp"] = 1
-		var g := 0
-		while battle() != null and g < 4000:
-			g += 1
-			if not Tutorial.is_open() and str(b.hud.state) == "command":
-				b.hud.choose_command("guard")
-			if b.hud._line_wait and _tap == "":
-				tap("confirm")
-			await get_tree().process_frame
-	manual_battle = false
+		await _lose_battle()
 	var go := await until(func() -> bool: var cs = get_tree().current_scene; return cs != null and str(cs.scene_file_path).ends_with("GameOver.tscn"), 30.0)
 	step("unhandled boss defeat -> game over screen", go)
 	if go:
 		await wait(1.5)
 		await shot("16_gameover")
+		var gs0 := get_tree().current_scene
+		await until(func() -> bool: return bool(gs0.ready_input), 10.0)
+		var opts0: Array = gs0.options
+		step("boss defeat offers retry first", not opts0.is_empty() and str(opts0[0]["id"]) == "retry", str(opts0.map(func(o): return o["id"])))
+		await press("confirm")
+		ok = await until(func() -> bool: return battle() != null and battle().started, 20.0)
+		var full: bool = ok and battle().allies.all(func(a): return int(a["hp"]) == int(a["stats"]["hp"]))
+		step("retry restarts the boss fight with the party restored", full)
+		if ok:
+			await _lose_battle()
+		go = await until(func() -> bool: var cs = get_tree().current_scene; return cs != null and str(cs.scene_file_path).ends_with("GameOver.tscn") and cs != gs0, 30.0)
+		step("second defeat -> game over screen again", go)
+	manual_battle = false
+	if go:
 		var gs := get_tree().current_scene
 		await until(func() -> bool: return bool(gs.ready_input), 10.0)
 		var opts: Array = gs.options
@@ -792,6 +795,20 @@ func flow_gameover() -> void:
 		ok = await until(func() -> bool: var cs = get_tree().current_scene; return cs != null and str(cs.scene_file_path).ends_with("Title.tscn") and not Game.transitioning, 15.0)
 		step("game over -> title", ok)
 	game_overs = go0
+
+
+func _lose_battle() -> void:
+	var b := battle()
+	for a in b.allies:
+		a["hp"] = 1
+	var g := 0
+	while battle() != null and is_instance_valid(b) and g < 4000:
+		g += 1
+		if not Tutorial.is_open() and str(b.hud.state) == "command":
+			b.hud.choose_command("guard")
+		if b.hud._line_wait and _tap == "":
+			tap("confirm")
+		await get_tree().process_frame
 
 
 func flow_title() -> void:

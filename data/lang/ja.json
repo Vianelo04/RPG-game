@@ -472,7 +472,7 @@
   "battle_reserve": "控え",
   "gameover_title": "ゲームオーバー",
   "gameover_text": "オーロラが消えていく……だが、希望はまだある。",
-  "gameover_retry": "リトライ",
+  "gameover_retry": "もう一度挑む",
   "gameover_load": "最後のセーブから再開",
   "gameover_title_screen": "タイトルへ戻る",
   "ft_title": "ファストトラベル",
@@ -622,5 +622,10 @@
   "credits_created": "制作",
   "credits_cast": "キャスト",
   "credits_thanks": "遊んでくれてありがとう！",
-  "effect_restore_pct": "{stat}を{n}%回復"
+  "effect_restore_pct": "{stat}を{n}%回復",
+  "tut_minimap_title": "ミニマップ",
+  "tut_minimap_text": "画面右下にはエリアのミニマップがある。赤く点滅している点が自分で、金色に点滅する四角が目的地か、そこへ続く出口を示している。Mを軽く押すと表示を切り替えられる。",
+  "tut_worldmap_title": "ワールドマップ",
+  "tut_worldmap_text": "Mを長押しするとワールドマップが開く。現在地、次の目的地、導きの石、まだ探索していない地域（???）が表示される。矢印キーで各地を確認し、XかMで閉じよう。",
+  "gameover_retry_hint": "パーティを回復して戦闘をやり直す。"
 }

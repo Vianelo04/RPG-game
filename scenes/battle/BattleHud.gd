@@ -52,6 +52,10 @@ func _ready() -> void:
 	timeline = Control.new()
 	timeline.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(timeline)
+	var bb := BossBar.new()
+	bb.hud = self
+	bb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(bb)
 	banner_box = Control.new()
 	banner_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(banner_box)
@@ -332,8 +336,23 @@ func _draw_cmd() -> void:
 	if state == "closed":
 		var lines: Array = battle.log_lines
 		var n := lines.size()
-		for i in range(maxi(0, n - 3), n):
-			var ll := UiKit.label(str(lines[i]), UiKit.FONT_SIZE, UiKit.TEXT if i == n - 1 else UiKit.TEXT_DIM)
+		var rows: Array = []
+		var i := n - 1
+		while i >= 0 and rows.size() < 3:
+			var wl: PackedStringArray = preload("res://scenes/menu/MenuKit.gd").wrap_text(str(lines[i]), CMD_W - 16)
+			var chunk: Array = []
+			for t in wl:
+				chunk.append([t, i == n - 1])
+			while rows.size() + chunk.size() > 3 and chunk.size() > 1:
+				chunk.pop_back()
+				var lt: Array = chunk[chunk.size() - 1]
+				lt[0] = str(lt[0]) + "…"
+			if rows.size() + chunk.size() > 3:
+				break
+			rows = chunk + rows
+			i -= 1
+		for r in rows:
+			var ll := UiKit.label(str(r[0]), UiKit.FONT_SIZE, UiKit.TEXT if r[1] else UiKit.TEXT_DIM)
 			ll.clip_text = true
 			ll.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 			ll.custom_minimum_size = Vector2(CMD_W - 16, 0)
@@ -1124,22 +1143,30 @@ class PartyCard extends Control:
 		hp_b.position = Vector2(4, 55)
 		add_child(hp_b)
 		var half := floorf((w - 12) * 0.5)
-		mp_l = UiKit.label("", UiKit.FONT_SIZE, UiKit.MP)
+		var mpk := UiKit.label(BattleText.stat_short("mp"), UiKit.FONT_SIZE, UiKit.MP)
+		mpk.position = Vector2(4, 61)
+		add_child(mpk)
+		mp_l = UiKit.label("", UiKit.FONT_SIZE, UiKit.TEXT)
 		mp_l.position = Vector2(4, 61)
 		mp_l.size = Vector2(half, 16)
+		mp_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		add_child(mp_l)
 		mp_b = UiKit.bar("mp", 1, 1, int(half), 3)
 		mp_b.position = Vector2(4, 78)
 		add_child(mp_b)
-		sp_l = UiKit.label("", UiKit.FONT_SIZE, UiKit.SP)
+		var spk := UiKit.label(BattleText.stat_short("sp"), UiKit.FONT_SIZE, UiKit.SP)
+		spk.position = Vector2(8 + half, 61)
+		add_child(spk)
+		sp_l = UiKit.label("", UiKit.FONT_SIZE, UiKit.TEXT)
 		sp_l.position = Vector2(8 + half, 61)
 		sp_l.size = Vector2(half, 16)
+		sp_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		add_child(sp_l)
 		sp_b = UiKit.bar("sp", 1, 1, int(half), 3)
 		sp_b.position = Vector2(8 + half, 78)
 		add_child(sp_b)
 		ko_l = UiKit.label(BattleText.tx("ko"), UiKit.FONT_SIZE, Color("#ff6b6b"), true)
-		ko_l.position = Vector2(4, 22)
+		ko_l.position = Vector2(42, 19)
 		ko_l.visible = false
 		add_child(ko_l)
 		refresh(false)
@@ -1149,8 +1176,8 @@ class PartyCard extends Control:
 			return
 		var st: Dictionary = u["stats"]
 		hp_l.text = "%d/%d" % [int(u["hp"]), int(st["hp"])]
-		mp_l.text = "%s %d" % [BattleText.stat_short("mp"), int(u["mp"])]
-		sp_l.text = "%s %d" % [BattleText.stat_short("sp"), int(u["sp"])]
+		mp_l.text = str(int(u["mp"]))
+		sp_l.text = str(int(u["sp"]))
 		hp_b.set_values(float(u["hp"]), float(st["hp"]), animate)
 		mp_b.set_values(float(u["mp"]), float(st["mp"]), animate)
 		sp_b.set_values(float(u["sp"]), float(st["sp"]), animate)
@@ -1159,10 +1186,12 @@ class PartyCard extends Control:
 		var is_cur: bool = hud.battle.current == u
 		var lvn: Label = get_node_or_null("Lv")
 		var has_status := not BattleFx.status_entries(u).is_empty()
+		var dead: bool = not u["alive"]
 		if lvn:
-			lvn.visible = not has_status
-		ko_l.visible = not u["alive"]
-		face_tr.modulate = Color(0.45, 0.4, 0.5) if not u["alive"] else Color.WHITE
+			lvn.visible = not has_status and not dead
+		status.visible = not dead
+		ko_l.visible = dead
+		face_tr.modulate = Color(0.35, 0.32, 0.4, 0.85) if dead else Color.WHITE
 		var sb: StyleBoxFlat = UiKit.panel_style(0.95, UiKit.GOLD if is_cur else UiKit.GOLD_DIM, UiKit.NAVY_LIGHT if is_cur else UiKit.NAVY)
 		if is_cur:
 			sb.set_border_width_all(2)
@@ -1274,3 +1303,51 @@ class VictoryRow extends Control:
 	func animate() -> void:
 		var tw := create_tween()
 		tw.tween_method(_apply_p, 0.0, 1.0, 1.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+
+class BossBar extends Control:
+	var hud: Node
+	var _font: Font
+
+	func _process(_d: float) -> void:
+		queue_redraw()
+
+	func _draw() -> void:
+		if hud == null or hud.battle == null or not hud.battle.started or hud.victory_open:
+			return
+		var bosses: Array = []
+		for e in hud.battle.enemies:
+			if e.get("boss", false) and e.get("alive", false):
+				bosses.append(e)
+		if bosses.is_empty():
+			return
+		if _font == null:
+			_font = UiKit.font()
+		var w := 300.0
+		var y := 36.0
+		for e in bosses:
+			var v: BattleUnit = hud.battle.view(e)
+			if v == null or v.gone:
+				continue
+			var x := 640.0 - 12.0 - w
+			draw_rect(Rect2(x - 4, y - 2, w + 8, 26), Color(0.04, 0.03, 0.09, 0.85))
+			draw_rect(Rect2(x - 4, y - 2, w + 8, 26), UiKit.GOLD_DIM, false, 1.0)
+			var nm := str(e.get("name", ""))
+			draw_string_outline(_font, Vector2(x, y + 12), nm, HORIZONTAL_ALIGNMENT_LEFT, w * 0.7, UiKit.FONT_SIZE, 2, UiKit.OUTLINE)
+			draw_string(_font, Vector2(x, y + 12), nm, HORIZONTAL_ALIGNMENT_LEFT, w * 0.7, UiKit.FONT_SIZE, Color("#ffcf6b"))
+			var st: Dictionary = e.get("stats", {})
+			var hp_txt := "%d/%d" % [int(e.get("hp", 0)), int(st.get("hp", 1))]
+			draw_string(_font, Vector2(x, y + 12), hp_txt, HORIZONTAL_ALIGNMENT_RIGHT, w, UiKit.FONT_SIZE, UiKit.TEXT_DIM)
+			var by := y + 16.0
+			draw_rect(Rect2(x - 1, by - 1, w + 2, 7), Color(0.02, 0.02, 0.05))
+			draw_rect(Rect2(x, by, w, 5), UiKit.HP_BACK)
+			if v.bar_ghost > v.bar_shown:
+				draw_rect(Rect2(x, by, floorf(w * v.bar_ghost), 5), Color(1, 1, 1, 0.7))
+			var fill := floorf(w * v.bar_shown)
+			if fill > 0:
+				var col := Color("#e8484f") if v.bar_shown > 0.3 else Color("#ff8a3a")
+				draw_rect(Rect2(x, by, fill, 5), col)
+				draw_rect(Rect2(x, by, fill, 1), col.lightened(0.4))
+			for k in range(1, 4):
+				draw_rect(Rect2(x + floorf(w * k / 4.0), by, 1, 5), Color(0, 0, 0, 0.35))
+			y += 30.0

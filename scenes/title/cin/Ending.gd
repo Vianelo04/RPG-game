@@ -304,7 +304,10 @@ func _u4(t: float, _dt: float) -> void:
 	if p.cue(1.0):
 		Sfx.play("buff")
 	var a := minf(K.seg(t, 0.9, 1.7), 1.0 - K.seg(t, 4.6, 5.2))
-	p.card(I18n.t("title_heroi_aurora"), a, "%s  ·  %s" % [Game.hero_name(), I18n.t("end_title_sub")], Color("#ffe6a0"))
+	var sub := I18n.t("end_title_sub")
+	if I18n.lang != "ja" and sub.length() > 1:
+		sub = sub.substr(0, 1).to_lower() + sub.substr(1)
+	p.card(I18n.t("title_heroi_aurora"), a, "%s — %s" % [Game.hero_name(), sub], Color("#ffe6a0"))
 	_redraw()
 
 

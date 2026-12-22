@@ -472,7 +472,7 @@
   "battle_reserve": "Reserve",
   "gameover_title": "Game Over",
   "gameover_text": "The aurora fades... but hope remains.",
-  "gameover_retry": "Retry",
+  "gameover_retry": "Try again",
   "gameover_load": "Load last save",
   "gameover_title_screen": "Return to title",
   "ft_title": "Fast Travel",
@@ -622,5 +622,10 @@
   "credits_created": "Created by",
   "credits_cast": "Cast",
   "credits_thanks": "Thank you for playing!",
-  "effect_restore_pct": "Restores {n}% {stat}"
+  "effect_restore_pct": "Restores {n}% {stat}",
+  "tut_minimap_title": "Minimap",
+  "tut_minimap_text": "The bottom-right corner shows the minimap of the area. The blinking red dot is you; the blinking gold square marks the objective or the exit that leads there. Tap M to hide or show it.",
+  "tut_worldmap_title": "World Map",
+  "tut_worldmap_text": "Hold M to open the world map. It shows where you are, the next objective, the waystones and the regions you have not explored yet (???). Use the arrows to browse each place and X or M to close.",
+  "gameover_retry_hint": "The battle restarts with the party restored."
 }

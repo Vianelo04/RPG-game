@@ -622,5 +622,10 @@
   "credits_created": "Creato da",
   "credits_cast": "Personaggi",
   "credits_thanks": "Grazie per aver giocato!",
-  "effect_restore_pct": "Ripristina il {n}% dei {stat}"
+  "effect_restore_pct": "Ripristina il {n}% dei {stat}",
+  "tut_minimap_title": "Minimappa",
+  "tut_minimap_text": "Nell'angolo in basso a destra c'è la minimappa della zona. Il punto rosso lampeggiante sei tu; il quadrato dorato lampeggiante indica l'obiettivo o l'uscita che porta lì. Premi M per nasconderla o mostrarla.",
+  "tut_worldmap_title": "Mappa del mondo",
+  "tut_worldmap_text": "Tieni premuto M per aprire la mappa del mondo. Mostra dove ti trovi, il prossimo obiettivo, le pietre guida e le regioni ancora inesplorate (???). Usa le frecce per vedere ogni luogo e X o M per chiudere.",
+  "gameover_retry_hint": "La battaglia ricomincia con il gruppo ristabilito."
 }

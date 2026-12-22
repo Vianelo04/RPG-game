@@ -196,5 +196,17 @@
   "portrait": "tito",
   "order": 33,
   "story": false
+ },
+ "minimap": {
+  "id": "minimap",
+  "portrait": "edda",
+  "order": 34,
+  "story": false
+ },
+ "worldmap": {
+  "id": "worldmap",
+  "portrait": "edda",
+  "order": 35,
+  "story": false
  }
 }

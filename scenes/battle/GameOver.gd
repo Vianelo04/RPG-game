@@ -19,6 +19,8 @@ func _ready() -> void:
 	UiKit.full_rect(self)
 	theme = UiKit.make_theme()
 	latest_slot = Save.latest()
+	if Game.can_retry():
+		options.append({"id": "retry", "text": I18n.t("gameover_retry")})
 	if latest_slot >= 0:
 		options.append({"id": "load", "text": I18n.t("gameover_load")})
 	options.append({"id": "title", "text": I18n.t("gameover_title_screen")})
@@ -79,7 +81,7 @@ func _ready() -> void:
 	title_l.position = Vector2(0, 196)
 	title_l.modulate.a = 0.0
 	add_child(title_l)
-	var sub := UiKit.label(I18n.t("gameover_text"), UiKit.FONT_SIZE, UiKit.TEXT_DIM, true)
+	var sub := UiKit.label(I18n.t("gameover_retry_hint") if Game.can_retry() else I18n.t("gameover_text"), UiKit.FONT_SIZE, UiKit.TEXT_DIM, true)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sub.size = Vector2(640, 20)
 	sub.position = Vector2(0, 236)
@@ -167,6 +169,9 @@ func choose(i: int) -> void:
 	ready_input = false
 	var id := str(options[clampi(i, 0, options.size() - 1)]["id"])
 	Sfx.play("confirm")
+	if id == "retry" and Game.can_retry():
+		Game.retry_battle()
+		return
 	if id == "load" and latest_slot >= 0 and Save.load(latest_slot):
 		Game.goto(Game.WORLD_SCENE)
 		return

@@ -583,11 +583,18 @@
     if (st === 'interior') {
       const w = R(S.wood);
       for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
-        if (y < 2) p.set(x, y, w[y === 0 ? 1 : 2]);
-        else if (y < 9) p.set(x, y, r[H(x, y, 7) < 0.12 ? 1 : y === 2 ? 1 : 2 + (H(x >> 2, y >> 2, 3) < 0.3 ? 1 : 0)]);
-        else if (y === 9) p.set(x, y, w[3]);
-        else if (y === 15) p.set(x, y, w[0]);
-        else p.set(x, y, (x % 4 === 3) ? w[0] : w[x % 4 === 0 ? 3 : 2]);
+        if (y < 2) p.set(x, y, w[y === 0 ? 0 : 1]);
+        else if (y < 10) {
+          const beam = x === 0 || x === 15;
+          p.set(x, y, beam ? w[1] : P(y === 2 ? '#b8a684' : H(x, y, 7) < 0.1 ? '#cdbb96' : H(x >> 2, y >> 1, 3) < 0.25 ? '#f0e4c8' : '#e4d4b2'));
+        } else if (y === 10) p.set(x, y, w[2]);
+        else if (y === 11) p.set(x, y, w[0]);
+        else {
+          const row = (y - 12) >> 1;
+          const off = row % 2 ? 4 : 0;
+          const edge = ((x + off) % 8 === 0) || (y - 12) % 2 === 1 && y === 15;
+          p.set(x, y, edge ? P('#3e3646') : P((y - 12) % 2 === 0 ? '#8e8694' : '#726a7a'));
+        }
       }
       return;
     }

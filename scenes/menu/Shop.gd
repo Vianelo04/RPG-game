@@ -159,9 +159,14 @@ func _build_keeper() -> void:
 	_add(f)
 	_add(K.lbl(Db.char_name(kid) if kid != "" else I18n.t("shop_title"), UiKit.GOLD, KEEP.position + Vector2(4, 112), KEEP.size.x - 8, HORIZONTAL_ALIGNMENT_CENTER))
 	var ttl := K.char_title(kid)
+	var by := 152.0
 	if ttl != "":
-		_add(K.lbl(ttl, UiKit.TEXT_DIM, KEEP.position + Vector2(4, 128), KEEP.size.x - 8, HORIZONTAL_ALIGNMENT_CENTER))
-	var br := Rect2(KEEP.position.x + 8, KEEP.position.y + 152, KEEP.size.x - 16, KEEP.size.y - 160)
+		var tl := K.wrap_text(ttl, KEEP.size.x - 8)
+		for i in mini(2, tl.size()):
+			_add(K.lbl(tl[i], UiKit.TEXT_DIM, KEEP.position + Vector2(4, 128 + i * 15), KEEP.size.x - 8, HORIZONTAL_ALIGNMENT_CENTER))
+		if tl.size() > 1:
+			by = 168.0
+	var br := Rect2(KEEP.position.x + 8, KEEP.position.y + by, KEEP.size.x - 16, KEEP.size.y - by - 8)
 	_add(K.box(br, Color("#f1e6c8"), UiKit.GOLD_DIM, 0))
 	_add(K.rect(Rect2(br.position.x + br.size.x / 2 - 4, br.position.y - 4, 8, 4), Color("#f1e6c8")))
 	_add(K.rect(Rect2(br.position.x + br.size.x / 2 - 2, br.position.y - 6, 4, 2), Color("#f1e6c8")))

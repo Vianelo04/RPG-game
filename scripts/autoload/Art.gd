@@ -170,6 +170,26 @@ func _hd_portrait(char_id: String, file: String) -> Texture2D:
 	return tex
 
 
+var _pbg: Texture2D
+
+
+func portrait_bg() -> Texture2D:
+	if _pbg != null:
+		return _pbg
+	var g := Gradient.new()
+	g.offsets = PackedFloat32Array([0.0, 0.35, 0.7, 1.0])
+	g.colors = PackedColorArray([Color("#6b5a7c"), Color("#3f3356"), Color("#221b36"), Color("#120e1e")])
+	var gt := GradientTexture2D.new()
+	gt.gradient = g
+	gt.width = 128
+	gt.height = 128
+	gt.fill = GradientTexture2D.FILL_RADIAL
+	gt.fill_from = Vector2(0.5, 0.42)
+	gt.fill_to = Vector2(1.05, 1.05)
+	_pbg = gt
+	return _pbg
+
+
 func has_hd_portrait(char_id: String) -> bool:
 	return _hd_portrait(char_id, "neutral") != null
 

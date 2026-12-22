@@ -10767,5 +10767,30 @@
    ],
    "lose": []
   }
+ ],
+ "ev_grifo_negro_pista": [
+  {
+   "shake": 0.3
+  },
+  {
+   "narrate": {
+    "pt": "Um grito agudo ecoa pelas montanhas. Lá no alto, no planalto nevado a NORDESTE dos picos, uma sombra de asas negras circula.",
+    "en": "A shrill cry echoes through the mountains. High up, on the snowy plateau to the NORTHEAST of the peaks, a black-winged shadow circles.",
+    "it": "Un grido acuto riecheggia tra le montagne. In alto, sull'altopiano innevato a NORD-EST dei picchi, un'ombra dalle ali nere volteggia.",
+    "es": "Un grito agudo resuena por las montañas. En lo alto, en la meseta nevada al NORESTE de los picos, una sombra de alas negras da vueltas.",
+    "ja": "鋭い鳴き声が山々に響く。峰の北東、雪の台地の上空を、黒い翼の影が旋回している。"
+   }
+  },
+  {
+   "say": "aren",
+   "expr": "determined",
+   "text": {
+    "pt": "É o Grifo Negro. Preciso subir pelo caminho até o planalto a nordeste.",
+    "en": "That's the Black Griffin. I need to climb the path up to the northeast plateau.",
+    "it": "È il Grifone Nero. Devo salire lungo il sentiero fino all'altopiano a nord-est.",
+    "es": "Es el Grifo Negro. Tengo que subir por el camino hasta la meseta del noreste.",
+    "ja": "黒きグリフォンだ。道を登って北東の台地まで行かないと。"
+   }
+  }
  ]
 }

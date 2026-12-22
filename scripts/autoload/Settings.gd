@@ -197,6 +197,19 @@ func _build_overlay() -> void:
 	_layer.add_child(_badge)
 
 
+func _place_badge() -> void:
+	var top: Node = Game.top_overlay() if Game.overlay_layer != null else null
+	var pos := Vector2(6, 2)
+	if top != null and is_instance_valid(top):
+		if top.has_method("switch_tab"):
+			pos = Vector2(22, 300)
+		elif top.has_method("_commit"):
+			pos = Vector2(632.0 - _badge.size.x, 334)
+		elif top.has_method("_draw_map"):
+			pos = Vector2(14, 336)
+	_badge.position = pos
+
+
 func _input(event: InputEvent) -> void:
 	if event.is_echo():
 		return
@@ -213,6 +226,8 @@ func _process(delta: float) -> void:
 	var want_fast := Input.is_action_pressed("fast")
 	if (want_fast and _effective != FAST_SPEED) or (not want_fast and _effective != speed):
 		_update_speed()
+	if _badge and _badge.visible:
+		_place_badge()
 	if show_fps and _fps_label:
 		_fps_timer += delta / maxf(Engine.time_scale, 0.001)
 		if _fps_timer >= 0.25:

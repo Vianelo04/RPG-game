@@ -8,7 +8,7 @@ const OUT = path.join(ROOT, 'assets');
 async function main() {
   const D = loadData(ROOT);
   const { browser, page } = await openPage();
-  await page.evaluate(() => { G.Art.DITHER_K = 4; });
+  await page.evaluate(() => { G.Art.DITHER_K = 4; G.Art.PORTRAIT_BARE = true; });
   const info = await page.evaluate(() => ({
     tiles: G.Art.tileInfo,
     dirs: G.Art.Export.DIRS,

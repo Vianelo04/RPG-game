@@ -27,6 +27,7 @@ var bar_top: ColorRect
 var bar_bottom: ColorRect
 var narr_dim: ColorRect
 var narr_label: Label
+var narr_band: NarrBand
 var narr_arrow: ArrowMark
 var choice_panel: PanelContainer
 var choice_list: VBoxContainer
@@ -76,12 +77,18 @@ func _ready() -> void:
 	add_child(crowd)
 	bar_top = _bar()
 	bar_bottom = _bar()
+	narr_band = NarrBand.new()
+	UiKit.full_rect(narr_band)
+	narr_band.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(narr_band)
 	narr_label = UiKit.label("", UiKit.FONT_SIZE, UiKit.TEXT, true)
 	narr_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	narr_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	narr_label.position = Vector2((640.0 - NARR_W) * 0.5, BAR_H + 8)
 	narr_label.size = Vector2(NARR_W, 360.0 - BAR_H * 2.0 - 16.0)
 	narr_label.add_theme_constant_override("line_spacing", 4)
+	narr_label.add_theme_constant_override("outline_size", 4)
+	narr_label.add_theme_color_override("font_outline_color", Color(0.02, 0.02, 0.05, 1.0))
 	narr_label.modulate.a = 0.0
 	add_child(narr_label)
 	narr_arrow = ArrowMark.new()
@@ -255,7 +262,15 @@ func say(char_id: String, expr: String, text: String, side_pref: String = "", wa
 	voice = str(Db.character(char_id).get("voice", "mid")) if has_port else "low"
 	var text_x := 14.0
 	var text_w := BOX.size.x - 28.0
-	if has_port:
+	var in_crowd := false
+	for pv in crowd_views:
+		if is_instance_valid(pv) and (pv as PortraitView).char_id == char_id:
+			in_crowd = true
+			(pv as PortraitView).set_expr(expr, true)
+	if in_crowd:
+		portrait.visible = false
+		_set_plate(char_id, text_x)
+	elif has_port:
 		if changed:
 			portrait.set_character(char_id, expr)
 			portrait.visible = true
@@ -362,6 +377,8 @@ func _update_bars(delta: float) -> void:
 		bar_bottom.size = Vector2(640, roundf(BAR_H * bars))
 		bar_bottom.position = Vector2(0, 360 - bar_bottom.size.y)
 		narr_dim.color.a = 0.5 * bars
+		narr_band.strength = bars if mode == "narrate" else minf(narr_band.strength, bars)
+		narr_band.queue_redraw()
 
 
 func _update_say(delta: float) -> void:
@@ -424,6 +441,7 @@ func narrate(text: String) -> void:
 		narr_pages = [""]
 	narr_page = 0
 	narr_label.text = narr_pages[0]
+	narr_band.set_lines(narr_pages[0].count("\n") + 1)
 	narr_alpha = 0.0
 	narr_out = false
 	narr_label.modulate.a = 0.0
@@ -440,6 +458,7 @@ func _update_narr(delta: float) -> void:
 			if narr_page < narr_pages.size() - 1:
 				narr_page += 1
 				narr_label.text = narr_pages[narr_page]
+				narr_band.set_lines(narr_pages[narr_page].count("\n") + 1)
 			else:
 				mode = ""
 				narr_arrow.visible = false
@@ -657,3 +676,30 @@ class ArrowMark extends Control:
 		var pts := PackedVector2Array([Vector2(0, y), Vector2(8, y), Vector2(4, y + 5)])
 		draw_colored_polygon(PackedVector2Array([Vector2(-1, y - 1), Vector2(9, y - 1), Vector2(4, y + 6)]), UiKit.OUTLINE)
 		draw_colored_polygon(pts, UiKit.GOLD)
+
+
+class NarrBand extends Control:
+	var strength := 0.0
+	var lines := 1
+
+	func set_lines(n: int) -> void:
+		lines = maxi(1, n)
+		queue_redraw()
+
+	func _draw() -> void:
+		if strength <= 0.01:
+			return
+		var h := float(lines) * 20.0 + 28.0
+		var cy := 180.0
+		var top := cy - h * 0.5
+		var bot := cy + h * 0.5
+		var fade := 24.0
+		var a := 0.72 * strength
+		var c := Color(0.0, 0.0, 0.02, a)
+		var z := Color(0.0, 0.0, 0.02, 0.0)
+		draw_rect(Rect2(0, top, 640, h), c)
+		draw_polygon(PackedVector2Array([Vector2(0, top - fade), Vector2(640, top - fade), Vector2(640, top), Vector2(0, top)]), PackedColorArray([z, z, c, c]))
+		draw_polygon(PackedVector2Array([Vector2(0, bot), Vector2(640, bot), Vector2(640, bot + fade), Vector2(0, bot + fade)]), PackedColorArray([c, c, z, z]))
+		var g := Color(0.95, 0.8, 0.45, 0.35 * strength)
+		draw_line(Vector2(120, top + 3), Vector2(520, top + 3), g, 1.0)
+		draw_line(Vector2(120, bot - 3), Vector2(520, bot - 3), g, 1.0)

@@ -44,10 +44,14 @@ func build() -> void:
 		ic.position = Vector2(8, y + 1)
 		ic.size = Vector2(16, 16)
 		add(ic)
-		add(K.lbl(I18n.t("slot_" + sl), UiKit.TEXT_DIM, Vector2(28, y + 1), 72))
 		var iid = eq.get(sl)
-		if iid != null and str(iid) != "":
-			add(K.lbl(Db.item_name(str(iid)), UiKit.tier_color(str(Db.items.get(str(iid), {}).get("tier", "common"))), Vector2(104, y + 1), LEFT_W - 108))
+		var inm := Db.item_name(str(iid)) if iid != null and str(iid) != "" else ""
+		var wide := inm != "" and K.text_width(inm) > LEFT_W - 108
+		if not wide:
+			add(K.lbl(I18n.t("slot_" + sl), UiKit.TEXT_DIM, Vector2(28, y + 1), 72))
+		if inm != "":
+			var ix := 28.0 if wide else 104.0
+			add(K.lbl(inm, UiKit.tier_color(str(Db.items.get(str(iid), {}).get("tier", "common"))), Vector2(ix, y + 1), LEFT_W - ix - 4))
 		else:
 			add(K.lbl("—", UiKit.TEXT_DISABLED, Vector2(104, y + 1), LEFT_W - 108))
 	var sl_id: String = Stats.SLOTS[slot]

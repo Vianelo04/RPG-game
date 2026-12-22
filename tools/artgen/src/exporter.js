@@ -81,6 +81,16 @@
   X.enemyBattler = function (id, e) {
     const def = e.sprite || { type: 'slime' };
     const size = +def.size || 1;
+    if (HUMANOID[def.type] && e.boss) {
+      const bdef = Object.assign({}, def, { variant: id, size: Math.max(+def.size || 1, 2) });
+      const first = A.enemy(bdef, { pose: 'idle', frame: 0 });
+      const bw = first.width;
+      const bh = first.height;
+      const burl = battlerSheet(function (pose, f) {
+        return A.enemy(bdef, { pose: pose, frame: f });
+      }, bw, bh);
+      return { url: burl, w: bw, h: bh };
+    }
     if (HUMANOID[def.type]) {
       const look = enemyLook(def);
       const k = size >= 1.5 ? 2 : 1;
@@ -92,8 +102,9 @@
       return { url: url, w: 48 * k, h: 48 * k };
     }
     const fw = Math.round(64 * size);
+    const cdef = e.boss ? Object.assign({}, def, { variant: id }) : def;
     const url = battlerSheet(function (pose, f) {
-      const cv = A.enemy(def, { pose: pose, frame: f });
+      const cv = A.enemy(cdef, { pose: pose, frame: f });
       return R.cleanCanvas(cv, { despeckle: true, alphaCut: 120 });
     }, fw, fw);
     return { url: url, w: fw, h: fw };

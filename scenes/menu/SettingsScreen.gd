@@ -72,7 +72,7 @@ func refresh() -> void:
 
 func _build_chrome() -> void:
 	UiKit.clear(_chrome)
-	_chrome.add_child(UiKit.dim(0.6))
+	_chrome.add_child(UiKit.dim(0.8))
 	_chrome.add_child(UiKit.panel_at(PANEL))
 	var ic := K.icon("settings")
 	ic.position = PANEL.position + Vector2(12, 8)
@@ -147,6 +147,8 @@ func _build_rows() -> void:
 		var id: String = ROWS[i]
 		var y := i * 18
 		var sel := focused and i == row
+		if i % 2 == 1:
+			_add(K.rect(Rect2(0, y, AREA_W, 18), Color(1, 1, 1, 0.045)))
 		_add(K.row_bg(Rect2(0, y, AREA_W, 18), sel, true))
 		var lc := UiKit.GOLD if sel else UiKit.TEXT
 		_add(K.lbl(label_for(id), lc, Vector2(10, y + 1), vx - 16))

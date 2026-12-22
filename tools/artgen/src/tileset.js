@@ -44,7 +44,7 @@
   const NAMES = ['grass', 'tree', 'water', 'path', 'house', 'door', 'rock', 'flowers', 'fence', 'bridge', 'sand', 'wall', 'floor', 'chest', 'chest_open', 'sign', 'tallgrass', 'lava', 'ice', 'pillar', 'roof', 'lamp', 'table', 'bookshelf', 'stall', 'gravestone', 'mushroom', 'crystal', 'snow', 'stairs', 'void', 'cliff', 'statue', 'counter', 'barrel', 'crate', 'waystone', 'bush', 'window'];
   const ANIM = { water: 4, lava: 4, flowers: 4, tallgrass: 4, crystal: 4, void: 4, waystone: 4 };
   const TALL = ['tree', 'lamp', 'pillar', 'crystal', 'statue', 'waystone', 'house_front'];
-  const LEGEND = { '.': 'grass', '#': 'tree', 'W': 'water', '=': 'path', 'H': 'house', 'D': 'door', 'r': 'rock', 'f': 'flowers', 'F': 'fence', 'b': 'bridge', 's': 'sand', 'w': 'wall', 'o': 'floor', 'c': 'chest', 'S': 'sign', 'T': 'tallgrass', 'X': 'lava', 'i': 'ice', 'p': 'pillar', 'R': 'roof', 'L': 'lamp', 't': 'table', 'B': 'bookshelf', 'k': 'stall', 'g': 'gravestone', 'M': 'mushroom', 'C': 'crystal', 'n': 'snow', 'u': 'stairs' };
+  const LEGEND = { '.': 'grass', '#': 'tree', 'W': 'water', '=': 'path', 'H': 'house', 'D': 'door', 'r': 'rock', 'f': 'flowers', 'F': 'fence', 'b': 'bridge', 's': 'sand', 'w': 'wall', 'o': 'floor', 'c': 'chest', 'S': 'sign', 'T': 'tallgrass', 'X': 'lava', 'i': 'ice', 'p': 'pillar', 'R': 'roof', 'L': 'lamp', 't': 'table', 'B': 'bookshelf', 'k': 'stall', 'g': 'gravestone', 'M': 'mushroom', 'C': 'crystal', 'n': 'snow', 'u': 'stairs', 'V': 'void' };
   const OBJECTS = { rock: 1, flowers: 1, tallgrass: 1, chest: 1, chest_open: 1, sign: 1, fence: 1, gravestone: 1, mushroom: 1, stall: 1, lamp: 1, pillar: 1, crystal: 1, table: 1, counter: 1, barrel: 1, crate: 1, statue: 1, bookshelf: 0, waystone: 1, bush: 1 };
   const SOLID = { tree: 1, water: 1, house: 1, rock: 1, fence: 1, wall: 1, sign: 1, lava: 1, pillar: 1, roof: 1, lamp: 1, table: 1, bookshelf: 1, stall: 1, gravestone: 1, crystal: 1, cliff: 1, statue: 1, counter: 1, barrel: 1, crate: 1, chest: 1, chest_open: 1, void: 1, waystone: 1, mushroom: 1, bush: 1, window: 1 };
 
@@ -424,11 +424,23 @@
       return;
     }
     if (st === 'interior') {
-      b.rect(0, 0, 16, 16, c[1]);
-      b.rect(0, 0, 16, 3, c[0]);
-      b.hline(0, 15, 3, c[3]);
-      for (let x = 0; x < 16; x += 8) { b.vline(x, 4, 11, c[0]); b.vline(x + 1, 4, 11, c[2]); }
-      b.rect(0, 12, 16, 4, S.wood[1]); b.hline(0, 15, 12, S.wood[3]); b.hline(0, 15, 15, S.wood[0]);
+      b.rect(0, 0, 16, 16, '#e2d2ae');
+      b.rect(0, 0, 16, 3, S.wood[0]);
+      b.hline(0, 15, 2, S.wood[1]);
+      b.hline(0, 15, 3, '#b8a47e');
+      b.vline(0, 3, 9, S.wood[1]);
+      b.vline(15, 3, 9, S.wood[0]);
+      [[4, 5], [10, 7], [7, 9], [12, 4]].forEach(function (q) { b.set(q[0], q[1], '#cfbd96'); });
+      b.hline(0, 15, 10, S.wood[2]);
+      b.hline(0, 15, 11, S.wood[0]);
+      b.rect(0, 12, 16, 4, '#857d8c');
+      b.hline(0, 15, 12, '#a39cab');
+      b.hline(0, 15, 14, '#3e3646');
+      b.vline(5, 12, 13, '#3e3646');
+      b.vline(12, 12, 13, '#3e3646');
+      b.vline(2, 15, 15, '#3e3646');
+      b.vline(9, 15, 15, '#3e3646');
+      b.hline(0, 15, 15, '#6a6274');
       return;
     }
     if (st === 'cave') {

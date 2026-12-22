@@ -361,8 +361,8 @@
    "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
    "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
    "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
-   "wwwwwBBBwwXXXXwwrrooooBBwwwwww",
-   "wwwwwoooowXXXXwooooooooowwwwww",
+   "wwwwwBBBwwpXXpwwrrooooBBwwwwww",
+   "wwwwwoooowrXXrwooooooooowwwwww",
    "wwwwwoooooootoooooooooocwwwwww",
    "wwwwwooSooooooooootttoooowwwww",
    "wwwwwooooooooooooottttooowwwww",
@@ -1847,10 +1847,10 @@
     ]
    },
    {
-    "x": 35,
-    "y": 2,
-    "w": 2,
-    "h": 2,
+    "x": 31,
+    "y": 1,
+    "w": 11,
+    "h": 4,
     "script": "ev_grifo_negro",
     "cond": [
      {
@@ -1888,6 +1888,24 @@
      "flag": "caelum_mentor",
      "is": false
     }
+   },
+   {
+    "x": 17,
+    "y": 30,
+    "w": 5,
+    "h": 2,
+    "script": "ev_grifo_negro_pista",
+    "once": true,
+    "cond": [
+     {
+      "quest": "sq_grifo_negro",
+      "status": "active"
+     },
+     {
+      "flag": "grifo_negro_derrotado",
+      "is": false
+     }
+    ]
    }
   ],
   "warps": [
@@ -2472,8 +2490,8 @@
    "wwwwwwwwwwwwwwwwwwwwwwwwoowwwwwwwwwwwwwwwwwwww",
    "wwwwwwwwwwwwwwwwwwwwwwwwuuwwwwwwwwwwwwwwwwwwww",
    "wwwwwwwwwwwwwwwwwwwwwwwwoowwwwwwwwwwwwwwwwwwww",
-   "wwwwwwwwwwXXXXXXXXXXXXXXbbXXXXXXXXXXXwwwwwwwww",
-   "wwwwwwwwwwXXXXXXXXXXXXXXbbXXXXXXXXXXXwwwwwwwww",
+   "wwwwwwwwwwVVVVVVVVVVVVVVbbVVVVVVVVVVVwwwwwwwww",
+   "wwwwwwwwwwVVVVVVVVVVVVVVbbVVVVVVVVVVVwwwwwwwww",
    "wwwwwcoooooooooooooooooooooooooooooooocwwwwwww",
    "wwwwwoooCoooooooooooooooooooooooooCooowwwwwwww",
    "wwwwwoowwwwwwwwwwwwwwwooowwwwwwwwwwwwoowwwwwww",
@@ -2482,8 +2500,8 @@
    "wwwwwooooooooooooooooooooooooooooooooowwwwwwww",
    "wwwwwwwwwwwwpooooopwwwooowwwpoooooopwwwwwwwwww",
    "wwwwwwwwwwwwwwwwwwwwwwooowwwwwwwwwwwwwwwwwwwww",
-   "wwwwwwwwwwwwwwwwwwwwXXbbbXXwwwwwwwwwwwwwwwwwww",
-   "wwwwwwwwwwwwwwwwwwwwXXbbbXXwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwVVbbbVVwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwVVbbbVVwwwwwwwwwwwwwwwwwww",
    "wwwwwwwwwwwwwwwwwwwwwwooowwwwwwwwwwwwwwwwwwwww",
    "wwwwwwwwwwwwwwwwwwpoooooooopwwwwwwwwwwwwwwwwww",
    "wwwwwwwwwwwwwwwwwwoCoooooCoowwwwwwwwwwwwwwwwww",

@@ -910,7 +910,7 @@
   A._internal = { humanoid: humanoid, lieDown: lieDown, normLook: normLook, drawWeapon: drawWeapon, drawShield: drawShield, ang: ang, has: has };
 
   function enemyKey(def, pose, frame) {
-    return [def.type, (def.colors || []).join(','), def.size || 1, pose, frame, def.look ? A.lookKey(def.look) : ''].join('|');
+    return [def.type, (def.colors || []).join(','), def.size || 1, pose, frame, def.look ? A.lookKey(def.look) : '', def.variant || ''].join('|');
   }
   A._enemyKey = enemyKey;
 
@@ -1484,6 +1484,257 @@
     return mc.canvas;
   }
 
+
+  function alphaManeBack(P, c, q) {
+    const b = q.bob * 0.6;
+    const dx = q.dx;
+    const lift = q.atk ? -4 : 0;
+    const flick = q.f % 2;
+    for (let i = 0; i < 9; i++) {
+      const bx = 18 + dx + i * 3.2;
+      const by = 36 + b + (i > 5 ? lift : 0);
+      const h = 9 + Math.sin(i * 1.7) * 3 + (i > 3 && i < 8 ? 5 : 0) + ((i + flick) % 2) * 1.5;
+      const lean = -3 - i * 0.2;
+      P.poly([bx - 2.4, by, bx + lean, by - h, bx + 2.4, by - 1], A.mix(c[1], PAL.ink, 0.15), { gx: -0.4, gy: -0.9, base: 0.55 });
+      P.poly([bx - 1, by - h * 0.45, bx + lean * 0.9, by - h + 1.5, bx + 1, by - h * 0.5], c[2], 'flat');
+    }
+    P.cap(4 + dx, 24 - flick * 2 + b, 1 + dx, 18 - flick * 2 + b, 2.4, 0.6, c[1]);
+  }
+
+  function alphaFront(P, c, q) {
+    const b = q.bob * 0.6;
+    const dx = q.dx;
+    const lift = q.atk ? -4 : 0;
+    const bone = '#e8dcc0';
+    for (let i = 0; i < 3; i++) P.poly([34 + dx + i * 3, 34 + b + lift, 36 + dx + i * 3, 27 + b + lift - i, 38 + dx + i * 3, 34 + b + lift], bone, { gx: -0.6, gy: -0.8 });
+    for (let i = 0; i < 3; i++) P.line(20 + dx + i * 5, 39 + b, 23 + dx + i * 5, 44 + b, c[1]);
+    const hx = 48 + dx + (q.atk ? 3 : 0);
+    const hy = 30 + b + lift + (q.hurt ? 3 : 0) + (q.atk ? 2 : 0);
+    if (!q.hurt) {
+      P.line(hx + 2, hy - 5, hx + 5, hy + 1, '#f0e0e0');
+      P.line(hx + 3, hy - 5, hx + 6, hy + 1, A.shade(c[1], -0.3));
+    }
+    P.poly([hx + 8, hy + 3, hx + 9.5, hy + 3, hx + 8.7, hy + 6.5], '#ffffff');
+    P.poly([hx + 5, hy + 3, hx + 6.5, hy + 3, hx + 5.7, hy + 6], '#ffffff');
+  }
+
+  function drawGriffin(P, c, q) {
+    const body = A.mix(c[0], '#3a3050', 0.55);
+    const feather = A.mix(c[2], c[0], 0.25);
+    const gold = c[1];
+    const b = q.bob * 0.8;
+    const dx = q.dx;
+    const flap = q.pose === 'idle' ? (q.f % 2 ? 14 : -4) : q.atk ? -18 : q.cast ? -24 : q.hurt ? 22 : 0;
+    function wing(sx, sy, k, col, edge) {
+      const raw = [sx, sy, sx - 8 * k, sy - 14 * k, sx - 16 * k, sy - 26 * k, sx - 22 * k, sy - 30 * k, sx - 20 * k, sy - 22 * k];
+      const arm = rotPts(raw, sx, sy, flap);
+      for (let i = 0; i < 7; i++) {
+        const t = i / 6;
+        const bxp = sx + (-21 * k) * (1 - t) + (-2 * k) * t;
+        const byp = sy + (-28 * k) * (1 - t) + (-2 * k) * t;
+        const tip = [bxp - (16 - i * 1.2) * k, byp + (4 + i * 2.6) * k];
+        const pts = rotPts([bxp - 4 * k, byp - 2, tip[0] - 1.5, tip[1], tip[0] + 1.5, tip[1] + 1, bxp + 4 * k, byp + 2.5], sx, sy, flap);
+        P.poly(pts, i % 2 ? col : A.shade(col, -0.18), { gx: -0.5, gy: -0.7, base: 0.5 });
+        if (edge) P.line(pts[0], pts[1], pts[2], pts[3], A.shade(edge, -0.1));
+      }
+      P.poly(arm, col, { gx: -0.6, gy: -0.8, base: 0.55 });
+      P.line(arm[0], arm[1], arm[6], arm[7], gold);
+      return arm;
+    }
+    wing(30 + dx, 32 + b, 0.85, A.shade(feather, -0.35), null);
+    P.cap(15 + dx, 44 + b, 7 + dx, 38 + b, 2.6, 1.6, body, { bias: -0.05 });
+    P.cap(7 + dx, 38 + b, 3 + dx, 30 + b - (q.f % 2), 1.6, 1.2, body);
+    P.ell(3 + dx, 28 + b - (q.f % 2), 3, 4, A.shade(feather, -0.2));
+    P.cap(19 + dx, 47 + b, 16 + dx, 59, 3, 2.2, A.shade(body, -0.25), { bias: -0.2 });
+    P.ell(16 + dx, 59.3, 3.4, 1.6, A.shade(body, -0.3));
+    P.ell(27 + dx, 43 + b, 13, 8.5, body);
+    P.ell(22 + dx, 46 + b, 6.5, 6.5, body, { bias: -0.05 });
+    P.cap(24 + dx, 49 + b, 25 + dx, 59, 3.2, 2.4, body);
+    P.ell(25.5 + dx, 59.4, 3.6, 1.7, A.shade(body, -0.15));
+    P.ell(39 + dx, 39 + b, 9, 10, feather, { bias: 0.05 });
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) {
+      const fx = 35 + dx + j * 3.4 + (i % 2) * 1.7;
+      const fy = 34 + b + i * 3.4;
+      P.poly([fx - 1.6, fy, fx, fy + 3, fx + 1.6, fy], A.shade(feather, 0.18), 'flat');
+    }
+    const ax = q.atk ? 5 : 0;
+    P.cap(41 + dx, 46 + b, 44 + dx + ax, 57 - ax * 0.4, 2.6, 1.8, A.mix(gold, body, 0.45));
+    P.cap(36 + dx, 47 + b, 37 + dx, 58, 2.4, 1.7, A.mix(gold, body, 0.6), { bias: -0.15 });
+    for (let i = 0; i < 3; i++) {
+      P.poly([43 + dx + ax + i * 1.6, 57 - ax * 0.4, 46.5 + dx + ax + i * 1.6, 59.5 - ax * 0.4, 44 + dx + ax + i * 1.6, 60 - ax * 0.4], PAL.ink);
+      P.poly([36 + dx + i * 1.4, 58, 38.5 + dx + i * 1.4, 60, 36.5 + dx + i * 1.4, 60.5], PAL.ink);
+    }
+    const hx = 47 + dx + (q.atk ? 4 : 0);
+    const hy = 24 + b + (q.hurt ? 4 : 0) + (q.atk ? 2 : 0);
+    P.cap(40 + dx, 34 + b, hx - 1, hy + 2, 6, 5, feather);
+    for (let i = 0; i < 4; i++) P.poly([hx - 4 - i * 2, hy - 3 + i, hx - 13 - i * 2.5, hy - 9 + i * 2.5, hx - 5 - i * 2, hy + 1 + i], i % 2 ? A.shade(feather, -0.2) : feather, { gx: -0.5, gy: -0.6 });
+    P.ell(hx, hy, 6.5, 6, feather, { bias: 0.08 });
+    const open = q.atk ? 3 : q.cast ? 1.5 : 0;
+    P.poly([hx + 4, hy - 2, hx + 12, hy - 1, hx + 14, hy + 3, hx + 12, hy + 6, hx + 11, hy + 2.5, hx + 5, hy + 2], gold, { gx: -0.6, gy: -0.8, base: 0.6 });
+    P.poly([hx + 4, hy + 2.5 + open, hx + 10, hy + 3 + open, hx + 9, hy + 5 + open, hx + 5, hy + 5 + open], A.shade(gold, -0.25));
+    if (open) P.poly([hx + 5, hy + 2, hx + 11, hy + 2.6, hx + 10, hy + 3 + open], PAL.ink);
+    P.line(hx + 6, hy + 0.5, hx + 10, hy + 1, A.shade(gold, -0.45));
+    glowEye(P, hx + 2.5, hy - 1.5, '#ff4f6d', 1.5, q.hurt);
+    if (!q.hurt) P.line(hx, hy - 4, hx + 5, hy - 2.5, PAL.ink);
+    const nw = wing(33 + dx, 31 + b, 1.05, feather, gold);
+    P.poly([nw[4], nw[5], nw[4] - 1.5, nw[5] - 4, nw[4] + 1.5, nw[5] - 1.5], gold);
+  }
+
+  function drawDevourer(P, c, q) {
+    const skin = '#2b2142';
+    const glow = c[1];
+    const fin = c[2];
+    const aur = PAL.aurora;
+    const b = q.bob;
+    const dx = q.dx;
+    const rise = q.atk ? -3 : q.hurt ? 3 : 0;
+    P.ell(30 + dx * 0.3, 59, 24, 3.6, '#1a1030', 'flat');
+    P.ell(30 + dx * 0.3, 58.6, 21, 2.4, A.mix(fin, '#1a1030', 0.4), 'flat');
+    P.ell(30 + dx * 0.3, 58.5, 14, 1.2, aur, 'flat');
+    const pts = [];
+    const N = 14;
+    for (let i = 0; i <= N; i++) {
+      const t = i / N;
+      const x = 18 + dx * t + t * 22 + Math.sin(t * Math.PI * 1.6 + 0.4) * 9;
+      const y = 58 - t * 36 + rise * t - b * t;
+      const r = 8.5 - t * 3.5;
+      pts.push([x, y, r]);
+    }
+    for (let i = 0; i < N; i++) {
+      const p0 = pts[i];
+      const p1 = pts[i + 1];
+      const t = i / N;
+      const ang = Math.atan2(p1[1] - p0[1], p1[0] - p0[0]);
+      const nx = Math.cos(ang - Math.PI / 2);
+      const ny = Math.sin(ang - Math.PI / 2);
+      const h = 7 + Math.sin(i * 1.3 + q.f) * 2.5;
+      const col = i % 2 ? fin : aur;
+      P.poly([p0[0] - nx * p0[2] * 0.6, p0[1] - ny * p0[2] * 0.6, p0[0] - nx * (p0[2] + h) - 3, p0[1] - ny * (p0[2] + h), p1[0] - nx * p1[2] * 0.6, p1[1] - ny * p1[2] * 0.6], A.mix(col, skin, 0.25 + t * 0.2), { gx: -0.4, gy: -0.8, base: 0.6 });
+    }
+    for (let i = 0; i < N; i++) P.cap(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], pts[i][2], pts[i + 1][2], skin, { bias: 0.02 });
+    for (let i = 1; i < N; i += 1) {
+      const p0 = pts[i];
+      P.ell(p0[0] + p0[2] * 0.45, p0[1] + 0.5, p0[2] * 0.42, 1.4, A.mix(glow, skin, 0.55), 'flat');
+      if (i % 3 === 0) P.ell(p0[0] - p0[2] * 0.2, p0[1] - 1, 1.1, 1.1, glow, 'flat');
+    }
+    const top = pts[N];
+    const hx = top[0] + 4 + (q.atk ? 3 : 0);
+    const hy = top[1] - 2;
+    const jaw = q.atk ? 7 : q.cast ? 4 : 2;
+    P.poly([hx - 8, hy - 2, hx - 3, hy - 12, hx - 1, hy - 5], fin, { gx: -0.5, gy: -0.8 });
+    P.poly([hx - 3, hy - 3, hx + 2, hy - 14, hx + 3, hy - 4], A.mix(fin, aur, 0.4), { gx: -0.5, gy: -0.8 });
+    P.poly([hx + 1, hy - 3, hx + 7, hy - 11, hx + 6, hy - 2], fin, { gx: -0.5, gy: -0.8 });
+    P.poly([hx - 7, hy + 2, hx + 13, hy + 4 + jaw, hx + 12, hy + 7 + jaw, hx - 5, hy + 7], A.shade(skin, -0.1), { gx: -0.3, gy: -0.6 });
+    P.poly([hx - 4, hy + 2, hx + 12, hy + 1.5, hx + 11, hy + 4 + jaw, hx - 2, hy + 5], PAL.ink);
+    P.ell(hx + 4, hy + 3 + jaw * 0.4, 4.5, 1.5 + jaw * 0.25, glow, { bias: 0.35 });
+    P.ell(hx + 4, hy + 3 + jaw * 0.4, 2, 0.8, '#ffffff', 'flat');
+    P.poly([hx - 8, hy - 4, hx + 14, hy - 1, hx + 13, hy + 2, hx - 6, hy + 3], skin, { gx: -0.5, gy: -0.8, base: 0.6 });
+    for (let i = 0; i < 5; i++) {
+      P.poly([hx + i * 2.6, hy + 1.6, hx + 1.2 + i * 2.6, hy + 1.6, hx + 0.6 + i * 2.6, hy + 3.6], '#f4f0ff');
+      P.poly([hx + 1 + i * 2.6, hy + 4 + jaw, hx + 2.2 + i * 2.6, hy + 4 + jaw, hx + 1.6 + i * 2.6, hy + 2 + jaw], '#f4f0ff');
+    }
+    glowEye(P, hx + 6, hy - 1.5, glow, 1.3, q.hurt);
+    glowEye(P, hx + 2, hy - 2.5, glow, 1.1, q.hurt);
+    glowEye(P, hx - 2, hy - 1.2, glow, 0.9, q.hurt);
+    const sh = [[8, 20], [56, 30], [12, 40], [58, 50], [24, 12]];
+    sh.forEach(function (s, i) {
+      const yy = s[1] + ((q.f + i) % 2 ? -1 : 1);
+      P.poly([s[0], yy - 3, s[0] + 1.8, yy, s[0], yy + 3, s[0] - 1.8, yy], i % 2 ? fin : aur, { gx: -0.5, gy: -0.6 });
+    });
+  }
+
+  function bboxOf(cv) {
+    const d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data;
+    let x0 = cv.width, y0 = cv.height, x1 = -1, y1 = -1;
+    for (let y = 0; y < cv.height; y++) for (let x = 0; x < cv.width; x++) {
+      if (d[(y * cv.width + x) * 4 + 3] > 0) {
+        if (x < x0) x0 = x;
+        if (x > x1) x1 = x;
+        if (y < y0) y0 = y;
+        if (y > y1) y1 = y;
+      }
+    }
+    return { x0: x0, y0: y0, x1: x1, y1: y1, w: x1 - x0 + 1, h: y1 - y0 + 1 };
+  }
+
+  function topCenter(cv, bb) {
+    const d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data;
+    const row = bb.y0 + 3;
+    let a = -1, z = -1;
+    for (let x = 0; x < cv.width; x++) if (d[(row * cv.width + x) * 4 + 3] > 0) { if (a < 0) a = x; z = x; }
+    return a < 0 ? (bb.x0 + bb.x1) / 2 : (a + z) / 2;
+  }
+
+  function bossHumanoidExtras(variant, cv, c, q) {
+    let bb = bboxOf(cv);
+    if (bb.x1 < 0) return cv;
+    const f = cv.width / 96;
+    const back = A.painter(cv.width, cv.height, f);
+    const front = A.painter(cv.width, cv.height, f);
+    const L = bb.x0 / f, R = bb.x1 / f, T = bb.y0 / f, B = bb.y1 / f;
+    const hx = topCenter(cv, bb) / f;
+    bb = { x0: L, x1: R, y0: T, y1: B, w: bb.w / f, h: bb.h / f };
+    const sway = q.pose === 'idle' ? q.f % 2 : 0;
+    if (variant === 'capitao_varrick') {
+      const px = L - 3;
+      back.cap(px, B, px, T - 2, 1.3, 1.1, '#5a3a2a');
+      back.ell(px, T - 3, 2.2, 2.2, PAL.gold);
+      const fl = [px, T, px - 22, T + 2 + sway, px - 17, T + 13 + sway, px - 23, T + 25 + sway, px, T + 22];
+      back.poly(fl, '#8b0000', { gx: -0.5, gy: -0.6, base: 0.55 });
+      back.line(px - 1, T, px - 22, T + 2 + sway, PAL.gold);
+      back.line(px - 1, T + 22, px - 23, T + 25 + sway, PAL.gold);
+      back.ell(px - 10, T + 11 + sway, 4, 4, PAL.gold, 'flat');
+      back.ell(px - 10, T + 11 + sway, 2.4, 2.4, '#8b0000', 'flat');
+      back.poly([hx - 10, T + 14, hx + 2, T + 14, R + 4, B - 2 + sway, L - 2, B - 1], '#6a0010', { gx: -0.5, gy: -0.5, base: 0.45 });
+      front.poly([hx - 9, T + 15, hx - 2, T + 12, hx + 3, T + 16, hx - 5, T + 19], PAL.gold, { gx: -0.6, gy: -0.8 });
+    } else if (variant === 'chefe_contrabando') {
+      const sx = (L + R) / 2;
+      back.line(sx - 12, T + 10, sx + 12, B - 6, '#c8d0e0');
+      back.line(sx - 12, T + 11, sx + 12, B - 5, '#8a90a8');
+      back.line(sx + 12, T + 10, sx - 12, B - 6, '#c8d0e0');
+      back.line(sx + 12, T + 11, sx - 12, B - 5, '#8a90a8');
+      back.ell(sx - 12, T + 10, 1.6, 1.6, PAL.gold, 'flat');
+      back.ell(sx + 12, T + 10, 1.6, 1.6, PAL.gold, 'flat');
+      back.ell(L - 6, B - 6, 8, 7, '#7a5a3a');
+      back.cap(L - 6, B - 13, L - 5, B - 16, 2, 1.4, '#5a3a2a');
+      for (let i = 0; i < 6; i++) back.ell(L - 12 + i * 2.4, B - 1 + (i % 2), 1.6, 1, PAL.gold, 'flat');
+      front.poly([hx - 13, T + 4, hx + 13, T + 4, hx + 10, T + 7, hx - 10, T + 7], '#1a1a2a', { gx: -0.4, gy: -0.6 });
+      front.poly([hx - 7, T + 5, hx - 5, T - 5, hx + 5, T - 5, hx + 7, T + 5], '#2a2a3a', { gx: -0.5, gy: -0.7 });
+      front.line(hx - 12, T + 4, hx + 12, T + 4, PAL.gold);
+      front.line(hx - 6, T + 1, hx + 6, T + 1, A.shade(PAL.gold, -0.3));
+      front.cap(hx - 4, T - 3, hx - 14, T - 12 - sway, 1.8, 0.6, '#ff4f6d');
+      front.cap(hx - 6, T - 2, hx - 13, T - 8 - sway, 1, 0.5, PAL.gold);
+    } else if (variant === 'lyra_corrompida') {
+      const sx = hx;
+      const sy = T + 16;
+      const fl = q.pose === 'idle' ? (q.f % 2 ? 2 : 0) : q.cast ? -3 : 0;
+      for (let side = -1; side <= 1; side += 2) {
+        for (let i = 0; i < 5; i++) {
+          const ex = sx + side * (14 + i * 4);
+          const ey = sy - 12 + i * 6 - fl;
+          back.poly([sx + side * 2, sy, ex, ey, ex + side * 2, ey + 6, sx + side * 3, sy + 4], A.mix('#2a2433', '#ff4f6d', 0.08 * i), { gx: side * 0.4, gy: -0.6, base: 0.45 });
+          back.line(sx + side * 2, sy, ex, ey, A.shade('#ff4f6d', -0.25));
+        }
+      }
+      for (let i = 0; i < 8; i++) {
+        const ex = L - 6 + ((i * 37) % (bb.w + 12));
+        const ey = T + ((i * 23 + q.f * 5) % bb.h);
+        front.dot(ex, ey, i % 2 ? '#ff7a59' : '#ff4f6d');
+      }
+      back.ell((L + R) / 2, B, bb.w * 0.6, 2.4, '#ff4f6d', 'flat');
+      back.ell((L + R) / 2, B, bb.w * 0.45, 1.4, '#ffb347', 'flat');
+    } else {
+      return cv;
+    }
+    const bk = back.finish({ rim: false, top: 0.12, outline: PAL.ink, sel: 0.3 });
+    const fr = front.finish({ rim: false, top: false, outline: PAL.ink, sel: 0.3 });
+    const mc = A.makeCanvas(cv.width, cv.height);
+    mc.ctx.drawImage(bk, 0, 0);
+    mc.ctx.drawImage(cv, 0, 0);
+    mc.ctx.drawImage(fr, 0, 0);
+    return mc.canvas;
+  }
+
   const CREATURES = { slime: drawSlime, wolf: drawWolf, bat: drawBat, golem: drawGolem, plant: drawPlant, spirit: drawSpirit, drake: drawDrake, beast: drawBeast };
   const HUMANOIDS = { bandit: 1, skeleton: 1, mage: 1, knight: 1, humanoid: 1, boss: 1 };
 
@@ -1520,11 +1771,19 @@
         mc.ctx.drawImage(cv, 0, 0);
         cv = mc.canvas;
       }
+      if (def.variant) cv = bossHumanoidExtras(def.variant, cv, c, q);
       return cv;
     }
     const P = A.painter(64 * size, 64 * size, size);
     P.setLight(-0.45, -0.75, 0.5);
-    CREATURES[type](P, c, q.pose === 'dead' ? ePose('hurt', 0) : q);
+    const qq = q.pose === 'dead' ? ePose('hurt', 0) : q;
+    if (def.variant === 'grifo_negro') drawGriffin(P, c, qq);
+    else if (def.variant === 'devorador_auroras') drawDevourer(P, c, qq);
+    else if (def.variant === 'lobo_alfa') {
+      alphaManeBack(P, c, qq);
+      drawWolf(P, [A.shade(c[0], 0.05), c[1], c[2]], qq);
+      alphaFront(P, c, qq);
+    } else CREATURES[type](P, c, qq);
     if (q.cast) P.outline(A.shade(c[type === 'golem' || type === 'spirit' ? 1 : type === 'slime' ? 0 : 1], 0.3), 0.9);
     let cv = P.finish({ rim: { dx: -1, dy: 0, color: '#fff6e0', amt: 0.16 }, top: 0.1 });
     if (type === 'spirit') cv = translucent(cv, c[0]);

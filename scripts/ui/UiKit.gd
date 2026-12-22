@@ -277,6 +277,14 @@ static func portrait_frame(tex: Texture2D, size: int = 64, border: Color = GOLD)
 	p.add_theme_stylebox_override("panel", s)
 	p.custom_minimum_size = Vector2(size + 2, size + 2)
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if tex != null and tex.get_width() < 200:
+		var bg := TextureRect.new()
+		bg.texture = Art.portrait_bg()
+		bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		bg.stretch_mode = TextureRect.STRETCH_SCALE
+		bg.custom_minimum_size = Vector2(size, size)
+		bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		p.add_child(bg)
 	var tr := TextureRect.new()
 	tr.name = "Portrait"
 	tr.texture = tex

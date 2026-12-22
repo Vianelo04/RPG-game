@@ -34,7 +34,7 @@ func _init(size_px: float = 116.0) -> void:
 func set_character(id: String, e: String = "neutral") -> void:
 	var same := id == char_id
 	char_id = id
-	accent = Db.char_color(id) if id != "" else UiKit.GOLD
+	accent = UiKit.GOLD
 	hd = id != "" and Art.has_hd_portrait(id)
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR if hd else CanvasItem.TEXTURE_FILTER_NEAREST
 	set_expr(e, not same)
@@ -135,10 +135,10 @@ func _draw() -> void:
 	draw_rect(Rect2(o + Vector2(1, 1), Vector2(fs - 2, fs - 2)), UiKit.NAVY_DARK)
 	var inner := Rect2(o + Vector2(2, 2), Vector2(fs - 4, fs - 4))
 	if not hd:
-		for i in 6:
-			var c := accent.darkened(0.82 - i * 0.04)
-			c.a = 1.0
-			draw_rect(Rect2(inner.position.x, inner.position.y + inner.size.y * i / 6.0, inner.size.x, inner.size.y / 6.0 + 1), c)
+		draw_texture_rect(Art.portrait_bg(), inner, false, Color(0.55, 0.55, 0.6) if dim else Color.WHITE)
+		var hz := inner.position.y + inner.size.y * 0.78
+		draw_rect(Rect2(inner.position.x, hz, inner.size.x, inner.end.y - hz), Color(0.05, 0.03, 0.1, 0.35))
+		draw_rect(Rect2(inner.position.x + 4, inner.position.y + 4, inner.size.x - 8, inner.size.y - 8), Color(UiKit.GOLD.r, UiKit.GOLD.g, UiKit.GOLD.b, 0.18), false, 1.0)
 	var tint := Color.WHITE
 	match expr:
 		"sad":
@@ -153,10 +153,16 @@ func _draw() -> void:
 		if hd:
 			draw_texture_rect(tex, inner, false, tint)
 		else:
-			var avail := fs - 4.0
-			var ps := floorf(avail / 96.0) * 96.0 if avail >= 96.0 else (48.0 if avail >= 48.0 else avail)
-			var r := Rect2(o + Vector2((fs - ps) * 0.5, (fs - ps) * 0.5), Vector2(ps, ps))
-			draw_texture_rect(tex, r, false, tint)
+			var avail := floorf(fs - 4.0)
+			var tw := float(tex.get_width())
+			var th := float(tex.get_height())
+			var k := maxf(1.0, floorf(avail / tw))
+			var vis := minf(th, floorf(avail / k))
+			var vw := minf(tw, floorf(avail / k))
+			var src := Rect2((tw - vw) * 0.5, th - vis, vw, vis)
+			var dsz := Vector2(vw, vis) * k
+			var dpos := (inner.position + Vector2((inner.size.x - dsz.x) * 0.5, inner.size.y - dsz.y)).floor()
+			draw_texture_rect_region(tex, Rect2(dpos, dsz), src, tint)
 	if expr == "determined" and not dim:
 		var a := 0.35 + 0.35 * sin(fx_t * 6.0)
 		draw_rect(Rect2(o + Vector2(1, 1), Vector2(fs - 2, fs - 2)), Color(UiKit.GOLD.r, UiKit.GOLD.g, UiKit.GOLD.b, a), false, 1.0)
@@ -180,4 +186,23 @@ func _draw() -> void:
 	if bubble != "" and bubble_t > 0.0 and not dim:
 		var pop := clampf((1.6 - bubble_t) / 0.12, 0.0, 1.0)
 		var bob := roundf(sin(fx_t * 5.0) * 1.0)
-		PixelGlyph.draw_bubble(self, bubble, o + Vector2(fs - 10, 22 + bob), 2.0, pop)
+		if bubble == "anger":
+			_draw_vein(o + Vector2(fs - 16, 16 + bob), pop)
+		else:
+			PixelGlyph.draw_bubble(self, bubble, o + Vector2(fs - 10, 22 + bob), 2.0, pop)
+
+
+func _draw_vein(c: Vector2, pop: float) -> void:
+	var s := roundf(2.0 * pop)
+	if s <= 0.0:
+		return
+	var red := Color("#ff3b4a")
+	var dark := Color("#7a0a1a")
+	var arms := [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]
+	for a: Vector2 in arms:
+		var base := c + a * s * 1.5
+		for k in 2:
+			var col := dark if k == 0 else red
+			var off := Vector2(1, 1) if k == 0 else Vector2.ZERO
+			draw_rect(Rect2((base + off + Vector2(a.x * s, 0)).round(), Vector2(s * 2, s)), col)
+			draw_rect(Rect2((base + off + Vector2(0, a.y * s)).round(), Vector2(s, s * 2)), col)

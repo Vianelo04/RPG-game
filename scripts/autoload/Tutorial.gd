@@ -3,7 +3,7 @@ extends Node
 signal opened(id: String)
 signal closed(id: String)
 
-const IDS := ["move", "talk", "run", "chest", "sign", "encounter", "battle_attack", "battle_skill", "battle_item", "battle_guard", "battle_flee", "battle_swap", "victory", "levelup", "menu", "menu_items", "menu_equip", "menu_skills", "menu_status", "menu_quests", "menu_party", "menu_journal", "menu_settings", "menu_save", "shop", "shop_sell", "fasttravel", "waystone", "speed", "party_join", "quest_new", "side_quest"]
+const IDS := ["move", "talk", "run", "chest", "sign", "encounter", "battle_attack", "battle_skill", "battle_item", "battle_guard", "battle_flee", "battle_swap", "victory", "levelup", "menu", "menu_items", "menu_equip", "menu_skills", "menu_status", "menu_quests", "menu_party", "menu_journal", "menu_settings", "menu_save", "shop", "shop_sell", "fasttravel", "waystone", "speed", "party_join", "quest_new", "side_quest", "minimap", "worldmap"]
 const GUIDE := "edda"
 const MIN_SHOW := 0.35
 

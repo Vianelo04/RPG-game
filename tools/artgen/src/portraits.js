@@ -940,6 +940,10 @@
     overlays(P, L, E);
     const ch = P.finish({ rim: { dx: 1, dy: 0, color: A.mix(L.accent, PAL.cream, 0.25), amt: 0.42 }, top: 0.14, sel: 0.3 });
     const mc = A.makeCanvas(SIZE, SIZE);
+    if (A.PORTRAIT_BARE) {
+      mc.ctx.drawImage(ch, 0, 0);
+      return mc.canvas;
+    }
     mc.ctx.drawImage(drawBg(L), 0, 0);
     mc.ctx.drawImage(ch, 0, 0);
     const vg = mc.ctx.createLinearGradient(0, 70, 0, 96);
@@ -956,7 +960,7 @@
     const o = opts || {};
     const e = EXPR[expr] ? expr : 'neutral';
     const blink = !!o.blink;
-    return A.cached('pt|' + A.lookKey(look) + '|' + e + '|' + (blink ? 1 : 0), function () {
+    return A.cached('pt|' + (A.PORTRAIT_BARE ? 'b|' : '') + A.lookKey(look) + '|' + e + '|' + (blink ? 1 : 0), function () {
       return drawPortrait(look, e, blink);
     });
   };

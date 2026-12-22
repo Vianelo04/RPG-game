@@ -27,6 +27,7 @@ var current_scene_path := ""
 var auto_quest_toasts := true
 var transitioning := false
 var battle_ctx: Dictionary = {}
+var retry_ctx: Dictionary = {}
 
 var overlay_layer: CanvasLayer
 var toast_layer: CanvasLayer
@@ -191,6 +192,7 @@ func toast(text: String, color: Color = Color(0.92, 0.92, 0.95)) -> void:
 func goto(path: String, params: Dictionary = {}, fade: float = 0.3) -> void:
 	if transitioning:
 		await _wait_transition()
+	retry_ctx = {}
 	transitioning = true
 	if fade > 0.0:
 		await _fade_to(1.0, fade)
@@ -350,6 +352,13 @@ func start_battle(opts: Dictionary) -> void:
 		"dir": state.get("dir", "down"),
 		"music": Music.current(),
 	}
+	if _retryable(opts) and not state.is_empty():
+		battle_ctx["snapshot"] = {
+			"members": (state.get("members", {}) as Dictionary).duplicate(true),
+			"inventory": (state.get("inventory", {}) as Dictionary).duplicate(true),
+			"gold": gold(),
+			"party": (state.get("party", []) as Array).duplicate(),
+		}
 	transitioning = true
 	Sfx.play("encounter")
 	await _fade_to(1.0, 0.35)
@@ -389,6 +398,11 @@ func end_battle(result: String, data: Variant = null) -> void:
 	var opts: Dictionary = ctx.get("opts", {})
 	var on_lose = opts.get("on_lose", "gameover")
 	if result == "lose" and not (on_lose is Callable and on_lose.is_valid()):
+		if ctx.has("snapshot") and _detached_scene and is_instance_valid(_detached_scene):
+			retry_ctx = ctx
+			await _show_retry_screen()
+			battle_finished.emit(result)
+			return
 		_free_detached()
 		_stash_clear()
 		game_over()
@@ -443,6 +457,66 @@ func end_battle(result: String, data: Variant = null) -> void:
 			cb.call(data)
 		else:
 			cb.call()
+
+
+func _retryable(opts: Dictionary) -> bool:
+	if bool(opts.get("boss", false)):
+		return true
+	for id in opts.get("enemies", []):
+		if bool(Db.enemies.get(str(id), {}).get("boss", false)):
+			return true
+	return false
+
+
+func can_retry() -> bool:
+	return not retry_ctx.is_empty() and _detached_scene != null and is_instance_valid(_detached_scene)
+
+
+func _show_retry_screen() -> void:
+	transitioning = true
+	await _fade_to(1.0, 0.35)
+	_swap_scene(GAME_OVER_SCENE, {"retry": true})
+	await get_tree().process_frame
+	await _fade_to(0.0, 0.3)
+	transitioning = false
+
+
+func _restore_dict(target: Dictionary, src: Dictionary) -> void:
+	target.clear()
+	target.merge(src.duplicate(true), true)
+
+
+func retry_battle() -> bool:
+	if not can_retry():
+		return false
+	if transitioning:
+		await _wait_transition()
+	var ctx := retry_ctx
+	retry_ctx = {}
+	var snap: Dictionary = ctx.get("snapshot", {})
+	if snap.get("members") is Dictionary and state.get("members") is Dictionary:
+		var members: Dictionary = state["members"]
+		for id in snap["members"]:
+			if members.get(id) is Dictionary:
+				_restore_dict(members[id], snap["members"][id])
+			else:
+				members[id] = (snap["members"][id] as Dictionary).duplicate(true)
+	if snap.get("inventory") is Dictionary and state.get("inventory") is Dictionary:
+		_restore_dict(state["inventory"], snap["inventory"])
+	if snap.has("gold"):
+		state["gold"] = int(snap["gold"])
+		gold_changed.emit(gold())
+	if snap.get("party") is Array:
+		state["party"] = (snap["party"] as Array).duplicate()
+	Party.heal_all()
+	battle_ctx = ctx
+	transitioning = true
+	await _fade_to(1.0, 0.3)
+	_swap_scene(BATTLE_SCENE, ctx.get("opts", {}))
+	await get_tree().process_frame
+	await _fade_to(0.0, 0.3)
+	transitioning = false
+	return true
 
 
 func _stash_clear() -> void:

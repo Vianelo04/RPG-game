@@ -227,19 +227,13 @@ static func sprite(ci: CanvasItem, tex: Texture2D, pos: Vector2, s: float = 1.0,
 
 
 static func dither_disc(ci: CanvasItem, center: Vector2, radius: float, col: Color, levels: int = 3) -> void:
-	var r := int(ceil(radius))
-	var cx := int(round(center.x))
-	var cy := int(round(center.y))
-	for y in range(-r, r + 1):
-		for x in range(-r, r + 1):
-			var d := sqrt(float(x * x + y * y)) / maxf(radius, 0.001)
-			if d > 1.0:
-				continue
-			var lv := 1.0 - d
-			var th := float(((x + 64) % 2) * 2 + ((y + 64) % 2)) / 4.0 + 0.125
-			if lv * float(levels) - floor(lv * float(levels)) < th and lv < 0.66:
-				continue
-			ci.draw_rect(Rect2(cx + x, cy + y, 1, 1), Color(col.r, col.g, col.b, col.a * clampf(0.35 + lv, 0.0, 1.0)))
+	var steps := clampi(int(radius / 3.0), 4, 12)
+	var c := center.round()
+	var a := col.a / float(steps) * 1.15
+	for i in steps:
+		var f := 1.0 - float(i) / float(steps)
+		var r := maxf(1.0, roundf(radius * f))
+		ci.draw_circle(c, r, Color(col.r, col.g, col.b, a))
 
 
 static func glow(ci: CanvasItem, center: Vector2, radius: float, col: Color) -> void:

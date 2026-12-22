@@ -36,7 +36,9 @@ void fragment() {
 	float a1 = lf(l1, p);
 	float a2 = lf(l2, p);
 	float L = clamp(a0 + a1 + a2, 0.0, 1.0);
-	L = clamp(floor(L * steps + d) / steps, 0.0, 1.0);
+	float bands = max(steps * 3.0, 8.0);
+	L = clamp(floor(L * bands + 0.5 + (d - 0.5) * 0.15) / bands, 0.0, 1.0);
+	L = L * L * (3.0 - 2.0 * L);
 	vec3 lc = (lc0.rgb * a0 + lc1.rgb * a1 + lc2.rgb * a2) / max(a0 + a1 + a2, 0.0001);
 	vec3 col = mix(ambient.rgb, lc, L);
 	float alpha = mix(darkness, tint * min(a0 + a1 + a2, 1.0), L);

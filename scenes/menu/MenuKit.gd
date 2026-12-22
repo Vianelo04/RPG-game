@@ -41,7 +41,7 @@ static func face_tex(id: String, size: int) -> Texture2D:
 			img.convert(Image.FORMAT_RGBA8)
 			if img.get_width() != size or img.get_height() != size:
 				var hd := Art.has_hd_portrait(id)
-				img.resize(size, size, Image.INTERPOLATE_LANCZOS if hd else Image.INTERPOLATE_BILINEAR)
+				img.resize(size, size, Image.INTERPOLATE_LANCZOS if hd else (Image.INTERPOLATE_NEAREST if size % img.get_width() == 0 or size > img.get_width() else Image.INTERPOLATE_LANCZOS))
 			out = ImageTexture.create_from_image(img)
 	_faces[key] = out
 	return out
@@ -59,6 +59,14 @@ static func face(id: String, size: int, border: Color = UiKit.GOLD_DIM, bg: Colo
 	p.custom_minimum_size = Vector2(size + 2, size + 2)
 	p.size = Vector2(size + 2, size + 2)
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if id != "" and not Art.has_hd_portrait(id):
+		var bgr := TextureRect.new()
+		bgr.texture = Art.portrait_bg()
+		bgr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		bgr.stretch_mode = TextureRect.STRETCH_SCALE
+		bgr.custom_minimum_size = Vector2(size, size)
+		bgr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		p.add_child(bgr)
 	var tr := TextureRect.new()
 	tr.texture = face_tex(id, size) if id != "" else null
 	tr.custom_minimum_size = Vector2(size, size)
@@ -173,12 +181,12 @@ static func wrap_text(text: String, width: float) -> PackedStringArray:
 				line = tk.strip_edges(true, false)
 			else:
 				line = cand
-			while text_width(line) > width and line.length() > 1:
+			while text_width(line.strip_edges(false, true)) > width and line.strip_edges(false, true).length() > 1:
 				var cut := line.length() - 1
 				while cut > 1 and text_width(line.substr(0, cut)) > width:
 					cut -= 1
-				out.append(line.substr(0, cut))
-				line = line.substr(cut)
+				out.append(line.substr(0, cut).strip_edges(false, true))
+				line = line.substr(cut).strip_edges(true, false)
 		out.append(line.strip_edges(false, true))
 	return out
 

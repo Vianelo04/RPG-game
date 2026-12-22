@@ -622,5 +622,10 @@
   "credits_created": "Creado por",
   "credits_cast": "Reparto",
   "credits_thanks": "¡Gracias por jugar!",
-  "effect_restore_pct": "Restaura el {n}% de {stat}"
+  "effect_restore_pct": "Restaura el {n}% de {stat}",
+  "tut_minimap_title": "Minimapa",
+  "tut_minimap_text": "En la esquina inferior derecha está el minimapa de la zona. El punto rojo que parpadea eres tú; el cuadrado dorado que parpadea marca el objetivo o la salida que lleva hasta él. Pulsa M para ocultarlo o mostrarlo.",
+  "tut_worldmap_title": "Mapa del mundo",
+  "tut_worldmap_text": "Mantén pulsada M para abrir el mapa del mundo. Muestra dónde estás, el próximo objetivo, las piedras guía y las regiones aún sin explorar (???). Usa las flechas para ver cada lugar y X o M para cerrar.",
+  "gameover_retry_hint": "La batalla se reinicia con el grupo restaurado."
 }

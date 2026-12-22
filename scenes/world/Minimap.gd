@@ -111,6 +111,8 @@ func _process(delta: float) -> void:
 	redraw_t -= delta
 	if redraw_t <= 0.0 and visible:
 		redraw_t = 0.08
+		if world and world.hero and str(world.tileset) != "interior" and Tutorial.seen("move") and not Tutorial.seen("minimap") and not Game.input_blocked():
+			Tutorial.trigger("minimap")
 		if world and world.hero:
 			for n in world.npcs:
 				if (WorldInfo.objective_npc() != "") and (n.id == WorldInfo.objective_npc() or n.char_id == WorldInfo.objective_npc()) and not n.cloaked:

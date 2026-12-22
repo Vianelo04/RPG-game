@@ -89,6 +89,8 @@ func _ready() -> void:
 	_rebuild_info()
 	modulate.a = 0.0
 	create_tween().tween_property(self, "modulate:a", 1.0, 0.15)
+	if not travel:
+		Tutorial.trigger.call_deferred("worldmap")
 
 
 func _sep(p: Vector2, wd: float) -> ColorRect:
