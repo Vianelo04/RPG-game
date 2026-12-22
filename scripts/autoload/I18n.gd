@@ -24,7 +24,17 @@ func reload() -> void:
 	for l in LANGS:
 		var code: String = l["code"]
 		var d = Db.read_json("res://data/lang/%s.json" % code)
-		strings[code] = d if d is Dictionary else {}
+		var merged: Dictionary = d if d is Dictionary else {}
+		var dir := DirAccess.open("res://data/lang/%s" % code)
+		if dir:
+			var files := Array(dir.get_files())
+			files.sort()
+			for f in files:
+				if f.ends_with(".json"):
+					var extra = Db.read_json("res://data/lang/%s/%s" % [code, f])
+					if extra is Dictionary:
+						merged.merge(extra, true)
+		strings[code] = merged
 
 
 func is_supported(code: String) -> bool:

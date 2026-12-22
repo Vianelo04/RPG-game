@@ -44,10 +44,21 @@ func load_all() -> void:
 
 func _dict(name: String) -> Dictionary:
 	var path := "res://data/%s.json" % name
-	if not FileAccess.file_exists(path):
-		return {}
-	var v = read_json(path)
-	return v if v is Dictionary else {}
+	var out: Dictionary = {}
+	if FileAccess.file_exists(path):
+		var v = read_json(path)
+		if v is Dictionary:
+			out = v
+	var dir := DirAccess.open("res://data/%s" % name)
+	if dir:
+		var files := Array(dir.get_files())
+		files.sort()
+		for f in files:
+			if f.ends_with(".json"):
+				var extra = read_json("res://data/%s/%s" % [name, f])
+				if extra is Dictionary:
+					out.merge(extra, true)
+	return out
 
 
 static func read_json(path: String) -> Variant:
