@@ -2496,7 +2496,7 @@
    }
   ],
   "actions_per_round": 2,
-  "hardHp": 1.8
+  "hardHp": 1.15
  },
  "capitao_varrick": {
   "id": "capitao_varrick",

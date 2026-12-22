@@ -514,6 +514,9 @@ func retry_battle() -> bool:
 	else:
 		for m in Party.all_members():
 			Party.clamp_vitals(m)
+			var st := Stats.get_stats(m)
+			for k in ["hp", "mp", "sp"]:
+				m[k] = maxi(int(m.get(k, 0)), int(ceil(float(st[k]) * 0.5)))
 		party_changed.emit()
 	battle_ctx = ctx
 	transitioning = true

@@ -100,8 +100,18 @@ func buy_list() -> Array:
 		var it: Dictionary = Db.items.get(str(id), {})
 		if it.is_empty():
 			continue
+		if buy_left(str(id)) == 0:
+			continue
 		out.append({"id": str(id), "item": it, "price": buy_price(it), "count": Inventory.count(str(id))})
 	return out
+
+
+func buy_left(id: String) -> int:
+	var lim := int(Db.items.get(id, {}).get("buyLimit", -1))
+	if lim < 0:
+		return -1
+	var bought: Dictionary = Game.state.get("shopBought", {})
+	return maxi(0, lim - int(bought.get(id, 0)))
 
 
 func sell_list() -> Array:
@@ -395,6 +405,8 @@ func _choose(list: Array) -> void:
 	if tab == 0:
 		var have := Inventory.count(str(e["id"]))
 		var mx := mini(MAX_STACK - have, Game.gold() / maxi(1, int(e["price"])))
+		if buy_left(str(e["id"])) > 0:
+			mx = mini(mx, buy_left(str(e["id"])))
 		if have >= MAX_STACK:
 			Sfx.play("error")
 			say(I18n.t("shop_max_owned"), UiKit.BAD)
@@ -453,6 +465,10 @@ func _commit() -> void:
 			say(I18n.t("shop_no_gold"), UiKit.BAD)
 			return
 		Inventory.add(id, n)
+		if buy_left(id) >= 0:
+			if not Game.state.get("shopBought") is Dictionary:
+				Game.state["shopBought"] = {}
+			Game.state["shopBought"][id] = int(Game.state["shopBought"].get(id, 0)) + n
 		Sfx.play("coin")
 		say(I18n.t("shop_bought", {"item": Db.item_name(id), "n": n}), UiKit.GOOD)
 	else:

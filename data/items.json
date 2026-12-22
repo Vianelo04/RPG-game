@@ -1201,6 +1201,7 @@
   "category": "bonus",
   "tier": "superrare",
   "price": 550,
+  "buyLimit": 5,
   "icon": "gem",
   "use": "field",
   "target": "ally",

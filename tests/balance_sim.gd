@@ -769,7 +769,7 @@ func want(label: String) -> bool:
 func scenarios(diff: String) -> void:
 	var p1 := ["aren"]
 	var p2 := ["aren", "brann"]
-	var p3 := ["aren", "brann", "sef", "mira"]
+	var p3 := ["aren", "brann", "mira"]
 	var p4 := ["aren", "brann", "mira", "kael"]
 	var p5 := ["aren", "brann", "mira", "tova"]
 	var p6 := ["aren", "mira", "kael", "brann"]
