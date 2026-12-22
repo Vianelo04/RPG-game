@@ -5,8 +5,8 @@
   const X = A.Export = {};
 
   const DIRS = ['down', 'left', 'right', 'up'];
-  const POSES = [['idle', 4, 4], ['attack', 3, 10], ['cast', 2, 4], ['hurt', 1, 1], ['dead', 1, 1], ['guard', 1, 1], ['victory', 2, 3]];
-  const COLS = 4;
+  const POSES = [['idle', 4, 4], ['attack', 5, 12], ['cast', 2, 4], ['hurt', 1, 1], ['dead', 1, 1], ['guard', 1, 1], ['victory', 2, 3]];
+  const COLS = 5;
   const RES = 2;
   const EXPR = ['neutral', 'happy', 'sad', 'angry', 'surprised', 'determined', 'smirk', 'hurt', 'fear'];
   const HUMANOID = { bandit: 1, skeleton: 1, mage: 1, knight: 1, humanoid: 1, boss: 1 };
@@ -77,6 +77,10 @@
 
   X.charBattler = function (id, ch) {
     const fw = A.heroHDSize(1.2);
+    if (ch.look && ch.look.species === 'cat') {
+      const L = A.walkLook(id, ch.look);
+      return { url: battlerSheet(function (pose, f) { return A.catBattler(L, pose, f, fw); }, fw, fw), w: fw, h: fw };
+    }
     const url = battlerSheet(function (pose, f) {
       return A.heroHD(id, ch.look, pose, f, { classId: ch.classId, gear: { scale: 1.2 } });
     }, fw, fw);
@@ -93,6 +97,10 @@
     if (t === 'humanoid') Object.assign(g, { tunic: true });
     if (!g.weapon) delete g.weapon;
     g.scale = boss ? 1.6 : 1.2;
+    if (boss && (t === 'knight' || t === 'bandit')) {
+      g.space = 1.28;
+      g.tall = 1.3;
+    }
     return g;
   }
 

@@ -5,6 +5,9 @@ const DURATION := 2.6
 const MAX_VISIBLE := 4
 
 var life := DURATION
+var label: Label
+var tag := ""
+var count := 1
 
 
 static func push(text: String, color: Color = UiKit.TEXT, icon_name: String = "") -> Toast:
@@ -20,6 +23,22 @@ static func push(text: String, color: Color = UiKit.TEXT, icon_name: String = ""
 	return t
 
 
+static func find_tag(t: String) -> Toast:
+	if Game.toast_box == null:
+		return null
+	for c in Game.toast_box.get_children():
+		if c is Toast and (c as Toast).tag == t and (c as Toast).life > 0.6 and not c.is_queued_for_deletion():
+			return c
+	return null
+
+
+func retext(text: String) -> void:
+	if label:
+		label.text = text
+	life = maxf(life, DURATION - 0.2)
+	reset_size()
+
+
 func build(text: String, color: Color, icon_name: String) -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -32,6 +51,7 @@ func build(text: String, color: Color, icon_name: String) -> void:
 	if icon_name != "":
 		h.add_child(UiKit.icon_rect(icon_name, 16))
 	var l := UiKit.label(text, UiKit.FONT_SIZE, color)
+	label = l
 	h.add_child(l)
 	add_child(h)
 	size_flags_horizontal = Control.SIZE_SHRINK_BEGIN

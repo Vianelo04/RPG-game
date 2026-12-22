@@ -35,6 +35,8 @@ var marker := false
 var marker_t := 0.0
 var is_hero := false
 var follower := false
+var lane_side := 0.0
+var lane := 0.0
 var carry := 0.0
 var turn_hold := 0.0
 
@@ -66,7 +68,15 @@ func px() -> Vector2:
 
 func sync_pos() -> void:
 	var p := px()
-	position = Vector2(roundf(p.x) + TS * 0.5, roundf(p.y) + TS)
+	position = Vector2(roundf(p.x + lane) + TS * 0.5, roundf(p.y) + TS)
+
+
+func update_lane(delta: float) -> void:
+	if not follower:
+		lane = 0.0
+		return
+	var want := lane_side if dir == "up" or dir == "down" else 0.0
+	lane = move_toward(lane, want, delta * 40.0)
 
 
 func start_move(d: String, spd: float) -> void:

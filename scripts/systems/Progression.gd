@@ -14,6 +14,12 @@ const DIFF := {
 	"hero": {"hp_early": 1.5, "hp_late": 4.0, "dmg_early": 2.16, "dmg_late": 1.68, "boss_hp": 2.0, "boss_dmg": 1.2, "heal_drop": 0.5, "smart": true, "full_heal": false, "retry_heal": false},
 }
 const BOSS_DMG_EARLY := 1.25
+const OPEN_REGIONS := ["costa_leste", "gruta_farol", "vale_fundo", "pedreira_funda", "ermo_ambar", "torre_ventos"]
+const FRAG_HP := 0.15
+const FRAG_DMG := 0.08
+const FRAG_BOSS_HP := 0.1
+const FRAG_BOSS_DMG := 0.05
+const FRAG_LV := 2
 const BONUS_BATTLES := 5
 const STAT_BONUS_AP := 60
 
@@ -85,6 +91,16 @@ static func is_early(enemy_id: String) -> bool:
 	return int(num(e.get("level"), 1.0)) < 8
 
 
+static func open_steps(enemy_id: String) -> int:
+	if Game.state.is_empty() or not OPEN_REGIONS.has(enemy_region(enemy_id)):
+		return 0
+	return Story.fragments()
+
+
+static func open_level_bonus(enemy_id: String) -> int:
+	return open_steps(enemy_id) * FRAG_LV
+
+
 static func enemy_hp_mult(enemy_id: String) -> float:
 	var e: Dictionary = Db.enemies.get(enemy_id, {})
 	var m := float(diff_value("hp_early" if is_early(enemy_id) else "hp_late"))
@@ -92,7 +108,7 @@ static func enemy_hp_mult(enemy_id: String) -> float:
 		m = float(diff_value("boss_hp"))
 	if difficulty() != "easy" and e.has("hardHp"):
 		m = num(e["hardHp"], m)
-	return m * Postgame.ng_mult(enemy_id, "hp")
+	return m * Postgame.ng_mult(enemy_id, "hp") * (1.0 + (FRAG_BOSS_HP if bool(e.get("boss", false)) else FRAG_HP) * open_steps(enemy_id))
 
 
 static func enemy_dmg_mult(enemy_id: String) -> float:
@@ -102,8 +118,8 @@ static func enemy_dmg_mult(enemy_id: String) -> float:
 		var m := float(diff_value("boss_dmg"))
 		if early and difficulty() != "easy":
 			m *= BOSS_DMG_EARLY
-		return m * (num(e["hardDmg"], 1.0) if difficulty() != "easy" and e.has("hardDmg") else 1.0) * Postgame.ng_mult(enemy_id, "dmg")
-	return float(diff_value("dmg_early" if early else "dmg_late")) * Postgame.ng_mult(enemy_id, "dmg")
+		return m * (num(e["hardDmg"], 1.0) if difficulty() != "easy" and e.has("hardDmg") else 1.0) * Postgame.ng_mult(enemy_id, "dmg") * (1.0 + FRAG_BOSS_DMG * open_steps(enemy_id))
+	return float(diff_value("dmg_early" if early else "dmg_late")) * Postgame.ng_mult(enemy_id, "dmg") * (1.0 + FRAG_DMG * open_steps(enemy_id))
 
 
 static func heal_drop_mult() -> float:

@@ -196,13 +196,20 @@ func show_banner(nm: String, sub: String) -> void:
 	banner.visible = true
 	banner.reset_size()
 	var x := roundf((640.0 - banner.size.x) * 0.5)
-	banner.position = Vector2(x, BANNER_Y + 10.0)
+	var by := BANNER_Y
+	if minimap != null and minimap_on and minimap.visible:
+		var left := minimap.position.x - 8.0
+		if banner.size.x <= left - 16.0:
+			x = roundf((left - banner.size.x) * 0.5)
+		else:
+			by = minf(BANNER_Y, map_tag.position.y - banner.size.y - 6.0)
+	banner.position = Vector2(x, by + 10.0)
 	banner.modulate.a = 0.0
 	if banner_tw and banner_tw.is_valid():
 		banner_tw.kill()
 	banner_tw = create_tween()
 	banner_tw.tween_property(banner, "modulate:a", 1.0, 0.35)
-	banner_tw.parallel().tween_property(banner, "position:y", BANNER_Y, 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	banner_tw.parallel().tween_property(banner, "position:y", by, 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	banner_tw.tween_interval(2.0)
 	banner_tw.tween_property(banner, "modulate:a", 0.0, 0.5)
 	banner_tw.tween_callback(func(): banner.visible = false)

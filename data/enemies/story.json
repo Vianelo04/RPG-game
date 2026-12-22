@@ -31,7 +31,7 @@
    "ja": "殻は灰色に、石板のように硬くなった。"
   },
   "classId": "beast",
-  "level": 11,
+  "level": 12,
   "ai": "tank",
   "skills": [
    "e_pinca",
@@ -47,7 +47,7 @@
    "size": 1
   },
   "stats": {
-   "hp": 300,
+   "hp": 360,
    "mp": 50,
    "sp": 60,
    "atk": 27,
@@ -90,7 +90,7 @@
    "ja": "人間のように叫ぶ。誰も好まない。"
   },
   "classId": "beast",
-  "level": 11,
+  "level": 12,
   "ai": "aggressive",
   "skills": [
    "e_mergulho",
@@ -106,7 +106,7 @@
    "size": 1
   },
   "stats": {
-   "hp": 200,
+   "hp": 240,
    "mp": 50,
    "sp": 60,
    "atk": 28,

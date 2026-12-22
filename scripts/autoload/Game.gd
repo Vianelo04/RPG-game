@@ -167,7 +167,15 @@ func on_quest_notice(n: Dictionary) -> void:
 			col = Color(1.0, 0.82, 0.35)
 		elif kind == "start":
 			col = Color(0.6, 1.0, 0.65)
-		Toast.push(str(n.get("text", "")), col)
+		var prev: Toast = Toast.find_tag("quest_start") if kind == "start" else null
+		if prev != null:
+			prev.count += 1
+			var many: Dictionary = {"pt": "{n} novas missões", "en": "{n} new quests", "it": "{n} nuove missioni", "es": "{n} misiones nuevas", "ja": "新クエスト×{n}"}
+			prev.retext(str(many.get(I18n.lang, many["en"])).replace("{n}", str(prev.count)))
+		else:
+			var t := Toast.push(str(n.get("text", "")), col)
+			if t != null and kind == "start":
+				t.tag = "quest_start"
 		if kind == "start" and in_game():
 			Tutorial.trigger("side_quest" if str(n.get("quest_kind", "")) == "side" else "quest_new")
 

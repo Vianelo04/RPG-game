@@ -14,6 +14,7 @@ const ALLOC := {
 }
 const RANDOM_FIGHTS := {"trilha_vagalumes": 6, "bosque_sussurrante": 7, "cavernas_cristal": 8, "costa_leste": 4, "gruta_farol": 5, "vale_fundo": 4, "pedreira_funda": 5, "ermo_ambar": 4, "torre_ventos": 5, "picos_gelidos": 8, "fortaleza_rubra": 8, "ruinas_celestes": 8, "santuario_veu": 8}
 const AREA_ORDER := ["trilha_vagalumes", "bosque_sussurrante", "cavernas_cristal", "costa_leste", "gruta_farol", "vale_fundo", "pedreira_funda", "ermo_ambar", "torre_ventos", "picos_gelidos", "fortaleza_rubra", "ruinas_celestes", "santuario_veu"]
+const MARK_FRAGS := {"vale_entry": ["frag_costa"], "colosso_brasa": ["frag_costa"], "ermo_entry": ["frag_costa", "frag_vale"], "harpia_ambar": ["frag_costa", "frag_vale"]}
 const JOIN := {"brann": "bosque_entry", "sef": "costa_entry", "mira": "cavernas_entry", "kael": "ermo_entry", "tova": "fortaleza_entry"}
 const SHOPS_PG := ["mercearia_ivone", "ferraria_oswin", "emporio_pino", "ferraria_durval", "acampamento_hakon", "botica_zeferina", "loja_boreal"]
 const PG_FIGHTS := {"norte_claro": 8, "poco_cinza": 6, "abismo_auroras": 8}
@@ -399,6 +400,9 @@ func setup_party(ids: Array, level: int, shops: Array, inv: Dictionary, mark: St
 	st["party"] = ids.duplicate()
 	st["roster"] = ids.duplicate()
 	st["inventory"] = inv.duplicate()
+	var frags: Array = MARK_FRAGS.get(mark, [])
+	for f in frags:
+		Game.set_flag(str(f), true)
 
 
 func est_damage(actor: Dictionary, info: Dictionary, t: Dictionary) -> float:

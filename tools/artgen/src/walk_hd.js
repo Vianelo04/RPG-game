@@ -449,6 +449,7 @@
 
   A.walkFrameHD = function (id, look, dir, frame) {
     const L = A.walkLook(id, look);
+    if (L.species === 'cat' && A.catWalk) return A.catWalk(L, dir, frame);
     return drawWalkHD(L, dir, frame);
   };
 })();

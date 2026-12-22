@@ -910,6 +910,7 @@
   }
 
   function drawPortrait(look, expr, blink) {
+    if (look && look.species === 'cat' && A.catPortrait) return A.catPortrait(look, expr, blink);
     const L = A.normLook(look);
     const E = EXPR[expr] || EXPR.neutral;
     const B = buildInfo(L.build);

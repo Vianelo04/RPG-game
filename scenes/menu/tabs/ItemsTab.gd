@@ -94,18 +94,14 @@ func build() -> void:
 		var sel := i == index
 		add(K.row_bg(Rect2(2, y, LIST_W - 4, K.ROW), sel, focused and mode == "list"))
 		var ic := K.icon(str(e["item"].get("icon", "potion")))
-		ic.position = Vector2(8, y + 1)
+		ic.position = Vector2(10, y + 1)
 		ic.size = Vector2(16, 16)
 		add(ic)
 		var col := UiKit.tier_color(str(e["item"].get("tier", "common")))
 		var nw := LIST_W - 70
 		if Inventory.is_new(id):
-			var tag := I18n.t("item_new")
-			var tw := K.text_width(tag) + 6
-			nw -= tw + 8
-			add(K.box(Rect2(LIST_W - 46 - tw, y + 2, tw, 14), Color("#1f4a2a"), UiKit.GOOD, 0))
-			add(K.lbl(tag, UiKit.GOOD, Vector2(LIST_W - 46 - tw, y), tw, HORIZONTAL_ALIGNMENT_CENTER))
-		add(K.lbl(Db.item_name(id), col, Vector2(28, y + 1), nw))
+			add(K.box(Rect2(2, y + 6, 6, 6), UiKit.GOOD, Color("#1f4a2a"), 0))
+		add(K.lbl(Db.item_name(id), col, Vector2(30, y + 1), nw - 2))
 		add(K.lbl("x%d" % int(e["count"]), UiKit.TEXT_DIM, Vector2(LIST_W - 44, y + 1), 36, HORIZONTAL_ALIGNMENT_RIGHT))
 	K.scroll_marks(self, LIST_W - 14, top - 4, H - 16, start, vis, list.size())
 	var dx := LIST_W + 8

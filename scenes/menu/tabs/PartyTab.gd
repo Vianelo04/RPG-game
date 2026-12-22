@@ -88,11 +88,14 @@ func _card(id: String, r: Rect2, rr: int, cc: int, big: bool) -> void:
 		add(b2)
 		add(K.lbl(Db.char_name(id), UiKit.GOLD if sel else UiKit.TEXT, r.position + Vector2(4, 56), r.size.x - 8, HORIZONTAL_ALIGNMENT_CENTER))
 	else:
-		var f2 := K.face(id, 32, Db.char_color(id))
-		f2.position = r.position + Vector2(5, 5)
+		var f2 := K.face(id, 28, Db.char_color(id))
+		f2.position = r.position + Vector2(4, 7)
 		add(f2)
-		add(K.lbl(Db.char_name(id), UiKit.GOLD if sel else UiKit.TEXT, r.position + Vector2(42, 4), r.size.x - 46))
-		add(K.lbl("%s%d" % [I18n.t("ui_lv_short"), int(m.get("level", 1))], UiKit.TEXT_DIM, r.position + Vector2(42, 20), r.size.x - 46))
+		add(K.lbl(Db.char_name(id), UiKit.GOLD if sel else UiKit.TEXT, r.position + Vector2(36, 4), r.size.x - 38))
+		var lv_txt := "%s%d" % [I18n.t("ui_lv_short").strip_edges(), int(m.get("level", 1))]
+		if K.text_width(lv_txt) > r.size.x - 38:
+			lv_txt = str(int(m.get("level", 1)))
+		add(K.lbl(lv_txt, UiKit.TEXT_DIM, r.position + Vector2(36, 20), r.size.x - 38))
 
 
 func handle(ev: InputEvent) -> bool:

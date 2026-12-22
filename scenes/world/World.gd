@@ -721,6 +721,7 @@ func rebuild_followers(animate: bool) -> void:
 					fx.spawn("sparkle", f.position + Vector2(0, -10))
 		else:
 			old.erase(fid)
+		f.lane_side = [6.0, -6.0, 0.0][mini(i, 2)]
 		list.append(f)
 	for k in old:
 		var gone: WorldActor = old[k]
@@ -1036,6 +1037,8 @@ func open_menu() -> void:
 
 func _animate(delta: float) -> void:
 	for f in followers:
+		f.update_lane(delta)
+		f.sync_pos()
 		if f.alpha < 1.0:
 			f.alpha = minf(1.0, f.alpha + delta * 2.5)
 		if not f.path.is_empty() or (f.moving and runner.running and hero.path.is_empty()):

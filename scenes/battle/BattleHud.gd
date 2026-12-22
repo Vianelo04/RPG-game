@@ -46,6 +46,8 @@ var confirm_panel: PanelContainer
 var combo_panel: PanelContainer
 var confirm_members: Array = []
 var confirm_choices: Dictionary = {}
+var boss_bar: Control
+var intro_on := false
 
 
 func _ready() -> void:
@@ -62,6 +64,7 @@ func _ready() -> void:
 	bb.hud = self
 	bb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bb)
+	boss_bar = bb
 	banner_box = Control.new()
 	banner_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(banner_box)
@@ -298,8 +301,12 @@ func banner(text: String, col: Color = Color("#ffe9a8"), life: float = 1.2, who:
 	await get_tree().process_frame
 	if not is_instance_valid(p):
 		return
-	var by := 68.0 if battle != null and battle.enemies.any(func(e): return e.get("boss", false) and e.get("alive", false)) else 40.0
-	p.position = Vector2(floorf((640.0 - p.size.x) * 0.5), by - 2.0)
+	var boss_on: bool = battle != null and battle.enemies.any(func(e): return e.get("boss", false) and e.get("alive", false))
+	var by := 68.0 if boss_on else 40.0
+	var bx := floorf((640.0 - p.size.x) * 0.5)
+	if boss_on and battle.charged_plans().size() > 0:
+		bx = clampf(minf(bx, 462.0 - p.size.x), 8.0, bx)
+	p.position = Vector2(bx, by - 2.0)
 	p.modulate.a = 0.0
 	var tw := p.create_tween()
 	tw.tween_property(p, "modulate:a", 1.0, 0.1)
@@ -582,24 +589,37 @@ func describe_choice(u: Dictionary, ch: Dictionary) -> String:
 func _draw_confirm() -> void:
 	_close_confirm()
 	var n := confirm_members.size()
-	confirm_panel = UiKit.panel_at(Rect2(4, 268 - 26 - 20 * n, 320, 26 + 20 * n), 0.97)
+	var cw := CMD_W + 64.0
+	var title_txt := I18n.t("b2_confirm_title")
+	var two := UiKit.font().get_string_size(title_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FONT_SIZE).x > cw - 40.0
+	var h_all := 30.0 + 20.0 * n + 20.0 + (18.0 if two else 0.0)
+	confirm_panel = UiKit.panel_at(Rect2(4, 356.0 - h_all, cw, h_all), 0.98)
 	add_child(confirm_panel)
 	var v := UiKit.vbox(2)
 	confirm_panel.add_child(v)
-	v.add_child(UiKit.title_bar(I18n.t("b2_command_phase"), "skills"))
+	var tb := UiKit.title_bar(I18n.t("b2_confirm_title"), "skills")
+	var tl := tb.get_child(tb.get_child_count() - 1) as Label
+	tl.custom_minimum_size = Vector2(cw - 40.0, 0)
+	if two:
+		tl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(tb)
 	for u in confirm_members:
 		var h := UiKit.hbox(6)
 		var mid := str(u.get("member_id", ""))
 		h.add_child(face_rect(face(mid, false, 16), 16, Db.char_color(mid)))
 		var nm := UiKit.label(str(u["name"]), UiKit.FONT_SIZE, UiKit.TEXT)
-		nm.custom_minimum_size = Vector2(80, 0)
+		nm.custom_minimum_size = Vector2(64, 0)
 		nm.clip_text = true
+		nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		h.add_child(nm)
 		var dl := UiKit.label(describe_choice(u, confirm_choices.get(int(u["uid"]), {})), UiKit.FONT_SIZE, UiKit.GOLD)
 		dl.clip_text = true
-		dl.custom_minimum_size = Vector2(200, 0)
+		dl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		dl.custom_minimum_size = Vector2(cw - 120.0, 0)
+		dl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		h.add_child(dl)
 		v.add_child(h)
+	v.add_child(UiKit.label(I18n.t("b2_confirm_hint"), UiKit.FONT_SIZE, UiKit.GOLD_DIM))
 
 
 func _close_sub() -> void:
@@ -1070,6 +1090,22 @@ func _input_target(up: bool, down: bool, left: bool, right: bool, ok: bool, back
 		cursor_layer.queue_redraw()
 
 
+func set_intro(on: bool, full: bool = false) -> void:
+	intro_on = on
+	var nodes: Array = [cmd_panel, combo_panel]
+	if full:
+		nodes.append_array([root_cards, timeline, boss_bar])
+	for n in nodes:
+		if n == null or not is_instance_valid(n):
+			continue
+		var c := n as CanvasItem
+		if on:
+			c.modulate.a = 0.0
+		else:
+			var tw := c.create_tween()
+			tw.tween_property(c, "modulate:a", 1.0, 0.25)
+
+
 func boss_intro(boss: Dictionary) -> void:
 	var root := Control.new()
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1088,7 +1124,9 @@ func boss_intro(boss: Dictionary) -> void:
 	var band := ColorRect.new()
 	band.color = Color(0.25, 0.02, 0.05, 0.85)
 	band.size = Vector2(640, 84)
-	band.position = Vector2(-640, 128)
+	band.position = Vector2(-48, 128)
+	band.modulate.a = 0.0
+	band.clip_contents = true
 	root.add_child(band)
 	var line1 := ColorRect.new()
 	line1.color = Color("#ff4a5a")
@@ -1114,6 +1152,9 @@ func boss_intro(boss: Dictionary) -> void:
 	band.add_child(tag)
 	var nm := UiKit.label(str(boss["name"]), UiKit.FONT_SIZE_BIG, UiKit.GOLD, true)
 	nm.position = Vector2(px, 28)
+	if nm.get_minimum_size().x > 640.0 - px - 12.0:
+		nm.add_theme_font_size_override("font_size", UiKit.FONT_SIZE)
+		nm.position.y = 34
 	band.add_child(nm)
 	var sub := UiKit.label(I18n.t("battle_start_boss", {"name": boss["name"]}), UiKit.FONT_SIZE, UiKit.TEXT_DIM)
 	sub.position = Vector2(px, 62)
@@ -1122,10 +1163,12 @@ func boss_intro(boss: Dictionary) -> void:
 	tw.tween_property(top, "position:y", 0.0, 0.25)
 	tw.parallel().tween_property(bot, "position:y", 316.0, 0.25)
 	tw.tween_property(band, "position:x", 0.0, 0.3).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(band, "modulate:a", 1.0, 0.2)
 	await tw.finished
 	await battle.wait(1.5)
 	var tw2 := root.create_tween()
-	tw2.tween_property(band, "position:x", 640.0, 0.25).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	tw2.tween_property(band, "position:x", 48.0, 0.25).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	tw2.parallel().tween_property(band, "modulate:a", 0.0, 0.25)
 	tw2.parallel().tween_property(top, "position:y", -44.0, 0.3)
 	tw2.parallel().tween_property(bot, "position:y", 360.0, 0.3)
 	await tw2.finished
@@ -1619,6 +1662,15 @@ class BossBar extends Control:
 	var hud: Node
 	var _font: Font
 
+	static func fit(f: Font, text: String, room: float) -> String:
+		var t := text
+		while t.length() > 1 and f.get_string_size(t + "…", HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FONT_SIZE).x > room:
+			t = t.substr(0, t.length() - 1)
+		return t.strip_edges() + "…"
+
+	static func telegraph_y() -> float:
+		return 70.0
+
 	func _process(_d: float) -> void:
 		queue_redraw()
 
@@ -1634,6 +1686,10 @@ class BossBar extends Control:
 		if _font == null:
 			_font = UiKit.font()
 		var w := 300.0
+		for e in bosses:
+			var nn := str(e.get("name", ""))
+			var need := _font.get_string_size(nn, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FONT_SIZE).x + 110.0
+			w = clampf(need, w, 400.0)
 		var y := 36.0
 		for e in bosses:
 			var v: BattleUnit = hud.battle.view(e)
@@ -1643,10 +1699,15 @@ class BossBar extends Control:
 			draw_rect(Rect2(x - 4, y - 2, w + 8, 26), Color(0.04, 0.03, 0.09, 0.85))
 			draw_rect(Rect2(x - 4, y - 2, w + 8, 26), UiKit.GOLD_DIM, false, 1.0)
 			var nm := str(e.get("name", ""))
-			draw_string_outline(_font, Vector2(x, y + 12), nm, HORIZONTAL_ALIGNMENT_LEFT, w * 0.7, UiKit.FONT_SIZE, 2, UiKit.OUTLINE)
-			draw_string(_font, Vector2(x, y + 12), nm, HORIZONTAL_ALIGNMENT_LEFT, w * 0.7, UiKit.FONT_SIZE, Color("#ffcf6b"))
 			var st: Dictionary = e.get("stats", {})
 			var hp_txt := "%d/%d" % [int(e.get("hp", 0)), int(st.get("hp", 1))]
+			var hp_w := _font.get_string_size(hp_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FONT_SIZE).x
+			var nm_w := _font.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FONT_SIZE).x
+			var room := w - hp_w - 10.0
+			if nm_w > room:
+				nm = BossBar.fit(_font, nm, room)
+			draw_string_outline(_font, Vector2(x, y + 12), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FONT_SIZE, 2, UiKit.OUTLINE)
+			draw_string(_font, Vector2(x, y + 12), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FONT_SIZE, Color("#ffcf6b"))
 			draw_string(_font, Vector2(x, y + 12), hp_txt, HORIZONTAL_ALIGNMENT_RIGHT, w, UiKit.FONT_SIZE, UiKit.TEXT_DIM)
 			var by := y + 16.0
 			draw_rect(Rect2(x - 1, by - 1, w + 2, 7), Color(0.02, 0.02, 0.05))

@@ -31,6 +31,7 @@ var _flash_tw: Tween
 var _pose_lock := 0.0
 var dissolve_v := 0.0
 var telegraph_text := ""
+var telegraph_dock := Vector2(-1, -1)
 var prompt_on := false
 var prompt_t := 0.0
 
@@ -180,7 +181,16 @@ func pose(p: String) -> void:
 		return
 	if dead_done and p != "dead" and not u.get("alive", false):
 		return
+	var was := spr.animation
 	spr.play(p)
+	if p == "idle" or p == "victory":
+		var hsh := absi(hash(art_id + str(u.get("uid", 0))))
+		spr.speed_scale = 0.82 + float(hsh % 7) * 0.06
+		if was != p:
+			var n := spr.sprite_frames.get_frame_count(p)
+			spr.set_frame_and_progress((hsh / 7) % maxi(1, n), float(hsh % 10) / 10.0)
+	else:
+		spr.speed_scale = 1.0
 
 
 func frame(p: String, i: int) -> void:
@@ -238,6 +248,27 @@ func move_to(target_off: Vector2, dur: float, arc: float = 0.0, trans: Tween.Tra
 	tw.tween_method(step, 0.0, 1.0, maxf(dur, 0.01))
 	tw.tween_callback(func(): lift = 0.0)
 	return tw
+
+
+func afterimage(parent: Node, col: Color = Color(0.6, 0.85, 1.0, 0.45)) -> void:
+	if spr == null or parent == null:
+		return
+	var tex := spr.sprite_frames.get_frame_texture(spr.animation, spr.frame)
+	if tex == null:
+		return
+	var g := Sprite2D.new()
+	g.texture = tex
+	g.centered = true
+	g.offset = spr.offset
+	g.scale = spr.scale
+	g.texture_filter = spr.texture_filter
+	g.global_position = spr.global_position
+	g.modulate = col
+	g.z_index = -1
+	parent.add_child(g)
+	var tw := g.create_tween()
+	tw.tween_property(g, "modulate:a", 0.0, 0.22)
+	tw.tween_callback(g.queue_free)
 
 
 func squash(x: float, y: float, dur: float = 0.12) -> void:
@@ -385,6 +416,11 @@ class Overhead extends Node2D:
 		var txt := "! %s !" % unit.telegraph_text
 		var w := f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 12.0
 		var x := floorf(t.x - w * 0.5)
+		if unit.telegraph_dock.x > 0.0:
+			var base := unit.get_parent().get_parent() as Node2D
+			var org := unit.position + (base.position if base else Vector2.ZERO)
+			x = floorf(unit.telegraph_dock.x - w - org.x)
+			y = floorf(unit.telegraph_dock.y - org.y)
 		var pulse := 0.65 + 0.35 * sin(unit.hover_t * 9.0)
 		draw_rect(Rect2(x, y - 14, w, 18), Color(0.25, 0.02, 0.05, 0.85))
 		draw_rect(Rect2(x, y - 14, w, 18), Color(1.0, 0.3, 0.35, pulse), false, 1.0)

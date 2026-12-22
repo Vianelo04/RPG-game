@@ -60,7 +60,7 @@
       if (weapon === 'shield') { r.nU = 30; r.nF = 80; }
       r.face = 'neutral';
     } else if (pose === 'attack') {
-      const st = f % 3;
+      const st = Math.min(f, 4) % 5 > 2 ? 2 : f % 3;
       if (st === 0) Object.assign(r, { lean: 4, drop: 2, nU: 150, nF: 175, fU: -40, fF: -20, nT: 36, nS: 6, fT: -30, fS: -18, w: 200, face: 'angry' });
       else if (st === 1) Object.assign(r, { lean: -5, drop: 3, nU: 95, nF: 90, fU: -50, fF: -35, nT: 42, nS: 8, fT: -34, fS: -22, w: 92, face: 'shout' });
       else Object.assign(r, { lean: -4, drop: 2, nU: 45, nF: 20, fU: -40, fF: -20, nT: 30, nS: 4, fT: -26, fS: -14, w: 10, face: 'angry' });
@@ -69,6 +69,11 @@
       if (weapon === 'hammer') Object.assign(r, st === 0 ? { nU: 165, nF: 190, w: -60, lean: 5 } : st === 1 ? { nU: 100, nF: 85, w: 90 } : { nU: 45, nF: 20, w: 150, lean: -6, drop: 4 });
       if (weapon === 'dagger') Object.assign(r, st === 0 ? { fU: 120, fF: 150, w: 160 } : st === 1 ? { nU: 92, nF: 92, w: 92, fU: 60, fF: 80 } : { nU: 70, nF: 40, w: 30, fU: 100, fF: 100 });
       if (weapon === 'fist') Object.assign(r, st === 1 ? { nU: 92, nF: 90 } : {});
+      if (f === 3) Object.assign(r, { lean: -7, drop: 3, nU: r.nU - 18, nF: r.nF - 24, w: r.w - 22, fU: r.fU - 8, nT: r.nT + 6, fT: r.fT - 4, face: 'shout' });
+      if (f === 4) {
+        const idle = rig('idle', 1, weapon);
+        Object.assign(r, idle, { lean: -2, drop: 2, nT: 18, nS: 2, fT: -18, fS: -10, face: 'determined' });
+      }
     } else if (pose === 'cast') {
       Object.assign(r, { lean: 1, nU: 128 + (f % 2) * 6, nF: 150 + (f % 2) * 6, fU: 70, fF: 100, w: 175, face: 'focus', glow: 1 + (f % 2) });
       if (weapon === 'bow') r.w = 0;
@@ -85,7 +90,7 @@
       if (weapon === 'bow') Object.assign(r, { nU: 165, nF: 175, w: 0 });
       if (weapon === 'hammer' || weapon === 'staff') Object.assign(r, { nU: 165, nF: 170, w: 0 });
     } else if (pose === 'dead') {
-      Object.assign(r, { lean: 5, drop: 2, nU: -25, nF: 15, fU: -45, fF: -10, nT: 20, nS: 26, fT: -8, fS: 8, w: -25, face: 'dead' });
+      Object.assign(r, { lean: 1, drop: 0, tilt: 1, nU: 10, nF: 14, fU: -6, fF: -2, nT: 7, nS: 3, fT: -5, fS: -1, w: 0, face: 'dead' });
     }
     return r;
   }
@@ -418,7 +423,9 @@
 
   function humanHD(id, L, pose, frame, gear, isEnemy) {
     const g = gear || {};
-    const scale = (g.scale || 1) * S;
+    const space = g.space || 1;
+    const tall = g.tall || 1;
+    const scale = (g.scale || 1) * S / space;
     const P = A.painter(SIZE * (g.scale || 1) * S, SIZE * (g.scale || 1) * S, scale);
     P.dither = false;
     P.setLight(-0.55, -0.7, 0.5);
@@ -431,11 +438,11 @@
     const old = build === 'old';
     const tw = broad ? 12.5 : slim ? 8.6 : small ? 8 : 10;
     const limbR = broad ? 2.7 : slim ? 1.9 : 2.2;
-    const legLen = small ? 7.5 : 10.2;
-    const torsoLen = small ? 10.5 : 13.5;
-    const groundY = 62;
+    const legLen = (small ? 7.5 : 10.2) * tall;
+    const torsoLen = (small ? 10.5 : 13.5) * Math.sqrt(tall);
+    const groundY = SIZE * space - 2;
     const hipY = groundY - legLen * 2 + r.drop;
-    const hipX = 34;
+    const hipX = 34 + (space - 1) * SIZE * 0.5;
     const lean = r.lean + (old ? 2 : 0);
     const neckY = hipY - torsoLen + r.sh * 0.4;
     const neckX = hipX - lean;
@@ -451,9 +458,10 @@
 
     function arm(sh, aU, aF, bias) {
       const u = ang(aU);
-      const e = [sh[0] + u[0] * 7.4, sh[1] + u[1] * 7.4];
+      const ak = Math.pow(tall, 0.7);
+      const e = [sh[0] + u[0] * 7.4 * ak, sh[1] + u[1] * 7.4 * ak];
       const f = ang(aF);
-      const hnd = [e[0] + f[0] * 6.6, e[1] + f[1] * 6.6];
+      const hnd = [e[0] + f[0] * 6.6 * ak, e[1] + f[1] * 6.6 * ak];
       P.cap(sh[0], sh[1], e[0], e[1], limbR + 0.5, limbR, sleeve, { bias: bias });
       P.cap(e[0], e[1], hnd[0], hnd[1], limbR, limbR - 0.3, g.bareArms ? sk : sleeve, { bias: bias });
       if (g.wraps) P.cap(e[0] + f[0] * 3.5, e[1] + f[1] * 3.5, e[0] + f[0] * 5.4, e[1] + f[1] * 5.4, limbR + 0.1, limbR + 0.1, g.wraps, { bias: bias });
@@ -613,9 +621,9 @@
     for (let i = 0; i < px.length; i += 4) {
       if (!px[i + 3]) continue;
       const l = px[i] * 0.3 + px[i + 1] * 0.59 + px[i + 2] * 0.11;
-      px[i] = (px[i] * 0.5 + l * 0.5) * 0.8;
-      px[i + 1] = (px[i + 1] * 0.5 + l * 0.5) * 0.76;
-      px[i + 2] = (px[i + 2] * 0.5 + l * 0.5) * 0.92;
+      px[i] = (px[i] * 0.7 + l * 0.3) * 0.86;
+      px[i + 1] = (px[i + 1] * 0.7 + l * 0.3) * 0.84;
+      px[i + 2] = (px[i + 2] * 0.7 + l * 0.3) * 0.94;
     }
     mc.ctx.putImageData(img, 0, 0);
     return mc.canvas;
@@ -637,8 +645,9 @@
     const o = opt || {};
     const L = A.walkLook(o.lookId || id, look);
     const g = A.hdGear(id, L, o.classId, o.gear);
-    const real = pose === 'dead' ? 'hurt' : pose;
-    const P = humanHD(id, L, real, frame, g, !!o.enemy);
+    const real = pose;
+    const gg = pose === 'dead' ? Object.assign({}, g, { weapon: 'none', dual: false, book: false, quiver: false }) : g;
+    const P = humanHD(id, L, real, frame, gg, !!o.enemy);
     let cv = finish(P, o.rim);
     if (pose === 'dead') cv = lie(cv);
     return cv;

@@ -1609,7 +1609,8 @@
   "look": {
    "skin": "#e09a4a",
    "hair": "#b5651d",
-   "hairStyle": "spiky",
+   "hairStyle": "cat",
+   "species": "cat",
    "eyes": "#7cfc00",
    "outfit": "#e09a4a",
    "outfit2": "#f5deb3",

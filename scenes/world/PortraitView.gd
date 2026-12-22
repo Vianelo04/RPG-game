@@ -71,7 +71,7 @@ func _start_fx() -> void:
 			bubble = "..."
 		"angry":
 			shake = 0.5
-			bubble = "anger"
+			bubble = "" if hd else "anger"
 		"surprised":
 			jump = 0.35
 			bubble = "!"
@@ -197,16 +197,17 @@ func _draw() -> void:
 
 
 func _draw_vein(c: Vector2, pop: float) -> void:
-	var s := roundf(2.0 * pop)
+	var s := 2.0 * pop
 	if s <= 0.0:
 		return
 	var red := Color("#ff3b4a")
 	var dark := Color("#7a0a1a")
-	var arms := [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]
-	for a: Vector2 in arms:
-		var base := c + a * s * 1.5
-		for k in 2:
-			var col := dark if k == 0 else red
-			var off := Vector2(1, 1) if k == 0 else Vector2.ZERO
-			draw_rect(Rect2((base + off + Vector2(a.x * s, 0)).round(), Vector2(s * 2, s)), col)
-			draw_rect(Rect2((base + off + Vector2(0, a.y * s)).round(), Vector2(s, s * 2)), col)
+	for a: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
+		var ctr := c + a * s * 3.6
+		var mid := atan2(-a.y, -a.x)
+		var pts := PackedVector2Array()
+		for i in 7:
+			var ang := mid + (float(i) / 6.0 - 0.5) * 1.5
+			pts.append(ctr + Vector2(cos(ang), sin(ang)) * s * 3.3)
+		draw_polyline(pts, dark, s * 1.6 + 2.0)
+		draw_polyline(pts, red, s * 1.6)

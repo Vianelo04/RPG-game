@@ -193,15 +193,18 @@ def pixel_drop(d, x, y, s, col=(150, 210, 255)):
     d.rectangle((x - s * 0.8, y, x - s * 0.2, y + s * 0.6), fill=hi)
 
 
-def vein(d, x, y, s, col=(230, 40, 60)):
-    for ang in range(4):
-        ox = [(1, 1), (-1, 1), (-1, -1), (1, -1)][ang]
-        cx = x + ox[0] * 3 * s
-        cy = y + ox[1] * 3 * s
-        bb = (cx - 2.4 * s, cy - 2.4 * s, cx + 2.4 * s, cy + 2.4 * s)
-        start = [180, 270, 0, 90][ang]
-        d.arc(bb, start, start + 90, fill=(60, 0, 10), width=int(2 * s) + 2)
-        d.arc(bb, start, start + 90, fill=col, width=int(2 * s))
+def vein(d, x, y, s, col=(235, 45, 60)):
+    import math
+    for ox, oy in ((1, 1), (-1, 1), (-1, -1), (1, -1)):
+        cx = x + ox * 3.6 * s
+        cy = y + oy * 3.6 * s
+        mid = math.atan2(-oy, -ox)
+        pts = []
+        for i in range(9):
+            a = mid + (i / 8.0 - 0.5) * 1.5
+            pts.append((cx + math.cos(a) * 3.3 * s, cy + math.sin(a) * 3.3 * s))
+        d.line(pts, fill=(60, 0, 12), width=int(1.6 * s) + 3, joint='curve')
+        d.line(pts, fill=col, width=int(1.6 * s), joint='curve')
 
 
 def sparkle(d, x, y, s, col=(255, 240, 170)):
@@ -254,7 +257,7 @@ def build(cid, f, kind):
         im = tint(im, up, (120, 20, 40), 0.42, 'mix')
         im = tint(im, fm, (255, 170, 160), 0.85, 'mul')
         d = ImageDraw.Draw(im)
-        vein(d, er[0] + 24 * k, el[1] - 26 * k, s * 1.5)
+        vein(d, min(size[0] - 22, er[0] + 46 * k), max(20, el[1] - 52 * k), s * 1.3)
     elif kind == 'fear':
         im = tint(im, face_mask(size, f, 1.1), (170, 190, 255), 0.85, 'mul')
         im = tint(im, fm, (200, 215, 255), 0.12)

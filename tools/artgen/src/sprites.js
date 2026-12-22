@@ -1519,65 +1519,122 @@
   }
 
   function drawGriffin(P, c, q) {
-    const body = A.mix(c[0], '#3a3050', 0.55);
-    const feather = A.mix(c[2], c[0], 0.25);
+    const body = A.mix(c[0], '#4a3e62', 0.5);
+    const bodyD = A.shade(body, -0.22);
+    const plume = A.mix(c[2], c[0], 0.18);
+    const featherD = A.shade(plume, -0.28);
+    const featherL = A.shade(plume, 0.22);
     const gold = c[1];
+    const talon = A.mix(gold, '#6a5a4a', 0.55);
     const b = q.bob * 0.8;
     const dx = q.dx;
-    const flap = q.pose === 'idle' ? (q.f % 2 ? 14 : -4) : q.atk ? -18 : q.cast ? -24 : q.hurt ? 22 : 0;
-    function wing(sx, sy, k, col, edge) {
-      const raw = [sx, sy, sx - 8 * k, sy - 14 * k, sx - 16 * k, sy - 26 * k, sx - 22 * k, sy - 30 * k, sx - 20 * k, sy - 22 * k];
-      const arm = rotPts(raw, sx, sy, flap);
-      for (let i = 0; i < 7; i++) {
-        const t = i / 6;
-        const bxp = sx + (-21 * k) * (1 - t) + (-2 * k) * t;
-        const byp = sy + (-28 * k) * (1 - t) + (-2 * k) * t;
-        const tip = [bxp - (16 - i * 1.2) * k, byp + (4 + i * 2.6) * k];
-        const pts = rotPts([bxp - 4 * k, byp - 2, tip[0] - 1.5, tip[1], tip[0] + 1.5, tip[1] + 1, bxp + 4 * k, byp + 2.5], sx, sy, flap);
-        P.poly(pts, i % 2 ? col : A.shade(col, -0.18), { gx: -0.5, gy: -0.7, base: 0.5 });
-        if (edge) P.line(pts[0], pts[1], pts[2], pts[3], A.shade(edge, -0.1));
+    const flap = q.pose === 'idle' ? (q.f % 2 ? 8 : -4) : q.atk ? -16 : q.cast ? -22 : q.hurt ? 18 : 0;
+    function rp(x, y, sx, sy, deg) {
+      const r = rotPts([x, y], sx, sy, deg);
+      return [r[0], r[1]];
+    }
+    function quillF(bx, by, ex, ey, w, col, quill) {
+      const vx = ex - bx;
+      const vy = ey - by;
+      const l = Math.max(0.01, Math.hypot(vx, vy));
+      const nx = -vy / l;
+      const ny = vx / l;
+      const mx = bx + vx * 0.55;
+      const my = by + vy * 0.55;
+      P.poly([bx + nx * w, by + ny * w, mx + nx * w * 1.05, my + ny * w * 1.05, ex + nx * w * 0.25, ey + ny * w * 0.25, ex, ey, mx - nx * w * 0.55, my - ny * w * 0.55, bx - nx * w * 0.6, by - ny * w * 0.6], col, { gx: -0.5, gy: -0.7, base: 0.62 });
+      if (quill) P.line(bx + vx * 0.1, by + vy * 0.1, bx + vx * 0.85, by + vy * 0.85, quill);
+    }
+    function wing(sx, sy, k, col, dark, light, near) {
+      const wr = rp(sx - 9 * k, sy - 18 * k, sx, sy, flap);
+      const tip = rp(sx - 19 * k, sy - 28 * k, sx, sy, flap);
+      for (let i = 0; i < 6; i++) {
+        const t = i / 5;
+        const bx = tip[0] + (wr[0] - tip[0]) * t;
+        const by = tip[1] + (wr[1] - tip[1]) * t;
+        const len = (15 - i * 1.0) * k;
+        const e = rotPts([bx - len * 0.92, by + len * (0.05 + i * 0.09)], bx, by, flap * 0.5);
+        quillF(bx, by, e[0], e[1], 2.0 * k, i % 2 ? dark : A.shade(dark, -0.12), near ? A.shade(dark, 0.3) : null);
       }
-      P.poly(arm, col, { gx: -0.6, gy: -0.8, base: 0.55 });
-      P.line(arm[0], arm[1], arm[6], arm[7], gold);
-      return arm;
+      for (let i = 0; i < 5; i++) {
+        const t = (i + 0.5) / 5;
+        const bx = wr[0] + (sx - wr[0]) * t;
+        const by = wr[1] + (sy - wr[1]) * t;
+        const len = (10 - i * 0.9) * k;
+        const e = rotPts([bx - len * 0.8, by + len * 0.62], bx, by, flap * 0.4);
+        quillF(bx, by, e[0], e[1], 2.1 * k, i % 2 ? col : A.shade(col, -0.1), near ? A.shade(col, 0.28) : null);
+      }
+      P.cap(sx, sy, wr[0], wr[1], 3.2 * k, 2.4 * k, col, { bias: 0.04 });
+      P.cap(wr[0], wr[1], tip[0], tip[1], 2.2 * k, 1.0 * k, col, { bias: 0.02 });
+      for (let r = 0; r < 2; r++) {
+        for (let i = 0; i < 6; i++) {
+          const t = (i + 0.3) / 6;
+          const ax0 = r ? wr[0] + (tip[0] - wr[0]) * t * 0.7 : sx + (wr[0] - sx) * t;
+          const ay0 = r ? wr[1] + (tip[1] - wr[1]) * t * 0.7 : sy + (wr[1] - sy) * t;
+          quillF(ax0, ay0 + 1.2 * k, ax0 - 3.4 * k, ay0 + 3.6 * k, 1.5 * k, r ? light : A.shade(light, -0.08), null);
+        }
+      }
+      if (near) {
+        P.line(sx, sy - 2.6 * k, wr[0], wr[1] - 2 * k, gold);
+        P.line(wr[0], wr[1] - 2 * k, tip[0], tip[1] - 1, A.shade(gold, -0.2));
+      }
+      return tip;
     }
-    wing(30 + dx, 32 + b, 0.85, A.shade(feather, -0.35), null);
-    P.cap(15 + dx, 44 + b, 7 + dx, 38 + b, 2.6, 1.6, body, { bias: -0.05 });
-    P.cap(7 + dx, 38 + b, 3 + dx, 30 + b - (q.f % 2), 1.6, 1.2, body);
-    P.ell(3 + dx, 28 + b - (q.f % 2), 3, 4, A.shade(feather, -0.2));
-    P.cap(19 + dx, 47 + b, 16 + dx, 59, 3, 2.2, A.shade(body, -0.25), { bias: -0.2 });
-    P.ell(16 + dx, 59.3, 3.4, 1.6, A.shade(body, -0.3));
-    P.ell(27 + dx, 43 + b, 13, 8.5, body);
-    P.ell(22 + dx, 46 + b, 6.5, 6.5, body, { bias: -0.05 });
-    P.cap(24 + dx, 49 + b, 25 + dx, 59, 3.2, 2.4, body);
-    P.ell(25.5 + dx, 59.4, 3.6, 1.7, A.shade(body, -0.15));
-    P.ell(39 + dx, 39 + b, 9, 10, feather, { bias: 0.05 });
-    for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) {
-      const fx = 35 + dx + j * 3.4 + (i % 2) * 1.7;
-      const fy = 34 + b + i * 3.4;
-      P.poly([fx - 1.6, fy, fx, fy + 3, fx + 1.6, fy], A.shade(feather, 0.18), 'flat');
+    wing(31 + dx, 32 + b, 0.85, featherD, A.shade(featherD, -0.2), plume, false);
+    const sw = q.f % 2;
+    P.cap(15 + dx, 45 + b, 9 + dx, 41 + b, 2.2, 1.6, body, { bias: -0.05 });
+    P.cap(9 + dx, 41 + b, 5 + dx, 34 + b - sw, 1.6, 1.1, body, { bias: -0.05 });
+    P.cap(5 + dx, 34 + b - sw, 4 + dx, 29 + b - sw * 2, 2.6, 1.4, featherD, { bias: -0.1 });
+    P.cap(4 + dx, 31 + b - sw * 2, 2 + dx, 27 + b - sw * 2, 1.6, 0.6, plume);
+    P.cap(23 + dx, 47 + b, 25 + dx, 58, 2.8, 2.0, bodyD, { bias: -0.2 });
+    P.ell(26 + dx, 59.2, 3.2, 1.5, A.shade(bodyD, -0.15));
+    const ax = q.atk ? 6 : 0;
+    P.cap(37 + dx, 47 + b, 37 + dx + ax * 0.5, 58 - ax * 0.3, 2.2, 1.6, A.shade(talon, -0.25), { bias: -0.2 });
+    for (let i = 0; i < 3; i++) P.cap(36 + dx + ax * 0.5 + i * 1.5, 58.5 - ax * 0.3, 37.5 + dx + ax * 0.5 + i * 1.6, 60.3 - ax * 0.3, 0.7, 0.4, PAL.ink);
+    P.ell(27 + dx, 43 + b, 13, 8.2, body, { bias: 0.02 });
+    P.ell(28 + dx, 47 + b, 9, 3.4, A.shade(body, 0.12), { bias: 0.05 });
+    P.ell(18 + dx, 44.5 + b, 7, 7.5, body, { bias: -0.03 });
+    for (let i = 0; i < 9; i++) {
+      const fx = 12 + dx + i * 2.6;
+      const fy = 39 + b + ((i * 7) % 5) * 1.4;
+      P.line(fx, fy, fx + 1.6, fy + 2.2, bodyD);
+      if (i % 2) P.line(fx + 0.6, fy - 2.2, fx + 1.8, fy - 0.6, A.shade(body, 0.25));
     }
-    const ax = q.atk ? 5 : 0;
-    P.cap(41 + dx, 46 + b, 44 + dx + ax, 57 - ax * 0.4, 2.6, 1.8, A.mix(gold, body, 0.45));
-    P.cap(36 + dx, 47 + b, 37 + dx, 58, 2.4, 1.7, A.mix(gold, body, 0.6), { bias: -0.15 });
-    for (let i = 0; i < 3; i++) {
-      P.poly([43 + dx + ax + i * 1.6, 57 - ax * 0.4, 46.5 + dx + ax + i * 1.6, 59.5 - ax * 0.4, 44 + dx + ax + i * 1.6, 60 - ax * 0.4], PAL.ink);
-      P.poly([36 + dx + i * 1.4, 58, 38.5 + dx + i * 1.4, 60, 36.5 + dx + i * 1.4, 60.5], PAL.ink);
+    P.ell(18 + dx, 43 + b, 4.6, 4.6, A.shade(body, 0.08), { bias: 0.1 });
+    P.cap(17 + dx, 48 + b, 15 + dx, 58, 3.2, 2.3, body, { bias: -0.05 });
+    P.ell(15.5 + dx, 59.2, 3.6, 1.7, A.shade(body, -0.12));
+    P.line(13 + dx, 59.6, 18.5 + dx, 59.6, A.shade(body, -0.35));
+    P.ell(38.5 + dx, 39.5 + b, 9, 9.6, plume, { bias: 0.06 });
+    for (let r = 0; r < 4; r++) {
+      for (let i = 0; i < 3 - (r > 2 ? 1 : 0); i++) {
+        const fx = 34.5 + dx + i * 3.6 + (r % 2) * 1.8;
+        const fy = 34.5 + b + r * 3.3;
+        P.ell(fx, fy, 1.8, 1.5, r < 2 ? featherL : plume, { bias: 0.08 });
+        P.line(fx - 1.2, fy + 1.3, fx + 1.2, fy + 1.3, featherD);
+      }
     }
+    P.cap(42 + dx, 46 + b, 44 + dx + ax, 57 - ax * 0.4, 2.6, 1.8, talon, { bias: 0.02 });
+    for (let i = 0; i < 3; i++) P.line(42.4 + dx + ax * 0.6, 49 + b + i * 2.6, 44.6 + dx + ax * 0.6, 49 + b + i * 2.6, A.shade(talon, -0.3));
+    for (let i = 0; i < 3; i++) P.cap(42.5 + dx + ax + i * 1.6, 57.5 - ax * 0.4, 45 + dx + ax + i * 1.8, 60.2 - ax * 0.4, 0.8, 0.4, PAL.ink);
     const hx = 47 + dx + (q.atk ? 4 : 0);
-    const hy = 24 + b + (q.hurt ? 4 : 0) + (q.atk ? 2 : 0);
-    P.cap(40 + dx, 34 + b, hx - 1, hy + 2, 6, 5, feather);
-    for (let i = 0; i < 4; i++) P.poly([hx - 4 - i * 2, hy - 3 + i, hx - 13 - i * 2.5, hy - 9 + i * 2.5, hx - 5 - i * 2, hy + 1 + i], i % 2 ? A.shade(feather, -0.2) : feather, { gx: -0.5, gy: -0.6 });
-    P.ell(hx, hy, 6.5, 6, feather, { bias: 0.08 });
+    const hy = 23 + b + (q.hurt ? 4 : 0) + (q.atk ? 2 : 0);
+    P.cap(39 + dx, 35 + b, hx - 1, hy + 3, 6.2, 5, plume, { bias: 0.04 });
+    for (let i = 0; i < 5; i++) {
+      const rx = hx - 3 - i * 1.6;
+      const ry = hy - 2 + i * 1.8;
+      P.cap(rx, ry, rx - 7 - i * 0.8, ry - 3 + i * 0.6, 2.0, 0.6, i % 2 ? featherD : plume, { bias: -0.05 });
+    }
+    P.ell(hx, hy, 6.4, 5.8, plume, { bias: 0.1 });
+    P.ell(hx - 1, hy + 2.5, 4.5, 2.6, featherL, { bias: 0.1 });
     const open = q.atk ? 3 : q.cast ? 1.5 : 0;
-    P.poly([hx + 4, hy - 2, hx + 12, hy - 1, hx + 14, hy + 3, hx + 12, hy + 6, hx + 11, hy + 2.5, hx + 5, hy + 2], gold, { gx: -0.6, gy: -0.8, base: 0.6 });
-    P.poly([hx + 4, hy + 2.5 + open, hx + 10, hy + 3 + open, hx + 9, hy + 5 + open, hx + 5, hy + 5 + open], A.shade(gold, -0.25));
-    if (open) P.poly([hx + 5, hy + 2, hx + 11, hy + 2.6, hx + 10, hy + 3 + open], PAL.ink);
-    P.line(hx + 6, hy + 0.5, hx + 10, hy + 1, A.shade(gold, -0.45));
+    P.cap(hx + 4, hy - 0.5, hx + 11, hy + 0.5, 2.6, 1.6, gold, { bias: 0.12 });
+    P.cap(hx + 11, hy + 0.5, hx + 13, hy + 3.5, 1.5, 0.6, gold, { bias: 0.05 });
+    P.cap(hx + 4.5, hy + 3 + open, hx + 9.5, hy + 3.4 + open, 1.2, 0.8, A.shade(gold, -0.25));
+    if (open) P.poly([hx + 5, hy + 1.8, hx + 11, hy + 2.4, hx + 10, hy + 3 + open], PAL.ink);
+    P.line(hx + 6, hy + 1.1, hx + 10.5, hy + 1.6, A.shade(gold, -0.45));
+    P.dot(hx + 6, hy - 1.2, A.shade(gold, 0.5));
     glowEye(P, hx + 2.5, hy - 1.5, '#ff4f6d', 1.5, q.hurt);
-    if (!q.hurt) P.line(hx, hy - 4, hx + 5, hy - 2.5, PAL.ink);
-    const nw = wing(33 + dx, 31 + b, 1.05, feather, gold);
-    P.poly([nw[4], nw[5], nw[4] - 1.5, nw[5] - 4, nw[4] + 1.5, nw[5] - 1.5], gold);
+    if (!q.hurt) P.line(hx - 0.5, hy - 4, hx + 5, hy - 2.6, PAL.ink);
+    wing(34 + dx, 31 + b, 1.05, plume, featherD, featherL, true);
   }
 
   function drawDevourer(P, c, q) {

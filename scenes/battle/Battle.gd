@@ -8,7 +8,7 @@ signal action_started(entry: Dictionary)
 signal defense_prompt(ally: Dictionary)
 signal confirm_opened
 
-const ALLY_SLOTS := [Vector2(444, 234), Vector2(500, 258), Vector2(556, 232), Vector2(608, 256)]
+const ALLY_SLOTS := [Vector2(414, 228), Vector2(472, 256), Vector2(530, 226), Vector2(586, 254)]
 const ENEMY_SLOTS := {
 	1: [Vector2(196, 252)],
 	2: [Vector2(266, 242), Vector2(112, 262)],
@@ -18,7 +18,7 @@ const ENEMY_SLOTS := {
 	6: [Vector2(290, 236), Vector2(236, 262), Vector2(180, 236), Vector2(124, 262), Vector2(70, 236), Vector2(24, 262)],
 }
 const BOSS_SLOT := Vector2(148, 262)
-const BOSS_ESCORTS := [Vector2(302, 234), Vector2(372, 262), Vector2(286, 270), Vector2(36, 238)]
+const BOSS_ESCORTS := [Vector2(296, 234), Vector2(334, 262), Vector2(276, 270), Vector2(36, 238)]
 const AMBIENT := {
 	"field": {"colors": [Color("#fff6c8"), Color("#e8f0a0")], "gravity": Vector2(6, -4), "amount": 14},
 	"forest": {"colors": [Color("#e8ff9a"), Color("#a8f06a")], "gravity": Vector2(0, -3), "amount": 18, "add": true},
@@ -381,7 +381,20 @@ func _plan_enemies() -> void:
 		if bool(act["info"].get("charged", false)):
 			var v := view(act["actor"])
 			if v:
+				v.telegraph_dock = _telegraph_dock(act["actor"])
 				v.telegraph(str(act["info"].get("name", "")))
+
+
+func _telegraph_dock(u: Dictionary) -> Vector2:
+	if not u.get("boss", false):
+		return Vector2(-1, -1)
+	var k := 0
+	for e in enemies:
+		if e == u:
+			break
+		if e.get("boss", false) and e.get("alive", false):
+			k += 1
+	return Vector2(628, 82 + k * 30)
 
 
 func charged_plans() -> Array:
@@ -872,6 +885,7 @@ func _do_combo(lead: Dictionary, e: Dictionary) -> void:
 
 
 func _intro() -> void:
+	hud.set_intro(true, is_boss)
 	for i in allies.size():
 		var v := view(allies[i])
 		v.off = Vector2(200 + i * 24, 0)
@@ -902,6 +916,7 @@ func _intro() -> void:
 		var label := BattleText.tx("appears", {"name": enemies[0]["name"]}) if enemies.size() == 1 else BattleText.tx("enemies_appear")
 		hud.banner(label, Color("#ffe9a8"), 1.1)
 		await wait(0.6)
+	hud.set_intro(false, is_boss)
 
 
 func _stars(v: BattleUnit) -> void:
@@ -924,10 +939,11 @@ func popup(u: Dictionary, text: String, col: Color, big: bool = false, delay: fl
 	var key := int(u["uid"])
 	var n := int(_popup_stack.get(key, 0))
 	_popup_stack[key] = n + 1
-	var base := v.top() + Vector2(randf_range(-6, 6), -6 - n * 14)
+	var step := 22.0 if big or tag != "" else 18.0
+	var base := v.top() + Vector2(randf_range(-6, 6) + (n % 2) * 10.0 - 5.0, -6 - n * step)
 	if u["side"] == "ally" or v.height() < 60:
-		base.y = minf(base.y, v.center().y - 20 - n * 14)
-	base.y = maxf(base.y, 84.0 + n * 14)
+		base.y = minf(base.y, v.center().y - 20 - n * step)
+	base.y = maxf(base.y, 96.0 + n * step)
 	var holder := Node2D.new()
 	holder.position = base.round()
 	holder.visible = delay <= 0.0
@@ -1212,7 +1228,13 @@ func _m_melee(actor: Dictionary, info: Dictionary, targets: Array) -> void:
 	var heavy: bool = str(info.get("anim", "")) == "heavy"
 	v.frame("attack", 0)
 	BattleFx.burst(fx_root, v.feet(), "dust", 6, 0.8)
-	await v.move_to(p, 0.24, 10.0 if not heavy else 26.0, Tween.TRANS_QUAD, Tween.EASE_IN).finished
+	var dash := v.move_to(p, 0.24, 10.0 if not heavy else 26.0, Tween.TRANS_QUAD, Tween.EASE_IN)
+	for k in 3:
+		await wait(0.06)
+		if is_instance_valid(v):
+			v.afterimage(units_root)
+	if dash.is_valid() and dash.is_running():
+		await dash.finished
 	var kind := Combat.fx_for(info)
 	var el := elem_of(info)
 	if el != "none" and info.get("type") == "physical":
@@ -1229,7 +1251,10 @@ func _m_melee(actor: Dictionary, info: Dictionary, targets: Array) -> void:
 		_hit_all(actor, info, targets, kind)
 		if heavy:
 			shake(2.5, 0.15)
-		await wait(0.16 if int(info.get("hits", 1)) > 1 else 0.22)
+		v.frame("attack", 3)
+		await wait(0.08 if int(info.get("hits", 1)) > 1 else 0.11)
+		v.frame("attack", 4)
+		await wait(0.08 if int(info.get("hits", 1)) > 1 else 0.11)
 		if not targets.any(func(t): return t["alive"]):
 			break
 	await _retreat(actor, 0.26, 14.0)
