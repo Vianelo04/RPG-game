@@ -10,14 +10,14 @@ signal confirm_opened
 
 const ALLY_SLOTS := [Vector2(444, 234), Vector2(500, 258), Vector2(556, 232), Vector2(608, 256)]
 const ENEMY_SLOTS := {
-	1: [Vector2(190, 252)],
-	2: [Vector2(224, 240), Vector2(126, 258)],
-	3: [Vector2(236, 236), Vector2(156, 260), Vector2(82, 236)],
-	4: [Vector2(246, 238), Vector2(180, 262), Vector2(118, 236), Vector2(56, 260)],
-	5: [Vector2(252, 236), Vector2(196, 262), Vector2(140, 236), Vector2(90, 262), Vector2(44, 236)],
-	6: [Vector2(256, 236), Vector2(206, 262), Vector2(156, 236), Vector2(110, 262), Vector2(64, 236), Vector2(30, 262)],
+	1: [Vector2(196, 252)],
+	2: [Vector2(266, 242), Vector2(112, 262)],
+	3: [Vector2(278, 234), Vector2(172, 262), Vector2(68, 238)],
+	4: [Vector2(286, 232), Vector2(208, 262), Vector2(124, 234), Vector2(48, 262)],
+	5: [Vector2(288, 236), Vector2(226, 262), Vector2(160, 236), Vector2(96, 262), Vector2(38, 236)],
+	6: [Vector2(290, 236), Vector2(236, 262), Vector2(180, 236), Vector2(124, 262), Vector2(70, 236), Vector2(24, 262)],
 }
-const BOSS_SLOT := Vector2(132, 262)
+const BOSS_SLOT := Vector2(148, 262)
 const BOSS_ESCORTS := [Vector2(302, 234), Vector2(372, 262), Vector2(286, 270), Vector2(36, 238)]
 const AMBIENT := {
 	"field": {"colors": [Color("#fff6c8"), Color("#e8f0a0")], "gravity": Vector2(6, -4), "amount": 14},
@@ -29,6 +29,16 @@ const AMBIENT := {
 	"castle": {"colors": [Color("#ffb070"), Color("#ff6a3a")], "gravity": Vector2(0, -14), "amount": 16, "add": true},
 	"ruins": {"colors": [Color("#c8c0d8"), Color("#8a8098")], "gravity": Vector2(4, 8), "amount": 20},
 	"void": {"colors": [Color("#d8a8ff"), Color("#8a5aff")], "gravity": Vector2(0, -10), "amount": 24, "add": true},
+	"coast": {"colors": [Color("#ffffff"), Color("#c8e8ff")], "gravity": Vector2(14, -2), "amount": 14},
+	"vale": {"colors": [Color("#ffb070"), Color("#ff6a3a")], "gravity": Vector2(6, -10), "amount": 18, "add": true},
+	"amber": {"colors": [Color("#ffd890"), Color("#f0a850")], "gravity": Vector2(34, 2), "amount": 28},
+	"grotto": {"colors": [Color("#c8f8ff"), Color("#7fe7ff")], "gravity": Vector2(0, -5), "amount": 18, "add": true},
+	"quarry": {"colors": [Color("#ffc060"), Color("#ff6a2a")], "gravity": Vector2(2, -16), "amount": 22, "add": true},
+	"windtower": {"colors": [Color("#ffffff"), Color("#e0ecff")], "gravity": Vector2(60, 0), "amount": 22},
+	"north": {"colors": [Color("#e8f4ff"), Color("#b6fff2")], "gravity": Vector2(-3, 8), "amount": 20, "add": true},
+	"ashwell": {"colors": [Color("#9a909a"), Color("#6a606a")], "gravity": Vector2(3, 10), "amount": 34},
+	"abyss": {"colors": [Color("#8ff0e0"), Color("#ff7ab8")], "gravity": Vector2(0, -8), "amount": 26, "add": true},
+	"auratower": {"colors": [Color("#b6fff2"), Color("#ffffff")], "gravity": Vector2(0, -12), "amount": 20, "add": true},
 }
 
 var opts: Dictionary = {}
@@ -93,6 +103,9 @@ func _ready() -> void:
 	if Game.state.is_empty():
 		Game.new_game()
 	bg_name = str(opts.get("bg", "field"))
+	var here := str(Game.battle_ctx.get("map", Game.state.get("map", "")))
+	if WorldInfo.BG_BY_MAP.has(here) and WorldInfo.BASE_BGS.has(bg_name) and not bool(opts.get("keep_bg", false)):
+		bg_name = str(WorldInfo.BG_BY_MAP[here])
 	_build_stage()
 	_build_units()
 	is_boss = bool(opts.get("boss", false)) or enemies.any(func(e): return e.get("boss", false))
@@ -261,6 +274,10 @@ func _make_view(u: Dictionary) -> BattleUnit:
 func unit_scale(u: Dictionary) -> float:
 	var id := str(u.get("member_id", u.get("id", ""))) if u.get("side") == "ally" else str(u.get("id", ""))
 	var sz := Art.battler_size(id)
+	if Art.battler_res(id) > 1.0:
+		if u.get("side") != "ally" and not u.get("boss", false) and enemies.size() >= 4:
+			return 0.75
+		return 1.0
 	if u.get("side") == "ally":
 		return 2.5 if sz.y <= 48 else 2.0
 	var crowded: bool = enemies.size() > 4 or enemies.any(func(e): return e.get("boss", false))
@@ -757,6 +774,8 @@ func _do_ultimate(actor: Dictionary, e: Dictionary) -> void:
 	act["targets"] = Combat.retarget(actor, e, friends, enemies)
 	var v := view(actor)
 	ultimates_used += 1
+	if bool(info.get("ultimate", false)):
+		await CutIn.play(hud, [str(actor.get("member_id", actor.get("id", "")))], I18n.t("b2_ultimate"), str(info.get("name", "")), UiKit.GOLD.lightened(0.2), "anger")
 	var tw := create_tween()
 	tw.tween_property(darken, "color:a", 0.45, 0.2)
 	if v:
@@ -794,6 +813,10 @@ func _do_combo(lead: Dictionary, e: Dictionary) -> void:
 	combos_used += 1
 	for u in units:
 		u["fulgor"] = 0
+	var cids: Array = []
+	for u in units:
+		cids.append(str(u.get("member_id", u.get("id", ""))))
+	await CutIn.play(hud, cids, I18n.t("b2_combo"), str(info.get("name", "")), Color("#8ff0e0"), "joy")
 	var tw := create_tween()
 	tw.tween_property(darken, "color:a", 0.5, 0.2)
 	hud.banner("%s · %s (%s)" % [I18n.t("b2_combo"), info.get("name", ""), Combat.combo_names(Db.combos.get(str(e.get("combo_id", "")), {}))], UiKit.GOLD, 1.8, lead)
@@ -927,10 +950,16 @@ func popup(u: Dictionary, text: String, col: Color, big: bool = false, delay: fl
 		tw.tween_interval(delay)
 		tw.tween_callback(holder.show)
 	var y0 := holder.position.y
-	holder.scale = Vector2(0.6, 0.6) if big else Vector2.ONE
-	tw.tween_property(holder, "position:y", y0 - (18.0 if big else 14.0), 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	if big:
-		tw.parallel().tween_property(holder, "scale", Vector2.ONE, 0.14)
+		var star := _PopStar.new()
+		star.col = col
+		star.position = Vector2(0, -16)
+		star.z_index = -1
+		holder.add_child(star)
+		holder.move_child(star, 0)
+	holder.scale = Vector2(1.7, 1.7) if big else Vector2(0.7, 1.3)
+	tw.tween_property(holder, "position:y", y0 - (18.0 if big else 14.0), 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(holder, "scale", Vector2.ONE, 0.18 if big else 0.1).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.tween_property(holder, "position:y", y0 - 4.0, 0.36).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
 	tw.tween_interval(0.45 if not big else 0.6)
 	tw.tween_property(holder, "position:y", y0 - 22.0, 0.35)
@@ -1104,6 +1133,13 @@ func _hit(actor: Dictionary, info: Dictionary, t: Dictionary, fx_kind: String = 
 	var c := tv.center()
 	var dir := av.facing if av else (1.0 if t["side"] == "ally" else -1.0)
 	tv.hurt(dir, 1.8 if crit else 1.0)
+	var isz := clampf(tv.height() * 0.42, 22.0, 64.0)
+	if el != "none":
+		BattleFx.impact(fx_root, c, el, isz, dir, crit)
+	elif kind in ["slash", "heavy", "thrust", "slam", "bite", "arrow"]:
+		BattleFx.impact(fx_root, c + Vector2(-dir * 4, 0), kind, isz * 0.9, dir, crit)
+	else:
+		BattleFx.impact(fx_root, c, "hit", isz * 0.8, dir, crit)
 	if el != "none" and info.get("type") == "magical":
 		BattleFx.burst(fx_root, c, el, 22 if crit else 16)
 	else:
@@ -1956,3 +1992,23 @@ func _defeat() -> void:
 	tw.tween_property(darken, "color:a", 0.6, 1.0)
 	await hud.show_defeat()
 	Combat.sync_members(allies + benched, false)
+
+
+class _PopStar extends Node2D:
+	var col := Color.WHITE
+	var t := 0.0
+
+	func _process(delta: float) -> void:
+		t += delta
+		queue_redraw()
+
+	func _draw() -> void:
+		var k := clampf(t / 0.35, 0.0, 1.0)
+		if k >= 1.0:
+			return
+		var pts := PackedVector2Array()
+		var r1 := 18.0 + k * 16.0
+		for i in 14:
+			var an := TAU * float(i) / 14.0 + t * 2.0
+			pts.append(Vector2(cos(an), sin(an) * 0.6) * (r1 if i % 2 == 0 else r1 * 0.5))
+		draw_colored_polygon(pts, Color(col.r, col.g, col.b, 0.45 * (1.0 - k)))

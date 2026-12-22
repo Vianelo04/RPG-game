@@ -339,6 +339,8 @@ static func level_of(id: String) -> int:
 static func upgrade_cost(id: String) -> Dictionary:
 	var lv := level_of(id) + 1
 	var tiers: Array = cfg().get("upgrade", [])
+	if lv == tiers.size() + 1:
+		return Sides.master_cost(id, base_of(id))
 	if lv < 1 or lv > tiers.size() or not UPGRADE_KINDS.has(str(Db.items.get(id, {}).get("kind", ""))):
 		return {}
 	var t: Dictionary = tiers[lv - 1]
@@ -416,7 +418,7 @@ static func run(cmd: Dictionary, runner: Node) -> void:
 		"ash_deliver":
 			await _deliver(runner)
 		"smith":
-			await _smith(runner)
+			await _smith(runner, str(cmd.get("who", "durval")))
 		"notebook":
 			await _notebook(runner)
 		"bestiary":
@@ -489,7 +491,7 @@ static func _deliver(runner: Node) -> void:
 		await d.say("nilo", "happy", I18n.t("tw_nilo_all"), "", true)
 
 
-static func _smith(runner: Node) -> void:
+static func _smith(runner: Node, who: String = "durval") -> void:
 	var d: Node = runner._ensure_dialog()
 	if Tutorial.trigger("towns_smith"):
 		await Tutorial.wait_closed()
@@ -499,7 +501,7 @@ static func _smith(runner: Node) -> void:
 		for m in members:
 			labels.append(Db.char_name(str(m.get("id", ""))))
 		labels.append(I18n.t("ui_cancel"))
-		await d.say("durval", "neutral", I18n.t("tw_smith_who"), "", false)
+		await d.say(who, "neutral", I18n.t("tw_smith_who"), "", false)
 		var mi: int = await d.choose(labels)
 		if mi < 0 or mi >= members.size():
 			return
@@ -517,19 +519,19 @@ static func _smith(runner: Node) -> void:
 			slots.append([str(slot), cost])
 			opts.append("%s → +%d  (%s)" % [Db.item_name(str(iid)), int(cost["level"]), cost_text(cost)])
 		if slots.is_empty():
-			await d.say("durval", "neutral", I18n.t("tw_smith_nothing"), "", true)
+			await d.say(who, "neutral", I18n.t("tw_smith_nothing"), "", true)
 			continue
 		opts.append(I18n.t("ui_cancel"))
-		await d.say("durval", "neutral", I18n.t("tw_smith_what"), "", false)
+		await d.say(who, "neutral", I18n.t("tw_smith_what"), "", false)
 		var si: int = await d.choose(opts)
 		if si < 0 or si >= slots.size():
 			continue
 		var cost2: Dictionary = slots[si][1]
 		if not can_afford(cost2):
 			Sfx.play("error")
-			await d.say("durval", "angry", I18n.t("tw_smith_lack", {"cost": cost_text(cost2)}), "", true)
+			await d.say(who, "angry", I18n.t("tw_smith_lack", {"cost": cost_text(cost2)}), "", true)
 			continue
-		await d.say("durval", "neutral", I18n.t("tw_smith_confirm", {"item": Db.item_name(str(cost2["to"])), "cost": cost_text(cost2)}), "", false)
+		await d.say(who, "neutral", I18n.t("tw_smith_confirm", {"item": Db.item_name(str(cost2["to"])), "cost": cost_text(cost2)}), "", false)
 		var yn: int = await d.choose([I18n.t("ui_yes"), I18n.t("ui_no")])
 		if yn != 0:
 			continue
@@ -538,7 +540,7 @@ static func _smith(runner: Node) -> void:
 			var w := _world()
 			if w and w.has_method("shake"):
 				w.shake(0.25, 2.0)
-			await d.say("durval", "happy", I18n.t("tw_smith_done", {"item": Db.item_name(str(cost2["to"]))}), "", true)
+			await d.say(who, "happy", I18n.t("tw_smith_done", {"item": Db.item_name(str(cost2["to"]))}), "", true)
 		return
 
 

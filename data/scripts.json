@@ -861,22 +861,22 @@
          "say": "oswin",
          "expr": "smirk",
          "text": {
-          "pt": "Minério de golem? E o Durval mandou metade para mim? Hah! Aquele fanfarrão quer ver quem forja a melhor lâmina.",
-          "en": "Golem ore? And Durval sent half to me? Hah! That braggart wants to see who forges the better blade.",
-          "it": "Minerale di golem? E Durval ne ha mandato metà a me? Ah! Quel fanfarone vuole vedere chi forgia la lama migliore.",
-          "es": "¿Mineral de gólem? ¿Y Durval me mandó la mitad? ¡Ja! Ese fanfarrón quiere ver quién forja la mejor hoja.",
-          "ja": "ゴーレムの鉱石だと？ドゥルヴァルが半分よこしたって？はっ！あのほら吹き、どっちがいい刃を打てるか勝負したいんだな。"
+          "pt": "O Durval quer meu segredo? Hah. Diga a ele: água de neve no último banho. Ele vai rir. Depois vai tentar.",
+          "en": "Durval wants my secret? Hah. Tell him: snow water for the last quench. He will laugh. Then he will try it.",
+          "it": "Durval vuole il mio segreto? Hah. Digli: acqua di neve per l'ultima tempra. Riderà. Poi proverà.",
+          "es": "¿Durval quiere mi secreto? Ja. Dile: agua de nieve en el último baño. Se reirá. Luego lo probará.",
+          "ja": "ドゥルヴァルが秘密を？はっ。伝えろ、最後の焼き入れは雪解け水だと。笑うだろう。それから試すさ。"
          }
         },
         {
          "say": "oswin",
-         "expr": "determined",
+         "expr": "neutral",
          "text": {
-          "pt": "Diga a ele que esta lâmina vai cortar o orgulho dele em fatias finas. E que eu mando lembranças. Das ruins.",
-          "en": "Tell him this blade will slice his pride into thin strips. And send him my regards. The bad ones.",
-          "it": "Digli che questa lama affetterà il suo orgoglio a fettine. E mandagli i miei saluti. Quelli cattivi.",
-          "es": "Dile que esta hoja cortará su orgullo en rodajas finas. Y dale recuerdos de mi parte. De los malos.",
-          "ja": "この刃があいつの自尊心を薄切りにするって伝えとけ。よろしくもな。悪い意味でだ。"
+          "pt": "E traga minério do veio cantante, no salão nordeste das Cavernas de Cristal. Metal que canta não mente.",
+          "en": "And bring ore from the singing vein, in the northeast hall of the Crystal Caverns. Metal that sings does not lie.",
+          "it": "E porta il minerale della vena che canta, nella sala nord-est delle Caverne di Cristallo. Il metallo che canta non mente.",
+          "es": "Y trae mineral de la veta cantora, en la sala noreste de las Cavernas de Cristal. El metal que canta no miente.",
+          "ja": "それから水晶洞窟の北東の広間、歌う鉱脈の鉱石を持ってこい。歌う金属は嘘をつかん。"
          }
         },
         {
@@ -971,6 +971,24 @@
            "shop": "ferraria_oswin"
           }
          ]
+        },
+        {
+         "text": {
+          "pt": "Melhorar equipamento",
+          "en": "Upgrade equipment",
+          "it": "Potenziare equipaggiamento",
+          "es": "Mejorar equipo",
+          "ja": "装備を強化"
+         },
+         "then": [
+          {
+           "towns": "smith",
+           "who": "oswin"
+          }
+         ],
+         "cond": {
+          "flag": "aco_mestres"
+         }
         },
         {
          "text": {
@@ -1218,33 +1236,22 @@
          "say": "tito",
          "expr": "surprised",
          "text": {
-          "pt": "TRÊS LOBINHOS?! E você fez \"fuuush\" com a espada? E \"kabum\" com a magia? EU SABIA!",
-          "en": "THREE PUPS?! And you went \"whoosh\" with the sword? And \"kaboom\" with magic? I KNEW IT!",
-          "it": "TRE LUPACCHIOTTI?! E hai fatto \"fiuuu\" con la spada? E \"kabum\" con la magia? LO SAPEVO!",
-          "es": "¡¿TRES LOBEZNOS?! ¿Y hiciste \"fuuush\" con la espada? ¿Y \"kabum\" con la magia? ¡LO SABÍA!",
-          "ja": "子狼三匹？！剣で「シュバッ」ってやった？魔法で「ドカーン」って？やっぱりね！"
+          "pt": "Você viu? O lobinho rosnou e eu NÃO corri! Tá, eu corri um pouco. Mas para trás de você, que é o lugar certo!",
+          "en": "Did you see? The cub growled and I did NOT run! Fine, I ran a little. But behind you, which is the right place!",
+          "it": "Hai visto? Il lupacchiotto ha ringhiato e io NON sono scappato! Va bene, un po' sì. Ma dietro di te, che è il posto giusto!",
+          "es": "¿Viste? ¡El lobezno gruñó y NO corrí! Vale, corrí un poco. ¡Pero detrás de ti, que es el lugar correcto!",
+          "ja": "見た？子狼がうなっても逃げなかった！…ちょっと逃げた。でも君の後ろに。そこが正しい場所だろ！"
          }
         },
         {
          "say": "tito",
          "expr": "happy",
          "text": {
-          "pt": "Fica com o meu anel da sorte. Herói precisa de sorte. Eu já tenho você.",
-          "en": "Keep my lucky ring. Heroes need luck. I already have you.",
-          "it": "Tieni il mio anello portafortuna. Gli eroi hanno bisogno di fortuna. Io ho già te.",
-          "es": "Quédate mi anillo de la suerte. Los héroes necesitan suerte. Yo ya te tengo a ti.",
-          "ja": "僕のお守りの指輪をあげる。英雄には運が必要だもん。僕にはもう{hero}がいるから。"
-         }
-        },
-        {
-         "say": "aren",
-         "expr": "happy",
-         "text": {
-          "pt": "Obrigado, Tito. De verdade.",
-          "en": "Thank you, Tito. Really.",
-          "it": "Grazie, Tito. Davvero.",
-          "es": "Gracias, Tito. De verdad.",
-          "ja": "ありがとう、ティト。本当に。"
+          "pt": "Fica com o meu anel da sorte. Eu vou treinar com o graveto até ficar grande.",
+          "en": "Keep my lucky ring. I will train with my stick until I am big.",
+          "it": "Tieni il mio anello portafortuna. Mi allenerò col bastone finché non sarò grande.",
+          "es": "Quédate con mi anillo de la suerte. Entrenaré con el palo hasta ser grande.",
+          "ja": "幸運の指輪をあげる。大きくなるまで棒で修行するよ。"
          }
         },
         {
@@ -1298,13 +1305,13 @@
        "then": [
         {
          "say": "tito",
-         "expr": "happy",
+         "expr": "neutral",
          "text": {
-          "pt": "Os lobinhos ficam no capim alto da trilha. Rosna de volta pra eles, funciona com o cachorro da Dona Ivone!",
-          "en": "The pups hide in the tall grass on the trail. Growl back at them, it works on Mrs. Ivone's dog!",
-          "it": "I lupacchiotti stanno nell'erba alta del sentiero. Ringhia anche tu, funziona con il cane di Donna Ivone!",
-          "es": "Los lobeznos están en la hierba alta del sendero. ¡Gruñe tú también, funciona con el perro de Doña Ivone!",
-          "ja": "子狼は小径の草むらにいるよ。うなり返してやって。イヴォンヌさんの犬には効くんだ！"
+          "pt": "Eu tô bem! Só um pouco arranhado. Não conta pra minha mãe.",
+          "en": "I am fine! Just a little scratched. Do not tell my mom.",
+          "it": "Sto bene! Solo un po' graffiato. Non dirlo a mia madre.",
+          "es": "¡Estoy bien! Solo un poco arañado. No se lo cuentes a mi madre.",
+          "ja": "平気だよ！ちょっと擦りむいただけ。母さんには言わないで。"
          }
         }
        ],
@@ -1313,69 +1320,70 @@
          "say": "tito",
          "expr": "happy",
          "text": {
-          "pt": "Você derrotou o monstro de cinza! Agora me escuta: herói de verdade enfrenta os lobinhos cinzentos da trilha. Três, no mínimo!",
-          "en": "You beat the ash monster! Now listen: a real hero faces the grey wolf pups on the trail. Three, at least!",
-          "it": "Hai sconfitto il mostro di cenere! Ora ascolta: un vero eroe affronta i lupacchiotti grigi del sentiero. Almeno tre!",
-          "es": "¡Venciste al monstruo de ceniza! Ahora escucha: un héroe de verdad se enfrenta a los lobeznos grises del sendero. ¡Tres, como mínimo!",
-          "ja": "灰の怪物をやっつけたんだね！じゃあ聞いて。本物の英雄は小径の灰色の子狼と戦うんだ。最低三匹！"
-         }
-        },
-        {
-         "say": "tito",
-         "expr": "happy",
-         "text": {
-          "pt": "Aí você volta e me conta tudo, com os barulhos e tudo! Promete?",
-          "en": "Then you come back and tell me everything, with all the sound effects! Promise?",
-          "it": "Poi torni e mi racconti tutto, con tutti i rumori! Promesso?",
-          "es": "¡Luego vuelves y me lo cuentas todo, con los ruidos y todo! ¿Prometido?",
-          "ja": "それで帰ってきて全部話してよ、効果音つきで！約束？"
+          "pt": "Você derrotou o monstro de cinza! Me leva na próxima caçada? Eu fico quietinho. Quase.",
+          "en": "You beat the ash monster! Take me on the next hunt? I will be quiet. Almost.",
+          "it": "Hai sconfitto il mostro di cenere! Mi porti alla prossima caccia? Starò zitto. Quasi.",
+          "es": "¡Venciste al monstruo de ceniza! ¿Me llevas a la próxima cacería? Me quedo calladito. Casi.",
+          "ja": "灰の怪物をやっつけたんだ！次の狩りに連れてって？静かにしてるから。たぶん。"
          }
         },
         {
          "choice": [
           {
            "text": {
-            "pt": "Sim",
-            "en": "Yes",
-            "it": "Sì",
-            "es": "Sí",
-            "ja": "はい"
+            "pt": "Não, é perigoso",
+            "en": "No, it is dangerous",
+            "it": "No, è pericoloso",
+            "es": "No, es peligroso",
+            "ja": "だめだ、危ない"
            },
            "then": [
             {
-             "say": "aren",
-             "expr": "happy",
+             "say": "tito",
+             "expr": "angry",
              "text": {
-              "pt": "Prometo. Com os barulhos e tudo.",
-              "en": "I promise. With all the sound effects.",
-              "it": "Promesso. Con tutti i rumori.",
-              "es": "Prometido. Con los ruidos y todo.",
-              "ja": "約束する。効果音つきでね。"
+              "pt": "Então eu vou sozinho! Herói de verdade não pede permissão!",
+              "en": "Then I am going alone! Real heroes do not ask permission!",
+              "it": "Allora vado da solo! I veri eroi non chiedono il permesso!",
+              "es": "¡Entonces voy solo! ¡Los héroes de verdad no piden permiso!",
+              "ja": "じゃあ一人で行く！本物の英雄は許可なんか取らない！"
+             }
+            },
+            {
+             "narrate": {
+              "pt": "Tito sai correndo na direção da trilha.",
+              "en": "Tito runs off toward the trail.",
+              "it": "Tito corre via verso il sentiero.",
+              "es": "Tito sale corriendo hacia el sendero.",
+              "ja": "ティトは小径の方へ駆け出した。"
              }
             },
             {
              "quest": "sq_heroi_tito"
+            },
+            {
+             "npcHide": "tito"
             }
            ]
           },
           {
            "text": {
-            "pt": "Agora não",
-            "en": "Not now",
-            "it": "Non ora",
-            "es": "Ahora no",
-            "ja": "今はやめておく"
+            "pt": "Depois conversamos",
+            "en": "We will talk later",
+            "it": "Ne parliamo dopo",
+            "es": "Luego hablamos",
+            "ja": "また今度な"
            },
            "then": [
             {
              "say": "tito",
-             "expr": "sad",
+             "expr": "neutral",
              "text": {
-              "pt": "Tudo bem... herói tem muita coisa pra fazer. Eu espero!",
-              "en": "Okay... heroes are busy. I will wait!",
-              "it": "Va bene... gli eroi sono impegnati. Aspetterò!",
-              "es": "Vale... los héroes están ocupados. ¡Yo espero!",
-              "ja": "わかった……英雄は忙しいもんね。待ってる！"
+              "pt": "Tá bom... eu espero. Mais ou menos.",
+              "en": "Fine... I will wait. Sort of.",
+              "it": "Va bene... aspetto. Più o meno.",
+              "es": "Vale... espero. Más o menos.",
+              "ja": "わかった…待つよ。たぶん。"
              }
             }
            ]
@@ -1493,12 +1501,30 @@
          "say": "ivone",
          "expr": "happy",
          "text": {
-          "pt": "Silêncio! Que delícia de silêncio! Pegue isto: um cetro que um mago esqueceu aqui em troca de fiado. Ele nunca voltou. Fofoca para outro dia.",
-          "en": "Silence! Delicious silence! Take this: a sceptre a wizard left here on credit. He never came back. Gossip for another day.",
-          "it": "Silenzio! Delizioso silenzio! Prendi questo: uno scettro che un mago ha lasciato qui a credito. Non è mai tornato. Pettegolezzo per un altro giorno.",
-          "es": "¡Silencio! ¡Qué delicia de silencio! Toma esto: un cetro que un mago dejó aquí fiado. Nunca volvió. Chisme para otro día.",
-          "ja": "静か！なんて素敵な静けさ！これを持っていって。魔法使いがツケの形に置いてった杖よ。二度と戻らなかったわ。その噂はまた今度ね。"
+          "pt": "Silêncio! E o Dario disse que os lobos sossegaram. Leve este cetro, um mago esqueceu aqui. E use a trilha nova a leste do bosque: vai direto ao porto.",
+          "en": "Silence! And Dario says the wolves calmed down. Take this scepter, a mage left it here. And use the new trail east of the woods: it goes straight to the port.",
+          "it": "Silenzio! E Dario dice che i lupi si sono calmati. Prendi questo scettro, l'ha dimenticato un mago. E usa il nuovo sentiero a est del bosco: porta dritto al porto.",
+          "es": "¡Silencio! Y Dario dice que los lobos se calmaron. Lleva este cetro, lo olvidó un mago. Y usa el sendero nuevo al este del bosque: va directo al puerto.",
+          "ja": "静か！ダリオも狼が落ち着いたって。この杖を持っていって、魔法使いの忘れ物よ。森の東の新しい道を使えば港まで一直線よ。"
          }
+        },
+        {
+         "if": {
+          "roster": "brann"
+         },
+         "then": [
+          {
+           "say": "brann",
+           "expr": "happy",
+           "text": {
+            "pt": "Raiz cortada, floresta inteira. Assim que eu gosto.",
+            "en": "Root cut, forest whole. That is how I like it.",
+            "it": "Radice tagliata, foresta intera. Così mi piace.",
+            "es": "Raíz cortada, bosque entero. Así me gusta.",
+            "ja": "根は断ち、森は無事。それでいい。"
+           }
+          }
+         ]
         },
         {
          "flag": "sq_rainha_cogumelo_agradecido"
@@ -1551,23 +1577,19 @@
        "then": [
         {
          "if": {
-          "flag": "rainha_derrotada"
+          "flag": "sd_fungo_luzes"
          },
          "then": [
           {
            "say": "ivone",
-           "expr": "surprised",
+           "expr": "neutral",
            "text": {
-            "pt": "Você derrubou a Rainha? Mas os sussurros continuam... Os súditos dela ainda vivem, e onde há súditos, uma rainha volta a brotar. Termine o serviço, querido.",
-            "en": "You felled the Queen? But the whispers go on... Her subjects still live, and where there are subjects, a queen sprouts again. Finish the job, dear.",
-            "it": "Hai abbattuto la Regina? Ma i sussurri continuano... I suoi sudditi vivono ancora, e dove ci sono sudditi, una regina rispunta. Finisci il lavoro, caro.",
-            "es": "¿Derribaste a la Reina? Pero los susurros siguen... Sus súbditos aún viven, y donde hay súbditos, una reina vuelve a brotar. Termina el trabajo, querido.",
-            "ja": "女王を倒したの？でもささやきは止まないわ……家来が生きてる限り、女王はまた生えてくるの。最後までお願いね。"
+            "pt": "As luzes foram para o nordeste do bosque? Então é lá que mora a dona dessa bagunça. Vá com cuidado, querido.",
+            "en": "The lights went to the northeast of the woods? Then that is where the owner of this mess lives. Careful, dear.",
+            "it": "Le luci sono andate a nord-est del bosco? Allora è lì che vive la padrona di questo caos. Attento, caro.",
+            "es": "¿Las luces fueron al noreste del bosque? Entonces allí vive la dueña de este lío. Cuidado, querido.",
+            "ja": "光は森の北東へ？じゃあそこにこの騒ぎの主がいるのね。気をつけて。"
            }
-          },
-          {
-           "flag": "rainha_derrotada",
-           "value": false
           }
          ],
          "else": [
@@ -1575,11 +1597,11 @@
            "say": "ivone",
            "expr": "neutral",
            "text": {
-            "pt": "O círculo de fungos fica a nordeste do bosque. Ouvi dizer que a Rainha detesta fogo. Ouvi dizer muita coisa, na verdade.",
-            "en": "The fungus ring is northeast in the woods. I hear the Queen hates fire. I hear a lot of things, to be honest.",
-            "it": "Il cerchio di funghi è a nord-est del bosco. Ho sentito che la Regina odia il fuoco. Sento un sacco di cose, a dire il vero.",
-            "es": "El círculo de hongos está al noreste del bosque. Dicen que la Reina odia el fuego. A decir verdad, oigo muchas cosas.",
-            "ja": "菌の輪は森の北東よ。女王は火が大嫌いって聞いたわ。正直、いろんなことを聞くのよね。"
+            "pt": "As luzes começam entre os fungos ao sul do bosque, a leste da estrada. Siga para onde elas forem.",
+            "en": "The lights start among the fungi in the south of the woods, east of the road. Follow wherever they go.",
+            "it": "Le luci partono tra i funghi a sud del bosco, a est della strada. Seguile ovunque vadano.",
+            "es": "Las luces empiezan entre los hongos al sur del bosque, al este del camino. Síguelas adonde vayan.",
+            "ja": "光は森の南、道の東のキノコの間から始まるの。行く先を追って。"
            }
           }
          ]
@@ -1590,22 +1612,11 @@
          "say": "ivone",
          "expr": "sad",
          "text": {
-          "pt": "Querido, preciso de um favor. Meus cogumelos do Bosque Sussurrante estão falando à noite. Sussurrando. Dizem coisas que ninguém deveria saber.",
-          "en": "Dear, I need a favour. My mushrooms from the Whispering Woods are talking at night. Whispering. Saying things no one should know.",
-          "it": "Caro, mi serve un favore. I miei funghi del Bosco Sussurrante parlano di notte. Sussurrano. Dicono cose che nessuno dovrebbe sapere.",
-          "es": "Querido, necesito un favor. Mis setas del Bosque Susurrante hablan de noche. Susurran. Dicen cosas que nadie debería saber.",
-          "ja": "ねえ、頼みがあるの。ささやきの森のキノコが夜になると喋るのよ。ささやくの。誰も知るべきじゃないことをね。"
-         }
-        },
-        {
-         "say": "ivone",
-         "expr": "neutral",
-         "text": {
-          "pt": "E olha que fofoca eu conheço bem. Dizem que é obra de uma Rainha dos Cogumelos, no círculo de fungos a nordeste. Derruba uns cinco súditos e depois ela?",
-          "en": "And believe me, I know gossip. They say it is the work of a Mushroom Queen in the fungus ring to the northeast. Knock down five of her subjects and then her?",
-          "it": "E credimi, di pettegolezzi me ne intendo. Dicono che sia opera di una Regina dei Funghi, nel cerchio di funghi a nord-est. Abbatti cinque sudditi e poi lei?",
-          "es": "Y créeme, de chismes sé mucho. Dicen que es obra de una Reina de las Setas, en el círculo de hongos al noreste. ¿Tumbas a cinco súbditos y luego a ella?",
-          "ja": "噂話なら私の専門だけど、あれは北東の菌の輪にいるキノコの女王の仕業だって話よ。家来を五匹倒して、それから女王を、ね？"
+          "pt": "Querido, faz uma semana que vejo luzes dançando no Bosque Sussurrante. Ninguém dorme, e o Dario jura que os lobos estão mais bravos.",
+          "en": "Dear, for a week I have seen lights dancing in the Whispering Woods. No one sleeps, and Dario swears the wolves are angrier.",
+          "it": "Caro, da una settimana vedo luci danzare nel Bosco Sussurrante. Nessuno dorme, e Dario giura che i lupi sono più feroci.",
+          "es": "Querido, hace una semana que veo luces bailando en el Bosque Susurrante. Nadie duerme, y Dario jura que los lobos están más bravos.",
+          "ja": "ねえ、一週間前から囁きの森で光が踊ってるの。誰も眠れないし、ダリオは狼が荒れてるって言うのよ。"
          }
         },
         {
@@ -1623,11 +1634,11 @@
              "say": "ivone",
              "expr": "happy",
              "text": {
-              "pt": "Ah, que menino de ouro! Vou contar para a vila inteira. Brincadeira. Talvez.",
-              "en": "Oh, what a golden boy! I will tell the whole village. Kidding. Maybe.",
-              "it": "Oh, che ragazzo d'oro! Lo dirò a tutto il villaggio. Scherzo. Forse.",
-              "es": "¡Ay, qué muchacho de oro! Se lo contaré a todo el pueblo. Es broma. Quizá.",
-              "ja": "まあ、なんていい子！村中に言いふらすわ。冗談よ。たぶんね。"
+              "pt": "Que menino de ouro! Comece pelos fungos ao sul do bosque.",
+              "en": "What a golden boy! Start with the fungi in the south of the woods.",
+              "it": "Che ragazzo d'oro! Comincia dai funghi a sud del bosco.",
+              "es": "¡Qué chico de oro! Empieza por los hongos al sur del bosque.",
+              "ja": "なんていい子！森の南のキノコから調べてね。"
              }
             },
             {
@@ -1641,18 +1652,18 @@
             "en": "Not now",
             "it": "Non ora",
             "es": "Ahora no",
-            "ja": "今はやめておく"
+            "ja": "今はいい"
            },
            "then": [
             {
              "say": "ivone",
              "expr": "neutral",
              "text": {
-              "pt": "Tudo bem. Vou dormir com algodão nos ouvidos mais uma semana.",
-              "en": "All right. I will sleep with cotton in my ears another week.",
-              "it": "Va bene. Dormirò con il cotone nelle orecchie un'altra settimana.",
-              "es": "Está bien. Dormiré con algodón en los oídos otra semana.",
-              "ja": "いいのよ。もう一週間、耳に綿を詰めて寝るわ。"
+              "pt": "Tudo bem. Mais uma semana com algodão nos ouvidos.",
+              "en": "Fine. One more week with cotton in my ears.",
+              "it": "Va bene. Un'altra settimana col cotone nelle orecchie.",
+              "es": "Bien. Otra semana con algodón en los oídos.",
+              "ja": "いいわ。もう一週間耳に綿を詰めるわ。"
              }
             }
            ]
@@ -1749,25 +1760,25 @@
        },
        "then": [
         {
-         "say": "dario",
-         "expr": "happy",
+         "say": "aren",
+         "expr": "neutral",
          "text": {
-          "pt": "Botaram! Seis ovos hoje de manhã! A Pintada mandou dizer que você é o galo mais valente que ela conhece.",
-          "en": "They laid! Six eggs this morning! Speckles says you are the bravest rooster she knows.",
-          "it": "Hanno deposto! Sei uova stamattina! Pezzata dice che sei il gallo più coraggioso che conosca.",
-          "es": "¡Pusieron! ¡Seis huevos esta mañana! Pinta dice que eres el gallo más valiente que conoce.",
-          "ja": "産んだぞ！今朝は卵が六つだ！ブチが、お前は知ってる中で一番勇敢な雄鶏だってさ。"
+          "pt": "Era uma pedra de orvalho rachada no bebedouro velho. Vazava água doce, e os limos iam beber. Virei a pedra e cobri com terra.",
+          "en": "It was a cracked dew stone in the old trough. It leaked sweet water and the slimes went to drink. I turned it over and buried it.",
+          "it": "Era una pietra di rugiada incrinata nel vecchio abbeveratoio. Perdeva acqua dolce e le melme andavano a bere. L'ho girata e coperta di terra.",
+          "es": "Era una piedra de rocío rajada en el bebedero viejo. Goteaba agua dulce y los limos iban a beber. La di vuelta y la cubrí con tierra.",
+          "ja": "古い水飲み場にひびの入った露石があった。甘い水が漏れて、スライムが飲みに来てたんだ。ひっくり返して土をかけた。"
          }
         },
         {
-         "say": "aren",
-         "expr": "smirk",
+         "say": "dario",
+         "expr": "happy",
          "text": {
-          "pt": "Diga a ela que eu agradeço. Eu acho.",
-          "en": "Tell her thank you. I think.",
-          "it": "Dille grazie. Credo.",
-          "es": "Dile que gracias. Creo.",
-          "ja": "ありがとうって伝えて。たぶん。"
+          "pt": "Seis ovos hoje de manhã! E vou pendurar um lampião no cercado. A Pintada disse que você lê pegadas igual a um caçador.",
+          "en": "Six eggs this morning! And I will hang a lantern on the pen. Speckles says you read tracks like a hunter.",
+          "it": "Sei uova stamattina! E appenderò una lanterna al recinto. Pezzata dice che leggi le impronte come un cacciatore.",
+          "es": "¡Seis huevos esta mañana! Y colgaré un farol en el corral. Pinta dice que lees huellas como un cazador.",
+          "ja": "今朝は卵が六つ！囲いにランタンも下げるよ。ブチが、お前は狩人みたいに足跡を読むってさ。"
          }
         },
         {
@@ -1800,15 +1811,118 @@
        },
        "then": [
         {
-         "say": "dario",
-         "expr": "neutral",
-         "text": {
-          "pt": "Os limos de orvalho ficam no capim alto da trilha, a leste. Quatro, pelo menos. A Pintada contou.",
-          "en": "The dew slimes stay in the tall grass on the trail to the east. Four, at least. Speckles counted.",
-          "it": "Le melme di rugiada stanno nell'erba alta del sentiero a est. Quattro, almeno. Pezzata le ha contate.",
-          "es": "Los limos de rocío están en la hierba alta del sendero, al este. Cuatro, como mínimo. Pinta los contó.",
-          "ja": "露スライムは東の小径の草むらにいる。少なくとも四匹。ブチが数えた。"
-         }
+         "if": {
+          "flag": "sd_gal_pegadas",
+          "is": false
+         },
+         "then": [
+          {
+           "if": {
+            "period": "noite"
+           },
+           "then": [
+            {
+             "narrate": {
+              "pt": "Sob a lua, pegadas pequenas e úmidas brilham na terra do cercado. Todas seguem para leste, na direção da trilha.",
+              "en": "Under the moon, small damp tracks glow in the dirt of the pen. All of them lead east, toward the trail.",
+              "it": "Sotto la luna, piccole impronte umide brillano nella terra del recinto. Vanno tutte a est, verso il sentiero.",
+              "es": "Bajo la luna, pequeñas huellas húmedas brillan en la tierra del corral. Todas van al este, hacia el sendero.",
+              "ja": "月明かりの下、囲いの土に小さく湿った足跡が光る。すべて東の小径へ向かっている。"
+             }
+            },
+            {
+             "say": "dario",
+             "expr": "surprised",
+             "text": {
+              "pt": "Viu? A Pintada não mente! Elas vêm da trilha, bebem e voltam. Siga as marcas até o bebedouro velho, no canto noroeste.",
+              "en": "See? Speckles never lies! They come from the trail, drink and go back. Follow the marks to the old trough in the northwest corner.",
+              "it": "Visto? Pezzata non mente! Vengono dal sentiero, bevono e tornano. Segui i segni fino al vecchio abbeveratoio nell'angolo nord-ovest.",
+              "es": "¿Ves? ¡Pinta no miente! Vienen del sendero, beben y vuelven. Sigue las marcas hasta el bebedero viejo, en la esquina noroeste.",
+              "ja": "な？ブチは嘘をつかない！小径から来て、水を飲んで戻るんだ。北西の隅の古い水飲み場まで跡を追ってくれ。"
+             }
+            },
+            {
+             "flag": "sd_gal_pegadas"
+            }
+           ],
+           "else": [
+            {
+             "narrate": {
+              "pt": "Dario cochicha: \"As pegadas só aparecem de noite. Durma na sua casa ou espere o sol se pôr.\"",
+              "en": "Dario whispers: \"The tracks only show at night. Sleep at home or wait for sunset.\"",
+              "it": "Dario sussurra: \"Le impronte compaiono solo di notte. Dormi a casa o aspetta il tramonto.\"",
+              "es": "Dario susurra: \"Las huellas solo aparecen de noche. Duerme en casa o espera a que se ponga el sol.\"",
+              "ja": "ダリオがささやく。「足跡は夜にしか出ない。家で眠るか、日暮れを待ってくれ」"
+             }
+            },
+            {
+             "choice": [
+              {
+               "text": {
+                "pt": "Esperar a noite",
+                "en": "Wait for nightfall",
+                "it": "Aspettare la notte",
+                "es": "Esperar a la noche",
+                "ja": "夜を待つ"
+               },
+               "then": [
+                {
+                 "towns": "period",
+                 "value": "noite"
+                },
+                {
+                 "narrate": {
+                  "pt": "Sob a lua, pegadas pequenas e úmidas brilham na terra do cercado. Todas seguem para leste, na direção da trilha.",
+                  "en": "Under the moon, small damp tracks glow in the dirt of the pen. All of them lead east, toward the trail.",
+                  "it": "Sotto la luna, piccole impronte umide brillano nella terra del recinto. Vanno tutte a est, verso il sentiero.",
+                  "es": "Bajo la luna, pequeñas huellas húmedas brillan en la tierra del corral. Todas van al este, hacia el sendero.",
+                  "ja": "月明かりの下、囲いの土に小さく湿った足跡が光る。すべて東の小径へ向かっている。"
+                 }
+                },
+                {
+                 "say": "dario",
+                 "expr": "surprised",
+                 "text": {
+                  "pt": "Viu? A Pintada não mente! Elas vêm da trilha, bebem e voltam. Siga as marcas até o bebedouro velho, no canto noroeste.",
+                  "en": "See? Speckles never lies! They come from the trail, drink and go back. Follow the marks to the old trough in the northwest corner.",
+                  "it": "Visto? Pezzata non mente! Vengono dal sentiero, bevono e tornano. Segui i segni fino al vecchio abbeveratoio nell'angolo nord-ovest.",
+                  "es": "¿Ves? ¡Pinta no miente! Vienen del sendero, beben y vuelven. Sigue las marcas hasta el bebedero viejo, en la esquina noroeste.",
+                  "ja": "な？ブチは嘘をつかない！小径から来て、水を飲んで戻るんだ。北西の隅の古い水飲み場まで跡を追ってくれ。"
+                 }
+                },
+                {
+                 "flag": "sd_gal_pegadas"
+                }
+               ]
+              },
+              {
+               "text": {
+                "pt": "Agora não",
+                "en": "Not now",
+                "it": "Non ora",
+                "es": "Ahora no",
+                "ja": "今はいい"
+               },
+               "then": []
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "say": "dario",
+           "expr": "neutral",
+           "text": {
+            "pt": "As marcas levam ao bebedouro velho da trilha, no canto noroeste. A Pintada disse para levar coragem. E um pão.",
+            "en": "The marks lead to the old trough on the trail, in the northwest corner. Speckles says to bring courage. And bread.",
+            "it": "I segni portano al vecchio abbeveratoio del sentiero, nell'angolo nord-ovest. Pezzata dice di portare coraggio. E del pane.",
+            "es": "Las marcas llevan al bebedero viejo del sendero, en la esquina noroeste. Pinta dice que lleves valor. Y pan.",
+            "ja": "跡は小径の北西の隅、古い水飲み場へ続いてる。ブチは勇気を持ってけって。あとパンも。"
+           }
+          }
+         ]
         }
        ],
        "else": [
@@ -1816,22 +1930,22 @@
          "say": "dario",
          "expr": "sad",
          "text": {
-          "pt": "As galinhas pararam de botar. A Pintada me contou que os limos de orvalho da trilha vêm beber no bebedouro delas toda madrugada.",
-          "en": "The hens stopped laying. Speckles told me the dew slimes from the trail come to drink from their trough every dawn.",
-          "it": "Le galline hanno smesso di fare le uova. Pezzata mi ha detto che le melme di rugiada del sentiero vengono a bere al loro abbeveratoio ogni alba.",
-          "es": "Las gallinas dejaron de poner. Pinta me contó que los limos de rocío del sendero vienen a beber de su bebedero cada madrugada.",
-          "ja": "鶏が卵を産まなくなった。ブチが言うには、小径の露スライムが毎朝、水飲み場に来るんだと。"
+          "pt": "As galinhas pararam de botar. Toda noite aparecem pegadas brilhantes no cercado, e a Pintada não dorme.",
+          "en": "The hens stopped laying. Every night glowing tracks appear in the pen, and Speckles cannot sleep.",
+          "it": "Le galline hanno smesso di fare uova. Ogni notte compaiono impronte luminose nel recinto, e Pezzata non dorme.",
+          "es": "Las gallinas dejaron de poner. Cada noche aparecen huellas brillantes en el corral, y Pinta no duerme.",
+          "ja": "鶏が卵を産まなくなった。毎晩、囲いに光る足跡が出て、ブチが眠れないんだ。"
          }
         },
         {
          "say": "dario",
          "expr": "neutral",
          "text": {
-          "pt": "Sim, ela me contou. Não me olhe assim. Pode espantar uns quatro limos?",
-          "en": "Yes, she told me. Don't look at me like that. Could you chase off four of those slimes?",
-          "it": "Sì, me l'ha detto lei. Non guardarmi così. Puoi scacciare quattro di quelle melme?",
-          "es": "Sí, me lo contó ella. No me mires así. ¿Puedes espantar a cuatro de esos limos?",
-          "ja": "そう、ブチが言ったんだ。そんな顔するなよ。スライムを四匹ほど追い払ってくれないか？"
+          "pt": "Não quero ninguém matando nada. Quero saber o que traz esses limos aqui. Volta à noite e olha comigo?",
+          "en": "I do not want anyone killing anything. I want to know what brings those slimes here. Come back at night and look with me?",
+          "it": "Non voglio che nessuno uccida niente. Voglio sapere cosa porta qui quelle melme. Torni di notte e guardi con me?",
+          "es": "No quiero que nadie mate nada. Quiero saber qué trae a esos limos. ¿Vuelves de noche y miras conmigo?",
+          "ja": "誰にも何かを殺してほしいわけじゃない。何がスライムを呼ぶのか知りたいんだ。夜に戻って一緒に見てくれるか？"
          }
         },
         {
@@ -1849,11 +1963,11 @@
              "say": "dario",
              "expr": "happy",
              "text": {
-              "pt": "Elas vão ficar tão felizes! Ouviu, Pintada? Ele aceitou!",
-              "en": "They will be so happy! Did you hear, Speckles? He said yes!",
-              "it": "Saranno così felici! Hai sentito, Pezzata? Ha accettato!",
-              "es": "¡Se pondrán tan contentas! ¿Oíste, Pinta? ¡Aceptó!",
-              "ja": "みんな喜ぶぞ！聞いたか、ブチ？引き受けてくれたぞ！"
+              "pt": "Ouviu, Pintada? Ele vem!",
+              "en": "Hear that, Speckles? He is coming!",
+              "it": "Hai sentito, Pezzata? Viene!",
+              "es": "¿Oíste, Pinta? ¡Viene!",
+              "ja": "聞いたか、ブチ？来てくれるって！"
              }
             },
             {
@@ -1867,18 +1981,18 @@
             "en": "Not now",
             "it": "Non ora",
             "es": "Ahora no",
-            "ja": "今はやめておく"
+            "ja": "今はいい"
            },
            "then": [
             {
              "say": "dario",
              "expr": "sad",
              "text": {
-              "pt": "A Pintada disse que entende. Mas ela está decepcionada.",
-              "en": "Speckles says she understands. But she is disappointed.",
-              "it": "Pezzata dice che capisce. Ma è delusa.",
-              "es": "Pinta dice que lo entiende. Pero está decepcionada.",
-              "ja": "ブチはわかってくれたって。でも、がっかりしてるよ。"
+              "pt": "A Pintada entende. Mas está decepcionada.",
+              "en": "Speckles understands. But she is disappointed.",
+              "it": "Pezzata capisce. Ma è delusa.",
+              "es": "Pinta lo entiende. Pero está decepcionada.",
+              "ja": "ブチはわかってる。でもがっかりしてる。"
              }
             }
            ]
@@ -4055,23 +4169,41 @@
            "say": "ilsa",
            "expr": "happy",
            "text": {
-            "pt": "Ela voltou. Pousou aqui ao amanhecer e se enroscou com o Brisa como se nunca tivesse partido. Eu chorei na frente de todo o porto e não me arrependo.",
-            "en": "She came back. Landed here at dawn and curled up with Breeze as if she had never left. I cried in front of the whole port and I regret nothing.",
-            "it": "È tornata. È atterrata qui all'alba e si è acciambellata con Brezza come se non fosse mai partita. Ho pianto davanti a tutto il porto e non me ne pento.",
-            "es": "Volvió. Aterrizó aquí al amanecer y se acurrucó con Brisa como si nunca se hubiera ido. Lloré delante de todo el puerto y no me arrepiento.",
-            "ja": "帰ってきたよ。夜明けに降りてきて、ずっとそこにいたみたいにブリーズと丸くなった。港じゅうの前で泣いたけど、後悔はしてない。"
+            "pt": "Ela voltou. Pousou ao amanhecer e se enroscou com o Brisa. Leve o Rubi, ele só aceita quem traz um grifo de volta para casa.",
+            "en": "She came back. She landed at dawn and curled up with Brisa. Take Ruby, he only accepts those who bring a griffin home.",
+            "it": "È tornata. È atterrata all'alba e si è acciambellata con Brisa. Prendi Rubino, accetta solo chi riporta a casa un grifone.",
+            "es": "Volvió. Aterrizó al amanecer y se acurrucó con Brisa. Lleva a Rubí, solo acepta a quien trae un grifo de vuelta a casa.",
+            "ja": "帰ってきたわ。夜明けに降りてブリーザと丸くなった。ルビーを連れていって。グリフォンを家に帰した人にしか懐かないの。"
            }
           },
           {
            "say": "ilsa",
            "expr": "neutral",
            "text": {
-            "pt": "Leve o Rubi. É o grifo mais orgulhoso que tenho. Ele só aceita quem trouxe uma família de volta.",
-            "en": "Take Ruby. He is the proudest griffin I have. He only accepts someone who brought a family back together.",
-            "it": "Prendi Rubino. È il grifone più orgoglioso che ho. Accetta solo chi ha riunito una famiglia.",
-            "es": "Llévate a Rubí. Es el grifo más orgulloso que tengo. Solo acepta a quien ha reunido a una familia.",
-            "ja": "ルビーを連れていきな。うちで一番誇り高いグリフォンだ。家族を取り戻した者しか乗せないのさ。"
+            "pt": "E mais: Noite e Brisa voam à noite. Quando forem à Fortaleza Rubra, eles vão espantar as sentinelas da muralha.",
+            "en": "And more: Night and Brisa fly at night. When you go to the Crimson Fortress, they will scare off the wall sentries.",
+            "it": "E inoltre: Notte e Brisa volano di notte. Quando andrete alla Fortezza Rossa, spaventeranno le sentinelle delle mura.",
+            "es": "Y además: Noche y Brisa vuelan de noche. Cuando vayan a la Fortaleza Roja, espantarán a los centinelas de la muralla.",
+            "ja": "それに、ノイテとブリーザは夜に飛ぶ。紅の砦へ行く時、城壁の見張りを追い払ってくれるわ。"
            }
+          },
+          {
+           "if": {
+            "roster": "sef"
+           },
+           "then": [
+            {
+             "say": "sef",
+             "expr": "smirk",
+             "text": {
+              "pt": "Uma invasão com cobertura aérea. Finalmente alguém pensa como ladra.",
+              "en": "An assault with air cover. Finally someone thinks like a thief.",
+              "it": "Un'incursione con copertura aerea. Finalmente qualcuno ragiona da ladra.",
+              "es": "Una incursión con cobertura aérea. Por fin alguien piensa como una ladrona.",
+              "ja": "空からの援護つきの潜入。やっと泥棒みたいに考える人が現れた。"
+             }
+            }
+           ]
           },
           {
            "flag": "sq_grifo_negro_agradecido"
@@ -4103,24 +4235,96 @@
          },
          "then": [
           {
+           "say": "ilsa",
+           "expr": "neutral",
+           "text": {
+            "pt": "O ninho fica no planalto a nordeste dos picos. Chegue pela crista leste, contra o vento, com a manta.",
+            "en": "The nest is on the plateau northeast of the peaks. Approach along the east ridge, against the wind, with the blanket.",
+            "it": "Il nido è sull'altopiano a nord-est dei picchi. Avvicinati lungo la cresta est, controvento, con la coperta.",
+            "es": "El nido está en la meseta al noreste de los picos. Acércate por la cresta este, contra el viento, con la manta.",
+            "ja": "巣は山の北東の台地。東の尾根から毛布を持って風上へ向かって近づいて。"
+           }
+          }
+         ],
+         "else": [
+          {
            "if": {
-            "flag": "grifo_negro_derrotado"
+            "quest": "mq07_picos",
+            "status": "started"
            },
            "then": [
             {
              "say": "ilsa",
              "expr": "sad",
              "text": {
-              "pt": "Vocês a enfrentaram? Mas os pastores ainda veem uma sombra negra nos picos... A cinza a dominou de novo. Por favor, tentem mais uma vez.",
-              "en": "You faced her? But the shepherds still see a black shadow on the peaks... The ash took her again. Please, try once more.",
-              "it": "L'avete affrontata? Ma i pastori vedono ancora un'ombra nera sui picchi... La cenere l'ha ripresa. Vi prego, riprovate.",
-              "es": "¿La enfrentasteis? Pero los pastores todavía ven una sombra negra en los picos... La ceniza la dominó otra vez. Por favor, intentadlo de nuevo.",
-              "ja": "戦ったのかい？でも羊飼いたちはまだ峰に黒い影を見てる……また灰に呑まれたんだ。頼む、もう一度。"
+              "pt": "A mãe do Brisa, Noite, não morreu. As cinzas a enlouqueceram, e ela faz ninho no alto dos Picos Gélidos.",
+              "en": "Brisa's mother, Night, did not die. The ash drove her mad, and she nests high on the Frozen Peaks.",
+              "it": "La madre di Brisa, Notte, non è morta. La cenere l'ha fatta impazzire, e fa il nido in cima ai Picchi Gelidi.",
+              "es": "La madre de Brisa, Noche, no murió. La ceniza la enloqueció, y anida en lo alto de los Picos Helados.",
+              "ja": "ブリーザの母ノイテは死んでいない。灰で狂い、凍てつく山の頂に巣を作っている。"
              }
             },
             {
-             "flag": "grifo_negro_derrotado",
-             "value": false
+             "say": "ilsa",
+             "expr": "neutral",
+             "text": {
+              "pt": "Leve esta manta. Tem o cheiro do Brisa. Se chegar contra o vento, ela vai sentir o filhote antes de sentir vocês.",
+              "en": "Take this blanket. It smells of Brisa. If you approach against the wind, she will smell her chick before she smells you.",
+              "it": "Prendi questa coperta. Ha l'odore di Brisa. Se ti avvicini controvento, sentirà il piccolo prima di voi.",
+              "es": "Lleva esta manta. Tiene el olor de Brisa. Si te acercas contra el viento, olerá a su cría antes que a ustedes.",
+              "ja": "この毛布を。ブリーザの匂いがする。風上から近づけば、お前たちより先に子の匂いに気づくはず。"
+             }
+            },
+            {
+             "choice": [
+              {
+               "text": {
+                "pt": "Sim",
+                "en": "Yes",
+                "it": "Sì",
+                "es": "Sí",
+                "ja": "はい"
+               },
+               "then": [
+                {
+                 "say": "aren",
+                 "expr": "neutral",
+                 "text": {
+                  "pt": "O Brisa merece reencontrar a mãe. Eu sei como é.",
+                  "en": "Brisa deserves to find his mother again. I know how that feels.",
+                  "it": "Brisa merita di ritrovare sua madre. So cosa si prova.",
+                  "es": "Brisa merece reencontrar a su madre. Sé lo que es.",
+                  "ja": "ブリーザは母に会うべきだ。その気持ちはわかる。"
+                 }
+                },
+                {
+                 "quest": "sq_grifo_negro"
+                }
+               ]
+              },
+              {
+               "text": {
+                "pt": "Agora não",
+                "en": "Not now",
+                "it": "Non ora",
+                "es": "Ahora no",
+                "ja": "今はいい"
+               },
+               "then": [
+                {
+                 "say": "ilsa",
+                 "expr": "neutral",
+                 "text": {
+                  "pt": "Eu entendo. Ela é perigosa. Mas pense nisso.",
+                  "en": "I understand. She is dangerous. But think about it.",
+                  "it": "Capisco. È pericolosa. Ma pensaci.",
+                  "es": "Lo entiendo. Es peligrosa. Pero piénsalo.",
+                  "ja": "わかる。危険だもの。でも考えてみて。"
+                 }
+                }
+               ]
+              }
+             ]
             }
            ],
            "else": [
@@ -4128,87 +4332,12 @@
              "say": "ilsa",
              "expr": "neutral",
              "text": {
-              "pt": "Ela faz ninho no alto dos picos, ao norte do caminho principal. Leve o Brisa. Ela pode reconhecer o cheiro do filho.",
-              "en": "She nests high on the peaks, north of the main path. Bring Breeze. She may recognise her son's scent.",
-              "it": "Fa il nido in alto sui picchi, a nord del sentiero principale. Porta Brezza. Potrebbe riconoscere l'odore del figlio.",
-              "es": "Anida en lo alto de los picos, al norte del camino principal. Lleva a Brisa. Puede que reconozca el olor de su hijo.",
-              "ja": "峰の高いところ、本道の北に巣を作ってる。ブリーズを連れていきな。息子の匂いに気づくかもしれない。"
+              "pt": "O Brisa anda inquieto, olhando para o norte. Quando o caminho dos picos abrir, volte aqui.",
+              "en": "Brisa has been restless, staring north. When the road to the peaks opens, come back here.",
+              "it": "Brisa è inquieto, guarda verso nord. Quando si aprirà la strada dei picchi, torna qui.",
+              "es": "Brisa anda inquieto, mirando al norte. Cuando se abra el camino de los picos, vuelve aquí.",
+              "ja": "ブリーザが落ち着かず北を見ている。山への道が開いたらまた来て。"
              }
-            }
-           ]
-          }
-         ],
-         "else": [
-          {
-           "say": "ilsa",
-           "expr": "sad",
-           "text": {
-            "pt": "Preciso te contar uma coisa. A mãe do Brisa, Noite, não morreu. Ela foi vista nos Picos Gélidos, coberta de cinza, atacando caravanas.",
-            "en": "I need to tell you something. Breeze's mother, Night, didn't die. She was seen in the Frostbitten Peaks, covered in ash, attacking caravans.",
-            "it": "Devo dirti una cosa. La madre di Brezza, Notte, non è morta. È stata vista nei Picchi Gelidi, coperta di cenere, ad attaccare carovane.",
-            "es": "Tengo que contarte algo. La madre de Brisa, Noche, no murió. La han visto en los Picos Gélidos, cubierta de ceniza, atacando caravanas.",
-            "ja": "話しておくことがある。ブリーズの母親、ノイテは死んでいなかった。凍てつく峰で、灰にまみれてキャラバンを襲ってるのが目撃されたんだ。"
-           }
-          },
-          {
-           "say": "ilsa",
-           "expr": "determined",
-           "text": {
-            "pt": "Não quero que a matem. Quero que a libertem. Enfraqueçam a cinza nela até ela se lembrar de quem é. Vocês fariam isso?",
-            "en": "I don't want her killed. I want her freed. Weaken the ash inside her until she remembers who she is. Would you do it?",
-            "it": "Non voglio che la uccidiate. Voglio che la liberiate. Indebolite la cenere in lei finché non ricorda chi è. Lo fareste?",
-            "es": "No quiero que la matéis. Quiero que la liberéis. Debilitad la ceniza en ella hasta que recuerde quién es. ¿Lo haríais?",
-            "ja": "殺してほしくない。解き放ってほしいんだ。自分が誰か思い出すまで、中の灰を弱らせて。やってくれるかい？"
-           }
-          },
-          {
-           "choice": [
-            {
-             "text": {
-              "pt": "Sim",
-              "en": "Yes",
-              "it": "Sì",
-              "es": "Sí",
-              "ja": "はい"
-             },
-             "then": [
-              {
-               "say": "aren",
-               "expr": "determined",
-               "text": {
-                "pt": "O Brisa merece reencontrar a mãe. Eu sei como é.",
-                "en": "Breeze deserves to find his mother again. I know how that feels.",
-                "it": "Brezza merita di ritrovare sua madre. So cosa si prova.",
-                "es": "Brisa merece reencontrar a su madre. Sé lo que se siente.",
-                "ja": "ブリーズは母親にまた会うべきだ。その気持ちはわかるから。"
-               }
-              },
-              {
-               "quest": "sq_grifo_negro"
-              }
-             ]
-            },
-            {
-             "text": {
-              "pt": "Agora não",
-              "en": "Not now",
-              "it": "Non ora",
-              "es": "Ahora no",
-              "ja": "今はやめておく"
-             },
-             "then": [
-              {
-               "say": "ilsa",
-               "expr": "neutral",
-               "text": {
-                "pt": "Eu entendo. Ela é perigosa. Mas pense nisso.",
-                "en": "I understand. She is dangerous. But think about it.",
-                "it": "Capisco. È pericolosa. Ma pensaci.",
-                "es": "Lo entiendo. Es peligrosa. Pero piénsalo.",
-                "ja": "わかるよ。危険だからね。でも考えておいて。"
-               }
-              }
-             ]
             }
            ]
           }
@@ -4339,72 +4468,68 @@
      "then": [
       {
        "if": {
-        "flag": "marisa_convidada"
+        "flag": "sd_farol_gel"
        },
        "then": [
         {
          "narrate": {
-          "pt": "Ao entardecer, Bento passa o gel cristalino na lente rachada. Passos soam na escada de pedra. É Marisa, de braços cruzados.",
-          "en": "At dusk, Bento spreads the crystal gel over the cracked lens. Footsteps sound on the stone stairs. It is Marisa, arms folded.",
-          "it": "Al tramonto, Bento stende il gel di cristallo sulla lente incrinata. Si sentono passi sulla scala di pietra. È Marisa, a braccia conserte.",
-          "es": "Al atardecer, Bento extiende el gel cristalino sobre la lente agrietada. Suenan pasos en la escalera de piedra. Es Marisa, de brazos cruzados.",
-          "ja": "夕暮れ、ベントがひび割れたレンズに水晶のゲルを塗る。石段に足音が響いた。腕を組んだマリーザだ。"
+          "pt": "Ao entardecer, Bento espalha o gel cristalino sobre a rachadura. Passos sobem a escada de ferro: é Marisa.",
+          "en": "At dusk, Bento spreads the crystalline gel over the crack. Footsteps climb the iron stairs: it is Marisa.",
+          "it": "Al tramonto, Bento spalma il gel cristallino sulla crepa. Passi salgono la scala di ferro: è Marisa.",
+          "es": "Al atardecer, Bento extiende el gel cristalino sobre la grieta. Unos pasos suben la escalera de hierro: es Marisa.",
+          "ja": "夕暮れ、ベントがひびに結晶ゲルを塗る。鉄の階段を上がる足音。マリサだ。"
          }
         },
         {
-         "say": "marisa",
-         "expr": "sad",
-         "text": {
-          "pt": "Vim só ver se acende. Só isso.",
-          "en": "I only came to see if it lights. That's all.",
-          "it": "Sono venuta solo a vedere se si accende. Tutto qui.",
-          "es": "Solo vine a ver si se enciende. Nada más.",
-          "ja": "点くかどうか見に来ただけ。それだけよ。"
-         }
+         "if": {
+          "roster": "mira"
+         },
+         "then": [
+          {
+           "say": "mira",
+           "expr": "happy",
+           "text": {
+            "pt": "O gel fecha a rachadura por dentro do cristal. Agora girem a lente juntos, devagar. Uma pessoa sozinha não consegue alinhar o foco.",
+            "en": "The gel seals the crack inside the crystal. Now turn the lens together, slowly. One person alone cannot align the focus.",
+            "it": "Il gel sigilla la crepa dentro il cristallo. Ora girate la lente insieme, piano. Da soli non si allinea il fuoco.",
+            "es": "El gel sella la grieta dentro del cristal. Ahora giren la lente juntos, despacio. Una sola persona no puede alinear el foco.",
+            "ja": "ゲルが結晶の内側からひびを塞いだ。二人でゆっくりレンズを回して。一人じゃ焦点は合わない。"
+           }
+          }
+         ]
         },
         {
          "sfx": "heal"
         },
         {
          "narrate": {
-          "pt": "A luz do farol se acende, limpa e forte, varrendo o mar escuro até o horizonte.",
-          "en": "The lighthouse beam blazes, clean and strong, sweeping the dark sea all the way to the horizon.",
-          "it": "La luce del faro si accende, limpida e forte, spazzando il mare scuro fino all'orizzonte.",
-          "es": "La luz del faro se enciende, limpia y fuerte, barriendo el mar oscuro hasta el horizonte.",
-          "ja": "灯台の光がともった。澄んだ力強い光が、暗い海を水平線まで照らしていく。"
-         }
-        },
-        {
-         "say": "bento",
-         "expr": "sad",
-         "text": {
-          "pt": "Marisa... aquela noite... eu sinto muito. Eu devia ter checado a lente.",
-          "en": "Marisa... that night... I am so sorry. I should have checked the lens.",
-          "it": "Marisa... quella notte... mi dispiace tanto. Avrei dovuto controllare la lente.",
-          "es": "Marisa... aquella noche... lo siento mucho. Debí revisar la lente.",
-          "ja": "マリーザ……あの夜のこと……本当にすまなかった。レンズを確かめるべきだった。"
+          "pt": "Pai e filha giram a lente lado a lado. A luz se acende, limpa e forte, e varre o mar até a Costa Leste.",
+          "en": "Father and daughter turn the lens side by side. The light comes on, clean and strong, and sweeps the sea all the way to the East Coast.",
+          "it": "Padre e figlia girano la lente fianco a fianco. La luce si accende, limpida e forte, e spazza il mare fino alla Costa Est.",
+          "es": "Padre e hija giran la lente lado a lado. La luz se enciende, limpia y fuerte, y barre el mar hasta la Costa Este.",
+          "ja": "父と娘が並んでレンズを回す。澄んだ強い光が灯り、海を東海岸まで照らした。"
          }
         },
         {
          "say": "marisa",
          "expr": "sad",
          "text": {
-          "pt": "Eu sei que não foi culpa sua, pai. Eu só precisava de alguém para odiar, e você estava aqui. Sempre aqui. Acendendo essa luz idiota para mim.",
-          "en": "I know it wasn't your fault, Dad. I just needed someone to hate, and you were here. Always here. Lighting this stupid lamp for me.",
-          "it": "So che non è stata colpa tua, papà. Avevo solo bisogno di qualcuno da odiare, e tu eri qui. Sempre qui. Ad accendere questa stupida luce per me.",
-          "es": "Sé que no fue culpa tuya, papá. Solo necesitaba a alguien a quien odiar, y tú estabas aquí. Siempre aquí. Encendiendo esta luz tonta para mí.",
-          "ja": "父さんのせいじゃないって、わかってた。ただ誰かを憎みたくて、父さんがいつもここにいたから。私のために、このばかみたいな灯りをともして。"
+          "pt": "Eu sei que não foi culpa sua, pai. Eu só precisava de alguém para culpar.",
+          "en": "I know it was not your fault, Dad. I just needed someone to blame.",
+          "it": "So che non è stata colpa tua, papà. Avevo solo bisogno di qualcuno da incolpare.",
+          "es": "Sé que no fue culpa tuya, papá. Solo necesitaba a alguien a quien culpar.",
+          "ja": "父さんのせいじゃないってわかってる。誰かを責めたかっただけ。"
          }
         },
         {
-         "say": "aren",
-         "expr": "sad",
+         "say": "bento",
+         "expr": "surprised",
          "text": {
-          "pt": "...Às vezes a gente se culpa porque é mais fácil do que aceitar que não dava para evitar.",
-          "en": "...Sometimes we blame ourselves because it is easier than accepting it could not be helped.",
-          "it": "...A volte ci diamo la colpa perché è più facile che accettare che non si poteva evitare.",
-          "es": "...A veces nos culpamos porque es más fácil que aceptar que no se podía evitar.",
-          "ja": "……どうにもできなかったって認めるより、自分を責めるほうが楽なときもあるんだ。"
+          "pt": "Olhem lá, no extremo da Costa Leste! A luz bate numa gruta que só aparece na maré baixa. E tem algo de metal brilhando nas pedras... um canhão?",
+          "en": "Look there, at the far end of the East Coast! The light hits a grotto that only shows at low tide. And something metal shines on the rocks... a cannon?",
+          "it": "Guardate là, in fondo alla Costa Est! La luce colpisce una grotta che appare solo con la bassa marea. E qualcosa di metallo brilla sugli scogli... un cannone?",
+          "es": "¡Miren allí, al final de la Costa Este! La luz da en una gruta que solo aparece con la marea baja. Y algo de metal brilla en las rocas... ¿un cañón?",
+          "ja": "見ろ、東海岸の果てだ！干潮の時だけ現れる洞窟を光が照らしてる。岩場で何か金属が光って…大砲か？"
          }
         },
         {
@@ -4420,11 +4545,11 @@
          "say": "bento",
          "expr": "happy",
          "text": {
-          "pt": "Obrigado, rapaz. Leve este amuleto. Era da mãe dela. Ele sempre trouxe quem amamos de volta para casa.",
-          "en": "Thank you, lad. Take this amulet. It was her mother's. It always brought the ones we love back home.",
-          "it": "Grazie, ragazzo. Prendi questo amuleto. Era di sua madre. Ha sempre riportato a casa chi amiamo.",
-          "es": "Gracias, muchacho. Llévate este amuleto. Era de su madre. Siempre trajo a casa a quienes amamos.",
-          "ja": "ありがとう。このお守りを持っていきなさい。あの子の母親のものだ。愛する者をいつも家に帰してくれた。"
+          "pt": "Leve este amuleto. Era da mãe dela. E conte aos pescadores da Costa Leste: o farol voltou.",
+          "en": "Take this amulet. It was her mother's. And tell the fishers of the East Coast: the lighthouse is back.",
+          "it": "Prendi questo amuleto. Era di sua madre. E di' ai pescatori della Costa Est: il faro è tornato.",
+          "es": "Toma este amuleto. Era de su madre. Y diles a los pescadores de la Costa Este: el faro volvió.",
+          "ja": "このお守りを。あの子の母親のものだ。東海岸の漁師たちに伝えてくれ、灯台が戻ったと。"
          }
         },
         {
@@ -4436,15 +4561,69 @@
        ],
        "else": [
         {
-         "say": "bento",
-         "expr": "neutral",
-         "text": {
-          "pt": "Gel de limo cristalino, das Cavernas de Cristal. E a Marisa vende peixe nas docas. Ela finge não olhar para cá. Eu finjo não ver.",
-          "en": "Crystal slime gel, from the Crystal Caverns. And Marisa sells fish at the docks. She pretends not to look over here. I pretend not to see.",
-          "it": "Gel di melma di cristallo, dalle Caverne di Cristallo. E Marisa vende pesce ai moli. Finge di non guardare qui. Io fingo di non vedere.",
-          "es": "Gel de limo cristalino, de las Cavernas de Cristal. Y Marisa vende pescado en los muelles. Finge no mirar hacia aquí. Yo finjo no verlo.",
-          "ja": "水晶洞窟の水晶スライムのゲルだ。マリーザは波止場で魚を売っている。こっちを見ないふりをしているよ。私も見ないふりだ。"
-         }
+         "if": {
+          "flag": "sd_farol_resposta"
+         },
+         "then": [
+          {
+           "say": "bento",
+           "expr": "neutral",
+           "text": {
+            "pt": "Gel de cristal, das margens do lago nas Cavernas, a oeste do salão central. Sem ele a lente não segura a luz.",
+            "en": "Crystal gel, from the lake shore in the Caverns, west of the central hall. Without it the lens will not hold the light.",
+            "it": "Gel di cristallo, dalle rive del lago nelle Caverne, a ovest della sala centrale. Senza, la lente non regge la luce.",
+            "es": "Gel de cristal, de la orilla del lago en las Cavernas, al oeste de la sala central. Sin él la lente no aguanta la luz.",
+            "ja": "洞窟の中央広間の西、湖のほとりの結晶ゲルだ。それがないとレンズは光を保てない。"
+           }
+          }
+         ],
+         "else": [
+          {
+           "if": {
+            "flag": "marisa_convidada"
+           },
+           "then": [
+            {
+             "say": "aren",
+             "expr": "neutral",
+             "text": {
+              "pt": "Ela disse que sobe para ver. Uma vez. Se a lente acender.",
+              "en": "She said she will come up to see. Once. If the lens lights.",
+              "it": "Ha detto che salirà a vedere. Una volta. Se la lente si accende.",
+              "es": "Dijo que subirá a verlo. Una vez. Si la lente se enciende.",
+              "ja": "見に来るって。一度だけ。レンズが灯ったら。"
+             }
+            },
+            {
+             "say": "bento",
+             "expr": "surprised",
+             "text": {
+              "pt": "Ela disse isso? Então preciso de gel cristalino, das margens do lago nas Cavernas de Cristal, a oeste do salão central.",
+              "en": "She said that? Then I need crystalline gel, from the lake shore in the Crystal Caverns, west of the central hall.",
+              "it": "Ha detto così? Allora mi serve gel cristallino, dalle rive del lago nelle Caverne di Cristallo, a ovest della sala centrale.",
+              "es": "¿Eso dijo? Entonces necesito gel cristalino, de la orilla del lago en las Cavernas de Cristal, al oeste de la sala central.",
+              "ja": "そう言ったのか？なら結晶洞窟の中央広間の西、湖のほとりの結晶ゲルが要る。"
+             }
+            },
+            {
+             "flag": "sd_farol_resposta"
+            }
+           ],
+           "else": [
+            {
+             "say": "bento",
+             "expr": "neutral",
+             "text": {
+              "pt": "Marisa fica na banca de peixe da praça do mercado. Diga que eu vou consertar a lente.",
+              "en": "Marisa is at the fish stall in the market square. Tell her I will fix the lens.",
+              "it": "Marisa sta al banco del pesce nella piazza del mercato. Dille che riparerò la lente.",
+              "es": "Marisa está en el puesto de pescado de la plaza del mercado. Dile que arreglaré la lente.",
+              "ja": "マリサは市場広場の魚屋台だ。レンズを直すと伝えてくれ。"
+             }
+            }
+           ]
+          }
+         ]
         }
        ]
       }
@@ -4454,33 +4633,22 @@
        "say": "bento",
        "expr": "sad",
        "text": {
-        "pt": "Há vinte anos acendo este farol todas as noites. Para os barcos, digo a todos. Mas é para minha filha, Marisa. Ela não fala comigo desde que a mãe dela morreu no mar.",
-        "en": "For twenty years I have lit this lighthouse every night. For the boats, I tell everyone. But it is for my daughter, Marisa. She has not spoken to me since her mother died at sea.",
-        "it": "Da vent'anni accendo questo faro ogni notte. Per le barche, dico a tutti. Ma è per mia figlia, Marisa. Non mi parla da quando sua madre è morta in mare.",
-        "es": "Hace veinte años que enciendo este faro cada noche. Por los barcos, le digo a todos. Pero es por mi hija, Marisa. No me habla desde que su madre murió en el mar.",
-        "ja": "二十年、毎晩この灯台に火をともしてきた。船のためだと皆には言っている。だが本当は娘のマリーザのためだ。母親が海で死んでから、口をきいてくれない。"
-       }
-      },
-      {
-       "say": "bento",
-       "expr": "sad",
-       "text": {
-        "pt": "Naquela noite, a lente rachou e a luz falhou. Ela acha que foi culpa minha. Talvez tenha sido. A lente rachou de novo com a cinza.",
-        "en": "That night, the lens cracked and the light failed. She thinks it was my fault. Maybe it was. The lens has cracked again with the ash.",
-        "it": "Quella notte la lente si incrinò e la luce venne meno. Lei pensa che sia stata colpa mia. Forse lo è stata. La lente si è incrinata di nuovo con la cenere.",
-        "es": "Aquella noche la lente se agrietó y la luz falló. Ella cree que fue culpa mía. Quizá lo fue. La lente se ha vuelto a agrietar con la ceniza.",
-        "ja": "あの夜、レンズが割れて光が消えた。娘は私のせいだと思っている。そうかもしれない。灰のせいで、レンズがまた割れてしまった。"
+        "pt": "Há vinte anos acendo este farol. Na Noite Cinzenta a lente rachou, a luz falhou e um barco não voltou. Minha filha acha que foi culpa minha.",
+        "en": "For twenty years I have lit this lighthouse. On the Grey Night the lens cracked, the light failed and a boat never came back. My daughter thinks it was my fault.",
+        "it": "Da vent'anni accendo questo faro. Nella Notte Grigia la lente si incrinò, la luce si spense e una barca non tornò. Mia figlia pensa che sia colpa mia.",
+        "es": "Hace veinte años que enciendo este faro. En la Noche Gris la lente se rajó, la luz falló y un barco no volvió. Mi hija cree que fue culpa mía.",
+        "ja": "二十年この灯台を灯してきた。灰の夜、レンズが割れて光が消え、一艘の舟が戻らなかった。娘は私のせいだと思っている。"
        }
       },
       {
        "say": "bento",
        "expr": "neutral",
        "text": {
-        "pt": "O gel dos limos cristalinos das cavernas sela qualquer rachadura. Quatro bastam. E se puder... diga à Marisa que o velho ainda acende a luz.",
-        "en": "Gel from the crystal slimes in the caverns seals any crack. Four will do. And if you can... tell Marisa the old man still lights the lamp.",
-        "it": "Il gel delle melme di cristallo delle caverne sigilla qualsiasi crepa. Ne bastano quattro. E se puoi... di' a Marisa che il vecchio accende ancora la luce.",
-        "es": "El gel de los limos cristalinos de las cavernas sella cualquier grieta. Bastan cuatro. Y si puedes... dile a Marisa que el viejo aún enciende la luz.",
-        "ja": "洞窟の水晶スライムのゲルなら、どんなひびも塞げる。四つあれば足りる。それと、できれば……マリーザに、親父はまだ灯りをともしていると伝えてくれ。"
+        "pt": "Eu não consigo falar com ela. Você leva um recado? Só um. Diz que eu vou consertar a lente.",
+        "en": "I cannot talk to her. Will you take a message? Just one. Tell her I will fix the lens.",
+        "it": "Non riesco a parlarle. Porti un messaggio? Solo uno. Dille che riparerò la lente.",
+        "es": "No puedo hablar con ella. ¿Llevas un recado? Solo uno. Dile que voy a arreglar la lente.",
+        "ja": "私には話せない。伝言を頼めるか？ひとつだけ。レンズを直すと伝えてくれ。"
        }
       },
       {
@@ -4496,13 +4664,13 @@
          "then": [
           {
            "say": "aren",
-           "expr": "sad",
+           "expr": "neutral",
            "text": {
-            "pt": "Eu sei o que é carregar a culpa de uma noite. Vou ajudar, Bento.",
-            "en": "I know what it is to carry the guilt of one night. I will help, Bento.",
-            "it": "So cosa vuol dire portare la colpa di una notte. Ti aiuterò, Bento.",
-            "es": "Sé lo que es cargar con la culpa de una noche. Te ayudaré, Bento.",
-            "ja": "一晩の罪を背負う気持ちはわかります。手伝いますよ、ベント。"
+            "pt": "Eu sei o que é carregar a culpa de uma noite. Vou levar o recado.",
+            "en": "I know what it is to carry the guilt of one night. I will take the message.",
+            "it": "So cosa significa portare la colpa di una notte. Porterò il messaggio.",
+            "es": "Sé lo que es cargar con la culpa de una noche. Llevaré el recado.",
+            "ja": "一夜の罪を背負う気持ちはわかる。伝言を届けるよ。"
            }
           },
           {
@@ -4516,18 +4684,18 @@
           "en": "Not now",
           "it": "Non ora",
           "es": "Ahora no",
-          "ja": "今はやめておく"
+          "ja": "今はいい"
          },
          "then": [
           {
            "say": "bento",
            "expr": "sad",
            "text": {
-            "pt": "Claro. O farol espera. Eu espero. Sempre esperei.",
-            "en": "Of course. The lighthouse waits. I wait. I always have.",
-            "it": "Certo. Il faro aspetta. Io aspetto. Ho sempre aspettato.",
-            "es": "Claro. El faro espera. Yo espero. Siempre he esperado.",
-            "ja": "もちろんだ。灯台は待つ。私も待つ。ずっとそうしてきた。"
+            "pt": "O farol espera. Eu espero.",
+            "en": "The lighthouse waits. I wait.",
+            "it": "Il faro aspetta. Io aspetto.",
+            "es": "El faro espera. Yo espero.",
+            "ja": "灯台は待つ。私も待つ。"
            }
           }
          ]
@@ -4584,33 +4752,33 @@
        "say": "marisa",
        "expr": "angry",
        "text": {
-        "pt": "Meu pai mandou você? Claro que mandou. Vinte anos acendendo aquela luz e nenhuma vez ele desceu até aqui.",
-        "en": "My father sent you? Of course he did. Twenty years lighting that lamp and not once did he come down here.",
-        "it": "Ti ha mandato mio padre? Certo che sì. Vent'anni ad accendere quella luce e mai una volta è sceso fin qui.",
-        "es": "¿Te mandó mi padre? Claro que sí. Veinte años encendiendo esa luz y ni una vez bajó hasta aquí.",
-        "ja": "父さんに頼まれたの？そうでしょうね。二十年もあの灯りをともして、一度もここまで降りてきたことないくせに。"
+        "pt": "Ele mandou você? Vinte anos falando com uma lâmpada e não com a filha.",
+        "en": "He sent you? Twenty years talking to a lamp instead of his daughter.",
+        "it": "Ti ha mandato lui? Vent'anni a parlare con una lampada invece che con sua figlia.",
+        "es": "¿Te mandó él? Veinte años hablando con una lámpara y no con su hija.",
+        "ja": "あの人が？二十年、娘じゃなくランプに話しかけてきた人が。"
        }
       },
       {
        "say": "aren",
        "expr": "neutral",
        "text": {
-        "pt": "Talvez ele achasse que a luz falava por ele. Ele vai consertar a lente. Vá ver ela acender. Só isso.",
-        "en": "Maybe he thought the light spoke for him. He is fixing the lens. Go and see it light up. That's all.",
-        "it": "Forse pensava che la luce parlasse per lui. Sta riparando la lente. Vai a vederla accendersi. Tutto qui.",
-        "es": "Quizá pensaba que la luz hablaba por él. Está arreglando la lente. Ve a verla encenderse. Nada más.",
-        "ja": "あの灯りが自分の代わりに話してくれると思ってたのかも。レンズを直してるんだ。点くところを見に行ってあげて。それだけでいい。"
+        "pt": "Ele vai consertar a lente. Pediu para eu dizer isso.",
+        "en": "He is going to fix the lens. He asked me to tell you.",
+        "it": "Riparerà la lente. Mi ha chiesto di dirtelo.",
+        "es": "Va a arreglar la lente. Me pidió que te lo dijera.",
+        "ja": "レンズを直すって。そう伝えてくれと頼まれた。"
        }
       },
       {
        "say": "marisa",
        "expr": "sad",
        "text": {
-        "pt": "...Se ele conseguir acender aquela lente quebrada, eu subo. Uma vez. Não prometo mais nada.",
-        "en": "...If he manages to light that broken lens, I will go up. Once. I promise nothing more.",
-        "it": "...Se riesce ad accendere quella lente rotta, salgo. Una volta. Non prometto altro.",
-        "es": "...Si consigue encender esa lente rota, subo. Una vez. No prometo nada más.",
-        "ja": "……あの割れたレンズに灯りがともったら、上がってみる。一度だけ。それ以上は約束しない。"
+        "pt": "...Se aquela lente acender de novo, eu subo. Uma vez. Diga isso a ele.",
+        "en": "...If that lens lights again, I will go up. Once. Tell him that.",
+        "it": "...Se quella lente si riaccende, salgo. Una volta. Diglielo.",
+        "es": "...Si esa lente vuelve a encenderse, subo. Una vez. Díselo.",
+        "ja": "…あのレンズがまた灯ったら、上るわ。一度だけ。そう伝えて。"
        }
       },
       {
@@ -4670,24 +4838,13 @@
      "then": [
       {
        "say": "durval",
-       "expr": "surprised",
-       "text": {
-        "pt": "Essa é a lâmina dele? ...Hm. A têmpera está perfeita. O fio, impecável. Maldito velho.",
-        "en": "That's his blade? ...Hm. The temper is perfect. The edge, flawless. Damn old man.",
-        "it": "Questa è la sua lama? ...Hm. La tempra è perfetta. Il filo, impeccabile. Maledetto vecchio.",
-        "es": "¿Esa es su hoja? ...Hm. El temple es perfecto. El filo, impecable. Maldito viejo.",
-        "ja": "それがあいつの刃か？……ふむ。焼き入れは完璧。刃も見事だ。くそじじいめ。"
-       }
-      },
-      {
-       "say": "durval",
        "expr": "happy",
        "text": {
-        "pt": "Empate! Declaro empate! Fique com as duas peças, garoto. E diga a ele que o porto manda... saudades.",
-        "en": "A draw! I declare a draw! Keep both pieces, boy. And tell him the port sends... its regards. The fond ones.",
-        "it": "Pareggio! Dichiaro pareggio! Tieni entrambi i pezzi, ragazzo. E digli che il porto gli manda... i suoi affetti.",
-        "es": "¡Empate! ¡Declaro empate! Quédate con ambas piezas, chico. Y dile que el puerto le manda... recuerdos. De los buenos.",
-        "ja": "引き分け！引き分けだ！両方持っていけ、坊主。それと、港から……よろしくってな。いい意味でだ。"
+        "pt": "O velho declarou empate? Hah! Então somos dois mestres. Agora levo qualquer arma ao +4, e ele também. Na forja, à noite, é só pedir.",
+        "en": "The old man declared a draw? Hah! Then we are two masters. Now I can take any weapon to +4, and so can he. At the forge, at night, just ask.",
+        "it": "Il vecchio ha dichiarato pareggio? Hah! Allora siamo due maestri. Ora porto qualsiasi arma a +4, e anche lui. Alla forgia, di sera, basta chiedere.",
+        "es": "¿El viejo declaró empate? ¡Ja! Entonces somos dos maestros. Ahora llevo cualquier arma a +4, y él también. En la forja, de noche, solo pídelo.",
+        "ja": "爺さんが引き分けだと？はっ！なら二人とも名匠だ。今じゃどんな武器も+4にできる、奴もな。夜の鍛冶場で頼め。"
        }
       },
       {
@@ -4720,88 +4877,144 @@
      },
      "then": [
       {
-       "say": "durval",
-       "expr": "neutral",
-       "text": {
-        "pt": "Golems de Seixo, nas cavernas ao norte. Depois leve metade ao Oswin, em Vila Aurora, e volte. Estou afiando a bigorna!",
-        "en": "Pebble Golems, in the caverns to the north. Then take half to Oswin in Aurora Village and come back. I'm sharpening my anvil!",
-        "it": "Golem di Ciottoli, nelle caverne a nord. Poi porta metà a Oswin a Villa Aurora e torna. Sto affilando l'incudine!",
-        "es": "Gólems de Guijarro, en las cavernas al norte. Luego lleva la mitad a Oswin, en Villa Aurora, y vuelve. ¡Estoy afilando el yunque!",
-        "ja": "北の洞窟の小石ゴーレムだ。それから半分をオーロラ村のオズウィンに届けて戻ってこい。金床を研いで待ってるぞ！"
-       }
-      }
-     ],
-     "else": [
-      {
-       "say": "durval",
-       "expr": "smirk",
-       "text": {
-        "pt": "Você é aprendiz do Oswin? Aquele velho rabugento! Quarenta anos discutindo quem forja melhor e nunca resolvemos.",
-        "en": "You're Oswin's apprentice? That grumpy old man! Forty years arguing over who forges better and we never settled it.",
-        "it": "Sei l'apprendista di Oswin? Quel vecchio brontolone! Quarant'anni a discutere chi forgia meglio e non l'abbiamo mai risolto.",
-        "es": "¿Eres aprendiz de Oswin? ¡Ese viejo gruñón! Cuarenta años discutiendo quién forja mejor y nunca lo resolvimos.",
-        "ja": "オズウィンの弟子か？あの頑固じじい！どっちが上手く打てるか四十年言い争って、決着がついたためしがない。"
-       }
-      },
-      {
-       "say": "durval",
-       "expr": "determined",
-       "text": {
-        "pt": "Traga minério dos Golems de Seixo, nas cavernas. Quatro bastam. Metade vai para ele, metade para mim. Cada um forja uma lâmina, e você julga!",
-        "en": "Bring ore from the Pebble Golems in the caverns. Four will do. Half goes to him, half to me. We each forge a blade, and you judge!",
-        "it": "Porta minerale dai Golem di Ciottoli nelle caverne. Quattro bastano. Metà a lui, metà a me. Ognuno forgia una lama, e tu giudichi!",
-        "es": "Trae mineral de los Gólems de Guijarro de las cavernas. Bastan cuatro. La mitad para él, la mitad para mí. Cada uno forja una hoja, ¡y tú juzgas!",
-        "ja": "洞窟の小石ゴーレムから鉱石を取ってこい。四つで足りる。半分はあいつに、半分は俺に。それぞれ刃を打って、お前が審判だ！"
-       }
-      },
-      {
-       "choice": [
+       "if": {
+        "flag": "sd_aco_veio"
+       },
+       "then": [
         {
-         "text": {
-          "pt": "Sim",
-          "en": "Yes",
-          "it": "Sì",
-          "es": "Sí",
-          "ja": "はい"
-         },
-         "then": [
-          {
-           "say": "aren",
-           "expr": "smirk",
-           "text": {
-            "pt": "Julgar entre o meu mestre e o rival dele. O que pode dar errado?",
-            "en": "Judging between my master and his rival. What could go wrong?",
-            "it": "Giudicare tra il mio maestro e il suo rivale. Cosa potrebbe andare storto?",
-            "es": "Juzgar entre mi maestro y su rival. ¿Qué podría salir mal?",
-            "ja": "親方とそのライバルの審判か。何がまずいことになるっていうんだ？"
-           }
-          },
-          {
-           "quest": "sq_aco_durval"
-          }
-         ]
-        },
-        {
-         "text": {
-          "pt": "Agora não",
-          "en": "Not now",
-          "it": "Non ora",
-          "es": "Ahora no",
-          "ja": "今はやめておく"
+         "if": {
+          "flag": "sd_aco_lamina",
+          "is": false
          },
          "then": [
           {
            "say": "durval",
+           "expr": "surprised",
+           "text": {
+            "pt": "Água de neve no último banho? É isso que o velho usa? ...Hm. Com este minério, faço a melhor lâmina da minha vida. Leve a ele e veja a cara.",
+            "en": "Snow water for the last quench? That is what the old man uses? ...Hm. With this ore I will make the best blade of my life. Take it to him and watch his face.",
+            "it": "Acqua di neve per l'ultima tempra? È questo che usa il vecchio? ...Hm. Con questo minerale faccio la lama migliore della mia vita. Portagliela e guarda la sua faccia.",
+            "es": "¿Agua de nieve en el último baño? ¿Eso usa el viejo? ...Hm. Con este mineral haré la mejor hoja de mi vida. Llévasela y mira su cara.",
+            "ja": "最後の焼き入れに雪解け水？爺さんはそれを使ってるのか…ふむ。この鉱石で生涯最高の刃を打つ。奴に見せて顔を見てこい。"
+           }
+          },
+          {
+           "shake": 0.2
+          },
+          {
+           "flag": "sd_aco_lamina"
+          }
+         ],
+         "else": [
+          {
+           "say": "durval",
            "expr": "neutral",
            "text": {
-            "pt": "Medo de magoar o velho? Justo. Ele chora fácil. Não diga que eu disse isso.",
-            "en": "Afraid of hurting the old man? Fair. He cries easily. Don't tell him I said that.",
-            "it": "Paura di ferire il vecchio? Giusto. Piange facilmente. Non dirgli che l'ho detto.",
-            "es": "¿Miedo de herir al viejo? Justo. Llora con facilidad. No le digas que lo dije.",
-            "ja": "じいさんを傷つけるのが怖いか？もっともだ。あいつは涙もろいからな。俺が言ったって言うなよ。"
+            "pt": "Leve a lâmina ao Oswin, na Vila Aurora. Quero saber o que ele diz. Palavra por palavra.",
+            "en": "Take the blade to Oswin in Aurora Village. I want to know what he says. Word for word.",
+            "it": "Porta la lama a Oswin a Villa Aurora. Voglio sapere cosa dice. Parola per parola.",
+            "es": "Lleva la hoja a Oswin, en Villa Aurora. Quiero saber qué dice. Palabra por palabra.",
+            "ja": "その刃をオーロラ村のオズウィンへ。何と言うか知りたい。一言一句な。"
            }
           }
          ]
+        }
+       ],
+       "else": [
+        {
+         "say": "durval",
+         "expr": "neutral",
+         "text": {
+          "pt": "O segredo do Oswin e o minério do veio cantante, no salão nordeste das cavernas. Sem os dois, nada feito.",
+          "en": "Oswin's secret and ore from the singing vein, in the northeast hall of the caverns. Without both, nothing doing.",
+          "it": "Il segreto di Oswin e il minerale della vena che canta, nella sala nord-est delle caverne. Senza entrambi, niente da fare.",
+          "es": "El secreto de Oswin y el mineral de la veta cantora, en la sala noreste de las cavernas. Sin los dos, nada.",
+          "ja": "オズウィンの秘密と、洞窟の北東の広間の歌う鉱脈の鉱石。両方なければ話にならん。"
+         }
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "golem_defeated"
+       },
+       "then": [
+        {
+         "say": "durval",
+         "expr": "smirk",
+         "text": {
+          "pt": "Você é aprendiz do Oswin? Aquele velho rabugento diz que a têmpera dele é melhor. Prove. Traga o segredo dele e minério do veio cantante das cavernas.",
+          "en": "You are Oswin's apprentice? That grumpy old man says his tempering is better. Prove it. Bring me his secret and ore from the singing vein in the caverns.",
+          "it": "Sei l'apprendista di Oswin? Quel vecchio brontolone dice che la sua tempra è migliore. Dimostralo. Portami il suo segreto e il minerale della vena che canta.",
+          "es": "¿Eres aprendiz de Oswin? Ese viejo gruñón dice que su temple es mejor. Demuéstralo. Tráeme su secreto y mineral de la veta cantora de las cavernas.",
+          "ja": "オズウィンの弟子か？あの頑固爺は自分の焼き入れが上だと言う。証明しろ。奴の秘密と洞窟の歌う鉱脈の鉱石を持ってこい。"
+         }
+        },
+        {
+         "choice": [
+          {
+           "text": {
+            "pt": "Sim",
+            "en": "Yes",
+            "it": "Sì",
+            "es": "Sí",
+            "ja": "はい"
+           },
+           "then": [
+            {
+             "say": "aren",
+             "expr": "smirk",
+             "text": {
+              "pt": "Julgar entre o meu mestre e o rival dele. O que pode dar errado?",
+              "en": "Judging between my master and his rival. What could go wrong?",
+              "it": "Giudicare tra il mio maestro e il suo rivale. Cosa potrebbe andare storto?",
+              "es": "Juzgar entre mi maestro y su rival. ¿Qué podría salir mal?",
+              "ja": "師匠とその宿敵の審判か。何が起きるやら。"
+             }
+            },
+            {
+             "quest": "sq_aco_durval"
+            }
+           ]
+          },
+          {
+           "text": {
+            "pt": "Agora não",
+            "en": "Not now",
+            "it": "Non ora",
+            "es": "Ahora no",
+            "ja": "今はいい"
+           },
+           "then": [
+            {
+             "say": "durval",
+             "expr": "neutral",
+             "text": {
+              "pt": "Medo de magoar o velho? Justo.",
+              "en": "Afraid to hurt the old man? Fair.",
+              "it": "Paura di ferire il vecchio? Giusto.",
+              "es": "¿Miedo de herir al viejo? Justo.",
+              "ja": "爺さんを傷つけたくないか？もっともだ。"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "say": "durval",
+         "expr": "neutral",
+         "text": {
+          "pt": "O sal do porto tempera o aço melhor que qualquer água de vila. Volte quando tiver passado pelas cavernas.",
+          "en": "Port salt tempers steel better than any village water. Come back once you have been through the caverns.",
+          "it": "Il sale del porto tempra l'acciaio meglio di qualsiasi acqua di villaggio. Torna quando avrai attraversato le caverne.",
+          "es": "La sal del puerto templa el acero mejor que cualquier agua de villa. Vuelve cuando hayas pasado por las cavernas.",
+          "ja": "港の塩は村の水よりよく鋼を鍛える。洞窟を抜けたらまた来い。"
+         }
         }
        ]
       }
@@ -4911,22 +5124,22 @@
          "say": "gaspar",
          "expr": "happy",
          "text": {
-          "pt": "Livre! Pela primeira vez em cinco anos, eu não devo nada a ninguém! Vou construir um barquinho. Pequeno. Que não afunde.",
-          "en": "Free! For the first time in five years, I owe nothing to anyone! I'm going to build a little boat. Small. One that doesn't sink.",
-          "it": "Libero! Per la prima volta in cinque anni non devo niente a nessuno! Costruirò una barchetta. Piccola. Che non affondi.",
-          "es": "¡Libre! ¡Por primera vez en cinco años no le debo nada a nadie! Voy a construir un barquito. Pequeño. Que no se hunda.",
-          "ja": "自由だ！五年ぶりに誰にも借りがない！小さな舟を作るよ。沈まない、小さな舟を。"
+          "pt": "A dívida nunca existiu! Com o dinheiro de volta, montei barracas no cais. Um mercado honesto, imagine só. Passe lá quando quiser.",
+          "en": "The debt never existed! With the money back, I set up stalls on the pier. An honest market, imagine that. Come by anytime.",
+          "it": "Il debito non è mai esistito! Con i soldi indietro ho montato delle bancarelle sul molo. Un mercato onesto, pensa un po'. Passa quando vuoi.",
+          "es": "¡La deuda nunca existió! Con el dinero de vuelta, monté puestos en el muelle. Un mercado honrado, imagínate. Pásate cuando quieras.",
+          "ja": "借金なんてなかった！戻った金で桟橋に屋台を出したんだ。正直な市場さ。いつでも寄ってくれ。"
          }
         },
         {
-         "say": "gaspar",
-         "expr": "happy",
+         "say": "sef",
+         "expr": "neutral",
          "text": {
-          "pt": "E vou batizar de \"{hero}\". Não, sério. Não discuta com um marinheiro feliz.",
-          "en": "And I'll name it \"{hero}\". No, really. Don't argue with a happy sailor.",
-          "it": "E la chiamerò \"{hero}\". No, davvero. Non discutere con un marinaio felice.",
-          "es": "Y lo llamaré \"{hero}\". No, en serio. No discutas con un marinero feliz.",
-          "ja": "名前は「{hero}」にする。いや、本気だ。幸せな船乗りに逆らうなよ。"
+          "pt": "E eu aprendi um truque com aqueles recibos. Papel falso confunde até guarda de fortaleza.",
+          "en": "And I learned a trick from those receipts. Fake paper confuses even fortress guards.",
+          "it": "E io ho imparato un trucco da quelle ricevute. La carta falsa confonde anche le guardie di una fortezza.",
+          "es": "Y yo aprendí un truco con esos recibos. El papel falso confunde hasta a los guardias de una fortaleza.",
+          "ja": "あの領収書で技をひとつ覚えた。偽の紙は砦の衛兵でも惑わせる。"
          }
         },
         {
@@ -4960,54 +5173,169 @@
        "then": [
         {
          "if": {
-          "flag": "contrabando_derrotado"
+          "flag": "sd_gaspar_exposto"
          },
          "then": [
           {
            "say": "gaspar",
-           "expr": "surprised",
+           "expr": "neutral",
            "text": {
-            "pt": "Vocês derrotaram o Mão-Torta? Mas o Pino diz que a carga ainda não apareceu... Dizem que o bando dele se reagrupou no veio leste.",
-            "en": "You beat Crooked-Hand? But Pino says the shipment still hasn't turned up... They say his gang regrouped in the east vein.",
-            "it": "Avete battuto Mano-Storta? Ma Pino dice che il carico non è ancora saltato fuori... Dicono che la sua banda si sia riorganizzata nella vena est.",
-            "es": "¿Vencisteis a Mano-Torcida? Pero Pino dice que el cargamento aún no ha aparecido... Dicen que su banda se reagrupó en la veta este.",
-            "ja": "曲がり手を倒したのか？でもピーノは積み荷がまだ出てこないって……一味は東の鉱脈で集まり直したらしい。"
+            "pt": "O bando correu para o veio leste das Cavernas de Cristal. Terminem com isso, por favor.",
+            "en": "The gang ran to the east vein of the Crystal Caverns. Finish it, please.",
+            "it": "La banda è corsa alla vena est delle Caverne di Cristallo. Finitela, per favore.",
+            "es": "La banda corrió a la veta este de las Cavernas de Cristal. Acaben con esto, por favor.",
+            "ja": "一味は水晶洞窟の東の鉱脈へ逃げた。どうか終わらせてくれ。"
            }
-          },
-          {
-           "flag": "contrabando_derrotado",
-           "value": false
           }
          ],
          "else": [
           {
            "if": {
-            "flag": "pino_dica"
+            "flag": "sd_gaspar_cobrador"
            },
            "then": [
             {
              "say": "gaspar",
-             "expr": "neutral",
+             "expr": "surprised",
              "text": {
-              "pt": "O bando do Mão-Torta se esconde no veio leste das cavernas. Cuidado. Dizem que ele tem uma mão torta e um gancho direito ainda pior.",
-              "en": "Crooked-Hand's gang hides in the east vein of the caverns. Careful. They say he has a crooked hand and an even worse right hook.",
-              "it": "La banda di Mano-Storta si nasconde nella vena est delle caverne. Attenti. Dicono che abbia una mano storta e un gancio destro ancora peggiore.",
-              "es": "La banda de Mano-Torcida se esconde en la veta este de las cavernas. Cuidado. Dicen que tiene una mano torcida y un gancho derecho aún peor.",
-              "ja": "曲がり手の一味は洞窟の東の鉱脈に隠れてる。気をつけろ。曲がった手と、もっと厄介な右フックを持ってるって話だ。"
+              "pt": "Recibos falsos? Cristal roubado? Então eu paguei bandido esse tempo todo! Como vamos mostrar isso a todo mundo?",
+              "en": "Fake receipts? Stolen crystal? So I have been paying bandits all this time! How do we show everyone?",
+              "it": "Ricevute false? Cristallo rubato? Allora ho pagato dei banditi per tutto questo tempo! Come lo mostriamo a tutti?",
+              "es": "¿Recibos falsos? ¿Cristal robado? ¡Entonces he estado pagando a bandidos todo este tiempo! ¿Cómo se lo mostramos a todos?",
+              "ja": "偽の領収書？盗んだ結晶？ずっと盗賊に払ってたのか！どうやって皆に示す？"
              }
+            },
+            {
+             "choice": [
+              {
+               "text": {
+                "pt": "Expor o golpe na praça",
+                "en": "Expose the scam in the square",
+                "it": "Smascherare la truffa in piazza",
+                "es": "Destapar la estafa en la plaza",
+                "ja": "広場で詐欺を暴く"
+               },
+               "then": [
+                {
+                 "narrate": {
+                  "pt": "Na praça do mercado, Gaspar ergue os recibos falsos. Os pescadores reconhecem o cobrador, que sai correndo para as cavernas.",
+                  "en": "In the market square, Gaspar holds up the fake receipts. The fishers recognize the collector, who runs off to the caverns.",
+                  "it": "Nella piazza del mercato, Gaspar alza le ricevute false. I pescatori riconoscono l'esattore, che scappa verso le caverne.",
+                  "es": "En la plaza del mercado, Gaspar alza los recibos falsos. Los pescadores reconocen al cobrador, que huye a las cavernas.",
+                  "ja": "市場広場でガスパルが偽の領収書を掲げた。漁師たちが取り立て屋に気づき、男は洞窟へ逃げ出した。"
+                 }
+                },
+                {
+                 "fame": 3
+                },
+                {
+                 "flag": "sd_gaspar_praca"
+                },
+                {
+                 "flag": "sd_gaspar_exposto"
+                }
+               ]
+              },
+              {
+               "text": {
+                "pt": "Levar as provas ao guarda",
+                "en": "Take the proof to the guard",
+                "it": "Portare le prove alla guardia",
+                "es": "Llevar las pruebas al guardia",
+                "ja": "証拠を衛兵に渡す"
+               },
+               "then": [
+                {
+                 "narrate": {
+                  "pt": "O guarda do portão lê os recibos e fecha o cais. O cobrador escapa pela água e some na direção das cavernas.",
+                  "en": "The gate guard reads the receipts and closes the pier. The collector escapes through the water toward the caverns.",
+                  "it": "La guardia del cancello legge le ricevute e chiude il molo. L'esattore scappa in acqua verso le caverne.",
+                  "es": "El guardia de la puerta lee los recibos y cierra el muelle. El cobrador escapa por el agua hacia las cavernas.",
+                  "ja": "門の衛兵が領収書を読み桟橋を封鎖した。取り立て屋は水路から洞窟の方へ逃げた。"
+                 }
+                },
+                {
+                 "gold": 120
+                },
+                {
+                 "flag": "sd_gaspar_guarda"
+                },
+                {
+                 "flag": "sd_gaspar_exposto"
+                }
+               ]
+              },
+              {
+               "text": {
+                "pt": "Sef pega o livro-caixa do bando",
+                "en": "Sef lifts the gang's ledger",
+                "it": "Sef ruba il libro mastro della banda",
+                "es": "Sef roba el libro de cuentas de la banda",
+                "ja": "セフが一味の帳簿を盗む"
+               },
+               "then": [
+                {
+                 "say": "sef",
+                 "expr": "smirk",
+                 "text": {
+                  "pt": "Já peguei. Enquanto vocês conversavam. Nomes, datas e o lugar da próxima entrega: o veio leste.",
+                  "en": "Already got it. While you two were talking. Names, dates and the next drop: the east vein.",
+                  "it": "Già preso. Mentre parlavate. Nomi, date e il luogo della prossima consegna: la vena est.",
+                  "es": "Ya lo tengo. Mientras hablaban. Nombres, fechas y el lugar de la próxima entrega: la veta este.",
+                  "ja": "もう取ったよ。二人が話してる間にね。名前、日付、次の受け渡し場所、東の鉱脈。"
+                 }
+                },
+                {
+                 "give": {
+                  "item": "bolsa_mercador",
+                  "count": 1
+                 }
+                },
+                {
+                 "flag": "sd_gaspar_sef"
+                },
+                {
+                 "flag": "sd_gaspar_exposto"
+                }
+               ],
+               "cond": {
+                "roster": "sef"
+               }
+              }
+             ]
             }
            ],
            "else": [
             {
-             "say": "gaspar",
-             "expr": "neutral",
-             "text": {
-              "pt": "Fale com o Pino, no Empório. Ele sabe onde está a carga. Ele sempre sabe onde está o dinheiro.",
-              "en": "Talk to Pino at the Emporium. He knows where the shipment is. He always knows where the money is.",
-              "it": "Parla con Pino all'Emporio. Sa dov'è il carico. Sa sempre dove sono i soldi.",
-              "es": "Habla con Pino en el Emporio. Él sabe dónde está el cargamento. Siempre sabe dónde está el dinero.",
-              "ja": "雑貨店のピーノに聞け。積み荷の場所を知ってる。金のありかは必ず知ってる奴だ。"
-             }
+             "if": {
+              "flag": "sd_gaspar_recibo"
+             },
+             "then": [
+              {
+               "say": "gaspar",
+               "expr": "neutral",
+               "text": {
+                "pt": "O cobrador aparece à noite, perto do armazém das docas, a leste da escada do cais.",
+                "en": "The collector shows up at night, near the dock warehouse, east of the pier stairs.",
+                "it": "L'esattore si fa vedere di notte, vicino al magazzino del porto, a est della scala del molo.",
+                "es": "El cobrador aparece de noche, cerca del almacén de los muelles, al este de la escalera del muelle.",
+                "ja": "取り立て屋は夜、桟橋の階段の東、波止場の倉庫の近くに現れる。"
+               }
+              }
+             ],
+             "else": [
+              {
+               "say": "gaspar",
+               "expr": "neutral",
+               "text": {
+                "pt": "Fale com o Pino no Empório, a oeste da praça. Ele vai saber se os recibos são dele.",
+                "en": "Talk to Pino at the Emporium, west of the square. He will know if the receipts are his.",
+                "it": "Parla con Pino all'Emporio, a ovest della piazza. Saprà se le ricevute sono sue.",
+                "es": "Habla con Pino en el Emporio, al oeste de la plaza. Sabrá si los recibos son suyos.",
+                "ja": "広場の西の商会でピノに聞いてくれ。領収書が本物かわかるはずだ。"
+               }
+              }
+             ]
             }
            ]
           }
@@ -5019,22 +5347,22 @@
          "say": "gaspar",
          "expr": "sad",
          "text": {
-          "pt": "Perdi meu barco na Noite Cinzenta. Peguei dinheiro com o Pino para comprar outro, e o barco novo afundou na primeira semana. Desde então, devo até a alma.",
-          "en": "I lost my boat on the Grey Night. I borrowed money from Pino to buy another, and the new one sank in the first week. Since then I owe him my very soul.",
-          "it": "Ho perso la mia barca nella Notte Grigia. Ho preso soldi in prestito da Pino per comprarne un'altra, e quella nuova è affondata la prima settimana. Da allora gli devo anche l'anima.",
-          "es": "Perdí mi barco en la Noche Gris. Le pedí dinero a Pino para comprar otro, y el nuevo se hundió la primera semana. Desde entonces le debo hasta el alma.",
-          "ja": "灰色の夜に船をなくした。ピーノから金を借りて新しい船を買ったが、一週間で沈んだ。それ以来、魂まで借金漬けだ。"
+          "pt": "Todo mês vem um sujeito com um recibo do Pino e leva o que eu tenho. Eu nem lembro de ter pedido dinheiro a ele.",
+          "en": "Every month a fellow comes with a receipt from Pino and takes what I have. I do not even remember borrowing from him.",
+          "it": "Ogni mese arriva un tizio con una ricevuta di Pino e si prende quello che ho. Non ricordo nemmeno di avergli chiesto soldi.",
+          "es": "Cada mes viene un tipo con un recibo de Pino y se lleva lo que tengo. Ni recuerdo haberle pedido dinero.",
+          "ja": "毎月ピノの領収書を持った男が来て、なけなしの金を持っていく。借りた覚えもないのに。"
          }
         },
         {
-         "say": "gaspar",
-         "expr": "neutral",
+         "say": "sef",
+         "expr": "smirk",
          "text": {
-          "pt": "Ouvi dizer que o Pino perdoaria a dívida de quem recuperasse uma carga roubada dele. Eu não sei lutar. Mas vocês...",
-          "en": "I heard Pino would forgive the debt of anyone who recovered a stolen shipment of his. I can't fight. But you...",
-          "it": "Ho sentito che Pino perdonerebbe il debito a chi recuperasse un suo carico rubato. Io non so combattere. Ma voi...",
-          "es": "Oí que Pino perdonaría la deuda a quien recuperara un cargamento suyo robado. Yo no sé pelear. Pero vosotros...",
-          "ja": "ピーノは盗まれた積み荷を取り返した者の借金を帳消しにするって噂だ。俺は戦えない。でもあんたたちなら……"
+          "pt": "Recibo do Pino? O Pino escreve com tinta verde e assina torto. Isso cheira a golpe. Eu conheço o cheiro.",
+          "en": "A receipt from Pino? Pino writes in green ink and signs crooked. This smells like a scam. I know the smell.",
+          "it": "Una ricevuta di Pino? Pino scrive con inchiostro verde e firma storto. Questa puzza di truffa. Conosco l'odore.",
+          "es": "¿Recibo de Pino? Pino escribe con tinta verde y firma torcido. Esto huele a estafa. Conozco el olor.",
+          "ja": "ピノの領収書？ピノは緑のインクで曲がった署名をする。これは詐欺の匂いだ。よく知ってる匂い。"
          }
         },
         {
@@ -5049,14 +5377,14 @@
            },
            "then": [
             {
-             "say": "sef",
-             "expr": "smirk",
+             "say": "aren",
+             "expr": "neutral",
              "text": {
-              "pt": "Roubar de volta o que foi roubado do maior ladrão do porto? Eu topo. É quase poesia.",
-              "en": "Steal back what was stolen from the biggest thief in port? I'm in. It's almost poetry.",
-              "it": "Rubare di nuovo ciò che è stato rubato al più grande ladro del porto? Ci sto. È quasi poesia.",
-              "es": "¿Robar de vuelta lo que le robaron al mayor ladrón del puerto? Me apunto. Es casi poesía.",
-              "ja": "港一番の泥棒から盗まれたものを盗み返す？乗った。ほとんど詩だね。"
+              "pt": "Vamos começar pelo Empório. O Pino vai querer saber quem usa o nome dele.",
+              "en": "Let us start with the Emporium. Pino will want to know who uses his name.",
+              "it": "Cominciamo dall'Emporio. Pino vorrà sapere chi usa il suo nome.",
+              "es": "Empecemos por el Emporio. Pino querrá saber quién usa su nombre.",
+              "ja": "まず商会からだ。ピノも誰が名前を使ってるか知りたいだろう。"
              }
             },
             {
@@ -5070,7 +5398,7 @@
             "en": "Not now",
             "it": "Non ora",
             "es": "Ahora no",
-            "ja": "今はやめておく"
+            "ja": "今はいい"
            },
            "then": [
             {
@@ -5078,10 +5406,10 @@
              "expr": "sad",
              "text": {
               "pt": "Eu entendo. Ninguém aposta num barco afundado.",
-              "en": "I understand. Nobody bets on a sunken boat.",
+              "en": "I understand. No one bets on a sunken boat.",
               "it": "Capisco. Nessuno scommette su una barca affondata.",
               "es": "Lo entiendo. Nadie apuesta por un barco hundido.",
-              "ja": "わかるよ。沈んだ船に賭ける奴はいない。"
+              "ja": "わかるよ。沈んだ舟に賭ける者はいない。"
              }
             }
            ]
@@ -6103,64 +6431,35 @@
      "status": "active"
     },
     {
-     "flag": "pino_dica",
+     "flag": "sd_gaspar_recibo",
      "is": false
     }
    ],
    "then": [
     {
      "say": "pino",
-     "expr": "smirk",
-     "text": {
-      "pt": "A dívida do Gaspar? Hmmm. Que coincidência. Os contrabandistas do Mão-Torta roubaram uma carga minha nas Cavernas de Cristal. No veio leste.",
-      "en": "Gaspar's debt? Hmmm. What a coincidence. Crooked-Hand's smugglers stole a shipment of mine in the Crystal Caverns. In the east vein.",
-      "it": "Il debito di Gaspar? Mmmh. Che coincidenza. I contrabbandieri di Mano-Storta mi hanno rubato un carico nelle Caverne di Cristallo. Nella vena est.",
-      "es": "¿La deuda de Gaspar? Mmmm. Qué coincidencia. Los contrabandistas de Mano-Torcida me robaron un cargamento en las Cavernas de Cristal. En la veta este.",
-      "ja": "ガスパールの借金？ふむふむ。偶然だねえ。水晶洞窟の東の鉱脈で、曲がり手の密輸団に積み荷を盗まれたんだ。"
-     }
-    },
-    {
-     "say": "pino",
-     "expr": "happy",
-     "text": {
-      "pt": "Recuperem e eu... reconsidero. Talvez perdoe. Parcialmente. Com juros simbólicos. Muito simbólicos. Quase invisíveis.",
-      "en": "Recover it and I shall... reconsider. Perhaps forgive. Partially. With symbolic interest. Very symbolic. Almost invisible.",
-      "it": "Recuperatelo e io... riconsidererò. Forse perdonerò. Parzialmente. Con interessi simbolici. Molto simbolici. Quasi invisibili.",
-      "es": "Recuperadlo y yo... reconsideraré. Quizá perdone. Parcialmente. Con intereses simbólicos. Muy simbólicos. Casi invisibles.",
-      "ja": "取り返してくれたら……考え直そう。帳消しにするかも。一部ね。利子は形だけ。ほんとに形だけ。ほとんど見えないくらい。"
-     }
-    },
-    {
-     "if": {
-      "roster": "sef"
-     },
-     "then": [
-      {
-       "say": "sef",
-       "expr": "angry",
-       "text": {
-        "pt": "Perdoa tudo, Pino. Ou eu conto para a cidade onde você guarda o segundo cofre.",
-        "en": "You forgive all of it, Pino. Or I tell the town where you keep the second safe.",
-        "it": "Perdoni tutto, Pino. O dico alla città dove tieni la seconda cassaforte.",
-        "es": "Lo perdonas todo, Pino. O le cuento a la ciudad dónde guardas la segunda caja fuerte.",
-        "ja": "全部帳消しにしな、ピーノ。じゃないと二つ目の金庫の場所を町中にバラすよ。"
-       }
-      }
-     ]
-    },
-    {
-     "say": "pino",
      "expr": "surprised",
      "text": {
-      "pt": "S-Sef?! Tudo. Perdoo tudo. Que dia lindo para ser generoso!",
-      "en": "S-Sef?! All of it. I forgive all of it. What a lovely day to be generous!",
-      "it": "S-Sef?! Tutto. Perdono tutto. Che bella giornata per essere generosi!",
-      "es": "¡¿S-Sef?! Todo. Lo perdono todo. ¡Qué día tan bonito para ser generoso!",
-      "ja": "セ、セフ？！全部。全部帳消しにするよ。気前よくするには最高の日だねえ！"
+      "pt": "Recibo meu? Deixa ver... Tinta preta? Assinatura reta? Isso não é meu! Eu nunca emprestei nada ao Gaspar!",
+      "en": "My receipt? Let me see... Black ink? Straight signature? That is not mine! I never lent Gaspar anything!",
+      "it": "Una mia ricevuta? Fammi vedere... Inchiostro nero? Firma dritta? Non è mia! Non ho mai prestato niente a Gaspar!",
+      "es": "¿Recibo mío? A ver... ¿Tinta negra? ¿Firma recta? ¡Eso no es mío! ¡Nunca le presté nada a Gaspar!",
+      "ja": "私の領収書？見せて…黒インク？まっすぐな署名？私のじゃない！ガスパルに貸したことなんてない！"
      }
     },
     {
-     "flag": "pino_dica"
+     "say": "pino",
+     "expr": "angry",
+     "text": {
+      "pt": "O sujeito que cobra passa à noite perto do armazém das docas. Sigam-no. E tragam meu bom nome de volta!",
+      "en": "The fellow collecting walks by the dock warehouse at night. Follow him. And bring back my good name!",
+      "it": "Il tizio che riscuote passa di notte vicino al magazzino del porto. Seguitelo. E riportatemi il buon nome!",
+      "es": "El tipo que cobra pasa de noche cerca del almacén de los muelles. Síganlo. ¡Y devuélvanme mi buen nombre!",
+      "ja": "取り立て屋は夜、波止場の倉庫のそばを通る。追ってくれ。私の名誉を取り戻して！"
+     }
+    },
+    {
+     "flag": "sd_gaspar_recibo"
     }
    ],
    "else": [
@@ -6288,15 +6587,42 @@
        },
        "then": [
         {
+         "narrate": {
+          "pt": "Zeferina mistura a flor-de-brasa e o sal de orvalho seguindo a letra miúda da avó. O frasco ferve, fica dourado e se acalma.",
+          "en": "Zeferina mixes the ember flower and dew salt following her grandmother's tiny handwriting. The flask boils, turns golden and settles.",
+          "it": "Zeferina mescola il fiore di brace e il sale di rugiada seguendo la grafia minuta della nonna. La fiala bolle, diventa dorata e si calma.",
+          "es": "Zeferina mezcla la flor de brasa y la sal de rocío siguiendo la letra menuda de su abuela. El frasco hierve, se vuelve dorado y se calma.",
+          "ja": "ゼフェリーナは祖母の細かい字に従い、熾火の花と露の塩を混ぜた。瓶は沸き立ち、金色になって静まった。"
+         }
+        },
+        {
          "say": "zeferina",
          "expr": "happy",
          "text": {
-          "pt": "Perfeito! Sente esse cheiro? É mana pura e um leve toque de canela. A canela é minha assinatura. Leve este manto e algumas doses. Você mereceu.",
-          "en": "Perfect! Smell that? Pure mana with a hint of cinnamon. The cinnamon is my signature. Take this robe and a few doses. You earned them.",
-          "it": "Perfetto! Senti questo profumo? Mana puro e un tocco di cannella. La cannella è la mia firma. Prendi questo mantello e qualche dose. Te le sei meritate.",
-          "es": "¡Perfecto! ¿Hueles eso? Maná puro y un toque de canela. La canela es mi firma. Llévate este manto y unas dosis. Te las ganaste.",
-          "ja": "完璧！この香り、わかる？純粋なマナに、ほんのりシナモン。シナモンは私のサインよ。このローブと何回分か持っていって。あなたにはその価値がある。"
+          "pt": "É isso! Agora posso vender poções de verdade. As maiores, o éter, a panaceia. Diga aos doentes do porto que a botica tem remédio.",
+          "en": "That is it! Now I can sell real potions. The greater ones, ether, panacea. Tell the port's sick that the apothecary has medicine.",
+          "it": "Ecco! Ora posso vendere pozioni vere. Le maggiori, l'etere, la panacea. Di' ai malati del porto che la spezieria ha medicine.",
+          "es": "¡Eso es! Ahora puedo vender pociones de verdad. Las mayores, el éter, la panacea. Diles a los enfermos del puerto que la botica tiene remedio.",
+          "ja": "これよ！これで本物の薬が売れる。ハイポーションもエーテルも万能薬も。港の病人に薬屋に薬があると伝えて。"
          }
+        },
+        {
+         "if": {
+          "roster": "mira"
+         },
+         "then": [
+          {
+           "say": "mira",
+           "expr": "happy",
+           "text": {
+            "pt": "A letra dela era horrível. Eu adorei.",
+            "en": "Her handwriting was terrible. I loved it.",
+            "it": "La sua grafia era orribile. L'ho adorata.",
+            "es": "Su letra era horrible. Me encantó.",
+            "ja": "ひどい字だった。最高だったわ。"
+           }
+          }
+         ]
         },
         {
          "flag": "sq_receita_zeferina_agradecido"
@@ -6331,85 +6657,101 @@
          "say": "zeferina",
          "expr": "neutral",
          "text": {
-          "pt": "Espíritos da Geada nos picos. Escaravelhos Prismáticos nas cavernas. E pare de olhar para o frasco que canta. Ele é tímido.",
-          "en": "Frost Spirits on the peaks. Prismatic Beetles in the caverns. And stop staring at the singing flask. It's shy.",
-          "it": "Spiriti del Gelo sui picchi. Scarabei Prismatici nelle caverne. E smettila di fissare la fiala che canta. È timida.",
-          "es": "Espíritus de la Escarcha en los picos. Escarabajos Prismáticos en las cavernas. Y deja de mirar el frasco que canta. Es tímido.",
-          "ja": "霜の精霊は峰に、プリズム甲虫は洞窟に。それと歌う瓶をじろじろ見ないで。恥ずかしがり屋なの。"
+          "pt": "Caderno na Academia, flor-de-brasa no Vale Fundo, sal de orvalho no cais de Salina. Nessa ordem, se quiser seguir a receita.",
+          "en": "Notebook in the Academy, ember flower in Deep Vale, dew salt at Salina's quay. In that order, if you want to follow the recipe.",
+          "it": "Quaderno all'Accademia, fiore di brace a Valle Fondo, sale di rugiada alla banchina di Salina. In quest'ordine, se vuoi seguire la ricetta.",
+          "es": "Cuaderno en la Academia, flor de brasa en Valle Hondo, sal de rocío en el muelle de Salina. En ese orden, si quieres seguir la receta.",
+          "ja": "手帳は学院、熾火の花は深き谷、露の塩はサリーナの岸壁。レシピ通りならその順番よ。"
          }
         }
        ],
        "else": [
         {
-         "say": "zeferina",
-         "expr": "neutral",
-         "text": {
-          "pt": "Você. Sim, você, com cara de herói cansado. Estou preparando um incenso que restaura a mana de um mago em plena batalha. Faltam dois ingredientes.",
-          "en": "You. Yes, you, with the tired-hero face. I am brewing an incense that restores a mage's mana mid-battle. I am missing two ingredients.",
-          "it": "Tu. Sì, tu, con la faccia da eroe stanco. Sto preparando un incenso che ripristina il mana di un mago in piena battaglia. Mi mancano due ingredienti.",
-          "es": "Tú. Sí, tú, con cara de héroe cansado. Estoy preparando un incienso que restaura el maná de un mago en plena batalla. Me faltan dos ingredientes.",
-          "ja": "あなた。そう、疲れた英雄みたいな顔のあなた。戦闘中に魔術師のマナを回復する香を調合してるの。材料が二つ足りないのよ。"
-         }
-        },
-        {
-         "say": "zeferina",
-         "expr": "neutral",
-         "text": {
-          "pt": "Essência de quatro Espíritos da Geada, dos Picos Gélidos, e pó da carapaça de três Escaravelhos Prismáticos, das cavernas. Simples. Para mim.",
-          "en": "Essence from four Frost Spirits in the Frostbitten Peaks, and shell dust from three Prismatic Beetles in the caverns. Simple. For me.",
-          "it": "Essenza di quattro Spiriti del Gelo dei Picchi Gelidi, e polvere di carapace di tre Scarabei Prismatici delle caverne. Semplice. Per me.",
-          "es": "Esencia de cuatro Espíritus de la Escarcha de los Picos Gélidos, y polvo del caparazón de tres Escarabajos Prismáticos de las cavernas. Sencillo. Para mí.",
-          "ja": "凍てつく峰の霜の精霊四体の精髄と、洞窟のプリズム甲虫三匹の殻の粉。簡単でしょ。私にとってはね。"
-         }
-        },
-        {
-         "choice": [
+         "if": {
+          "flag": "middle_open"
+         },
+         "then": [
           {
+           "say": "zeferina",
+           "expr": "neutral",
            "text": {
-            "pt": "Sim",
-            "en": "Yes",
-            "it": "Sì",
-            "es": "Sí",
-            "ja": "はい"
-           },
-           "then": [
-            {
-             "say": "mira",
-             "expr": "happy",
-             "text": {
-              "pt": "Um incenso de mana! Posso ver a receita depois? Só para fins acadêmicos. E práticos. Muito práticos.",
-              "en": "A mana incense! May I see the recipe afterwards? Purely for academic purposes. And practical ones. Very practical.",
-              "it": "Un incenso di mana! Posso vedere la ricetta dopo? Solo a fini accademici. E pratici. Molto pratici.",
-              "es": "¡Un incienso de maná! ¿Puedo ver la receta después? Solo con fines académicos. Y prácticos. Muy prácticos.",
-              "ja": "マナの香！あとでレシピを見せてもらえますか？学術目的だけです。あと実用目的も。とっても実用的な。"
-             }
-            },
-            {
-             "quest": "sq_receita_zeferina"
-            }
-           ]
+            "pt": "Minha avó fazia um tônico que tirava a cinza do peito. Eu nunca consegui repetir. O caderno dela está perdido em algum canto da Academia.",
+            "en": "My grandmother made a tonic that cleared ash from the chest. I never managed to repeat it. Her notebook is lost somewhere in the Academy.",
+            "it": "Mia nonna faceva un tonico che toglieva la cenere dal petto. Non sono mai riuscita a rifarlo. Il suo quaderno è perso da qualche parte nell'Accademia.",
+            "es": "Mi abuela hacía un tónico que sacaba la ceniza del pecho. Nunca logré repetirlo. Su cuaderno está perdido en algún rincón de la Academia.",
+            "ja": "祖母は胸の灰を払う薬を作ってた。私には再現できなかった。祖母の手帳は学院のどこかに埋もれてる。"
+           }
           },
           {
-           "text": {
-            "pt": "Agora não",
-            "en": "Not now",
-            "it": "Non ora",
-            "es": "Ahora no",
-            "ja": "今はやめておく"
-           },
-           "then": [
+           "choice": [
             {
-             "say": "zeferina",
-             "expr": "neutral",
              "text": {
-              "pt": "Então não toque em nada e compre alguma coisa.",
-              "en": "Then touch nothing and buy something.",
-              "it": "Allora non toccare niente e compra qualcosa.",
-              "es": "Entonces no toques nada y compra algo.",
-              "ja": "じゃあ何にも触らないで、何か買っていって。"
-             }
+              "pt": "Sim",
+              "en": "Yes",
+              "it": "Sì",
+              "es": "Sí",
+              "ja": "はい"
+             },
+             "then": [
+              {
+               "if": {
+                "roster": "mira"
+               },
+               "then": [
+                {
+                 "say": "mira",
+                 "expr": "happy",
+                 "text": {
+                  "pt": "Um caderno antigo de alquimia? Eu leio a letra das velhas mestras. Deixa comigo.",
+                  "en": "An old alchemy notebook? I can read the old masters' handwriting. Leave it to me.",
+                  "it": "Un vecchio quaderno di alchimia? So leggere la grafia delle vecchie maestre. Lascia fare a me.",
+                  "es": "¿Un cuaderno antiguo de alquimia? Leo la letra de las viejas maestras. Déjamelo a mí.",
+                  "ja": "古い錬金術の手帳？昔の師匠たちの字なら読める。任せて。"
+                 }
+                }
+               ]
+              },
+              {
+               "quest": "sq_receita_zeferina"
+              }
+             ]
+            },
+            {
+             "text": {
+              "pt": "Agora não",
+              "en": "Not now",
+              "it": "Non ora",
+              "es": "Ahora no",
+              "ja": "今はいい"
+             },
+             "then": [
+              {
+               "say": "zeferina",
+               "expr": "neutral",
+               "text": {
+                "pt": "Então não toque em nada e compre alguma coisa.",
+                "en": "Then touch nothing and buy something.",
+                "it": "Allora non toccare niente e compra qualcosa.",
+                "es": "Entonces no toques nada y compra algo.",
+                "ja": "じゃあ何も触らず、何か買っていって。"
+               }
+              }
+             ]
             }
            ]
+          }
+         ],
+         "else": [
+          {
+           "say": "zeferina",
+           "expr": "neutral",
+           "text": {
+            "pt": "Volte quando o mundo lá fora estiver mais aberto. Tenho um projeto, mas ele precisa de viagem.",
+            "en": "Come back when the world out there is more open. I have a project, but it needs travel.",
+            "it": "Torna quando il mondo là fuori sarà più aperto. Ho un progetto, ma richiede viaggi.",
+            "es": "Vuelve cuando el mundo de ahí fuera esté más abierto. Tengo un proyecto, pero requiere viajar.",
+            "ja": "外の世界がもっと開けたら来て。計画があるけど、旅が要るの。"
+           }
           }
          ]
         }
@@ -7151,20 +7493,49 @@
        "narrate": {
         "pt": "Diante de uma pedra simples coberta de neve, Hakon finca uma flecha no chão e fica em silêncio por muito tempo.",
         "en": "Before a simple snow-covered stone, Hakon plants an arrow in the ground and stays silent for a long time.",
-        "it": "Davanti a una semplice pietra coperta di neve, Hakon pianta una freccia nel terreno e resta in silenzio a lungo.",
-        "es": "Ante una piedra sencilla cubierta de nieve, Hakon clava una flecha en el suelo y se queda en silencio mucho tiempo.",
-        "ja": "雪に覆われた素朴な石の前で、ハーコンは矢を一本地面に突き立て、長いこと黙っていた。"
+        "it": "Davanti a una semplice pietra coperta di neve, Hakon pianta una freccia nel terreno e resta a lungo in silenzio.",
+        "es": "Ante una piedra sencilla cubierta de nieve, Hakon clava una flecha en el suelo y se queda en silencio mucho rato.",
+        "ja": "雪をかぶった素朴な石の前で、ハコンは矢を地面に突き立て、長いこと黙っていた。"
        }
       },
       {
        "say": "hakon",
-       "expr": "sad",
+       "expr": "neutral",
        "text": {
-        "pt": "Encerrado, irmão. Pode descansar. ...Obrigado, ferreiro. Leve o arco dele. Ele ia gostar de saber que ainda caça.",
-        "en": "It is ended, brother. You can rest. ...Thank you, blacksmith. Take his bow. He would like to know it still hunts.",
-        "it": "È finita, fratello. Puoi riposare. ...Grazie, fabbro. Prendi il suo arco. Gli piacerebbe sapere che caccia ancora.",
-        "es": "Se acabó, hermano. Puedes descansar. ...Gracias, herrero. Llévate su arco. Le gustaría saber que todavía caza.",
-        "ja": "終わったぞ、弟よ。もう休め。……ありがとう、鍛冶屋。あいつの弓を持っていけ。まだ狩りを続けていると知れば喜ぶ。"
+        "pt": "Encerrado, irmão. ...Kael, venha cá. A flecha que meu irmão usava contra o vento da neve. Agora é sua.",
+        "en": "It is over, brother. ...Kael, come here. The arrow my brother used against the snow wind. Now it is yours.",
+        "it": "È finita, fratello. ...Kael, vieni qui. La freccia che mio fratello usava contro il vento della neve. Ora è tua.",
+        "es": "Se acabó, hermano. ...Kael, ven aquí. La flecha que usaba mi hermano contra el viento de la nieve. Ahora es tuya.",
+        "ja": "終わったぞ、弟よ。…ケール、来い。弟が雪風に放った矢だ。今日からお前のものだ。"
+       }
+      },
+      {
+       "if": {
+        "roster": "kael"
+       },
+       "then": [
+        {
+         "say": "kael",
+         "expr": "sad",
+         "text": {
+          "pt": "Eu... obrigado. Ninguém nunca me ensinou nada sem cobrar o sobrenome antes.",
+          "en": "I... thank you. No one ever taught me anything without asking for my surname first.",
+          "it": "Io... grazie. Nessuno mi ha mai insegnato niente senza chiedermi prima il cognome.",
+          "es": "Yo... gracias. Nadie me enseñó nada nunca sin cobrarme el apellido antes.",
+          "ja": "俺は…ありがとう。家名を問わずに何かを教えてもらったのは初めてだ。"
+         }
+        }
+       ]
+      },
+      {
+       "say": "hakon",
+       "expr": "neutral",
+       "text": {
+        "pt": "E quando forem à Fortaleza Rubra, olhem para o alto da muralha. Eu estarei lá.",
+        "en": "And when you go to the Crimson Fortress, look to the top of the wall. I will be there.",
+        "it": "E quando andrete alla Fortezza Rossa, guardate in cima alle mura. Ci sarò.",
+        "es": "Y cuando vayan a la Fortaleza Roja, miren a lo alto de la muralla. Allí estaré.",
+        "ja": "紅の砦へ行く時は城壁の上を見ろ。俺はそこにいる。"
        }
       },
       {
@@ -7198,36 +7569,52 @@
      "then": [
       {
        "if": {
-        "flag": "fera_derrotada"
+        "flag": "sd_fera_galhos"
        },
        "then": [
         {
          "say": "hakon",
-         "expr": "sad",
+         "expr": "neutral",
          "text": {
-          "pt": "Ela caiu... mas os lobos ainda uivam o nome dela. A matilha a trouxe de volta das neves. Precisamos terminar o serviço.",
-          "en": "She fell... but the wolves still howl her name. The pack brought her back from the snows. We have to finish the job.",
-          "it": "È caduta... ma i lupi ululano ancora il suo nome. Il branco l'ha riportata dalle nevi. Dobbiamo finire il lavoro.",
-          "es": "Cayó... pero los lobos todavía aúllan su nombre. La manada la trajo de vuelta de las nieves. Tenemos que terminar el trabajo.",
-          "ja": "倒れた……だが狼どもはまだあれの名を吠えている。群れが雪の中から呼び戻したんだ。最後までやるぞ。"
+          "pt": "O covil fica na base do paredão a oeste. Ela já sabe que estamos chegando.",
+          "en": "The den is at the foot of the western cliff. She already knows we are coming.",
+          "it": "La tana è ai piedi della parete a ovest. Sa già che stiamo arrivando.",
+          "es": "La guarida está al pie del paredón al oeste. Ya sabe que vamos.",
+          "ja": "巣穴は西の絶壁の麓だ。奴はもう俺たちに気づいてる。"
          }
-        },
-        {
-         "flag": "fera_derrotada",
-         "value": false
         }
        ],
        "else": [
         {
-         "say": "hakon",
-         "expr": "neutral",
-         "text": {
-          "pt": "Os lobos-da-neve rondam o oeste. O covil da fera fica no paredão a oeste do marco. Fogo a fere. Frio, não.",
-          "en": "The snow wolves prowl the west. The beast's den lies at the cliff west of the marker. Fire hurts it. Cold does not.",
-          "it": "I lupi delle nevi si aggirano a ovest. La tana della bestia è sulla parete a ovest della pietra miliare. Il fuoco la ferisce. Il freddo no.",
-          "es": "Los lobos de nieve rondan el oeste. La guarida de la fiera está en el paredón al oeste del mojón. El fuego la hiere. El frío, no.",
-          "ja": "雪狼は西をうろついている。獣の巣は道標の西の崖だ。火は効く。寒さは効かない。"
-         }
+         "if": {
+          "flag": "sd_fera_pegadas"
+         },
+         "then": [
+          {
+           "say": "hakon",
+           "expr": "neutral",
+           "text": {
+            "pt": "Galhos partidos na altura do ombro. Ela passou pela borda do paredão, a oeste.",
+            "en": "Branches broken at shoulder height. She passed along the edge of the western cliff.",
+            "it": "Rami spezzati all'altezza della spalla. È passata lungo il bordo della parete a ovest.",
+            "es": "Ramas rotas a la altura del hombro. Pasó por el borde del paredón, al oeste.",
+            "ja": "肩の高さで枝が折れてる。西の絶壁の縁を通ったな。"
+           }
+          }
+         ],
+         "else": [
+          {
+           "say": "hakon",
+           "expr": "neutral",
+           "text": {
+            "pt": "As pegadas começam a oeste do lago gelado, ao norte daqui. Leia antes que a neve cubra.",
+            "en": "The tracks start west of the frozen lake, north of here. Read them before the snow covers them.",
+            "it": "Le impronte partono a ovest del lago ghiacciato, a nord di qui. Leggile prima che la neve le copra.",
+            "es": "Las huellas empiezan al oeste del lago helado, al norte de aquí. Léelas antes de que la nieve las cubra.",
+            "ja": "足跡はここから北、凍った湖の西から始まる。雪に埋もれる前に読め。"
+           }
+          }
+         ]
         }
        ]
       }
@@ -7235,25 +7622,43 @@
      "else": [
       {
        "say": "hakon",
-       "expr": "neutral",
+       "expr": "sad",
        "text": {
-        "pt": "Meu irmão caçava comigo. Uma fera branca, mais antiga que a montanha, o levou numa tempestade. Faz seis invernos.",
-        "en": "My brother hunted with me. A white beast, older than the mountain, took him in a storm. Six winters ago.",
-        "it": "Mio fratello cacciava con me. Una bestia bianca, più antica della montagna, se l'è preso in una tempesta. Sei inverni fa.",
-        "es": "Mi hermano cazaba conmigo. Una fiera blanca, más antigua que la montaña, se lo llevó en una tormenta. Hace seis inviernos.",
-        "ja": "弟は俺と一緒に狩りをしていた。山より古い白い獣が、嵐の中であいつを連れ去った。六つ前の冬のことだ。"
+        "pt": "Meu irmão caçava comigo. Uma fera branca, mais antiga que a montanha, o levou. Não quero vingança. Quero encerrar.",
+        "en": "My brother hunted with me. A white beast, older than the mountain, took him. I do not want revenge. I want an ending.",
+        "it": "Mio fratello cacciava con me. Una bestia bianca, più antica della montagna, lo portò via. Non voglio vendetta. Voglio una fine.",
+        "es": "Mi hermano cazaba conmigo. Una bestia blanca, más antigua que la montaña, se lo llevó. No quiero venganza. Quiero un final.",
+        "ja": "弟は俺と狩りをしていた。山より古い白い獣が奴を連れ去った。復讐じゃない。終わらせたいんだ。"
        }
       },
       {
        "say": "hakon",
-       "expr": "determined",
+       "expr": "neutral",
        "text": {
-        "pt": "Não quero vingança. Quero encerrar. A matilha de lobos-da-neve guarda o covil. Afaste cinco, e eu os acompanho até a fera.",
-        "en": "I don't want revenge. I want an ending. The snow wolf pack guards the den. Drive off five, and I'll go with you to the beast.",
-        "it": "Non voglio vendetta. Voglio chiudere. Il branco di lupi delle nevi sorveglia la tana. Scacciatene cinque, e vi accompagno dalla bestia.",
-        "es": "No quiero venganza. Quiero cerrar. La manada de lobos de nieve guarda la guarida. Espantad a cinco, y os acompaño hasta la fiera.",
-        "ja": "復讐じゃない。終わらせたいんだ。雪狼の群れが巣を守っている。五匹追い払えば、獣のところまで一緒に行く。"
+        "pt": "Ela não deixa ninguém chegar perto. A gente começa pelas pegadas, a oeste do lago gelado. Seu arqueiro sabe ler o vento?",
+        "en": "She lets no one near. We start with the tracks, west of the frozen lake. Does your archer read the wind?",
+        "it": "Non lascia avvicinare nessuno. Cominciamo dalle impronte, a ovest del lago ghiacciato. Il tuo arciere sa leggere il vento?",
+        "es": "No deja que nadie se acerque. Empezamos por las huellas, al oeste del lago helado. ¿Tu arquero sabe leer el viento?",
+        "ja": "誰も近づけない。まず凍った湖の西の足跡からだ。お前の弓使いは風が読めるか？"
        }
+      },
+      {
+       "if": {
+        "roster": "kael"
+       },
+       "then": [
+        {
+         "say": "kael",
+         "expr": "smirk",
+         "text": {
+          "pt": "Leio o vento melhor do que leio cartas de casa. Pode contar comigo.",
+          "en": "I read the wind better than I read letters from home. Count me in.",
+          "it": "Leggo il vento meglio delle lettere da casa. Contate su di me.",
+          "es": "Leo el viento mejor que las cartas de casa. Cuenta conmigo.",
+          "ja": "家からの手紙より風の方がよく読める。任せろ。"
+         }
+        }
+       ]
       },
       {
        "choice": [
@@ -7271,7 +7676,7 @@
            "expr": "neutral",
            "text": {
             "pt": "Eu entendo querer encerrar uma noite que nunca acabou. Vamos juntos.",
-            "en": "I understand wanting to end a night that never ended. We'll go together.",
+            "en": "I understand wanting to end a night that never ended. Let us go together.",
             "it": "Capisco il voler chiudere una notte che non è mai finita. Andiamo insieme.",
             "es": "Entiendo querer cerrar una noche que nunca terminó. Vamos juntos.",
             "ja": "終わらない夜を終わらせたい気持ちはわかる。一緒に行こう。"
@@ -7288,7 +7693,7 @@
           "en": "Not now",
           "it": "Non ora",
           "es": "Ahora no",
-          "ja": "今はやめておく"
+          "ja": "今はいい"
          },
          "then": [
           {
@@ -9734,68 +10139,159 @@
      "then": [
       {
        "if": {
-        "flag": "vulto_lembranca",
-        "is": false
+        "flag": "sd_lembr_portao"
        },
        "then": [
         {
          "say": "vulto",
-         "expr": "neutral",
+         "expr": "sad",
          "text": {
-          "pt": "Os espectros vagam pelas ilhas do templo. E... se não for pedir demais, quando voltar, me empresta uma lembrança sua? Só para eu lembrar como é sentir alguma coisa.",
-          "en": "The spectres roam the temple islands. And... if it's not too much to ask, when you come back, would you lend me a memory of yours? Just so I can recall what it's like to feel something.",
-          "it": "Gli spettri vagano per le isole del tempio. E... se non chiedo troppo, quando torni, mi presteresti un tuo ricordo? Solo per ricordare cosa si prova a sentire qualcosa.",
-          "es": "Los espectros vagan por las islas del templo. Y... si no es mucho pedir, cuando vuelvas, ¿me prestarías un recuerdo tuyo? Solo para recordar qué se siente al sentir algo.",
-          "ja": "亡霊たちは神殿の島々をさまよっています。それと……厚かましいお願いですが、戻られたら、あなたの思い出をひとつ貸していただけませんか？何かを感じるのがどういうことか、思い出したいのです。"
+          "pt": "Você trouxe três lembranças dela. Eu só preciso de uma. Qual delas você pode dar?",
+          "en": "You brought three of her memories. I only need one. Which can you give?",
+          "it": "Hai portato tre suoi ricordi. Me ne serve solo uno. Quale puoi donare?",
+          "es": "Trajiste tres recuerdos de ella. Solo necesito uno. ¿Cuál puedes dar?",
+          "ja": "彼女の記憶を三つ持ってきたね。私に要るのは一つだけ。どれなら渡せる？"
          }
         },
         {
          "choice": [
           {
            "text": {
-            "pt": "Compartilhar uma lembrança de Lyra",
-            "en": "Share a memory of Lyra",
-            "it": "Condividere un ricordo di Lyra",
-            "es": "Compartir un recuerdo de Lyra",
-            "ja": "リラの思い出を分ける"
+            "pt": "A lembrança do pão de mel",
+            "en": "The honey bread memory",
+            "it": "Il ricordo del pane al miele",
+            "es": "El recuerdo del pan de miel",
+            "ja": "蜂蜜パンの思い出"
            },
            "then": [
-            {
-             "say": "aren",
-             "expr": "happy",
-             "text": {
-              "pt": "A Lyra me ensinou a fazer pão de mel quando eu tinha seis anos. Eu queimei tudo. Ela comeu mesmo assim, inteiro, e disse que era o melhor pão do mundo. Eu acreditei.",
-              "en": "Lyra taught me to make honey bread when I was six. I burned all of it. She ate it anyway, the whole thing, and said it was the best bread in the world. I believed her.",
-              "it": "Lyra mi ha insegnato a fare il pane al miele quando avevo sei anni. L'ho bruciato tutto. Lei l'ha mangiato lo stesso, tutto quanto, e ha detto che era il pane più buono del mondo. Le ho creduto.",
-              "es": "Lyra me enseñó a hacer pan de miel cuando tenía seis años. Lo quemé entero. Ella se lo comió igual, todo, y dijo que era el mejor pan del mundo. Le creí.",
-              "ja": "六歳のとき、リラが蜂蜜パンの作り方を教えてくれたんだ。全部焦がした。でも姉さんは全部食べて、世界一のパンだって言った。僕は信じたよ。"
-             }
-            },
             {
              "say": "vulto",
              "expr": "happy",
              "text": {
-              "pt": "...Ah. Sim. Isso é sentir. É quente. Tinha esquecido que lembrança tem gosto.",
-              "en": "...Ah. Yes. That is feeling. It is warm. I had forgotten that memories have a taste.",
-              "it": "...Ah. Sì. Questo è sentire. È caldo. Avevo dimenticato che i ricordi hanno un sapore.",
-              "es": "...Ah. Sí. Eso es sentir. Es cálido. Había olvidado que los recuerdos tienen sabor.",
-              "ja": "……ああ。そう、これが感じるということ。温かい。思い出に味があることを忘れていました。"
+              "pt": "Esta. Sim. É quente. Vou guardá-la como se fosse minha.",
+              "en": "This one. Yes. It is warm. I will keep it as if it were mine.",
+              "it": "Questo. Sì. È caldo. Lo custodirò come se fosse mio.",
+              "es": "Este. Sí. Es cálido. Lo guardaré como si fuera mío.",
+              "ja": "これだ。温かい。自分のもののように大切にしよう。"
              }
             },
             {
+             "flag": "sd_lembr_escolha",
+             "value": "pao"
+            },
+            {
              "flag": "vulto_lembranca"
+            },
+            {
+             "say": "vulto",
+             "expr": "neutral",
+             "text": {
+              "pt": "As outras duas são suas. Leve-as ao casulo no alto do templo. Lembrança chama lembrança.",
+              "en": "The other two are yours. Take them to the cocoon at the top of the temple. Memory calls to memory.",
+              "it": "Gli altri due sono tuoi. Portali al bozzolo in cima al tempio. Il ricordo chiama il ricordo.",
+              "es": "Los otros dos son tuyos. Llévalos al capullo en lo alto del templo. Un recuerdo llama a otro.",
+              "ja": "残りの二つは君のものだ。神殿の頂の繭へ持っていきなさい。記憶は記憶を呼ぶ。"
+             }
+            },
+            {
+             "questNotify": {
+              "type": "talk",
+              "npc": "vulto"
+             }
             }
            ]
           },
           {
            "text": {
-            "pt": "Até logo",
-            "en": "Goodbye",
-            "it": "Arrivederci",
-            "es": "Hasta luego",
-            "ja": "またね"
+            "pt": "A lembrança da festa das lanternas",
+            "en": "The lantern festival memory",
+            "it": "Il ricordo della festa delle lanterne",
+            "es": "El recuerdo de la fiesta de los faroles",
+            "ja": "灯籠祭りの思い出"
            },
-           "then": []
+           "then": [
+            {
+             "say": "vulto",
+             "expr": "happy",
+             "text": {
+              "pt": "Esta. Sim. É quente. Vou guardá-la como se fosse minha.",
+              "en": "This one. Yes. It is warm. I will keep it as if it were mine.",
+              "it": "Questo. Sì. È caldo. Lo custodirò come se fosse mio.",
+              "es": "Este. Sí. Es cálido. Lo guardaré como si fuera mío.",
+              "ja": "これだ。温かい。自分のもののように大切にしよう。"
+             }
+            },
+            {
+             "flag": "sd_lembr_escolha",
+             "value": "festa"
+            },
+            {
+             "flag": "vulto_lembranca"
+            },
+            {
+             "say": "vulto",
+             "expr": "neutral",
+             "text": {
+              "pt": "As outras duas são suas. Leve-as ao casulo no alto do templo. Lembrança chama lembrança.",
+              "en": "The other two are yours. Take them to the cocoon at the top of the temple. Memory calls to memory.",
+              "it": "Gli altri due sono tuoi. Portali al bozzolo in cima al tempio. Il ricordo chiama il ricordo.",
+              "es": "Los otros dos son tuyos. Llévalos al capullo en lo alto del templo. Un recuerdo llama a otro.",
+              "ja": "残りの二つは君のものだ。神殿の頂の繭へ持っていきなさい。記憶は記憶を呼ぶ。"
+             }
+            },
+            {
+             "questNotify": {
+              "type": "talk",
+              "npc": "vulto"
+             }
+            }
+           ]
+          },
+          {
+           "text": {
+            "pt": "A lembrança da promessa no portão",
+            "en": "The promise at the gate",
+            "it": "Il ricordo della promessa al cancello",
+            "es": "El recuerdo de la promesa en la puerta",
+            "ja": "門での約束の思い出"
+           },
+           "then": [
+            {
+             "say": "vulto",
+             "expr": "happy",
+             "text": {
+              "pt": "Esta. Sim. É quente. Vou guardá-la como se fosse minha.",
+              "en": "This one. Yes. It is warm. I will keep it as if it were mine.",
+              "it": "Questo. Sì. È caldo. Lo custodirò come se fosse mio.",
+              "es": "Este. Sí. Es cálido. Lo guardaré como si fuera mío.",
+              "ja": "これだ。温かい。自分のもののように大切にしよう。"
+             }
+            },
+            {
+             "flag": "sd_lembr_escolha",
+             "value": "portao"
+            },
+            {
+             "flag": "vulto_lembranca"
+            },
+            {
+             "say": "vulto",
+             "expr": "neutral",
+             "text": {
+              "pt": "As outras duas são suas. Leve-as ao casulo no alto do templo. Lembrança chama lembrança.",
+              "en": "The other two are yours. Take them to the cocoon at the top of the temple. Memory calls to memory.",
+              "it": "Gli altri due sono tuoi. Portali al bozzolo in cima al tempio. Il ricordo chiama il ricordo.",
+              "es": "Los otros dos son tuyos. Llévalos al capullo en lo alto del templo. Un recuerdo llama a otro.",
+              "ja": "残りの二つは君のものだ。神殿の頂の繭へ持っていきなさい。記憶は記憶を呼ぶ。"
+             }
+            },
+            {
+             "questNotify": {
+              "type": "talk",
+              "npc": "vulto"
+             }
+            }
+           ]
           }
          ]
         }
@@ -9805,11 +10301,11 @@
          "say": "vulto",
          "expr": "neutral",
          "text": {
-          "pt": "Os espectros ainda carregam o resto. Quando todos caírem, volte. Quero me despedir direito.",
-          "en": "The spectres still carry the rest. When they have all fallen, come back. I want to say goodbye properly.",
-          "it": "Gli spettri portano ancora il resto. Quando saranno caduti tutti, torna. Voglio salutarti come si deve.",
-          "es": "Los espectros aún llevan el resto. Cuando hayan caído todos, vuelve. Quiero despedirme como es debido.",
-          "ja": "残りはまだ亡霊たちが持っています。全員倒れたら戻ってきてください。きちんとお別れがしたいのです。"
+          "pt": "Os ecos ficam nos três pátios: oeste, centro e leste. Toque-os em ordem. Lembranças gostam de ordem.",
+          "en": "The echoes are in the three courtyards: west, center and east. Touch them in order. Memories like order.",
+          "it": "Gli echi sono nei tre cortili: ovest, centro ed est. Toccali in ordine. I ricordi amano l'ordine.",
+          "es": "Los ecos están en los tres patios: oeste, centro y este. Tócalos en orden. A los recuerdos les gusta el orden.",
+          "ja": "こだまは西・中央・東の三つの中庭にある。順番に触れて。記憶は順序を好む。"
          }
         }
        ]
@@ -9820,22 +10316,22 @@
        "say": "vulto",
        "expr": "neutral",
        "text": {
-        "pt": "Boa noite, ou bom dia. Para mim é sempre a Noite Cinzenta. Morri vendendo lanternas naquela noite. Que ironia.",
-        "en": "Good evening, or good morning. For me it is always the Grey Night. I died selling lanterns that night. How ironic.",
-        "it": "Buonasera, o buongiorno. Per me è sempre la Notte Grigia. Sono morto vendendo lanterne quella notte. Che ironia.",
-        "es": "Buenas noches, o buenos días. Para mí siempre es la Noche Gris. Morí vendiendo linternas esa noche. Qué ironía.",
-        "ja": "こんばんは、それともおはよう。私にとってはいつでも灰色の夜でしてね。あの夜、ランタンを売りながら死にました。皮肉なものです。"
+        "pt": "Boa noite, ou bom dia. Para mim é sempre a Noite Cinzenta. Perdi todas as minhas lembranças. Mas sinto as da sua irmã espalhadas por aqui.",
+        "en": "Good evening, or good morning. For me it is always the Grey Night. I lost all my memories. But I sense your sister's scattered around here.",
+        "it": "Buonasera, o buongiorno. Per me è sempre la Notte Grigia. Ho perso tutti i miei ricordi. Ma sento quelli di tua sorella sparsi qui intorno.",
+        "es": "Buenas noches, o buenos días. Para mí siempre es la Noche Gris. Perdí todos mis recuerdos. Pero siento los de tu hermana repartidos por aquí.",
+        "ja": "こんばんは、あるいはおはよう。私にはいつも灰の夜だ。記憶をすべて失った。だが君の姉の記憶がここに散らばっているのを感じる。"
        }
       },
       {
        "say": "vulto",
        "expr": "sad",
        "text": {
-        "pt": "Os espectros destas ruínas carregam lembranças roubadas. Algumas são minhas. Derrote seis deles e talvez eu lembre o rosto da minha esposa.",
-        "en": "The spectres of these ruins carry stolen memories. Some of them are mine. Defeat six of them and perhaps I will remember my wife's face.",
-        "it": "Gli spettri di queste rovine portano ricordi rubati. Alcuni sono miei. Sconfiggine sei e forse ricorderò il volto di mia moglie.",
-        "es": "Los espectros de estas ruinas llevan recuerdos robados. Algunos son míos. Derrota a seis y quizá recuerde el rostro de mi esposa.",
-        "ja": "この遺跡の亡霊たちは盗んだ記憶を抱えています。いくつかは私のものです。六体倒していただければ、妻の顔を思い出せるかもしれません。"
+        "pt": "Reviva-as. Depois, me dê uma. Só uma. Quero lembrar como é sentir alguma coisa.",
+        "en": "Relive them. Then give me one. Just one. I want to remember what it is to feel something.",
+        "it": "Rivivili. Poi dammene uno. Solo uno. Voglio ricordare cosa vuol dire sentire qualcosa.",
+        "es": "Revívelos. Después dame uno. Solo uno. Quiero recordar qué es sentir algo.",
+        "ja": "たどってくれ。そして一つだけ私にくれ。何かを感じるとはどういうことか思い出したい。"
        }
       },
       {
@@ -9851,13 +10347,13 @@
          "then": [
           {
            "say": "aren",
-           "expr": "sad",
+           "expr": "neutral",
            "text": {
-            "pt": "Lembranças são tudo o que sobra de alguém. Eu vou buscar as suas.",
-            "en": "Memories are all that is left of someone. I'll bring yours back.",
-            "it": "I ricordi sono tutto ciò che resta di qualcuno. Riporterò i tuoi.",
-            "es": "Los recuerdos son todo lo que queda de alguien. Traeré los tuyos.",
-            "ja": "記憶は、その人に残された全部だから。あなたの記憶を取り戻してくるよ。"
+            "pt": "Lembranças são tudo o que sobra de alguém. Vou buscá-las.",
+            "en": "Memories are all that is left of someone. I will find them.",
+            "it": "I ricordi sono tutto ciò che resta di qualcuno. Li troverò.",
+            "es": "Los recuerdos son todo lo que queda de alguien. Los buscaré.",
+            "ja": "記憶は人が残すすべてだ。探してくる。"
            }
           },
           {
@@ -9871,7 +10367,7 @@
           "en": "Not now",
           "it": "Non ora",
           "es": "Ahora no",
-          "ja": "今はやめておく"
+          "ja": "今はいい"
          },
          "then": [
           {
@@ -9882,7 +10378,7 @@
             "en": "Ghosts have time. It is practically all we have.",
             "it": "I fantasmi hanno tempo. È praticamente tutto ciò che abbiamo.",
             "es": "Los fantasmas tenemos tiempo. Es prácticamente lo único que tenemos.",
-            "ja": "幽霊には時間があります。ほとんどそれしかありませんがね。"
+            "ja": "幽霊には時間がある。それしかないようなものだ。"
            }
           }
          ]

@@ -128,6 +128,12 @@ func battler_size(id: String) -> Vector2i:
 	return Vector2i(int(fr[0]), int(fr[1]))
 
 
+func battler_res(id: String) -> float:
+	var files: Dictionary = _m("battler").get("files", {})
+	var e: Dictionary = files.get(id, files.get(FALLBACK_BATTLER, {}))
+	return 2.0 if bool(e.get("hd", false)) else 1.0
+
+
 func battler(id: String) -> SpriteFrames:
 	var key := "battler|" + id
 	if _frames.has(key):
@@ -194,19 +200,29 @@ func has_hd_portrait(char_id: String) -> bool:
 	return _hd_portrait(char_id, "neutral") != null
 
 
+const HD_ALIAS := {"happy": "joy", "smirk": "joy", "angry": "anger", "hurt": "pain", "determined": "neutral", "scared": "fear", "worried": "fear", "shock": "surprised"}
+const PX_ALIAS := {"joy": "happy", "anger": "angry", "pain": "hurt", "scared": "fear", "worried": "fear", "shock": "surprised"}
+
+
 func portrait(char_id: String, expr: String = "neutral", blink: bool = false) -> Texture2D:
 	var p := _m("portrait")
 	var exprs: Array = p.get("expressions", ["neutral"])
-	var e := expr if exprs.has(expr) else "neutral"
-	if blink:
-		var hb := _hd_portrait(char_id, e + "_blink")
-		if hb != null:
-			return hb
-	var hd := _hd_portrait(char_id, e)
-	if hd != null:
-		return hd
-	if e != "neutral" and _hd_portrait(char_id, "neutral") != null:
+	if _hd_portrait(char_id, "neutral") != null:
+		var cands: Array = [expr, str(HD_ALIAS.get(expr, expr))]
+		for c in cands:
+			if blink:
+				var hb := _hd_portrait(char_id, str(c) + "_blink")
+				if hb != null:
+					return hb
+			var hd := _hd_portrait(char_id, str(c))
+			if hd != null:
+				return hd
 		return _hd_portrait(char_id, "neutral")
+	var e := expr
+	if not exprs.has(e):
+		e = str(PX_ALIAS.get(e, "neutral"))
+	if not exprs.has(e):
+		e = "surprised" if e == "fear" and exprs.has("surprised") else "neutral"
 	var files: Dictionary = p.get("files", {})
 	var id := char_id if files.has(char_id) else FALLBACK_CHAR
 	var size: Array = p.get("size", [96, 96])

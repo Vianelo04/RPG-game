@@ -144,6 +144,24 @@ func _build(c: Dictionary) -> void:
 	var tw := _root.create_tween()
 	tw.set_ignore_time_scale(true)
 	tw.tween_property(p, "modulate:a", 1.0, 0.15)
+	_place.call_deferred(p)
+
+
+func _place(p: Control) -> void:
+	if not is_instance_valid(p):
+		return
+	var sc := get_tree().current_scene
+	if sc == null or not ("hero" in sc) or not sc.has_method("cam_screen_origin"):
+		return
+	var hero = sc.get("hero")
+	if not (hero is Node2D):
+		return
+	var sy: float = ((hero as Node2D).position.y - sc.cam_screen_origin().y) * 2.0
+	var ph := p.get_combined_minimum_size().y
+	if sy < 200.0 and sy > 60.0:
+		p.position.y = maxf(8.0, 352.0 - ph)
+	elif sy >= 200.0:
+		p.position.y = 40.0
 
 
 func _input(event: InputEvent) -> void:

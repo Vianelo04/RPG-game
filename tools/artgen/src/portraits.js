@@ -16,7 +16,8 @@
     surprised: { open: 1.32, low: -0.4, browIn: -2, browOut: -2, browY: -3.5, mouth: 'o', sweat: 1, iris: 0.78, look: 0, blush: 0.5 },
     determined: { open: 0.86, low: 0.5, inner: 0.9, browIn: 2, browOut: -0.8, browY: 0, mouth: 'set', look: 0.6 },
     smirk: { open: 0.82, low: 0.6, browIn: 0, browOut: 0, browY: 0, lidR: 0.5, browR: -2, mouth: 'smirk', look: 0.9, blush: 0.35 },
-    hurt: { open: 0.55, low: 0.6, browIn: -2.5, browOut: 1, browY: 0.5, shutL: 1, mouth: 'grimace', sweat: 1, tears: 0.5, look: 0 }
+    hurt: { open: 0.55, low: 0.6, browIn: -2.5, browOut: 1, browY: 0.5, shutL: 1, mouth: 'grimace', sweat: 1, tears: 0.5, look: 0 },
+    fear: { open: 1.22, low: -0.3, droop: 0.6, browIn: -3.2, browOut: 0.6, browY: -2, mouth: 'frown', sweat: 1, iris: 0.66, look: -0.4 }
   };
 
   function has(L, x) {

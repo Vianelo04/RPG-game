@@ -298,11 +298,12 @@ func banner(text: String, col: Color = Color("#ffe9a8"), life: float = 1.2, who:
 	await get_tree().process_frame
 	if not is_instance_valid(p):
 		return
-	p.position = Vector2(floorf((640.0 - p.size.x) * 0.5), 38)
+	var by := 68.0 if battle != null and battle.enemies.any(func(e): return e.get("boss", false) and e.get("alive", false)) else 40.0
+	p.position = Vector2(floorf((640.0 - p.size.x) * 0.5), by - 2.0)
 	p.modulate.a = 0.0
 	var tw := p.create_tween()
 	tw.tween_property(p, "modulate:a", 1.0, 0.1)
-	tw.parallel().tween_property(p, "position:y", 40.0, 0.1).from(34.0)
+	tw.parallel().tween_property(p, "position:y", by, 0.1).from(by - 6.0)
 	tw.tween_interval(life)
 	tw.tween_property(p, "modulate:a", 0.0, 0.25)
 	tw.tween_callback(p.queue_free)

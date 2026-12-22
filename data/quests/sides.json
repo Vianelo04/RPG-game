@@ -1,0 +1,324 @@
+{
+ "sq_redes_salina": {
+  "id": "sq_redes_salina",
+  "kind": "side",
+  "sqType": "favor",
+  "difficulty": 2,
+  "giver": "pescador",
+  "chapter": 3,
+  "title": {
+   "pt": "Redes Rasgadas",
+   "en": "Torn Nets",
+   "it": "Reti Strappate",
+   "es": "Redes Rotas",
+   "ja": "破れた網"
+  },
+  "desc": {
+   "pt": "Os contrabandistas cortaram as boias das redes de Salina. Sem elas, os barcos não saem.",
+   "en": "The smugglers cut the floats from Salina's nets. Without them, the boats cannot go out.",
+   "it": "I contrabbandieri hanno tagliato i galleggianti delle reti di Salina. Senza, le barche non escono.",
+   "es": "Los contrabandistas cortaron las boyas de las redes de Salina. Sin ellas, los barcos no salen.",
+   "ja": "密輸人がサリーナの網の浮きを切った。浮きがなければ舟は出せない。"
+  },
+  "steps": [
+   {
+    "type": "flag",
+    "target": "sd_redes_boias",
+    "count": 1,
+    "text": {
+     "pt": "Costa Leste: recolha as boias de cortiça presas na praia, a leste do píer de Salina.",
+     "en": "East Coast: gather the cork floats stuck on the beach east of Salina's pier.",
+     "it": "Costa Est: raccogli i galleggianti di sughero incastrati sulla spiaggia a est del molo di Salina.",
+     "es": "Costa Este: recoge las boyas de corcho atrapadas en la playa al este del muelle de Salina.",
+     "ja": "東海岸：サリーナの桟橋の東の浜に引っかかったコルクの浮きを集める。"
+    },
+    "marker": {
+     "map": "costa_leste",
+     "x": 34,
+     "y": 17,
+     "w": 7,
+     "h": 4
+    }
+   },
+   {
+    "type": "talk",
+    "target": "pescador",
+    "count": 1,
+    "text": {
+     "pt": "Costa Leste: devolva as boias ao pescador, no píer de Salina.",
+     "en": "East Coast: return the floats to the fisherman on Salina's pier.",
+     "it": "Costa Est: riporta i galleggianti al pescatore, sul molo di Salina.",
+     "es": "Costa Este: devuelve las boyas al pescador, en el muelle de Salina.",
+     "ja": "東海岸：サリーナの桟橋の漁師に浮きを返す。"
+    },
+    "marker": {
+     "map": "costa_leste",
+     "x": 15,
+     "y": 17,
+     "w": 7,
+     "h": 4
+    }
+   }
+  ],
+  "rewards": {
+   "gold": 180,
+   "xp": 300,
+   "items": {
+    "pena_fenix": 1,
+    "lagrima_farol": 1
+   }
+  },
+  "changes": {
+   "pt": "Os barcos de Salina voltaram ao mar. Um deles agora fica atracado ao lado do píer.",
+   "en": "Salina's boats are back at sea. One of them now stays moored by the pier.",
+   "it": "Le barche di Salina sono tornate in mare. Una ora resta ormeggiata accanto al molo.",
+   "es": "Los barcos de Salina volvieron al mar. Uno de ellos queda ahora amarrado junto al muelle.",
+   "ja": "サリーナの舟が海に戻った。一艘は桟橋の横に繋がれている。"
+  }
+ },
+ "sq_poco_vale": {
+  "id": "sq_poco_vale",
+  "kind": "side",
+  "sqType": "favor",
+  "difficulty": 2,
+  "giver": "jonas",
+  "chapter": 3,
+  "title": {
+   "pt": "O Poço Entupido",
+   "en": "The Clogged Well",
+   "it": "Il Pozzo Intasato",
+   "es": "El Pozo Atascado",
+   "ja": "詰まった井戸"
+  },
+  "desc": {
+   "pt": "A cinza entupiu o poço da praça do Vale Fundo. Jonas acha que tem algo vivo lá dentro.",
+   "en": "Ash has clogged the well in Deep Vale's square. Jonas thinks something alive is in there.",
+   "it": "La cenere ha intasato il pozzo nella piazza di Valle Fondo. Jonas crede che dentro ci sia qualcosa di vivo.",
+   "es": "La ceniza atascó el pozo de la plaza de Valle Hondo. Jonas cree que hay algo vivo dentro.",
+   "ja": "深き谷の広場の井戸が灰で詰まった。ジョナスは中に何か生き物がいると思っている。"
+  },
+  "steps": [
+   {
+    "type": "flag",
+    "target": "sd_poco_limpo",
+    "count": 1,
+    "text": {
+     "pt": "Vale Fundo: desobstrua o poço da praça, a leste de Jonas.",
+     "en": "Deep Vale: unclog the square's well, east of Jonas.",
+     "it": "Valle Fondo: libera il pozzo della piazza, a est di Jonas.",
+     "es": "Valle Hondo: desatasca el pozo de la plaza, al este de Jonas.",
+     "ja": "深き谷：ジョナスの東、広場の井戸の詰まりを取る。"
+    },
+    "marker": {
+     "map": "vale_fundo",
+     "x": 24,
+     "y": 10,
+     "w": 7,
+     "h": 5
+    }
+   },
+   {
+    "type": "talk",
+    "target": "jonas",
+    "count": 1,
+    "text": {
+     "pt": "Vale Fundo: avise Jonas, na praça, que a água voltou.",
+     "en": "Deep Vale: tell Jonas, in the square, that the water is back.",
+     "it": "Valle Fondo: avvisa Jonas, in piazza, che l'acqua è tornata.",
+     "es": "Valle Hondo: avisa a Jonas, en la plaza, de que el agua volvió.",
+     "ja": "深き谷：広場のジョナスに水が戻ったと伝える。"
+    },
+    "marker": {
+     "map": "vale_fundo",
+     "x": 18,
+     "y": 10,
+     "w": 7,
+     "h": 5
+    }
+   }
+  ],
+  "rewards": {
+   "gold": 150,
+   "xp": 280,
+   "items": {
+    "bomba_gelo": 2,
+    "cha_vigor": 2
+   }
+  },
+  "changes": {
+   "pt": "A água do poço voltou e escorre pelas fendas até a Pedreira Funda, apagando brasas.",
+   "en": "The well water is back and seeps through the cracks into the Deep Quarry, putting out embers.",
+   "it": "L'acqua del pozzo è tornata e filtra per le crepe fino alla Cava Profonda, spegnendo braci.",
+   "es": "El agua del pozo volvió y se filtra por las grietas hasta la Cantera Honda, apagando brasas.",
+   "ja": "井戸の水が戻り、割れ目から深き石切り場へ染みて熾火を消している。"
+  },
+  "perk": {
+   "pt": "Menos brasas na luta contra o Colosso",
+   "en": "Fewer embers in the Colossus fight",
+   "it": "Meno braci nella lotta col Colosso",
+   "es": "Menos brasas en la pelea contra el Coloso",
+   "ja": "巨人戦の熾火が減る"
+  }
+ },
+ "sq_agua_caravana": {
+  "id": "sq_agua_caravana",
+  "kind": "side",
+  "sqType": "favor",
+  "difficulty": 2,
+  "giver": "aldeao",
+  "chapter": 3,
+  "title": {
+   "pt": "Água para a Caravana",
+   "en": "Water for the Caravan",
+   "it": "Acqua per la Carovana",
+   "es": "Agua para la Caravana",
+   "ja": "隊商に水を"
+  },
+  "desc": {
+   "pt": "A caravana de Yara está sem água. O caravaneiro jura que existe uma nascente escondida nas dunas.",
+   "en": "Yara's caravan is out of water. The caravaneer swears there is a hidden spring in the dunes.",
+   "it": "La carovana di Yara è senz'acqua. Il carovaniere giura che c'è una sorgente nascosta tra le dune.",
+   "es": "La caravana de Yara se quedó sin agua. El caravanero jura que hay un manantial escondido en las dunas.",
+   "ja": "ヤラの隊商の水が尽きた。隊商の男は砂丘に隠れた泉があると言い張る。"
+  },
+  "steps": [
+   {
+    "type": "flag",
+    "target": "sd_agua_fonte",
+    "count": 1,
+    "text": {
+     "pt": "Ermo de Âmbar: siga as aves do deserto até a nascente seca, a leste da estrada central.",
+     "en": "Amber Waste: follow the desert birds to the dry spring, east of the central road.",
+     "it": "Deserto d'Ambra: segui gli uccelli del deserto fino alla sorgente secca, a est della strada centrale.",
+     "es": "Páramo de Ámbar: sigue a las aves del desierto hasta el manantial seco, al este del camino central.",
+     "ja": "琥珀の荒野：砂漠の鳥を追って、中央の道の東にある涸れた泉へ。"
+    },
+    "marker": {
+     "map": "ermo_ambar",
+     "x": 24,
+     "y": 12,
+     "w": 7,
+     "h": 5
+    }
+   },
+   {
+    "type": "talk",
+    "target": "caravaneiro",
+    "count": 1,
+    "text": {
+     "pt": "Ermo de Âmbar: avise o caravaneiro, no acampamento a sudoeste, que a água voltou.",
+     "en": "Amber Waste: tell the caravaneer, at the southwest camp, that the water is back.",
+     "it": "Deserto d'Ambra: avvisa il carovaniere, all'accampamento a sud-ovest, che l'acqua è tornata.",
+     "es": "Páramo de Ámbar: avisa al caravanero, en el campamento al suroeste, de que volvió el agua.",
+     "ja": "琥珀の荒野：南西の野営地の隊商の男に水が戻ったと伝える。"
+    },
+    "marker": {
+     "map": "ermo_ambar",
+     "x": 8,
+     "y": 18,
+     "w": 8,
+     "h": 5
+    }
+   }
+  ],
+  "rewards": {
+   "gold": 160,
+   "xp": 300,
+   "items": {
+    "extrato_vento": 2,
+    "cha_vigor": 2
+   }
+  },
+  "changes": {
+   "pt": "A caravana tem água, e os vigias nas dunas afastam as harpias menores da Torre dos Ventos.",
+   "en": "The caravan has water, and the lookouts on the dunes keep the lesser harpies away from the Tower of Winds.",
+   "it": "La carovana ha acqua, e le vedette sulle dune tengono lontane le arpie minori dalla Torre dei Venti.",
+   "es": "La caravana tiene agua, y los vigías de las dunas alejan a las arpías menores de la Torre de los Vientos.",
+   "ja": "隊商に水が戻り、砂丘の見張りが風の塔の小ハーピーを遠ざけている。"
+  },
+  "perk": {
+   "pt": "Menos harpias na luta da Torre dos Ventos",
+   "en": "Fewer harpies in the Tower of Winds fight",
+   "it": "Meno arpie nella lotta della Torre dei Venti",
+   "es": "Menos arpías en la pelea de la Torre de los Vientos",
+   "ja": "風の塔の戦いでハーピーが減る"
+  }
+ },
+ "sq_cha_doentes": {
+  "id": "sq_cha_doentes",
+  "kind": "side",
+  "sqType": "favor",
+  "difficulty": 2,
+  "giver": "aldeao",
+  "chapter": 3,
+  "title": {
+   "pt": "Chá para os Doentes",
+   "en": "Tea for the Sick",
+   "it": "Tè per i Malati",
+   "es": "Té para los Enfermos",
+   "ja": "病人にお茶を"
+  },
+  "desc": {
+   "pt": "Um doente de cinza no porto lembra de um chá de erva-de-orvalho que a mãe fazia em Vila Aurora.",
+   "en": "An ash-sick man at the port remembers a dewherb tea his mother made in Aurora Village.",
+   "it": "Un malato di cenere al porto ricorda un tè di erba di rugiada che sua madre faceva a Villa Aurora.",
+   "es": "Un enfermo de ceniza del puerto recuerda un té de hierba de rocío que hacía su madre en Villa Aurora.",
+   "ja": "港の灰の病人は、母がオーロラ村で作った露草の茶を覚えている。"
+  },
+  "steps": [
+   {
+    "type": "flag",
+    "target": "sd_cha_erva",
+    "count": 1,
+    "text": {
+     "pt": "Vila Aurora: colha erva-de-orvalho no canteiro de flores ao norte da praça.",
+     "en": "Aurora Village: pick dewherb from the flower bed north of the square.",
+     "it": "Villa Aurora: raccogli erba di rugiada nell'aiuola a nord della piazza.",
+     "es": "Villa Aurora: recoge hierba de rocío en el macizo de flores al norte de la plaza.",
+     "ja": "オーロラ村：広場の北の花壇で露草を摘む。"
+    },
+    "marker": {
+     "map": "vila_aurora",
+     "x": 16,
+     "y": 1,
+     "w": 7,
+     "h": 5
+    }
+   },
+   {
+    "type": "talk",
+    "target": "doente_porto1",
+    "count": 1,
+    "text": {
+     "pt": "Porto Lumen: leve o chá ao doente de cinza na praça norte, perto da Academia.",
+     "en": "Port Lumen: bring the tea to the ash-sick man in the north square, near the Academy.",
+     "it": "Porto Lumen: porta il tè al malato di cenere nella piazza nord, vicino all'Accademia.",
+     "es": "Puerto Lumen: lleva el té al enfermo de ceniza en la plaza norte, cerca de la Academia.",
+     "ja": "ルーメン港：学院近くの北の広場にいる灰の病人へお茶を届ける。"
+    },
+    "marker": {
+     "map": "porto_lumen",
+     "x": 14,
+     "y": 6,
+     "w": 7,
+     "h": 5
+    }
+   }
+  ],
+  "rewards": {
+   "gold": 100,
+   "xp": 200,
+   "items": {
+    "erva_regenerante": 3,
+    "panaceia": 1
+   }
+  },
+  "changes": {
+   "pt": "O doente voltou a respirar fundo e ensinou o chá aos outros doentes de cinza da enfermaria da Academia.",
+   "en": "The sick man breathes deeply again and taught the tea to the other ash-sick in the Academy infirmary.",
+   "it": "Il malato respira di nuovo a fondo e ha insegnato il tè agli altri malati di cenere dell'infermeria dell'Accademia.",
+   "es": "El enfermo vuelve a respirar hondo y enseñó el té a los demás enfermos de ceniza de la enfermería de la Academia.",
+   "ja": "病人は深く息ができるようになり、学院の診療所の灰の病人たちに茶を教えた。"
+  }
+ }
+}

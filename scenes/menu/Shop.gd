@@ -96,7 +96,7 @@ func sell_price(it: Dictionary) -> int:
 
 func buy_list() -> Array:
 	var out := []
-	for id in shop.get("items", []):
+	for id in shop.get("items", []) + Sides.shop_extra(shop_id):
 		var it: Dictionary = Db.items.get(str(id), {})
 		if it.is_empty():
 			continue

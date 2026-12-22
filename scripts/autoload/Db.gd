@@ -54,6 +54,7 @@ func load_all() -> void:
 				if extra is Array:
 					fast_travel_points.append_array(extra)
 	Postgame.register(maps, skill_trees, fast_travel_points)
+	Sides.register(maps, quests, items, scripts)
 	loaded = true
 
 

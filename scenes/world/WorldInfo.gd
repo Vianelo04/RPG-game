@@ -4,6 +4,8 @@ extends RefCounted
 const TS := 16
 const GROUND_BY_SET := {"grass": "grass", "town": "grass", "forest": "grass", "cave": "floor", "snow": "snow", "desert": "sand", "castle": "floor", "ruins": "floor", "interior": "floor", "void": "floor"}
 const BG_BY_SET := {"grass": "field", "town": "town", "forest": "forest", "cave": "cave", "snow": "snow", "desert": "desert", "castle": "castle", "ruins": "ruins", "interior": "town", "void": "void"}
+const BG_BY_MAP := {"costa_leste": "coast", "gruta_farol": "grotto", "vale_fundo": "vale", "celeiro_vale": "vale", "pedreira_funda": "quarry", "ermo_ambar": "amber", "torre_ventos": "windtower", "norte_claro": "north", "poco_cinza": "ashwell", "abismo_auroras_1": "abyss", "abismo_auroras_2": "abyss", "abismo_auroras_3": "abyss", "torre_aurora": "auratower", "torre_corredor": "auratower"}
+const BASE_BGS := ["field", "forest", "cave", "town", "snow", "desert", "castle", "ruins", "void"]
 const LAYOUT := {
 	"vila_aurora": Vector2(0.2, 0.74),
 	"trilha_vagalumes": Vector2(0.4, 0.7),
@@ -18,6 +20,15 @@ const LAYOUT := {
 
 static var _parent_cache: Dictionary = {}
 static var _script_text: Dictionary = {}
+
+
+static func bg_for_map(id: String) -> String:
+	var def: Dictionary = Db.maps.get(id, {})
+	if BG_BY_MAP.has(id):
+		return str(BG_BY_MAP[id])
+	if def.has("battleBg"):
+		return str(def["battleBg"])
+	return str(BG_BY_SET.get(str(def.get("tileset", "grass")), "field"))
 
 
 static func is_interior(id: String) -> bool:

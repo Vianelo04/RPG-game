@@ -1,0 +1,28 @@
+{
+ "mercado_docas": {
+  "name": {
+   "pt": "Mercado das Docas",
+   "en": "Dock Market",
+   "it": "Mercato del Porto",
+   "es": "Mercado de los Muelles",
+   "ja": "波止場市場"
+  },
+  "keeper": "gaspar",
+  "greeting": {
+   "pt": "Preço justo, recibo verdadeiro!",
+   "en": "Fair price, real receipt!",
+   "it": "Prezzo giusto, ricevuta vera!",
+   "es": "¡Precio justo, recibo de verdad!",
+   "ja": "適正価格、本物の領収書！"
+  },
+  "items": [
+   "pena_fenix",
+   "bomba_gelo",
+   "bomba_trovao",
+   "pergaminho_egide",
+   "extrato_ferro",
+   "tonico_forte",
+   "eter"
+  ]
+ }
+}

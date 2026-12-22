@@ -413,7 +413,15 @@ func _draw_map() -> void:
 		var part: bool = a["visited"] or b["visited"]
 		if not part:
 			continue
-		_dashed(c, a["pos"] * PX, b["pos"] * PX, Color("#f4e4b0") if seen else Color(0.75, 0.72, 0.62, 0.55), seen)
+		var pa: Vector2 = a["pos"] * PX
+		var pb: Vector2 = b["pos"] * PX
+		if not seen:
+			if not a["visited"]:
+				var tmp := pa
+				pa = pb
+				pb = tmp
+			pb = pa.lerp(pb, 0.45)
+		_dashed(c, pa, pb, Color("#f4e4b0") if seen else Color(0.75, 0.72, 0.62, 0.55), seen)
 	for n in nodes:
 		_draw_node(c, n)
 	var on := _node(obj_map)
@@ -442,6 +450,9 @@ func _draw_map() -> void:
 			c.draw_rect(Rect2(cc - Vector2(2, 2) + Vector2(0, minf(0, corner.y * 4)), Vector2(2, 6)), UiKit.GOLD)
 	var f := UiKit.font()
 	for n in nodes:
+		var picked: bool = not selectable.is_empty() and selectable[sel]["id"] == n["id"]
+		if not n["visited"] and not picked:
+			continue
 		var label: String = Db.map_name(n["id"]) if n["visited"] else I18n.t("ft_unknown")
 		var tw := f.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FONT_SIZE).x
 		var lp: Vector2 = n["pos"] * PX + Vector2(-tw * 0.5, 26)
@@ -451,6 +462,7 @@ func _draw_map() -> void:
 		var col := UiKit.TEXT if n["visited"] else UiKit.TEXT_DISABLED
 		if not selectable.is_empty() and selectable[sel]["id"] == n["id"]:
 			col = UiKit.GOLD
+		c.draw_rect(Rect2(lp.round() + Vector2(-3, -13), Vector2(tw + 6, 17)), Color(0.03, 0.03, 0.08, 0.62))
 		c.draw_string_outline(f, lp.round(), label, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FONT_SIZE, 4, UiKit.OUTLINE)
 		c.draw_string(f, lp.round(), label, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FONT_SIZE, col)
 

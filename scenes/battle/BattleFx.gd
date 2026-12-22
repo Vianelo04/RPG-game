@@ -15,7 +15,12 @@ const ELEMENT_COLORS := {
 	"shield": [Color("#7ac8ff"), Color("#e8f6ff"), Color("#2a6ab8")],
 	"none": [Color("#ffffff"), Color("#fff3c8"), Color("#a8a8b8")],
 	"physical": [Color("#ffffff"), Color("#fff3c8"), Color("#a8a8b8")],
+	"earth": [Color("#c89a5a"), Color("#f0d8a0"), Color("#6a4a2a")],
+	"light": [Color("#fff3b0"), Color("#ffffff"), Color("#e0b84a")],
+	"lightning": [Color("#ffe85a"), Color("#ffffff"), Color("#b89a1a")],
 }
+
+const ELEM_ALIAS := {"light": "holy", "lightning": "thunder", "electric": "thunder", "shadow": "dark", "air": "wind", "rock": "earth"}
 
 const STAT_ICONS := {"atk": "sword", "mag": "staff", "def": "shield", "res": "holy", "spd": "wind", "crit": "star", "hp": "heart", "mp": "mp", "sp": "sp", "regen": "heart", "dot": "poison", "stun": "thunder", "taunt": "eye", "guard": "guard"}
 
@@ -219,6 +224,41 @@ static func burst(parent: Node, pos: Vector2, kind: String, amount: int = 18, po
 			spawn_particles(parent, pos, {"amount": amount, "colors": [Color("#ffffff"), Color("#c8b8ff"), Color("#5a4a8a")], "vmin": 10, "vmax": 40, "gravity": Vector2(0, -50), "life": 1.2, "box": Vector2(20, 24), "smin": 1, "smax": 2, "explosive": 0.3})
 		_:
 			spawn_particles(parent, pos, {"amount": amount, "colors": [Color.WHITE, Color("#fff3c8"), Color("#b8b8c8")], "vmin": 50 * power, "vmax": 130 * power, "gravity": Vector2(0, 200), "damp": 60.0, "life": 0.35, "smin": 1, "smax": 2})
+
+
+static func impact(parent: Node, pos: Vector2, kind: String, size: float = 30.0, facing: float = 1.0, crit: bool = false) -> void:
+	var el := str(ELEM_ALIAS.get(kind, kind))
+	var f: Fx = null
+	match el:
+		"fire":
+			f = FxFlames.new()
+		"ice":
+			f = FxShards.new()
+		"thunder":
+			f = FxSpark.new()
+		"holy":
+			f = FxCross.new()
+		"dark":
+			f = FxVoid.new()
+		"wind":
+			f = FxCrescents.new()
+		"earth":
+			f = FxRocks.new()
+		"slash", "heavy":
+			f = FxSlashX.new()
+		"thrust", "pierce", "arrow":
+			f = FxPierce.new()
+		"slam", "blunt", "bite", "hit":
+			f = FxStar.new()
+		_:
+			return
+	f.position = pos
+	f.set("size", size * (1.25 if crit else 1.0))
+	f.set("facing", facing)
+	f.set("cols", colors(el if ELEMENT_COLORS.has(el) else "none"))
+	f.life = 0.42 if el in ["slash", "heavy", "thrust", "pierce", "arrow", "slam", "blunt", "bite", "hit"] else 0.6
+	f.z_index = 2
+	parent.add_child(f)
 
 
 static func ring(parent: Node, pos: Vector2, col: Color, r0: float, r1: float, life: float = 0.4, flat: float = 0.4, width: float = 2.0) -> Fx:
@@ -580,3 +620,170 @@ class FxProjectile extends Fx:
 				draw_circle(Vector2.ZERO, r, c0)
 				draw_circle(Vector2.ZERO, r * 0.55, c1)
 				draw_rect(Rect2(-dir * (r + 2.0) - Vector2(1, 1), Vector2(2, 2)), c1)
+
+
+class FxSig extends Fx:
+	var size := 30.0
+	var facing := 1.0
+	var cols: Array = [Color.WHITE, Color.WHITE, Color.GRAY]
+
+	func ca(i: int, a: float) -> Color:
+		var c: Color = cols[i]
+		return Color(c.r, c.g, c.b, clampf(a, 0.0, 1.0))
+
+
+class FxFlames extends FxSig:
+	func _draw() -> void:
+		var kk := k()
+		var fade := 1.0 - kk * kk
+		for i in 7:
+			var x := (float(i) - 3.0) * size * 0.16 + sin(float(i) * 2.3) * 3.0
+			var h := size * (0.7 + 0.5 * sin(float(i) * 1.7 + 1.0)) * minf(1.0, kk * 4.0) * (1.0 - kk * 0.4)
+			var y0 := size * 0.35 - kk * size * 0.3
+			var w := size * 0.12 * (1.0 - kk * 0.5)
+			var tip := Vector2(x + sin(t * 18.0 + float(i)) * 3.0, y0 - h)
+			draw_colored_polygon(PackedVector2Array([Vector2(x - w, y0), Vector2(x - w * 0.6, y0 - h * 0.5), tip, Vector2(x + w * 0.6, y0 - h * 0.5), Vector2(x + w, y0)]), ca(0, fade * 0.95))
+			draw_colored_polygon(PackedVector2Array([Vector2(x - w * 0.5, y0), Vector2(x, y0 - h * 0.6), Vector2(x + w * 0.5, y0)]), ca(1, fade))
+
+
+class FxShards extends FxSig:
+	func _draw() -> void:
+		var kk := k()
+		var grow := minf(1.0, kk * 5.0)
+		var fade := 1.0 if kk < 0.6 else 1.0 - (kk - 0.6) / 0.4
+		for i in 9:
+			var a := TAU * float(i) / 9.0 + 0.3
+			var len := size * (0.6 + 0.4 * sin(float(i) * 2.1 + 0.5)) * grow
+			var d := Vector2(cos(a), sin(a) * 0.8)
+			var n := Vector2(-d.y, d.x)
+			var base := d * size * 0.12
+			draw_colored_polygon(PackedVector2Array([base - n * 3.0, base + d * len, base + n * 3.0]), ca(0, fade))
+			draw_line(base, base + d * len * 0.8, ca(1, fade), 1.0, false)
+		draw_circle(Vector2.ZERO, size * 0.2 * (1.0 - kk), ca(1, fade))
+
+
+class FxSpark extends FxSig:
+	func _draw() -> void:
+		var kk := k()
+		var fade := 1.0 - kk
+		var rng := RandomNumberGenerator.new()
+		rng.seed = int(t * 30.0) + 7
+		for b in 5:
+			var a := rng.randf() * TAU
+			var p := Vector2.ZERO
+			var pts := PackedVector2Array([p])
+			for s2 in 4:
+				p += Vector2(cos(a), sin(a)) * size * 0.22 + Vector2(rng.randf_range(-5, 5), rng.randf_range(-5, 5))
+				pts.append(p)
+			draw_polyline(pts, ca(1, fade), 2.0, false)
+			draw_polyline(pts, ca(0, fade * 0.7), 4.0, false)
+		draw_circle(Vector2.ZERO, size * 0.28 * (1.0 - kk * 0.6), ca(1, fade * 0.8))
+
+
+class FxCross extends FxSig:
+	func _draw() -> void:
+		var kk := k()
+		var g := minf(1.0, kk * 4.0)
+		var fade := 1.0 - kk * kk
+		var l := size * 1.1 * g
+		var w := 3.0 * (1.0 - kk) + 1.0
+		draw_rect(Rect2(-w, -l, w * 2.0, l * 2.0), ca(1, fade))
+		draw_rect(Rect2(-l * 0.7, -w, l * 1.4, w * 2.0), ca(1, fade))
+		draw_rect(Rect2(-w * 2.0, -l * 0.6, w * 4.0, l * 1.2), ca(0, fade * 0.4))
+		for i in 8:
+			var a := TAU * float(i) / 8.0 + t * 3.0
+			var p := Vector2(cos(a), sin(a)) * size * (0.5 + kk * 0.6)
+			draw_rect(Rect2(p.round() - Vector2(1, 1), Vector2(2, 2)), ca(1, fade))
+
+
+class FxVoid extends FxSig:
+	func _draw() -> void:
+		var kk := k()
+		var r := size * 0.75 * (1.0 - pow(kk, 0.6)) + 2.0
+		var fade := 1.0 if kk < 0.8 else 1.0 - (kk - 0.8) / 0.2
+		draw_circle(Vector2.ZERO, r, Color(0.04, 0.0, 0.08, 0.85 * fade))
+		draw_arc(Vector2.ZERO, r, 0.0, TAU, 32, ca(0, fade), 2.0, false)
+		draw_arc(Vector2.ZERO, r + 3.0, 0.0, TAU, 32, ca(2, fade * 0.6), 1.0, false)
+		for i in 10:
+			var a := TAU * float(i) / 10.0 + t * 5.0
+			var rr := size * (1.2 - kk)
+			var p := Vector2(cos(a), sin(a)) * rr
+			draw_line(p, p * 0.8, ca(1, fade), 1.0, false)
+
+
+class FxCrescents extends FxSig:
+	func _draw() -> void:
+		var kk := k()
+		var fade := 1.0 - kk
+		for i in 3:
+			var off := (float(i) - 1.0) * size * 0.35
+			var sw := minf(1.0, kk * 3.0 + float(i) * 0.1)
+			var a0 := -2.4 + float(i) * 0.3
+			draw_arc(Vector2(facing * (kk * size * 0.8 - size * 0.3), off), size * (0.55 + 0.1 * float(i)), a0, a0 + 2.6 * sw, 16, ca(1 if i == 1 else 0, fade), 2.0, false)
+		for i in 5:
+			var x := -facing * size + facing * kk * size * 2.0 + float(i) * 6.0
+			draw_line(Vector2(x, -size * 0.5 + float(i) * size * 0.25), Vector2(x - facing * 12.0, -size * 0.5 + float(i) * size * 0.25), ca(1, fade * 0.6), 1.0, false)
+
+
+class FxRocks extends FxSig:
+	func _draw() -> void:
+		var kk := k()
+		var fade := 1.0 if kk < 0.7 else 1.0 - (kk - 0.7) / 0.3
+		for i in 6:
+			var x := (float(i) - 2.5) * size * 0.28
+			var vy := -size * (1.6 + 0.5 * sin(float(i) * 1.9))
+			var y := size * 0.5 + vy * kk + 260.0 * kk * kk
+			var r := 3.0 + float(i % 3) * 2.0
+			var pts := PackedVector2Array([Vector2(x - r, y), Vector2(x - r * 0.4, y - r), Vector2(x + r, y - r * 0.6), Vector2(x + r * 0.8, y + r * 0.5)])
+			draw_colored_polygon(pts, ca(0, fade))
+			draw_line(pts[1], pts[2], ca(1, fade), 1.0, false)
+		var sp := minf(1.0, kk * 5.0)
+		for i in 5:
+			var x2 := (float(i) - 2.0) * size * 0.3
+			draw_colored_polygon(PackedVector2Array([Vector2(x2 - 5, size * 0.5), Vector2(x2, size * 0.5 - size * 0.7 * sp * (1.0 - kk)), Vector2(x2 + 5, size * 0.5)]), ca(2, fade))
+
+
+class FxSlashX extends FxSig:
+	func _draw() -> void:
+		var kk := k()
+		var fade := 1.0 - kk * kk
+		var g := minf(1.0, kk * 5.0)
+		var l := size * 0.9 * g
+		for s2 in [-1.0, 1.0]:
+			var a := Vector2(-l, -l * 0.8 * s2)
+			var b := Vector2(l, l * 0.8 * s2)
+			var n := (b - a).normalized().orthogonal() * 3.0 * (1.0 - kk)
+			draw_colored_polygon(PackedVector2Array([a, (a + b) * 0.5 + n, b, (a + b) * 0.5 - n]), ca(1, fade))
+		for i in 6:
+			var an := TAU * float(i) / 6.0 + 0.4
+			var p := Vector2(cos(an), sin(an)) * size * (0.3 + kk * 0.9)
+			draw_line(p, p * 1.25, ca(0, fade), 1.0, false)
+
+
+class FxPierce extends FxSig:
+	func _draw() -> void:
+		var kk := k()
+		var fade := 1.0 - kk
+		var l := size * 1.4 * minf(1.0, kk * 6.0)
+		draw_colored_polygon(PackedVector2Array([Vector2(-facing * l, -2.0), Vector2(facing * size * 0.3, 0.0), Vector2(-facing * l, 2.0)]), ca(1, fade))
+		var r := size * 0.4 * (0.4 + kk)
+		for i in 4:
+			var an := TAU * float(i) / 4.0 + PI * 0.25
+			draw_line(Vector2.ZERO, Vector2(cos(an), sin(an)) * r, ca(1, fade), 2.0, false)
+		draw_arc(Vector2.ZERO, r * 0.8, 0.0, TAU, 16, ca(0, fade * 0.8), 1.0, false)
+
+
+class FxStar extends FxSig:
+	func _draw() -> void:
+		var kk := k()
+		var fade := 1.0 - kk
+		var r1 := size * (0.45 + kk * 0.5)
+		var r0 := r1 * 0.45
+		var pts := PackedVector2Array()
+		for i in 16:
+			var an := TAU * float(i) / 16.0 + 0.2
+			var rr := r1 if i % 2 == 0 else r0
+			pts.append(Vector2(cos(an), sin(an)) * rr)
+		draw_colored_polygon(pts, ca(1, fade * 0.85))
+		draw_polyline(pts + PackedVector2Array([pts[0]]), ca(2, fade), 1.0, false)
+		draw_arc(Vector2.ZERO, size * (0.4 + kk * 1.2), 0.0, TAU, 28, ca(0, fade * 0.7), 2.0, false)

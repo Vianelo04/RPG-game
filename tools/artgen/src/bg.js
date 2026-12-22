@@ -239,7 +239,231 @@
     }
   }
 
+  function sea(b, y0, y1, cols, seed) {
+    for (let y = y0; y < y1; y++) {
+      const t = (y - y0) / Math.max(1, y1 - y0);
+      const i = Math.min(cols.length - 1, Math.floor(t * cols.length));
+      for (let x = 0; x < W; x++) b.set(x, y, cols[i]);
+    }
+    for (let i = 0; i < 70; i++) {
+      const t = A.hash(i, 21, seed);
+      const y = Math.floor(y0 + 2 + t * t * (y1 - y0 - 3));
+      const x = Math.floor(A.hash(i, 22, seed) * W);
+      const w = 3 + Math.floor(t * 12);
+      b.hline(x, x + w, y, t > 0.5 ? '#e8f6ff' : A.mix(cols[0], '#ffffff', 0.45));
+    }
+  }
+
+  function clouds(b, n, yMin, yMax, cols, seed) {
+    for (let i = 0; i < n; i++) {
+      const cx = Math.floor(A.hash(i, 23, seed) * W);
+      const cy = yMin + Math.floor(A.hash(i, 24, seed) * (yMax - yMin));
+      const w = 18 + Math.floor(A.hash(i, 25, seed) * 30);
+      for (let k = 0; k < 4; k++) {
+        const ex = cx - w / 2 + k * w / 3.2;
+        const r = 5 + Math.floor(A.hash(i, 26 + k, seed) * 6);
+        b.ellipse(((ex % W) + W) % W, cy - r * 0.3, r * 1.3, r * 0.8, null, function (nx, ny) { return ny < -0.25 ? cols[2] : ny > 0.35 ? cols[0] : cols[1]; });
+      }
+    }
+  }
+
+  function mesas(b, baseY, count, cols, seed) {
+    for (let i = 0; i < count; i++) {
+      const cx = Math.floor((i + A.hash(i, 31, seed) * 0.5) * W / count);
+      const w = 18 + Math.floor(A.hash(i, 32, seed) * 26);
+      const h = 18 + Math.floor(A.hash(i, 33, seed) * 26);
+      for (let y = baseY - h; y < baseY + 2; y++) {
+        const t = (y - (baseY - h)) / h;
+        const hw = Math.floor(w / 2 + t * 6);
+        for (let x = cx - hw; x <= cx + hw; x++) {
+          const c = x < cx - hw + 3 ? cols[2] : x > cx + hw - 5 ? cols[0] : (y - (baseY - h)) % 7 === 0 ? cols[0] : cols[1];
+          b.set(((x % W) + W) % W, y, c);
+        }
+      }
+      b.hline(cx - w / 2, cx + w / 2, baseY - h, cols[3] || cols[2]);
+    }
+  }
+
+  function deadTrees(b, baseY, count, col, seed) {
+    for (let i = 0; i < count; i++) {
+      const cx = Math.floor((i + A.hash(i, 41, seed) * 0.6) * W / count);
+      const h = 20 + Math.floor(A.hash(i, 42, seed) * 26);
+      for (let y = 0; y < h; y++) { b.set(cx, baseY - y, col); if (y < h * 0.4) b.set(cx + 1, baseY - y, col); }
+      for (let k = 0; k < 4; k++) {
+        const by = baseY - h * (0.45 + k * 0.14);
+        const dir = k % 2 ? 1 : -1;
+        const len = 6 + Math.floor(A.hash(i, 43 + k, seed) * 8);
+        b.line(cx, by, cx + dir * len, by - len * 0.6, col);
+      }
+    }
+  }
+
+  function lighthouse(b, x, baseY, h, cols) {
+    for (let y = baseY - h; y < baseY; y++) {
+      const t = (y - (baseY - h)) / h;
+      const hw = Math.round(3 + t * 3);
+      for (let xx = x - hw; xx <= x + hw; xx++) b.set(xx, y, Math.floor((y - baseY) / 6) % 2 ? cols[0] : cols[1]);
+    }
+    b.rect(x - 4, baseY - h - 6, 9, 6, cols[2]);
+    b.poly([x - 5, baseY - h - 6, x + 5, baseY - h - 6, x, baseY - h - 11], cols[0]);
+    b.set(x, baseY - h - 3, '#fff8c0'); b.set(x - 1, baseY - h - 3, '#fff8c0'); b.set(x + 1, baseY - h - 3, '#fff8c0');
+  }
+
+  function beams(b, x0, y0, n, col, spread) {
+    for (let i = 0; i < n; i++) {
+      const ang = -0.4 + i * spread;
+      for (let k = 0; k < 160; k++) {
+        const x = Math.round(x0 + Math.sin(ang) * k);
+        const y = Math.round(y0 + Math.cos(ang) * k);
+        for (let w = -2 - Math.floor(k / 30); w <= 2 + Math.floor(k / 30); w++) if (A.bayer(x + w, y) < 0.35 - k / 600) b.set(x + w, y, col);
+      }
+    }
+  }
+
+  function islands(b, n, cols, seed, yMin, yMax) {
+    for (let i = 0; i < n; i++) {
+      const cx = Math.floor(A.hash(i, 51, seed) * W);
+      const cy = yMin + Math.floor(A.hash(i, 52, seed) * (yMax - yMin));
+      const w = 10 + Math.floor(A.hash(i, 53, seed) * 22);
+      b.ellipse(cx, cy, w, 2.5, cols[2]);
+      b.poly([cx - w, cy, cx + w, cy, cx + w * 0.3, cy + w * 0.7, cx - w * 0.2, cy + w * 0.9], null, function (x, y, u, v) { return u < 0.4 ? cols[1] : cols[0]; });
+      b.hline(cx - w + 2, cx + w - 2, cy - 2, cols[3]);
+    }
+  }
+
+  function glyphRing(b, cx, cy, r, col) {
+    for (let a = 0; a < 64; a++) {
+      const t = a / 64 * TAU;
+      const x = Math.round(cx + Math.cos(t) * r);
+      const y = Math.round(cy + Math.sin(t) * r * 0.3);
+      if (a % 4 !== 0) b.set(x, y, col);
+    }
+  }
+
   const THEMES = {
+    coast: function () {
+      const L = [R.buf(W, H), R.buf(W, H), R.buf(W, H), R.buf(W, H)];
+      skyBands(L[0], ['#1e2a5a', '#3a3a7a', '#7a4a8a', '#d06a7a', '#ffa86a', '#ffd48a'], 0, HOR - 18);
+      L[0].ellipse(90, HOR - 26, 16, 16, '#ffe8a8');
+      L[0].ellipse(90, HOR - 26, 12, 12, '#fff6d8');
+      clouds(L[0], 6, 20, 60, ['#8a4a7a', '#c06a7a', '#f0a08a'], 4);
+      sea(L[1], HOR - 18, HOR + 4, ['#ffcf8a', '#3a6aa8', '#2a5a98', '#224a88', '#1c3c72'], 3);
+      lighthouse(L[1], 262, HOR - 18, 30, ['#e8e0d0', '#c83a3a', '#5a4a4a']);
+      ridge(L[1], HOR - 16, 4, [3, 9], ['#2a3a4a', '#3a4a5a', '#4a5a6a'], 0.4, HOR - 14);
+      ridge(L[2], HOR + 2, 5, [2, 7], ['#b08a5a', '#c8a26a', '#dab47a'], 2.2, HOR + 6);
+      for (let i = 0; i < 6; i++) { const x = 20 + i * 52 + Math.floor(A.hash(i, 1, 4) * 20); L[2].rect(x, HOR - 4, 2, 8, '#5a4030'); L[2].hline(x - 3, x + 4, HOR - 4, '#7a5a40'); }
+      groundPlane(L[3], HOR + 2, ['#c8a26a', '#d4ae74', '#e0bc80', '#e8c88c'], 'sand');
+      for (let i = 0; i < 14; i++) { const x = Math.floor(A.hash(i, 3, 4) * W), y = HOR + 12 + Math.floor(A.hash(i, 4, 4) * 60); L[3].set(x, y, '#fff4e0'); L[3].set(x + 1, y, '#e8a0a0'); }
+      return L;
+    },
+    vale: function () {
+      const L = [R.buf(W, H), R.buf(W, H), R.buf(W, H), R.buf(W, H)];
+      skyBands(L[0], ['#2a1a2a', '#4a2a3a', '#7a3a3a', '#b0503a', '#e07a3a', '#f0a050'], 0, HOR + 2);
+      clouds(L[0], 7, 14, 70, ['#3a2a2a', '#5a3a36', '#7a4a3e'], 6);
+      ridge(L[1], HOR - 14, 12, [2, 4], ['#3a2a2a', '#4a3430', '#5a4036'], 1.1, HOR + 2);
+      for (let i = 0; i < 5; i++) { const x = 30 + i * 64; L[1].rect(x, HOR - 22, 14, 10, '#2a1e1e'); L[1].poly([x - 2, HOR - 22, x + 16, HOR - 22, x + 7, HOR - 30], '#1e1616'); if (i % 2) { L[1].set(x + 4, HOR - 18, '#ff8a3a'); L[1].set(x + 5, HOR - 18, '#ffc060'); } }
+      ridge(L[2], HOR - 2, 5, [3, 6], ['#4a3a22', '#5a4a2a', '#6a5a32'], 2.4, HOR + 4);
+      deadTrees(L[2], HOR + 2, 6, '#1e1414', 6);
+      groundPlane(L[3], HOR + 2, ['#5a4a2a', '#6a5632', '#76623a', '#806a40'], 'grass');
+      for (let k = 0; k < 7; k++) { const y = HOR + 8 + k * k * 2 + k * 4; for (let x = 0; x < W; x += 2) if (y < H && A.bayer(x, y) < 0.5) L[3].set(x, y, '#4a3a20'); }
+      for (let i = 0; i < 20; i++) { const x = Math.floor(A.hash(i, 5, 6) * W), y = HOR + 6 + Math.floor(A.hash(i, 6, 6) * 64); L[3].set(x, y, '#ff7a3a'); }
+      return L;
+    },
+    amber: function () {
+      const L = [R.buf(W, H), R.buf(W, H), R.buf(W, H), R.buf(W, H)];
+      skyBands(L[0], ['#4a2a1a', '#8a4a1a', '#c8742a', '#f0a03a', '#ffd070', '#fff0b0'], 0, HOR + 2);
+      L[0].ellipse(210, 46, 22, 22, '#fff2b0');
+      L[0].ellipse(210, 46, 17, 17, '#fffbe0');
+      mesas(L[1], HOR - 2, 5, ['#7a3a1a', '#a85a26', '#d0803a', '#f0b060'], 2);
+      ridge(L[2], HOR, 6, [2, 5], ['#c06a26', '#d8863a', '#eaa456'], 3.1, HOR + 4);
+      crystals(L[2], HOR + 2, 5, ['#a8601a', '#ffa83a', '#ffd070', '#fff8d0'], 5, 10, 22);
+      groundPlane(L[3], HOR + 2, ['#d8964a', '#e2a656', '#ebb464', '#f0c070'], 'sand');
+      return L;
+    },
+    grotto: function () {
+      const L = [R.buf(W, H), R.buf(W, H), R.buf(W, H), R.buf(W, H)];
+      skyBands(L[0], ['#04101a', '#08202e', '#0e3040', '#144458'], 0, HOR + 2);
+      L[0].ellipse(220, 30, 40, 26, '#5ab8d8');
+      L[0].ellipse(220, 30, 32, 20, '#a8e8ff');
+      beams(L[0], 220, 30, 3, '#c8f4ff', 0.3);
+      stalactites(L[1], 14, ['#0a1a22', '#183040'], 8);
+      ridge(L[1], HOR - 8, 14, [3, 7], ['#0e2230', '#16303e', '#204454'], 0.9, HOR + 2);
+      crystals(L[2], HOR + 2, 4, ['#0e4a5a', '#2a8aa0', '#7fe7ff', '#e0fbff'], 9, 12, 26);
+      groundPlane(L[3], HOR + 2, ['#1a3a46', '#224652', '#2a525e', '#325e6a'], 'rock');
+      for (let y = HOR + 30; y < HOR + 44; y++) { const t = (y - HOR - 30) / 14; const hw = Math.round(60 + t * 30); for (let x = 200 - hw; x <= 200 + hw; x++) L[3].set(x, y, A.bayer(x, y) < 0.2 ? '#7fe7ff' : '#1e5a72'); }
+      return L;
+    },
+    quarry: function () {
+      const L = [R.buf(W, H), R.buf(W, H), R.buf(W, H), R.buf(W, H)];
+      skyBands(L[0], ['#1a0a0a', '#2a120e', '#3a1a12', '#5a2414', '#7a3216'], 0, HOR + 2);
+      for (let k = 0; k < 4; k++) { const y0 = 24 + k * 20; for (let y = y0; y < y0 + 20; y++) for (let x = 0; x < W; x++) L[1].set(x, y, k % 2 ? '#3a2218' : '#4a2c1e'); L[1].hline(0, W - 1, y0, '#6a4028'); for (let x = (k * 13) % 26; x < W; x += 26) L[1].vline(x, y0, y0 + 19, '#2a1810'); }
+      for (let i = 0; i < 3; i++) { const x = 40 + i * 110; L[1].vline(x, 10, 100, '#5a3a22'); L[1].vline(x + 1, 10, 100, '#3a2416'); L[1].line(x, 12, x + 30, 30, '#5a3a22'); L[1].vline(x + 30, 30, 50, '#8a8a8a'); }
+      ridge(L[2], HOR - 4, 8, [3, 7], ['#2a1810', '#3a2216', '#4a2c1c'], 1.7, HOR + 4);
+      for (let i = 0; i < 4; i++) { const x = 30 + i * 80; L[2].ellipse(x, HOR + 1, 18, 4, '#ff6a2a'); L[2].ellipse(x, HOR + 1, 12, 2.5, '#ffc060'); }
+      groundPlane(L[3], HOR + 2, ['#3a2a22', '#4a342a', '#563e30', '#604636'], 'rock');
+      for (let i = 0; i < 26; i++) { const x = Math.floor(A.hash(i, 7, 8) * W), y = HOR + 4 + Math.floor(A.hash(i, 8, 8) * 66); L[3].set(x, y, i % 3 ? '#ff7a3a' : '#ffd070'); }
+      return L;
+    },
+    windtower: function () {
+      const L = [R.buf(W, H), R.buf(W, H), R.buf(W, H), R.buf(W, H)];
+      skyBands(L[0], ['#2a4a8a', '#3a6aaa', '#5a8ac8', '#8ab0e0', '#c0d8f4', '#e8f2ff'], 0, HOR + 2);
+      clouds(L[0], 9, 20, 100, ['#a8c0e0', '#d0e0f4', '#ffffff'], 9);
+      for (let i = 0; i < 26; i++) { const y = 10 + Math.floor(A.hash(i, 1, 10) * 90); const x = Math.floor(A.hash(i, 2, 10) * W); L[1].hline(x, x + 10 + (i % 4) * 6, y, '#f0f6ff'); }
+      columns(L[2], HOR + 4, 3, 84, ['#5a4a36', '#7a664a', '#9a8460', '#c0aa80'], 4, true);
+      groundPlane(L[3], HOR + 2, ['#8a7454', '#96805e', '#a28c68', '#ae9872'], 'tiles');
+      return L;
+    },
+    north: function () {
+      const L = [R.buf(W, H), R.buf(W, H), R.buf(W, H), R.buf(W, H)];
+      skyBands(L[0], ['#0c1a3a', '#14305a', '#1e4a7a', '#2e6a92', '#4a8aa8'], 0, HOR + 2);
+      stars(L[0], 70, 70, '#e8f4ff', 12);
+      aurora(L[0], 12, 9, ['#8ff0e0', '#5ec8d8', '#4a7ac8']);
+      aurora(L[0], 34, 6, ['#c4a8ff', '#8a7ad8', '#4a5aa8']);
+      ridge(L[1], HOR - 22, 24, [2, 5], ['#3a5a7a', '#5a7a9a', '#7a9ab8'], 1.9, HOR + 2);
+      snowCap(L[1], HOR - 22, 24, [2, 5], 1.9, '#f4faff');
+      pines(L[2], HOR + 4, 11, 30, 52, ['#0e3a3a', '#1a5a50'], 13);
+      groundPlane(L[3], HOR + 2, ['#2e7a5a', '#38886a', '#429476', '#4ca080'], 'grass');
+      for (let i = 0; i < 30; i++) { const x = Math.floor(A.hash(i, 9, 13) * W), y = HOR + 8 + Math.floor(A.hash(i, 10, 13) * 62); L[3].set(x, y, ['#e8f4ff', '#ffd6f0', '#b6fff2'][i % 3]); }
+      return L;
+    },
+    ashwell: function () {
+      const L = [R.buf(W, H), R.buf(W, H), R.buf(W, H), R.buf(W, H)];
+      skyBands(L[0], ['#0e0c12', '#1a1620', '#26202c', '#342a36', '#4a3236'], 0, HOR + 2);
+      for (let i = 0; i < 60; i++) { const x = Math.floor(A.hash(i, 1, 14) * W), y = Math.floor(A.hash(i, 2, 14) * HOR); L[0].set(x, y, '#8a8090'); }
+      ridge(L[1], HOR - 16, 18, [2, 6], ['#1e1a22', '#2a242e', '#36303a'], 2.3, HOR + 2);
+      deadTrees(L[2], HOR + 2, 7, '#141016', 14);
+      ridge(L[2], HOR, 5, [3, 8], ['#2a2428', '#3a3236', '#4a4044'], 3.3, HOR + 4);
+      groundPlane(L[3], HOR + 2, ['#3a3438', '#443e42', '#4e464a', '#585054'], 'rock');
+      for (let y = HOR + 20; y < H; y++) { const t = (y - HOR - 20) / (H - HOR - 20); const hw = Math.round(50 + t * 70); for (let x = 160 - hw; x <= 160 + hw; x++) if (Math.abs(x - 160) > hw - 6 || A.bayer(x, y) < 0.12) L[3].set(x, y, Math.abs(x - 160) > hw - 3 ? '#ff5a3a' : '#2a1a1a'); else L[3].set(x, y, '#1a1214'); }
+      return L;
+    },
+    abyss: function () {
+      const L = [R.buf(W, H), R.buf(W, H), R.buf(W, H), R.buf(W, H)];
+      skyBands(L[0], ['#020108', '#080418', '#120830', '#1c0c44', '#26105a'], 0, H);
+      stars(L[0], 140, H, '#e8d8ff', 15);
+      aurora(L[0], 16, 12, ['#5ef2c9', '#3a9aa8', '#2a4a8a']);
+      aurora(L[0], 46, 10, ['#ff7ab8', '#b45cff', '#4a2a8a']);
+      aurora(L[1], 74, 8, ['#ffd66b', '#ff8a3d', '#6a2a5a']);
+      islands(L[2], 7, ['#1a1030', '#2a1a48', '#3a2a5a', '#8ff0e0'], 15, 20, 90);
+      for (let y = HOR + 2; y < H; y++) {
+        const t = (y - HOR) / (H - HOR);
+        const hw = Math.round(100 + t * 140);
+        for (let x = 160 - hw; x <= 160 + hw; x++) L[3].set(x, y, Math.abs(x - 160) > hw - 2 ? '#8ff0e0' : (A.bayer(x, y) < 0.1 ? '#3a2a6a' : '#140c2a'));
+      }
+      glyphRing(L[3], 160, HOR + 40, 90, '#5ef2c9');
+      L[3].hline(60, 260, HOR + 2, '#c4fff4');
+      return L;
+    },
+    auratower: function () {
+      const L = [R.buf(W, H), R.buf(W, H), R.buf(W, H), R.buf(W, H)];
+      skyBands(L[0], ['#0e0a24', '#1a1440', '#2a1e5a', '#3a2a72', '#4a3a8a'], 0, HOR + 2);
+      for (let i = 0; i < 5; i++) { const x = 32 + i * 64; for (let y = 0; y < HOR; y++) for (let w = -4; w <= 4; w++) if (A.bayer(x + w, y) < 0.22 - Math.abs(w) * 0.04) L[0].set(x + w, y, '#b6fff2'); }
+      columns(L[1], HOR + 4, 6, 104, ['#2a2450', '#3e3670', '#5a50a0', '#8a80d0'], 5, false);
+      crystals(L[2], HOR + 2, 6, ['#2a6a8a', '#5ab8d8', '#b6fff2', '#ffffff'], 16, 14, 34);
+      groundPlane(L[3], HOR + 2, ['#3a3266', '#463e76', '#524a86', '#5e5694'], 'marble');
+      glyphRing(L[3], 160, HOR + 36, 80, '#b6fff2');
+      return L;
+    },
     field: function () {
       const L = [R.buf(W, H), R.buf(W, H), R.buf(W, H), R.buf(W, H)];
       skyBands(L[0], ['#1c1440', '#2e2060', '#4a2c78', '#7a3a7a', '#c45a6a', '#f09a5a'], 0, HOR + 2);

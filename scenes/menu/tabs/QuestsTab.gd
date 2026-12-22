@@ -51,7 +51,7 @@ func build() -> void:
 		add(K.lbl("✓" if done else ("▶" if str(e["id"]) == Quests.tracked() else "▸"), UiKit.GOOD if done else UiKit.GOLD, Vector2(6, y + 1)))
 		var col := UiKit.TEXT_DISABLED if done else (UiKit.GOLD if i == index and focused else UiKit.TEXT)
 		var ttl := str(e["title"])
-		if str(Db.quests.get(str(e["id"]), {}).get("type", "")) == "historia":
+		if str(e.get("sq_type", "")) == "historia":
 			ttl = "♥ " + ttl
 		add(K.lbl(ttl, col, Vector2(20, y + 1), LEFT_W - 26))
 	K.scroll_marks(self, LEFT_W - 14, 24, H - 14, start, VISIBLE, list.size())
@@ -72,14 +72,25 @@ func _detail(e: Dictionary, x: float, w: float) -> void:
 	if int(e["chapter"]) > 0:
 		add(K.lbl(I18n.t("quest_chapter", {"n": int(e["chapter"])}), UiKit.TEXT_DIM, Vector2(x + 88, y), w - 88, HORIZONTAL_ALIGNMENT_RIGHT))
 	y += K.LINE
-	if str(Db.quests.get(str(e["id"]), {}).get("type", "")) == "historia":
-		add(K.lbl(I18n.t("quest_tag_historia"), UiKit.GOLD, Vector2(x, y), w))
+	var sqt := str(e.get("sq_type", ""))
+	var giver := Db.char_name(str(e["giver"])) if e["giver"] != null and str(e["giver"]) != "" else ""
+	if sqt != "":
+		var tag := I18n.t("sd_tag_" + sqt)
+		var comp := Sides.companion(str(e["id"]))
+		if comp != "":
+			tag += "  " + I18n.t("sd_with", {"name": Db.char_name(comp)})
+		add(K.lbl(tag, UiKit.GOLD if sqt == "historia" else UiKit.TEXT_DIM, Vector2(x, y), w))
+		if giver != "":
+			var gw := K.text_width("» " + giver)
+			if K.text_width(tag) + gw + 12 <= w:
+				add(K.lbl("» " + giver, UiKit.TEXT_DIM, Vector2(x + w - gw, y), gw, HORIZONTAL_ALIGNMENT_RIGHT))
+				giver = ""
 		y += K.LINE
-	if e["giver"] != null and str(e["giver"]) != "":
-		add(K.lbl("» " + Db.char_name(str(e["giver"])), UiKit.TEXT_DIM, Vector2(x, y), w))
+	if giver != "":
+		add(K.lbl("» " + giver, UiKit.TEXT_DIM, Vector2(x, y), w))
 		y += K.LINE
 	var r: Dictionary = e["rewards"]
-	var parts := []
+	var parts: Array = Sides.reward_lines(e["def"])
 	if int(r.get("gold", 0)) > 0:
 		parts.append(I18n.t("quest_reward_gold", {"n": r["gold"]}))
 	if int(r.get("xp", 0)) > 0:
@@ -87,11 +98,17 @@ func _detail(e: Dictionary, x: float, w: float) -> void:
 	for iid in r.get("items", {}):
 		parts.append(I18n.t("quest_reward_item", {"item": Db.item_name(str(iid)), "n": r["items"][iid]}))
 	var rtxt := " · ".join(parts)
-	var rlines := mini(2, K.wrap_text(rtxt, w - 20).size())
+	var rlines := mini(3, K.wrap_text(rtxt, w - 20).size())
 	var ry := H - 4 - rlines * K.LINE
-	var d := K.para(str(e["desc"]), Vector2(x, y + 2), w, UiKit.TEXT, 3)
+	var dl := 1 if done and Sides.changes_text(str(e["id"])) != "" else clampi(int((ry - 10 - y - 2 * K.LINE) / K.LINE), 1, 3)
+	var d := K.para(str(e["desc"]), Vector2(x, y + 2), w, UiKit.TEXT, dl)
 	add(d)
 	y += d.size.y + 6
+	var chg := Sides.changes_text(str(e["id"])) if done else ""
+	if chg != "":
+		var cp := K.para("✦ " + chg, Vector2(x, y), w, UiKit.GOOD, clampi(int((ry - 4 - y) / K.LINE), 1, 4))
+		add(cp)
+		y += cp.size.y + 2
 	var steps: Array = e["def"].get("steps", []) if e["def"].get("steps") is Array else []
 	var si := int(e["step_index"])
 	var first := maxi(0, mini(si, steps.size()) - 1)
@@ -126,7 +143,7 @@ func _detail(e: Dictionary, x: float, w: float) -> void:
 	ic.position = Vector2(x, ry)
 	ic.size = Vector2(16, 16)
 	add(ic)
-	add(K.para(rtxt, Vector2(x + 20, ry), w - 20, UiKit.GOLD if not done else UiKit.TEXT_DISABLED, 2))
+	add(K.para(rtxt, Vector2(x + 20, ry), w - 20, UiKit.GOLD if not done else UiKit.TEXT_DISABLED, 3))
 	if done:
 		var stamp := K.lbl(I18n.t("quest_stamp_done"), UiKit.GOOD, Vector2(x + w - 100, 26), 100, HORIZONTAL_ALIGNMENT_RIGHT)
 		add(stamp)

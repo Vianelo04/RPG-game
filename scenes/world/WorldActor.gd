@@ -142,22 +142,26 @@ func _draw() -> void:
 	if cloaked or alpha <= 0.01:
 		return
 	var mod := Color(1, 1, 1, alpha)
-	draw_rect(Rect2(-5, -2, 10, 2), Color(0, 0, 0, 0.28 * alpha))
-	draw_rect(Rect2(-4, -3, 8, 1), Color(0, 0, 0, 0.16 * alpha))
+	draw_set_transform(Vector2(0, -1.5), 0.0, Vector2(1.0, 0.38))
+	draw_circle(Vector2.ZERO, 6.5, Color(0.03, 0.02, 0.1, 0.2 * alpha))
+	draw_circle(Vector2.ZERO, 4.5, Color(0.03, 0.02, 0.1, 0.22 * alpha))
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	var bob := 0.0
 	if not moving and not is_hero and not follower:
 		bob = 1.0 if fmod(breath, 1.6) > 1.3 else 0.0
 	var tex := frame_tex()
+	var top := -26.0
 	if tex != null:
 		var sz := tex.get_size()
+		top = -sz.y + 2.0
 		draw_texture(tex, Vector2(-sz.x * 0.5, -sz.y + bob - 1.0).round(), mod)
 	if on_grass and grass_tex != null:
 		draw_texture_rect_region(grass_tex, Rect2(-8, -6, 16, 6), Rect2(0, 10, 16, 6), mod)
 	if emote_icon != "":
 		var pop := clampf(emote_t / 0.12, 0.0, 1.0)
-		PixelGlyph.draw_bubble(self, emote_icon, Vector2(0, -26 - roundf(sin(emote_t * 6.0))), 1.0, pop)
+		PixelGlyph.draw_bubble(self, emote_icon, Vector2(0, top - roundf(sin(emote_t * 6.0))), 1.0, pop)
 	elif marker:
-		var y := -28.0 - roundf(absf(sin(marker_t * 3.0)) * 2.0)
+		var y := top - 2.0 - roundf(absf(sin(marker_t * 3.0)) * 2.0)
 		PixelGlyph.draw_glyph(self, "!", Vector2(-3, y - 1), 1.0, UiKit.OUTLINE)
 		PixelGlyph.draw_glyph(self, "!", Vector2(-1, y + 1), 1.0, UiKit.OUTLINE)
 		PixelGlyph.draw_glyph(self, "!", Vector2(-2, y), 1.0, Color("#ffd24a"))

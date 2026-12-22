@@ -50,7 +50,8 @@ static func reward_for(quest: Variant) -> Dictionary:
 	var d := clampi(int(round(Stats.num(q.get("difficulty"), 1.0))), 1, 5)
 	var m: float = DIFF_MULT[d]
 	var items: Dictionary = (r.get("items", {}) as Dictionary).duplicate() if r.get("items") is Dictionary else {}
-	return {"gold": int(round(Stats.num(r.get("gold"), 0.0) * m)), "xp": int(round(Stats.num(r.get("xp"), 0.0) * m)), "items": items, "multiplier": m}
+	var ex := Sides.extras(q)
+	return {"gold": int(round(Stats.num(r.get("gold"), 0.0) * m)), "xp": int(round(Stats.num(r.get("xp"), 0.0) * m)), "items": items, "multiplier": m, "skills": ex["skills"], "unlocks": ex["unlocks"]}
 
 
 static func _targets(t: Variant) -> Array:
@@ -117,6 +118,7 @@ static func _grant(q: Dictionary) -> Dictionary:
 				level_ups.append(ev)
 	for id in r["items"]:
 		Inventory.add(str(id), int(r["items"][id]))
+	Sides.grant(q)
 	r["level_ups"] = level_ups
 	return r
 
@@ -229,6 +231,7 @@ static func entry(id: String) -> Dictionary:
 		"difficulty": int(Stats.num(q.get("difficulty"), 1.0)),
 		"chapter": int(Stats.num(q.get("chapter"), 0.0)),
 		"giver": q.get("giver"),
+		"sq_type": Sides.sq_type(id),
 		"step": step,
 		"step_index": si,
 		"step_text": I18n.tr_obj(step.get("text", "")) if not step.is_empty() else "",

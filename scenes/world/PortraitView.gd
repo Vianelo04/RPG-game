@@ -58,7 +58,11 @@ func _start_fx() -> void:
 	bubble = ""
 	bubble_t = 0.0
 	drops.clear()
-	match expr:
+	match {"joy": "happy", "anger": "angry", "pain": "hurt"}.get(expr, expr):
+		"fear":
+			shake = 0.25
+			bubble = "!"
+			drops.append({"p": Vector2(frame_size * 0.8, frame_size * 0.2), "v": Vector2(5, 16), "life": 0.0, "max": 1.0, "c": Color("#9ad4ff"), "sweat": true})
 		"happy":
 			hop = 0.6
 			bubble = "♪"

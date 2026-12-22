@@ -1,0 +1,7 @@
+{
+ "sd_tag_favor": "頼みごと",
+ "sd_tag_historia": "♥ 物語",
+ "sd_with": "{name}と",
+ "sd_reward_skill": "{name}が{skill}を習得",
+ "sd_reward_combo": "連携：{name}"
+}

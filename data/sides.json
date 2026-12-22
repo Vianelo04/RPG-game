@@ -1,0 +1,922 @@
+{
+ "inject": {
+  "trilha_vagalumes": {
+   "triggers": [
+    {
+     "x": 1,
+     "y": 8,
+     "w": 3,
+     "h": 2,
+     "script": "sd_gal_fonte",
+     "cond": [
+      {
+       "quest": "sq_galinhas_dario",
+       "status": "active"
+      },
+      {
+       "flag": "sd_gal_pegadas"
+      },
+      {
+       "flag": "sd_gal_fonte",
+       "is": false
+      }
+     ]
+    },
+    {
+     "x": 29,
+     "y": 15,
+     "w": 4,
+     "h": 2,
+     "script": "sd_tito_trilha",
+     "cond": [
+      {
+       "quest": "sq_heroi_tito",
+       "status": "active"
+      },
+      {
+       "flag": "sd_tito_trilha",
+       "is": false
+      }
+     ]
+    }
+   ]
+  },
+  "vila_aurora": {
+   "patches": [
+    {
+     "cond": {
+      "flag": "sd_galinhas_ok"
+     },
+     "x": 21,
+     "y": 21,
+     "rows": [
+      "L"
+     ]
+    }
+   ],
+   "triggers": [
+    {
+     "x": 18,
+     "y": 3,
+     "w": 3,
+     "h": 1,
+     "script": "sd_cha_erva",
+     "cond": [
+      {
+       "quest": "sq_cha_doentes",
+       "status": "active"
+      },
+      {
+       "flag": "sd_cha_erva",
+       "is": false
+      }
+     ]
+    }
+   ]
+  },
+  "bosque_sussurrante": {
+   "triggers": [
+    {
+     "x": 24,
+     "y": 25,
+     "w": 3,
+     "h": 2,
+     "script": "sd_fungo_luzes",
+     "cond": [
+      {
+       "quest": "sq_rainha_cogumelo",
+       "status": "active"
+      },
+      {
+       "flag": "sd_fungo_luzes",
+       "is": false
+      }
+     ]
+    }
+   ],
+   "triggerConds": {
+    "ev_rainha": {
+     "flag": "sd_fungo_luzes"
+    }
+   },
+   "patches": [
+    {
+     "cond": {
+      "flag": "sd_atalho_bosque"
+     },
+     "x": 48,
+     "y": 26,
+     "rows": [
+      "="
+     ]
+    },
+    {
+     "cond": {
+      "flag": "sd_atalho_bosque"
+     },
+     "x": 29,
+     "y": 2,
+     "rows": [
+      "      ..",
+      "    .    .",
+      "  .        .",
+      "    .    .",
+      "      ...",
+      " "
+     ]
+    }
+   ],
+   "warps": [
+    {
+     "x": 48,
+     "y": 26,
+     "to": "porto_lumen",
+     "tx": 1,
+     "ty": 19,
+     "dir": "right",
+     "cond": {
+      "flag": "sd_atalho_bosque"
+     }
+    }
+   ]
+  },
+  "porto_lumen": {
+   "patches": [
+    {
+     "cond": {
+      "flag": "sd_atalho_bosque"
+     },
+     "x": 0,
+     "y": 19,
+     "rows": [
+      "="
+     ]
+    },
+    {
+     "cond": {
+      "flag": "sd_mercado_docas"
+     },
+     "x": 25,
+     "y": 24,
+     "rows": [
+      "kk"
+     ]
+    }
+   ],
+   "warps": [
+    {
+     "x": 0,
+     "y": 19,
+     "to": "bosque_sussurrante",
+     "tx": 47,
+     "ty": 26,
+     "dir": "left",
+     "cond": {
+      "flag": "sd_atalho_bosque"
+     }
+    }
+   ],
+   "triggers": [
+    {
+     "x": 33,
+     "y": 22,
+     "w": 3,
+     "h": 2,
+     "script": "sd_gaspar_segue",
+     "cond": [
+      {
+       "quest": "sq_divida_gaspar",
+       "status": "active"
+      },
+      {
+       "flag": "sd_gaspar_recibo"
+      },
+      {
+       "flag": "sd_gaspar_cobrador",
+       "is": false
+      }
+     ]
+    }
+   ],
+   "lines": {
+    "gaspar": [
+     {
+      "cond": {
+       "flag": "sd_mercado_docas"
+      },
+      "script": "sd_gaspar_mercado"
+     }
+    ]
+   },
+   "setScript": {
+    "doente_porto1": "sd_npc_doente_porto1"
+   }
+  },
+  "cavernas_cristal": {
+   "triggers": [
+    {
+     "x": 8,
+     "y": 17,
+     "w": 3,
+     "h": 2,
+     "script": "sd_farol_gel",
+     "cond": [
+      {
+       "quest": "sq_farol_bento",
+       "status": "active"
+      },
+      {
+       "flag": "sd_farol_resposta"
+      },
+      {
+       "flag": "sd_farol_gel",
+       "is": false
+      }
+     ]
+    },
+    {
+     "x": 43,
+     "y": 8,
+     "w": 2,
+     "h": 2,
+     "script": "sd_aco_veio",
+     "cond": [
+      {
+       "quest": "sq_aco_durval",
+       "status": "active"
+      },
+      {
+       "flag": "oswin_minerio"
+      },
+      {
+       "flag": "sd_aco_veio",
+       "is": false
+      }
+     ]
+    }
+   ],
+   "triggerConds": {
+    "ev_contrabando": {
+     "flag": "sd_gaspar_exposto"
+    }
+   }
+  },
+  "costa_leste": {
+   "patches": [
+    {
+     "cond": {
+      "flag": "sd_gruta_costa"
+     },
+     "x": 42,
+     "y": 22,
+     "rows": [
+      "ss",
+      "ss"
+     ]
+    },
+    {
+     "cond": {
+      "flag": "sq_redes_salina_agradecido"
+     },
+     "x": 28,
+     "y": 21,
+     "rows": [
+      "P"
+     ]
+    }
+   ],
+   "triggers": [
+    {
+     "x": 42,
+     "y": 23,
+     "w": 2,
+     "h": 1,
+     "script": "sd_gruta_costa",
+     "cond": [
+      {
+       "flag": "sd_gruta_costa"
+      },
+      {
+       "flag": "sd_gruta_achada",
+       "is": false
+      }
+     ],
+     "once": true,
+     "id": "sd_gruta_costa"
+    },
+    {
+     "x": 26,
+     "y": 17,
+     "w": 3,
+     "h": 1,
+     "script": "sd_receita_sal",
+     "cond": [
+      {
+       "quest": "sq_receita_zeferina",
+       "status": "active"
+      },
+      {
+       "flag": "sd_receita_brasa"
+      },
+      {
+       "flag": "sd_receita_sal",
+       "is": false
+      }
+     ]
+    },
+    {
+     "x": 36,
+     "y": 18,
+     "w": 3,
+     "h": 2,
+     "script": "sd_redes_boias",
+     "cond": [
+      {
+       "quest": "sq_redes_salina",
+       "status": "active"
+      },
+      {
+       "flag": "sd_redes_boias",
+       "is": false
+      }
+     ]
+    }
+   ],
+   "setScript": {
+    "pescador": "sd_npc_pescador"
+   }
+  },
+  "academia_lumen": {
+   "triggers": [
+    {
+     "x": 4,
+     "y": 10,
+     "w": 2,
+     "h": 1,
+     "script": "sd_receita_livro",
+     "cond": [
+      {
+       "quest": "sq_receita_zeferina",
+       "status": "active"
+      },
+      {
+       "flag": "sd_receita_livro",
+       "is": false
+      }
+     ]
+    }
+   ]
+  },
+  "vale_fundo": {
+   "triggers": [
+    {
+     "x": 31,
+     "y": 20,
+     "w": 3,
+     "h": 2,
+     "script": "sd_receita_brasa",
+     "cond": [
+      {
+       "quest": "sq_receita_zeferina",
+       "status": "active"
+      },
+      {
+       "flag": "sd_receita_livro"
+      },
+      {
+       "flag": "sd_receita_brasa",
+       "is": false
+      }
+     ]
+    },
+    {
+     "x": 26,
+     "y": 13,
+     "w": 3,
+     "h": 1,
+     "script": "sd_poco_limpo",
+     "cond": [
+      {
+       "quest": "sq_poco_vale",
+       "status": "active"
+      },
+      {
+       "flag": "sd_poco_limpo",
+       "is": false
+      }
+     ]
+    }
+   ],
+   "setScript": {
+    "jonas": "sd_npc_jonas"
+   }
+  },
+  "ferraria": {
+   "lines": {
+    "oswin": [
+     {
+      "cond": {
+       "flag": "aco_mestres"
+      },
+      "script": "sd_oswin_forja"
+     }
+    ]
+   }
+  },
+  "picos_gelidos": {
+   "triggers": [
+    {
+     "x": 14,
+     "y": 9,
+     "w": 3,
+     "h": 2,
+     "script": "sd_fera_pegadas",
+     "cond": [
+      {
+       "quest": "sq_fera_branca",
+       "status": "active"
+      },
+      {
+       "flag": "sd_fera_pegadas",
+       "is": false
+      }
+     ]
+    },
+    {
+     "x": 5,
+     "y": 9,
+     "w": 3,
+     "h": 1,
+     "script": "sd_fera_galhos",
+     "cond": [
+      {
+       "quest": "sq_fera_branca",
+       "status": "active"
+      },
+      {
+       "flag": "sd_fera_pegadas"
+      },
+      {
+       "flag": "sd_fera_galhos",
+       "is": false
+      }
+     ]
+    },
+    {
+     "x": 40,
+     "y": 6,
+     "w": 3,
+     "h": 2,
+     "script": "sd_grifo_vento",
+     "cond": [
+      {
+       "quest": "sq_grifo_negro",
+       "status": "active"
+      },
+      {
+       "flag": "sd_grifo_vento",
+       "is": false
+      }
+     ]
+    }
+   ],
+   "triggerConds": {
+    "ev_fera": {
+     "flag": "sd_fera_galhos"
+    },
+    "ev_grifo_negro": {
+     "flag": "sd_grifo_vento"
+    }
+   }
+  },
+  "ruinas_celestes": {
+   "triggers": [
+    {
+     "x": 6,
+     "y": 17,
+     "w": 2,
+     "h": 1,
+     "script": "sd_lembr_pao",
+     "cond": [
+      {
+       "quest": "sq_lembrancas_vulto",
+       "status": "active"
+      },
+      {
+       "flag": "sd_lembr_pao",
+       "is": false
+      }
+     ]
+    },
+    {
+     "x": 20,
+     "y": 15,
+     "w": 3,
+     "h": 1,
+     "script": "sd_lembr_festa",
+     "cond": [
+      {
+       "quest": "sq_lembrancas_vulto",
+       "status": "active"
+      },
+      {
+       "flag": "sd_lembr_pao"
+      },
+      {
+       "flag": "sd_lembr_festa",
+       "is": false
+      }
+     ]
+    },
+    {
+     "x": 38,
+     "y": 17,
+     "w": 2,
+     "h": 1,
+     "script": "sd_lembr_portao",
+     "cond": [
+      {
+       "quest": "sq_lembrancas_vulto",
+       "status": "active"
+      },
+      {
+       "flag": "sd_lembr_festa"
+      },
+      {
+       "flag": "sd_lembr_portao",
+       "is": false
+      }
+     ]
+    }
+   ]
+  },
+  "ermo_ambar": {
+   "setScript": {
+    "caravaneiro": "sd_npc_caravaneiro"
+   },
+   "triggers": [
+    {
+     "x": 26,
+     "y": 14,
+     "w": 2,
+     "h": 2,
+     "script": "sd_agua_fonte",
+     "cond": [
+      {
+       "quest": "sq_agua_caravana",
+       "status": "active"
+      },
+      {
+       "flag": "sd_agua_fonte",
+       "is": false
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "meta": {
+  "sq_brann_1": {
+   "sqType": "historia",
+   "companion": "brann"
+  },
+  "sq_brann_2": {
+   "sqType": "historia",
+   "companion": "brann"
+  },
+  "sq_brann_3": {
+   "sqType": "historia",
+   "companion": "brann"
+  },
+  "sq_sef_1": {
+   "sqType": "historia",
+   "companion": "sef"
+  },
+  "sq_sef_2": {
+   "sqType": "historia",
+   "companion": "sef"
+  },
+  "sq_sef_3": {
+   "sqType": "historia",
+   "companion": "sef"
+  },
+  "sq_mira_1": {
+   "sqType": "historia",
+   "companion": "mira"
+  },
+  "sq_mira_2": {
+   "sqType": "historia",
+   "companion": "mira"
+  },
+  "sq_mira_3": {
+   "sqType": "historia",
+   "companion": "mira"
+  },
+  "sq_kael_1": {
+   "sqType": "historia",
+   "companion": "kael"
+  },
+  "sq_kael_2": {
+   "sqType": "historia",
+   "companion": "kael"
+  },
+  "sq_kael_3": {
+   "sqType": "historia",
+   "companion": "kael"
+  },
+  "sq_tova_1": {
+   "sqType": "historia",
+   "companion": "tova"
+  },
+  "sq_tova_2": {
+   "sqType": "historia",
+   "companion": "tova"
+  },
+  "sq_tova_3": {
+   "sqType": "historia",
+   "companion": "tova"
+  },
+  "sq_nona_vida": {
+   "sqType": "historia",
+   "companion": "lyra"
+  }
+ },
+ "battleMods": [
+  {
+   "match": "lobo_alfa",
+   "cond": {
+    "quest": "sq_rainha_cogumelo",
+    "status": "done"
+   },
+   "remove": [
+    "lobinho_cinza"
+   ],
+   "note": {
+    "pt": "Sem os esporos da Rainha, um dos lobinhos foge antes da luta.",
+    "en": "Without the Queen's spores, one of the cubs flees before the fight.",
+    "it": "Senza le spore della Regina, uno dei lupacchiotti fugge prima della lotta.",
+    "es": "Sin las esporas de la Reina, uno de los lobeznos huye antes de la pelea.",
+    "ja": "女王の胞子が消え、子狼の一匹が戦いの前に逃げ出した。"
+   }
+  },
+  {
+   "match": "mao_torta",
+   "cond": {
+    "flag": "farol_aceso"
+   },
+   "remove": [
+    "canhao_cinza"
+   ],
+   "note": {
+    "pt": "A luz do farol revelou o canhão escondido nas pedras. Os capangas o abandonaram antes da luta.",
+    "en": "The lighthouse beam revealed the cannon hidden in the rocks. The thugs abandoned it before the fight.",
+    "it": "La luce del faro ha rivelato il cannone nascosto negli scogli. Gli scagnozzi lo hanno abbandonato prima della lotta.",
+    "es": "La luz del faro reveló el cañón escondido en las rocas. Los matones lo abandonaron antes de la pelea.",
+    "ja": "灯台の光が岩陰の大砲を暴き、手下たちは戦いの前にそれを捨てた。"
+   }
+  },
+  {
+   "match": "capitao_varrick",
+   "cond": {
+    "flag": "sd_hakon_fortaleza"
+   },
+   "remove": [
+    "besteiro_rubro"
+   ],
+   "note": {
+    "pt": "Do alto da muralha, uma flecha de Hakon derruba o besteiro antes da luta.",
+    "en": "From atop the wall, an arrow from Hakon drops the crossbowman before the fight.",
+    "it": "Dall'alto delle mura, una freccia di Hakon abbatte il balestriere prima della lotta.",
+    "es": "Desde lo alto de la muralla, una flecha de Hakon derriba al ballestero antes de la pelea.",
+    "ja": "城壁の上からハコンの矢が放たれ、戦いの前に弩兵が倒れた。"
+   }
+  },
+  {
+   "match": "capitao_varrick",
+   "cond": {
+    "flag": "sd_voo_noturno"
+   },
+   "remove": [
+    "soldado_rubro"
+   ],
+   "note": {
+    "pt": "Noite e Brisa mergulham sobre a muralha e um dos soldados de Varrick foge para as torres.",
+    "en": "Night and Brisa dive over the wall, and one of Varrick's soldiers flees to the towers.",
+    "it": "Notte e Brisa piombano sulle mura e uno dei soldati di Varrick fugge verso le torri.",
+    "es": "Noche y Brisa caen en picado sobre la muralla y uno de los soldados de Varrick huye a las torres.",
+    "ja": "ノイテとブリーザが城壁に急降下し、ヴァリックの兵の一人が塔へ逃げた。"
+   }
+  },
+  {
+   "match": "besteiro_rubro",
+   "cond": {
+    "flag": "sd_voo_noturno"
+   },
+   "remove": [
+    "soldado_rubro"
+   ],
+   "note": {
+    "pt": "Uma sombra alada passa sobre o pátio, e um dos guardas recua apavorado.",
+    "en": "A winged shadow sweeps over the courtyard, and one of the guards backs away in fright.",
+    "it": "Un'ombra alata passa sul cortile, e una delle guardie indietreggia spaventata.",
+    "es": "Una sombra alada pasa sobre el patio, y uno de los guardias retrocede asustado.",
+    "ja": "翼の影が中庭をよぎり、衛兵の一人が怯えて後ずさった。"
+   }
+  },
+  {
+   "match": "colosso_brasa",
+   "cond": {
+    "quest": "sq_poco_vale",
+    "status": "done"
+   },
+   "remove": [
+    "brasa_viva"
+   ],
+   "note": {
+    "pt": "A água do poço limpo escorre pela pedreira e apaga uma das brasas vivas.",
+    "en": "Water from the cleared well runs through the quarry and puts out one of the living embers.",
+    "it": "L'acqua del pozzo liberato scorre nella cava e spegne una delle braci vive.",
+    "es": "El agua del pozo limpio corre por la cantera y apaga una de las brasas vivas.",
+    "ja": "澄んだ井戸の水が石切り場を流れ、生きた熾火の一つを消した。"
+   }
+  },
+  {
+   "match": "harpia_ambar",
+   "cond": {
+    "quest": "sq_agua_caravana",
+    "status": "done"
+   },
+   "remove": [
+    "harpia_menor"
+   ],
+   "note": {
+    "pt": "Os vigias da caravana espantaram uma das harpias menores antes da luta.",
+    "en": "The caravan's lookouts scared off one of the lesser harpies before the fight.",
+    "it": "Le vedette della carovana hanno spaventato una delle arpie minori prima della lotta.",
+    "es": "Los vigías de la caravana espantaron a una de las arpías menores antes de la pelea.",
+    "ja": "隊商の見張りが、戦いの前に小ハーピーを一羽追い払った。"
+   }
+  }
+ ],
+ "shopExtra": {
+  "botica_zeferina": [
+   {
+    "cond": {
+     "quest": "sq_receita_zeferina",
+     "status": "done"
+    },
+    "items": [
+     "pocao_maior",
+     "panaceia"
+    ]
+   }
+  ]
+ },
+ "scriptBefore": {
+  "ev_lyra": {
+   "key": "battle",
+   "cmds": [
+    {
+     "if": {
+      "flag": "sd_lembr_escolha",
+      "is": "pao"
+     },
+     "then": [
+      {
+       "say": "aren",
+       "expr": "sad",
+       "text": {
+        "pt": "Lyra, lembra disto? A festa das lanternas em Vila Aurora. Lyra canta no meio da praça e puxa o irmão envergonhado para dançar.",
+        "en": "Lyra, remember this? The lantern festival in Aurora Village. Lyra sings in the middle of the square and pulls her shy brother in to dance.",
+        "it": "Lyra, ti ricordi? La festa delle lanterne a Villa Aurora. Lyra canta in mezzo alla piazza e trascina il fratello timido a ballare.",
+        "es": "Lyra, ¿recuerdas esto? La fiesta de los faroles en Villa Aurora. Lyra canta en medio de la plaza y arrastra a su hermano tímido a bailar.",
+        "ja": "リラ、覚えてる？オーロラ村の灯籠祭り。広場の真ん中でリラが歌い、照れる弟を踊りに引っ張り込む。"
+       }
+      },
+      {
+       "narrate": {
+        "pt": "Por um instante, os olhos de cinza piscam. A mão de Lyra treme e baixa um pouco.",
+        "en": "For an instant, the ash eyes flicker. Lyra's hand trembles and lowers a little.",
+        "it": "Per un istante, gli occhi di cenere vacillano. La mano di Lyra trema e si abbassa un poco.",
+        "es": "Por un instante, los ojos de ceniza parpadean. La mano de Lyra tiembla y baja un poco.",
+        "ja": "一瞬、灰の瞳が揺らいだ。リラの手が震え、少し下がる。"
+       }
+      },
+      {
+       "say": "lyra_ash",
+       "expr": "sad",
+       "text": {
+        "pt": "...{hero}? Não. Não! A cinza não esquece!",
+        "en": "...{hero}? No. No! The ash does not forget!",
+        "it": "...{hero}? No. No! La cenere non dimentica!",
+        "es": "...¿{hero}? No. ¡No! ¡La ceniza no olvida!",
+        "ja": "…{hero}？違う。違う！灰は忘れない！"
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "flag": "sd_lembr_escolha",
+      "is": "festa"
+     },
+     "then": [
+      {
+       "say": "aren",
+       "expr": "sad",
+       "text": {
+        "pt": "Lyra, lembra disto? Lyra, seis anos atrás, coberta de farinha, ensinando um menino a sovar pão de mel. \"Devagar, {hero}. Pão com pressa fica triste.\"",
+        "en": "Lyra, remember this? Lyra, years ago, covered in flour, teaching a boy to knead honey bread. \"Slowly, {hero}. Rushed bread turns sad.\"",
+        "it": "Lyra, ti ricordi? Lyra, anni fa, coperta di farina, insegna a un bambino a impastare il pane al miele. \"Piano, {hero}. Il pane fatto di fretta diventa triste.\"",
+        "es": "Lyra, ¿recuerdas esto? Lyra, hace años, cubierta de harina, enseñando a un niño a amasar pan de miel. \"Despacio, {hero}. El pan con prisa se pone triste.\"",
+        "ja": "リラ、覚えてる？昔のリラが粉まみれで、少年に蜂蜜パンのこね方を教えている。「ゆっくりね、{hero}。急いだパンは悲しくなるの」"
+       }
+      },
+      {
+       "narrate": {
+        "pt": "Por um instante, os olhos de cinza piscam. A mão de Lyra treme e baixa um pouco.",
+        "en": "For an instant, the ash eyes flicker. Lyra's hand trembles and lowers a little.",
+        "it": "Per un istante, gli occhi di cenere vacillano. La mano di Lyra trema e si abbassa un poco.",
+        "es": "Por un instante, los ojos de ceniza parpadean. La mano de Lyra tiembla y baja un poco.",
+        "ja": "一瞬、灰の瞳が揺らいだ。リラの手が震え、少し下がる。"
+       }
+      },
+      {
+       "say": "lyra_ash",
+       "expr": "sad",
+       "text": {
+        "pt": "...{hero}? Não. Não! A cinza não esquece!",
+        "en": "...{hero}? No. No! The ash does not forget!",
+        "it": "...{hero}? No. No! La cenere non dimentica!",
+        "es": "...¿{hero}? No. ¡No! ¡La ceniza no olvida!",
+        "ja": "…{hero}？違う。違う！灰は忘れない！"
+       }
+      }
+     ]
+    },
+    {
+     "if": {
+      "flag": "sd_lembr_escolha",
+      "is": "portao"
+     },
+     "then": [
+      {
+       "say": "aren",
+       "expr": "sad",
+       "text": {
+        "pt": "Lyra, lembra disto? Lyra, seis anos atrás, coberta de farinha, ensinando um menino a sovar pão de mel. \"Devagar, {hero}. Pão com pressa fica triste.\"",
+        "en": "Lyra, remember this? Lyra, years ago, covered in flour, teaching a boy to knead honey bread. \"Slowly, {hero}. Rushed bread turns sad.\"",
+        "it": "Lyra, ti ricordi? Lyra, anni fa, coperta di farina, insegna a un bambino a impastare il pane al miele. \"Piano, {hero}. Il pane fatto di fretta diventa triste.\"",
+        "es": "Lyra, ¿recuerdas esto? Lyra, hace años, cubierta de harina, enseñando a un niño a amasar pan de miel. \"Despacio, {hero}. El pan con prisa se pone triste.\"",
+        "ja": "リラ、覚えてる？昔のリラが粉まみれで、少年に蜂蜜パンのこね方を教えている。「ゆっくりね、{hero}。急いだパンは悲しくなるの」"
+       }
+      },
+      {
+       "narrate": {
+        "pt": "Por um instante, os olhos de cinza piscam. A mão de Lyra treme e baixa um pouco.",
+        "en": "For an instant, the ash eyes flicker. Lyra's hand trembles and lowers a little.",
+        "it": "Per un istante, gli occhi di cenere vacillano. La mano di Lyra trema e si abbassa un poco.",
+        "es": "Por un instante, los ojos de ceniza parpadean. La mano de Lyra tiembla y baja un poco.",
+        "ja": "一瞬、灰の瞳が揺らいだ。リラの手が震え、少し下がる。"
+       }
+      },
+      {
+       "say": "lyra_ash",
+       "expr": "sad",
+       "text": {
+        "pt": "...{hero}? Não. Não! A cinza não esquece!",
+        "en": "...{hero}? No. No! The ash does not forget!",
+        "it": "...{hero}? No. No! La cenere non dimentica!",
+        "es": "...¿{hero}? No. ¡No! ¡La ceniza no olvida!",
+        "ja": "…{hero}？違う。違う！灰は忘れない！"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "master": {
+  "cond": {
+   "flag": "aco_mestres"
+  },
+  "kinds": [
+   "weapon"
+  ],
+  "cost": {
+   "goldFactor": 1.5,
+   "minGold": 600,
+   "mats": {
+    "aco_lumen": 2,
+    "nucleo_estelar": 2
+   }
+  },
+  "tag": {
+   "pt": "+4",
+   "en": "+4",
+   "it": "+4",
+   "es": "+4",
+   "ja": "+4"
+  }
+ }
+}

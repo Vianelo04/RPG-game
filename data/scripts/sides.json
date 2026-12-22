@@ -1,0 +1,1349 @@
+{
+ "sd_gal_fonte": [
+  {
+   "narrate": {
+    "pt": "As pegadas terminam num bebedouro de pedra coberto de musgo. No fundo, uma pedra de orvalho rachada pinga água doce. Dois limos já estão bebendo.",
+    "en": "The tracks end at a mossy stone trough. At the bottom, a cracked dew stone drips sweet water. Two slimes are already drinking.",
+    "it": "Le impronte finiscono in un abbeveratoio di pietra coperto di muschio. Sul fondo, una pietra di rugiada incrinata gocciola acqua dolce. Due melme stanno già bevendo.",
+    "es": "Las huellas terminan en un bebedero de piedra cubierto de musgo. En el fondo, una piedra de rocío rajada gotea agua dulce. Dos limos ya están bebiendo.",
+    "ja": "足跡は苔むした石の水飲み場で終わっていた。底でひびの入った露石が甘い水を垂らしている。スライムが二匹、もう飲んでいる。"
+   }
+  },
+  {
+   "battle": {
+    "enemies": [
+     "limo_orvalho",
+     "limo_orvalho"
+    ],
+    "boss": false,
+    "canFlee": false
+   },
+   "win": [
+    {
+     "narrate": {
+      "pt": "{hero} vira a pedra de cabeça para baixo e a cobre com terra. O cheiro doce some no ar da noite.",
+      "en": "{hero} turns the stone upside down and covers it with dirt. The sweet smell fades into the night air.",
+      "it": "{hero} capovolge la pietra e la copre di terra. L'odore dolce svanisce nell'aria della notte.",
+      "es": "{hero} da vuelta la piedra y la cubre con tierra. El olor dulce se pierde en el aire de la noche.",
+      "ja": "{hero}は石をひっくり返して土をかぶせた。甘い匂いが夜気に消えていく。"
+     }
+    },
+    {
+     "flag": "sd_gal_fonte"
+    }
+   ]
+  }
+ ],
+ "sd_tito_trilha": [
+  {
+   "narrate": {
+    "pt": "No capim alto, Tito brande um graveto contra dois lobinhos cinzentos. As pernas dele tremem mais que o capim.",
+    "en": "In the tall grass, Tito waves a stick at two grey wolf cubs. His legs shake more than the grass.",
+    "it": "Nell'erba alta, Tito agita un bastone contro due lupacchiotti grigi. Le sue gambe tremano più dell'erba.",
+    "es": "En la hierba alta, Tito agita un palo contra dos lobeznos grises. Le tiemblan las piernas más que la hierba.",
+    "ja": "草むらで、ティトが二匹の灰色の子狼に棒を振り回している。足は草より震えていた。"
+   }
+  },
+  {
+   "say": "tito",
+   "expr": "surprised",
+   "text": {
+    "pt": "{hero}! Eu... eu tinha tudo sob controle!",
+    "en": "{hero}! I... I had everything under control!",
+    "it": "{hero}! Io... avevo tutto sotto controllo!",
+    "es": "¡{hero}! ¡Yo... lo tenía todo bajo control!",
+    "ja": "{hero}！ぼ、ぼくは全部うまくやってたんだ！"
+   }
+  },
+  {
+   "battle": {
+    "enemies": [
+     "lobinho_cinza",
+     "lobinho_cinza"
+    ],
+    "boss": false,
+    "canFlee": false
+   },
+   "win": [
+    {
+     "say": "aren",
+     "expr": "smirk",
+     "text": {
+      "pt": "Tudo sob controle. Claro. Vamos para casa, caçador.",
+      "en": "Everything under control. Sure. Let us go home, hunter.",
+      "it": "Tutto sotto controllo. Certo. Andiamo a casa, cacciatore.",
+      "es": "Todo bajo control. Claro. Vamos a casa, cazador.",
+      "ja": "全部うまく、ね。帰ろう、狩人さん。"
+     }
+    },
+    {
+     "npcShow": "tito"
+    },
+    {
+     "flag": "sd_tito_trilha"
+    }
+   ]
+  }
+ ],
+ "sd_fungo_luzes": [
+  {
+   "narrate": {
+    "pt": "Pontos de luz verde flutuam entre os cogumelos e sobem devagar para o nordeste, como se alguém os chamasse.",
+    "en": "Specks of green light drift among the mushrooms and float slowly to the northeast, as if someone were calling them.",
+    "it": "Puntini di luce verde fluttuano tra i funghi e salgono piano verso nord-est, come se qualcuno li chiamasse.",
+    "es": "Motas de luz verde flotan entre los hongos y suben despacio hacia el noreste, como si alguien las llamara.",
+    "ja": "緑の光の粒がキノコの間を漂い、誰かに呼ばれるように北東へゆっくり昇っていく。"
+   }
+  },
+  {
+   "if": {
+    "roster": "brann"
+   },
+   "then": [
+    {
+     "say": "brann",
+     "expr": "angry",
+     "text": {
+      "pt": "Esporos. Na Guarda Rubra a gente queimava bosques inteiros por causa disso. Aqui a gente corta a raiz, não a floresta.",
+      "en": "Spores. In the Red Guard we burned whole forests over this. Here we cut the root, not the forest.",
+      "it": "Spore. Nella Guardia Rossa bruciavamo boschi interi per questo. Qui tagliamo la radice, non la foresta.",
+      "es": "Esporas. En la Guardia Roja quemábamos bosques enteros por esto. Aquí cortamos la raíz, no el bosque.",
+      "ja": "胞子だ。紅衛兵団じゃ、これで森ごと焼いた。ここでは森じゃなく根を断つ。"
+     }
+    }
+   ]
+  },
+  {
+   "if": {
+    "roster": "brann"
+   },
+   "then": [
+    {
+     "say": "brann",
+     "expr": "neutral",
+     "text": {
+      "pt": "E repara nos lobos: estão mais bravos onde os esporos chegam. Se a gente limpar isso antes do Alfa, a matilha dele encolhe.",
+      "en": "And look at the wolves: they are angrier where the spores reach. If we clear this before the Alpha, his pack shrinks.",
+      "it": "E guarda i lupi: sono più feroci dove arrivano le spore. Se ripuliamo prima dell'Alfa, il suo branco si riduce.",
+      "es": "Y fíjate en los lobos: están más bravos donde llegan las esporas. Si limpiamos esto antes del Alfa, su manada se achica.",
+      "ja": "狼を見ろ。胞子が届く所ほど荒れてる。アルファの前に片づければ、群れは小さくなる。"
+     }
+    }
+   ]
+  },
+  {
+   "say": "aren",
+   "expr": "neutral",
+   "text": {
+    "pt": "As luzes vão para o círculo de fungos, no nordeste.",
+    "en": "The lights are heading to the fungus ring in the northeast.",
+    "it": "Le luci vanno verso il cerchio di funghi a nord-est.",
+    "es": "Las luces van al círculo de hongos, en el noreste.",
+    "ja": "光は北東のキノコの輪へ向かってる。"
+   }
+  },
+  {
+   "flag": "sd_fungo_luzes"
+  }
+ ],
+ "sd_farol_gel": [
+  {
+   "narrate": {
+    "pt": "Na margem do lago, cristais moles soltam um gel azulado que brilha como água parada.",
+    "en": "On the lake shore, soft crystals release a bluish gel that shines like still water.",
+    "it": "Sulla riva del lago, cristalli morbidi rilasciano un gel azzurrino che brilla come acqua ferma.",
+    "es": "En la orilla del lago, cristales blandos sueltan un gel azulado que brilla como agua quieta.",
+    "ja": "湖のほとりで、柔らかな結晶が静かな水のように光る青いゲルをにじませている。"
+   }
+  },
+  {
+   "if": {
+    "roster": "mira"
+   },
+   "then": [
+    {
+     "say": "mira",
+     "expr": "happy",
+     "text": {
+      "pt": "Gel de ressonância! Ele lembra a forma do cristal. Se a lente do farol ainda estiver inteira por dentro, isso fecha a rachadura.",
+      "en": "Resonance gel! It remembers the crystal's shape. If the lighthouse lens is still whole inside, this will seal the crack.",
+      "it": "Gel di risonanza! Ricorda la forma del cristallo. Se la lente del faro è ancora intera dentro, questo chiuderà la crepa.",
+      "es": "¡Gel de resonancia! Recuerda la forma del cristal. Si la lente del faro sigue entera por dentro, esto cerrará la grieta.",
+      "ja": "共鳴ゲルだ！結晶の形を覚えてるの。灯台のレンズの芯が無事なら、ひびを塞げる。"
+     }
+    }
+   ]
+  },
+  {
+   "narrate": {
+    "pt": "{hero} enche um frasco com o gel.",
+    "en": "{hero} fills a flask with the gel.",
+    "it": "{hero} riempie una fiala col gel.",
+    "es": "{hero} llena un frasco con el gel.",
+    "ja": "{hero}はゲルを瓶に詰めた。"
+   }
+  },
+  {
+   "flag": "sd_farol_gel"
+  }
+ ],
+ "sd_gruta_costa": [
+  {
+   "narrate": {
+    "pt": "Na maré baixa, sob o feixe do farol de Porto Lumen, uma fenda se abre nas pedras: a gruta que Bento viu. Lá dentro, entre conchas, repousa uma lente antiga.",
+    "en": "At low tide, under the beam of Port Lumen's lighthouse, a cleft opens in the rocks: the grotto Bento saw. Inside, among shells, rests an old lens.",
+    "it": "Con la bassa marea, sotto il fascio del faro di Porto Lumen, si apre una fenditura negli scogli: la grotta vista da Bento. Dentro, tra le conchiglie, riposa una vecchia lente.",
+    "es": "Con la marea baja, bajo el haz del faro de Puerto Lumen, se abre una grieta en las rocas: la gruta que vio Bento. Dentro, entre conchas, descansa una lente antigua.",
+    "ja": "干潮時、ルーメン港の灯台の光の下で岩の裂け目が開く。ベントが見た洞窟だ。中の貝殻の間に古いレンズが眠っていた。"
+   }
+  },
+  {
+   "give": {
+    "item": "reliquia_lente_farol",
+    "count": 1
+   }
+  },
+  {
+   "give": {
+    "item": "lagrima_farol",
+    "count": 1
+   }
+  },
+  {
+   "flag": "sd_gruta_achada"
+  }
+ ],
+ "sd_gaspar_segue_cena": [
+  {
+   "narrate": {
+    "pt": "Na sombra das caixas, o cobrador entrega um saco de moedas a dois homens de capuz. Em troca, recebe cristais roubados das Cavernas.",
+    "en": "In the shadow of the crates, the collector hands a bag of coins to two hooded men. In return, he gets crystals stolen from the Caverns.",
+    "it": "All'ombra delle casse, l'esattore consegna un sacchetto di monete a due uomini incappucciati. In cambio riceve cristalli rubati dalle Caverne.",
+    "es": "A la sombra de las cajas, el cobrador entrega una bolsa de monedas a dos encapuchados. A cambio, recibe cristales robados de las Cavernas.",
+    "ja": "木箱の陰で、取り立て屋が頭巾の二人に金袋を渡し、引き換えに洞窟から盗んだ結晶を受け取った。"
+   }
+  },
+  {
+   "say": "sef",
+   "expr": "angry",
+   "text": {
+    "pt": "Recibos falsos pagando cristal roubado. E o resto vai para o veio leste das cavernas, aposto. É o mesmo bando do Mão-Torta.",
+    "en": "Fake receipts paying for stolen crystal. And the rest goes to the east vein of the caverns, I bet. It is the same gang as Mão-Torta.",
+    "it": "Ricevute false che pagano cristallo rubato. E il resto va alla vena est delle caverne, scommetto. È la stessa banda di Mão-Torta.",
+    "es": "Recibos falsos pagando cristal robado. Y el resto va a la veta este de las cavernas, apuesto. Es la misma banda de Mão-Torta.",
+    "ja": "偽の領収書で盗んだ結晶の代金を払ってる。残りは洞窟の東の鉱脈行きだろうね。マン・トルタと同じ一味だ。"
+   }
+  },
+  {
+   "say": "aren",
+   "expr": "neutral",
+   "text": {
+    "pt": "Agora temos prova. Falta decidir com o Gaspar como mostrar isso ao porto.",
+    "en": "Now we have proof. We still need to decide with Gaspar how to show the port.",
+    "it": "Ora abbiamo la prova. Resta da decidere con Gaspar come mostrarlo al porto.",
+    "es": "Ahora tenemos pruebas. Falta decidir con Gaspar cómo mostrárselo al puerto.",
+    "ja": "証拠は掴んだ。あとはガスパルと、港にどう示すか決めよう。"
+   }
+  },
+  {
+   "flag": "sd_gaspar_cobrador"
+  },
+  {
+   "flag": "pino_dica"
+  }
+ ],
+ "sd_gaspar_segue": [
+  {
+   "if": {
+    "period": "noite"
+   },
+   "then": [
+    {
+     "script": "sd_gaspar_segue_cena"
+    }
+   ],
+   "else": [
+    {
+     "narrate": {
+      "pt": "O cobrador só aparece depois que as lanternas do cais se acendem. Durma na taverna ou espere a noite.",
+      "en": "The collector only shows up after the pier lanterns are lit. Sleep at the tavern or wait for night.",
+      "it": "L'esattore si fa vedere solo dopo che si accendono le lanterne del molo. Dormi alla taverna o aspetta la notte.",
+      "es": "El cobrador solo aparece cuando se encienden los faroles del muelle. Duerme en la taberna o espera a la noche.",
+      "ja": "取り立て屋は桟橋のランタンが灯ってから現れる。酒場で眠るか夜を待とう。"
+     }
+    },
+    {
+     "choice": [
+      {
+       "text": {
+        "pt": "Esperar a noite",
+        "en": "Wait for nightfall",
+        "it": "Aspettare la notte",
+        "es": "Esperar a la noche",
+        "ja": "夜を待つ"
+       },
+       "then": [
+        {
+         "towns": "period",
+         "value": "noite"
+        },
+        {
+         "script": "sd_gaspar_segue_cena"
+        }
+       ]
+      },
+      {
+       "text": {
+        "pt": "Agora não",
+        "en": "Not now",
+        "it": "Non ora",
+        "es": "Ahora no",
+        "ja": "今はいい"
+       },
+       "then": []
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "sd_gaspar_mercado": [
+  {
+   "say": "gaspar",
+   "expr": "happy",
+   "text": {
+    "pt": "Mercado das docas, preço justo e sem recibo falso! O que vai ser?",
+    "en": "Dock market, fair prices and no fake receipts! What will it be?",
+    "it": "Mercato del porto, prezzi giusti e niente ricevute false! Cosa ti serve?",
+    "es": "¡Mercado de los muelles, precio justo y sin recibos falsos! ¿Qué va a ser?",
+    "ja": "波止場市場、適正価格で偽領収書なし！何にする？"
+   }
+  },
+  {
+   "choice": [
+    {
+     "text": {
+      "pt": "Ver mercadorias",
+      "en": "Browse goods",
+      "it": "Vedere la merce",
+      "es": "Ver mercancías",
+      "ja": "品物を見る"
+     },
+     "then": [
+      {
+       "shop": "mercado_docas"
+      }
+     ]
+    },
+    {
+     "text": {
+      "pt": "Até logo",
+      "en": "See you",
+      "it": "A presto",
+      "es": "Hasta luego",
+      "ja": "またね"
+     },
+     "then": []
+    }
+   ]
+  }
+ ],
+ "sd_receita_livro": [
+  {
+   "narrate": {
+    "pt": "Atrás de três atlas empoeirados, um caderno de capa verde. Na primeira página: \"Tônico de Cinza, por Zelma\".",
+    "en": "Behind three dusty atlases, a green-covered notebook. On the first page: \"Ash Tonic, by Zelma\".",
+    "it": "Dietro tre atlanti impolverati, un quaderno dalla copertina verde. Sulla prima pagina: \"Tonico di Cenere, di Zelma\".",
+    "es": "Detrás de tres atlas polvorientos, un cuaderno de tapa verde. En la primera página: \"Tónico de Ceniza, por Zelma\".",
+    "ja": "埃をかぶった地図帳三冊の奥に緑の表紙の手帳。一頁目に「灰の薬、ゼルマ作」。"
+   }
+  },
+  {
+   "if": {
+    "roster": "mira"
+   },
+   "then": [
+    {
+     "say": "mira",
+     "expr": "neutral",
+     "text": {
+      "pt": "Flor-de-brasa do vale, sal de orvalho da costa. A avó dela viajou muito para escrever isto.",
+      "en": "Ember flower from the vale, dew salt from the coast. Her grandmother traveled a lot to write this.",
+      "it": "Fiore di brace dalla valle, sale di rugiada dalla costa. Sua nonna ha viaggiato molto per scrivere questo.",
+      "es": "Flor de brasa del valle, sal de rocío de la costa. Su abuela viajó mucho para escribir esto.",
+      "ja": "谷の熾火の花、海辺の露の塩。祖母はこれを書くために随分旅したのね。"
+     }
+    }
+   ]
+  },
+  {
+   "flag": "sd_receita_livro"
+  }
+ ],
+ "sd_receita_brasa": [
+  {
+   "narrate": {
+    "pt": "Entre as flores do celeiro, uma pétala vermelha brilha como carvão aceso. {hero} a colhe com cuidado.",
+    "en": "Among the barn flowers, a red petal glows like a live coal. {hero} picks it carefully.",
+    "it": "Tra i fiori del fienile, un petalo rosso brilla come un carbone acceso. {hero} lo coglie con cura.",
+    "es": "Entre las flores del granero, un pétalo rojo brilla como un carbón encendido. {hero} lo recoge con cuidado.",
+    "ja": "納屋の花の間で、赤い花びらが熾火のように光る。{hero}はそっと摘んだ。"
+   }
+  },
+  {
+   "flag": "sd_receita_brasa"
+  }
+ ],
+ "sd_receita_sal": [
+  {
+   "narrate": {
+    "pt": "Nas pedras do cais, a maré deixa um sal fino que brilha ao sol. {hero} raspa um punhado para um saquinho.",
+    "en": "On the quay stones, the tide leaves a fine salt that glitters in the sun. {hero} scrapes a handful into a pouch.",
+    "it": "Sulle pietre della banchina, la marea lascia un sale fine che brilla al sole. {hero} ne raschia una manciata in un sacchetto.",
+    "es": "En las piedras del muelle, la marea deja una sal fina que brilla al sol. {hero} raspa un puñado en una bolsita.",
+    "ja": "岸壁の石に、潮が日に光る細かな塩を残している。{hero}はひとつかみ袋に削り取った。"
+   }
+  },
+  {
+   "flag": "sd_receita_sal"
+  }
+ ],
+ "sd_aco_veio": [
+  {
+   "narrate": {
+    "pt": "No salão nordeste, um veio de metal escuro vibra baixinho, como uma corda de harpa. Um golem de seixo se levanta da parede.",
+    "en": "In the northeast hall, a vein of dark metal hums softly, like a harp string. A pebble golem rises from the wall.",
+    "it": "Nella sala nord-est, una vena di metallo scuro vibra piano, come una corda d'arpa. Un golem di ciottoli si alza dalla parete.",
+    "es": "En la sala noreste, una veta de metal oscuro vibra bajito, como una cuerda de arpa. Un gólem de guijarros se levanta de la pared.",
+    "ja": "北東の広間で、黒い金属の鉱脈が竪琴の弦のように低く鳴っている。壁から小石のゴーレムが立ち上がった。"
+   }
+  },
+  {
+   "if": {
+    "roster": "brann"
+   },
+   "then": [
+    {
+     "say": "brann",
+     "expr": "neutral",
+     "text": {
+      "pt": "Na Guarda a gente dizia que aço bom sai de pedra teimosa. Essa aqui é das teimosas.",
+      "en": "In the Guard we used to say good steel comes from stubborn stone. This one is stubborn.",
+      "it": "Nella Guardia dicevamo che il buon acciaio viene da pietra testarda. Questa è testarda.",
+      "es": "En la Guardia decíamos que el buen acero sale de piedra terca. Esta es de las tercas.",
+      "ja": "衛兵団じゃ、良い鋼は頑固な石から出ると言った。こいつは頑固だ。"
+     }
+    }
+   ]
+  },
+  {
+   "battle": {
+    "enemies": [
+     "golem_seixo"
+    ],
+    "boss": false,
+    "canFlee": false
+   },
+   "win": [
+    {
+     "narrate": {
+      "pt": "{hero} arranca um bloco do veio cantante. Ele ainda zumbe na mão.",
+      "en": "{hero} pries a chunk from the singing vein. It still hums in hand.",
+      "it": "{hero} stacca un blocco dalla vena che canta. Vibra ancora in mano.",
+      "es": "{hero} arranca un bloque de la veta cantora. Todavía zumba en la mano.",
+      "ja": "{hero}は歌う鉱脈から塊を剥がした。手の中でまだ鳴っている。"
+     }
+    },
+    {
+     "flag": "sd_aco_veio"
+    }
+   ]
+  }
+ ],
+ "sd_oswin_forja": [
+  {
+   "if": {
+    "flag": "sd_aco_veredito",
+    "is": false
+   },
+   "then": [
+    {
+     "narrate": {
+      "pt": "Oswin vira a lâmina de Durval contra a luz da forja por muito tempo. Testa o fio no polegar. Suspira.",
+      "en": "Oswin turns Durval's blade against the forge light for a long time. He tests the edge with his thumb. He sighs.",
+      "it": "Oswin gira a lungo la lama di Durval contro la luce della forgia. Prova il filo col pollice. Sospira.",
+      "es": "Oswin gira la hoja de Durval contra la luz de la forja durante mucho rato. Prueba el filo con el pulgar. Suspira.",
+      "ja": "オズウィンはドゥルヴァルの刃を炉の明かりに長いことかざし、親指で刃を確かめ、ため息をついた。"
+     }
+    },
+    {
+     "say": "oswin",
+     "expr": "neutral",
+     "text": {
+      "pt": "Empate. Não conte a ele que eu disse isso com um sorriso. Daqui em diante, traga sua arma aqui e eu a levo ao +4.",
+      "en": "A draw. Do not tell him I said it with a smile. From now on, bring your weapon here and I will take it to +4.",
+      "it": "Pareggio. Non dirgli che l'ho detto sorridendo. D'ora in poi porta qui la tua arma e la porterò a +4.",
+      "es": "Empate. No le digas que lo dije sonriendo. De ahora en adelante, trae tu arma aquí y la llevaré a +4.",
+      "ja": "引き分けだ。笑って言ったとは奴に言うな。これからは武器を持ってこい、+4にしてやる。"
+     }
+    },
+    {
+     "if": {
+      "roster": "brann"
+     },
+     "then": [
+      {
+       "say": "brann",
+       "expr": "happy",
+       "text": {
+        "pt": "Dois velhos teimosos e uma lâmina boa. Melhor fim de briga que eu já vi.",
+        "en": "Two stubborn old men and a good blade. Best end to a feud I have ever seen.",
+        "it": "Due vecchi testardi e una buona lama. La miglior fine di una lite che abbia mai visto.",
+        "es": "Dos viejos tercos y una buena hoja. El mejor final de pelea que he visto.",
+        "ja": "頑固爺が二人に良い刃が一本。こんなにいい喧嘩の終わり方は初めてだ。"
+       }
+      }
+     ]
+    },
+    {
+     "flag": "sd_aco_veredito"
+    }
+   ]
+  },
+  {
+   "say": "oswin",
+   "expr": "neutral",
+   "text": {
+    "pt": "A forja está quente. Quer melhorar alguma coisa ou só olhar?",
+    "en": "The forge is hot. Want to improve something or just look?",
+    "it": "La forgia è calda. Vuoi migliorare qualcosa o solo guardare?",
+    "es": "La forja está caliente. ¿Quieres mejorar algo o solo mirar?",
+    "ja": "炉は熱い。何か鍛えるか、見るだけか？"
+   }
+  },
+  {
+   "choice": [
+    {
+     "text": {
+      "pt": "Melhorar equipamento",
+      "en": "Upgrade equipment",
+      "it": "Potenziare equipaggiamento",
+      "es": "Mejorar equipo",
+      "ja": "装備を強化"
+     },
+     "then": [
+      {
+       "towns": "smith",
+       "who": "oswin"
+      }
+     ]
+    },
+    {
+     "text": {
+      "pt": "Ver mercadorias",
+      "en": "Browse goods",
+      "it": "Vedere la merce",
+      "es": "Ver mercancías",
+      "ja": "品物を見る"
+     },
+     "then": [
+      {
+       "shop": "ferraria_oswin"
+      }
+     ]
+    },
+    {
+     "text": {
+      "pt": "Até logo",
+      "en": "See you",
+      "it": "A presto",
+      "es": "Hasta luego",
+      "ja": "またね"
+     },
+     "then": []
+    }
+   ]
+  }
+ ],
+ "sd_fera_pegadas": [
+  {
+   "narrate": {
+    "pt": "Pegadas fundas, maiores que uma mão aberta, afundam a neve. Algumas estão mais rasas na frente: ela corria.",
+    "en": "Deep tracks, larger than an open hand, sink into the snow. Some are shallower at the front: she was running.",
+    "it": "Impronte profonde, più grandi di una mano aperta, affondano nella neve. Alcune sono più leggere davanti: correva.",
+    "es": "Huellas hondas, más grandes que una mano abierta, hunden la nieve. Algunas son más leves delante: corría.",
+    "ja": "開いた手より大きな足跡が雪に沈む。前側が浅いものもある。走っていたのだ。"
+   }
+  },
+  {
+   "if": {
+    "flag": "sd_rastros"
+   },
+   "then": [
+    {
+     "say": "aren",
+     "expr": "neutral",
+     "text": {
+      "pt": "Igual às pegadas do cercado do Dario, só que maiores. A ponta mais leve aponta para oeste.",
+      "en": "Like the tracks at Dario's pen, only bigger. The lighter tip points west.",
+      "it": "Come le impronte nel recinto di Dario, solo più grandi. La punta più leggera indica ovest.",
+      "es": "Como las huellas del corral de Dario, pero más grandes. La punta más leve apunta al oeste.",
+      "ja": "ダリオの囲いの足跡と同じだ、ずっと大きいけど。軽い先端は西を指してる。"
+     }
+    }
+   ]
+  },
+  {
+   "if": {
+    "roster": "kael"
+   },
+   "then": [
+    {
+     "say": "kael",
+     "expr": "neutral",
+     "text": {
+      "pt": "O vento vem do leste. Ela fugiu dele, para não sentir nosso cheiro. Oeste, então.",
+      "en": "The wind comes from the east. She ran from it so she would not smell us. West, then.",
+      "it": "Il vento viene da est. È fuggita controvento per non sentire il nostro odore. Ovest, dunque.",
+      "es": "El viento viene del este. Huyó de él para no olernos. Al oeste, entonces.",
+      "ja": "風は東から。俺たちの匂いを避けて逃げた。なら西だ。"
+     }
+    }
+   ]
+  },
+  {
+   "say": "hakon",
+   "expr": "neutral",
+   "text": {
+    "pt": "Bom. Agora procurem galhos partidos na altura do ombro.",
+    "en": "Good. Now look for branches broken at shoulder height.",
+    "it": "Bene. Ora cercate rami spezzati all'altezza della spalla.",
+    "es": "Bien. Ahora busquen ramas rotas a la altura del hombro.",
+    "ja": "よし。次は肩の高さで折れた枝を探せ。"
+   }
+  },
+  {
+   "flag": "sd_fera_pegadas"
+  }
+ ],
+ "sd_fera_galhos": [
+  {
+   "narrate": {
+    "pt": "Na borda do paredão, galhos partidos e tufos de pelo branco presos na casca. Lá embaixo, a boca escura do covil.",
+    "en": "At the edge of the cliff, broken branches and tufts of white fur caught in the bark. Below, the dark mouth of the den.",
+    "it": "Sul bordo della parete, rami spezzati e ciuffi di pelo bianco impigliati nella corteccia. Sotto, la bocca scura della tana.",
+    "es": "En el borde del paredón, ramas rotas y mechones de pelo blanco enganchados en la corteza. Abajo, la boca oscura de la guarida.",
+    "ja": "絶壁の縁に折れた枝と、樹皮に絡んだ白い毛の束。下には巣穴の暗い口。"
+   }
+  },
+  {
+   "if": {
+    "roster": "kael"
+   },
+   "then": [
+    {
+     "say": "kael",
+     "expr": "smirk",
+     "text": {
+      "pt": "Daqui eu acerto qualquer coisa que sair dali. Vento a favor, pela primeira vez.",
+      "en": "From here I can hit anything that comes out. Wind in my favor, for once.",
+      "it": "Da qui colpisco qualsiasi cosa esca da lì. Vento a favore, per una volta.",
+      "es": "Desde aquí acierto a cualquier cosa que salga. Viento a favor, por una vez.",
+      "ja": "ここからなら何が出てきても射抜ける。今回は追い風だ。"
+     }
+    }
+   ]
+  },
+  {
+   "flag": "sd_fera_galhos"
+  }
+ ],
+ "sd_grifo_vento": [
+  {
+   "narrate": {
+    "pt": "Na crista leste, o vento sopra do ninho direto no rosto. {hero} ergue a manta do Brisa. Lá no alto, uma cabeça negra se vira, fareja e hesita.",
+    "en": "On the east ridge, the wind blows from the nest straight into your face. {hero} raises Brisa's blanket. High above, a black head turns, sniffs and hesitates.",
+    "it": "Sulla cresta est, il vento soffia dal nido dritto in faccia. {hero} alza la coperta di Brisa. Lassù, una testa nera si volta, annusa ed esita.",
+    "es": "En la cresta este, el viento sopla del nido directo a la cara. {hero} alza la manta de Brisa. Allá arriba, una cabeza negra se gira, olfatea y duda.",
+    "ja": "東の尾根では巣からの風が真正面に吹く。{hero}がブリーザの毛布を掲げると、高みで黒い頭が振り向き、匂いを嗅いでためらった。"
+   }
+  },
+  {
+   "if": {
+    "roster": "sef"
+   },
+   "then": [
+    {
+     "say": "sef",
+     "expr": "neutral",
+     "text": {
+      "pt": "Passos leves, cabeça baixa, sem olhar nos olhos. Igual a passar por um guarda com sono.",
+      "en": "Light steps, head down, no eye contact. Just like slipping past a sleepy guard.",
+      "it": "Passi leggeri, testa bassa, niente sguardi negli occhi. Come passare accanto a una guardia assonnata.",
+      "es": "Pasos ligeros, cabeza baja, sin mirar a los ojos. Como pasar junto a un guardia con sueño.",
+      "ja": "静かな足取りで、頭を下げ、目を合わせない。眠い衛兵の横をすり抜ける時と同じ。"
+     }
+    }
+   ]
+  },
+  {
+   "flag": "sd_grifo_vento"
+  }
+ ],
+ "sd_lembr_pao": [
+  {
+   "sfx": "magic"
+  },
+  {
+   "narrate": {
+    "pt": "Um eco dourado se acende. Lyra, seis anos atrás, coberta de farinha, ensinando um menino a sovar pão de mel. \"Devagar, {hero}. Pão com pressa fica triste.\"",
+    "en": "A golden echo lights up. Lyra, years ago, covered in flour, teaching a boy to knead honey bread. \"Slowly, {hero}. Rushed bread turns sad.\"",
+    "it": "Un'eco dorata si accende. Lyra, anni fa, coperta di farina, insegna a un bambino a impastare il pane al miele. \"Piano, {hero}. Il pane fatto di fretta diventa triste.\"",
+    "es": "Un eco dorado se enciende. Lyra, hace años, cubierta de harina, enseñando a un niño a amasar pan de miel. \"Despacio, {hero}. El pan con prisa se pone triste.\"",
+    "ja": "金色のこだまが灯る。昔のリラが粉まみれで、少年に蜂蜜パンのこね方を教えている。「ゆっくりね、{hero}。急いだパンは悲しくなるの」"
+   }
+  },
+  {
+   "if": {
+    "roster": "tova"
+   },
+   "then": [
+    {
+     "say": "tova",
+     "expr": "happy",
+     "text": {
+      "pt": "Ela tinha razão. Pão com pressa fica triste. O Oswin dizia o mesmo do aço.",
+      "en": "She was right. Rushed bread turns sad. Oswin said the same about steel.",
+      "it": "Aveva ragione. Il pane fatto di fretta diventa triste. Oswin diceva lo stesso dell'acciaio.",
+      "es": "Tenía razón. El pan con prisa se pone triste. Oswin decía lo mismo del acero.",
+      "ja": "彼女の言う通り。急いだパンは悲しくなる。オズウィンも鋼について同じことを言ってた。"
+     }
+    }
+   ]
+  },
+  {
+   "flag": "sd_lembr_pao"
+  }
+ ],
+ "sd_lembr_festa": [
+  {
+   "sfx": "magic"
+  },
+  {
+   "narrate": {
+    "pt": "Um eco dourado se acende. A festa das lanternas em Vila Aurora. Lyra canta no meio da praça e puxa o irmão envergonhado para dançar.",
+    "en": "A golden echo lights up. The lantern festival in Aurora Village. Lyra sings in the middle of the square and pulls her shy brother in to dance.",
+    "it": "Un'eco dorata si accende. La festa delle lanterne a Villa Aurora. Lyra canta in mezzo alla piazza e trascina il fratello timido a ballare.",
+    "es": "Un eco dorado se enciende. La fiesta de los faroles en Villa Aurora. Lyra canta en medio de la plaza y arrastra a su hermano tímido a bailar.",
+    "ja": "金色のこだまが灯る。オーロラ村の灯籠祭り。広場の真ん中でリラが歌い、照れる弟を踊りに引っ張り込む。"
+   }
+  },
+  {
+   "if": {
+    "roster": "tova"
+   },
+   "then": [
+    {
+     "say": "tova",
+     "expr": "happy",
+     "text": {
+      "pt": "Eu estava nessa festa! Fui eu que derrubei a barraca de doces. HAHA. Desculpa.",
+      "en": "I was at that festival! I was the one who knocked over the sweets stall. HAHA. Sorry.",
+      "it": "Ero a quella festa! Sono stata io a rovesciare la bancarella dei dolci. HAHA. Scusa.",
+      "es": "¡Yo estaba en esa fiesta! Fui yo quien tiró el puesto de dulces. JAJA. Perdón.",
+      "ja": "あの祭りに私もいた！お菓子の屋台をひっくり返したの私なの。あはは、ごめん。"
+     }
+    }
+   ]
+  },
+  {
+   "flag": "sd_lembr_festa"
+  }
+ ],
+ "sd_lembr_portao": [
+  {
+   "sfx": "magic"
+  },
+  {
+   "narrate": {
+    "pt": "Um eco dourado se acende. Lyra no portão de casa, na véspera da Noite Cinzenta. \"Se um dia eu me perder, cante a nossa canção. Eu volto pelo som.\"",
+    "en": "A golden echo lights up. Lyra at the front gate, the eve of the Grey Night. \"If I ever get lost, sing our song. I will come back by the sound.\"",
+    "it": "Un'eco dorata si accende. Lyra al cancello di casa, la vigilia della Notte Grigia. \"Se un giorno mi perdo, canta la nostra canzone. Tornerò seguendo il suono.\"",
+    "es": "Un eco dorado se enciende. Lyra en la puerta de casa, la víspera de la Noche Gris. \"Si algún día me pierdo, canta nuestra canción. Volveré por el sonido.\"",
+    "ja": "金色のこだまが灯る。灰の夜の前日、家の門のリラ。「もし私が迷ったら、私たちの歌を歌って。その音を頼りに帰るから」"
+   }
+  },
+  {
+   "if": {
+    "roster": "tova"
+   },
+   "then": [
+    {
+     "say": "tova",
+     "expr": "sad",
+     "text": {
+      "pt": "\"Eu volto pelo som.\" ...Então a gente canta, {hero}. Bem alto.",
+      "en": "\"I will come back by the sound.\" ...Then we sing, {hero}. Loud.",
+      "it": "\"Tornerò seguendo il suono.\" ...Allora cantiamo, {hero}. Forte.",
+      "es": "\"Volveré por el sonido.\" ...Entonces cantamos, {hero}. Bien alto.",
+      "ja": "「その音を頼りに帰る」…なら歌おう、{hero}。大きな声で。"
+     }
+    }
+   ]
+  },
+  {
+   "flag": "sd_lembr_portao"
+  }
+ ],
+ "sd_npc_pescador": [
+  {
+   "if": {
+    "quest": "sq_redes_salina",
+    "status": "done"
+   },
+   "then": [
+    {
+     "if": {
+      "flag": "sq_redes_salina_agradecido",
+      "is": false
+     },
+     "then": [
+      {
+       "say": "pescador",
+       "expr": "happy",
+       "text": {
+        "pt": "Todas as boias! Amanhã cedo os barcos saem de novo. Leve isto, a maré trouxe na semana passada.",
+        "en": "All the floats! Early tomorrow the boats go out again. Take this, the tide brought it last week.",
+        "it": "Tutti i galleggianti! Domattina le barche escono di nuovo. Prendi questo, l'ha portato la marea la settimana scorsa.",
+        "es": "¡Todas las boyas! Mañana temprano salen los barcos otra vez. Toma esto, lo trajo la marea la semana pasada.",
+        "ja": "浮きが全部ある！明日の朝にはまた舟が出せる。これを持ってけ、先週潮が運んできた。"
+       }
+      },
+      {
+       "flag": "sq_redes_salina_agradecido"
+      }
+     ],
+     "else": [
+      {
+       "script": "npcd_pescador"
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "if": {
+      "quest": "sq_redes_salina",
+      "status": "active"
+     },
+     "then": [
+      {
+       "say": "pescador",
+       "expr": "neutral",
+       "text": {
+        "pt": "As boias estão na praia a leste do píer. Cuidado com os caranguejos.",
+        "en": "The floats are on the beach east of the pier. Watch out for the crabs.",
+        "it": "I galleggianti sono sulla spiaggia a est del molo. Attento ai granchi.",
+        "es": "Las boyas están en la playa al este del muelle. Cuidado con los cangrejos.",
+        "ja": "浮きは桟橋の東の浜だ。蟹に気をつけな。"
+       }
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "middle_open"
+       },
+       "then": [
+        {
+         "say": "pescador",
+         "expr": "sad",
+         "text": {
+          "pt": "Cortaram as boias das minhas redes e jogaram tudo na praia, a leste do píer. Sem boia, rede afunda. Sem rede, Salina passa fome.",
+          "en": "They cut the floats from my nets and tossed them on the beach east of the pier. No floats, the net sinks. No nets, Salina goes hungry.",
+          "it": "Hanno tagliato i galleggianti delle mie reti e li hanno buttati sulla spiaggia a est del molo. Senza galleggianti la rete affonda. Senza reti, Salina fa la fame.",
+          "es": "Cortaron las boyas de mis redes y las tiraron a la playa, al este del muelle. Sin boyas, la red se hunde. Sin redes, Salina pasa hambre.",
+          "ja": "網の浮きを切られて、桟橋の東の浜に捨てられた。浮きがなきゃ網は沈む。網がなきゃサリーナは飢える。"
+         }
+        },
+        {
+         "choice": [
+          {
+           "text": {
+            "pt": "Sim",
+            "en": "Yes",
+            "it": "Sì",
+            "es": "Sí",
+            "ja": "はい"
+           },
+           "then": [
+            {
+             "quest": "sq_redes_salina"
+            }
+           ]
+          },
+          {
+           "text": {
+            "pt": "Agora não",
+            "en": "Not now",
+            "it": "Non ora",
+            "es": "Ahora no",
+            "ja": "今はいい"
+           },
+           "then": []
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "script": "npcd_pescador"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "sd_redes_boias": [
+  {
+   "narrate": {
+    "pt": "Boias de cortiça presas entre as pedras. Dois caranguejos de cinza as defendem como se fossem ovos.",
+    "en": "Cork floats wedged between the rocks. Two ash crabs guard them as if they were eggs.",
+    "it": "Galleggianti di sughero incastrati tra gli scogli. Due granchi di cenere li difendono come fossero uova.",
+    "es": "Boyas de corcho atrapadas entre las piedras. Dos cangrejos de ceniza las defienden como si fueran huevos.",
+    "ja": "岩の間に挟まったコルクの浮き。灰の蟹が二匹、卵のように守っている。"
+   }
+  },
+  {
+   "battle": {
+    "enemies": [
+     "caranguejo_cinza",
+     "caranguejo_cinza"
+    ],
+    "boss": false,
+    "canFlee": false
+   },
+   "win": [
+    {
+     "narrate": {
+      "pt": "{hero} junta as boias numa corda.",
+      "en": "{hero} strings the floats together on a rope.",
+      "it": "{hero} lega i galleggianti a una corda.",
+      "es": "{hero} ata las boyas en una cuerda.",
+      "ja": "{hero}は浮きを縄にまとめた。"
+     }
+    },
+    {
+     "flag": "sd_redes_boias"
+    }
+   ]
+  }
+ ],
+ "sd_npc_jonas": [
+  {
+   "if": {
+    "quest": "sq_poco_vale",
+    "status": "done"
+   },
+   "then": [
+    {
+     "if": {
+      "flag": "sq_poco_vale_agradecido",
+      "is": false
+     },
+     "then": [
+      {
+       "say": "jonas",
+       "expr": "happy",
+       "text": {
+        "pt": "Água fria de novo! E desce pelas fendas até a pedreira. Aquele colosso de brasa vai sentir.",
+        "en": "Cold water again! And it runs down the cracks into the quarry. That ember colossus will feel it.",
+        "it": "Di nuovo acqua fredda! E scende per le crepe fino alla cava. Quel colosso di brace lo sentirà.",
+        "es": "¡Agua fría otra vez! Y baja por las grietas hasta la cantera. Ese coloso de brasa lo va a notar.",
+        "ja": "また冷たい水だ！割れ目を伝って石切り場まで流れる。あの熾火の巨人もこたえるだろう。"
+       }
+      },
+      {
+       "flag": "sq_poco_vale_agradecido"
+      }
+     ],
+     "else": [
+      {
+       "script": "npcd_jonas"
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "if": {
+      "quest": "sq_poco_vale",
+      "status": "active"
+     },
+     "then": [
+      {
+       "say": "jonas",
+       "expr": "neutral",
+       "text": {
+        "pt": "O poço fica a leste daqui, no meio da praça.",
+        "en": "The well is east of here, in the middle of the square.",
+        "it": "Il pozzo è a est di qui, in mezzo alla piazza.",
+        "es": "El pozo está al este de aquí, en medio de la plaza.",
+        "ja": "井戸はここから東、広場の真ん中だ。"
+       }
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "middle_open"
+       },
+       "then": [
+        {
+         "say": "jonas",
+         "expr": "sad",
+         "text": {
+          "pt": "O poço da praça engasgou com cinza, e à noite sai fumaça dele. Se a água não voltar, a pedreira inteira esquenta.",
+          "en": "The square's well choked on ash, and at night smoke comes out. If the water does not come back, the whole quarry heats up.",
+          "it": "Il pozzo della piazza si è intasato di cenere, e di notte ne esce fumo. Se l'acqua non torna, tutta la cava si scalda.",
+          "es": "El pozo de la plaza se atragantó con ceniza, y de noche sale humo. Si el agua no vuelve, toda la cantera se calienta.",
+          "ja": "広場の井戸が灰で詰まって、夜は煙が出る。水が戻らないと石切り場全体が熱くなる。"
+         }
+        },
+        {
+         "choice": [
+          {
+           "text": {
+            "pt": "Sim",
+            "en": "Yes",
+            "it": "Sì",
+            "es": "Sí",
+            "ja": "はい"
+           },
+           "then": [
+            {
+             "quest": "sq_poco_vale"
+            }
+           ]
+          },
+          {
+           "text": {
+            "pt": "Agora não",
+            "en": "Not now",
+            "it": "Non ora",
+            "es": "Ahora no",
+            "ja": "今はいい"
+           },
+           "then": []
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "script": "npcd_jonas"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "sd_poco_limpo": [
+  {
+   "narrate": {
+    "pt": "Do fundo do poço sobe um bafo quente. Duas brasas vivas se agarram às pedras molhadas.",
+    "en": "A hot breath rises from the bottom of the well. Two living embers cling to the wet stones.",
+    "it": "Dal fondo del pozzo sale un alito caldo. Due braci vive si aggrappano alle pietre bagnate.",
+    "es": "Del fondo del pozo sube un vaho caliente. Dos brasas vivas se aferran a las piedras mojadas.",
+    "ja": "井戸の底から熱い息が上がる。生きた熾火が二つ、濡れた石にしがみついている。"
+   }
+  },
+  {
+   "battle": {
+    "enemies": [
+     "brasa_viva",
+     "brasa_viva"
+    ],
+    "boss": false,
+    "canFlee": false
+   },
+   "win": [
+    {
+     "narrate": {
+      "pt": "{hero} puxa o tampão de cinza. A água sobe, fria e limpa.",
+      "en": "{hero} pulls out the plug of ash. The water rises, cold and clean.",
+      "it": "{hero} tira via il tappo di cenere. L'acqua risale, fredda e pulita.",
+      "es": "{hero} saca el tapón de ceniza. El agua sube, fría y limpia.",
+      "ja": "{hero}が灰の栓を引き抜くと、冷たく澄んだ水が湧き上がった。"
+     }
+    },
+    {
+     "flag": "sd_poco_limpo"
+    }
+   ]
+  }
+ ],
+ "sd_npc_caravaneiro": [
+  {
+   "if": {
+    "quest": "sq_agua_caravana",
+    "status": "done"
+   },
+   "then": [
+    {
+     "if": {
+      "flag": "sq_agua_caravana_agradecido",
+      "is": false
+     },
+     "then": [
+      {
+       "say": "aldeao",
+       "expr": "happy",
+       "text": {
+        "pt": "Água! Agora meus vigias ficam acordados no alto das dunas. Se alguma harpia descer da torre, eles espantam.",
+        "en": "Water! Now my lookouts stay awake on top of the dunes. If any harpy comes down from the tower, they will scare it off.",
+        "it": "Acqua! Ora le mie vedette restano sveglie in cima alle dune. Se qualche arpia scende dalla torre, la spaventano.",
+        "es": "¡Agua! Ahora mis vigías se quedan despiertos en lo alto de las dunas. Si baja alguna arpía de la torre, la espantan.",
+        "ja": "水だ！これで見張りが砂丘の上で起きていられる。塔からハーピーが降りてきたら追い払うさ。"
+       }
+      },
+      {
+       "flag": "sq_agua_caravana_agradecido"
+      }
+     ],
+     "else": [
+      {
+       "script": "npc_caravaneiro"
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "if": {
+      "quest": "sq_agua_caravana",
+      "status": "active"
+     },
+     "then": [
+      {
+       "say": "aldeao",
+       "expr": "neutral",
+       "text": {
+        "pt": "A leste da estrada central. Siga as aves.",
+        "en": "East of the central road. Follow the birds.",
+        "it": "A est della strada centrale. Segui gli uccelli.",
+        "es": "Al este del camino central. Sigue a las aves.",
+        "ja": "中央の道の東だ。鳥を追え。"
+       }
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "middle_open"
+       },
+       "then": [
+        {
+         "say": "aldeao",
+         "expr": "sad",
+         "text": {
+          "pt": "Os barris estão vazios. As aves do deserto sempre descem a leste da estrada central. Onde ave desce, tem água.",
+          "en": "The barrels are empty. The desert birds always land east of the central road. Where birds land, there is water.",
+          "it": "I barili sono vuoti. Gli uccelli del deserto scendono sempre a est della strada centrale. Dove scendono gli uccelli, c'è acqua.",
+          "es": "Los barriles están vacíos. Las aves del desierto siempre bajan al este del camino central. Donde bajan las aves, hay agua.",
+          "ja": "樽は空だ。砂漠の鳥はいつも中央の道の東に降りる。鳥が降りる所には水がある。"
+         }
+        },
+        {
+         "choice": [
+          {
+           "text": {
+            "pt": "Sim",
+            "en": "Yes",
+            "it": "Sì",
+            "es": "Sí",
+            "ja": "はい"
+           },
+           "then": [
+            {
+             "quest": "sq_agua_caravana"
+            }
+           ]
+          },
+          {
+           "text": {
+            "pt": "Agora não",
+            "en": "Not now",
+            "it": "Non ora",
+            "es": "Ahora no",
+            "ja": "今はいい"
+           },
+           "then": []
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "script": "npc_caravaneiro"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "sd_agua_fonte": [
+  {
+   "narrate": {
+    "pt": "Aves cinzentas circulam sobre um trecho de areia úmida. {hero} cava com as mãos até a água brotar, turva e depois clara.",
+    "en": "Grey birds circle over a patch of damp sand. {hero} digs by hand until the water springs up, cloudy and then clear.",
+    "it": "Uccelli grigi volteggiano sopra un tratto di sabbia umida. {hero} scava con le mani finché l'acqua sgorga, torbida e poi limpida.",
+    "es": "Aves grises dan vueltas sobre un trozo de arena húmeda. {hero} cava con las manos hasta que brota el agua, turbia y luego clara.",
+    "ja": "灰色の鳥が湿った砂の上を旋回する。{hero}が手で掘ると、濁った水が湧き、やがて澄んだ。"
+   }
+  },
+  {
+   "flag": "sd_agua_fonte"
+  }
+ ],
+ "sd_npc_doente_porto1": [
+  {
+   "if": {
+    "quest": "sq_cha_doentes",
+    "status": "done"
+   },
+   "then": [
+    {
+     "if": {
+      "flag": "sq_cha_doentes_agradecido",
+      "is": false
+     },
+     "then": [
+      {
+       "narrate": {
+        "pt": "O doente bebe o chá devagar. A tosse para, e ele respira fundo pela primeira vez em semanas.",
+        "en": "The sick man drinks the tea slowly. The cough stops, and he breathes deeply for the first time in weeks.",
+        "it": "Il malato beve il tè piano. La tosse si ferma, e respira a fondo per la prima volta da settimane.",
+        "es": "El enfermo bebe el té despacio. La tos se detiene, y respira hondo por primera vez en semanas.",
+        "ja": "病人はゆっくり茶を飲んだ。咳が止まり、数週間ぶりに深く息をした。"
+       }
+      },
+      {
+       "say": "aldeao",
+       "expr": "happy",
+       "text": {
+        "pt": "Tem gosto de casa. Obrigado. Vou ensinar a receita aos outros da enfermaria.",
+        "en": "It tastes like home. Thank you. I will teach the recipe to the others in the infirmary.",
+        "it": "Sa di casa. Grazie. Insegnerò la ricetta agli altri dell'infermeria.",
+        "es": "Sabe a casa. Gracias. Enseñaré la receta a los demás de la enfermería.",
+        "ja": "家の味がする。ありがとう。診療所のみんなにも作り方を教えるよ。"
+       }
+      },
+      {
+       "flag": "sq_cha_doentes_agradecido"
+      }
+     ],
+     "else": [
+      {
+       "script": "tw_doente1"
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "if": {
+      "quest": "sq_cha_doentes",
+      "status": "active"
+     },
+     "then": [
+      {
+       "say": "aldeao",
+       "expr": "neutral",
+       "text": {
+        "pt": "O canteiro fica ao norte da praça de Vila Aurora.",
+        "en": "The flower bed is north of Aurora Village's square.",
+        "it": "L'aiuola è a nord della piazza di Villa Aurora.",
+        "es": "El macizo está al norte de la plaza de Villa Aurora.",
+        "ja": "花壇はオーロラ村の広場の北だ。"
+       }
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "middle_open"
+       },
+       "then": [
+        {
+         "say": "aldeao",
+         "expr": "sad",
+         "text": {
+          "pt": "Minha mãe fazia chá de erva-de-orvalho, do canteiro ao norte da praça de Vila Aurora. Uma xícara e o peito abria. Eu daria tudo por uma.",
+          "en": "My mother made dewherb tea, from the flower bed north of Aurora Village's square. One cup and my chest would open. I would give anything for one.",
+          "it": "Mia madre faceva il tè di erba di rugiada, dall'aiuola a nord della piazza di Villa Aurora. Una tazza e il petto si apriva. Darei tutto per una.",
+          "es": "Mi madre hacía té de hierba de rocío, del macizo al norte de la plaza de Villa Aurora. Una taza y el pecho se abría. Daría todo por una.",
+          "ja": "母はオーロラ村の広場の北の花壇の露草で茶を淹れてくれた。一杯で胸が楽になった。もう一度飲めたら。"
+         }
+        },
+        {
+         "choice": [
+          {
+           "text": {
+            "pt": "Sim",
+            "en": "Yes",
+            "it": "Sì",
+            "es": "Sí",
+            "ja": "はい"
+           },
+           "then": [
+            {
+             "quest": "sq_cha_doentes"
+            }
+           ]
+          },
+          {
+           "text": {
+            "pt": "Agora não",
+            "en": "Not now",
+            "it": "Non ora",
+            "es": "Ahora no",
+            "ja": "今はいい"
+           },
+           "then": []
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "script": "tw_doente1"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "sd_cha_erva": [
+  {
+   "narrate": {
+    "pt": "Entre as flores, folhas finas guardam gotas de orvalho mesmo ao meio-dia. {hero} colhe um maço e prepara o chá na casa de Edda.",
+    "en": "Among the flowers, thin leaves hold dew drops even at noon. {hero} picks a bunch and brews the tea at Edda's house.",
+    "it": "Tra i fiori, foglie sottili trattengono gocce di rugiada anche a mezzogiorno. {hero} ne coglie un mazzo e prepara il tè a casa di Edda.",
+    "es": "Entre las flores, hojas finas guardan gotas de rocío incluso a mediodía. {hero} recoge un manojo y prepara el té en casa de Edda.",
+    "ja": "花の間で、細い葉が真昼でも露の雫を抱いている。{hero}は一束摘み、エッダの家で茶を淹れた。"
+   }
+  },
+  {
+   "flag": "sd_cha_erva"
+  }
+ ]
+}

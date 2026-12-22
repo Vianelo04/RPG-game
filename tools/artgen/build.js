@@ -18,7 +18,7 @@ async function main() {
   }));
   const manifest = {
     version: 2,
-    walk: { frame: [16, 24], cols: 5, rows: 4, dirs: info.dirs, idle_col: 0, walk_cols: [1, 2, 3, 4], fps: 8, files: {} },
+    walk: { frame: [24, 32], cols: 5, rows: 4, dirs: info.dirs, idle_col: 0, walk_cols: [1, 2, 3, 4], fps: 8, files: {} },
     battler: { poses: {}, files: {} },
     portrait: { size: [96, 96], expressions: info.expr, blink_row: 1, files: {}, hd_dir: 'res://assets/portraits_hd' },
     tiles: { size: 16, sets: {}, names: {}, legend: info.tiles.legend, solid: Object.keys(info.tiles.solid), objects: Object.keys(info.tiles.objects).filter((k) => info.tiles.objects[k]), anim_fps: 4 },
@@ -38,7 +38,7 @@ async function main() {
     manifest.walk.files[id] = 'res://assets/walk/' + id + '.png';
     const b = await page.evaluate(([id, ch]) => G.Art.Export.charBattler(id, ch), [id, ch]);
     savePng(path.join(OUT, 'battlers', id + '.png'), b.url);
-    manifest.battler.files[id] = { file: 'res://assets/battlers/' + id + '.png', frame: [b.w, b.h], facing: 'left' };
+    manifest.battler.files[id] = { file: 'res://assets/battlers/' + id + '.png', frame: [b.w, b.h], facing: 'left', hd: true };
     const pt = await page.evaluate(([id, ch]) => G.Art.Export.portraitSheet(id, ch), [id, ch]);
     savePng(path.join(OUT, 'portraits', id + '.png'), pt);
     manifest.portrait.files[id] = 'res://assets/portraits/' + id + '.png';
@@ -49,7 +49,7 @@ async function main() {
     const b = await page.evaluate(([id, e]) => G.Art.Export.enemyBattler(id, e), [id, e]);
     const fname = 'enemy_' + id;
     savePng(path.join(OUT, 'battlers', fname + '.png'), b.url);
-    manifest.battler.files[id] = { file: 'res://assets/battlers/' + fname + '.png', frame: [b.w, b.h], facing: 'right' };
+    manifest.battler.files[id] = { file: 'res://assets/battlers/' + fname + '.png', frame: [b.w, b.h], facing: 'right', hd: true };
     process.stdout.write('+');
   }
   for (const ts of info.tiles.sets) {

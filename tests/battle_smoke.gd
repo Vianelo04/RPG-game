@@ -71,6 +71,10 @@ func run(t: SceneTree) -> void:
 	_tutorial_watch()
 	Game.start_battle({"enemies": ["lobinho_cinza", "limo_orvalho", "morcego_vaga", "vagalume_cinza"], "bg": "forest", "on_win": func(_d): result = "win"})
 	await sleep(0.8)
+	var wait_n := 0
+	while wait_n < 40 and (tree.current_scene == null or not tree.current_scene.has_signal("menu_opened")):
+		wait_n += 1
+		await sleep(0.1)
 	battle = tree.current_scene
 	if battle == null or not battle.has_signal("menu_opened"):
 		printerr("BATTLE scene missing")

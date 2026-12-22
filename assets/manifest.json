@@ -2,8 +2,8 @@
  "version": 2,
  "walk": {
   "frame": [
-   16,
-   24
+   24,
+   32
   ],
   "cols": 5,
   "rows": 4,
@@ -77,8 +77,8 @@
   "poses": {
    "idle": {
     "row": 0,
-    "frames": 2,
-    "fps": 3,
+    "frames": 4,
+    "fps": 4,
     "loop": true
    },
    "attack": {
@@ -122,1130 +122,1271 @@
    "aren": {
     "file": "res://assets/battlers/aren.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "brann": {
     "file": "res://assets/battlers/brann.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "sef": {
     "file": "res://assets/battlers/sef.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "mira": {
     "file": "res://assets/battlers/mira.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "kael": {
     "file": "res://assets/battlers/kael.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "tova": {
     "file": "res://assets/battlers/tova.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "lyra": {
     "file": "res://assets/battlers/lyra.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "lyra_ash": {
     "file": "res://assets/battlers/lyra_ash.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "caelum": {
     "file": "res://assets/battlers/enemy_caelum.png",
     "frame": [
-     128,
-     128
+     205,
+     205
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "caelum_herald": {
     "file": "res://assets/battlers/caelum_herald.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "edda": {
     "file": "res://assets/battlers/edda.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "oswin": {
     "file": "res://assets/battlers/oswin.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "tito": {
     "file": "res://assets/battlers/tito.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "ivone": {
     "file": "res://assets/battlers/ivone.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "dario": {
     "file": "res://assets/battlers/dario.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "pino": {
     "file": "res://assets/battlers/pino.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "durval": {
     "file": "res://assets/battlers/durval.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "zeferina": {
     "file": "res://assets/battlers/zeferina.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "ilsa": {
     "file": "res://assets/battlers/ilsa.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "bento": {
     "file": "res://assets/battlers/bento.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "marisa": {
     "file": "res://assets/battlers/marisa.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "gaspar": {
     "file": "res://assets/battlers/gaspar.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "rosa": {
     "file": "res://assets/battlers/rosa.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "bartolomeu": {
     "file": "res://assets/battlers/bartolomeu.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "varrick": {
     "file": "res://assets/battlers/varrick.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "hakon": {
     "file": "res://assets/battlers/hakon.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "vulto": {
     "file": "res://assets/battlers/vulto.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "guarda": {
     "file": "res://assets/battlers/guarda.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "aldea": {
     "file": "res://assets/battlers/aldea.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "aldeao": {
     "file": "res://assets/battlers/aldeao.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "marinheiro": {
     "file": "res://assets/battlers/marinheiro.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "estudante": {
     "file": "res://assets/battlers/estudante.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "eco": {
     "file": "res://assets/battlers/eco.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "oriana": {
     "file": "res://assets/battlers/oriana.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "nara": {
     "file": "res://assets/battlers/nara.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "caco": {
     "file": "res://assets/battlers/caco.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "mao_torta": {
     "file": "res://assets/battlers/enemy_mao_torta.png",
     "frame": [
-     128,
-     128
+     205,
+     205
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "dalva": {
     "file": "res://assets/battlers/dalva.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "jonas": {
     "file": "res://assets/battlers/jonas.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "orlo": {
     "file": "res://assets/battlers/orlo.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "ordo": {
     "file": "res://assets/battlers/ordo.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "yara": {
     "file": "res://assets/battlers/yara.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "ruy": {
     "file": "res://assets/battlers/ruy.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "ilda": {
     "file": "res://assets/battlers/ilda.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "pescador": {
     "file": "res://assets/battlers/pescador.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "cavaleiro_aldren": {
     "file": "res://assets/battlers/enemy_cavaleiro_aldren.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "nilo": {
     "file": "res://assets/battlers/nilo.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "anselmo": {
     "file": "res://assets/battlers/anselmo.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "lia": {
     "file": "res://assets/battlers/lia.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "left"
+    "facing": "left",
+    "hd": true
    },
    "limo_tutorial": {
     "file": "res://assets/battlers/enemy_limo_tutorial.png",
     "frame": [
-     64,
-     64
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "limo_orvalho": {
     "file": "res://assets/battlers/enemy_limo_orvalho.png",
     "frame": [
-     64,
-     64
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "morcego_vaga": {
     "file": "res://assets/battlers/enemy_morcego_vaga.png",
     "frame": [
-     64,
-     64
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "broto_espinho": {
     "file": "res://assets/battlers/enemy_broto_espinho.png",
     "frame": [
-     64,
-     64
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "lobinho_cinza": {
     "file": "res://assets/battlers/enemy_lobinho_cinza.png",
     "frame": [
-     64,
-     64
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "vagalume_cinza": {
     "file": "res://assets/battlers/enemy_vagalume_cinza.png",
     "frame": [
-     64,
-     64
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "lobo_cinzento": {
     "file": "res://assets/battlers/enemy_lobo_cinzento.png",
     "frame": [
-     64,
-     64
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "cogumelo_sussurro": {
     "file": "res://assets/battlers/enemy_cogumelo_sussurro.png",
     "frame": [
-     64,
-     64
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "bandido_trilha": {
     "file": "res://assets/battlers/enemy_bandido_trilha.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "espirito_folha": {
     "file": "res://assets/battlers/enemy_espirito_folha.png",
     "frame": [
-     64,
-     64
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "javali_cinza": {
     "file": "res://assets/battlers/enemy_javali_cinza.png",
     "frame": [
-     64,
-     64
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "morcego_cristal": {
     "file": "res://assets/battlers/enemy_morcego_cristal.png",
     "frame": [
-     64,
-     64
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "limo_cristal": {
     "file": "res://assets/battlers/enemy_limo_cristal.png",
     "frame": [
-     64,
-     64
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "golem_seixo": {
     "file": "res://assets/battlers/enemy_golem_seixo.png",
     "frame": [
-     64,
-     64
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "esqueleto_mineiro": {
     "file": "res://assets/battlers/enemy_esqueleto_mineiro.png",
     "frame": [
-     48,
-     48
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "escaravelho_cristal": {
     "file": "res://assets/battlers/enemy_escaravelho_cristal.png",
     "frame": [
-     64,
-     64
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "contrabandista": {
     "file": "res://assets/battlers/enemy_contrabandista.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "lobo_neve": {
     "file": "res://assets/battlers/enemy_lobo_neve.png",
     "frame": [
-     64,
-     64
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "espirito_geada": {
     "file": "res://assets/battlers/enemy_espirito_geada.png",
     "frame": [
-     64,
-     64
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "urso_gelido": {
     "file": "res://assets/battlers/enemy_urso_gelido.png",
     "frame": [
-     96,
-     96
+     192,
+     192
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "serpe_gelo": {
     "file": "res://assets/battlers/enemy_serpe_gelo.png",
     "frame": [
-     96,
-     96
+     192,
+     192
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "cacador_cinza": {
     "file": "res://assets/battlers/enemy_cacador_cinza.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "soldado_rubro": {
     "file": "res://assets/battlers/enemy_soldado_rubro.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "besteiro_rubro": {
     "file": "res://assets/battlers/enemy_besteiro_rubro.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "mago_rubro": {
     "file": "res://assets/battlers/enemy_mago_rubro.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "cao_guerra": {
     "file": "res://assets/battlers/enemy_cao_guerra.png",
     "frame": [
-     64,
-     64
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "sacerdote_rubro": {
     "file": "res://assets/battlers/enemy_sacerdote_rubro.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "sentinela_celeste": {
     "file": "res://assets/battlers/enemy_sentinela_celeste.png",
     "frame": [
-     96,
-     96
+     192,
+     192
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "espectro_ruina": {
     "file": "res://assets/battlers/enemy_espectro_ruina.png",
     "frame": [
-     64,
-     64
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "draco_cinza": {
     "file": "res://assets/battlers/enemy_draco_cinza.png",
     "frame": [
-     96,
-     96
+     192,
+     192
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "cavaleiro_ossos": {
     "file": "res://assets/battlers/enemy_cavaleiro_ossos.png",
     "frame": [
-     48,
-     48
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "harpia_cinza": {
     "file": "res://assets/battlers/enemy_harpia_cinza.png",
     "frame": [
-     96,
-     96
+     192,
+     192
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "acolito_veu": {
     "file": "res://assets/battlers/enemy_acolito_veu.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "cavaleiro_veu": {
     "file": "res://assets/battlers/enemy_cavaleiro_veu.png",
     "frame": [
-     96,
-     96
+     205,
+     205
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "devorador_cinzas": {
     "file": "res://assets/battlers/enemy_devorador_cinzas.png",
     "frame": [
-     96,
-     96
+     192,
+     192
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "eco_sombrio": {
     "file": "res://assets/battlers/enemy_eco_sombrio.png",
     "frame": [
-     64,
-     64
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "serpe_cinzas": {
     "file": "res://assets/battlers/enemy_serpe_cinzas.png",
     "frame": [
-     96,
-     96
+     192,
+     192
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "lobo_alfa": {
     "file": "res://assets/battlers/enemy_lobo_alfa.png",
     "frame": [
-     128,
-     128
+     256,
+     256
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "golem_cristal": {
     "file": "res://assets/battlers/enemy_golem_cristal.png",
     "frame": [
-     128,
-     128
+     256,
+     256
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "capitao_varrick": {
     "file": "res://assets/battlers/enemy_capitao_varrick.png",
     "frame": [
-     128,
-     128
+     205,
+     205
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "lyra_corrompida": {
     "file": "res://assets/battlers/enemy_lyra_corrompida.png",
     "frame": [
-     128,
-     128
+     205,
+     205
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "caelum_arauto": {
     "file": "res://assets/battlers/enemy_caelum_arauto.png",
     "frame": [
-     128,
-     128
+     205,
+     205
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "rainha_cogumelo": {
     "file": "res://assets/battlers/enemy_rainha_cogumelo.png",
     "frame": [
-     128,
-     128
+     256,
+     256
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "chefe_contrabando": {
     "file": "res://assets/battlers/enemy_chefe_contrabando.png",
     "frame": [
-     128,
-     128
+     205,
+     205
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "fera_branca": {
     "file": "res://assets/battlers/enemy_fera_branca.png",
     "frame": [
-     128,
-     128
+     256,
+     256
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "grifo_negro": {
     "file": "res://assets/battlers/enemy_grifo_negro.png",
     "frame": [
-     128,
-     128
+     256,
+     256
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "devorador_auroras": {
     "file": "res://assets/battlers/enemy_devorador_auroras.png",
     "frame": [
-     128,
-     128
+     256,
+     256
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "lobo_aurora": {
     "file": "res://assets/battlers/enemy_lobo_aurora.png",
     "frame": [
-     64,
-     64
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "cervo_boreal": {
     "file": "res://assets/battlers/enemy_cervo_boreal.png",
     "frame": [
-     64,
-     64
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "coruja_estelar": {
     "file": "res://assets/battlers/enemy_coruja_estelar.png",
     "frame": [
-     64,
-     64
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "golem_musgo": {
     "file": "res://assets/battlers/enemy_golem_musgo.png",
     "frame": [
-     64,
-     64
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "fada_boreal": {
     "file": "res://assets/battlers/enemy_fada_boreal.png",
     "frame": [
-     64,
-     64
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "centelha_errante": {
     "file": "res://assets/battlers/enemy_centelha_errante.png",
     "frame": [
-     64,
-     64
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "cinza_primeva": {
     "file": "res://assets/battlers/enemy_cinza_primeva.png",
     "frame": [
-     64,
-     64
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "espectro_faminto": {
     "file": "res://assets/battlers/enemy_espectro_faminto.png",
     "frame": [
-     64,
-     64
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "cavaleiro_primevo": {
     "file": "res://assets/battlers/enemy_cavaleiro_primevo.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "serpe_abissal": {
     "file": "res://assets/battlers/enemy_serpe_abissal.png",
     "frame": [
-     96,
-     96
+     192,
+     192
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "fome_alada": {
     "file": "res://assets/battlers/enemy_fome_alada.png",
     "frame": [
-     64,
-     64
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "boca_abissal": {
     "file": "res://assets/battlers/enemy_boca_abissal.png",
     "frame": [
-     64,
-     64
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "arauto_faminto": {
     "file": "res://assets/battlers/enemy_arauto_faminto.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "sentinela_vazio": {
     "file": "res://assets/battlers/enemy_sentinela_vazio.png",
     "frame": [
-     96,
-     96
+     192,
+     192
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "armadura_viva": {
     "file": "res://assets/battlers/enemy_armadura_viva.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "espelho_aurora": {
     "file": "res://assets/battlers/enemy_espelho_aurora.png",
     "frame": [
-     64,
-     64
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "quimera_torre": {
     "file": "res://assets/battlers/enemy_quimera_torre.png",
     "frame": [
-     96,
-     96
+     192,
+     192
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "cervo_dourado": {
     "file": "res://assets/battlers/enemy_cervo_dourado.png",
     "frame": [
-     64,
-     64
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "sentinela_primeva": {
     "file": "res://assets/battlers/enemy_sentinela_primeva.png",
     "frame": [
-     128,
-     128
+     256,
+     256
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "eco_lobo_alfa": {
     "file": "res://assets/battlers/enemy_eco_lobo_alfa.png",
     "frame": [
-     128,
-     128
+     256,
+     256
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "eco_golem": {
     "file": "res://assets/battlers/enemy_eco_golem.png",
     "frame": [
-     128,
-     128
+     256,
+     256
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "eco_varrick": {
     "file": "res://assets/battlers/enemy_eco_varrick.png",
     "frame": [
-     128,
-     128
+     205,
+     205
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "eco_lyra": {
     "file": "res://assets/battlers/enemy_eco_lyra.png",
     "frame": [
-     128,
-     128
+     205,
+     205
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "eco_caelum": {
     "file": "res://assets/battlers/enemy_eco_caelum.png",
     "frame": [
-     128,
-     128
+     205,
+     205
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "mestre_forja": {
     "file": "res://assets/battlers/enemy_mestre_forja.png",
     "frame": [
-     128,
-     128
+     205,
+     205
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "guardiao_corredor": {
     "file": "res://assets/battlers/enemy_guardiao_corredor.png",
     "frame": [
-     128,
-     128
+     205,
+     205
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "vigia_cume": {
     "file": "res://assets/battlers/enemy_vigia_cume.png",
     "frame": [
-     128,
-     128
+     256,
+     256
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "campeao_aurora": {
     "file": "res://assets/battlers/enemy_campeao_aurora.png",
     "frame": [
-     128,
-     128
+     205,
+     205
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "sombra_devorador": {
     "file": "res://assets/battlers/enemy_sombra_devorador.png",
     "frame": [
-     128,
-     128
+     256,
+     256
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "caranguejo_cinza": {
     "file": "res://assets/battlers/enemy_caranguejo_cinza.png",
     "frame": [
-     64,
-     64
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "gaivota_cinza": {
     "file": "res://assets/battlers/enemy_gaivota_cinza.png",
     "frame": [
-     64,
-     64
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "afogado": {
     "file": "res://assets/battlers/enemy_afogado.png",
     "frame": [
-     48,
-     48
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "capanga_mao": {
     "file": "res://assets/battlers/enemy_capanga_mao.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "canhao_cinza": {
     "file": "res://assets/battlers/enemy_canhao_cinza.png",
     "frame": [
-     64,
-     64
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "brasa_viva": {
     "file": "res://assets/battlers/enemy_brasa_viva.png",
     "frame": [
-     64,
-     64
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "lobo_carvao": {
     "file": "res://assets/battlers/enemy_lobo_carvao.png",
     "frame": [
-     64,
-     64
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "toupeira_cinza": {
     "file": "res://assets/battlers/enemy_toupeira_cinza.png",
     "frame": [
-     64,
-     64
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "desertor_rubro": {
     "file": "res://assets/battlers/enemy_desertor_rubro.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "colosso_brasa": {
     "file": "res://assets/battlers/enemy_colosso_brasa.png",
     "frame": [
-     128,
-     128
+     256,
+     256
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "escorpiao_ambar": {
     "file": "res://assets/battlers/enemy_escorpiao_ambar.png",
     "frame": [
-     64,
-     64
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "serpe_areia": {
     "file": "res://assets/battlers/enemy_serpe_areia.png",
     "frame": [
-     96,
-     96
+     192,
+     192
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "saqueador_ambar": {
     "file": "res://assets/battlers/enemy_saqueador_ambar.png",
     "frame": [
-     48,
-     48
+     154,
+     154
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "harpia_menor": {
     "file": "res://assets/battlers/enemy_harpia_menor.png",
     "frame": [
-     64,
-     64
+     128,
+     128
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "harpia_ambar": {
     "file": "res://assets/battlers/enemy_harpia_ambar.png",
     "frame": [
-     128,
-     128
+     256,
+     256
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    },
    "kael_rival": {
     "file": "res://assets/battlers/enemy_kael_rival.png",
     "frame": [
-     128,
-     128
+     205,
+     205
     ],
-    "facing": "right"
+    "facing": "right",
+    "hd": true
    }
   }
  },
@@ -1262,7 +1403,8 @@
    "surprised",
    "determined",
    "smirk",
-   "hurt"
+   "hurt",
+   "fear"
   ],
   "blink_row": 1,
   "files": {
@@ -1944,6 +2086,66 @@
    360
   ],
   "layers": {
+   "coast": [
+    "res://assets/bg/coast_0.png",
+    "res://assets/bg/coast_1.png",
+    "res://assets/bg/coast_2.png",
+    "res://assets/bg/coast_3.png"
+   ],
+   "vale": [
+    "res://assets/bg/vale_0.png",
+    "res://assets/bg/vale_1.png",
+    "res://assets/bg/vale_2.png",
+    "res://assets/bg/vale_3.png"
+   ],
+   "amber": [
+    "res://assets/bg/amber_0.png",
+    "res://assets/bg/amber_1.png",
+    "res://assets/bg/amber_2.png",
+    "res://assets/bg/amber_3.png"
+   ],
+   "grotto": [
+    "res://assets/bg/grotto_0.png",
+    "res://assets/bg/grotto_1.png",
+    "res://assets/bg/grotto_2.png",
+    "res://assets/bg/grotto_3.png"
+   ],
+   "quarry": [
+    "res://assets/bg/quarry_0.png",
+    "res://assets/bg/quarry_1.png",
+    "res://assets/bg/quarry_2.png",
+    "res://assets/bg/quarry_3.png"
+   ],
+   "windtower": [
+    "res://assets/bg/windtower_0.png",
+    "res://assets/bg/windtower_1.png",
+    "res://assets/bg/windtower_2.png",
+    "res://assets/bg/windtower_3.png"
+   ],
+   "north": [
+    "res://assets/bg/north_0.png",
+    "res://assets/bg/north_1.png",
+    "res://assets/bg/north_2.png",
+    "res://assets/bg/north_3.png"
+   ],
+   "ashwell": [
+    "res://assets/bg/ashwell_0.png",
+    "res://assets/bg/ashwell_1.png",
+    "res://assets/bg/ashwell_2.png",
+    "res://assets/bg/ashwell_3.png"
+   ],
+   "abyss": [
+    "res://assets/bg/abyss_0.png",
+    "res://assets/bg/abyss_1.png",
+    "res://assets/bg/abyss_2.png",
+    "res://assets/bg/abyss_3.png"
+   ],
+   "auratower": [
+    "res://assets/bg/auratower_0.png",
+    "res://assets/bg/auratower_1.png",
+    "res://assets/bg/auratower_2.png",
+    "res://assets/bg/auratower_3.png"
+   ],
    "field": [
     "res://assets/bg/field_0.png",
     "res://assets/bg/field_1.png",

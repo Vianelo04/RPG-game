@@ -67,6 +67,8 @@ var ran := false
 
 var ground_sprite: Sprite2D
 var anim_layer: AnimLayer
+var shade_sprite: Sprite2D
+var shore_sprite: Sprite2D
 var entities: Node2D
 var fx: FxLayer
 var cam: Camera2D
@@ -129,9 +131,17 @@ func _build_nodes() -> void:
 	ground_sprite.centered = false
 	ground_sprite.name = "Ground"
 	add_child(ground_sprite)
+	shade_sprite = Sprite2D.new()
+	shade_sprite.centered = false
+	shade_sprite.scale = Vector2(TS, TS)
+	shade_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	add_child(shade_sprite)
 	anim_layer = AnimLayer.new()
 	anim_layer.world = self
 	add_child(anim_layer)
+	shore_sprite = Sprite2D.new()
+	shore_sprite.centered = false
+	add_child(shore_sprite)
 	entities = Node2D.new()
 	entities.name = "Entities"
 	entities.y_sort_enabled = true
@@ -490,6 +500,7 @@ func _bake_ground() -> void:
 				_draw_cap(img, c)
 				continue
 			_blit(img, nm, c)
+	TerrainDeco.decorate(self, img)
 	var shadow := Image.create(TS, 2, false, Image.FORMAT_RGBA8)
 	shadow.fill(Color(0.04, 0.02, 0.12, 0.24))
 	for yy in range(0, h - 1):
@@ -512,6 +523,10 @@ func _bake_ground() -> void:
 				img.fill_rect(Rect2i(o, Vector2i(3, 1)), Color(0.55, 0.62, 0.82, 0.8))
 				img.fill_rect(Rect2i(o + Vector2i(0, -1), Vector2i(3, 1)), Color(1, 1, 1, 0.9))
 	ground_sprite.texture = ImageTexture.create_from_image(img)
+	var sh := TerrainDeco.shade(self)
+	shade_sprite.texture = ImageTexture.create_from_image(sh) if sh != null else null
+	var so := TerrainDeco.shore(self)
+	shore_sprite.texture = ImageTexture.create_from_image(so) if so != null else null
 	anim_layer.queue_redraw()
 
 
@@ -849,7 +864,7 @@ func shake(dur: float = 0.4, amp: float = 3.0) -> void:
 
 
 func battle_bg() -> String:
-	return str(def.get("battleBg", WorldInfo.BG_BY_SET.get(tileset, "field")))
+	return WorldInfo.bg_for_map(map_id)
 
 
 func npc_at(c: Vector2i) -> WorldActor:
@@ -1042,6 +1057,8 @@ func _animate(delta: float) -> void:
 	_update_npcs(delta)
 	if hero_light:
 		hero_light.position = hero.position + Vector2(0, -10)
+	if shore_sprite and shore_sprite.texture:
+		shore_sprite.modulate.a = 0.78 + 0.22 * sin(t * 2.2)
 	for l in lights_root.get_children():
 		if l.has_meta("flick") and l.get_meta("flick"):
 			var s := float(l.get_meta("seed"))

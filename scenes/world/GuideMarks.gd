@@ -66,7 +66,7 @@ class Creature extends Node2D:
 		cid = str(d.get("id", ""))
 		frames = Art.battler(str(d.get("battler", cid)))
 		rect = Rect2i(int(d.get("x", 0)), int(d.get("y", 0)), maxi(1, int(d.get("w", 1))), maxi(1, int(d.get("h", 1))))
-		sc = float(d.get("scale", 0.5))
+		sc = float(d.get("scale", 0.5)) / Art.battler_res(str(d.get("battler", cid)))
 		flip = str(d.get("facing", "right")) == "left"
 		position = Vector2(rect.position.x * TS + rect.size.x * TS * 0.5, (rect.position.y + rect.size.y) * TS)
 		t = randf() * 3.0

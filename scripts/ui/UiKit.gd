@@ -178,7 +178,29 @@ static func panel(min_size: Vector2 = Vector2.ZERO, alpha: float = 0.96) -> Pane
 	p.add_theme_stylebox_override("panel", panel_style(alpha))
 	p.custom_minimum_size = min_size
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	frame_deco(p, GOLD, alpha)
 	return p
+
+
+static func frame_deco(c: Control, border: Color = GOLD, alpha: float = 0.96) -> void:
+	c.draw.connect(func() -> void:
+		var r := Rect2(Vector2.ZERO, c.size)
+		if r.size.x < 12 or r.size.y < 12:
+			return
+		var a := clampf(alpha, 0.0, 1.0)
+		c.draw_rect(Rect2(r.position - Vector2(1, 1), r.size + Vector2(2, 2)), Color(OUTLINE.r, OUTLINE.g, OUTLINE.b, 0.9 * a), false, 1.0)
+		c.draw_rect(Rect2(1, 1, r.size.x - 2, floorf(r.size.y * 0.45)), Color(1, 1, 1, 0.035 * a))
+		c.draw_line(Vector2(2, 1.5), Vector2(r.size.x - 2, 1.5), Color(0.55, 0.65, 0.95, 0.28 * a), 1.0)
+		c.draw_line(Vector2(1.5, 2), Vector2(1.5, r.size.y - 2), Color(0.55, 0.65, 0.95, 0.16 * a), 1.0)
+		c.draw_line(Vector2(2, r.size.y - 1.5), Vector2(r.size.x - 2, r.size.y - 1.5), Color(0, 0, 0, 0.35 * a), 1.0)
+		c.draw_line(Vector2(r.size.x - 1.5, 2), Vector2(r.size.x - 1.5, r.size.y - 2), Color(0, 0, 0, 0.3 * a), 1.0)
+		var hi := border.lightened(0.35)
+		for q in [Vector2(0, 0), Vector2(r.size.x - 1, 0), Vector2(0, r.size.y - 1), Vector2(r.size.x - 1, r.size.y - 1)]:
+			var o: Vector2 = q.round()
+			c.draw_rect(Rect2(o + Vector2(-1, 0), Vector2(3, 1)), Color(border.r, border.g, border.b, a))
+			c.draw_rect(Rect2(o + Vector2(0, -1), Vector2(1, 3)), Color(border.r, border.g, border.b, a))
+			c.draw_rect(Rect2(o, Vector2(1, 1)), Color(hi.r, hi.g, hi.b, a))
+	)
 
 
 static func panel_at(rect: Rect2, alpha: float = 0.96) -> PanelContainer:
@@ -401,6 +423,8 @@ class Bar extends Control:
 	var max_value := 1.0
 	var shown := 1.0
 	var ghost := 1.0
+	var digits := false
+	const DG := {"0": [7, 5, 5, 5, 7], "1": [2, 6, 2, 2, 7], "2": [7, 1, 7, 4, 7], "3": [7, 1, 3, 1, 7], "4": [5, 5, 7, 1, 1], "5": [7, 4, 7, 1, 7], "6": [7, 4, 7, 5, 7], "7": [7, 1, 2, 2, 2], "8": [7, 5, 7, 5, 7], "9": [7, 5, 7, 1, 7]}
 
 	func set_values(v: float, m: float, animate: bool = false) -> void:
 		value = v
@@ -433,3 +457,16 @@ class Bar extends Control:
 			draw_rect(Rect2(1, 1, fw, h - 2), fill)
 			if h >= 4:
 				draw_rect(Rect2(1, 1, fw, 1), fill.lightened(0.35))
+		if digits and h >= 6:
+			var txt := str(int(round(value)))
+			var tw := txt.length() * 4 - 1
+			var x0 := w - tw - 2
+			var y0 := floorf((h - 5) * 0.5)
+			draw_rect(Rect2(x0 - 1, 0, tw + 2, h), Color(0.02, 0.03, 0.06, 0.85))
+			for i in txt.length():
+				var rows: Array = DG.get(txt[i], [])
+				for yy in rows.size():
+					var bits: int = rows[yy]
+					for xx in 3:
+						if bits & (4 >> xx):
+							draw_rect(Rect2(x0 + i * 4 + xx, y0 + yy, 1, 1), Color.WHITE)

@@ -214,9 +214,37 @@ static func row_bg(r: Rect2, selected: bool, focused: bool = true) -> Control:
 	c.size = r.size
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if selected:
-		c.add_child(rect(Rect2(Vector2.ZERO, r.size), UiKit.SELECT if focused else UiKit.NAVY_LIGHT))
-		c.add_child(rect(Rect2(0, 0, 2, r.size.y), UiKit.GOLD if focused else UiKit.GOLD_DIM))
+		if focused:
+			var cur := SelCursor.new()
+			cur.size = r.size
+			c.add_child(cur)
+		else:
+			c.add_child(rect(Rect2(Vector2.ZERO, r.size), UiKit.NAVY_LIGHT))
+			c.add_child(rect(Rect2(0, 0, 2, r.size.y), UiKit.GOLD_DIM))
 	return c
+
+
+class SelCursor extends Control:
+	var t := 0.0
+
+	func _ready() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		t = float(Time.get_ticks_msec() % 100000) / 1000.0
+
+	func _process(delta: float) -> void:
+		t += delta
+		queue_redraw()
+
+	func _draw() -> void:
+		var k := 0.5 + 0.5 * sin(t * 5.0)
+		draw_rect(Rect2(Vector2.ZERO, size), UiKit.SELECT.lerp(UiKit.SELECT.lightened(0.16), k))
+		draw_rect(Rect2(0, 0, size.x, 1), Color(1, 1, 1, 0.08 + 0.06 * k))
+		var sx := fmod(t * 120.0, size.x + 60.0) - 30.0
+		for i in 10:
+			var x := sx + float(i)
+			if x >= 2.0 and x < size.x:
+				draw_rect(Rect2(x, 0, 1, size.y), Color(1, 1, 1, 0.05 * (1.0 - absf(float(i) - 5.0) / 5.0)))
+		draw_rect(Rect2(0, 0, 2, size.y), UiKit.GOLD.lerp(Color("#fff3c8"), k))
 
 
 static func stars(n: int, pos: Vector2, total: int = 5) -> Control:

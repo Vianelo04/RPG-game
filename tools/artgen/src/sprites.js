@@ -1665,7 +1665,7 @@
     return a < 0 ? (bb.x0 + bb.x1) / 2 : (a + z) / 2;
   }
 
-  function bossHumanoidExtras(variant, cv, c, q) {
+  function bossHumanoidExtras(variant, cv, c, q, hd) {
     let bb = bboxOf(cv);
     if (bb.x1 < 0) return cv;
     const f = cv.width / 96;
@@ -1686,7 +1686,7 @@
       back.ell(px - 10, T + 11 + sway, 4, 4, PAL.gold, 'flat');
       back.ell(px - 10, T + 11 + sway, 2.4, 2.4, '#8b0000', 'flat');
       back.poly([hx - 10, T + 14, hx + 2, T + 14, R + 4, B - 2 + sway, L - 2, B - 1], '#6a0010', { gx: -0.5, gy: -0.5, base: 0.45 });
-      front.poly([hx - 9, T + 15, hx - 2, T + 12, hx + 3, T + 16, hx - 5, T + 19], PAL.gold, { gx: -0.6, gy: -0.8 });
+      if (!hd) front.poly([hx - 9, T + 15, hx - 2, T + 12, hx + 3, T + 16, hx - 5, T + 19], PAL.gold, { gx: -0.6, gy: -0.8 });
     } else if (variant === 'chefe_contrabando') {
       const sx = (L + R) / 2;
       back.line(sx - 12, T + 10, sx + 12, B - 6, '#c8d0e0');
@@ -1745,14 +1745,15 @@
     return [src[0] || d[0], src[1] || d[1], src[2] || d[2]];
   }
 
-  function drawEnemy(def, pose, frame) {
+  function drawEnemy(def, pose, frame, res) {
+    const K = res || 1;
     const type = CREATURES[def.type] || HUMANOIDS[def.type] ? def.type : 'slime';
     const size = Math.max(0.5, Math.min(3, +def.size || 1));
     const c = enemyColors(def);
     const q = ePose(pose, frame);
     if (HUMANOIDS[type]) {
       const L = humanoidEnemyLook(type, def, c);
-      const g = humanoidGear(type, c, L, size);
+      const g = humanoidGear(type, c, L, size * K);
       const hp = pose === 'dead' ? 'hurt' : pose;
       const P = humanoid(L, hp, frame, g);
       if (pose === 'dead') return A.flip(lieDown(P));
@@ -1765,7 +1766,7 @@
       }
       cv = A.flip(cv);
       if (type === 'boss') {
-        const aura = bossAura(size, c, q).finish({ rim: false, top: false, outline: PAL.ink, sel: 0.3 });
+        const aura = bossAura(size * K, c, q).finish({ rim: false, top: false, outline: PAL.ink, sel: 0.3 });
         const mc = A.makeCanvas(cv.width, cv.height);
         mc.ctx.drawImage(aura, 0, 0);
         mc.ctx.drawImage(cv, 0, 0);
@@ -1774,8 +1775,9 @@
       if (def.variant) cv = bossHumanoidExtras(def.variant, cv, c, q);
       return cv;
     }
-    const P = A.painter(64 * size, 64 * size, size);
+    const P = A.painter(64 * size * K, 64 * size * K, size * K);
     P.setLight(-0.45, -0.75, 0.5);
+    if (K > 1) P.dither = false;
     const qq = q.pose === 'dead' ? ePose('hurt', 0) : q;
     if (def.variant === 'grifo_negro') drawGriffin(P, c, qq);
     else if (def.variant === 'devorador_auroras') drawDevourer(P, c, qq);
@@ -1797,6 +1799,12 @@
     const o = opts || {};
     const pose = o.pose || 'idle';
     const frame = (o.frame | 0) % 4;
-    return A.cached('en|' + enemyKey(def, pose, frame), function () { return drawEnemy(def, pose, frame); });
+    const res = o.res || 1;
+    return A.cached('en|' + enemyKey(def, pose, frame) + '|' + res, function () { return drawEnemy(def, pose, frame, res); });
   };
+  A._bossExtras = bossHumanoidExtras;
+  A._enemyQ = ePose;
+  A._enemyColors = enemyColors;
+  A._deadify = deadify;
+  A._translucent = translucent;
 })();

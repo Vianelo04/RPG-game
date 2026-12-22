@@ -5,8 +5,10 @@
   const X = A.Export = {};
 
   const DIRS = ['down', 'left', 'right', 'up'];
-  const POSES = [['idle', 2, 3], ['attack', 3, 10], ['cast', 2, 4], ['hurt', 1, 1], ['dead', 1, 1], ['guard', 1, 1], ['victory', 2, 3]];
-  const EXPR = ['neutral', 'happy', 'sad', 'angry', 'surprised', 'determined', 'smirk', 'hurt'];
+  const POSES = [['idle', 4, 4], ['attack', 3, 10], ['cast', 2, 4], ['hurt', 1, 1], ['dead', 1, 1], ['guard', 1, 1], ['victory', 2, 3]];
+  const COLS = 4;
+  const RES = 2;
+  const EXPR = ['neutral', 'happy', 'sad', 'angry', 'surprised', 'determined', 'smirk', 'hurt', 'fear'];
   const HUMANOID = { bandit: 1, skeleton: 1, mage: 1, knight: 1, humanoid: 1, boss: 1 };
 
   X.DIRS = DIRS;
@@ -20,10 +22,12 @@
   }
 
   X.walkSheet = function (id, look) {
-    const mc = sheet(16 * 5, 24 * 4);
+    const fw = A.WALK_HD[0];
+    const fh = A.WALK_HD[1];
+    const mc = sheet(fw * 5, fh * 4);
     DIRS.forEach(function (d, r) {
-      mc.ctx.drawImage(A.walkFrame(id, look, d, 0), 0, r * 24);
-      for (let f = 0; f < 4; f++) mc.ctx.drawImage(A.walkFrame(id, look, d, f), (f + 1) * 16, r * 24);
+      mc.ctx.drawImage(A.walkFrameHD(id, look, d, 0), 0, r * fh);
+      for (let f = 0; f < 4; f++) mc.ctx.drawImage(A.walkFrameHD(id, look, d, f), (f + 1) * fw, r * fh);
     });
     return mc.canvas.toDataURL();
   };
@@ -64,7 +68,7 @@
   }
 
   function battlerSheet(frameFn, fw, fh) {
-    const mc = sheet(fw * 3, fh * POSES.length);
+    const mc = sheet(fw * COLS, fh * POSES.length);
     POSES.forEach(function (p, r) {
       for (let f = 0; f < p[1]; f++) mc.ctx.drawImage(frameFn(p[0], f), f * fw, r * fh);
     });
@@ -72,39 +76,73 @@
   }
 
   X.charBattler = function (id, ch) {
+    const fw = A.heroHDSize(1.2);
     const url = battlerSheet(function (pose, f) {
-      return A.humanBattler(id, ch.look, pose, f, { classId: ch.classId });
-    }, 48, 48);
-    return { url: url, w: 48, h: 48 };
+      return A.heroHD(id, ch.look, pose, f, { classId: ch.classId, gear: { scale: 1.2 } });
+    }, fw, fw);
+    return { url: url, w: fw, h: fw };
   };
+
+  function enemyGear(t, c, def, boss) {
+    const g = { weapon: def.weapon };
+    if (t === 'knight') Object.assign(g, { helmet: def.look ? null : A.shade(c[2], -0.05), plume: def.look ? null : c[1], glowEye: c[1], armor: A.shade(A.mix(c[2], '#8a90a0', 0.5), -0.1), mail: A.shade(A.mix(c[2], '#6a7080', 0.6), -0.25), tabard: c[0], emblem: c[1], pants: A.shade(A.mix(c[2], '#4a4a58', 0.5), -0.3), boots: A.shade(c[0], -0.4), cape: A.shade(c[0], -0.2) });
+    if (t === 'knight' && !g.helmet) { delete g.helmet; delete g.plume; }
+    if (t === 'mage') Object.assign(g, { robe: true, trim: c[1], cape: A.shade(c[0], -0.25), orb: c[1] });
+    if (t === 'bandit') Object.assign(g, { scarf: c[2], vest: true, bareArms: false, pants: A.shade(c[1], -0.1) });
+    if (t === 'boss') Object.assign(g, { robe: true, trim: c[1], cape: A.shade(c[0], -0.2), orb: c[1] });
+    if (t === 'humanoid') Object.assign(g, { tunic: true });
+    if (!g.weapon) delete g.weapon;
+    g.scale = boss ? 1.6 : 1.2;
+    return g;
+  }
+
+  function hdAura(cv, c, pose, f) {
+    const w = cv.width;
+    const h = cv.height;
+    const P = A.painter(w, h, w / 64);
+    P.dither = false;
+    const sp = pose === 'cast' ? 2 : 0;
+    P.ell(32, 61.5, 22 + sp, 3.2, A.mix(c[1], '#000000', 0.35), 'flat');
+    P.ell(32, 61.5, 17 + sp, 2.2, A.mix(c[1], '#ffffff', 0.1), 'flat');
+    for (let i = 0; i < 4; i++) {
+      const x = 16 + ((i * 41 + f * 9) % 32);
+      const y = 22 + ((i * 29 + f * 13) % 34);
+      P.ell(x, y, 0.7, 1.4, A.shade(c[1], 0.45), 'flat');
+    }
+    const aura = P.finish({ rim: false, top: false, outline: false });
+    const mc = sheet(w, h);
+    mc.ctx.globalAlpha = 0.75;
+    mc.ctx.drawImage(aura, 0, 0);
+    mc.ctx.globalAlpha = 1;
+    mc.ctx.drawImage(cv, 0, 0);
+    return mc.canvas;
+  }
 
   X.enemyBattler = function (id, e) {
     const def = e.sprite || { type: 'slime' };
     const size = +def.size || 1;
-    if (HUMANOID[def.type] && e.boss) {
-      const bdef = Object.assign({}, def, { variant: id, size: Math.max(+def.size || 1, 2) });
-      const first = A.enemy(bdef, { pose: 'idle', frame: 0 });
-      const bw = first.width;
-      const bh = first.height;
-      const burl = battlerSheet(function (pose, f) {
-        return A.enemy(bdef, { pose: pose, frame: f });
-      }, bw, bh);
-      return { url: burl, w: bw, h: bh };
-    }
-    if (HUMANOID[def.type]) {
+    const boss = !!e.boss;
+    if (HUMANOID[def.type] && def.type !== 'skeleton') {
       const look = enemyLook(def);
-      const k = size >= 1.5 ? 2 : 1;
+      const c = A._enemyColors(def);
       const lid = def.look ? (id === 'capitao_varrick' ? 'varrick' : id === 'lyra_corrompida' ? 'lyra_ash' : id === 'caelum_arauto' ? 'caelum_herald' : id) : '__enemy';
-      const opts = enemyOpts(def);
+      const g = enemyGear(def.type, c, def, boss || size >= 1.5);
+      if (def.type === 'bandit' && !def.look) look.hairStyle = 'hood';
+      const fw = A.heroHDSize(g.scale);
       const url = battlerSheet(function (pose, f) {
-        return scaleCanvas(flipCanvas(A.humanBattler(lid, look, pose, f, opts)), k);
-      }, 48 * k, 48 * k);
-      return { url: url, w: 48 * k, h: 48 * k };
+        let cv = flipCanvas(A.heroHD(lid, look, pose, f, { gear: g, enemy: true, lookId: lid, rim: boss ? c[1] : '#ffb38a' }));
+        if (boss && pose !== 'dead') {
+          cv = hdAura(cv, c, pose, f);
+          cv = A._bossExtras(id, cv, c, A._enemyQ(pose, f), true);
+        }
+        return cv;
+      }, fw, fw);
+      return { url: url, w: fw, h: fw };
     }
-    const fw = Math.round(64 * size);
-    const cdef = e.boss ? Object.assign({}, def, { variant: id }) : def;
+    const fw = Math.round(64 * size * RES);
+    const cdef = boss ? Object.assign({}, def, { variant: id }) : def;
     const url = battlerSheet(function (pose, f) {
-      const cv = A.enemy(cdef, { pose: pose, frame: f });
+      const cv = A.enemy(cdef, { pose: pose, frame: f, res: RES });
       return R.cleanCanvas(cv, { despeckle: true, alphaCut: 120 });
     }, fw, fw);
     return { url: url, w: fw, h: fw };

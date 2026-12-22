@@ -1,0 +1,56 @@
+{
+ "reliquia_lente_farol": {
+  "id": "reliquia_lente_farol",
+  "kind": "relic",
+  "category": "bonus",
+  "tier": "superrare",
+  "price": 0,
+  "sell": 0,
+  "icon": "orb",
+  "relic": {
+   "blind_rounds": 1,
+   "speed_rounds": 1
+  },
+  "name": {
+   "pt": "Lente do Farol",
+   "en": "Lighthouse Lens",
+   "it": "Lente del Faro",
+   "es": "Lente del Faro",
+   "ja": "灯台のレンズ"
+  },
+  "desc": {
+   "pt": "Relíquia. A lente antiga da gruta da Costa Leste. Seu brilho ofusca os inimigos e acelera o grupo no início da batalha.",
+   "en": "Relic. The old lens from the East Coast grotto. Its glare dazzles enemies and quickens the party at the start of battle.",
+   "it": "Reliquia. L'antica lente della grotta della Costa Est. Il suo bagliore abbaglia i nemici e accelera il gruppo all'inizio della battaglia.",
+   "es": "Reliquia. La lente antigua de la gruta de la Costa Este. Su brillo deslumbra a los enemigos y acelera al grupo al inicio de la batalla.",
+   "ja": "遺物。東海岸の洞窟の古いレンズ。その輝きが戦闘開始時に敵の目をくらませ、仲間を素早くする。"
+  }
+ },
+ "reliquia_moeda_lembrancas": {
+  "id": "reliquia_moeda_lembrancas",
+  "kind": "relic",
+  "category": "bonus",
+  "tier": "legendary",
+  "price": 0,
+  "sell": 0,
+  "icon": "coin",
+  "relic": {
+   "fulgor_start": 30,
+   "regen": 0.02
+  },
+  "name": {
+   "pt": "Moeda de Lembranças",
+   "en": "Coin of Memories",
+   "it": "Moneta dei Ricordi",
+   "es": "Moneda de Recuerdos",
+   "ja": "思い出の硬貨"
+  },
+  "desc": {
+   "pt": "Relíquia. O Vulto a deixou em troca de uma lembrança. Começa a batalha com Fulgor e recupera um pouco de vida a cada rodada.",
+   "en": "Relic. The Shade left it in exchange for a memory. Start battle with Fulgor and recover a little HP each round.",
+   "it": "Reliquia. L'Ombra l'ha lasciata in cambio di un ricordo. Inizia la battaglia con Fulgore e recupera un po' di PV a ogni round.",
+   "es": "Reliquia. El Espectro la dejó a cambio de un recuerdo. Empieza la batalla con Fulgor y recupera algo de vida cada ronda.",
+   "ja": "遺物。影が記憶と引き換えに残した。戦闘開始時にフルゴールを得て、毎ラウンド少し回復する。"
+  }
+ }
+}

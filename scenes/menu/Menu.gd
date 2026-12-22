@@ -80,6 +80,7 @@ func _ready() -> void:
 	tw.set_ignore_time_scale(true)
 	tw.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	tw.tween_property(self, "modulate:a", 1.0, 0.12)
+	tw.parallel().tween_property(self, "position:y", 0.0, 0.18).from(8.0).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	Sfx.play("open")
 	Tutorial.trigger("menu")
 	if _start_tab != "":
@@ -215,8 +216,9 @@ func member_card(id: String, r: Rect2, selected: bool) -> Control:
 	var bw := r.size.x - bx - 6
 	var rows := [["hp", m.get("hp", 0), s["hp"]], ["mp", m.get("mp", 0), s["mp"]], ["sp", m.get("sp", 0), s["sp"]]]
 	for j in rows.size():
-		var b := UiKit.bar(str(rows[j][0]), float(rows[j][1]), float(rows[j][2]), int(bw), 6)
-		b.position = Vector2(bx, 24 + j * 12)
+		var b := UiKit.bar(str(rows[j][0]), float(rows[j][1]), float(rows[j][2]), int(bw), 7)
+		b.digits = true
+		b.position = Vector2(bx, 23 + j * 12)
 		c.add_child(b)
 	return c
 

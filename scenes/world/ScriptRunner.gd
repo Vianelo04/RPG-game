@@ -585,10 +585,14 @@ func _battle(cmd: Dictionary) -> void:
 			_push(cmd["win"])
 		return
 	var boss := bool(b.get("boss", false))
+	var mod := Sides.battle_mod(b.get("enemies", []))
+	for note in mod["notes"]:
+		await _ensure_dialog().narrate(str(note))
+	_hide_box()
 	var result := [""]
 	var lose = cmd.get("lose", "gameover")
 	var opts := {
-		"enemies": b.get("enemies", []),
+		"enemies": mod["enemies"],
 		"boss": boss,
 		"bg": str(b.get("bg", w.battle_bg())),
 		"can_flee": bool(b.get("canFlee", b.get("can_flee", false))),

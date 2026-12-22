@@ -190,6 +190,10 @@ func live_battle() -> void:
 		Stats.heal_full(m)
 	Game.start_battle({"enemies": ["lobo_alfa"], "bg": "forest", "on_win": func(_d): result = "win", "on_lose": func(_d): result = "lose"})
 	await sleep(0.5)
+	var wait_n := 0
+	while wait_n < 40 and (tree.current_scene == null or not tree.current_scene.has_signal("confirm_opened")):
+		wait_n += 1
+		await sleep(0.1)
 	battle = tree.current_scene
 	if battle == null or not battle.has_signal("confirm_opened"):
 		check(false, "battle scene")

@@ -713,4 +713,26 @@ func simulate_side() -> void:
 			note("side quest %s completable %s but not post-game (%s)" % [qid, done[qid], why.get(qid, "")])
 		else:
 			note("side quest %s completable" % qid)
+	var last := MAIN.find("mq12_aurora")
+	var early := 0
+	var total := 0
+	for qid in side:
+		var ch := int(Db.quests[qid].get("chapter", 0))
+		if ch < 1 or ch > 5 or str(qid).begins_with("pg"):
+			continue
+		total += 1
+		var at := ""
+		for i in snaps.size():
+			if MAIN.find(str(snaps[i][0])) > last:
+				break
+			Game.state = (snaps[i][1] as Dictionary).duplicate(true)
+			if try_side(qid) == "":
+				at = str(snaps[i][0])
+				break
+		if at == "":
+			bad("side quest %s (chapter %d) not completable before the ending" % [qid, ch])
+		else:
+			early += 1
+			note("side quest %s completable during the story from %s" % [qid, at])
+	note("side quests completable before the ending: %d/%d" % [early, total])
 	Game.state = base
