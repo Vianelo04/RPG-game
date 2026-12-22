@@ -59,11 +59,9 @@ func run(t: SceneTree) -> void:
 	Game.goto(Game.WORLD_SCENE, {"map": "vila_aurora", "x": 10, "y": 12, "dir": "down"})
 	await wait(1.5)
 	var w := tree.current_scene
-	# maps not covered by others
 	for m in [["ferraria", 6, 6], ["taverna", 6, 6], ["loja_porto", 5, 5], ["porto_lumen", 12, 12], ["santuario_veu", 10, 10], ["bosque_sussurrante", 10, 20]]:
 		w.load_map(m[0], m[1], m[2], "down")
 		await wait(4.0)
-		# skip area text if any
 		var g := 0
 		while w.runner.running and g < 40:
 			g += 1
@@ -73,7 +71,6 @@ func run(t: SceneTree) -> void:
 		await shot("map_" + m[0])
 	w.load_map("vila_aurora", 25, 11, "left")
 	await wait(3.5)
-	# dialogs in several languages with NPCs without HD portraits
 	for lang in ["it", "es", "ja"]:
 		I18n.set_lang(lang)
 		w.run_script([
@@ -99,10 +96,8 @@ func run(t: SceneTree) -> void:
 			g2 += 1
 			await press("confirm")
 			await wait(0.3)
-		# HUD with objective in this lang
 		await wait(0.8)
 		await shot(lang + "_hud")
-		# menu tabs
 		var menu: Node = Game.push_overlay(MENU)
 		await wait(0.5)
 		await close_tuts()
@@ -128,7 +123,6 @@ func run(t: SceneTree) -> void:
 		Game.pop_overlay(wm)
 		await wait(0.3)
 	I18n.set_lang("pt")
-	# boss battles across backgrounds
 	var fights := [
 		[["golem_cristal"], "cave"], [["capitao_varrick", "besteiro_rubro"], "castle"], [["fera_branca"], "snow"],
 		[["chefe_contrabando", "contrabandista"], "town"], [["lyra_corrompida"], "ruins"], [["caelum"], "void"],
