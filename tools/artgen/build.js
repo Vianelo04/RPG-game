@@ -5,9 +5,33 @@ const { openPage, savePng, loadData } = require('./page.js');
 const ROOT = path.resolve(__dirname, '..', '..');
 const OUT = path.join(ROOT, 'assets');
 
+const FX_LOOP = /^(orb_|fireball|circle_|aura_|tornado|wave|anger|star|spark$)/;
+const FX_ADD = /^(aura_|circle_|pillar_|nova$|explode_holy|glint|sparkle|bolt|spark|orb_|fireball|slash_fire|slash_holy|wave|rune|arrow_light|hit_big)/;
+const FX_FPS = { aura: 10, circle: 10, orb: 10, fireball: 12, tornado: 12, bolt: 20, wave: 12, anger: 6, star: 10, pillar: 14, nova: 16 };
+
+async function buildFx(page) {
+  const list = await page.evaluate(() => G.FxSheets.build());
+  const dir = path.join(OUT, 'fx');
+  fs.mkdirSync(dir, { recursive: true });
+  const man = {};
+  list.forEach((f) => {
+    savePng(path.join(dir, f.name + '.png'), f.url);
+    const pre = f.name.split('_')[0];
+    man[f.name] = { file: 'res://assets/fx/' + f.name + '.png', frame: [f.w, f.h], frames: f.frames, fps: FX_FPS[pre] || FX_FPS[f.name] || 18, loop: FX_LOOP.test(f.name), add: FX_ADD.test(f.name) };
+  });
+  fs.writeFileSync(path.join(dir, 'fx.json'), JSON.stringify(man, null, 1));
+  return list.length;
+}
+
 async function main() {
   const D = loadData(ROOT);
   const { browser, page } = await openPage();
+  if (process.argv.includes('fx')) {
+    const n = await buildFx(page);
+    await browser.close();
+    console.log('fx sprites: ' + n);
+    return;
+  }
   await page.evaluate(() => { G.Art.DITHER_K = 4; G.Art.PORTRAIT_BARE = true; });
   const info = await page.evaluate(() => ({
     tiles: G.Art.tileInfo,
@@ -76,6 +100,7 @@ async function main() {
   fs.mkdirSync(path.join(OUT, 'portraits_hd'), { recursive: true });
   fs.mkdirSync(path.join(OUT, 'cg'), { recursive: true });
   fs.writeFileSync(path.join(OUT, 'manifest.json'), JSON.stringify(manifest, null, 1));
+  await buildFx(page);
   await browser.close();
   console.log('\ndone');
 }

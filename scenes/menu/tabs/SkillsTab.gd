@@ -1,6 +1,6 @@
 extends "res://scenes/menu/tabs/TabBase.gd"
 
-const LEFT_W := 224.0
+const LEFT_W := 208.0
 const VISIBLE := 9
 const ELEMENT_COLORS := {"none": Color("#e8c06a"), "fire": Color("#ff7a3a"), "ice": Color("#7cd8ff"), "thunder": Color("#ffe14a"), "holy": Color("#fff0b8"), "dark": Color("#b48cff"), "wind": Color("#8be3a6")}
 
@@ -134,19 +134,31 @@ func _build_detail(m: Dictionary, inf: Dictionary) -> void:
 	var sk: Dictionary = inf["sk"]
 	var sid := str(inf["id"])
 	var eff := Stats.effective_skill(m, sid)
-	add(K.lbl(Db.skill_name(sid), UiKit.GOLD, Vector2(x, 26), iw - 48))
-	var lvl_txt := "%s %d/%d" % [I18n.t("ui_lv_short"), inf["owned"], inf["max"]]
-	add(K.lbl(lvl_txt, UiKit.TEXT_DIM, Vector2(x + iw - 60, 26), 60, HORIZONTAL_ALIGNMENT_RIGHT))
 	var typ := str(eff.get("type", sk.get("type", "physical")))
 	var el := str(eff.get("element", sk.get("element", "none")))
+	var base: Color = DsKit.ELEMENT_COLORS.get(el, DsKit.WINDOW).darkened(0.3) if el != "none" else DsKit.TYPE_COLORS.get(typ, DsKit.WINDOW)
+	if inf["ultimate"]:
+		base = DsKit.GOLDEN
+	var fr := DsKit.illus_frame(Illus.skill(sid), base, 48, true)
+	fr.position = Vector2(dx + 5, 27)
+	add(fr)
+	var rx := dx + 60
+	var rw := dw - 66
+	var lvl_txt := "%s %d/%d" % [I18n.t("ui_lv_short"), inf["owned"], inf["max"]]
+	var lw := K.text_width(lvl_txt)
+	add(K.lbl(Db.skill_name(sid), UiKit.GOLD, Vector2(rx, 26), rw - lw - 6))
+	add(K.lbl(lvl_txt, UiKit.TEXT_DIM, Vector2(rx + rw - lw, 26), lw, HORIZONTAL_ALIGNMENT_RIGHT))
 	var tl := I18n.t("skill_type_" + typ) if I18n.has("skill_type_" + typ) else typ
 	if inf["ultimate"]:
 		tl = I18n.t("b2_ultimate")
 	var tw := K.text_width(tl)
-	add(K.lbl(tl, UiKit.GOLD if inf["ultimate"] else UiKit.TEXT_DIM, Vector2(x, 41)))
-	add(K.lbl(I18n.t("element_" + el) if I18n.has("element_" + el) else el, ELEMENT_COLORS.get(el, UiKit.TEXT), Vector2(x + tw + 10, 41), 70))
+	add(K.lbl(tl, UiKit.GOLD if inf["ultimate"] else DsKit.TYPE_COLORS.get(typ, UiKit.TEXT).lerp(Color.WHITE, 0.4), Vector2(rx, 42)))
+	var eic := K.icon(DsKit.element_icon(el))
+	eic.position = Vector2(rx + tw + 8, 42)
+	eic.size = Vector2(16, 16)
+	add(eic)
+	add(K.lbl(I18n.t("element_" + el) if I18n.has("element_" + el) else el, ELEMENT_COLORS.get(el, UiKit.TEXT), Vector2(rx + tw + 26, 42), rw - tw - 26))
 	var tg := str(eff.get("target", sk.get("target", "enemy")))
-	add(K.lbl(I18n.t("target_" + tg) if I18n.has("target_" + tg) else tg, UiKit.TEXT_DIM, Vector2(x + tw + 84, 41), iw - tw - 84, HORIZONTAL_ALIGNMENT_RIGHT))
 	var cost: Dictionary = eff.get("cost", {}) if eff.get("cost") is Dictionary else {}
 	var cost_txt := I18n.t("skill_cost_free")
 	if inf["ultimate"]:
@@ -156,14 +168,15 @@ func _build_detail(m: Dictionary, inf: Dictionary) -> void:
 	elif int(cost.get("sp", 0)) > 0:
 		cost_txt = I18n.t("skill_cost_sp", {"n": int(cost["sp"])})
 	var ccol := UiKit.MP if int(cost.get("mp", 0)) > 0 else (UiKit.SP if int(cost.get("sp", 0)) > 0 else UiKit.TEXT_DIM)
-	add(K.lbl(cost_txt, ccol, Vector2(x, 56), 88))
+	add(K.lbl(cost_txt, ccol, Vector2(rx, 58), 80))
 	var pv := float(eff.get("power", sk.get("power", 0.0)))
 	var pw := "%s %s" % [I18n.t("skill_power"), str(snappedf(pv, 0.01)) if pv > 0.0 else "—"]
-	add(K.lbl(pw, UiKit.TEXT, Vector2(x + 88, 56), iw - 88, HORIZONTAL_ALIGNMENT_RIGHT))
-	var d := K.para(I18n.tr_obj(sk.get("desc", "")), Vector2(x, 73), iw, UiKit.TEXT, 2)
+	add(K.lbl(pw, UiKit.TEXT, Vector2(rx + 80, 58), rw - 80, HORIZONTAL_ALIGNMENT_RIGHT))
+	var tgt := I18n.t("target_" + tg) if I18n.has("target_" + tg) else tg
+	var d := K.para(tgt + " · " + I18n.tr_obj(sk.get("desc", "")), Vector2(x, 81), iw, UiKit.TEXT, 2)
 	add(d)
-	add(K.rect(Rect2(dx + 6, 107, dw - 12, 1), K.SUB_BORDER))
-	var y := 110.0
+	add(K.rect(Rect2(dx + 6, 114, dw - 12, 1), Color(0.6, 0.7, 1.0, 0.35)))
+	var y := 117.0
 	for bl in Progression.BRANCH_LEVELS:
 		var opts := Progression.branch_options(sid, int(bl))
 		if opts.is_empty():
@@ -195,7 +208,7 @@ func _build_detail(m: Dictionary, inf: Dictionary) -> void:
 				parts.append(Progression.branch_desc(o))
 			dtxt = " / ".join(parts)
 		add(K.lbl(dtxt, UiKit.TEXT_DIM if ci < 0 else UiKit.TEXT, Vector2(x + 32, y), iw - 32))
-		y += K.LINE + 1
+		y += K.LINE
 	var foot := H - 18
 	var fx := ""
 	var fcol := UiKit.TEXT_DIM

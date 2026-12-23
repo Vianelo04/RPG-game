@@ -2,7 +2,7 @@ const path = require('path');
 const fs = require('fs');
 const { chromium } = require('playwright');
 
-const SRC = ['palette', 'retro', 'sprites', 'portraits', 'tiles', 'fx', 'walk', 'walk_hd', 'cat', 'battler', 'hero_hd', 'portrait_hero', 'tileset', 'icons', 'bg', 'exporter'];
+const SRC = ['palette', 'retro', 'sprites', 'portraits', 'tiles', 'fx', 'walk', 'walk_hd', 'cat', 'battler', 'hero_hd', 'portrait_hero', 'tileset', 'icons', 'bg', 'exporter', 'fxsheets'];
 
 async function openPage() {
   const browser = await chromium.launch();

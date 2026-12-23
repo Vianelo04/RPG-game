@@ -59,6 +59,12 @@ static func face(id: String, size: int, border: Color = UiKit.GOLD_DIM, bg: Colo
 	p.custom_minimum_size = Vector2(size + 2, size + 2)
 	p.size = Vector2(size + 2, size + 2)
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p.draw.connect(func() -> void:
+		p.draw_rect(Rect2(-1, 0, 1, p.size.y), DsKit.OUT)
+		p.draw_rect(Rect2(p.size.x, 0, 1, p.size.y), DsKit.OUT)
+		p.draw_rect(Rect2(0, -1, p.size.x, 1), DsKit.OUT)
+		p.draw_rect(Rect2(0, p.size.y, p.size.x, 1), DsKit.OUT)
+	)
 	if id != "" and not Art.has_hd_portrait(id):
 		var bgr := TextureRect.new()
 		bgr.texture = Art.portrait_bg()
@@ -97,12 +103,51 @@ static func style(bg: Color, border: Color = Color(0, 0, 0, 0), bw: int = 1, mar
 
 static func box(rect: Rect2, bg: Color = SUB_BG, border: Color = SUB_BORDER, margin: int = 4) -> PanelContainer:
 	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", style(bg, border, 1, margin))
+	var st := StyleBoxEmpty.new()
+	st.set_content_margin_all(margin)
+	p.add_theme_stylebox_override("panel", st)
 	p.position = rect.position
 	p.size = rect.size
 	p.custom_minimum_size = rect.size
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var b := bg
+	var bo := border
+	p.draw.connect(func() -> void: draw_box(p, Rect2(Vector2.ZERO, p.size), b, bo))
 	return p
+
+
+static func draw_box(ci: CanvasItem, r: Rect2, bg: Color, border: Color) -> void:
+	var w := floorf(r.size.x)
+	var h := floorf(r.size.y)
+	if w < 4.0 or h < 4.0:
+		return
+	var x := floorf(r.position.x)
+	var y := floorf(r.position.y)
+	var a := bg.a
+	if bg.is_equal_approx(UiKit.SELECT) or border.is_equal_approx(UiKit.GOLD):
+		DsKit.draw_select(ci, Rect2(x, y, w, h), 0.6, true)
+		return
+	var o := Color(DsKit.OUT.r, DsKit.OUT.g, DsKit.OUT.b, 0.9 * maxf(a, 0.5))
+	ci.draw_rect(Rect2(x + 1, y, w - 2, 1), o)
+	ci.draw_rect(Rect2(x + 1, y + h - 1, w - 2, 1), o)
+	ci.draw_rect(Rect2(x, y + 1, 1, h - 2), o)
+	ci.draw_rect(Rect2(x + w - 1, y + 1, 1, h - 2), o)
+	var top := bg.darkened(0.25)
+	var bot := bg.lightened(0.06)
+	top.a = a
+	bot.a = a
+	var yy := 0.0
+	var ih := h - 2.0
+	while yy < ih:
+		ci.draw_rect(Rect2(x + 1, y + 1 + yy, w - 2, minf(2.0, ih - yy)), top.lerp(bot, yy / maxf(1.0, ih)))
+		yy += 2.0
+	var sh := Color(0, 0, 0, 0.35 * a)
+	ci.draw_rect(Rect2(x + 1, y + 1, w - 2, 1), sh)
+	ci.draw_rect(Rect2(x + 1, y + 2, 1, h - 3), sh)
+	var hl := border.lightened(0.35)
+	hl.a = 0.8 * maxf(a, 0.4)
+	ci.draw_rect(Rect2(x + 2, y + h - 2, w - 3, 1), hl)
+	ci.draw_rect(Rect2(x + w - 2, y + 2, 1, h - 4), hl)
 
 
 static func rect(r: Rect2, color: Color) -> ColorRect:
@@ -214,37 +259,39 @@ static func row_bg(r: Rect2, selected: bool, focused: bool = true) -> Control:
 	c.size = r.size
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if selected:
+		var cur := SelCursor.new()
+		cur.size = r.size
+		cur.focused = focused
+		c.add_child(cur)
 		if focused:
-			var cur := SelCursor.new()
-			cur.size = r.size
-			c.add_child(cur)
-		else:
-			c.add_child(rect(Rect2(Vector2.ZERO, r.size), UiKit.NAVY_LIGHT))
-			c.add_child(rect(Rect2(0, 0, 2, r.size.y), UiKit.GOLD_DIM))
+			c.add_child(DsKit.pointer(Vector2(-6, floorf((r.size.y - 11.0) * 0.5))))
 	return c
 
 
 class SelCursor extends Control:
 	var t := 0.0
+	var focused := true
 
 	func _ready() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 		t = float(Time.get_ticks_msec() % 100000) / 1000.0
 
 	func _process(delta: float) -> void:
-		t += delta
-		queue_redraw()
+		if focused:
+			t += delta
+			queue_redraw()
 
 	func _draw() -> void:
+		if not focused:
+			DsKit.draw_select(self, Rect2(Vector2.ZERO, size), 0.0, false)
+			return
 		var k := 0.5 + 0.5 * sin(t * 5.0)
-		draw_rect(Rect2(Vector2.ZERO, size), UiKit.SELECT.lerp(UiKit.SELECT.lightened(0.16), k))
-		draw_rect(Rect2(0, 0, size.x, 1), Color(1, 1, 1, 0.08 + 0.06 * k))
+		DsKit.draw_select(self, Rect2(Vector2.ZERO, size), k, true)
 		var sx := fmod(t * 120.0, size.x + 60.0) - 30.0
 		for i in 10:
 			var x := sx + float(i)
-			if x >= 2.0 and x < size.x:
-				draw_rect(Rect2(x, 0, 1, size.y), Color(1, 1, 1, 0.05 * (1.0 - absf(float(i) - 5.0) / 5.0)))
-		draw_rect(Rect2(0, 0, 2, size.y), UiKit.GOLD.lerp(Color("#fff3c8"), k))
+			if x >= 2.0 and x < size.x - 2.0:
+				draw_rect(Rect2(x, 2, 1, size.y - 4), Color(1, 1, 1, 0.08 * (1.0 - absf(float(i) - 5.0) / 5.0)))
 
 
 static func stars(n: int, pos: Vector2, total: int = 5) -> Control:
@@ -425,14 +472,21 @@ static func pills(parent: Control, pos: Vector2, defs: Array, sel: int, active: 
 		var hi := i == sel
 		var label := I18n.t(str(d["key"])) if on else ""
 		var w := 24.0 if not on else 30.0 + text_width(label)
-		parent.add_child(box(Rect2(x, pos.y, w, 18), UiKit.SELECT if hi and active else (UiKit.NAVY_LIGHT if hi else SUB_BG), UiKit.GOLD if hi and active else (UiKit.GOLD_DIM if hi else SUB_BORDER), 0))
+		var chip := DsKit.Chip.new()
+		chip.base = (Color("#3a8ae0") if active else Color("#34508a")) if hi else Color("#22305e")
+		chip.sel = hi and active
+		chip.position = Vector2(x, pos.y)
+		chip.size = Vector2(w, 18)
+		parent.add_child(chip)
 		var ic := icon(str(d["icon"]), 16)
 		ic.position = Vector2(x + 4, pos.y + 1)
 		ic.size = Vector2(16, 16)
 		ic.modulate = Color.WHITE if hi else Color(0.7, 0.72, 0.82)
 		parent.add_child(ic)
 		if on:
-			parent.add_child(lbl(label, UiKit.GOLD if active else UiKit.TEXT, Vector2(x + 24, pos.y + 1)))
+			var l := UiKit.label(label, UiKit.FONT_SIZE, Color.WHITE if active else UiKit.TEXT, active)
+			l.position = Vector2(x + 24, pos.y)
+			parent.add_child(l)
 		if i < dots.size() and bool(dots[i]):
 			parent.add_child(rect(Rect2(x + w - 6, pos.y + 1, 5, 5), UiKit.OUTLINE))
 			parent.add_child(rect(Rect2(x + w - 5, pos.y + 2, 3, 3), UiKit.GOOD))

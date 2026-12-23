@@ -91,6 +91,7 @@ var combos_used := 0
 var hitstop_until := 0
 var cam_z := 1.0
 var cam_focus := Vector2(320, 200)
+var last_anim: BattleAnim
 
 
 func setup(params: Dictionary) -> void:
@@ -118,6 +119,10 @@ func _ready() -> void:
 	hud_layer.add_child(hud)
 	Music.play("boss" if is_boss else "battle")
 	_run.call_deferred()
+
+
+func _exit_tree() -> void:
+	BattleFx.clear_cache()
 
 
 func all_units() -> Array:
@@ -412,6 +417,8 @@ func _show_telegraphs() -> void:
 		if v:
 			BattleFx.ring(fx_root, v.feet() + Vector2(v.cx(), 0), Color("#ff4a5a"), 8, maxf(60.0, v.width() * 0.7), 0.7, 0.3, 2)
 			v.flash(Color("#ff4a5a"), 0.5, 0.7)
+			if v.auras.is_empty():
+				v.aura_on("aura_red", 1.1)
 		Sfx.play("debuff")
 		shake(2.0, 0.3)
 		await wait(0.7)
@@ -625,6 +632,7 @@ func _clear_telegraph(u: Dictionary) -> void:
 	var v := view(u)
 	if v:
 		v.telegraph("")
+		v.aura_off(0.3)
 
 
 func _end_round() -> void:
@@ -792,13 +800,21 @@ func _do_ultimate(actor: Dictionary, e: Dictionary) -> void:
 	var tw := create_tween()
 	tw.tween_property(darken, "color:a", 0.45, 0.2)
 	if v:
-		BattleFx.beam(fx_root, v.feet() + Vector2(v.cx(), 0), BattleFx.colors("buff"), 26, 220, 0.8)
+		v.aura_on("aura_gold", 1.2)
 		BattleFx.ring(fx_root, v.feet() + Vector2(v.cx(), 0), UiKit.GOLD, 6, 70, 0.6, 0.3, 3)
+		var ln := BattleFx.FxLines.new()
+		ln.life = 0.7
+		ln.col = Color(1.0, 0.9, 0.55, 0.85)
+		ln.center = v.center()
+		fx_root.add_child(ln)
 	await cam_zoom(_focus_of([actor]), 1.25, 0.3)
 	hud.banner("%s · %s" % [I18n.t("b2_ultimate"), info.get("name", "")], UiKit.GOLD, 1.4, actor)
 	Sfx.play("magic")
-	await wait(0.45)
-	await cam_zoom(_focus_of(act["targets"]), 1.15, 0.25)
+	await wait(0.45 if Settings.battle_anim == "full" else 0.25)
+	if v:
+		v.aura_off(0.2)
+	await cam_zoom(_focus_of(act["targets"]), 1.1, 0.25)
+	await cam_reset(0.2)
 	if bool(info.get("ultimate", false)):
 		actor["fulgor"] = 0
 	await _do_skill(actor, act)
@@ -833,6 +849,36 @@ func _do_combo(lead: Dictionary, e: Dictionary) -> void:
 	var tw := create_tween()
 	tw.tween_property(darken, "color:a", 0.5, 0.2)
 	hud.banner("%s · %s (%s)" % [I18n.t("b2_combo"), info.get("name", ""), Combat.combo_names(Db.combos.get(str(e.get("combo_id", "")), {}))], UiKit.GOLD, 1.8, lead)
+	var cspec := BattleAnim.lookup(lead, info)
+	if not cspec.is_empty():
+		var ordered: Array = []
+		for mid in (Db.combos.get(str(e.get("combo_id", "")), {}).get("members", []) as Array):
+			for u in units:
+				if str(u.get("member_id", u.get("id", ""))) == str(mid):
+					ordered.append(u)
+		for u in units:
+			if not ordered.has(u):
+				ordered.append(u)
+		var ca := BattleAnim.new(self)
+		ca.members = ordered
+		last_anim = ca
+		await ca.run(ordered[0], info, targets, cspec)
+		var res0 := Combat.apply_effects(lead, info, targets)
+		if not res0.is_empty():
+			_effect_fx(res0)
+			await wait(0.4)
+		for u in units:
+			u["fulgor"] = 0
+			u["acted"] = true
+			var uv0 := view(u)
+			if uv0 and uv0.off.length() > 0.5:
+				_retreat(u, 0.3, 14.0)
+		await wait(0.2)
+		await cam_reset(0.3)
+		var twc := create_tween()
+		twc.tween_property(darken, "color:a", 0.0, 0.25)
+		hud.refresh_all()
+		return
 	await cam_zoom(_focus_of(units), 1.2, 0.3)
 	Sfx.play("magic")
 	var el := elem_of(info)
@@ -1052,7 +1098,8 @@ func _do_skill(actor: Dictionary, act: Dictionary) -> void:
 		hud.banner(str(info.get("name", "")), col, 1.4, actor)
 		await wait(0.2)
 	var motion := Combat.motion_for(actor, info)
-	if offensive and motion in ["melee", "lunge", "leap", "slam", "bounce", "swoop", "whip"]:
+	var spec := BattleAnim.lookup(actor, info)
+	if spec.is_empty() and offensive and motion in ["melee", "lunge", "leap", "slam", "bounce", "swoop", "whip"]:
 		await _windup(actor, bool(info.get("ultimate", false)) or str(info.get("anim", "")) == "heavy")
 	var def_target: Dictionary = {}
 	if offensive and actor["side"] == "enemy":
@@ -1063,7 +1110,22 @@ func _do_skill(actor: Dictionary, act: Dictionary) -> void:
 		if not def_target.is_empty():
 			if await _defense_window(def_target):
 				def_target["defend"] = true
+	if bool(info.get("charged", false)) and actor["side"] == "enemy":
+		var cs := BattleAnim.charge_spec(actor)
+		if view(actor):
+			view(actor).aura_off(0.1)
+		if not cs.is_empty():
+			var ca := BattleAnim.new(self)
+			ca.setup(actor, info, targets)
+			ca.vars = (cs.get("vars", {}) as Dictionary).duplicate()
+			await ca.run_seq(cs["seq"])
+	if not spec.is_empty():
+		last_anim = BattleAnim.new(self)
+		await last_anim.run(actor, info, targets, spec)
+		motion = "spec"
 	match motion:
+		"spec":
+			pass
 		"shoot":
 			await _m_shoot(actor, info, targets)
 		"cast":
@@ -1106,7 +1168,7 @@ func _do_skill(actor: Dictionary, act: Dictionary) -> void:
 	await wait(0.15)
 
 
-func _hit(actor: Dictionary, info: Dictionary, t: Dictionary, fx_kind: String = "") -> Dictionary:
+func _hit(actor: Dictionary, info: Dictionary, t: Dictionary, fx_kind: String = "", parts: int = 1, quiet: bool = false) -> Dictionary:
 	if not t["alive"] and info.get("type") != "heal":
 		return {}
 	var r := Combat.resolve_hit(actor, info, t, allies if t["side"] == "ally" else enemies)
@@ -1150,22 +1212,23 @@ func _hit(actor: Dictionary, info: Dictionary, t: Dictionary, fx_kind: String = 
 	var dir := av.facing if av else (1.0 if t["side"] == "ally" else -1.0)
 	tv.hurt(dir, 1.8 if crit else 1.0)
 	var isz := clampf(tv.height() * 0.42, 22.0, 64.0)
-	if el != "none":
-		BattleFx.impact(fx_root, c, el, isz, dir, crit)
-	elif kind in ["slash", "heavy", "thrust", "slam", "bite", "arrow"]:
-		BattleFx.impact(fx_root, c + Vector2(-dir * 4, 0), kind, isz * 0.9, dir, crit)
-	else:
-		BattleFx.impact(fx_root, c, "hit", isz * 0.8, dir, crit)
-	if el != "none" and info.get("type") == "magical":
-		BattleFx.burst(fx_root, c, el, 22 if crit else 16)
-	else:
-		BattleFx.burst(fx_root, c + Vector2(-dir * tv.width() * 0.2, 0), "hit", 12 if crit else 8, 1.3 if crit else 1.0)
-		if kind in ["slash", "heavy", "thrust", "bite", "slam"]:
-			var sk := "heavy" if kind in ["heavy", "slam"] else kind
-			BattleFx.slash(fx_root, c, dir, Color.WHITE if el == "none" else BattleFx.colors(el)[1], maxf(18.0, minf(tv.height() * 0.45, 40.0)), sk, 0.24)
+	if not quiet:
 		if el != "none":
-			BattleFx.burst(fx_root, c, el, 10)
-	BattleFx.ring(fx_root, c, Color(1, 1, 1, 0.8), 2, 18 if not crit else 30, 0.25, 1.0, 1)
+			BattleFx.impact(fx_root, c, el, isz, dir, crit)
+		elif kind in ["slash", "heavy", "thrust", "slam", "bite", "arrow"]:
+			BattleFx.impact(fx_root, c + Vector2(-dir * 4, 0), kind, isz * 0.9, dir, crit)
+		else:
+			BattleFx.impact(fx_root, c, "hit", isz * 0.8, dir, crit)
+		if el != "none" and info.get("type") == "magical":
+			BattleFx.burst(fx_root, c, el, 22 if crit else 16)
+		else:
+			BattleFx.burst(fx_root, c + Vector2(-dir * tv.width() * 0.2, 0), "hit", 12 if crit else 8, 1.3 if crit else 1.0)
+			if kind in ["slash", "heavy", "thrust", "bite", "slam"]:
+				var sk := "heavy" if kind in ["heavy", "slam"] else kind
+				BattleFx.slash(fx_root, c, dir, Color.WHITE if el == "none" else BattleFx.colors(el)[1], maxf(18.0, minf(tv.height() * 0.45, 40.0)), sk, 0.24)
+			if el != "none":
+				BattleFx.burst(fx_root, c, el, 10)
+		BattleFx.ring(fx_root, c, Color(1, 1, 1, 0.8), 2, 18 if not crit else 30, 0.25, 1.0, 1)
 	var col := Color.WHITE
 	var tag := ""
 	var tag_col := Color.WHITE
@@ -1192,7 +1255,13 @@ func _hit(actor: Dictionary, info: Dictionary, t: Dictionary, fx_kind: String = 
 	if tag == "" and str(r.get("passive", "")) != "":
 		tag = I18n.t("prog_ptag_" + str(r["passive"]))
 		tag_col = Color("#ffd86a")
-	popup(t, str(int(r["amount"])), col, crit or r.get("weak", false), 0.0, tag, tag_col)
+	var shown := int(r["amount"])
+	if parts > 1 and shown > 1:
+		shown = maxi(1, int(round(float(r["amount"]) / float(parts))))
+		tv.hp_hold += float(int(r["amount"]) - shown)
+	r["shown"] = shown
+	r["col"] = col
+	popup(t, str(shown), col, crit or r.get("weak", false), 0.0, tag, tag_col)
 	Sfx.play("crit" if crit else "hit")
 	var ratio := clampf(float(r["amount"]) / maxf(1.0, float(t["stats"]["hp"])), 0.0, 1.0)
 	var amp := 1.0 + ratio * 12.0 + (2.0 if crit else 0.0)
@@ -1930,6 +1999,12 @@ func _phase_check() -> void:
 
 func _phase_banner(u: Dictionary, ph: Dictionary) -> void:
 	var v := view(u)
+	var ps := BattleAnim.phase_spec(u)
+	if not ps.is_empty() and v:
+		var pa := BattleAnim.new(self)
+		pa.setup(u, {}, [])
+		pa.vars = (ps.get("vars", {}) as Dictionary).duplicate()
+		await pa.run_seq(ps["seq"])
 	shake(4.0, 0.5)
 	Sfx.play("debuff")
 	var tw := create_tween()

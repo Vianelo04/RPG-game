@@ -16,6 +16,7 @@ var music_volume := 0.7
 var screen_shake := true
 var fullscreen := false
 var defense_window := "normal"
+var battle_anim := "full"
 
 var _layer: CanvasLayer
 var _fps_label: Label
@@ -35,11 +36,11 @@ func _ready() -> void:
 
 
 func defaults() -> Dictionary:
-	return {"lang": "pt", "fps_cap": 60, "show_fps": false, "speed": 1, "text_speed": 2, "volume": 0.6, "music_volume": 0.7, "screen_shake": true, "fullscreen": false, "defense_window": "normal"}
+	return {"lang": "pt", "fps_cap": 60, "show_fps": false, "speed": 1, "text_speed": 2, "volume": 0.6, "music_volume": 0.7, "screen_shake": true, "fullscreen": false, "defense_window": "normal", "battle_anim": "full"}
 
 
 func to_dict() -> Dictionary:
-	return {"lang": lang, "fps_cap": fps_cap, "show_fps": show_fps, "speed": speed, "text_speed": text_speed, "volume": volume, "music_volume": music_volume, "screen_shake": screen_shake, "fullscreen": fullscreen, "defense_window": defense_window}
+	return {"lang": lang, "fps_cap": fps_cap, "show_fps": show_fps, "speed": speed, "text_speed": text_speed, "volume": volume, "music_volume": music_volume, "screen_shake": screen_shake, "fullscreen": fullscreen, "defense_window": defense_window, "battle_anim": battle_anim}
 
 
 func from_dict(d: Dictionary) -> void:
@@ -63,6 +64,8 @@ func from_dict(d: Dictionary) -> void:
 		fullscreen = d["fullscreen"]
 	if str(d.get("defense_window", "")) in ["normal", "large"]:
 		defense_window = str(d["defense_window"])
+	if str(d.get("battle_anim", "")) in ["full", "fast"]:
+		battle_anim = str(d["battle_anim"])
 
 
 func load_settings() -> void:

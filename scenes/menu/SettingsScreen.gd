@@ -7,7 +7,7 @@ const PromptScript := preload("res://scenes/menu/Prompt.gd")
 const AREA_W := 448.0
 const AREA_H := 200.0
 const PANEL := Rect2(88, 48, 464, 264)
-const ROWS := ["lang", "fps", "show_fps", "speed", "text_speed", "volume", "music", "shake", "fullscreen", "controls", "defense", "reset"]
+const ROWS := ["lang", "fps", "show_fps", "speed", "text_speed", "volume", "music", "shake", "fullscreen", "controls", "defense", "battle_anim", "reset"]
 const CONTROLS := [
 	["↑↓←→ / WASD", "controls_move"],
 	["Z / Enter / Space", "controls_confirm"],
@@ -73,7 +73,7 @@ func refresh() -> void:
 func _build_chrome() -> void:
 	UiKit.clear(_chrome)
 	_chrome.add_child(UiKit.dim(0.8))
-	_chrome.add_child(UiKit.panel_at(PANEL))
+	_chrome.add_child(DsKit.window_at(PANEL))
 	var ic := K.icon("settings")
 	ic.position = PANEL.position + Vector2(12, 8)
 	ic.size = Vector2(16, 16)
@@ -112,6 +112,8 @@ func label_for(id: String) -> String:
 			return I18n.t("settings_fullscreen")
 		"defense":
 			return I18n.t("settings_defense_window")
+		"battle_anim":
+			return I18n.t("anim3_setting")
 		"difficulty":
 			return I18n.t("settings_difficulty")
 		"controls":
@@ -143,6 +145,8 @@ func value_for(id: String) -> String:
 			return I18n.t("ui_on") if Settings.fullscreen else I18n.t("ui_off")
 		"defense":
 			return I18n.t("settings_defense_" + Settings.defense_window)
+		"battle_anim":
+			return I18n.t("anim3_" + Settings.battle_anim)
 		"difficulty":
 			return Progression.diff_name()
 	return ""
@@ -227,6 +231,8 @@ func _change(dir: int) -> void:
 			Settings.set_value("fullscreen", not Settings.fullscreen)
 		"defense":
 			Settings.set_value("defense_window", "large" if Settings.defense_window == "normal" else "normal")
+		"battle_anim":
+			Settings.set_value("battle_anim", "fast" if Settings.battle_anim == "full" else "full")
 		"difficulty":
 			var di := Progression.DIFFS.find(Progression.difficulty())
 			Progression.set_difficulty(Progression.DIFFS[posmod(di + dir, Progression.DIFFS.size())])

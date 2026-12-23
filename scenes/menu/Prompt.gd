@@ -28,7 +28,7 @@ func _build() -> void:
 	var h := 16.0 + lines.size() * K.LINE + 12.0 + 20.0 + 16.0
 	var x := floorf((640.0 - w) / 2.0 / 8.0) * 8.0
 	var y := floorf((360.0 - h) / 2.0 / 8.0) * 8.0
-	var p := UiKit.panel_at(Rect2(x, y, w, h))
+	var p := DsKit.window_at(Rect2(x, y, w, h))
 	add_child(p)
 	var c := Control.new()
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE

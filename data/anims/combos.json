@@ -1,0 +1,797 @@
+{
+ "combos": {
+  "lamina_sombra": [
+   {
+    "op": "with",
+    "who": 1,
+    "do": [
+     {
+      "op": "blink",
+      "to": "behind",
+      "gap": 0.2,
+      "p": "attack",
+      "f": 0,
+      "puff": "mist"
+     }
+    ],
+    "async": true
+   },
+   {
+    "op": "move",
+    "to": "target",
+    "ghosts": true,
+    "dur": 0.24,
+    "arc": 8,
+    "p": "attack",
+    "f": 0,
+    "gc": "#ffe9a8"
+   },
+   {
+    "op": "wait",
+    "t": 0.1
+   },
+   {
+    "op": "repeat",
+    "n": 3,
+    "do": [
+     {
+      "op": "pose",
+      "p": "attack",
+      "f": 2
+     },
+     {
+      "op": "hit",
+      "fx": "slash_fire",
+      "s": 1.1,
+      "shake": 3
+     },
+     {
+      "op": "with",
+      "who": 1,
+      "do": [
+       {
+        "op": "pose",
+        "p": "attack",
+        "f": 1
+       },
+       {
+        "op": "fx",
+        "n": "slash_dark",
+        "at": "target",
+        "s": 1.1,
+        "flip": "back"
+       }
+      ],
+      "async": true
+     },
+     {
+      "op": "wait",
+      "t": 0.12
+     },
+     {
+      "op": "pose",
+      "p": "attack",
+      "f": 1
+     },
+     {
+      "op": "wait",
+      "t": 0.05
+     }
+    ]
+   },
+   {
+    "op": "fx",
+    "n": "slash_x",
+    "at": "target",
+    "s": 1.6
+   },
+   {
+    "op": "screen",
+    "c": "#a05aff",
+    "a": 0.3,
+    "d": 0.12
+   },
+   {
+    "op": "wait",
+    "t": 0.15
+   },
+   {
+    "op": "with",
+    "who": 1,
+    "do": [
+     {
+      "op": "blink",
+      "to": "home",
+      "puff": "mist"
+     }
+    ],
+    "async": true
+   },
+   {
+    "op": "back"
+   }
+  ],
+  "luz_guia": [
+   {
+    "op": "with",
+    "who": 1,
+    "do": [
+     {
+      "op": "pose",
+      "p": "cast"
+     },
+     {
+      "op": "circle",
+      "n": "circle_holy",
+      "dur": 1.3,
+      "s": 1.3
+     },
+     {
+      "op": "aura",
+      "n": "aura_gold",
+      "s": 0.9
+     },
+     {
+      "op": "wait",
+      "t": 1.2
+     }
+    ],
+    "async": true
+   },
+   {
+    "op": "charge",
+    "n": "aura_gold",
+    "dur": 0.7,
+    "dark": 0.4,
+    "undark": false
+   },
+   {
+    "op": "pose",
+    "p": "victory"
+   },
+   {
+    "op": "fx",
+    "n": "glint",
+    "at": "hand",
+    "s": 3
+   },
+   {
+    "op": "pillar",
+    "n": "pillar_holy",
+    "sx": 1.3,
+    "sy": 1.4,
+    "t": 0.25
+   },
+   {
+    "op": "fx",
+    "n": "nova",
+    "at": "mid",
+    "s": 1.5
+   },
+   {
+    "op": "hit",
+    "fx": "explode_holy",
+    "s": 1.1,
+    "shake": 7,
+    "stop": 0.1,
+    "flash": "#ffffff"
+   },
+   {
+    "op": "wait",
+    "t": 0.35
+   },
+   {
+    "op": "dark",
+    "a": 0,
+    "d": 0.3
+   }
+  ],
+  "flecha_forjada": [
+   {
+    "op": "with",
+    "who": 1,
+    "do": [
+     {
+      "op": "pose",
+      "p": "attack",
+      "f": 0
+     },
+     {
+      "op": "charge",
+      "n": "aura_gold",
+      "dur": 0.6,
+      "lines": false,
+      "p": "attack",
+      "f": 0
+     }
+    ],
+    "async": true
+   },
+   {
+    "op": "pose",
+    "p": "cast"
+   },
+   {
+    "op": "fx",
+    "n": "glint",
+    "at": "hand",
+    "s": 2.5
+   },
+   {
+    "op": "beam",
+    "from": "hand",
+    "to": "self",
+    "wd": 3,
+    "c": "thunder",
+    "dur": 0.4,
+    "t": 0.4,
+    "each": false
+   },
+   {
+    "op": "with",
+    "who": 1,
+    "do": [
+     {
+      "op": "pose",
+      "p": "attack",
+      "f": 1
+     },
+     {
+      "op": "proj",
+      "n": "arrow_light",
+      "dur": 0.12,
+      "s": 1.4
+     },
+     {
+      "op": "bolt",
+      "at": "tfeet"
+     }
+    ],
+    "async": false
+   },
+   {
+    "op": "hit",
+    "fx": "spark",
+    "s": 1.6,
+    "shake": 5
+   },
+   {
+    "op": "move",
+    "to": "target",
+    "ghosts": true,
+    "dur": 0.18,
+    "arc": 8,
+    "p": "attack",
+    "f": 0,
+    "gc": "#fff060"
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 2
+   },
+   {
+    "op": "fx",
+    "n": "slash_holy",
+    "at": "target",
+    "s": 1.3
+   },
+   {
+    "op": "bolt",
+    "at": "tfeet"
+   },
+   {
+    "op": "shake",
+    "a": 6,
+    "d": 0.3
+   },
+   {
+    "op": "wait",
+    "t": 0.2
+   },
+   {
+    "op": "back"
+   }
+  ],
+  "martelo_aurora": [
+   {
+    "op": "with",
+    "who": 1,
+    "do": [
+     {
+      "op": "pose",
+      "p": "attack",
+      "f": 0
+     },
+     {
+      "op": "move",
+      "to": "target",
+      "arc": 90,
+      "dur": 0.5,
+      "gap": 0.2,
+      "ghosts": true,
+      "gc": "#ff9a6a"
+     },
+     {
+      "op": "pose",
+      "p": "attack",
+      "f": 2
+     },
+     {
+      "op": "shock",
+      "at": "tfeet",
+      "s": 1.6,
+      "c": "#ffb02e"
+     },
+     {
+      "op": "fx",
+      "n": "crack",
+      "at": "tfeet",
+      "s": 1.2
+     }
+    ],
+    "async": true
+   },
+   {
+    "op": "aura",
+    "n": "aura_fire"
+   },
+   {
+    "op": "wait",
+    "t": 0.3
+   },
+   {
+    "op": "move",
+    "to": "target",
+    "ghosts": true,
+    "dur": 0.2,
+    "arc": 8,
+    "p": "attack",
+    "f": 0,
+    "gc": "#ff9a4a"
+   },
+   {
+    "op": "repeat",
+    "n": 1,
+    "do": [
+     {
+      "op": "pose",
+      "p": "attack",
+      "f": 2
+     },
+     {
+      "op": "hit",
+      "fx": "explode",
+      "s": 1.2,
+      "fx2": "slash_fire",
+      "shake": 8,
+      "stop": 0.1
+     }
+    ]
+   },
+   {
+    "op": "pillar",
+    "n": "pillar_fire",
+    "sy": 1.1,
+    "t": 0.2
+   },
+   {
+    "op": "wait",
+    "t": 0.3
+   },
+   {
+    "op": "aura",
+    "on": false
+   }
+  ],
+  "muralha_em_brasa": [
+   {
+    "op": "with",
+    "who": 1,
+    "do": [
+     {
+      "op": "pose",
+      "p": "guard"
+     },
+     {
+      "op": "move",
+      "to": "target",
+      "gap": 0.1,
+      "dur": 0.24,
+      "ghosts": true,
+      "gc": "#bfe0ff",
+      "p": "guard",
+      "ease": "in"
+     },
+     {
+      "op": "shock",
+      "at": "tfeet",
+      "s": 1.4
+     }
+    ],
+    "async": true
+   },
+   {
+    "op": "pose",
+    "p": "cast"
+   },
+   {
+    "op": "circle",
+    "n": "circle_fire",
+    "dur": 0.7
+   },
+   {
+    "op": "wait",
+    "t": 0.3
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 2
+   },
+   {
+    "op": "proj",
+    "n": "wave_fire",
+    "from": "front",
+    "to": "target",
+    "rot": "none",
+    "dur": 0.3,
+    "s": 1.4
+   },
+   {
+    "op": "hit",
+    "fx": "explode",
+    "s": 1.2,
+    "shake": 7,
+    "stop": 0.08
+   },
+   {
+    "op": "pillar",
+    "n": "pillar_fire",
+    "sy": 1.0,
+    "t": 0.2
+   },
+   {
+    "op": "wait",
+    "t": 0.3
+   }
+  ],
+  "emboscada": [
+   {
+    "op": "with",
+    "who": 0,
+    "do": [
+     {
+      "op": "blink",
+      "to": "behind",
+      "gap": 0.2,
+      "p": "attack",
+      "f": 0
+     }
+    ],
+    "async": true
+   },
+   {
+    "op": "wait",
+    "t": 0.15
+   },
+   {
+    "op": "repeat",
+    "n": 2,
+    "do": [
+     {
+      "op": "with",
+      "who": 1,
+      "do": [
+       {
+        "op": "pose",
+        "p": "attack",
+        "f": 1
+       },
+       {
+        "op": "proj",
+        "n": "arrow",
+        "dur": 0.12
+       }
+      ],
+      "async": false
+     },
+     {
+      "op": "hit",
+      "fx": "hit",
+      "s": 0.8
+     },
+     {
+      "op": "with",
+      "who": 0,
+      "do": [
+       {
+        "op": "pose",
+        "p": "attack",
+        "f": 2
+       },
+       {
+        "op": "fx",
+        "n": "slash",
+        "at": "target",
+        "s": 1.1,
+        "flip": "back"
+       }
+      ],
+      "async": true
+     },
+     {
+      "op": "hit",
+      "fx": "slash_x",
+      "s": 0.8,
+      "jit": 8
+     },
+     {
+      "op": "wait",
+      "t": 0.06
+     },
+     {
+      "op": "with",
+      "who": 1,
+      "do": [
+       {
+        "op": "pose",
+        "p": "attack",
+        "f": 0
+       }
+      ],
+      "async": true
+     }
+    ]
+   },
+   {
+    "op": "with",
+    "who": 0,
+    "do": [
+     {
+      "op": "blink",
+      "to": "home"
+     }
+    ],
+    "async": true
+   }
+  ],
+  "aco_sagrado": [
+   {
+    "op": "pose",
+    "p": "cast"
+   },
+   {
+    "op": "circle",
+    "n": "circle_holy",
+    "dur": 1.4,
+    "s": 1.1
+   },
+   {
+    "op": "wait",
+    "t": 0.3
+   },
+   {
+    "op": "with",
+    "who": 1,
+    "do": [
+     {
+      "op": "circle",
+      "n": "circle_holy",
+      "at": "feet",
+      "dur": 0.6,
+      "s": 0.9
+     },
+     {
+      "op": "aura",
+      "n": "aura_gold"
+     },
+     {
+      "op": "fx",
+      "n": "rune",
+      "at": "self",
+      "s": 2,
+      "vel": [
+       0,
+       -30
+      ],
+      "life": 0.6
+     },
+     {
+      "op": "wait",
+      "t": 0.35
+     },
+     {
+      "op": "pose",
+      "p": "attack",
+      "f": 0
+     },
+     {
+      "op": "move",
+      "to": "target",
+      "ghosts": true,
+      "dur": 0.45,
+      "arc": 90,
+      "p": "attack",
+      "f": 0,
+      "gap": 0.18,
+      "gc": "#ffe08a"
+     },
+     {
+      "op": "pose",
+      "p": "attack",
+      "f": 2
+     },
+     {
+      "op": "pillar",
+      "n": "pillar_holy",
+      "sx": 1.3,
+      "t": 0.15
+     }
+    ],
+    "async": false
+   },
+   {
+    "op": "hit",
+    "fx": "explode_holy",
+    "s": 1.3,
+    "shake": 8,
+    "stop": 0.1,
+    "flash": "#ffffff"
+   },
+   {
+    "op": "shock",
+    "at": "tfeet",
+    "s": 1.4,
+    "c": "#ffe08a"
+   },
+   {
+    "op": "wait",
+    "t": 0.3
+   },
+   {
+    "op": "with",
+    "who": 1,
+    "do": [
+     {
+      "op": "aura",
+      "on": false
+     },
+     {
+      "op": "back",
+      "dur": 0.34,
+      "arc": 20
+     }
+    ],
+    "async": false
+   }
+  ],
+  "forja_da_aurora": [
+   {
+    "op": "dark",
+    "a": 0.5,
+    "d": 0.2
+   },
+   {
+    "op": "with",
+    "who": 1,
+    "do": [
+     {
+      "op": "pose",
+      "p": "cast"
+     },
+     {
+      "op": "circle",
+      "n": "circle_holy",
+      "dur": 1.8,
+      "s": 1.3
+     },
+     {
+      "op": "aura",
+      "n": "aura_gold",
+      "s": 0.9
+     },
+     {
+      "op": "wait",
+      "t": 1.6
+     }
+    ],
+    "async": true
+   },
+   {
+    "op": "with",
+    "who": 2,
+    "do": [
+     {
+      "op": "charge",
+      "n": "aura_fire",
+      "dur": 0.6,
+      "lines": false,
+      "dark": 0.5,
+      "undark": false
+     },
+     {
+      "op": "pose",
+      "p": "attack",
+      "f": 0
+     },
+     {
+      "op": "move",
+      "to": "target",
+      "arc": 100,
+      "dur": 0.45,
+      "gap": 0.25,
+      "ghosts": true,
+      "gc": "#ff9a6a"
+     },
+     {
+      "op": "pose",
+      "p": "attack",
+      "f": 2
+     },
+     {
+      "op": "shock",
+      "at": "tfeet",
+      "s": 1.6,
+      "c": "#ffb02e"
+     }
+    ],
+    "async": false
+   },
+   {
+    "op": "hit",
+    "fx": "explode",
+    "s": 1.2,
+    "shake": 6
+   },
+   {
+    "op": "charge",
+    "n": "aura_gold",
+    "dur": 0.5,
+    "lines": true,
+    "dark": 0.5,
+    "undark": false
+   },
+   {
+    "op": "pose",
+    "p": "victory"
+   },
+   {
+    "op": "fx",
+    "n": "glint",
+    "at": "hand",
+    "s": 3
+   },
+   {
+    "op": "pillar",
+    "n": "pillar_holy",
+    "sx": 1.6,
+    "sy": 1.5,
+    "t": 0.25
+   },
+   {
+    "op": "fx",
+    "n": "nova",
+    "at": "target",
+    "s": 1.4
+   },
+   {
+    "op": "hit",
+    "fx": "explode_holy",
+    "s": 1.4,
+    "shake": 9,
+    "stop": 0.12,
+    "flash": "#ffffff"
+   },
+   {
+    "op": "wait",
+    "t": 0.4
+   },
+   {
+    "op": "dark",
+    "a": 0,
+    "d": 0.3
+   }
+  ]
+ }
+}

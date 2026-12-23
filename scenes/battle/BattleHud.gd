@@ -8,9 +8,17 @@ signal confirm_done(res: String)
 const CMDS := ["attack", "skills", "items", "guard", "swap", "flee", "fulgor"]
 const CMD_ICONS := {"attack": "attack", "skills": "skills", "items": "bag", "guard": "guard", "swap": "swap", "flee": "flee", "fulgor": "star"}
 const CMD_KEYS := {"attack": "battle_attack", "skills": "battle_skills", "items": "battle_items", "guard": "battle_guard", "swap": "battle_swap", "flee": "battle_flee", "fulgor": "b2_cmd_fulgor"}
-const HUD_Y := 272.0
-const HUD_H := 84.0
-const CMD_W := 232.0
+const HUD_Y := 270.0
+const HUD_H := 86.0
+const PORT_W := 76.0
+const CMD_X := 82.0
+const CMD_W := 190.0
+const LOG_W := 268.0
+const CHIP := Vector2(87, 22)
+const LIST_RECT := Rect2(4, 46, 234, 206)
+const SIDE_RECT := Rect2(240, 46, 184, 206)
+const LIST_VIS := 9
+const LIST_ROW_H := 21.0
 const FACE_HD := Rect2i(52, 16, 152, 152)
 const FACE_PX := Rect2i(20, 14, 56, 56)
 
@@ -18,9 +26,9 @@ static var _faces: Dictionary = {}
 
 var battle: Node
 var root_cards: Control
-var cmd_panel: PanelContainer
-var sub_panel: PanelContainer
-var info_panel: PanelContainer
+var cmd_panel: Control
+var sub_panel: Control
+var info_panel: Control
 var timeline: Control
 var banner_box: Control
 var bonus_chip: PanelContainer
@@ -42,8 +50,8 @@ var _victory_ready := false
 var _line_wait := false
 var _banner_id := 0
 var can_back := false
-var confirm_panel: PanelContainer
-var combo_panel: PanelContainer
+var confirm_panel: Control
+var combo_panel: Control
 var confirm_members: Array = []
 var confirm_choices: Dictionary = {}
 var boss_bar: Control
@@ -68,15 +76,17 @@ func _ready() -> void:
 	banner_box = Control.new()
 	banner_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(banner_box)
-	cmd_panel = UiKit.panel_at(Rect2(4, HUD_Y, CMD_W, HUD_H))
+	cmd_panel = Control.new()
+	cmd_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(cmd_panel)
-	combo_panel = UiKit.panel_at(Rect2(4, HUD_Y - 24, CMD_W, 20), 0.94)
+	combo_panel = Control.new()
+	combo_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	combo_panel.visible = false
 	add_child(combo_panel)
 	root_cards = Control.new()
 	root_cards.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root_cards)
-	bonus_chip = UiKit.panel(Vector2.ZERO, 0.92)
+	bonus_chip = DsKit.window(Vector2.ZERO, DsKit.DEEP, 7)
 	bonus_chip.visible = false
 	add_child(bonus_chip)
 	rebuild_cards()
@@ -166,7 +176,8 @@ func rebuild_cards() -> void:
 	cards.clear()
 	var allies: Array = battle.allies
 	var n := maxi(1, allies.size())
-	var area := 640.0 - 4.0 - CMD_W - 4.0 - 4.0
+	var x_start := CMD_X + CMD_W + 4.0
+	var area := 640.0 - 4.0 - x_start
 	var w := floorf(minf(150.0, (area - float(n - 1) * 2.0) / float(n)))
 	var x0 := 640.0 - 4.0 - (w * n + 2.0 * (n - 1))
 	for i in allies.size():
@@ -249,35 +260,39 @@ func _draw_timeline() -> void:
 		for e in battle.charged_plans():
 			entries.append({"u": e["actor"], "cur": false, "pri": -3.0, "kind": "", "charged": true})
 	var n := entries.size()
-	var lab := UiKit.label(title, UiKit.FONT_SIZE, UiKit.GOLD_DIM)
-	var tw := maxf(48.0, lab.get_minimum_size().x + 10.0)
-	var w := tw + 26.0 + maxf(0.0, float(n - 1)) * 22.0
+	var tw := maxf(48.0, UiKit.font().get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FONT_SIZE).x + 30.0)
+	var w := tw + 30.0 + maxf(0.0, float(n - 1)) * 22.0
 	var x := floorf((640.0 - w) * 0.5)
-	var bg := UiKit.panel_at(Rect2(x, 2, w, 30), 0.88)
-	timeline.add_child(bg)
-	lab.position = Vector2(x + 6, 9)
-	timeline.add_child(lab)
-	var xx := x + tw
+	timeline.add_child(DsKit.panel_rect(Rect2(x, 2, w, 32), DsKit.DEEP))
+	var rb := DsKit.ribbon(title, DsKit.GOLDEN, "", tw - 4)
+	rb.position = Vector2(x + 5, 9)
+	timeline.add_child(rb)
+	var xx := x + tw + 4.0
 	for i in n:
 		var en: Dictionary = entries[i]
 		var u: Dictionary = en["u"]
 		var big: bool = en["cur"]
-		var s := 24 if big else 18
+		var s := 22 if big else 16
 		var col: Color = Color("#5aa0ff") if u["side"] == "ally" else Color("#ff5a5a")
 		if en["charged"]:
 			col = Color("#ff9a3a")
 		if big:
-			col = UiKit.GOLD
+			col = Color("#ffe27a")
 		var fr := face_rect(face_of(u, s), s, col, u["side"] == "ally")
-		fr.position = Vector2(xx, 5 if big else 8)
+		fr.position = Vector2(xx, 6 if big else 10)
 		if battle.phase == "command" and u["side"] == "ally" and battle.command_choices.has(int(u["uid"])) and not big:
 			fr.modulate = Color(0.6, 0.6, 0.7)
 		timeline.add_child(fr)
+		if big:
+			var pt := DsKit.pointer(Vector2(xx + 7, 30), Color("#ffe27a"))
+			pt.rotation = PI * 0.5
+			pt.position = Vector2(xx + 17, 27)
+			timeline.add_child(pt)
 		var pri: float = en["pri"]
 		if battle.phase == "resolve" and absf(pri) > 0.01:
 			var pl := UiKit.label(("+%d" % int(ceilf(pri))) if pri > 0.0 else str(int(pri)), UiKit.FONT_SIZE, Color("#8affa0") if pri > 0.0 else Color("#ff9a6a"), true)
 			pl.add_theme_font_size_override("font_size", 8)
-			pl.position = Vector2(xx + s - 10, 22 if big else 22)
+			pl.position = Vector2(xx + s - 10, 22)
 			timeline.add_child(pl)
 		xx += (s + 2 + (6 if big else 2))
 
@@ -287,7 +302,7 @@ func banner(text: String, col: Color = Color("#ffe9a8"), life: float = 1.2, who:
 	UiKit.clear(banner_box)
 	if text == "":
 		return
-	var p := UiKit.panel(Vector2.ZERO, 0.9)
+	var p := DsKit.window(Vector2.ZERO, DsKit.WINDOW, 7)
 	banner_box.add_child(p)
 	var h := UiKit.hbox(6)
 	p.add_child(h)
@@ -308,9 +323,11 @@ func banner(text: String, col: Color = Color("#ffe9a8"), life: float = 1.2, who:
 		bx = clampf(minf(bx, 462.0 - p.size.x), 8.0, bx)
 	p.position = Vector2(bx, by - 2.0)
 	p.modulate.a = 0.0
+	p.pivot_offset = p.size * 0.5
 	var tw := p.create_tween()
 	tw.tween_property(p, "modulate:a", 1.0, 0.1)
-	tw.parallel().tween_property(p, "position:y", by, 0.1).from(by - 6.0)
+	tw.parallel().tween_property(p, "position:y", by, 0.12).from(by - 8.0).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(p, "scale", Vector2.ONE, 0.12).from(Vector2(1.0, 0.6))
 	tw.tween_interval(life)
 	tw.tween_property(p, "modulate:a", 0.0, 0.25)
 	tw.tween_callback(p.queue_free)
@@ -366,74 +383,57 @@ func _cmd_enabled(c: String) -> bool:
 
 func _draw_cmd() -> void:
 	UiKit.clear(cmd_panel)
-	var has_fulgor: bool = state != "closed" and state != "confirm" and not actor.is_empty() and _cmd_enabled("fulgor")
-	var extra := 20.0 if has_fulgor else 0.0
-	cmd_panel.position = Vector2(4, HUD_Y - extra)
-	cmd_panel.size = Vector2(CMD_W, HUD_H + extra)
-	cmd_panel.custom_minimum_size = Vector2(CMD_W, HUD_H + extra)
-	var v := UiKit.vbox(2)
-	cmd_panel.add_child(v)
-	var cur: Dictionary = actor if state != "closed" and state != "confirm" else battle.current
-	if state == "confirm":
-		var hc := UiKit.label(I18n.t("b2_confirm_title"), UiKit.FONT_SIZE, UiKit.GOLD)
-		v.add_child(hc)
-		v.add_child(UiKit.separator())
-		v.add_child(UiKit.label(I18n.t("b2_confirm_hint"), UiKit.FONT_SIZE, UiKit.GOLD_DIM))
+	var choosing: bool = state != "closed" and state != "confirm" and not actor.is_empty()
+	if not choosing:
+		_draw_log_box()
 		return
-	if cur.is_empty():
-		if battle.phase == "resolve" or battle.phase == "command":
-			v.add_child(UiKit.label(I18n.t("b2_round", {"n": battle.round_n}), UiKit.FONT_SIZE, UiKit.GOLD_DIM))
-		else:
-			v.add_child(UiKit.label("", UiKit.FONT_SIZE))
-		if state == "closed":
-			_draw_log(v)
-		return
-	var head := UiKit.hbox(4)
-	head.add_child(UiKit.label(BattleText.tx("turn_of", {"name": cur.get("name", "")}), UiKit.FONT_SIZE, UiKit.GOLD if cur.get("side") == "ally" else Color("#ff8a8a")))
-	if state != "closed" and can_back:
-		var bl := UiKit.label(I18n.t("b2_cmd_hint_back"), UiKit.FONT_SIZE, UiKit.TEXT_DIM)
-		bl.add_theme_font_size_override("font_size", 8)
-		head.add_child(bl)
-	v.add_child(head)
-	v.add_child(UiKit.separator())
-	if state == "closed":
-		_draw_log(v)
-		return
+	var has_fulgor := _cmd_enabled("fulgor")
+	var cid := str(actor.get("member_id", ""))
+	var ccol := Db.char_color(cid)
+	cmd_panel.add_child(DsKit.panel_rect(Rect2(4, HUD_Y - 16, PORT_W, HUD_H + 16), ccol.lerp(DsKit.DARK, 0.55)))
+	var pb := DsKit.portrait_box(cid, 64, ccol, _actor_expr())
+	pb.position = Vector2(7, HUD_Y - 13)
+	cmd_panel.add_child(pb)
+	var lv := UiKit.label("%s%d" % [I18n.t("ui_lv_short"), int(actor.get("level", 1))], UiKit.FONT_SIZE, Color.WHITE, true)
+	lv.position = Vector2(11, HUD_Y - 12)
+	cmd_panel.add_child(lv)
+	var np := DsKit.ribbon(str(actor.get("name", "")), ccol.darkened(0.15), "", PORT_W - 8, false)
+	np.position = Vector2(8, HUD_Y + 61)
+	cmd_panel.add_child(np)
+	var top := HUD_Y - (24.0 if has_fulgor else 0.0)
+	cmd_panel.add_child(DsKit.panel_rect(Rect2(CMD_X, top, CMD_W, HUD_H + (HUD_Y - top)), DsKit.WINDOW))
+	var head_txt := BattleText.tx("turn_of", {"name": actor.get("name", "")})
+	var head := DsKit.ribbon(head_txt, DsKit.GOLDEN, "", minf(CMD_W - 12.0, UiKit.font().get_string_size(head_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FONT_SIZE).x + 26.0))
+	head.position = Vector2(CMD_X + 6, top - 9)
+	cmd_panel.add_child(head)
+	if can_back:
+		var bk := DsKit.ribbon("X", Color("#5a6478"), "", 26, false)
+		bk.position = Vector2(CMD_X + CMD_W - 32, top - 9)
+		cmd_panel.add_child(bk)
 	if has_fulgor:
-		var fsel: bool = state == "command" and cmd_index == 6
-		var frow := UiKit.list_row(fsel)
-		frow.custom_minimum_size = Vector2(CMD_W - 12, 18)
-		var fh := UiKit.hbox(4)
-		fh.add_child(UiKit.icon_rect("star", 16))
+		var fsel: bool = cmd_index == 6 and state in ["command", "fulgor"]
 		var rows := fulgor_rows()
 		var names := []
 		for r in rows:
 			names.append(str(r["info"].get("name", "")))
-		var fl := UiKit.label("%s: %s" % [I18n.t("b2_cmd_fulgor"), ", ".join(names)], UiKit.FONT_SIZE, UiKit.GOLD if fsel else Color("#ffd86a"))
-		fl.clip_text = true
-		fl.custom_minimum_size = Vector2(CMD_W - 40, 0)
-		fh.add_child(fl)
-		frow.add_child(fh)
-		v.add_child(frow)
-	var grid := GridContainer.new()
-	grid.columns = 2
-	grid.add_theme_constant_override("h_separation", 2)
-	grid.add_theme_constant_override("v_separation", 1)
-	v.add_child(grid)
-	var order := [0, 3, 1, 4, 2, 5]
-	for k in order:
+		var fpos := Vector2(CMD_X + 7, top + 10)
+		var fc := DsKit.chip("%s: %s" % [I18n.t("u3_cmd_fulgor"), ", ".join(names)], DsKit.CMD_COLORS["fulgor"], "star", Vector2(CMD_W - 14, 20), fsel)
+		fc.position = fpos
+		cmd_panel.add_child(fc)
+		if fsel and state == "command":
+			cmd_panel.add_child(DsKit.pointer(fpos + Vector2(-9, 4)))
+	for k in 6:
 		var c: String = CMDS[k]
+		var col := k / 3
+		var row := k % 3
+		var pos := Vector2(CMD_X + 7 + col * (CHIP.x + 2), HUD_Y + 11 + row * (CHIP.y + 2))
 		var en := _cmd_enabled(c)
-		var sel: bool = state == "command" and cmd_index == k
-		var row := UiKit.list_row(sel)
-		row.custom_minimum_size = Vector2(118 if k < 3 else 94, 18)
-		var h := UiKit.hbox(4)
-		var ic := UiKit.icon_rect(CMD_ICONS[c], 16)
-		ic.modulate = Color.WHITE if en else Color(1, 1, 1, 0.4)
-		h.add_child(ic)
-		h.add_child(UiKit.label(I18n.t(CMD_KEYS[c]), UiKit.FONT_SIZE, (UiKit.GOLD if sel else UiKit.TEXT) if en else UiKit.TEXT_DISABLED))
-		row.add_child(h)
-		grid.add_child(row)
+		var sel: bool = cmd_index == k
+		var ch := DsKit.chip(I18n.t("u3_cmd_" + c), DsKit.CMD_COLORS[c], CMD_ICONS[c], CHIP, sel, en)
+		ch.position = pos
+		cmd_panel.add_child(ch)
+		if sel and state == "command":
+			cmd_panel.add_child(DsKit.pointer(pos + Vector2(-9, 5)))
 
 
 func _draw_combos() -> void:
@@ -445,29 +445,28 @@ func _draw_combos() -> void:
 	if list.is_empty():
 		combo_panel.visible = false
 		return
-	var v := UiKit.vbox(0)
-	combo_panel.add_child(v)
 	var cw := 380.0
+	var hh := 12.0 + 18.0 * list.size()
+	var has_fulgor := state in ["command", "fulgor"] and not actor.is_empty() and _cmd_enabled("fulgor")
+	var base_top := HUD_Y - (24.0 if has_fulgor else 0.0) - 16.0
+	var top := base_top - hh - 2.0
+	combo_panel.add_child(DsKit.panel_rect(Rect2(4, top, cw, hh), DsKit.GOLDEN.darkened(0.35)))
+	var y := top + 6.0
 	for c in list:
 		var h := UiKit.hbox(4)
+		h.position = Vector2(12, y)
 		h.add_child(UiKit.icon_rect("star", 16))
-		var l := UiKit.label("%s: %s" % [I18n.t("b2_combo"), I18n.tr_obj(c["def"].get("name", c["id"]))], UiKit.FONT_SIZE, UiKit.GOLD)
+		var l := UiKit.label("%s: %s" % [I18n.t("b2_combo"), I18n.tr_obj(c["def"].get("name", c["id"]))], UiKit.FONT_SIZE, Color("#fff0b0"), true)
 		l.clip_text = true
-		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		h.add_child(l)
 		for cu in c["units"]:
 			var cid := str(cu.get("member_id", ""))
 			h.add_child(face_rect(face(cid, false, 16), 16, Db.char_color(cid)))
-		var nl := UiKit.label(Combat.combo_names(c["def"]), UiKit.FONT_SIZE, UiKit.TEXT_DIM)
+		var nl := UiKit.label(Combat.combo_names(c["def"]), UiKit.FONT_SIZE, Color("#e8d8b0"))
 		h.add_child(nl)
 		l.custom_minimum_size = Vector2(maxf(60.0, cw - 44.0 - 20.0 * float((c["units"] as Array).size()) - nl.get_minimum_size().x), 0)
-		h.custom_minimum_size = Vector2(cw - 12, 0)
-		v.add_child(h)
-	var hh := 4 + 18 * list.size()
-	var top := cmd_panel.position.y - hh - 2
-	combo_panel.position = Vector2(4, top)
-	combo_panel.size = Vector2(cw, hh)
-	combo_panel.custom_minimum_size = Vector2(cw, hh)
+		combo_panel.add_child(h)
+		y += 18.0
 	combo_panel.visible = true
 
 
@@ -498,32 +497,6 @@ func fulgor_rows() -> Array:
 		if (c["units"] as Array).has(actor):
 			out.append({"kind": "combo", "id": c["id"], "def": c["def"], "units": c["units"], "info": Combat.combo_info(str(c["id"]), c["units"]), "enabled": true})
 	return out
-
-
-func _draw_log(v: VBoxContainer) -> void:
-	var lines: Array = battle.log_lines
-	var n := lines.size()
-	var rows: Array = []
-	var i := n - 1
-	while i >= 0 and rows.size() < 3:
-		var wl: PackedStringArray = preload("res://scenes/menu/MenuKit.gd").wrap_text(str(lines[i]), CMD_W - 16)
-		var chunk: Array = []
-		for t in wl:
-			chunk.append([t, i == n - 1])
-		while rows.size() + chunk.size() > 3 and chunk.size() > 1:
-			chunk.pop_back()
-			var lt: Array = chunk[chunk.size() - 1]
-			lt[0] = str(lt[0]) + "…"
-		if rows.size() + chunk.size() > 3:
-			break
-		rows = chunk + rows
-		i -= 1
-	for r in rows:
-		var ll := UiKit.label(str(r[0]), UiKit.FONT_SIZE, UiKit.TEXT if r[1] else UiKit.TEXT_DIM)
-		ll.clip_text = true
-		ll.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		ll.custom_minimum_size = Vector2(CMD_W - 16, 0)
-		v.add_child(ll)
 
 
 func ask_confirm(members: Array, choices: Dictionary) -> String:
@@ -589,17 +562,21 @@ func describe_choice(u: Dictionary, ch: Dictionary) -> String:
 func _draw_confirm() -> void:
 	_close_confirm()
 	var n := confirm_members.size()
-	var cw := CMD_W + 64.0
+	var cw := CMD_X + CMD_W - 4.0 + 64.0
 	var title_txt := I18n.t("b2_confirm_title")
 	var two := UiKit.font().get_string_size(title_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FONT_SIZE).x > cw - 40.0
-	var h_all := 30.0 + 20.0 * n + 20.0 + (18.0 if two else 0.0)
-	confirm_panel = UiKit.panel_at(Rect2(4, 356.0 - h_all, cw, h_all), 0.98)
-	add_child(confirm_panel)
+	var h_all := 34.0 + 20.0 * n + 20.0 + (18.0 if two else 0.0)
+	var cp := DsKit.window_at(Rect2(4, 356.0 - h_all, cw, h_all), DsKit.WINDOW, 9)
+	confirm_panel = cp
+	add_child(cp)
 	var v := UiKit.vbox(2)
-	confirm_panel.add_child(v)
-	var tb := UiKit.title_bar(I18n.t("b2_confirm_title"), "skills")
+	cp.add_child(v)
+	var tb := UiKit.title_bar(title_txt, "skills")
 	var tl := tb.get_child(tb.get_child_count() - 1) as Label
 	tl.custom_minimum_size = Vector2(cw - 40.0, 0)
+	tl.add_theme_color_override("font_color", Color("#ffe9a0"))
+	tl.add_theme_color_override("font_outline_color", UiKit.OUTLINE)
+	tl.add_theme_constant_override("outline_size", 2)
 	if two:
 		tl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(tb)
@@ -612,14 +589,18 @@ func _draw_confirm() -> void:
 		nm.clip_text = true
 		nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		h.add_child(nm)
-		var dl := UiKit.label(describe_choice(u, confirm_choices.get(int(u["uid"]), {})), UiKit.FONT_SIZE, UiKit.GOLD)
+		var ch: Dictionary = confirm_choices.get(int(u["uid"]), {})
+		var ic := _choice_icon(ch)
+		if ic != "":
+			h.add_child(UiKit.icon_rect(ic, 16))
+		var dl := UiKit.label(describe_choice(u, ch), UiKit.FONT_SIZE, Color("#ffe9a0"))
 		dl.clip_text = true
 		dl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		dl.custom_minimum_size = Vector2(cw - 120.0, 0)
+		dl.custom_minimum_size = Vector2(cw - 140.0, 0)
 		dl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		h.add_child(dl)
 		v.add_child(h)
-	v.add_child(UiKit.label(I18n.t("b2_confirm_hint"), UiKit.FONT_SIZE, UiKit.GOLD_DIM))
+	v.add_child(UiKit.label(I18n.t("b2_confirm_hint"), UiKit.FONT_SIZE, Color("#c8d8ff")))
 
 
 func _close_sub() -> void:
@@ -658,120 +639,140 @@ func _open_list(kind: String) -> void:
 
 func _draw_list() -> void:
 	_close_sub()
-	sub_panel = UiKit.panel_at(Rect2(4, 104, 320, 164), 0.97)
-	add_child(sub_panel)
-	var v := UiKit.vbox(2)
-	sub_panel.add_child(v)
-	var title_key := {"skills": "battle_choose_skill", "items": "battle_choose_item", "swap": "battle_choose_swap", "fulgor": "b2_choose_fulgor"}
+	var sp := Control.new()
+	sp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sub_panel = sp
+	add_child(sp)
+	var lr := LIST_RECT
+	sp.add_child(DsKit.panel_rect(lr, DsKit.WINDOW))
+	var title_key := {"skills": "u3_skills_title", "items": "u3_items_title", "swap": "u3_swap_title", "fulgor": "u3_fulgor_title"}
 	var icon_key := {"skills": "skills", "items": "bag", "swap": "swap", "fulgor": "star"}
-	var tb := UiKit.title_bar(I18n.t(title_key.get(state, "")), icon_key.get(state, ""))
-	v.add_child(tb)
-	if list_rows.size() > 5:
-		var fill := Control.new()
-		fill.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		tb.add_child(fill)
-		tb.add_child(UiKit.label("%d/%d" % [list_index + 1, list_rows.size()], UiKit.FONT_SIZE, UiKit.TEXT_DIM))
-	v.add_child(UiKit.separator())
+	var cmd_key := {"skills": "skills", "items": "items", "swap": "swap", "fulgor": "fulgor"}
+	var tt := I18n.t(title_key.get(state, ""))
+	var rb := DsKit.ribbon(tt, DsKit.CMD_COLORS.get(cmd_key.get(state, "skills"), DsKit.GOLDEN), icon_key.get(state, ""), minf(lr.size.x - 50.0, UiKit.font().get_string_size(tt, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FONT_SIZE).x + 44.0))
+	rb.position = lr.position + Vector2(6, -9)
+	sp.add_child(rb)
 	if list_rows.is_empty():
 		var empty_key := {"skills": "battle_no_skills", "items": "battle_no_items", "swap": "battle_no_reserve", "fulgor": "b2_act_none"}
-		v.add_child(UiKit.label(I18n.t(empty_key.get(state, "")), UiKit.FONT_SIZE, UiKit.TEXT_DIM))
+		var el := UiKit.label(I18n.t(empty_key.get(state, "")), UiKit.FONT_SIZE, UiKit.TEXT_DIM)
+		el.position = lr.position + Vector2(12, 16)
+		sp.add_child(el)
 		return
-	var vis := 5
-	var start := clampi(list_index - 2, 0, maxi(0, list_rows.size() - vis))
-	var lst := UiKit.vbox(0)
-	lst.custom_minimum_size = Vector2(0, vis * 18)
-	v.add_child(lst)
-	for i in range(start, mini(list_rows.size(), start + vis)):
-		lst.add_child(_list_row(list_rows[i], i == list_index))
-	v.add_child(UiKit.separator())
-	var cur: Dictionary = list_rows[list_index]
-	var desc := ""
-	match str(cur["kind"]):
-		"skill", "ultimate":
-			var info: Dictionary = cur["info"]
-			desc = "[color=#98a0b8]%s · %s[/color]  %s" % [I18n.t("skill_type_" + str(info["type"])), I18n.t("target_" + str(info["target"])), str(info["desc"])]
-		"combo":
-			var cinfo: Dictionary = cur["info"]
-			desc = "[color=#ffd86a]%s[/color]  [color=#98a0b8]%s[/color]  %s" % [Combat.combo_names(cur["def"]), I18n.t("target_" + str(cinfo["target"])), str(cinfo["desc"])]
-		"item":
-			var it: Dictionary = cur["item"]
-			desc = I18n.tr_obj(it.get("desc", ""))
-		"swap":
-			var m := Party.member(str(cur["id"]))
-			var s := Stats.get_stats(m)
-			var role := Combat.role_of(str(m.get("classId", "")))
-			desc = "[color=#d8b25a]%s[/color]\n[color=#e0484e]HP[/color] %d/%d   [color=#4a8cf0]MP[/color] %d/%d   [color=#4ccf6a]SP[/color] %d/%d" % [I18n.t("role_" + role) if I18n.has("role_" + role) else role, int(m.get("hp", 0)), int(s["hp"]), int(m.get("mp", 0)), int(s["mp"]), int(m.get("sp", 0)), int(s["sp"])]
-	var rd := UiKit.rich(desc)
-	rd.custom_minimum_size = Vector2(304, 0)
-	v.add_child(rd)
+	if list_rows.size() > LIST_VIS:
+		var cnt := UiKit.label("%d/%d" % [list_index + 1, list_rows.size()], UiKit.FONT_SIZE, Color("#c8d8ff"), true)
+		cnt.position = Vector2(lr.end.x - 50, lr.position.y - 9)
+		cnt.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		cnt.size = Vector2(44, 16)
+		sp.add_child(cnt)
+	var start := clampi(list_index - LIST_VIS / 2, 0, maxi(0, list_rows.size() - LIST_VIS))
+	var rw := lr.size.x - 18.0
+	for k in range(start, mini(list_rows.size(), start + LIST_VIS)):
+		var y := lr.position.y + 12.0 + float(k - start) * LIST_ROW_H
+		var sel := k == list_index
+		var row := _list_row(list_rows[k], sel, rw)
+		row.position = Vector2(lr.position.x + 10, y)
+		sp.add_child(row)
+		if sel:
+			sp.add_child(DsKit.pointer(Vector2(lr.position.x + 2, y + 4)))
+	if start > 0:
+		sp.add_child(_scroll_arrow(Vector2(lr.end.x - 14, lr.position.y + 8), true))
+	if start + LIST_VIS < list_rows.size():
+		sp.add_child(_scroll_arrow(Vector2(lr.end.x - 14, lr.end.y - 12), false))
+	_draw_side(list_rows[list_index])
 
 
-func _list_row(r: Dictionary, sel: bool) -> PanelContainer:
+func _list_row(r: Dictionary, sel: bool, w: float = 214.0) -> Control:
 	var en: bool = r["enabled"]
-	var row := UiKit.list_row(sel)
-	row.custom_minimum_size = Vector2(0, 18)
-	var h := UiKit.hbox(4)
-	row.add_child(h)
+	var row := _row_bar(w, sel, en)
+	var txt_col := Color.WHITE if sel else UiKit.TEXT
+	var ty := 1.0
 	match str(r["kind"]):
 		"ultimate", "combo":
 			var finfo: Dictionary = r["info"]
-			h.add_child(UiKit.icon_rect("star", 16))
-			var fnm := UiKit.label("%s: %s" % [I18n.t("b2_ultimate") if r["kind"] == "ultimate" else I18n.t("b2_combo"), str(finfo["name"])], UiKit.FONT_SIZE, UiKit.GOLD if sel else Color("#ffd86a"))
-			fnm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			fnm.clip_text = true
-			h.add_child(fnm)
+			var ic := UiKit.icon_rect("star", 16)
+			ic.position = Vector2(3, 2)
+			row.add_child(ic)
+			var x_end := w - 4.0
 			if r["kind"] == "combo":
-				for cu in r["units"]:
-					var cid := str(cu.get("member_id", ""))
-					h.add_child(face_rect(face(cid, false, 16), 16, Db.char_color(cid)))
+				var units: Array = r["units"]
+				for j in units.size():
+					var cid := str(units[units.size() - 1 - j].get("member_id", ""))
+					var fr := face_rect(face(cid, false, 16), 16, Db.char_color(cid))
+					x_end -= 19.0
+					fr.position = Vector2(x_end, 0)
+					row.add_child(fr)
+			var fnm := UiKit.label(str(finfo["name"]), UiKit.FONT_SIZE, Color("#fff0a0") if not sel else Color.WHITE, sel)
+			fnm.clip_text = true
+			fnm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			fnm.size = Vector2(x_end - 26.0, 16)
+			fnm.position = Vector2(22, ty)
+			row.add_child(fnm)
 		"skill":
 			var info: Dictionary = r["info"]
-			var el: String = battle.elem_of(info)
-			var ic := "attack"
-			if info["type"] == "heal":
-				ic = "heart"
-			elif info["type"] == "buff":
-				ic = "buff"
-			elif info["type"] == "debuff":
-				ic = "debuff"
-			elif el != "none":
-				ic = el
-			elif str(info.get("anim", "")) in ["arrow", "rain"]:
-				ic = "bow"
-			h.add_child(UiKit.icon_rect(ic, 16))
-			var nm := UiKit.label(str(info["name"]), UiKit.FONT_SIZE, (UiKit.GOLD if sel else UiKit.TEXT) if en else UiKit.TEXT_DISABLED)
-			nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			nm.clip_text = true
-			h.add_child(nm)
-			if ["allEnemies", "allAllies"].has(str(info["target"])):
-				h.add_child(UiKit.icon_rect("party", 16))
+			var ic2 := UiKit.icon_rect(_skill_icon(info), 16)
+			ic2.position = Vector2(3, 2)
+			row.add_child(ic2)
 			var mp := int(info["cost"]["mp"])
-			var sp := int(info["cost"]["sp"])
-			var cost := UiKit.label(BattleText.tx("free") if mp == 0 and sp == 0 else ("%d MP" % mp if mp > 0 else "%d SP" % sp), UiKit.FONT_SIZE, UiKit.TEXT_DIM if (mp == 0 and sp == 0) else (UiKit.MP if mp > 0 else UiKit.SP))
+			var spc := int(info["cost"]["sp"])
+			var cost_txt := BattleText.tx("free") if mp == 0 and spc == 0 else ("%d MP" % mp if mp > 0 else "%d SP" % spc)
+			var cc := UiKit.TEXT_DIM if (mp == 0 and spc == 0) else (Color("#8ac0ff") if mp > 0 else Color("#8af0a0"))
 			if not en:
-				cost.add_theme_color_override("font_color", UiKit.BAD)
-			cost.custom_minimum_size = Vector2(56, 0)
-			cost.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-			h.add_child(cost)
+				cc = UiKit.BAD
+			var cl := UiKit.label(cost_txt, UiKit.FONT_SIZE, cc, sel)
+			var cw2 := UiKit.font().get_string_size(cost_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FONT_SIZE).x
+			cl.position = Vector2(w - 4.0 - cw2, ty)
+			row.add_child(cl)
+			var nx_end := w - 8.0 - cw2
+			if ["allEnemies", "allAllies"].has(str(info["target"])):
+				var pi := UiKit.icon_rect("party", 16)
+				nx_end -= 17.0
+				pi.position = Vector2(nx_end, 2)
+				row.add_child(pi)
+			var nm := UiKit.label(str(info["name"]), UiKit.FONT_SIZE, txt_col if en else UiKit.TEXT_DISABLED, sel and en)
+			nm.clip_text = true
+			nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			nm.size = Vector2(nx_end - 24.0, 16)
+			nm.position = Vector2(22, ty)
+			row.add_child(nm)
 		"item":
 			var it: Dictionary = r["item"]
-			h.add_child(UiKit.icon_rect(str(it.get("icon", "potion")), 16))
-			var nm2 := UiKit.label(Db.item_name(str(r["id"])), UiKit.FONT_SIZE, UiKit.GOLD if sel else Db.tier_color(str(it.get("tier", "common"))))
-			nm2.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			nm2.clip_text = true
-			h.add_child(nm2)
+			var ic3 := UiKit.icon_rect(str(it.get("icon", "potion")), 16)
+			ic3.position = Vector2(3, 2)
+			row.add_child(ic3)
+			var ct := "x%d" % int(r["count"])
+			var ctw := UiKit.font().get_string_size(ct, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FONT_SIZE).x
+			var cl2 := UiKit.label(ct, UiKit.FONT_SIZE, Color("#c8d8ff"), sel)
+			cl2.position = Vector2(w - 4.0 - ctw, ty)
+			row.add_child(cl2)
+			var nx2 := w - 8.0 - ctw
 			var eff: Dictionary = it.get("effect", {}) if it.get("effect") is Dictionary else {}
 			if eff.has("bonus"):
-				h.add_child(UiKit.icon_rect("coin", 16))
-			h.add_child(UiKit.label("x%d" % int(r["count"]), UiKit.FONT_SIZE, UiKit.TEXT_DIM))
+				var bi := UiKit.icon_rect("coin", 16)
+				nx2 -= 17.0
+				bi.position = Vector2(nx2, 2)
+				row.add_child(bi)
+			var nm2 := UiKit.label(Db.item_name(str(r["id"])), UiKit.FONT_SIZE, Color.WHITE if sel else Db.tier_color(str(it.get("tier", "common"))), sel)
+			nm2.clip_text = true
+			nm2.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			nm2.size = Vector2(nx2 - 24.0, 16)
+			nm2.position = Vector2(22, ty)
+			row.add_child(nm2)
 		"swap":
 			var id := str(r["id"])
-			h.add_child(face_rect(face(id, false, 16), 16, Db.char_color(id)))
-			var nm3 := UiKit.label(Db.char_name(id), UiKit.FONT_SIZE, UiKit.GOLD if sel else UiKit.TEXT)
-			nm3.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			h.add_child(nm3)
+			var fr2 := face_rect(face(id, false, 16), 16, Db.char_color(id))
+			fr2.position = Vector2(2, 0)
+			row.add_child(fr2)
 			var m := Party.member(id)
-			h.add_child(UiKit.label("%s %d" % [I18n.t("ui_lv_short"), int(m.get("level", 1))], UiKit.FONT_SIZE, UiKit.TEXT_DIM))
+			var lt := "%s %d" % [I18n.t("ui_lv_short"), int(m.get("level", 1))]
+			var ltw := UiKit.font().get_string_size(lt, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FONT_SIZE).x
+			var ll := UiKit.label(lt, UiKit.FONT_SIZE, Color("#c8d8ff"), sel)
+			ll.position = Vector2(w - 4.0 - ltw, ty)
+			row.add_child(ll)
+			var nm3 := UiKit.label(Db.char_name(id), UiKit.FONT_SIZE, txt_col, sel)
+			nm3.clip_text = true
+			nm3.size = Vector2(w - 32.0 - ltw, 16)
+			nm3.position = Vector2(24, ty)
+			row.add_child(nm3)
 	return row
 
 
@@ -826,19 +827,20 @@ func _draw_info(u: Dictionary) -> void:
 	info_panel = null
 	if u.is_empty():
 		return
-	info_panel = UiKit.panel_at(Rect2(4, 34, 216, 0), 0.94)
-	add_child(info_panel)
+	var ip := DsKit.window_at(Rect2(4, 34, 216, 0), DsKit.DARK if u["side"] == "ally" else Color("#5a1a2a"), 9)
+	info_panel = ip
+	add_child(ip)
 	var v := UiKit.vbox(2)
-	info_panel.add_child(v)
+	ip.add_child(v)
 	var head := UiKit.hbox(6)
 	v.add_child(head)
 	var ally: bool = u["side"] == "ally"
 	head.add_child(face_rect(face_of(u, 32), 32, Db.char_color(str(u.get("member_id", ""))) if ally else Color("#ff5a5a"), ally))
 	var col := UiKit.vbox(0)
 	head.add_child(col)
-	var nm := UiKit.label(str(u["name"]), UiKit.FONT_SIZE, UiKit.GOLD if not u.get("boss", false) else Color("#ff8a6a"))
+	var nm := UiKit.label(str(u["name"]), UiKit.FONT_SIZE, Color("#ffe9a0") if not u.get("boss", false) else Color("#ff8a6a"), true)
 	nm.clip_text = true
-	nm.custom_minimum_size = Vector2(160, 0)
+	nm.custom_minimum_size = Vector2(156, 0)
 	col.add_child(nm)
 	var role := Combat.role_of(str(u.get("class_id", "")))
 	var rh := UiKit.hbox(4)
@@ -848,12 +850,12 @@ func _draw_info(u: Dictionary) -> void:
 	if u.get("boss", false):
 		rh.add_child(UiKit.label(BattleText.tx("boss"), UiKit.FONT_SIZE, Color("#ff6a6a")))
 	col.add_child(rh)
-	var hp := UiKit.stat_bar("hp", int(u["hp"]), int(u["stats"]["hp"]), 200)
+	var hp := UiKit.stat_bar("hp", int(u["hp"]), int(u["stats"]["hp"]), 196)
 	v.add_child(hp)
 	if ally:
 		var h2 := UiKit.hbox(8)
-		h2.add_child(UiKit.stat_bar("mp", int(u["mp"]), int(u["stats"]["mp"]), 96))
-		h2.add_child(UiKit.stat_bar("sp", int(u["sp"]), int(u["stats"]["sp"]), 96))
+		h2.add_child(UiKit.stat_bar("mp", int(u["mp"]), int(u["stats"]["mp"]), 94))
+		h2.add_child(UiKit.stat_bar("sp", int(u["sp"]), int(u["stats"]["sp"]), 94))
 		v.add_child(h2)
 	else:
 		var wr := UiKit.hbox(4)
@@ -889,11 +891,301 @@ func _draw_info(u: Dictionary) -> void:
 	if not Combat.buff_summary(u).is_empty():
 		var st := StatusStrip.new()
 		st.u = u
-		st.custom_minimum_size = Vector2(200, 18)
+		st.custom_minimum_size = Vector2(196, 18)
 		v.add_child(st)
 	if target_all:
 		v.add_child(UiKit.label(I18n.t("battle_all_enemies") if u["side"] == "enemy" else I18n.t("battle_all_allies"), UiKit.FONT_SIZE, UiKit.GOLD))
-	v.add_child(UiKit.label(BattleText.tx("hint_target"), UiKit.FONT_SIZE, UiKit.GOLD_DIM))
+	v.add_child(UiKit.label(BattleText.tx("hint_target"), UiKit.FONT_SIZE, Color("#c8d8ff")))
+
+
+func _actor_expr() -> String:
+	if actor.is_empty():
+		return "neutral"
+	var st: Dictionary = actor.get("stats", {})
+	var hp := float(actor.get("hp", 1)) / maxf(1.0, float(st.get("hp", 1)))
+	if hp < 0.3:
+		return "pain"
+	if Combat.fulgor_full(actor):
+		return "joy"
+	return "neutral"
+
+
+func _draw_log_box() -> void:
+	var cur: Dictionary = battle.current if state != "confirm" else {}
+	cmd_panel.add_child(DsKit.panel_rect(Rect2(4, HUD_Y, LOG_W, HUD_H), DsKit.DARK))
+	var txt := ""
+	var col := DsKit.GOLDEN
+	if state == "confirm":
+		txt = I18n.t("b2_confirm_title")
+	elif not cur.is_empty():
+		txt = BattleText.tx("turn_of", {"name": cur.get("name", "")})
+		col = Db.char_color(str(cur.get("member_id", ""))).darkened(0.1) if cur.get("side") == "ally" else Color("#c83a3a")
+	elif battle.phase == "resolve" or battle.phase == "command":
+		txt = I18n.t("b2_round", {"n": battle.round_n})
+	if txt != "":
+		var rb := DsKit.ribbon(txt, col, "", minf(LOG_W - 12.0, UiKit.font().get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FONT_SIZE).x + 26.0))
+		rb.position = Vector2(10, HUD_Y - 9)
+		cmd_panel.add_child(rb)
+	if state == "confirm":
+		var hl := UiKit.label(I18n.t("b2_confirm_hint"), UiKit.FONT_SIZE, UiKit.GOLD)
+		hl.position = Vector2(14, HUD_Y + 14)
+		cmd_panel.add_child(hl)
+		return
+	_draw_log_lines(Vector2(14, HUD_Y + 12), LOG_W - 24)
+
+
+func _draw_log_lines(pos: Vector2, width: float) -> void:
+	var lines: Array = battle.log_lines
+	var n := lines.size()
+	var rows: Array = []
+	var i := n - 1
+	while i >= 0 and rows.size() < 3:
+		var wl: PackedStringArray = preload("res://scenes/menu/MenuKit.gd").wrap_text(str(lines[i]), width)
+		var chunk: Array = []
+		for t in wl:
+			chunk.append([t, i == n - 1])
+		while rows.size() + chunk.size() > 3 and chunk.size() > 1:
+			chunk.pop_back()
+			var lt: Array = chunk[chunk.size() - 1]
+			lt[0] = str(lt[0]) + "…"
+		if rows.size() + chunk.size() > 3:
+			break
+		rows = chunk + rows
+		i -= 1
+	for k in rows.size():
+		var r: Array = rows[k]
+		var ll := UiKit.label(str(r[0]), UiKit.FONT_SIZE, UiKit.TEXT if r[1] else UiKit.TEXT_DIM, r[1])
+		ll.clip_text = true
+		ll.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		ll.size = Vector2(width, 16)
+		ll.position = pos + Vector2(0, k * 21)
+		cmd_panel.add_child(ll)
+
+
+func _choice_icon(ch: Dictionary) -> String:
+	match str(ch.get("kind", "")):
+		"attack":
+			return "attack"
+		"skill":
+			return _skill_icon(ch.get("info", {}))
+		"ultimate", "combo", "combo_part":
+			return "star"
+		"item":
+			return str(Db.items.get(str(ch.get("item_id", "")), {}).get("icon", "bag"))
+		"guard":
+			return "guard"
+		"swap":
+			return "swap"
+		"flee":
+			return "flee"
+	return ""
+
+
+func _skill_icon(info: Dictionary) -> String:
+	if info.is_empty():
+		return "skills"
+	var el: String = battle.elem_of(info)
+	var t := str(info.get("type", ""))
+	if t == "heal":
+		return "heart"
+	if t == "buff":
+		return "buff"
+	if t == "debuff":
+		return "debuff"
+	if el != "none":
+		return el
+	if str(info.get("anim", "")) in ["arrow", "rain"]:
+		return "bow"
+	return "attack"
+
+
+func _scroll_arrow(pos: Vector2, up: bool) -> Control:
+	var c := Control.new()
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.position = pos
+	c.size = Vector2(8, 5)
+	c.draw.connect(func() -> void:
+		var pts := PackedVector2Array([Vector2(0, 5), Vector2(8, 5), Vector2(4, 0)]) if up else PackedVector2Array([Vector2(0, 0), Vector2(8, 0), Vector2(4, 5)])
+		c.draw_colored_polygon(pts, Color("#ffe9a0"))
+	)
+	return c
+
+
+func _row_bar(w: float, sel: bool, en: bool) -> Control:
+	var c := Control.new()
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.size = Vector2(w, LIST_ROW_H - 1.0)
+	if sel:
+		var bar := DsKit.SelBar.new()
+		bar.focused = true
+		bar.size = c.size
+		c.add_child(bar)
+	return c
+
+
+func _side_line(parent: Control, pos: Vector2, icon_name: String, text: String, col: Color, width: float) -> void:
+	var x := pos.x
+	if icon_name != "":
+		var ic := UiKit.icon_rect(icon_name, 16)
+		ic.position = Vector2(x, pos.y)
+		parent.add_child(ic)
+		x += 18.0
+	var l := UiKit.label(text, UiKit.FONT_SIZE, col)
+	l.clip_text = true
+	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	l.size = Vector2(pos.x + width - x, 16)
+	l.position = Vector2(x, pos.y)
+	parent.add_child(l)
+
+
+func _side_para(parent: Control, text: String, pos: Vector2, width: float, max_lines: int, col: Color = UiKit.TEXT) -> void:
+	var p := preload("res://scenes/menu/MenuKit.gd").para(text, pos, width, col, max_lines)
+	parent.add_child(p)
+
+
+func _info_color(info: Dictionary) -> Color:
+	var el: String = battle.elem_of(info)
+	if el != "none":
+		return DsKit.ELEMENT_COLORS.get(el, DsKit.WINDOW).darkened(0.25)
+	return DsKit.TYPE_COLORS.get(str(info.get("type", "physical")), DsKit.WINDOW)
+
+
+func _draw_side(cur: Dictionary) -> void:
+	var r := SIDE_RECT
+	var sp := sub_panel
+	sp.add_child(DsKit.panel_rect(r, DsKit.DARK))
+	var ix := r.position.x + 8.0
+	var iy := r.position.y + 13.0
+	var rx := ix + 76.0
+	var rw := r.end.x - 8.0 - rx
+	var fw := r.size.x - 16.0
+	var bottom := r.end.y - 8.0
+	var kind := str(cur["kind"])
+	var title := ""
+	var base := DsKit.WINDOW
+	var tex: Texture2D = null
+	match kind:
+		"skill", "ultimate", "combo":
+			var info: Dictionary = cur["info"]
+			title = str(info.get("name", ""))
+			base = _info_color(info)
+			if kind != "skill":
+				base = DsKit.GOLDEN
+			tex = Illus.for_info(info)
+		"item":
+			title = Db.item_name(str(cur["id"]))
+			base = Db.tier_color(str(cur["item"].get("tier", "common"))).darkened(0.3)
+			tex = Illus.item(str(cur["id"]))
+		"swap":
+			title = Db.char_name(str(cur["id"]))
+			base = Db.char_color(str(cur["id"])).darkened(0.2)
+	var rb := DsKit.ribbon(title, base, "", r.size.x - 12.0)
+	rb.position = r.position + Vector2(6, -9)
+	sp.add_child(rb)
+	if kind == "swap":
+		var id := str(cur["id"])
+		var pbx := DsKit.portrait_box(id, 64, Db.char_color(id))
+		pbx.position = Vector2(ix, iy)
+		sp.add_child(pbx)
+	else:
+		var fr := DsKit.illus_frame(tex, base, 64)
+		fr.position = Vector2(ix, iy)
+		sp.add_child(fr)
+	var y := iy
+	match kind:
+		"skill", "ultimate", "combo":
+			var info2: Dictionary = cur["info"]
+			var el: String = battle.elem_of(info2)
+			_side_line(sp, Vector2(rx, y), DsKit.element_icon(el), DsKit.element_name(el), DsKit.ELEMENT_COLORS.get(el, UiKit.TEXT), rw)
+			y += 17.0
+			if kind == "skill":
+				var mp := int(info2["cost"]["mp"])
+				var spc := int(info2["cost"]["sp"])
+				var ctx := I18n.t("skill_cost_free")
+				var ccol := UiKit.TEXT_DIM
+				var cic := ""
+				if mp > 0:
+					ctx = I18n.t("skill_cost_mp", {"n": mp})
+					ccol = Color("#8ac0ff") if int(actor.get("mp", 0)) >= mp else UiKit.BAD
+					cic = "mp"
+				elif spc > 0:
+					ctx = I18n.t("skill_cost_sp", {"n": spc})
+					ccol = Color("#8af0a0") if int(actor.get("sp", 0)) >= spc else UiKit.BAD
+					cic = "sp"
+				_side_line(sp, Vector2(rx, y), cic, ctx, ccol, rw)
+			else:
+				_side_line(sp, Vector2(rx, y), "star", "100%", Color("#ffd86a"), rw)
+			y += 17.0
+			var pv := float(info2.get("power", 0.0))
+			var hits := int(info2.get("hits", 1))
+			var ptxt := "%s %s" % [I18n.t("u3_power"), str(snappedf(pv, 0.01)) if pv > 0.0 else "—"]
+			_side_line(sp, Vector2(rx, y), "attack", ptxt, UiKit.TEXT, rw)
+			y += 17.0
+			var pr := int(info2.get("priority", 0))
+			var prt := ("+%d" % pr) if pr > 0 else str(pr)
+			if hits > 1:
+				prt += "  " + I18n.t("u3_hits", {"n": hits})
+			_side_line(sp, Vector2(rx, y), "speed", prt, Color("#8affa0") if pr > 0 else (Color("#ff9a6a") if pr < 0 else UiKit.TEXT_DIM), rw)
+			var by := iy + 74.0
+			var tkey := "skill_type_" + str(info2.get("type", "physical"))
+			var ttxt := I18n.t(tkey) if I18n.has(tkey) else str(info2.get("type", ""))
+			if kind == "ultimate":
+				ttxt = I18n.t("b2_ultimate")
+			elif kind == "combo":
+				ttxt = "%s · %s" % [I18n.t("b2_combo"), Combat.combo_names(cur["def"])]
+			_side_line(sp, Vector2(ix, by), "skills", ttxt, DsKit.TYPE_COLORS.get(str(info2.get("type", "")), UiKit.GOLD).lerp(Color.WHITE, 0.35), fw)
+			by += 17.0
+			var tg := str(info2.get("target", "enemy"))
+			_side_line(sp, Vector2(ix, by), "party" if tg.begins_with("all") else "eye", I18n.t("target_" + tg) if I18n.has("target_" + tg) else tg, UiKit.TEXT, fw)
+			by += 19.0
+			sp.add_child(_sep(Vector2(ix, by - 2), fw))
+			_side_para(sp, str(info2.get("desc", "")), Vector2(ix, by), fw, int((bottom - by) / 16.0))
+		"item":
+			var it: Dictionary = cur["item"]
+			var tier := str(it.get("tier", "common"))
+			_side_line(sp, Vector2(rx, y), "", Db.tier_name(tier), Db.tier_color(tier), rw)
+			y += 17.0
+			_side_line(sp, Vector2(rx, y), "bag", "x%d" % int(cur["count"]), Color("#c8d8ff"), rw)
+			y += 17.0
+			var lines: Array = preload("res://scenes/menu/MenuKit.gd").item_effect_lines(it)
+			for k in mini(2, lines.size()):
+				_side_line(sp, Vector2(rx, y), "", str(lines[k]), UiKit.GOOD, rw)
+				y += 17.0
+			var by2 := iy + 74.0
+			var mode := Combat.item_target_mode(it)
+			var tkey2 := "target_" + ("allAllies" if mode == "allAllies" else ("allEnemies" if mode == "allEnemies" else ("enemy" if mode == "enemy" else ("self" if mode == "none" else "ally"))))
+			_side_line(sp, Vector2(ix, by2), "party" if mode.begins_with("all") else "eye", I18n.t(tkey2), UiKit.TEXT, fw)
+			by2 += 17.0
+			for k in range(2, lines.size()):
+				if by2 > bottom - 32.0:
+					break
+				_side_line(sp, Vector2(ix, by2), "", str(lines[k]), UiKit.GOOD, fw)
+				by2 += 17.0
+			by2 += 2.0
+			sp.add_child(_sep(Vector2(ix, by2 - 2), fw))
+			_side_para(sp, I18n.tr_obj(it.get("desc", "")), Vector2(ix, by2), fw, int((bottom - by2) / 16.0))
+		"swap":
+			var m := Party.member(str(cur["id"]))
+			var s := Stats.get_stats(m)
+			var role := Combat.role_of(str(m.get("classId", "")))
+			_side_line(sp, Vector2(rx, y), "", "%s %d" % [I18n.t("ui_lv_short"), int(m.get("level", 1))], UiKit.GOLD, rw)
+			y += 17.0
+			_side_line(sp, Vector2(rx, y), Combat.ROLE_ICONS.get(role, "sword"), I18n.t("role_" + role) if I18n.has("role_" + role) else role, UiKit.TEXT, rw)
+			var by3 := iy + 76.0
+			for k in ["hp", "mp", "sp"]:
+				var sb := UiKit.stat_bar(k, int(m.get(k, 0)), int(s[k]), int(fw))
+				sb.position = Vector2(ix, by3)
+				sp.add_child(sb)
+				by3 += 24.0
+
+
+func _sep(pos: Vector2, w: float) -> Control:
+	var c := ColorRect.new()
+	c.color = Color(0.55, 0.65, 1.0, 0.35)
+	c.position = pos
+	c.size = Vector2(w, 1)
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return c
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -1415,7 +1707,8 @@ class StatusStrip extends Control:
 class PartyCard extends Control:
 	var hud: Node
 	var u: Dictionary = {}
-	var panel: PanelContainer
+	var panel: Control
+	var sel_frame: DsKit.SelFrame
 	var face_tr: PanelContainer
 	var name_l: Label
 	var hp_l: Label
@@ -1427,75 +1720,92 @@ class PartyCard extends Control:
 	var status: StatusStrip
 	var ko_l: Label
 	var raise := 0.0
+	var cur_state := -1
 
 	func build() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var w := size.x
-		panel = UiKit.panel_at(Rect2(0, 0, w, size.y), 0.95)
+		panel = Control.new()
+		panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		panel.size = size
+		panel.draw.connect(_draw_panel)
 		add_child(panel)
 		var hd := Art.has_hd_portrait(str(u.get("member_id", "")))
 		var mid := str(u.get("member_id", ""))
-		face_tr = hud.face_rect(BattleHud.face(mid, false, 32), 32, Db.char_color(mid), hd)
-		face_tr.position = Vector2(4, 4)
+		face_tr = hud.face_rect(BattleHud.face(mid, false, 28), 28, Db.char_color(mid), hd)
+		face_tr.position = Vector2(5, 5)
 		add_child(face_tr)
-		name_l = UiKit.label(str(u["name"]), UiKit.FONT_SIZE, UiKit.TEXT)
-		name_l.position = Vector2(42, 2)
-		name_l.size = Vector2(w - 46, 16)
+		name_l = UiKit.label(str(u["name"]), UiKit.FONT_SIZE, Color.WHITE, true)
 		name_l.clip_text = true
+		name_l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		name_l.size = Vector2(w - 42, 16)
+		name_l.position = Vector2(38, 3)
 		add_child(name_l)
 		status = StatusStrip.new()
 		status.u = u
-		status.position = Vector2(42, 20)
-		status.size = Vector2(w - 46, 16)
+		status.position = Vector2(38, 18)
+		status.size = Vector2(w - 42, 16)
 		add_child(status)
-		var lv := UiKit.label("%s%d" % [I18n.t("ui_lv_short"), int(u.get("level", 1))], UiKit.FONT_SIZE, UiKit.TEXT_DIM)
-		lv.position = Vector2(42, 19)
+		var lv := UiKit.label("%s%d" % [I18n.t("ui_lv_short"), int(u.get("level", 1))], UiKit.FONT_SIZE, Color("#c8d8ff"))
+		lv.position = Vector2(38, 17)
 		lv.name = "Lv"
 		add_child(lv)
-		var hpk := UiKit.label(BattleText.stat_short("hp"), UiKit.FONT_SIZE, UiKit.HP)
-		hpk.position = Vector2(4, 38)
+		var hpk := UiKit.label(BattleText.stat_short("hp"), UiKit.FONT_SIZE, Color("#ff8a8a"), true)
+		hpk.position = Vector2(6, 37)
 		add_child(hpk)
-		hp_l = UiKit.label("", UiKit.FONT_SIZE, UiKit.TEXT)
-		hp_l.position = Vector2(20, 38)
-		hp_l.size = Vector2(w - 24, 16)
+		hp_l = UiKit.label("", UiKit.FONT_SIZE, Color.WHITE, true)
+		hp_l.position = Vector2(20, 37)
 		hp_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		hp_l.size = Vector2(w - 26, 16)
 		add_child(hp_l)
-		hp_b = UiKit.bar("hp", 1, 1, int(w - 8), 5)
-		hp_b.position = Vector2(4, 55)
+		hp_b = UiKit.bar("hp", 1, 1, int(w - 12), 6)
+		hp_b.position = Vector2(6, 54)
 		add_child(hp_b)
-		var half := floorf((w - 12) * 0.5)
-		var mpk := UiKit.label(BattleText.stat_short("mp"), UiKit.FONT_SIZE, UiKit.MP)
-		mpk.position = Vector2(4, 61)
+		var half := floorf((w - 16) * 0.5)
+		var mpk := UiKit.label(BattleText.stat_short("mp"), UiKit.FONT_SIZE, Color("#8ac0ff"), true)
+		mpk.position = Vector2(6, 60)
 		add_child(mpk)
-		mp_l = UiKit.label("", UiKit.FONT_SIZE, UiKit.TEXT)
-		mp_l.position = Vector2(4, 61)
-		mp_l.size = Vector2(half, 16)
+		mp_l = UiKit.label("", UiKit.FONT_SIZE, Color.WHITE)
+		mp_l.position = Vector2(6, 60)
 		mp_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		mp_l.size = Vector2(half, 16)
 		add_child(mp_l)
-		mp_b = UiKit.bar("mp", 1, 1, int(half), 3)
-		mp_b.position = Vector2(4, 78)
+		mp_b = UiKit.bar("mp", 1, 1, int(half), 4)
+		mp_b.position = Vector2(6, 76)
 		add_child(mp_b)
-		var spk := UiKit.label(BattleText.stat_short("sp"), UiKit.FONT_SIZE, UiKit.SP)
-		spk.position = Vector2(8 + half, 61)
+		var spk := UiKit.label(BattleText.stat_short("sp"), UiKit.FONT_SIZE, Color("#8af0a0"), true)
+		spk.position = Vector2(10 + half, 60)
 		add_child(spk)
-		sp_l = UiKit.label("", UiKit.FONT_SIZE, UiKit.TEXT)
-		sp_l.position = Vector2(8 + half, 61)
-		sp_l.size = Vector2(half, 16)
+		sp_l = UiKit.label("", UiKit.FONT_SIZE, Color.WHITE)
+		sp_l.position = Vector2(10 + half, 60)
 		sp_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		sp_l.size = Vector2(half, 16)
 		add_child(sp_l)
-		sp_b = UiKit.bar("sp", 1, 1, int(half), 3)
-		sp_b.position = Vector2(8 + half, 78)
+		sp_b = UiKit.bar("sp", 1, 1, int(half), 4)
+		sp_b.position = Vector2(10 + half, 76)
 		add_child(sp_b)
 		ko_l = UiKit.label(BattleText.tx("ko"), UiKit.FONT_SIZE, Color("#ff6b6b"), true)
-		ko_l.position = Vector2(42, 19)
+		ko_l.position = Vector2(38, 17)
 		ko_l.visible = false
 		add_child(ko_l)
 		var fb := FulgorBar.new()
 		fb.u = u
-		fb.position = Vector2(42, 36)
-		fb.size = Vector2(w - 46, 3)
+		fb.position = Vector2(38, 34)
+		fb.size = Vector2(w - 44, 4)
 		add_child(fb)
+		sel_frame = DsKit.SelFrame.new()
+		sel_frame.size = size
+		sel_frame.visible = false
+		add_child(sel_frame)
 		refresh(false)
+
+	func _draw_panel() -> void:
+		var is_cur: bool = hud != null and hud.battle != null and hud.battle.current == u
+		var dead: bool = not u.get("alive", true)
+		var base := DsKit.WINDOW if is_cur else (Color("#3a2030") if dead else DsKit.DARK)
+		DsKit.draw_window(panel, Rect2(Vector2.ZERO, panel.size), base)
+		var cc := Db.char_color(str(u.get("member_id", "")))
+		panel.draw_rect(Rect2(4, panel.size.y - 6, panel.size.x - 8, 2), Color(cc.r, cc.g, cc.b, 0.85))
 
 	func refresh(animate: bool = true) -> void:
 		if u.is_empty():
@@ -1508,7 +1818,7 @@ class PartyCard extends Control:
 		mp_b.set_values(float(u["mp"]), float(st["mp"]), animate)
 		sp_b.set_values(float(u["sp"]), float(st["sp"]), animate)
 		var low := float(u["hp"]) / maxf(1.0, float(st["hp"])) < 0.3
-		hp_l.add_theme_color_override("font_color", Color("#ff8a5a") if low and u["alive"] else UiKit.TEXT)
+		hp_l.add_theme_color_override("font_color", Color("#ff9a5a") if low and u["alive"] else Color.WHITE)
 		var is_cur: bool = hud.battle.current == u
 		var lvn: Label = get_node_or_null("Lv")
 		var has_status := not BattleFx.status_entries(u).is_empty()
@@ -1518,15 +1828,16 @@ class PartyCard extends Control:
 		status.visible = not dead
 		ko_l.visible = dead
 		face_tr.modulate = Color(0.35, 0.32, 0.4, 0.85) if dead else Color.WHITE
-		var sb: StyleBoxFlat = UiKit.panel_style(0.95, UiKit.GOLD if is_cur else UiKit.GOLD_DIM, UiKit.NAVY_LIGHT if is_cur else UiKit.NAVY)
-		if is_cur:
-			sb.set_border_width_all(2)
-		panel.add_theme_stylebox_override("panel", sb)
-		var target_y := -4.0 if is_cur else 0.0
+		var cs := (1 if is_cur else 0) + (2 if dead else 0)
+		if cs != cur_state:
+			cur_state = cs
+			panel.queue_redraw()
+		sel_frame.visible = is_cur
+		var target_y := -5.0 if is_cur else 0.0
 		if absf(raise - target_y) > 0.1:
 			raise = target_y
 			var tw := create_tween()
-			tw.tween_property(self, "position:y", 272.0 + target_y, 0.12)
+			tw.tween_property(self, "position:y", BattleHud.HUD_Y + target_y, 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 class FulgorBar extends Control:
@@ -1544,13 +1855,28 @@ class FulgorBar extends Control:
 		if u.is_empty() or not u.get("alive", false):
 			return
 		var f := clampf(float(u.get("fulgor", 0)) / float(Combat.FULGOR_MAX), 0.0, 1.0)
-		draw_rect(Rect2(-1, -1, size.x + 2, size.y + 2), Color(0.02, 0.02, 0.05))
-		draw_rect(Rect2(0, 0, size.x, size.y), Color(0.2, 0.16, 0.08))
-		var col := Color("#ffb83a")
+		draw_rect(Rect2(-1, -1, size.x + 2, size.y + 2), DsKit.OUT)
+		draw_rect(Rect2(0, 0, size.x, size.y), Color(0.22, 0.15, 0.05))
+		var col := Color("#ffa82a")
+		var hi := Color("#ffe27a")
 		if f >= 1.0:
-			col = Color("#ffe27a").lerp(Color.WHITE, 0.5 + 0.5 * sin(t * 8.0))
-		if f > 0.0:
-			draw_rect(Rect2(0, 0, floorf(size.x * f), size.y), col)
+			var k := 0.5 + 0.5 * sin(t * 8.0)
+			col = Color("#ffd23a").lerp(Color.WHITE, 0.35 * k)
+			hi = Color.WHITE
+		var fw := floorf(size.x * f)
+		if fw > 0.0:
+			draw_rect(Rect2(0, 0, fw, size.y), col)
+			draw_rect(Rect2(0, 0, fw, 1), hi)
+			if size.y >= 3.0:
+				draw_rect(Rect2(0, size.y - 1, fw, 1), col.darkened(0.3))
+		var seg := maxf(6.0, floorf(size.x / 5.0))
+		var x := seg
+		while x < size.x - 1.0:
+			draw_rect(Rect2(floorf(x), 0, 1, size.y), Color(0, 0, 0, 0.45))
+			x += seg
+		if f >= 1.0:
+			var sx := fmod(t * 60.0, size.x + 10.0) - 5.0
+			draw_rect(Rect2(clampf(sx, 0.0, size.x - 2.0), 0, 2, size.y), Color(1, 1, 1, 0.8))
 
 
 class VictoryRow extends Control:
@@ -1583,8 +1909,8 @@ class VictoryRow extends Control:
 			gtx += "  +%d %s" % [int(row["ap"]), I18n.t("prog_ap")]
 		gain_l = UiKit.label(gtx, UiKit.FONT_SIZE, UiKit.XP)
 		gain_l.position = Vector2(236, 0)
-		gain_l.size = Vector2(192, 16)
 		gain_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		gain_l.size = Vector2(192, 16)
 		add_child(gain_l)
 		bar = UiKit.bar("xp", 0, 1, 388, 5)
 		bar.position = Vector2(40, 20)
@@ -1607,9 +1933,9 @@ class VictoryRow extends Control:
 			if not news.is_empty():
 				txt += "\n" + BattleText.tx("new_skill", {"name": ", ".join(news)})
 			extra = UiKit.label(txt, UiKit.FONT_SIZE, Color("#b8f0ff"))
-			extra.position = Vector2(40, 28)
-			extra.size = Vector2(388, 34 if not news.is_empty() else 16)
 			extra.clip_text = true
+			extra.size = Vector2(388, 34 if not news.is_empty() else 16)
+			extra.position = Vector2(40, 28)
 			extra.modulate.a = 0.0
 			add_child(extra)
 		_apply_p(0.0)

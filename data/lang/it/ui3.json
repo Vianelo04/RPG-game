@@ -1,0 +1,20 @@
+{
+ "u3_cmd_attack": "Attacca",
+ "u3_cmd_skills": "Tecnica",
+ "u3_cmd_items": "Oggetto",
+ "u3_cmd_guard": "Difesa",
+ "u3_cmd_swap": "Cambio",
+ "u3_cmd_flee": "Fuga",
+ "u3_cmd_fulgor": "Supremo",
+ "u3_priority": "Priorità",
+ "u3_power": "Potenza",
+ "u3_fulgor_cost": "Fulgore pieno",
+ "u3_skills_title": "Tecniche",
+ "u3_items_title": "Oggetti",
+ "u3_swap_title": "Riserva",
+ "u3_fulgor_title": "Supremo e Combo",
+ "u3_hits": "{n} colpi",
+ "u3_owned": "x{n} nella borsa",
+ "u3_lv_turn": "Lv.{n}",
+ "u3_info": "Dettagli"
+}

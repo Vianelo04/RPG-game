@@ -44,15 +44,11 @@ func _ready() -> void:
 	UiKit.full_rect(self)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	theme = UiKit.make_theme()
-	var bg := ColorRect.new()
-	bg.color = Color(UiKit.NAVY_DARK.r, UiKit.NAVY_DARK.g, UiKit.NAVY_DARK.b, 0.9)
-	UiKit.full_rect(bg)
-	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(bg)
-	add_child(UiKit.panel_at(COL))
-	add_child(UiKit.panel_at(CONTENT))
-	add_child(K.rect(Rect2(CONTENT.position.x + 8, 292, CONTENT.size.x - 16, 1), UiKit.GOLD_DIM))
-	add_child(UiKit.panel_at(BOTTOM))
+	add_child(DsKit.backdrop())
+	add_child(DsKit.panel_rect(COL, DsKit.WINDOW))
+	add_child(DsKit.panel_rect(CONTENT, DsKit.WINDOW))
+	add_child(K.rect(Rect2(CONTENT.position.x + 8, 292, CONTENT.size.x - 16, 1), Color(0.75, 0.85, 1.0, 0.45)))
+	add_child(DsKit.panel_rect(BOTTOM, DsKit.DEEP))
 	_col = _layer()
 	_strip = _layer()
 	_bottom = _layer()
@@ -81,6 +77,8 @@ func _ready() -> void:
 	tw.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	tw.tween_property(self, "modulate:a", 1.0, 0.12)
 	tw.parallel().tween_property(self, "position:y", 0.0, 0.18).from(8.0).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_slide_in(_col, Vector2(-12, 0))
+	_slide_in(_strip, Vector2(0, -8))
 	Sfx.play("open")
 	Tutorial.trigger("menu")
 	if _start_tab != "":
@@ -151,22 +149,35 @@ func _build_col() -> void:
 	UiKit.clear(_col)
 	for i in TABS.size():
 		var y := COL.position.y + 12 + i * ENTRY_STEP
-		var r := Rect2(COL.position.x + 6, y, COL.size.x - 12, ENTRY_H)
+		var r := Rect2(COL.position.x + 10, y, COL.size.x - 18, ENTRY_H)
 		var sel := i == tab
-		if sel:
-			_col.add_child(K.rect(r, UiKit.SELECT if focus == "tabs" else UiKit.NAVY_LIGHT))
-			_col.add_child(K.rect(Rect2(r.position, Vector2(2, r.size.y)), UiKit.GOLD if focus == "tabs" else UiKit.GOLD_DIM))
+		var id := str(TABS[i]["id"])
+		var tc: Color = DsKit.TAB_COLORS.get(id, DsKit.WINDOW)
+		var chip := DsKit.Chip.new()
+		chip.base = tc if sel else Color("#22305e")
+		chip.sel = sel and focus == "tabs"
+		chip.position = r.position
+		chip.size = r.size
+		_col.add_child(chip)
+		var plate := DsKit.Chip.new()
+		plate.base = tc
+		plate.position = r.position + Vector2(4, 4)
+		plate.size = Vector2(20, 20)
+		_col.add_child(plate)
 		var ic := K.icon(str(TABS[i]["icon"]), 16)
-		ic.position = Vector2(r.position.x + 8, y + 6)
+		ic.position = Vector2(r.position.x + 6, y + 6)
 		ic.size = Vector2(16, 16)
-		ic.modulate = Color.WHITE if sel else Color(0.8, 0.82, 0.9)
 		_col.add_child(ic)
-		_col.add_child(K.lbl(tab_label(i), UiKit.GOLD if sel else UiKit.TEXT, Vector2(r.position.x + 30, y + 6), r.size.x - 44))
-		if str(TABS[i]["id"]) == "items" and not Game.state.is_empty() and Inventory.new_count() > 0:
+		var lb := UiKit.label(tab_label(i), UiKit.FONT_SIZE, Color.WHITE if sel else Color("#c8d0e8"), sel)
+		lb.clip_text = true
+		lb.size = Vector2(r.size.x - 44, 16)
+		lb.position = Vector2(r.position.x + 30, y + 5)
+		_col.add_child(lb)
+		if sel and focus == "tabs":
+			_col.add_child(DsKit.pointer(Vector2(r.position.x - 8, y + 8)))
+		if id == "items" and not Game.state.is_empty() and Inventory.new_count() > 0:
 			_col.add_child(K.rect(Rect2(r.end.x - 11, y + 10, 8, 8), UiKit.OUTLINE))
 			_col.add_child(K.rect(Rect2(r.end.x - 10, y + 11, 6, 6), UiKit.GOOD))
-		if i < TABS.size() - 1 and not sel and i + 1 != tab:
-			_col.add_child(K.rect(Rect2(r.position.x + 8, y + ENTRY_STEP - 4, r.size.x - 16, 1), K.SUB_BORDER))
 
 
 func badge_anchor() -> Vector2:
@@ -199,20 +210,25 @@ func member_card(id: String, r: Rect2, selected: bool) -> Control:
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var m := Party.member(id)
 	var s := Stats.get_stats(m)
-	c.add_child(K.box(Rect2(Vector2.ZERO, r.size), UiKit.SELECT if selected else UiKit.NAVY, UiKit.GOLD if selected else UiKit.GOLD_DIM))
+	var cc := Db.char_color(id)
+	c.add_child(DsKit.panel_rect(Rect2(Vector2.ZERO, r.size), DsKit.WINDOW if selected else cc.lerp(DsKit.DARK, 0.7)))
 	var lv := "%s%d" % [I18n.t("ui_lv_short"), int(m.get("level", 1))]
 	var lvw := K.text_width(lv)
-	c.add_child(K.lbl(Db.char_name(id), UiKit.GOLD if selected else UiKit.TEXT, Vector2(6, 2), r.size.x - 16 - lvw))
-	c.add_child(K.lbl(lv, UiKit.TEXT_DIM, Vector2(r.size.x - 6 - lvw, 2)))
-	var f := K.face(id, 40, Db.char_color(id) if selected else UiKit.GOLD_DIM)
-	f.position = Vector2(6, 19)
+	var nl := UiKit.label(Db.char_name(id), UiKit.FONT_SIZE, Color.WHITE, true)
+	nl.clip_text = true
+	nl.size = Vector2(r.size.x - 16 - lvw, 16)
+	nl.position = Vector2(6, 3)
+	c.add_child(nl)
+	c.add_child(K.lbl(lv, Color("#c8d8ff"), Vector2(r.size.x - 6 - lvw, 3)))
+	var f := K.face(id, 38, cc.lerp(Color.WHITE, 0.3) if selected else cc)
+	f.position = Vector2(6, 21)
 	if int(m.get("hp", 0)) <= 0:
 		f.modulate = Color(1.0, 0.45, 0.45, 0.8)
 	c.add_child(f)
 	if int(m.get("statPoints", 0)) > 0 or Progression.has_pending(m) or Progression.can_afford_any(m):
-		c.add_child(K.rect(Rect2(40, 17, 8, 8), UiKit.OUTLINE))
-		c.add_child(K.rect(Rect2(41, 18, 6, 6), UiKit.XP))
-	var bx := 54.0
+		c.add_child(K.rect(Rect2(39, 19, 8, 8), UiKit.OUTLINE))
+		c.add_child(K.rect(Rect2(40, 20, 6, 6), UiKit.XP))
+	var bx := 50.0
 	var bw := r.size.x - bx - 6
 	var rows := [["hp", m.get("hp", 0), s["hp"]], ["mp", m.get("mp", 0), s["mp"]], ["sp", m.get("sp", 0), s["sp"]]]
 	for j in rows.size():
@@ -220,6 +236,10 @@ func member_card(id: String, r: Rect2, selected: bool) -> Control:
 		b.digits = true
 		b.position = Vector2(bx, 23 + j * 12)
 		c.add_child(b)
+	if selected:
+		var sf := DsKit.SelFrame.new()
+		sf.size = r.size
+		c.add_child(sf)
 	return c
 
 
@@ -362,6 +382,7 @@ func _after_input() -> void:
 func _select_tab(i: int) -> void:
 	var old := current()
 	old.visible = false
+	var dir := 1.0 if i >= tab else -1.0
 	tab = i
 	var node := current()
 	node.visible = true
@@ -369,6 +390,20 @@ func _select_tab(i: int) -> void:
 	node.refresh()
 	Sfx.play("cursor")
 	refresh_chrome()
+	_slide_in(node, Vector2(14.0 * dir, 0), TAB_ORIGIN)
+	_slide_in(_strip, Vector2(0, -4))
+
+
+func _slide_in(n: Control, off: Vector2, home: Vector2 = Vector2.ZERO) -> void:
+	if n == null or not is_instance_valid(n):
+		return
+	n.position = home + off
+	n.modulate.a = 0.0
+	var tw := n.create_tween()
+	tw.set_ignore_time_scale(true)
+	tw.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tw.tween_property(n, "position", home, 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(n, "modulate:a", 1.0, 0.12)
 
 
 func switch_tab(dir: int) -> void:

@@ -35,11 +35,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	theme = UiKit.make_theme()
 	shop = Db.shops.get(shop_id, {})
-	var bg := ColorRect.new()
-	bg.color = Color(UiKit.NAVY_DARK.r, UiKit.NAVY_DARK.g, UiKit.NAVY_DARK.b, 0.92)
-	UiKit.full_rect(bg)
-	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(bg)
+	add_child(DsKit.backdrop())
 	_layer = Control.new()
 	_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	UiKit.full_rect(_layer)
@@ -144,7 +140,7 @@ func refresh() -> void:
 
 
 func _build_head() -> void:
-	_add(UiKit.panel_at(HEAD))
+	_add(DsKit.window_at(HEAD))
 	var ic := K.icon("coin")
 	ic.position = HEAD.position + Vector2(10, 8)
 	ic.size = Vector2(16, 16)
@@ -162,7 +158,7 @@ func _build_head() -> void:
 
 
 func _build_keeper() -> void:
-	_add(UiKit.panel_at(KEEP))
+	_add(DsKit.window_at(KEEP))
 	var kid := keeper()
 	var f := K.face(kid, 96, Db.char_color(kid) if kid != "" else UiKit.GOLD)
 	f.position = KEEP.position + Vector2((KEEP.size.x - 98) / 2.0, 10)
@@ -185,7 +181,7 @@ func _build_keeper() -> void:
 
 
 func _build_list(list: Array) -> void:
-	_add(UiKit.panel_at(LIST))
+	_add(DsKit.window_at(LIST))
 	var x := LIST.position.x + 8
 	var w := LIST.size.x - 16
 	if list.is_empty():
@@ -229,7 +225,7 @@ func _anyone_can(item_id: String) -> bool:
 
 
 func _build_detail(list: Array) -> void:
-	_add(UiKit.panel_at(DETAIL))
+	_add(DsKit.window_at(DETAIL))
 	if list.is_empty():
 		return
 	var e: Dictionary = list[index[tab]]
@@ -237,23 +233,30 @@ func _build_detail(list: Array) -> void:
 	var x := DETAIL.position.x + 8
 	var w := DETAIL.size.x - 16
 	var y := DETAIL.position.y + 8
-	var big := K.icon(str(it.get("icon", "potion")), 32)
-	big.position = Vector2(x, y)
-	big.size = Vector2(32, 32)
-	_add(big)
-	_add(K.lbl(Db.item_name(str(e["id"])), UiKit.tier_color(str(it.get("tier", "common"))), Vector2(x + 38, y), w - 38))
+	var tier := str(it.get("tier", "common"))
+	var fr := DsKit.illus_frame(Illus.item(str(e["id"])), UiKit.tier_color(tier).darkened(0.3), 64)
+	fr.position = Vector2(x, y + 2)
+	_add(fr)
+	var rx := x + 76
+	var rw := w - 76
+	var nm := K.para(Db.item_name(str(e["id"])), Vector2(rx, y), rw, UiKit.tier_color(tier), 2)
+	_add(nm)
+	var ry := y + nm.size.y
 	var kind := str(it.get("kind", ""))
-	_add(K.lbl("%s · %s" % [Db.tier_name(str(it.get("tier", "common"))), I18n.t("kind_" + kind) if I18n.has("kind_" + kind) else kind], UiKit.TEXT_DIM, Vector2(x + 38, y + 16), w - 38))
-	y += 38
+	_add(K.lbl(Db.tier_name(tier), UiKit.TEXT_DIM, Vector2(rx, ry), rw))
+	ry += K.LINE
+	_add(K.lbl(I18n.t("kind_" + kind) if I18n.has("kind_" + kind) else kind, UiKit.TEXT_DIM, Vector2(rx, ry), rw))
+	ry += K.LINE
+	var owned := I18n.t("shop_owned", {"n": Inventory.count(str(e["id"]))})
+	_add(K.lbl(owned, Color("#c8d8ff"), Vector2(rx, ry), rw))
+	y += 76
 	var d := K.para(I18n.tr_obj(it.get("desc", "")), Vector2(x, y), w, UiKit.TEXT, 3)
 	_add(d)
 	y += d.size.y + 2
 	for line in K.item_effect_lines(it):
 		_add(K.lbl(str(line), UiKit.GOOD, Vector2(x, y), w))
 		y += K.LINE
-	var owned := I18n.t("shop_owned", {"n": Inventory.count(str(e["id"]))})
-	_add(K.lbl(owned, UiKit.TEXT_DIM, Vector2(x, y), w))
-	y += K.LINE + 4
+	y += 4
 	if not EQUIP_KINDS.has(kind):
 		return
 	_add(K.rect(Rect2(x - 2, y, w + 4, 1), K.SUB_BORDER))
@@ -303,7 +306,7 @@ func _build_detail(list: Array) -> void:
 
 
 func _build_bottom() -> void:
-	_add(UiKit.panel_at(BOTTOM))
+	_add(DsKit.window_at(BOTTOM, DsKit.DEEP))
 	var g := K.icon("gold")
 	g.position = BOTTOM.position + Vector2(8, 4)
 	g.size = Vector2(16, 16)
@@ -324,7 +327,7 @@ func _build_qty() -> void:
 	var price := int(e["price"])
 	var total := n * price
 	var r := Rect2(176, 112, 288, 136)
-	_add(UiKit.panel_at(r))
+	_add(DsKit.window_at(r))
 	var x := r.position.x + 12
 	var w := r.size.x - 24
 	_add(K.lbl(I18n.t("shop_buy") if tab == 0 else I18n.t("shop_sell"), UiKit.TEXT_DIM, Vector2(x, r.position.y + 8), w))

@@ -40,6 +40,98 @@ const DIGITS := {
 static var _dot_tex: Texture2D
 static var _soft_tex: Texture2D
 static var _add_mat: CanvasItemMaterial
+static var _fx_man: Dictionary = {}
+static var _fx_tex: Dictionary = {}
+
+const AURA_BY_EL := {"fire": "aura_fire", "holy": "aura_gold", "light": "aura_gold", "thunder": "aura_gold", "dark": "aura_purple", "ice": "aura_blue", "wind": "aura_green", "poison": "aura_green", "heal": "aura_green", "buff": "aura_gold", "debuff": "aura_purple", "shield": "aura_blue", "earth": "aura_red", "none": "aura_blue", "physical": "aura_blue"}
+const ORB_BY_EL := {"fire": "orb_fire", "ice": "orb_ice", "thunder": "orb_thunder", "holy": "orb_holy", "light": "orb_holy", "dark": "orb_dark", "poison": "orb_poison", "heal": "orb_heal", "wind": "orb_wind", "earth": "orb_red", "none": "orb_crystal", "physical": "orb_crystal", "buff": "orb_holy", "debuff": "orb_dark", "shield": "orb_ice"}
+const SLASH_BY_EL := {"fire": "slash_fire", "holy": "slash_holy", "light": "slash_holy", "thunder": "slash_holy", "dark": "slash_dark", "wind": "slash_wind", "poison": "slash_poison", "ice": "slash", "none": "slash", "physical": "slash"}
+const BOOM_BY_EL := {"fire": "explode", "holy": "explode_holy", "light": "explode_holy", "dark": "explode_dark", "ice": "ice_spikes", "thunder": "spark", "wind": "slash_wind", "poison": "bubbles", "earth": "rock_spikes", "heal": "sparkle", "none": "hit_big", "physical": "hit_big"}
+const CIRCLE_BY_EL := {"fire": "circle_fire", "holy": "circle_holy", "light": "circle_holy", "dark": "circle_dark", "heal": "circle_nature", "poison": "circle_nature", "wind": "circle_nature", "ice": "circle_arcane", "thunder": "circle_arcane", "none": "circle_arcane", "buff": "circle_holy", "debuff": "circle_dark", "shield": "circle_arcane"}
+const PILLAR_BY_EL := {"holy": "pillar_holy", "light": "pillar_holy", "dark": "pillar_dark", "heal": "pillar_heal", "fire": "pillar_fire", "none": "pillar_holy"}
+
+
+static func clear_cache() -> void:
+	_fx_tex.clear()
+	_add_mat = null
+	_dot_tex = null
+	_soft_tex = null
+
+
+static func fx_manifest() -> Dictionary:
+	if _fx_man.is_empty():
+		var d = Db.read_json("res://assets/fx/fx.json")
+		if d is Dictionary:
+			_fx_man = d
+	return _fx_man
+
+
+static func has_fx(name: String) -> bool:
+	return fx_manifest().has(name)
+
+
+static func fx_texture(name: String) -> Texture2D:
+	if _fx_tex.has(name):
+		return _fx_tex[name]
+	var e: Dictionary = fx_manifest().get(name, {})
+	var path := str(e.get("file", ""))
+	var tex: Texture2D = null
+	if path != "":
+		if ResourceLoader.exists(path):
+			tex = load(path)
+		elif FileAccess.file_exists(path):
+			var img := Image.load_from_file(path)
+			if img:
+				tex = ImageTexture.create_from_image(img)
+	_fx_tex[name] = tex
+	return tex
+
+
+static func by_el(table: Dictionary, el: String, fallback: String) -> String:
+	var k := str(ELEM_ALIAS.get(el, el))
+	return str(table.get(k, table.get(el, fallback)))
+
+
+static func sprite(parent: Node, name: String, pos: Vector2, o: Dictionary = {}) -> FxSprite:
+	var tex := fx_texture(name)
+	if tex == null or parent == null:
+		return null
+	var e: Dictionary = fx_manifest().get(name, {})
+	var f := FxSprite.new()
+	f.texture = tex
+	f.frames = int(e.get("frames", 1))
+	f.hframes = maxi(1, f.frames)
+	f.fps = float(e.get("fps", 16)) * float(o.get("speed", 1.0))
+	f.loop = bool(e.get("loop", false))
+	f.life = float(o.get("life", -1.0))
+	if not f.loop and f.life < 0.0:
+		f.life = float(f.frames) / maxf(1.0, f.fps)
+	elif f.loop and f.life < 0.0:
+		f.life = 1.0
+	f.position = pos.round()
+	var sc = o.get("s", 1.0)
+	f.scale = sc if sc is Vector2 else Vector2(float(sc), float(sc))
+	f.flip_h = bool(o.get("flip", false))
+	f.rotation = float(o.get("rot", 0.0))
+	f.centered = true
+	f.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	var fr: Array = e.get("frame", [16, 16])
+	var anchor := str(o.get("anchor", "center"))
+	if anchor == "bottom":
+		f.offset = Vector2(0, -float(fr[1]) * 0.5)
+	elif anchor == "left":
+		f.offset = Vector2(float(fr[0]) * 0.5, 0)
+	if o.has("mod"):
+		f.modulate = o["mod"] if o["mod"] is Color else Color(str(o["mod"]))
+	if bool(o.get("add", e.get("add", false))):
+		f.material = add_material()
+	f.vel = o.get("vel", Vector2.ZERO)
+	f.fade = float(o.get("fade", 0.0))
+	f.grow = float(o.get("grow", 0.0))
+	f.spin = float(o.get("spin", 0.0))
+	f.z_index = int(o.get("z", 2))
+	parent.add_child(f)
+	return f
 
 
 static func colors(kind: String) -> Array:
@@ -358,6 +450,121 @@ static func projectile(parent: Node, from: Vector2, to: Vector2, kind: String, d
 	f.position = from
 	parent.add_child(f)
 	return f
+
+
+class FxSprite extends Sprite2D:
+	var t := 0.0
+	var life := 0.5
+	var fps := 16.0
+	var frames := 1
+	var loop := false
+	var vel := Vector2.ZERO
+	var fade := 0.0
+	var grow := 0.0
+	var spin := 0.0
+	var follow: Node2D
+	var follow_off := Vector2.ZERO
+
+	func _process(delta: float) -> void:
+		t += delta
+		var fi := int(t * fps)
+		frame = (fi % frames) if loop else mini(fi, frames - 1)
+		if vel != Vector2.ZERO:
+			position += vel * delta
+		if follow != null:
+			if is_instance_valid(follow):
+				position = (follow.position + follow_off).round()
+		if grow != 0.0:
+			scale *= 1.0 + grow * delta
+		if spin != 0.0:
+			rotation += spin * delta
+		if fade > 0.0 and t > life - fade:
+			modulate.a = clampf((life - t) / fade, 0.0, 1.0)
+		if t >= life:
+			queue_free()
+
+	func stop(after: float = 0.2) -> void:
+		fade = after
+		life = t + after
+
+
+class FxBeamH extends Node2D:
+	var t := 0.0
+	var life := 0.6
+	var a := Vector2.ZERO
+	var b := Vector2.ZERO
+	var cols: Array = [Color.WHITE, Color.WHITE, Color.GRAY]
+	var width := 10.0
+	var grow_t := 0.12
+
+	func _process(delta: float) -> void:
+		t += delta
+		queue_redraw()
+		if t >= life:
+			queue_free()
+
+	func _draw() -> void:
+		var k := clampf(t / maxf(life, 0.001), 0.0, 1.0)
+		var reach := clampf(t / maxf(grow_t, 0.001), 0.0, 1.0)
+		var tip := a.lerp(b, reach)
+		var d := tip - a
+		var ln := d.length()
+		if ln < 1.0:
+			return
+		var ang := d.angle()
+		var w := width * (1.0 - pow(k, 3.0)) * (0.9 + 0.1 * sin(t * 60.0))
+		draw_set_transform(a, ang, Vector2.ONE)
+		var c0: Color = cols[0]
+		var c1: Color = cols[1]
+		var c2: Color = cols[2]
+		draw_rect(Rect2(0, -w * 0.5 - 2, ln, w + 4), Color(c2.r, c2.g, c2.b, 0.6))
+		draw_rect(Rect2(0, -w * 0.5, ln, w), c0)
+		draw_rect(Rect2(0, -w * 0.25, ln, w * 0.5), c1)
+		draw_rect(Rect2(0, -1, ln, 2), Color.WHITE)
+		for i in 6:
+			var x := fmod(t * 420.0 + float(i) * 37.0, ln)
+			draw_rect(Rect2(x, -w * 0.5 - 3 + float(i % 3) * (w * 0.5 + 3), 8, 1), c1)
+		draw_circle(Vector2.ZERO, w * 0.8 + 2, c0)
+		draw_circle(Vector2.ZERO, w * 0.5, c1)
+		draw_circle(Vector2(ln, 0), w * 0.9 + 3.0 * sin(t * 40.0), c0)
+		draw_circle(Vector2(ln, 0), w * 0.55, Color.WHITE)
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
+class FxLines extends Node2D:
+	var t := 0.0
+	var life := 0.6
+	var col := Color.WHITE
+	var center := Vector2(320, 180)
+	var mode := "radial"
+	var seeds: Array = []
+
+	func _ready() -> void:
+		for i in 28:
+			seeds.append([randf() * TAU, randf_range(0.0, 1.0), randf_range(0.6, 1.4), randf_range(30.0, 160.0)])
+
+	func _process(delta: float) -> void:
+		t += delta
+		queue_redraw()
+		if t >= life:
+			queue_free()
+
+	func _draw() -> void:
+		var k := clampf(t / maxf(life, 0.001), 0.0, 1.0)
+		var a := (1.0 - k) * col.a
+		for s in seeds:
+			if mode == "radial":
+				var ang: float = s[0]
+				var ph := fmod(float(s[1]) + t * 2.6 * float(s[2]), 1.0)
+				var r0 := lerpf(340.0, 30.0, ph)
+				var r1 := r0 + float(s[3]) * (1.0 - ph * 0.5)
+				var dv := Vector2(cos(ang), sin(ang))
+				draw_line((center + dv * r0).round(), (center + dv * r1).round(), Color(col.r, col.g, col.b, a * ph), 1.0 + float(int(s[2] * 2.0) % 2), false)
+			else:
+				var y := float(s[1]) * 300.0 + 20.0
+				var x := fmod(float(s[0]) * 100.0 - t * 900.0 * float(s[2]), 760.0) + 700.0
+				x = fmod(x, 760.0) - 60.0
+				draw_rect(Rect2(x, y, float(s[3]), 1.0 + float(int(s[2] * 2.0) % 2)), Color(col.r, col.g, col.b, a * 0.7))
 
 
 class Fx extends Node2D:

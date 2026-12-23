@@ -119,21 +119,37 @@ func build() -> void:
 	if mode == "target":
 		_build_target(dx, dw, cur)
 		return
-	var big := K.icon(str(it.get("icon", "potion")), 32)
-	big.position = Vector2(dx + 8, 32)
-	big.size = Vector2(32, 32)
-	add(big)
-	add(K.lbl(Db.item_name(str(cur["id"])), UiKit.tier_color(str(it.get("tier", "common"))), Vector2(dx + 48, 32), dw - 56))
+	var tier := str(it.get("tier", "common"))
+	var fr := DsKit.illus_frame(Illus.item(str(cur["id"])), UiKit.tier_color(tier).darkened(0.3), 64)
+	fr.position = Vector2(dx + 6, 29)
+	add(fr)
+	var rx := dx + 78
+	var rw := dw - 84
+	var nm := K.para(Db.item_name(str(cur["id"])), Vector2(rx, 28), rw, UiKit.tier_color(tier), 2)
+	add(nm)
 	var kind := str(it.get("kind", ""))
 	var kind_txt := I18n.t("slot_" + kind) if EQUIP_KINDS.has(kind) else I18n.t("icat_" + Inventory.category_of(it))
-	var subtxt := "%s · %s" % [Db.tier_name(str(it.get("tier", "common"))), kind_txt]
-	add(K.lbl(subtxt, UiKit.TEXT_DIM, Vector2(dx + 48, 48), dw - 56))
-	var y := 70.0
-	var desc := K.para(I18n.tr_obj(it.get("desc", "")), Vector2(dx + 8, y), dw - 16, UiKit.TEXT, 3)
+	var ry := 28.0 + nm.size.y
+	add(K.lbl(Db.tier_name(tier), UiKit.TEXT_DIM, Vector2(rx, ry), rw))
+	ry += K.LINE
+	add(K.lbl(kind_txt, UiKit.TEXT_DIM, Vector2(rx, ry), rw))
+	ry += K.LINE
+	var effs: Array = K.item_effect_lines(it)
+	var ei := 0
+	while ei < effs.size() and ry + K.LINE <= 98.0:
+		add(K.lbl(str(effs[ei]), UiKit.GOOD, Vector2(rx, ry), rw))
+		ry += K.LINE
+		ei += 1
+	var y := 102.0
+	var rest := effs.size() - ei
+	var room := int((H - 22 - y) / K.LINE) - rest
+	var desc := K.para(I18n.tr_obj(it.get("desc", "")), Vector2(dx + 8, y), dw - 16, UiKit.TEXT, maxi(1, mini(4, room)))
 	add(desc)
-	y += desc.size.y + 4
-	for line in K.item_effect_lines(it):
-		add(K.lbl(str(line), UiKit.GOOD, Vector2(dx + 8, y), dw - 16))
+	y += desc.size.y + 2
+	for k in range(ei, effs.size()):
+		if y + K.LINE > H - 20:
+			break
+		add(K.lbl(str(effs[k]), UiKit.GOOD, Vector2(dx + 8, y), dw - 16))
 		y += K.LINE
 	var foot := H - 20
 	if kind == "consumable":

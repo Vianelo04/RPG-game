@@ -1,0 +1,20 @@
+{
+ "u3_cmd_attack": "たたかう",
+ "u3_cmd_skills": "わざ",
+ "u3_cmd_items": "どうぐ",
+ "u3_cmd_guard": "ぼうぎょ",
+ "u3_cmd_swap": "こうたい",
+ "u3_cmd_flee": "にげる",
+ "u3_cmd_fulgor": "おうぎ",
+ "u3_priority": "優先度",
+ "u3_power": "威力",
+ "u3_fulgor_cost": "フルゴル満タン",
+ "u3_skills_title": "わざ",
+ "u3_items_title": "どうぐ",
+ "u3_swap_title": "ひかえ",
+ "u3_fulgor_title": "おうぎ・連携",
+ "u3_hits": "{n}回攻撃",
+ "u3_owned": "所持 {n}",
+ "u3_lv_turn": "Lv.{n}",
+ "u3_info": "くわしく"
+}

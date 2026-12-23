@@ -34,6 +34,8 @@ var telegraph_text := ""
 var telegraph_dock := Vector2(-1, -1)
 var prompt_on := false
 var prompt_t := 0.0
+var hp_hold := 0.0
+var auras: Array = []
 
 
 func setup(unit: Dictionary, scale_px: float = 2.0) -> void:
@@ -95,7 +97,7 @@ func _content_rect() -> Rect2:
 func hp_ratio() -> float:
 	if u.is_empty():
 		return 0.0
-	return clampf(float(u.get("hp", 0)) / maxf(1.0, float(u["stats"]["hp"])), 0.0, 1.0)
+	return clampf((float(u.get("hp", 0)) + hp_hold) / maxf(1.0, float(u["stats"]["hp"])), 0.0, 1.0)
 
 
 func width() -> float:
@@ -161,6 +163,8 @@ func _apply() -> void:
 		bob = round(sin(hover_t * 3.0) * 3.0) - 6.0
 	spr.position = Vector2(0, round(-lift + bob))
 	spr.scale = Vector2(px_scale * sq.x, px_scale * sq.y)
+	if not auras.is_empty():
+		_physics_aura()
 	queue_redraw()
 
 
@@ -238,15 +242,16 @@ func set_tint(col: Color) -> void:
 	mat.set_shader_parameter("tint", col)
 
 
-func move_to(target_off: Vector2, dur: float, arc: float = 0.0, trans: Tween.TransitionType = Tween.TRANS_QUAD, ease_type: Tween.EaseType = Tween.EASE_IN_OUT) -> Tween:
+func move_to(target_off: Vector2, dur: float, arc: float = 0.0, trans: Tween.TransitionType = Tween.TRANS_QUAD, ease_type: Tween.EaseType = Tween.EASE_IN_OUT, to_lift: float = 0.0) -> Tween:
 	var tw := create_tween()
 	var from := off
+	var l0 := lift
 	var step := func(f: float) -> void:
 		var e: float = Tween.interpolate_value(0.0, 1.0, f, 1.0, trans, ease_type)
 		off = from.lerp(target_off, e)
-		lift = arc * 4.0 * f * (1.0 - f)
+		lift = lerpf(l0, to_lift, e) + arc * 4.0 * f * (1.0 - f)
 	tw.tween_method(step, 0.0, 1.0, maxf(dur, 0.01))
-	tw.tween_callback(func(): lift = 0.0)
+	tw.tween_callback(func(): lift = to_lift)
 	return tw
 
 
@@ -269,6 +274,56 @@ func afterimage(parent: Node, col: Color = Color(0.6, 0.85, 1.0, 0.45)) -> void:
 	var tw := g.create_tween()
 	tw.tween_property(g, "modulate:a", 0.0, 0.22)
 	tw.tween_callback(g.queue_free)
+
+
+func aura_on(name: String, scale_k: float = 1.0) -> void:
+	var tex := BattleFx.fx_texture(name)
+	if tex == null:
+		return
+	var e: Dictionary = BattleFx.fx_manifest().get(name, {})
+	var fr: Array = e.get("frame", [80, 112])
+	var a := BattleFx.FxSprite.new()
+	a.texture = tex
+	a.frames = int(e.get("frames", 1))
+	a.hframes = maxi(1, a.frames)
+	a.fps = float(e.get("fps", 10))
+	a.loop = true
+	a.life = 9999.0
+	a.material = BattleFx.add_material()
+	a.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	var k := clampf(height() / 80.0, 0.6, 2.2) * scale_k
+	a.scale = Vector2(k * clampf(width() / 50.0, 0.8, 1.6), k)
+	a.position = Vector2(cx(), -float(fr[1]) * 0.5 * a.scale.y + 6.0)
+	a.z_index = -1
+	a.modulate = Color(1, 1, 1, 0.0)
+	add_child(a)
+	move_child(a, 0)
+	var tw := a.create_tween()
+	tw.tween_property(a, "modulate:a", 0.95, 0.15)
+	auras.append(a)
+
+
+func aura_off(dur: float = 0.2) -> void:
+	for a in auras:
+		if is_instance_valid(a):
+			a.stop(dur)
+	auras.clear()
+
+
+func _physics_aura() -> void:
+	for a in auras:
+		if is_instance_valid(a):
+			a.position.y = -float(a.texture.get_height()) * 0.5 * a.scale.y + 6.0 - lift
+
+
+func set_alpha(a: float) -> void:
+	if spr:
+		spr.modulate.a = a
+
+
+func face_flip(on: bool) -> void:
+	if spr:
+		spr.flip_h = on
 
 
 func squash(x: float, y: float, dur: float = 0.12) -> void:
