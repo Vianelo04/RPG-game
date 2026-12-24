@@ -273,18 +273,18 @@ func guide_target() -> Vector2:
 	if world == null or world.hero == null or minimap == null:
 		return Vector2(-1, -1)
 	if minimap.exit_cell.x >= 0:
-		return Vector2(minimap.exit_cell) * 16.0 + Vector2(8, 8)
+		return Vector2(minimap.exit_cell) * float(WorldInfo.TS) + Vector2.ONE * WorldInfo.TS * 0.5
 	if minimap.region.size != Vector2i.ZERO:
-		var r := Rect2(Vector2(minimap.region.position) * 16.0, Vector2(minimap.region.size) * 16.0)
+		var r := Rect2(Vector2(minimap.region.position) * float(WorldInfo.TS), Vector2(minimap.region.size) * float(WorldInfo.TS))
 		var hp: Vector2 = world.hero.position
-		if r.grow(8).has_point(hp):
+		if r.grow(WorldInfo.TS * 0.5).has_point(hp):
 			return Vector2(-1, -1)
 		return r.get_center()
 	return Vector2(-1, -1)
 
 
 func screen_of(world_px: Vector2) -> Vector2:
-	return (world_px - world.cam_screen_origin()) * 2.0
+	return world.screen_of(world_px)
 
 
 class GuideArrow extends Control:

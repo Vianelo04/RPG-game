@@ -2,20 +2,31 @@ extends Node2D
 
 signal map_loaded(id: String)
 
-const TS := 16
+const TS := WorldInfo.TS
+const U := TS / 16
+const ZOOM := 1.0
 const WALK_SPEED := 4.6
 const RUN_SPEED := 8.0
 const NPC_SPEED := 2.6
 const DIRS := WorldActor.DIRS
 const OPPOSITE := {"up": "down", "down": "up", "left": "right", "right": "left"}
 const PATH_DIRS := {"U": "up", "D": "down", "L": "left", "R": "right"}
-const TALL_NAMES := ["tree", "lamp", "pillar", "crystal", "statue"]
+const TALL_NAMES := ["tree", "lamp", "pillar", "crystal", "statue", "well", "bookshelf", "hearth", "forge", "bed", "table"]
 const NO_ENCOUNTER := ["path", "bridge", "door", "stairs"]
-const WALL_SETS := ["interior", "ruins", "castle"]
+const WALL_SETS := ["interior", "ruins", "castle", "cave", "desert", "void"]
 const CAP_COLORS := {
 	"interior": [Color("#3a2a22"), Color("#6a4e3a"), Color("#1a120e")],
 	"ruins": [Color("#2e2850"), Color("#5a5288"), Color("#140f28")],
 	"castle": [Color("#2a1622"), Color("#5a3448"), Color("#12080e")],
+	"cave": [Color("#1a1530"), Color("#4a4076"), Color("#0c0a18")],
+	"desert": [Color("#b8784a"), Color("#ecbe8a"), Color("#6e3e22")],
+	"void": [Color("#0e0818"), Color("#38225e"), Color("#06040c")],
+	"quarry": [Color("#4a3a30"), Color("#9a836a"), Color("#2a1e18")],
+	"grotto": [Color("#1e2a2c"), Color("#566a64"), Color("#0c1416")],
+	"sanctuary": [Color("#1e1a36"), Color("#6c6696"), Color("#0c0a1a")],
+	"windtower": [Color("#2e363e"), Color("#7e8a92"), Color("#161a20")],
+	"aurora": [Color("#3e3448"), Color("#b8acbc"), Color("#1e1824")],
+	"abyss": [Color("#0e1420"), Color("#38425a"), Color("#060a10")],
 }
 const LIGHT_TILES := {
 	"lamp": [Color(1.0, 0.72, 0.38), 1.3, true],
@@ -24,6 +35,9 @@ const LIGHT_TILES := {
 	"mushroom": [Color(0.66, 0.47, 1.0), 0.55, false],
 	"campfire": [Color(1.0, 0.62, 0.3), 1.1, true],
 	"seal": [Color(0.5, 0.95, 1.0), 0.6, false],
+	"window": [Color(1.0, 0.7, 0.36), 0.55, true],
+	"hearth": [Color(1.0, 0.58, 0.28), 0.9, true],
+	"forge": [Color(1.0, 0.5, 0.2), 1.1, true],
 }
 const MENU_SCENE := "res://scenes/menu/Menu.tscn"
 const WORLD_MAP_SCENE := "res://scenes/world/WorldMap.tscn"
@@ -36,6 +50,9 @@ var def: Dictionary = {}
 var w := 0
 var h := 0
 var tileset := "grass"
+var artset := "grass"
+var px := 32
+var ak := 1.0
 var ground := "grass"
 var tiles: Array = []
 var solid: Array = []
@@ -70,6 +87,7 @@ var ground_sprite: Sprite2D
 var anim_layer: AnimLayer
 var shade_sprite: Sprite2D
 var shore_sprite: Sprite2D
+var bank_sprite: Sprite2D
 var entities: Node2D
 var fx: FxLayer
 var cam: Camera2D
@@ -140,6 +158,9 @@ func _build_nodes() -> void:
 	anim_layer = AnimLayer.new()
 	anim_layer.world = self
 	add_child(anim_layer)
+	bank_sprite = Sprite2D.new()
+	bank_sprite.centered = false
+	add_child(bank_sprite)
 	shore_sprite = Sprite2D.new()
 	shore_sprite.centered = false
 	add_child(shore_sprite)
@@ -149,6 +170,7 @@ func _build_nodes() -> void:
 	add_child(entities)
 	fx = FxLayer.new()
 	fx.z_index = 50
+	fx.scale = Vector2(0.5, 0.5)
 	add_child(fx)
 	lights_root = Node2D.new()
 	lights_root.name = "Lights"
@@ -156,8 +178,9 @@ func _build_nodes() -> void:
 	canvas_mod = CanvasModulate.new()
 	add_child(canvas_mod)
 	cam = Camera2D.new()
-	cam.zoom = Vector2(2, 2)
-	cam.position_smoothing_enabled = false
+	cam.zoom = Vector2(ZOOM, ZOOM)
+	cam.position_smoothing_enabled = true
+	cam.position_smoothing_speed = 9.0
 	add_child(cam)
 	cam.make_current()
 	var wl := CanvasLayer.new()
@@ -198,6 +221,13 @@ func load_map(id: String, x: int = -1, y: int = -1, facing: String = "down", fro
 	map_id = id
 	def = Db.map(id)
 	tileset = str(def.get("tileset", "grass"))
+	artset = WorldInfo.art_set(id, tileset)
+	px = Art.tile_px(artset)
+	ak = float(TS) / float(px)
+	TerrainDeco.P = px
+	TerrainDeco.V = maxi(1, px / 16)
+	for sp in [ground_sprite, bank_sprite, shore_sprite]:
+		sp.scale = Vector2(ak, ak)
 	ground = str(def.get("ground", WorldInfo.GROUND_BY_SET.get(tileset, "grass")))
 	_parse_rows()
 	for c in entities.get_children():
@@ -224,7 +254,7 @@ func load_map(id: String, x: int = -1, y: int = -1, facing: String = "down", fro
 	hero = WorldActor.new()
 	hero.is_hero = true
 	hero.setup("hero", str(Game.state.get("hero", "aren")), Vector2i(hx, hy), facing if facing != "" else "down")
-	hero.grass_tex = Art.tile(tileset, "tallgrass", 0)
+	hero.grass_tex = Art.tile(artset, "tallgrass", 0)
 	entities.add_child(hero)
 	rebuild_followers(false)
 	_build_lights()
@@ -401,12 +431,40 @@ func use_field(o: Dictionary) -> void:
 	if Game.has_flag(key):
 		var c := Vector2i(int(o.get("x", 0)), int(o.get("y", 0)))
 		for k in 16:
-			fx.spawn("sparkle", Vector2(c.x * TS + 8, c.y * TS + 6))
+			fx.spawn("sparkle", Vector2(c.x * TS + 8 * U, c.y * TS + 6 * U))
 		await reload_map()
 
 
 func _is_tall(nm: String) -> bool:
-	return TALL_NAMES.has(nm) and Art.tile_tall(tileset, nm) != null
+	return TALL_NAMES.has(nm) and Art.tile_tall(artset, nm) != null
+
+
+var _tall_cache := {}
+
+
+func _tall_variant(nm: String, c: Vector2i) -> int:
+	var n := Art.tall_variants(nm)
+	if n <= 1:
+		return 0
+	var r := _cell_hash(c, 21) % 100
+	if n == 2:
+		return 0 if r < 62 else 1
+	if r < 50:
+		return 0
+	return 1 if r < 85 else 2
+
+
+func _tall_frames(nm: String, v: int) -> SpriteFrames:
+	var key := "%s|%s|%d" % [artset, nm, v]
+	if _tall_cache.has(key):
+		return _tall_cache[key]
+	var sf := SpriteFrames.new()
+	sf.set_animation_speed("default", Art.tall_fps())
+	sf.set_animation_loop("default", true)
+	for f in Art.tall_frames(nm):
+		sf.add_frame("default", Art.tile_tall(artset, nm, v, f))
+	_tall_cache[key] = sf
+	return sf
 
 
 func _objects() -> Array:
@@ -429,19 +487,162 @@ static func _image_of(tex: Texture2D) -> Image:
 	return img
 
 
-func _blit(img: Image, tile_name: String, cell: Vector2i, frame: int = 0) -> void:
-	var at := Art.tile(tileset, tile_name, frame)
+func _blit(img: Image, tile_name: String, cell: Vector2i, frame: int = 0, variant: int = -1) -> void:
+	var at := Art.tile_variant(artset, tile_name, variant) if variant >= 0 else Art.tile(artset, tile_name, frame)
 	if at == null:
 		return
 	if at is AtlasTexture:
 		var src := _image_of(at.atlas)
 		if src == null:
 			return
-		img.blend_rect(src, Rect2i(at.region), cell * TS)
+		img.blend_rect(src, Rect2i(at.region), cell * px)
 	else:
 		var src2 := _image_of(at)
 		if src2:
-			img.blend_rect(src2, Rect2i(Vector2i.ZERO, src2.get_size()), cell * TS)
+			img.blend_rect(src2, Rect2i(Vector2i.ZERO, src2.get_size()), cell * px)
+
+
+func _cell_hash(c: Vector2i, salt: int = 0) -> int:
+	return absi(hash(Vector3i(c.x, c.y, salt + (hash(map_id) & 0xffff))))
+
+
+const UNDER_KINDS := ["grass", "sand", "snow", "path", "floor"]
+
+
+func under_ground(c: Vector2i) -> String:
+	var counts := {}
+	for d in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+		var n: Vector2i = c + d
+		if not in_bounds(n):
+			continue
+		var t: String = tiles[n.y][n.x]
+		if UNDER_KINDS.has(t) and t != "path":
+			counts[t] = int(counts.get(t, 0)) + 1
+	var best := ground
+	var bc := 0
+	for k in counts:
+		if int(counts[k]) > bc or (int(counts[k]) == bc and k == ground):
+			best = k
+			bc = int(counts[k])
+	return best
+
+
+func _ground_variant(nm: String, c: Vector2i) -> int:
+	var n := Art.tile_variants(nm)
+	if n <= 1:
+		return -1
+	var r := _cell_hash(c, 7) % 100
+	if nm == "grass" or nm == "snow" or nm == "sand":
+		if r < 40:
+			return 0
+		if r < 68:
+			return 1 % n
+		if r < 84:
+			return 2 % n
+		return 3 % n
+	if nm == "wall" or nm == "house":
+		return 0 if r < 80 else 1
+	if nm == "floor" or nm == "path":
+		if r < 55:
+			return 0
+		return 1 % n if r < 85 else 2 % n
+	return r % n
+
+
+func _deco_variant(c: Vector2i, salt: int, n: int) -> int:
+	if n <= 1:
+		return 0
+	var r := _cell_hash(c, salt) % 100
+	if r < 72:
+		return 0
+	return 1 % n if r < 86 else 2 % n
+
+
+func _is(c: Vector2i, names: Array) -> bool:
+	return in_bounds(c) and names.has(tiles[c.y][c.x])
+
+
+const HOUSE_ROW := ["house", "door", "window"]
+
+
+func _layers(nm: String, c: Vector2i) -> Array:
+	if not Art.has_tile("roof_t"):
+		return [[nm, -1]]
+	match nm:
+		"roof":
+			var row := "m"
+			if not _is(c + Vector2i(0, -1), ["roof"]):
+				row = "t"
+			elif not _is(c + Vector2i(0, 1), ["roof"]):
+				row = "b"
+			var edge := ""
+			if not _is(c + Vector2i(-1, 0), ["roof"]):
+				edge = "l"
+			elif not _is(c + Vector2i(1, 0), ["roof"]):
+				edge = "r"
+			var out := [["roof_" + edge + row, -1]]
+			if row == "t" and edge == "" and _is(c + Vector2i(-1, 0), ["roof"]) and not _is(c + Vector2i(-2, 0), ["roof"]) and _cell_hash(c, 3) % 3 != 0:
+				out.append(["roof_chimney", -1])
+			if row == "b" and Art.has_tile("door_top", artset):
+				var below := c + Vector2i(0, 1)
+				if _is(below, ["door"]):
+					out.append(["door_top", -1])
+				elif _is(below, ["house", "window"]) and _house_win(below):
+					out.append(["win_top", -1])
+			return out
+		"house", "window", "door":
+			var base := nm
+			if nm == "door":
+				if not _is(c + Vector2i(0, -1), ["roof"]):
+					return [["door", -1]]
+				base = "door_house"
+			var out2 := []
+			if base == "door_house":
+				out2.append([base, -1])
+			elif Art.has_tile("win_top", artset):
+				out2.append(["house", 0] if _house_win(c) else ["house_plain", -1])
+			elif _is(c + Vector2i(-1, 0), ["door"]) or _is(c + Vector2i(1, 0), ["door"]):
+				out2.append(["house_plain", -1])
+			else:
+				out2.append(["house", 0])
+			if not _is(c + Vector2i(-1, 0), HOUSE_ROW):
+				out2.append(["house_el", -1])
+			if not _is(c + Vector2i(1, 0), HOUSE_ROW):
+				out2.append(["house_er", -1])
+			return out2
+		"rug":
+			var rl := [["rug", -1]]
+			for e in [["rug_n", Vector2i(0, -1)], ["rug_s", Vector2i(0, 1)], ["rug_w", Vector2i(-1, 0)], ["rug_e", Vector2i(1, 0)]]:
+				if Art.has_tile(e[0]) and not _is(c + e[1], ["rug"]):
+					rl.append([e[0], -1])
+			return rl
+		"fence":
+			if Art.has_tile("fence_v") and (_is(c + Vector2i(0, -1), ["fence"]) or _is(c + Vector2i(0, 1), ["fence"])) and not (_is(c + Vector2i(-1, 0), ["fence"]) or _is(c + Vector2i(1, 0), ["fence"])):
+				return [["fence_v", -1]]
+			return [["fence", -1]]
+		"bridge":
+			var liq := ["water", "lava", "void"]
+			var ud_liquid := _is(c + Vector2i(0, -1), liq) and _is(c + Vector2i(0, 1), liq)
+			var lr_liquid := _is(c + Vector2i(-1, 0), liq) or _is(c + Vector2i(1, 0), liq)
+			var vert := not ud_liquid and (lr_liquid or (not _is(c + Vector2i(0, -1), liq) and not _is(c + Vector2i(0, 1), liq)))
+			return [["bridge_v" if vert else "bridge", -1]]
+	return [[nm, _ground_variant(nm, c)]]
+
+
+func _house_win(c: Vector2i) -> bool:
+	var x0 := c.x
+	while _is(Vector2i(x0 - 1, c.y), HOUSE_ROW):
+		x0 -= 1
+	var x1 := c.x
+	while _is(Vector2i(x1 + 1, c.y), HOUSE_ROW):
+		x1 += 1
+	var best := 999
+	for x in range(x0, x1 + 1):
+		if _is(Vector2i(x, c.y), ["door"]):
+			best = mini(best, absi(x - c.x))
+	if best == 999:
+		return (c.x - x0) % 2 == 1
+	return best >= 2 and best % 2 == 0
 
 
 func _wall(c: Vector2i) -> bool:
@@ -462,30 +663,51 @@ func wall_role(c: Vector2i) -> String:
 	return "void"
 
 
+func is_upper_wall(c: Vector2i) -> bool:
+	if not _wall(c) or not in_bounds(c + Vector2i(0, 1)):
+		return false
+	if wall_role(c + Vector2i(0, 1)) != "face":
+		return false
+	return _wall(c + Vector2i(0, -1))
+
+
 func _draw_cap(img: Image, c: Vector2i) -> void:
 	var role := wall_role(c)
 	if role == "void":
+		if tileset != "interior" and Art.has_tile("wall_top"):
+			_blit(img, "wall_top", c, 0, _cell_hash(c, 11) % Art.tile_variants("wall_top"))
+			var veil := Image.create(px, px, false, Image.FORMAT_RGBA8)
+			veil.fill(Color(0.02, 0.01, 0.06, 0.5))
+			img.blend_rect(veil, Rect2i(0, 0, px, px), c * px)
 		return
-	var cols: Array = CAP_COLORS.get(tileset, CAP_COLORS["interior"])
-	var p := c * TS
-	img.fill_rect(Rect2i(p, Vector2i(TS, TS)), cols[0])
-	var cap_below := c.y + 1 < h and wall_role(c + Vector2i(0, 1)) == "face"
+	var cols: Array = CAP_COLORS.get(artset, CAP_COLORS.get(tileset, CAP_COLORS["interior"]))
+	var tz := px
+	var uu := maxi(1, px / 16)
+	var p := c * tz
+	if Art.has_tile("wall_top"):
+		_blit(img, "wall_top", c, 0, _cell_hash(c, 11) % Art.tile_variants("wall_top"))
+	else:
+		img.fill_rect(Rect2i(p, Vector2i(tz, tz)), cols[0])
+	var cap_below := c.y + 1 < h and (wall_role(c + Vector2i(0, 1)) == "face" or is_upper_wall(c + Vector2i(0, 1)))
 	var side_l := not _wall(c + Vector2i(-1, 0)) or (not cap_below and not _wall(c + Vector2i(-1, 1))) or (cap_below and c.y + 2 < h and not _wall(c + Vector2i(-1, 2)) and _wall(c + Vector2i(0, 2)))
 	var side_r := not _wall(c + Vector2i(1, 0)) or (not cap_below and not _wall(c + Vector2i(1, 1))) or (cap_below and c.y + 2 < h and not _wall(c + Vector2i(1, 2)) and _wall(c + Vector2i(0, 2)))
+	var rim := maxi(1, uu)
 	if side_l:
-		img.fill_rect(Rect2i(p, Vector2i(1, TS)), cols[1])
+		img.fill_rect(Rect2i(p, Vector2i(rim, tz)), cols[1])
+		img.fill_rect(Rect2i(p + Vector2i(rim, 0), Vector2i(1, tz)), cols[2])
 	if side_r:
-		img.fill_rect(Rect2i(p + Vector2i(TS - 1, 0), Vector2i(1, TS)), cols[1])
+		img.fill_rect(Rect2i(p + Vector2i(tz - rim, 0), Vector2i(rim, tz)), cols[1])
+		img.fill_rect(Rect2i(p + Vector2i(tz - rim - 1, 0), Vector2i(1, tz)), cols[2])
 	if not _wall(c + Vector2i(0, -1)):
-		img.fill_rect(Rect2i(p, Vector2i(TS, 1)), cols[1])
+		img.fill_rect(Rect2i(p, Vector2i(tz, rim)), cols[1])
 	if cap_below:
-		img.fill_rect(Rect2i(p + Vector2i(0, TS - 2), Vector2i(TS, 2)), cols[1])
-		img.fill_rect(Rect2i(p + Vector2i(0, TS - 1), Vector2i(TS, 1)), cols[2])
+		img.fill_rect(Rect2i(p + Vector2i(0, tz - 2 * rim), Vector2i(tz, 2 * rim)), cols[1])
+		img.fill_rect(Rect2i(p + Vector2i(0, tz - rim), Vector2i(tz, rim)), cols[2])
 
 
 func _bake_ground() -> void:
 	var bg := Color.from_string(str(def.get("bg", "#101018")), Color("#101018"))
-	var img := Image.create(maxi(1, w * TS), maxi(1, h * TS), false, Image.FORMAT_RGBA8)
+	var img := Image.create(maxi(1, w * px), maxi(1, h * px), false, Image.FORMAT_RGBA8)
 	img.fill(bg)
 	var objs := _objects()
 	var walls := WALL_SETS.has(tileset)
@@ -497,16 +719,21 @@ func _bake_ground() -> void:
 			var tall := _is_tall(nm)
 			if objs.has(nm) or tall or is_anim or nm == "chest":
 				if nm != "water" and nm != "lava" and nm != "void":
-					_blit(img, ground, c)
+					var ug := under_ground(c)
+					_blit(img, ug, c, 0, _ground_variant(ug, c))
 			if tall or nm == "chest" or nm == "chest_open" or (is_anim and nm != "waystone"):
 				continue
 			if nm == "wall" and walls and wall_role(c) != "face":
-				_draw_cap(img, c)
+				if is_upper_wall(c) and Art.has_tile("wall_hi"):
+					_blit(img, "wall_hi", c, 0, _deco_variant(c, 13, Art.tile_variants("wall_hi")))
+				else:
+					_draw_cap(img, c)
 				continue
-			_blit(img, nm, c)
+			for ly in _layers(nm, c):
+				_blit(img, str(ly[0]), c, 0, int(ly[1]))
 	TerrainDeco.decorate(self, img)
-	var shadow := Image.create(TS, 2, false, Image.FORMAT_RGBA8)
-	shadow.fill(Color(0.04, 0.02, 0.12, 0.24))
+	var shadow := Image.create(px, maxi(1, 3 * px / 32), false, Image.FORMAT_RGBA8)
+	shadow.fill(Color(0.04, 0.02, 0.12, 0.22))
 	for yy in range(0, h - 1):
 		for xx in w:
 			var nm2: String = tiles[yy][xx]
@@ -514,8 +741,10 @@ func _bake_ground() -> void:
 				continue
 			if walls and nm2 == "wall":
 				continue
-			if not solid[yy + 1][xx]:
-				img.blend_rect(shadow, Rect2i(0, 0, TS, 2), Vector2i(xx * TS, (yy + 1) * TS))
+			if objs.has(nm2) or nm2 == "chest" or nm2 == "chest_open":
+				continue
+			if not solid[yy + 1][xx] and not (nm2 == "roof" and px >= 64):
+				img.blend_rect(shadow, Rect2i(Vector2i.ZERO, shadow.get_size()), Vector2i(xx * px, (yy + 1) * px))
 	if ground == "snow":
 		var rng := RandomNumberGenerator.new()
 		rng.seed = hash(map_id)
@@ -523,7 +752,7 @@ func _bake_ground() -> void:
 			for xx in w:
 				if tiles[yy][xx] != "snow" or rng.randf() > 0.22:
 					continue
-				var o := Vector2i(xx * TS + rng.randi_range(2, 11), yy * TS + rng.randi_range(3, 12))
+				var o := Vector2i(xx * px + rng.randi_range(2, px - 5), yy * px + rng.randi_range(3, px - 4))
 				img.fill_rect(Rect2i(o, Vector2i(3, 1)), Color(0.55, 0.62, 0.82, 0.8))
 				img.fill_rect(Rect2i(o + Vector2i(0, -1), Vector2i(3, 1)), Color(1, 1, 1, 0.9))
 	ground_sprite.texture = ImageTexture.create_from_image(img)
@@ -531,6 +760,8 @@ func _bake_ground() -> void:
 	shade_sprite.texture = ImageTexture.create_from_image(sh) if sh != null else null
 	var so := TerrainDeco.shore(self)
 	shore_sprite.texture = ImageTexture.create_from_image(so) if so != null else null
+	var bk := TerrainDeco.bank(self)
+	bank_sprite.texture = ImageTexture.create_from_image(bk) if bk != null else null
 	anim_layer.queue_redraw()
 
 
@@ -540,19 +771,43 @@ func _build_tall() -> void:
 			var nm: String = tiles[yy][xx]
 			if not _is_tall(nm):
 				continue
-			var s := Sprite2D.new()
-			s.texture = Art.tile_tall(tileset, nm)
-			s.centered = false
+			var v := _tall_variant(nm, Vector2i(xx, yy))
+			var nf := Art.tall_frames(nm)
+			var s: Node2D
+			var tex := Art.tile_tall(artset, nm, v, 0)
+			if nf > 1:
+				var an := AnimatedSprite2D.new()
+				an.sprite_frames = _tall_frames(nm, v)
+				an.centered = false
+				an.play("default")
+				an.frame = _cell_hash(Vector2i(xx, yy), 23) % nf
+				an.offset = Vector2(-(tex.get_width() - px) / 2, -tex.get_height())
+				s = an
+			else:
+				var sp := Sprite2D.new()
+				sp.texture = tex
+				sp.centered = false
+				sp.offset = Vector2(-(tex.get_width() - px) / 2, -tex.get_height())
+				s = sp
+			s.scale = Vector2(ak, ak)
 			s.position = Vector2(xx * TS, yy * TS + TS)
-			s.offset = Vector2(0, -32)
 			entities.add_child(s)
 			if LIGHT_TILES.has(nm):
-				light_points.append([Vector2(xx * TS + 8, yy * TS - 6), nm])
+				var ly := yy * TS - 6 * U if px < 64 else yy * TS + TS - 57
+				if nm == "hearth" or nm == "forge":
+					ly = yy * TS + TS - 12
+				light_points.append([Vector2(xx * TS + 8 * U, ly), nm])
 	for yy in h:
 		for xx in w:
 			var nm3: String = tiles[yy][xx]
 			if LIGHT_TILES.has(nm3) and not _is_tall(nm3):
-				light_points.append([Vector2(xx * TS + 8, yy * TS + 8), nm3])
+				light_points.append([Vector2(xx * TS + 8 * U, yy * TS + 8 * U), nm3])
+	if Art.has_tile("win_top", artset) and (ambient().v < 0.8 or Towns.tint(tileset) != Color(1, 1, 1)):
+		for yy in h:
+			for xx in w:
+				var c3 := Vector2i(xx, yy)
+				if _is(c3, ["house", "window"]) and _is(c3 + Vector2i(0, -1), ["roof"]) and _house_win(c3):
+					light_points.append([Vector2(xx * TS + TS * 0.5, yy * TS - 8), "window"])
 
 
 func _build_waystone() -> void:
@@ -568,15 +823,16 @@ func _build_waystone() -> void:
 		return
 	waystone = wp
 	waystone_sprite = Sprite2D.new()
-	var tex := Art.tile_tall(tileset, "waystone")
+	var tex := Art.tile_tall(artset, "waystone")
 	if tex == null:
-		tex = Art.tile(tileset, "waystone", 0)
+		tex = Art.tile(artset, "waystone", 0)
 	waystone_sprite.texture = tex
 	waystone_sprite.centered = false
+	waystone_sprite.scale = Vector2(ak, ak)
 	waystone_sprite.position = Vector2(wp.x * TS, wp.y * TS + TS)
-	waystone_sprite.offset = Vector2(0, -tex.get_size().y)
+	waystone_sprite.offset = Vector2(-(tex.get_width() - px) / 2, -tex.get_size().y)
 	entities.add_child(waystone_sprite)
-	light_points.append([Vector2(wp.x * TS + 8, wp.y * TS - 2), "waystone"])
+	light_points.append([Vector2(wp.x * TS + 8 * U, wp.y * TS - 2 * U), "waystone"])
 
 
 func _find_waystone_spot(spawn: Vector2i) -> Vector2i:
@@ -623,9 +879,10 @@ func _add_chest(c: Dictionary) -> void:
 	c["opened"] = Game.has_flag(_chest_key(c))
 	var s := Sprite2D.new()
 	s.centered = false
-	s.texture = Art.tile(tileset, "chest_open" if c["opened"] else "chest", 0)
+	s.texture = Art.tile(artset, "chest_open" if c["opened"] else "chest", 0)
+	s.scale = Vector2(ak, ak)
 	s.position = Vector2(int(c["x"]) * TS, int(c["y"]) * TS + TS)
-	s.offset = Vector2(0, -TS)
+	s.offset = Vector2(0, -px)
 	entities.add_child(s)
 	c["sprite"] = s
 	chests.append(c)
@@ -642,7 +899,7 @@ func _build_npcs() -> void:
 		n.wander = bool(d.get("wander", false))
 		n.home = n.cell
 		n.base_dir = n.dir
-		n.grass_tex = Art.tile(tileset, "tallgrass", 0)
+		n.grass_tex = Art.tile(artset, "tallgrass", 0)
 		_apply_schedule(n)
 		_refresh_npc(n)
 		entities.add_child(n)
@@ -717,15 +974,15 @@ func rebuild_followers(animate: bool) -> void:
 			f = WorldActor.new()
 			f.follower = true
 			f.setup(fid, fid, _follower_spawn(prev.cell, list), hero.dir)
-			f.grass_tex = Art.tile(tileset, "tallgrass", 0)
+			f.grass_tex = Art.tile(artset, "tallgrass", 0)
 			entities.add_child(f)
 			if animate:
 				f.alpha = 0.0
 				for k in 14:
-					fx.spawn("sparkle", f.position + Vector2(0, -10))
+					fx.spawn("sparkle", f.position + Vector2(0, -10 * U))
 		else:
 			old.erase(fid)
-		f.lane_side = [6.0, -6.0, 0.0][mini(i, 2)]
+		f.lane_side = [6.0 * U, -6.0 * U, 0.0][mini(i, 2)]
 		list.append(f)
 	for k in old:
 		var gone: WorldActor = old[k]
@@ -778,8 +1035,11 @@ func _build_lights() -> void:
 		var l := PointLight2D.new()
 		l.texture = _light_tex
 		l.color = info[0]
-		l.texture_scale = float(info[1]) * (0.8 if dusk else (1.4 if dark else 1.0))
+		l.texture_scale = float(info[1]) * (0.8 if dusk else (1.4 if dark else 1.0)) * U
 		l.energy = (0.7 if dark else 0.35) if dusk else (0.9 if dark else 0.45)
+		if kind == "window":
+			l.energy *= 1.9
+			l.texture_scale *= 0.55
 		l.position = lp[0]
 		l.set_meta("flick", info[2])
 		l.set_meta("base", l.energy)
@@ -790,7 +1050,7 @@ func _build_lights() -> void:
 		hero_light = PointLight2D.new()
 		hero_light.texture = _light_tex
 		hero_light.color = Color(1.0, 0.92, 0.8)
-		hero_light.texture_scale = 1.8 if dusk else 2.6
+		hero_light.texture_scale = (1.8 if dusk else 2.6) * U
 		hero_light.energy = 0.6 if dusk else 0.75
 		lights_root.add_child(hero_light)
 
@@ -804,7 +1064,7 @@ func _base_ambient() -> Color:
 		"interior":
 			return Color(0.9, 0.84, 0.8)
 		"cave":
-			return Color(0.46, 0.5, 0.7)
+			return Color(0.56, 0.6, 0.8)
 		"castle":
 			return Color(0.6, 0.48, 0.54)
 		"ruins":
@@ -825,8 +1085,8 @@ func _base_ambient() -> Color:
 func _setup_camera() -> void:
 	var mw := w * TS
 	var mh := h * TS
-	var vw := 320
-	var vh := 180
+	var vw := int(640 / ZOOM)
+	var vh := int(360 / ZOOM)
 	if mw >= vw:
 		cam.limit_left = 0
 		cam.limit_right = mw
@@ -844,21 +1104,25 @@ func _setup_camera() -> void:
 func update_camera(snap: bool = false) -> void:
 	if hero == null:
 		return
-	var target := hero.position + Vector2(0, -12)
+	var target := hero.position + Vector2(0, -12 * U)
 	cam.position = target.round()
 	if snap:
 		cam.reset_smoothing()
 	if shake_t > 0.0:
-		var a := shake_amp * clampf(shake_t / 0.4, 0.0, 1.0)
+		var a := shake_amp * float(U) * clampf(shake_t / 0.4, 0.0, 1.0)
 		cam.offset = Vector2(randf_range(-a, a), randf_range(-a, a)).round()
 	else:
 		cam.offset = Vector2.ZERO
 
 
 func cam_screen_origin() -> Vector2:
-	var half := Vector2(160, 90)
+	var half := Vector2(320, 180) / ZOOM
 	var c := cam.get_screen_center_position()
 	return c - half
+
+
+func screen_of(world_px: Vector2) -> Vector2:
+	return (world_px - cam_screen_origin()) * ZOOM
 
 
 func shake(dur: float = 0.4, amp: float = 3.0) -> void:
@@ -1063,7 +1327,7 @@ func _animate(delta: float) -> void:
 		_run_path(hero)
 	_update_npcs(delta)
 	if hero_light:
-		hero_light.position = hero.position + Vector2(0, -10)
+		hero_light.position = hero.position + Vector2(0, -10 * U)
 	if shore_sprite and shore_sprite.texture:
 		shore_sprite.modulate.a = 0.78 + 0.22 * sin(t * 2.2)
 	for l in lights_root.get_children():
@@ -1073,15 +1337,15 @@ func _animate(delta: float) -> void:
 	if waystone_sprite:
 		waystone_sprite.modulate = Color(1, 1, 1).lerp(Color(0.8, 1.0, 1.0), 0.5 + 0.5 * sin(t * 2.5))
 		if randf() < delta * 2.0:
-			fx.spawn("rune", Vector2(waystone.x * TS + randf_range(3, 13), waystone.y * TS + 2))
+			fx.spawn("rune", Vector2(waystone.x * TS + randf_range(3, 13) * U, waystone.y * TS + 2 * U))
 	for ch in chests:
 		if ch.has("bump"):
 			ch["bump"] = maxf(0.0, float(ch["bump"]) - delta)
 			var s2: Sprite2D = ch["sprite"]
-			s2.offset.y = -TS - roundf(sin(float(ch["bump"]) / 0.3 * PI) * 3.0)
+			s2.offset.y = -px - roundf(sin(float(ch["bump"]) / 0.3 * PI) * 3.0 * U / ak)
 	var cam_o := cam_screen_origin()
-	weather.clip = Rect2((weather.room.position - cam_o) * 2.0, weather.room.size * 2.0)
-	weather.advance(delta, cam_o)
+	weather.clip = Rect2((weather.room.position - cam_o) * ZOOM, weather.room.size * ZOOM)
+	weather.advance(delta, cam_o * ZOOM)
 	for a in [hero] + followers + npcs:
 		var wa: WorldActor = a
 		if wa.cloaked:
@@ -1195,7 +1459,7 @@ func _update_hero(delta: float) -> void:
 			return
 		if arrived:
 			if hero.speed >= RUN_SPEED - 0.01:
-				fx.spawn("dust", hero.position + Vector2(0, -2))
+				fx.spawn("dust", hero.position + Vector2(0, -2 * U))
 			if _on_arrive():
 				return
 			if not can_control():
@@ -1281,7 +1545,7 @@ func _on_arrive() -> bool:
 	var tile := tile_at(hero.cell)
 	if tile == "tallgrass":
 		for k in 4:
-			fx.spawn("leaf", hero.position + Vector2(0, -6))
+			fx.spawn("leaf", hero.position + Vector2(0, -6 * U))
 		if def.get("encounters") is Dictionary and Tutorial.trigger("encounter"):
 			return true
 	var wp := warp_at(hero.cell)
@@ -1327,14 +1591,14 @@ func travel_to(id: String) -> void:
 	busy = true
 	Sfx.play("magic")
 	for k in 24:
-		fx.spawn("sparkle", hero.position + Vector2(randf_range(-8, 8), -12))
+		fx.spawn("sparkle", hero.position + Vector2(randf_range(-8, 8) * U, -12 * U))
 	await get_tree().create_timer(0.35, false).timeout
 	await Game.fade_out(0.35)
 	load_map(id, x, y, "down", false)
 	await get_tree().create_timer(0.1, false).timeout
 	await Game.fade_in(0.35)
 	for k in 24:
-		fx.spawn("sparkle", hero.position + Vector2(randf_range(-8, 8), -12))
+		fx.spawn("sparkle", hero.position + Vector2(randf_range(-8, 8) * U, -12 * U))
 	Toast.push(I18n.t("ft_arrived", {"name": WorldInfo.ft_name(id)}), Color("#8ff0e0"), "waystone")
 	busy = false
 
@@ -1593,8 +1857,8 @@ func open_chest(c: Dictionary) -> void:
 	Sfx.play("open")
 	await get_tree().create_timer(0.12, false).timeout
 	var s: Sprite2D = c["sprite"]
-	s.texture = Art.tile(tileset, "chest_open", 0)
-	var p := Vector2(int(c["x"]) * TS + 8, int(c["y"]) * TS + 4)
+	s.texture = Art.tile(artset, "chest_open", 0)
+	var p := Vector2(int(c["x"]) * TS + 8 * U, int(c["y"]) * TS + 4 * U)
 	for k in 18:
 		fx.spawn("sparkle", p)
 	await get_tree().create_timer(0.25, false).timeout
@@ -1657,7 +1921,7 @@ func use_waystone() -> void:
 		await Tutorial.wait_closed()
 	register_waystone(false)
 	for k in 14:
-		fx.spawn("sparkle", Vector2(waystone.x * TS + 8, waystone.y * TS - 4))
+		fx.spawn("sparkle", Vector2(waystone.x * TS + 8 * U, waystone.y * TS - 4 * U))
 	Sfx.play("magic")
 	busy = false
 	if not WorldInfo.ft_unlocked():
@@ -1720,7 +1984,7 @@ func emote(id: String, icon: String) -> void:
 
 func sparkle_hero() -> void:
 	for k in 16:
-		fx.spawn("sparkle", hero.position + Vector2(randf_range(-6, 6), -12))
+		fx.spawn("sparkle", hero.position + Vector2(randf_range(-6, 6) * U, -12 * U))
 
 
 func move_actor(id: String, path_str: String, spd: float = 0.0) -> void:
@@ -1761,41 +2025,42 @@ class AnimLayer extends Node2D:
 			var ph := 0
 			if nm == "flowers" or nm == "tallgrass":
 				ph = (c.x * 3 + c.y * 5) % 4
-			var tex: Texture2D = Art.tile(world.tileset, nm, f + ph)
+			var tex: Texture2D = Art.tile(world.artset, nm, f + ph)
 			if tex:
-				draw_texture(tex, Vector2(c * 16))
+				draw_texture_rect(tex, Rect2(Vector2(c * TS), Vector2(TS, TS)), false)
 
 
 class FxLayer extends Node2D:
+	const K := 4.0
 	var parts: Array = []
 
 	func spawn(kind: String, p: Vector2) -> void:
 		if parts.size() > 300:
 			return
-		var q := {"k": kind, "p": p, "v": Vector2.ZERO, "life": 0.0, "max": 0.6, "c": Color.WHITE, "s": 1.0}
+		var q := {"k": kind, "p": p / scale.x, "v": Vector2.ZERO, "life": 0.0, "max": 0.6, "c": Color.WHITE, "s": 1.0, "r": randf() * TAU}
 		match kind:
 			"dust":
-				q["v"] = Vector2(randf_range(-15, 15), randf_range(-12, -5))
+				q["v"] = Vector2(randf_range(-15, 15), randf_range(-12, -5)) * K
 				q["max"] = randf_range(0.3, 0.5)
 				q["c"] = Color(0.9, 0.85, 0.75, 0.7)
-				q["s"] = 2.0
+				q["s"] = randf_range(3.0, 6.0)
 			"sparkle":
 				var a := randf() * TAU
 				var sp := randf_range(10, 30)
-				q["v"] = Vector2(cos(a), sin(a)) * sp + Vector2(0, -10)
+				q["v"] = (Vector2(cos(a), sin(a)) * sp + Vector2(0, -10)) * K
 				q["max"] = randf_range(0.6, 1.1)
 				q["c"] = Color("#ffe9a0") if randf() < 0.5 else Color("#8ff0e0")
+				q["s"] = randf_range(2.0, 4.0)
 			"leaf":
-				q["v"] = Vector2(randf_range(-25, 25), randf_range(-30, -15))
+				q["v"] = Vector2(randf_range(-25, 25), randf_range(-30, -15)) * K
 				q["max"] = 0.5
 				q["c"] = Color("#6ac060") if randf() < 0.5 else Color("#3a8a40")
 			"coin":
-				q["v"] = Vector2(randf_range(-30, 30), randf_range(-65, -40))
+				q["v"] = Vector2(randf_range(-30, 30), randf_range(-65, -40)) * K
 				q["max"] = 0.8
 				q["c"] = Color("#ffd24a")
-				q["s"] = 2.0
 			"rune":
-				q["v"] = Vector2(randf_range(-5, 5), randf_range(-16, -8))
+				q["v"] = Vector2(randf_range(-5, 5), randf_range(-16, -8)) * K
 				q["max"] = randf_range(1.0, 2.0)
 				q["c"] = Color("#8ff0e0")
 		parts.append(q)
@@ -1808,28 +2073,49 @@ class FxLayer extends Node2D:
 				parts.remove_at(i)
 				continue
 			q["p"] += q["v"] * delta
+			q["r"] += delta * 6.0
 			if q["k"] == "leaf" or q["k"] == "coin":
-				q["v"].y += 140.0 * delta
+				q["v"].y += 140.0 * K * delta
 			elif q["k"] == "sparkle":
 				q["v"] *= 0.94
 		queue_redraw()
 
 	func _draw() -> void:
+		var ink := Color("#22151e")
 		for q in parts:
 			var a := 1.0 - float(q["life"]) / float(q["max"])
 			var c: Color = q["c"]
 			c.a *= a
 			var p: Vector2 = (q["p"] as Vector2).round()
 			var s := float(q["s"])
-			if q["k"] == "sparkle":
-				draw_rect(Rect2(p, Vector2(1, 1)), c)
-				if a > 0.5:
-					draw_rect(Rect2(p + Vector2(-1, 0), Vector2(3, 1)), Color(c.r, c.g, c.b, c.a * 0.5))
-					draw_rect(Rect2(p + Vector2(0, -1), Vector2(1, 3)), Color(c.r, c.g, c.b, c.a * 0.5))
-			elif q["k"] == "rune":
-				draw_rect(Rect2(p, Vector2(1, 2)), c)
-			else:
-				draw_rect(Rect2(p, Vector2(s, s)), c)
+			match str(q["k"]):
+				"sparkle":
+					var arm := roundf(s * (0.6 + 0.4 * a))
+					var soft := Color(c.r, c.g, c.b, c.a * 0.45)
+					draw_rect(Rect2(p + Vector2(-arm - 1, 0), Vector2(arm * 2 + 3, 1)), soft)
+					draw_rect(Rect2(p + Vector2(0, -arm - 1), Vector2(1, arm * 2 + 3)), soft)
+					draw_rect(Rect2(p + Vector2(-1, -1), Vector2(3, 3)), Color(c.r, c.g, c.b, c.a * 0.8))
+					draw_rect(Rect2(p, Vector2(1, 1)), Color(1, 1, 1, c.a))
+				"rune":
+					draw_rect(Rect2(p + Vector2(-1, -3), Vector2(3, 7)), Color(c.r, c.g, c.b, c.a * 0.35))
+					draw_rect(Rect2(p + Vector2(0, -2), Vector2(1, 5)), c)
+					draw_rect(Rect2(p + Vector2(-1, -1), Vector2(3, 1)), c)
+				"leaf":
+					var dir := Vector2(cos(q["r"]), sin(q["r"]) * 0.5)
+					var dk := Color(ink.r, ink.g, ink.b, c.a * 0.7)
+					draw_line(p - dir * 4.0, p + dir * 4.0, dk, 4.0)
+					draw_line(p - dir * 3.0, p + dir * 3.0, c, 2.0)
+					draw_rect(Rect2(p - dir * 2.0, Vector2(1, 1)), Color(c.lightened(0.35).r, c.lightened(0.35).g, c.lightened(0.35).b, c.a))
+				"coin":
+					var wd := maxf(1.0, absf(cos(q["r"])) * 4.0)
+					draw_rect(Rect2(p + Vector2(-wd - 1, -5), Vector2(wd * 2 + 2, 10)), Color(ink.r, ink.g, ink.b, c.a))
+					draw_rect(Rect2(p + Vector2(-wd, -4), Vector2(wd * 2, 8)), c)
+					draw_rect(Rect2(p + Vector2(-wd, -4), Vector2(maxf(1.0, wd), 2)), Color(1, 0.96, 0.7, c.a))
+					draw_rect(Rect2(p + Vector2(-wd, 2), Vector2(wd * 2, 2)), Color(0.75, 0.5, 0.1, c.a))
+				_:
+					var soft2 := Color(c.r, c.g, c.b, c.a * 0.4)
+					draw_rect(Rect2(p - Vector2(s, s) * 0.5 - Vector2(1, 1), Vector2(s + 2, s + 2)), soft2)
+					draw_rect(Rect2(p - Vector2(s, s) * 0.5, Vector2(s, s)), c)
 
 
 class WeatherLayer extends Node2D:
@@ -1895,7 +2181,7 @@ class WeatherLayer extends Node2D:
 			return
 		var dc := Vector2.ZERO
 		if has_cam:
-			dc = (cam_origin - last_cam) * 2.0
+			dc = cam_origin - last_cam
 		last_cam = cam_origin
 		has_cam = true
 		for i in parts.size():
@@ -1939,20 +2225,30 @@ class WeatherLayer extends Node2D:
 			return
 		var use_clip := clip.size.x > 0.0
 		for p in parts:
-			var pos := Vector2(p["x"], p["y"]).round()
+			var pos := (Vector2(p["x"], p["y"]) * 2.0).round() * 0.5
 			if use_clip and not clip.has_point(pos):
 				continue
 			match kind:
 				"rain":
-					draw_line(pos, pos + Vector2(-2, p["s"]), p["c"], 1.0)
+					draw_line(pos, pos + Vector2(-2, p["s"]), p["c"], 0.5)
 				"fireflies":
 					var a := 0.5 + 0.5 * sin(p["t"] * 3.0 + p["ph"])
-					draw_rect(Rect2(pos - Vector2(1, 1), Vector2(4, 4)), Color(0.9, 1.0, 0.5, 0.18 * a))
-					draw_rect(Rect2(pos, Vector2(2, 2)), Color(1.0, 1.0, 0.6, 0.9 * a))
+					draw_rect(Rect2(pos - Vector2(1.5, 1.5), Vector2(4, 4)), Color(0.9, 1.0, 0.5, 0.16 * a))
+					draw_rect(Rect2(pos - Vector2(0.5, 0.5), Vector2(2, 2)), Color(0.95, 1.0, 0.55, 0.45 * a))
+					draw_rect(Rect2(pos, Vector2(1, 1)), Color(1.0, 1.0, 0.75, 0.95 * a))
 				"snow":
-					draw_rect(Rect2(pos, Vector2(p["s"], p["s"]) * 2.0), Color(1, 1, 1, 0.85))
+					var sz := float(p["s"])
+					draw_rect(Rect2(pos - Vector2(0.5, 0.5), Vector2(sz + 1.0, sz + 1.0)), Color(0.85, 0.9, 1.0, 0.3))
+					draw_rect(Rect2(pos, Vector2(sz, sz)), Color(1, 1, 1, 0.9))
 				"leaves":
 					var flip := sin(p["t"] * 4.0) > 0.0
-					draw_rect(Rect2(pos, Vector2(4, 2) if flip else Vector2(2, 4)), p["c"])
+					var lc: Color = p["c"]
+					draw_rect(Rect2(pos - Vector2(0.5, 0.5), Vector2(3.5, 2.5) if flip else Vector2(2.5, 3.5)), lc.darkened(0.45))
+					draw_rect(Rect2(pos, Vector2(2.5, 1.5) if flip else Vector2(1.5, 2.5)), lc)
+					draw_rect(Rect2(pos, Vector2(1.0, 0.5)), lc.lightened(0.3))
 				_:
-					draw_rect(Rect2(pos, Vector2(p["s"], p["s"]) * 2.0), p["c"])
+					var c2: Color = p["c"]
+					var sz2 := float(p["s"]) * 1.2
+					draw_rect(Rect2(pos - Vector2(0.5, 0.5), Vector2(sz2 + 1.0, sz2 + 1.0)), Color(c2.r, c2.g, c2.b, c2.a * 0.3))
+					draw_rect(Rect2(pos, Vector2(sz2, sz2)), c2)
+					draw_rect(Rect2(pos, Vector2(0.5, 0.5)), c2.lightened(0.4))
