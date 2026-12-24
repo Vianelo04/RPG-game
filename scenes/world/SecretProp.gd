@@ -77,11 +77,13 @@ func _px(x: float, y: float, w: float, h: float, c: Color) -> void:
 
 
 func _tile(nm: String, tint: Color = Color.WHITE) -> void:
-	var tall := Art.tile_tall(str(field.world.tileset), nm)
+	var tall := Art.tile_tall(str(field.world.artset), nm)
 	if tall != null:
-		draw_texture_rect(tall, Rect2(-8, -32, 16, 32), false, tint)
+		var k := UNIT / Art.tile_px(str(field.world.artset))
+		var size := tall.get_size() * k
+		draw_texture_rect(tall, Rect2(Vector2(-size.x / 2.0, -size.y), size), false, tint)
 		return
-	var tex := Art.tile(str(field.world.tileset), nm, 0)
+	var tex := Art.tile(str(field.world.artset), nm, 0)
 	if tex != null:
 		draw_texture_rect(tex, Rect2(-8, -16, 16, 16), false, tint)
 

@@ -108,6 +108,7 @@ func push(c: Vector2i, dir: String) -> bool:
 	Sfx.play("hit")
 	if b.def.has("keep"):
 		Game.set_flag(str(b.def["keep"]), [to.x, to.y])
+		_uncover(c)
 	if b.gid != "":
 		var open := 0
 		for p in group(b.gid, "plate"):
@@ -118,6 +119,16 @@ func push(c: Vector2i, dir: String) -> bool:
 		if open == 0:
 			solve(b.gid)
 	return true
+
+
+func _uncover(c: Vector2i) -> void:
+	world._parse_rows()
+	var s := Sprite2D.new()
+	s.texture = Art.tile(world.artset, world.tile_at(c), 0)
+	s.centered = false
+	s.scale = Vector2.ONE * world.ak
+	s.position = Vector2(c * world.TS)
+	floor_layer.add_child(s)
 
 
 func slide_dir() -> String:

@@ -285,7 +285,7 @@ func play_vila() -> void:
 	for i in [0, 1, 2, 3]:
 		await act(prop("rune", i).cell)
 		if i == 2:
-			await stand(Vector2i(22, 10), "up")
+			await stand(Vector2i(21, 8), "right")
 			await shot("04_vigias")
 	check(Secrets.found("vigias"), "right order wakes the watchers")
 
@@ -297,6 +297,11 @@ func play_vila() -> void:
 func play_costa() -> void:
 	await go("porto_lumen", Vector2i(9, 23), "right")
 	await shot("05_caixote")
+	check(w.tile_at(Vector2i(10, 23)) != "stairs", "stairs stay hidden under the crate")
+	w.secrets.push(Vector2i(10, 23), "right")
+	await wait(0.6)
+	check(w.tile_at(Vector2i(10, 23)) == "stairs", "pushing the crate reveals the stairs")
+	await shot("05_escada")
 	await step("right")
 	await wait(1.0)
 	await settle()
