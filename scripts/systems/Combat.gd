@@ -18,6 +18,9 @@ const AOE_MULT := 0.75
 const FIRST_MULT := 1.15
 const DEFEND_MULT := 0.6
 const CHARGE_BREAK := 0.15
+const ULTIMATE_BREAK := 0.22
+const BOSS_FULGOR_RATE := 1.1
+const BOSS_FULGOR_BROKEN := 35
 const ELEMENTS := ["fire", "ice", "thunder", "holy", "dark", "wind"]
 const MAGIC_ANIMS := ["fire", "ice", "thunder", "holy", "dark", "wind", "poison"]
 const SUPPORT_ANIMS := ["heal", "buff", "debuff", "shield"]
@@ -211,10 +214,21 @@ static func make_enemy(enemy_id: String, slot: int = 0) -> Dictionary:
 		"phase_index": 0,
 		"dmg_mult": Progression.enemy_dmg_mult(enemy_id),
 		"revealed": Progression.discovered(enemy_id),
+		"passives": boss_gifts(e),
+		"ult_id": str(e.get("ultimate", "")),
+		"fulgor_rate": num(e.get("fulgorRate"), BOSS_FULGOR_RATE),
 	}, true)
 	u["element"] = str(e.get("element")) if e.get("element") is String else unit_element(skills)
 	u["actions"] = maxi(1, int(num(e.get("actions_per_round"), 2.0 if is_boss else 1.0)))
 	return u
+
+
+static func boss_gifts(e: Dictionary) -> Dictionary:
+	var out := {}
+	for g in e.get("gifts", []):
+		if g is Dictionary:
+			out[str(g.get("id", ""))] = g
+	return out
 
 
 static func unit_element(skills: Array) -> String:
@@ -528,7 +542,7 @@ static func is_marked(u: Dictionary) -> bool:
 static func passive_mult(actor: Dictionary, target: Dictionary, info: Dictionary, first: bool) -> Dictionary:
 	var m := 1.0
 	var tag := ""
-	if actor.get("side") == "ally":
+	if not (actor.get("passives", {}) as Dictionary).is_empty():
 		var typ := str(info.get("type", ""))
 		if has_passive(actor, "aren_alternancia") and typ in ["physical", "magical"]:
 			if not info.has("_alt"):
@@ -555,7 +569,18 @@ static func passive_mult(actor: Dictionary, target: Dictionary, info: Dictionary
 			if n > 0:
 				m *= 1.0 + pval(actor, "tova_sangue_quente", "dmg", 0.08) * float(n)
 				tag = "rage"
-	if target.get("side") == "ally":
+		if has_passive(actor, "alfa_matilha") and int(actor.get("pack", 0)) > 0:
+			m *= 1.0 + pval(actor, "alfa_matilha", "dmg", 0.15)
+			tag = "pack"
+	if not (target.get("passives", {}) as Dictionary).is_empty():
+		if has_passive(target, "golem_memoria"):
+			var key := "%s|%s" % [str(info.get("type", "")), str(info.get("element", "none"))]
+			if not info.has("_seen"):
+				info["_seen"] = str(target.get("last_taken", "")) == key
+				target["last_taken"] = key
+			if bool(info["_seen"]):
+				m *= 1.0 - pval(target, "golem_memoria", "cut", 0.2)
+				tag = "memory"
 		if has_passive(target, "brann_veterano") and bool(actor.get("boss", false)):
 			m *= 1.0 - pval(target, "brann_veterano", "cut", 0.15)
 		if has_passive(target, "tova_bigorna") and float(target["hp"]) / maxf(1.0, float(target["stats"]["hp"])) < 0.5:
@@ -1116,8 +1141,11 @@ static func reveal(target: Dictionary, el: String) -> void:
 
 
 static func find_cover(target: Dictionary, friends: Array) -> Dictionary:
-	if target.get("side") != "ally" or friends.is_empty():
+	if friends.is_empty():
 		return {}
+	if has_passive(target, "varrick_escudo_alheio"):
+		var guards := alive(friends).filter(func(f): return f != target and not f.get("boss", false) and int(f["hp"]) > 1)
+		return {} if guards.is_empty() else guards[0]
 	if float(target["hp"]) / maxf(1.0, float(target["stats"]["hp"])) >= 0.35:
 		return {}
 	for f in friends:
@@ -1138,13 +1166,14 @@ static func resolve_hit(actor: Dictionary, info: Dictionary, target: Dictionary,
 		return hr
 	if not target["alive"]:
 		return {"unit": target, "kind": "none"}
-	if target.get("side") == "ally" and actor.get("side") == "enemy" and has_passive(target, "sef_esquiva") and randf() < pval(target, "sef_esquiva", "chance", 0.12):
+	if actor.get("side") != target.get("side") and has_passive(target, "sef_esquiva") and randf() < pval(target, "sef_esquiva", "chance", 0.12):
 		return {"unit": target, "kind": "damage", "amount": 0, "crit": false, "weak": false, "resist": false, "stab": false, "first": false, "defended": false, "dodged": true, "killed": false, "passive": ""}
 	var r := calc_damage(actor, target, info)
-	if actor.get("side") == "enemy":
+	if actor.get("side") != target.get("side"):
 		var cover := find_cover(target, friends)
 		if not cover.is_empty():
-			var share := int(round(float(r["amount"]) * pval(cover, "brann_muralha_viva", "share", 0.4)))
+			var pct := pval(target, "varrick_escudo_alheio", "share", pval(cover, "brann_muralha_viva", "share", 0.4))
+			var share := int(round(float(r["amount"]) * pct))
 			share = mini(share, int(cover["hp"]) - 1)
 			if share > 0:
 				apply_hp(cover, -float(share))
@@ -1153,7 +1182,7 @@ static func resolve_hit(actor: Dictionary, info: Dictionary, target: Dictionary,
 				add_fulgor(cover, 4)
 	apply_hp(target, -float(r["amount"]))
 	target["dmg_round"] = int(target.get("dmg_round", 0)) + int(r["amount"])
-	if target.get("side") == "ally" and actor.get("side") == "enemy":
+	if actor.get("side") != target.get("side"):
 		target["hits_taken"] = int(target.get("hits_taken", 0)) + 1
 	if num(info.get("drain"), 0.0) > 0.0 and actor["alive"]:
 		r["drain"] = apply_hp(actor, float(r["amount"]) * num(info["drain"], 0.0))
@@ -1166,9 +1195,9 @@ static func resolve_hit(actor: Dictionary, info: Dictionary, target: Dictionary,
 				rally.append(f)
 		if not rally.is_empty():
 			r["rally"] = rally
-	if actor.get("side") == "ally" and not bool(info.get("spends_fulgor", false)):
+	if not bool(info.get("spends_fulgor", false)):
 		add_fulgor(actor, 6 + (4 if r["crit"] else 0) + (3 if r["weak"] else 0))
-	if target.get("side") == "ally":
+	if actor.get("side") != target.get("side"):
 		add_fulgor(target, 4 + int(round(20.0 * float(r["amount"]) / maxf(1.0, float(target["stats"]["hp"])))))
 	var el := str(info.get("element", "none"))
 	if el != "none" and el != "poison" and (r["weak"] or r["resist"]):
@@ -1387,8 +1416,16 @@ static func enemy_actions(u: Dictionary, friends: Array, foes: Array) -> Array:
 	if not u["alive"] or int(u["stun"]) > 0:
 		return out
 	var n := actions_for(u)
+	u["pack"] = alive(friends).filter(func(f): return f != u).size()
 	var charged_used := false
-	for i in n:
+	var first := 0
+	if fulgor_full(u):
+		var ult := boss_ultimate_info(u)
+		if not ult.is_empty():
+			out.append({"kind": "ultimate", "info": ult, "targets": targets_for(u, ult, friends, foes, "random"), "actor": u, "slot": 0})
+			charged_used = true
+			first = 1
+	for i in range(first, n):
 		var act := choose_action(u, friends, foes)
 		var tries := 0
 		while bool(act["info"].get("charged", false)) and charged_used and tries < 4:
@@ -1404,16 +1441,40 @@ static func enemy_actions(u: Dictionary, friends: Array, foes: Array) -> Array:
 	return out
 
 
-static func charge_broken(u: Dictionary) -> bool:
+static func charge_broken(u: Dictionary, info: Dictionary = {}) -> bool:
 	if int(u.get("stun", 0)) > 0:
 		return true
-	return float(u.get("dmg_round", 0)) >= float(u["stats"]["hp"]) * CHARGE_BREAK
+	var need := ULTIMATE_BREAK if bool(info.get("ultimate", false)) else CHARGE_BREAK
+	return float(u.get("dmg_round", 0)) >= float(u["stats"]["hp"]) * need
 
 
 static func add_fulgor(u: Dictionary, n: int) -> void:
-	if u.get("side") != "ally" or not u.get("alive", false):
+	if not u.get("alive", false):
 		return
-	u["fulgor"] = clampi(int(u.get("fulgor", 0)) + n, 0, FULGOR_MAX)
+	if u.get("side") == "ally":
+		u["fulgor"] = clampi(int(u.get("fulgor", 0)) + n, 0, FULGOR_MAX)
+	elif str(u.get("ult_id", "")) != "":
+		var gain := maxi(1, int(round(float(n) * num(u.get("fulgor_rate"), BOSS_FULGOR_RATE))))
+		u["fulgor"] = clampi(int(u.get("fulgor", 0)) + gain, 0, FULGOR_MAX)
+
+
+static func boss_ultimate_info(u: Dictionary) -> Dictionary:
+	var sid := str(u.get("ult_id", ""))
+	if sid == "" or not Db.skills.has(sid):
+		return {}
+	var info := skill_info(u, sid, 1 + mini(4, int(floor(float(u.get("level", 1)) / 12.0))))
+	if info.is_empty():
+		return {}
+	info["cost"] = {"mp": 0, "sp": 0}
+	info["ultimate"] = true
+	info["spends_fulgor"] = true
+	info["charged"] = true
+	return info
+
+
+static func break_charge(u: Dictionary, info: Dictionary) -> void:
+	if u.get("side") == "enemy" and bool(info.get("ultimate", false)):
+		u["fulgor"] = BOSS_FULGOR_BROKEN
 
 
 static func fulgor_full(u: Dictionary) -> bool:
@@ -1548,6 +1609,9 @@ static func battle_start(allies: Array, enemies: Array) -> Array:
 		if f > 0 and a["alive"]:
 			add_fulgor(a, f)
 			out.append({"unit": a, "kind": "fulgor", "n": f})
+	for e in enemies:
+		if has_passive(e, "aren_lyra") and e["alive"]:
+			e["fulgor"] = clampi(int(pval(e, "aren_lyra", "fulgor", 20.0)), 0, FULGOR_MAX)
 	var blind := int(round(Progression.relic_value("blind_rounds")))
 	if blind > 0:
 		for e in enemies:

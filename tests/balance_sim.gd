@@ -662,9 +662,12 @@ func fight(enemy_ids: Array, boss_fight: bool, stats: Dictionary) -> Dictionary:
 			var charged := bool(e.get("info", {}).get("charged", false))
 			if int(actor["stun"]) > 0:
 				actor["acted"] = true
+				Combat.break_charge(actor, e.get("info", {}))
 				continue
-			if charged and Combat.charge_broken(actor):
+			if charged and Combat.charge_broken(actor, e.get("info", {})):
 				actor["acted"] = true
+				Combat.break_charge(actor, e["info"])
+				stats["breaks"] = int(stats.get("breaks", 0)) + (1 if e["info"].get("ultimate", false) else 0)
 				continue
 			var friends: Array = allies if actor["side"] == "ally" else enemies
 			var foes: Array = enemies if actor["side"] == "ally" else allies
@@ -682,7 +685,8 @@ func fight(enemy_ids: Array, boss_fight: bool, stats: Dictionary) -> Dictionary:
 				"ultimate":
 					var uinfo: Dictionary = e["info"]
 					actor["fulgor"] = 0
-					stats["ults"] += 1
+					stats["ults"] += 1 if actor["side"] == "ally" else 0
+					stats["boss_ults"] = int(stats.get("boss_ults", 0)) + (1 if actor["side"] == "enemy" else 0)
 					do_skill(actor, uinfo, Combat.retarget(actor, e, friends, foes), allies, enemies, stats)
 				_:
 					var tg := Combat.retarget(actor, e, friends, foes)
@@ -761,6 +765,7 @@ func boss_scenario(diff: String, label: String, enemy_ids: Array, ids: Array, le
 		fight(enemy_ids, true, st)
 	var row := row_for(st)
 	var nl := maxf(1.0, float(st["fights"] - st["wins"]))
+	print("    boss ults/fight=%.2f broken=%.2f" % [float(st.get("boss_ults", 0)) / maxf(1.0, float(st["fights"])), float(st.get("breaks", 0)) / maxf(1.0, float(st["fights"]))])
 	print("    losses: timeouts=%d avg_rounds=%.1f boss_hp_left=%.2f" % [st["timeouts"], float(st["loss_rounds"]) / nl, float(st["loss_ehp"]) / nl])
 	emit("| %s | %s | %d | %s | **%.1f** | **%.2f** | %.0f%% | %.2f |" % [diff, label, level, "+".join(ids), row["win"], row["rounds"], row["loss"], row["items"]])
 	return row
@@ -899,6 +904,8 @@ func postgame_scenarios(diff: String) -> void:
 	emit("| Diff | Trial | Lv | Party | win% | rounds | net HP lost | items/fight |")
 	emit("|---|---|---|---|---|---|---|---|")
 	for tier in ["silver", "gold"]:
+		if not want("Forja " + tier):
+			continue
 		var tc: Dictionary = Postgame.trial_cfg("forja", tier)
 		var bl: Array = tc.get("battles", [])
 		var last: Array = bl[bl.size() - 1]

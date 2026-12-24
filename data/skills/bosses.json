@@ -1,0 +1,683 @@
+{
+ "e_ult_alfa": {
+  "id": "e_ult_alfa",
+  "name": {
+   "pt": "Última Caçada",
+   "en": "Last Hunt",
+   "it": "Ultima Caccia",
+   "es": "Última Cacería",
+   "ja": "最後の狩り"
+  },
+  "desc": {
+   "pt": "O Alfa corre como se a matilha inteira ainda corresse com ele.",
+   "en": "The Alpha runs as if the whole pack still ran with him.",
+   "it": "L'Alfa corre come se tutto il branco corresse ancora con lui.",
+   "es": "El Alfa corre como si toda la manada aún corriera con él.",
+   "ja": "群れのすべてが今も共に走るかのように、アルファが駆ける。"
+  },
+  "type": "physical",
+  "cost": {
+   "mp": 0
+  },
+  "power": 1.3,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [],
+  "anim": "multi",
+  "element": "none",
+  "maxLevel": 5,
+  "enemy": true,
+  "priority": -3,
+  "charged": true
+ },
+ "e_ult_golem": {
+  "id": "e_ult_golem",
+  "name": {
+   "pt": "Vigília de Mil Anos",
+   "en": "Thousand-Year Vigil",
+   "it": "Veglia di Mille Anni",
+   "es": "Vigilia de Mil Años",
+   "ja": "千年の見張り"
+  },
+  "desc": {
+   "pt": "Toda a luz guardada em mil anos de serviço sai de uma vez.",
+   "en": "All the light stored in a thousand years of service bursts out at once.",
+   "it": "Tutta la luce custodita in mille anni di servizio esplode in una volta.",
+   "es": "Toda la luz guardada en mil años de servicio sale de golpe.",
+   "ja": "千年の務めで蓄えた光が、一度に放たれる。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 0
+  },
+  "power": 1.5,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [],
+  "anim": "holy",
+  "element": "holy",
+  "maxLevel": 5,
+  "enemy": true,
+  "priority": -3,
+  "charged": true
+ },
+ "e_ult_mao": {
+  "id": "e_ult_mao",
+  "name": {
+   "pt": "Cobrança Final",
+   "en": "Final Collection",
+   "it": "Riscossione Finale",
+   "es": "Cobro Final",
+   "ja": "最後の取り立て"
+  },
+  "desc": {
+   "pt": "Mão-Torta cobra tudo o que o mundo lhe deve, de uma pessoa só.",
+   "en": "Crookhand collects everything the world owes him from a single person.",
+   "it": "Manostorta riscuote tutto ciò che il mondo gli deve da una sola persona.",
+   "es": "Manotuerta cobra todo lo que el mundo le debe a una sola persona.",
+   "ja": "世界への貸しを、たった一人から取り立てる。"
+  },
+  "type": "physical",
+  "cost": {
+   "mp": 0
+  },
+  "power": 1.0,
+  "target": "enemy",
+  "hits": 3,
+  "effects": [
+   {
+    "kind": "dot",
+    "pct": 5,
+    "turns": 3,
+    "chance": 100
+   }
+  ],
+  "anim": "multi",
+  "element": "dark",
+  "maxLevel": 5,
+  "enemy": true,
+  "priority": -3,
+  "charged": true
+ },
+ "e_ult_colosso": {
+  "id": "e_ult_colosso",
+  "name": {
+   "pt": "A Noite de Vale Fundo",
+   "en": "The Night of Deepvale",
+   "it": "La Notte di Valle Fondo",
+   "es": "La Noche de Valle Hondo",
+   "ja": "深谷の夜"
+  },
+  "desc": {
+   "pt": "As trinta casas queimam outra vez, todas ao mesmo tempo.",
+   "en": "The thirty houses burn again, all at once.",
+   "it": "Le trenta case bruciano di nuovo, tutte insieme.",
+   "es": "Las treinta casas arden otra vez, todas a la vez.",
+   "ja": "三十の家が、一斉にもう一度燃え上がる。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 0
+  },
+  "power": 1.9,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "dot",
+    "pct": 4,
+    "turns": 3,
+    "chance": 60
+   }
+  ],
+  "anim": "fire",
+  "element": "fire",
+  "maxLevel": 5,
+  "enemy": true,
+  "priority": -3,
+  "charged": true
+ },
+ "e_ult_harpia": {
+  "id": "e_ult_harpia",
+  "name": {
+   "pt": "Voo da Rainha",
+   "en": "Flight of the Queen",
+   "it": "Volo della Regina",
+   "es": "Vuelo de la Reina",
+   "ja": "女王の飛翔"
+  },
+  "desc": {
+   "pt": "Ela abre as asas sobre o ninho e o deserto inteiro levanta voo.",
+   "en": "She spreads her wings over the nest and the whole desert takes flight.",
+   "it": "Apre le ali sul nido e l'intero deserto si alza in volo.",
+   "es": "Abre las alas sobre el nido y el desierto entero levanta el vuelo.",
+   "ja": "巣の上で翼を広げると、砂漠のすべてが舞い上がる。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 0
+  },
+  "power": 1.6,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "def",
+    "pct": 15,
+    "turns": 2,
+    "chance": 100
+   }
+  ],
+  "anim": "wind",
+  "element": "wind",
+  "maxLevel": 5,
+  "enemy": true,
+  "priority": -3,
+  "charged": true
+ },
+ "e_ult_varrick": {
+  "id": "e_ult_varrick",
+  "name": {
+   "pt": "Ordem Final",
+   "en": "Final Order",
+   "it": "Ordine Finale",
+   "es": "Orden Final",
+   "ja": "最終命令"
+  },
+  "desc": {
+   "pt": "Uma ordem que não aceita resposta.",
+   "en": "An order that takes no answer.",
+   "it": "Un ordine che non ammette risposta.",
+   "es": "Una orden que no admite respuesta.",
+   "ja": "返事を許さぬ命令。"
+  },
+  "type": "physical",
+  "cost": {
+   "mp": 0
+  },
+  "power": 3.1,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "def",
+    "pct": 25,
+    "turns": 3,
+    "chance": 100
+   }
+  ],
+  "anim": "heavy",
+  "element": "none",
+  "maxLevel": 5,
+  "enemy": true,
+  "priority": -3,
+  "charged": true
+ },
+ "e_ult_lyra": {
+  "id": "e_ult_lyra",
+  "name": {
+   "pt": "Noite Sem Estrelas",
+   "en": "Starless Night",
+   "it": "Notte Senza Stelle",
+   "es": "Noche Sin Estrellas",
+   "ja": "星なき夜"
+  },
+  "desc": {
+   "pt": "A canção de ninar ao contrário. Todos sentem a porta se fechar.",
+   "en": "The lullaby sung backwards. Everyone feels the door close.",
+   "it": "La ninna nanna al contrario. Tutti sentono la porta chiudersi.",
+   "es": "La canción de cuna al revés. Todos sienten cerrarse la puerta.",
+   "ja": "逆さに歌われる子守唄。誰もが扉の閉まる音を聞く。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 0
+  },
+  "power": 1.4,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "mag",
+    "pct": 15,
+    "turns": 2,
+    "chance": 100
+   }
+  ],
+  "anim": "dark",
+  "element": "dark",
+  "maxLevel": 5,
+  "enemy": true,
+  "priority": -3,
+  "charged": true
+ },
+ "e_ult_caelum": {
+  "id": "e_ult_caelum",
+  "name": {
+   "pt": "Extrema-Unção",
+   "en": "Last Rites",
+   "it": "Estrema Unzione",
+   "es": "Extremaunción",
+   "ja": "終油の祈り"
+  },
+  "desc": {
+   "pt": "A última prece do sétimo guardião, dita com toda a gentileza.",
+   "en": "The seventh guardian's last prayer, spoken with every kindness.",
+   "it": "L'ultima preghiera del settimo guardiano, detta con ogni gentilezza.",
+   "es": "La última plegaria del séptimo guardián, dicha con toda gentileza.",
+   "ja": "第七の守り手による、優しさに満ちた最後の祈り。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 0
+  },
+  "power": 1.6,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "atk",
+    "pct": 15,
+    "turns": 2,
+    "chance": 100
+   }
+  ],
+  "anim": "holy",
+  "element": "holy",
+  "maxLevel": 5,
+  "enemy": true,
+  "priority": -3,
+  "charged": true
+ },
+ "e_ult_rainha": {
+  "id": "e_ult_rainha",
+  "name": {
+   "pt": "Baile dos Esporos",
+   "en": "Dance of Spores",
+   "it": "Ballo delle Spore",
+   "es": "Baile de Esporas",
+   "ja": "胞子の舞踏会"
+  },
+  "desc": {
+   "pt": "As luzes que Ivone viu dançar, agora de perto demais.",
+   "en": "The lights Ivone saw dancing, now far too close.",
+   "it": "Le luci che Ivone vide danzare, ora fin troppo vicine.",
+   "es": "Las luces que Ivone vio bailar, ahora demasiado cerca.",
+   "ja": "イヴォネが見た踊る光が、近すぎるほど近くに。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 0
+  },
+  "power": 1.3,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "dot",
+    "pct": 4,
+    "turns": 3,
+    "chance": 70
+   }
+  ],
+  "anim": "poison",
+  "element": "none",
+  "maxLevel": 5,
+  "enemy": true,
+  "priority": -3,
+  "charged": true
+ },
+ "e_ult_fera": {
+  "id": "e_ult_fera",
+  "name": {
+   "pt": "Avalanche",
+   "en": "Avalanche",
+   "it": "Valanga",
+   "es": "Avalancha",
+   "ja": "雪崩"
+  },
+  "desc": {
+   "pt": "Um rugido, e a montanha inteira desce.",
+   "en": "One roar, and the whole mountain comes down.",
+   "it": "Un ruggito, e tutta la montagna scende.",
+   "es": "Un rugido, y la montaña entera se viene abajo.",
+   "ja": "ひと吠えで、山がまるごと崩れ落ちる。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 0
+  },
+  "power": 1.7,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "spd",
+    "pct": 20,
+    "turns": 2,
+    "chance": 100
+   }
+  ],
+  "anim": "ice",
+  "element": "ice",
+  "maxLevel": 5,
+  "enemy": true,
+  "priority": -3,
+  "charged": true
+ },
+ "e_ult_grifo": {
+  "id": "e_ult_grifo",
+  "name": {
+   "pt": "Tempestade Negra",
+   "en": "Black Storm",
+   "it": "Tempesta Nera",
+   "es": "Tormenta Negra",
+   "ja": "黒き嵐"
+  },
+  "desc": {
+   "pt": "O grifo mergulha com um raio em cada asa.",
+   "en": "The griffin dives with lightning on each wing.",
+   "it": "Il grifone si tuffa con un fulmine su ogni ala.",
+   "es": "El grifo se lanza con un rayo en cada ala.",
+   "ja": "両翼に雷をまとい、グリフォンが急降下する。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 0
+  },
+  "power": 1.7,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [],
+  "anim": "thunder",
+  "element": "thunder",
+  "maxLevel": 5,
+  "enemy": true,
+  "priority": -3,
+  "charged": true
+ },
+ "varrick_corte_rubro": {
+  "id": "varrick_corte_rubro",
+  "name": {
+   "pt": "Corte Rubro",
+   "en": "Crimson Cut",
+   "it": "Taglio Cremisi",
+   "es": "Corte Carmesí",
+   "ja": "紅の斬撃"
+  },
+  "desc": {
+   "pt": "O corte de sempre, agora do lado certo. Sem custo.",
+   "en": "The same old cut, now on the right side. No cost.",
+   "it": "Il taglio di sempre, ora dalla parte giusta. Nessun costo.",
+   "es": "El corte de siempre, ahora en el lado correcto. Sin coste.",
+   "ja": "いつもの一太刀を、今度は正しい側で。消費なし。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 0
+  },
+  "power": 1.1,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [],
+  "anim": "slash",
+  "element": "none",
+  "maxLevel": 5,
+  "priority": 0
+ },
+ "varrick_na_frente": {
+  "id": "varrick_na_frente",
+  "name": {
+   "pt": "Na Frente",
+   "en": "Front Line",
+   "it": "In Prima Linea",
+   "es": "En el Frente",
+   "ja": "最前線"
+  },
+  "desc": {
+   "pt": "Varrick entra no caminho: atrai os ataques por 2 turnos e ganha +25% de defesa.",
+   "en": "Varrick steps in the way: draws attacks for 2 turns and gains +25% defense.",
+   "it": "Varrick si mette in mezzo: attira gli attacchi per 2 turni e ottiene +25% di difesa.",
+   "es": "Varrick se pone en medio: atrae los ataques 2 turnos y gana +25% de defensa.",
+   "ja": "ヴァリックが前に出る。2ターン攻撃を引きつけ、防御+25%。"
+  },
+  "type": "buff",
+  "cost": {
+   "sp": 8
+  },
+  "power": 0,
+  "target": "self",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "taunt",
+    "turns": 2
+   },
+   {
+    "kind": "buff",
+    "stat": "def",
+    "pct": 25,
+    "turns": 3
+   }
+  ],
+  "anim": "shield",
+  "element": "none",
+  "maxLevel": 5,
+  "priority": 3
+ },
+ "varrick_voz_comando": {
+  "id": "varrick_voz_comando",
+  "name": {
+   "pt": "Voz de Comando",
+   "en": "Voice of Command",
+   "it": "Voce di Comando",
+   "es": "Voz de Mando",
+   "ja": "号令"
+  },
+  "desc": {
+   "pt": "Uma ordem que protege: +20% de ataque e +15% de defesa ao grupo.",
+   "en": "An order that protects: +20% attack and +15% defense to the party.",
+   "it": "Un ordine che protegge: +20% attacco e +15% difesa al gruppo.",
+   "es": "Una orden que protege: +20% de ataque y +15% de defensa al grupo.",
+   "ja": "守るための号令。味方全体の攻撃+20%、防御+15%。"
+  },
+  "type": "buff",
+  "cost": {
+   "sp": 14
+  },
+  "power": 0,
+  "target": "allAllies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "buff",
+    "stat": "atk",
+    "pct": 20,
+    "turns": 3
+   },
+   {
+    "kind": "buff",
+    "stat": "def",
+    "pct": 15,
+    "turns": 3
+   }
+  ],
+  "anim": "buff",
+  "element": "none",
+  "maxLevel": 5,
+  "priority": 0
+ },
+ "varrick_quebra_linha": {
+  "id": "varrick_quebra_linha",
+  "name": {
+   "pt": "Quebra-Linha",
+   "en": "Line Breaker",
+   "it": "Sfondalinee",
+   "es": "Rompelíneas",
+   "ja": "戦列崩し"
+  },
+  "desc": {
+   "pt": "Atravessa a formação inimiga e atinge todos.",
+   "en": "Cuts through the enemy formation, hitting everyone.",
+   "it": "Attraversa la formazione nemica e colpisce tutti.",
+   "es": "Atraviesa la formación enemiga y golpea a todos.",
+   "ja": "敵陣を突き破り、全員を斬る。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 16
+  },
+  "power": 1.3,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [],
+  "anim": "slash",
+  "element": "none",
+  "maxLevel": 5,
+  "priority": 0
+ },
+ "varrick_ponto_fraco": {
+  "id": "varrick_ponto_fraco",
+  "name": {
+   "pt": "Ponto Fraco",
+   "en": "Weak Point",
+   "it": "Punto Debole",
+   "es": "Punto Débil",
+   "ja": "急所突き"
+  },
+  "desc": {
+   "pt": "Ele estudou como cada guarda cai: -25% de defesa no alvo.",
+   "en": "He studied how every guard falls: -25% defense on the target.",
+   "it": "Ha studiato come cade ogni guardia: -25% di difesa al bersaglio.",
+   "es": "Estudió cómo cae cada guardia: -25% de defensa al objetivo.",
+   "ja": "守りの崩し方を知り尽くした一突き。敵の防御-25%。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 12
+  },
+  "power": 1.4,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "def",
+    "pct": 25,
+    "turns": 3,
+    "chance": 100
+   }
+  ],
+  "anim": "thrust",
+  "element": "none",
+  "maxLevel": 5,
+  "priority": 0
+ },
+ "varrick_marcha": {
+  "id": "varrick_marcha",
+  "name": {
+   "pt": "Marcha Forçada",
+   "en": "Forced March",
+   "it": "Marcia Forzata",
+   "es": "Marcha Forzada",
+   "ja": "強行軍"
+  },
+  "desc": {
+   "pt": "\"Andando.\" +20% de velocidade ao grupo por 3 turnos.",
+   "en": "\"Move.\" +20% speed to the party for 3 turns.",
+   "it": "\"In marcia.\" +20% di velocità al gruppo per 3 turni.",
+   "es": "\"Andando.\" +20% de velocidad al grupo por 3 turnos.",
+   "ja": "「進め」味方全体の速さ+20%、3ターン。"
+  },
+  "type": "buff",
+  "cost": {
+   "sp": 10
+  },
+  "power": 0,
+  "target": "allAllies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "buff",
+    "stat": "spd",
+    "pct": 20,
+    "turns": 3
+   }
+  ],
+  "anim": "buff",
+  "element": "none",
+  "maxLevel": 5,
+  "priority": 3
+ },
+ "varrick_sentenca": {
+  "id": "varrick_sentenca",
+  "name": {
+   "pt": "Sentença",
+   "en": "Sentence",
+   "it": "Sentenza",
+   "es": "Sentencia",
+   "ja": "判決"
+  },
+  "desc": {
+   "pt": "Um golpe pesado que não admite recurso.",
+   "en": "A heavy blow that admits no appeal.",
+   "it": "Un colpo pesante che non ammette appello.",
+   "es": "Un golpe pesado que no admite apelación.",
+   "ja": "控訴を許さぬ重い一撃。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 20
+  },
+  "power": 2.3,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [],
+  "anim": "heavy",
+  "element": "none",
+  "maxLevel": 5,
+  "priority": -1
+ },
+ "varrick_nao": {
+  "id": "varrick_nao",
+  "name": {
+   "pt": "A Palavra Não",
+   "en": "The Word No",
+   "it": "La Parola No",
+   "es": "La Palabra No",
+   "ja": "「否」の一言"
+  },
+  "desc": {
+   "pt": "A técnica de Varrick: a única ordem que ele se arrepende de não ter dado antes. Protege o grupo inteiro com +25% de defesa.",
+   "en": "Varrick's technique: the one order he regrets not giving sooner. Shields the whole party with +25% defense.",
+   "it": "La tecnica di Varrick: l'unico ordine che rimpiange di non aver dato prima. Protegge il gruppo con +25% di difesa.",
+   "es": "La técnica de Varrick: la única orden que lamenta no haber dado antes. Protege al grupo con +25% de defensa.",
+   "ja": "ヴァリックの奥義。もっと早く下すべきだった唯一の命令。味方全体の防御+25%。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 30
+  },
+  "power": 3.1,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "taunt",
+    "turns": 2
+   }
+  ],
+  "anim": "heavy",
+  "element": "none",
+  "maxLevel": 5,
+  "priority": 0,
+  "signature": true,
+  "ultimate_of": "varrick",
+  "unlock_flag": "ult_varrick"
+ }
+}

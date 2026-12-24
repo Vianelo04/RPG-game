@@ -87,6 +87,7 @@ var defense_early := false
 var defense_target: Dictionary = {}
 var defense_count := 0
 var ultimates_used := 0
+var boss_ultimates := 0
 var combos_used := 0
 var hitstop_until := 0
 var cam_z := 1.0
@@ -569,14 +570,16 @@ func _resolve_round(entries: Array) -> void:
 		var charged := bool(e.get("info", {}).get("charged", false))
 		if int(actor["stun"]) > 0:
 			actor["acted"] = true
+			Combat.break_charge(actor, e.get("info", {}))
 			_clear_telegraph(actor)
 			hud.refresh_all()
 			hud.banner(I18n.t("b2_charge_broken", {"name": actor["name"]}) if charged else I18n.t("b2_stunned_skip", {"name": actor["name"]}), Color("#ffe14a"), 1.0)
 			_stars(view(actor))
 			await wait(0.8)
 			continue
-		if charged and Combat.charge_broken(actor):
+		if charged and Combat.charge_broken(actor, e.get("info", {})):
 			actor["acted"] = true
+			Combat.break_charge(actor, e.get("info", {}))
 			_clear_telegraph(actor)
 			var bv := view(actor)
 			if bv:
@@ -789,26 +792,34 @@ func _do_ultimate(actor: Dictionary, e: Dictionary) -> void:
 	var info: Dictionary = (e.get("info", {}) as Dictionary).duplicate()
 	if info.is_empty() or not Combat.fulgor_full(actor):
 		info = Combat.basic_attack(actor)
-	var friends: Array = allies
+	var foe: bool = actor["side"] == "enemy"
 	var act := e.duplicate()
 	act["info"] = info
-	act["targets"] = Combat.retarget(actor, e, friends, enemies)
+	act["targets"] = Combat.retarget(actor, e, enemies if foe else allies, allies if foe else enemies)
 	var v := view(actor)
-	ultimates_used += 1
+	var tone := Color("#ff6a6a") if foe else UiKit.GOLD
+	if foe:
+		boss_ultimates += 1
+	else:
+		ultimates_used += 1
 	if bool(info.get("ultimate", false)):
-		await CutIn.play(hud, [str(actor.get("member_id", actor.get("id", "")))], I18n.t("b2_ultimate"), str(info.get("name", "")), UiKit.GOLD.lightened(0.2), "anger")
+		var face_id := str(actor.get("member_id", actor.get("id", "")))
+		if foe:
+			var pid := BattleHud.portrait_id_for(actor)
+			face_id = pid if pid != "" else CutIn.BATTLER + face_id
+		await CutIn.play(hud, [face_id], I18n.t("b2_ultimate"), str(info.get("name", "")), tone.lightened(0.2), "anger")
 	var tw := create_tween()
 	tw.tween_property(darken, "color:a", 0.45, 0.2)
 	if v:
-		v.aura_on("aura_gold", 1.2)
-		BattleFx.ring(fx_root, v.feet() + Vector2(v.cx(), 0), UiKit.GOLD, 6, 70, 0.6, 0.3, 3)
+		v.aura_on("aura_red" if foe else "aura_gold", 1.2)
+		BattleFx.ring(fx_root, v.feet() + Vector2(v.cx(), 0), tone, 6, 70, 0.6, 0.3, 3)
 		var ln := BattleFx.FxLines.new()
 		ln.life = 0.7
-		ln.col = Color(1.0, 0.9, 0.55, 0.85)
+		ln.col = Color(1.0, 0.55, 0.5, 0.85) if foe else Color(1.0, 0.9, 0.55, 0.85)
 		ln.center = v.center()
 		fx_root.add_child(ln)
 	await cam_zoom(_focus_of([actor]), 1.25, 0.3)
-	hud.banner("%s · %s" % [I18n.t("b2_ultimate"), info.get("name", "")], UiKit.GOLD, 1.4, actor)
+	hud.banner("%s · %s" % [I18n.t("b2_ultimate"), info.get("name", "")], tone, 1.4, actor)
 	Sfx.play("magic")
 	await wait(0.45 if Settings.battle_anim == "full" else 0.25)
 	if v:

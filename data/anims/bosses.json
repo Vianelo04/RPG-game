@@ -1,0 +1,1429 @@
+{
+ "basic": {
+  "varrick": [
+   {
+    "op": "move",
+    "to": "target",
+    "ghosts": true,
+    "dur": 0.22,
+    "arc": 8,
+    "p": "attack",
+    "f": 0,
+    "gc": "#ff8a7a"
+   },
+   {
+    "op": "fx",
+    "n": "glint",
+    "at": "hand",
+    "s": 1.5
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 1
+   },
+   {
+    "op": "wait",
+    "t": 0.04
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 2
+   },
+   {
+    "op": "hit",
+    "fx": "slash",
+    "sfx": "cursor",
+    "p": 0.7,
+    "s": 1.1
+   },
+   {
+    "op": "wait",
+    "t": 0.12
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 3
+   },
+   {
+    "op": "wait",
+    "t": 0.1
+   },
+   {
+    "op": "back"
+   }
+  ]
+ },
+ "skills": {
+  "varrick_corte_rubro": [
+   {
+    "op": "move",
+    "to": "target",
+    "ghosts": true,
+    "dur": 0.2,
+    "arc": 6,
+    "p": "attack",
+    "f": 0,
+    "gc": "#ff6a6a"
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 0
+   },
+   {
+    "op": "wait",
+    "t": 0.06
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 2
+   },
+   {
+    "op": "hit",
+    "fx": "slash_fire",
+    "s": 1.4,
+    "shake": 4
+   },
+   {
+    "op": "wait",
+    "t": 0.06
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 1
+   },
+   {
+    "op": "hit",
+    "fx": "slash_x",
+    "s": 1.0,
+    "mod": "#ff8a8a"
+   },
+   {
+    "op": "wait",
+    "t": 0.12
+   },
+   {
+    "op": "back"
+   }
+  ],
+  "varrick_na_frente": [
+   {
+    "op": "pose",
+    "p": "guard"
+   },
+   {
+    "op": "squash",
+    "x": 1.1,
+    "y": 0.9
+   },
+   {
+    "op": "fx",
+    "n": "dome",
+    "at": "self",
+    "s": 1.2
+   },
+   {
+    "op": "ring",
+    "at": "feet",
+    "c": "#7ac8ff",
+    "r0": 40,
+    "r1": 6,
+    "life": 0.4
+   },
+   {
+    "op": "shake",
+    "a": 2,
+    "d": 0.2
+   },
+   {
+    "op": "sfx",
+    "n": "buff",
+    "p": 1.0
+   },
+   {
+    "op": "wait",
+    "t": 0.5
+   }
+  ],
+  "varrick_voz_comando": [
+   {
+    "op": "pose",
+    "p": "victory"
+   },
+   {
+    "op": "fx",
+    "n": "roar",
+    "at": "front",
+    "s": 1.6
+   },
+   {
+    "op": "lines",
+    "dur": 0.5,
+    "c": "#ff8a6a",
+    "a": 0.6
+   },
+   {
+    "op": "aura",
+    "n": "aura_red",
+    "s": 0.9
+   },
+   {
+    "op": "burst",
+    "k": "buff",
+    "at": "target",
+    "n": 14
+   },
+   {
+    "op": "wait",
+    "t": 0.5
+   },
+   {
+    "op": "aura",
+    "on": false
+   }
+  ],
+  "varrick_quebra_linha": [
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 0
+   },
+   {
+    "op": "fx",
+    "n": "glint",
+    "at": "hand",
+    "s": 2
+   },
+   {
+    "op": "wait",
+    "t": 0.12
+   },
+   {
+    "op": "move",
+    "to": "mid",
+    "k": 0.9,
+    "dur": 0.18,
+    "ghosts": true,
+    "gc": "#ff6a6a",
+    "p": "attack",
+    "f": 1
+   },
+   {
+    "op": "lines",
+    "mode": "speed",
+    "dur": 0.4,
+    "c": "#ff8a7a",
+    "a": 0.6
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 2
+   },
+   {
+    "op": "hit",
+    "fx": "slash_x",
+    "s": 1.4,
+    "mod": "#ff8a8a",
+    "shake": 5,
+    "stop": 0.07
+   },
+   {
+    "op": "burst",
+    "k": "dust",
+    "at": "feet",
+    "n": 14
+   },
+   {
+    "op": "wait",
+    "t": 0.15
+   },
+   {
+    "op": "back"
+   }
+  ],
+  "varrick_ponto_fraco": [
+   {
+    "op": "pose",
+    "p": "guard"
+   },
+   {
+    "op": "wait",
+    "t": 0.12
+   },
+   {
+    "op": "fx",
+    "n": "glint",
+    "at": "target",
+    "s": 2
+   },
+   {
+    "op": "move",
+    "to": "target",
+    "ghosts": true,
+    "dur": 0.16,
+    "arc": 0,
+    "p": "attack",
+    "f": 1,
+    "gc": "#ff6a6a",
+    "ease": "in"
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 2
+   },
+   {
+    "op": "hit",
+    "fx": "hit_big",
+    "fx2": "shards",
+    "s": 1.0,
+    "shake": 4,
+    "stop": 0.08
+   },
+   {
+    "op": "wait",
+    "t": 0.18
+   },
+   {
+    "op": "back"
+   }
+  ],
+  "varrick_marcha": [
+   {
+    "op": "pose",
+    "p": "victory"
+   },
+   {
+    "op": "fx",
+    "n": "roar",
+    "at": "front",
+    "s": 1.3
+   },
+   {
+    "op": "lines",
+    "mode": "speed",
+    "dur": 0.6,
+    "c": "#ffd27a",
+    "a": 0.6
+   },
+   {
+    "op": "burst",
+    "k": "buff",
+    "at": "target",
+    "n": 12
+   },
+   {
+    "op": "sfx",
+    "n": "buff",
+    "p": 1.2
+   },
+   {
+    "op": "wait",
+    "t": 0.4
+   }
+  ],
+  "varrick_sentenca": [
+   {
+    "op": "dark",
+    "a": 0.4,
+    "d": 0.2
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 0
+   },
+   {
+    "op": "fx",
+    "n": "glint",
+    "at": "hand",
+    "s": 3
+   },
+   {
+    "op": "wait",
+    "t": 0.15
+   },
+   {
+    "op": "move",
+    "to": "target",
+    "ghosts": true,
+    "dur": 0.36,
+    "arc": 60,
+    "p": "attack",
+    "f": 0,
+    "gap": 0.15,
+    "gc": "#ff6a6a"
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 2
+   },
+   {
+    "op": "screen",
+    "c": "#ff4a4a",
+    "a": 0.45,
+    "d": 0.15
+   },
+   {
+    "op": "hit",
+    "fx": "slash_x",
+    "s": 2.0,
+    "fx2": "hit_big",
+    "shake": 9,
+    "stop": 0.14
+   },
+   {
+    "op": "fx",
+    "n": "crack",
+    "at": "tfeet",
+    "s": 1.0
+   },
+   {
+    "op": "wait",
+    "t": 0.3
+   },
+   {
+    "op": "dark",
+    "a": 0,
+    "d": 0.3
+   },
+   {
+    "op": "back",
+    "dur": 0.34,
+    "arc": 20
+   }
+  ],
+  "varrick_nao": [
+   {
+    "op": "charge",
+    "n": "aura_red",
+    "dur": 0.8,
+    "dark": 0.45,
+    "shake": 1.5,
+    "undark": false
+   },
+   {
+    "op": "zoom",
+    "on": "self",
+    "z": 1.15,
+    "d": 0.25
+   },
+   {
+    "op": "pose",
+    "p": "guard"
+   },
+   {
+    "op": "fx",
+    "n": "dome",
+    "at": "self",
+    "s": 1.3
+   },
+   {
+    "op": "wait",
+    "t": 0.25
+   },
+   {
+    "op": "unzoom",
+    "d": 0.2
+   },
+   {
+    "op": "move",
+    "to": "target",
+    "ghosts": true,
+    "dur": 0.2,
+    "arc": 10,
+    "p": "attack",
+    "f": 0,
+    "gc": "#ff6a6a"
+   },
+   {
+    "op": "repeat",
+    "n": 2,
+    "do": [
+     {
+      "op": "pose",
+      "p": "attack",
+      "f": 2
+     },
+     {
+      "op": "hit",
+      "fx": "slash_fire",
+      "s": 1.3,
+      "rnd": true,
+      "shake": 4
+     },
+     {
+      "op": "wait",
+      "t": 0.07
+     },
+     {
+      "op": "pose",
+      "p": "attack",
+      "f": 1
+     },
+     {
+      "op": "wait",
+      "t": 0.05
+     }
+    ]
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 2
+   },
+   {
+    "op": "screen",
+    "c": "#ff4a4a",
+    "a": 0.5,
+    "d": 0.15
+   },
+   {
+    "op": "hit",
+    "fx": "slash_x",
+    "s": 2.0,
+    "fx2": "hit_big",
+    "shake": 9,
+    "stop": 0.14
+   },
+   {
+    "op": "fx",
+    "n": "crack",
+    "at": "tfeet",
+    "s": 1.1
+   },
+   {
+    "op": "wait",
+    "t": 0.3
+   },
+   {
+    "op": "dark",
+    "a": 0,
+    "d": 0.3
+   },
+   {
+    "op": "back",
+    "dur": 0.32
+   }
+  ]
+ },
+ "combos": {
+  "ordem_recusada": [
+   {
+    "op": "with",
+    "who": 1,
+    "do": [
+     {
+      "op": "pose",
+      "p": "attack",
+      "f": 0
+     },
+     {
+      "op": "fx",
+      "n": "glint",
+      "at": "hand",
+      "s": 2.5
+     },
+     {
+      "op": "wait",
+      "t": 0.35
+     },
+     {
+      "op": "move",
+      "to": "target",
+      "gap": 0.15,
+      "dur": 0.2,
+      "arc": 30,
+      "ghosts": true,
+      "gc": "#ff6a6a",
+      "p": "attack",
+      "f": 1
+     },
+     {
+      "op": "pose",
+      "p": "attack",
+      "f": 2
+     }
+    ],
+    "async": true
+   },
+   {
+    "op": "pose",
+    "p": "guard"
+   },
+   {
+    "op": "fx",
+    "n": "dome",
+    "at": "self",
+    "s": 1.2
+   },
+   {
+    "op": "move",
+    "to": "target",
+    "gap": 0.1,
+    "dur": 0.24,
+    "ghosts": true,
+    "gc": "#bfe0ff",
+    "p": "guard",
+    "ease": "in"
+   },
+   {
+    "op": "shock",
+    "at": "tfeet",
+    "s": 1.4
+   },
+   {
+    "op": "wait",
+    "t": 0.22
+   },
+   {
+    "op": "hit",
+    "fx": "slash_x",
+    "fx2": "hit_big",
+    "s": 1.7,
+    "shake": 9,
+    "stop": 0.12,
+    "flash": "#ffffff"
+   },
+   {
+    "op": "fx",
+    "n": "roar",
+    "at": "mid",
+    "s": 1.8
+   },
+   {
+    "op": "wait",
+    "t": 0.35
+   }
+  ]
+ },
+ "enemies": {
+  "lobo_alfa": {
+   "e_ult_alfa": [
+    {
+     "op": "dark",
+     "a": 0.45,
+     "d": 0.2
+    },
+    {
+     "op": "pose",
+     "p": "attack",
+     "f": 1
+    },
+    {
+     "op": "fx",
+     "n": "roar",
+     "at": "front",
+     "s": 2.2
+    },
+    {
+     "op": "shake",
+     "a": 5,
+     "d": 0.4
+    },
+    {
+     "op": "wait",
+     "t": 0.3
+    },
+    {
+     "op": "lines",
+     "mode": "speed",
+     "dur": 0.8,
+     "c": "#ff9a6a",
+     "a": 0.7
+    },
+    {
+     "op": "move",
+     "to": "mid",
+     "k": 0.9,
+     "dur": 0.16,
+     "ghosts": true,
+     "gc": "#ff6a3d",
+     "p": "attack",
+     "f": 0
+    },
+    {
+     "op": "repeat",
+     "n": 3,
+     "do": [
+      {
+       "op": "hit",
+       "fx": "claw",
+       "s": 1.2,
+       "rnd": true,
+       "jit": 12,
+       "shake": 4
+      },
+      {
+       "op": "wait",
+       "t": 0.09
+      }
+     ]
+    },
+    {
+     "op": "wait",
+     "t": 0.15
+    },
+    {
+     "op": "dark",
+     "a": 0,
+     "d": 0.3
+    },
+    {
+     "op": "back"
+    }
+   ]
+  },
+  "golem_cristal": {
+   "e_ult_golem": [
+    {
+     "op": "pose",
+     "p": "cast"
+    },
+    {
+     "op": "fx",
+     "n": "shards",
+     "at": "self",
+     "s": 2.0
+    },
+    {
+     "op": "circle",
+     "n": "circle_holy",
+     "dur": 1.2,
+     "s": 1.6
+    },
+    {
+     "op": "lines",
+     "dur": 0.7,
+     "c": "#c8b8ff",
+     "a": 0.7
+    },
+    {
+     "op": "wait",
+     "t": 0.45
+    },
+    {
+     "op": "beam",
+     "c": "holy",
+     "wd": 10,
+     "dur": 0.5,
+     "t": 0.12,
+     "shake": 5
+    },
+    {
+     "op": "repeat",
+     "n": 2,
+     "do": [
+      {
+       "op": "proj",
+       "n": "crystal_shard",
+       "path": "rain",
+       "dur": 0.22,
+       "count": 4,
+       "gap": 0.04,
+       "spread": 16,
+       "s": 1.5
+      },
+      {
+       "op": "hit",
+       "fx": "explode_holy",
+       "s": 0.8,
+       "jit": 10,
+       "shake": 5
+      }
+     ]
+    },
+    {
+     "op": "wait",
+     "t": 0.3
+    }
+   ]
+  },
+  "mao_torta": {
+   "e_ult_mao": [
+    {
+     "op": "dark",
+     "a": 0.4,
+     "d": 0.2
+    },
+    {
+     "op": "pose",
+     "p": "attack",
+     "f": 0
+    },
+    {
+     "op": "fx",
+     "n": "glint",
+     "at": "hand",
+     "s": 2.5
+    },
+    {
+     "op": "wait",
+     "t": 0.15
+    },
+    {
+     "op": "proj",
+     "n": "anchor",
+     "dur": 0.3,
+     "count": 2,
+     "gap": 0.08,
+     "spin": 12.0,
+     "s": 1.4
+    },
+    {
+     "op": "move",
+     "to": "target",
+     "ghosts": true,
+     "dur": 0.18,
+     "arc": 10,
+     "p": "attack",
+     "f": 1,
+     "gc": "#ffd700"
+    },
+    {
+     "op": "repeat",
+     "n": 3,
+     "do": [
+      {
+       "op": "pose",
+       "p": "attack",
+       "f": 2
+      },
+      {
+       "op": "hit",
+       "fx": "slash_x",
+       "s": 1.1,
+       "rnd": true,
+       "jit": 8,
+       "shake": 5
+      },
+      {
+       "op": "wait",
+       "t": 0.07
+      },
+      {
+       "op": "pose",
+       "p": "attack",
+       "f": 1
+      },
+      {
+       "op": "wait",
+       "t": 0.05
+      }
+     ]
+    },
+    {
+     "op": "dark",
+     "a": 0,
+     "d": 0.3
+    },
+    {
+     "op": "back"
+    }
+   ]
+  },
+  "chefe_contrabando": {
+   "e_ult_mao": [
+    {
+     "op": "dark",
+     "a": 0.4,
+     "d": 0.2
+    },
+    {
+     "op": "pose",
+     "p": "attack",
+     "f": 0
+    },
+    {
+     "op": "fx",
+     "n": "glint",
+     "at": "hand",
+     "s": 2.5
+    },
+    {
+     "op": "wait",
+     "t": 0.15
+    },
+    {
+     "op": "proj",
+     "n": "anchor",
+     "dur": 0.3,
+     "count": 2,
+     "gap": 0.08,
+     "spin": 12.0,
+     "s": 1.4
+    },
+    {
+     "op": "move",
+     "to": "target",
+     "ghosts": true,
+     "dur": 0.18,
+     "arc": 10,
+     "p": "attack",
+     "f": 1,
+     "gc": "#ffd700"
+    },
+    {
+     "op": "repeat",
+     "n": 3,
+     "do": [
+      {
+       "op": "pose",
+       "p": "attack",
+       "f": 2
+      },
+      {
+       "op": "hit",
+       "fx": "slash_x",
+       "s": 1.1,
+       "rnd": true,
+       "jit": 8,
+       "shake": 5
+      },
+      {
+       "op": "wait",
+       "t": 0.07
+      },
+      {
+       "op": "pose",
+       "p": "attack",
+       "f": 1
+      },
+      {
+       "op": "wait",
+       "t": 0.05
+      }
+     ]
+    },
+    {
+     "op": "dark",
+     "a": 0,
+     "d": 0.3
+    },
+    {
+     "op": "back"
+    }
+   ]
+  },
+  "colosso_brasa": {
+   "e_ult_colosso": [
+    {
+     "op": "dark",
+     "a": 0.5,
+     "d": 0.3
+    },
+    {
+     "op": "charge",
+     "n": "aura_fire",
+     "dur": 0.7,
+     "lines": true,
+     "shake": 2.0,
+     "dark": 0.5,
+     "undark": false
+    },
+    {
+     "op": "pose",
+     "p": "attack",
+     "f": 2
+    },
+    {
+     "op": "shake",
+     "a": 9,
+     "d": 0.7
+    },
+    {
+     "op": "shock",
+     "at": "feet",
+     "s": 1.6,
+     "c": "#ffb02e"
+    },
+    {
+     "op": "pillar",
+     "n": "pillar_fire",
+     "sx": 1.4,
+     "sy": 1.4,
+     "t": 0.25
+    },
+    {
+     "op": "hit",
+     "fx": "explode",
+     "s": 1.4,
+     "shake": 8,
+     "stop": 0.1,
+     "burst": "fire"
+    },
+    {
+     "op": "wait",
+     "t": 0.35
+    },
+    {
+     "op": "dark",
+     "a": 0,
+     "d": 0.4
+    }
+   ]
+  },
+  "harpia_ambar": {
+   "e_ult_harpia": [
+    {
+     "op": "dark",
+     "a": 0.35,
+     "d": 0.2
+    },
+    {
+     "op": "move",
+     "to": "fwd",
+     "dist": 10,
+     "dur": 0.12,
+     "dust": false,
+     "lift": 30
+    },
+    {
+     "op": "pose",
+     "p": "attack",
+     "f": 1
+    },
+    {
+     "op": "lines",
+     "dur": 0.5,
+     "mode": "speed",
+     "c": "#f0d08a",
+     "a": 0.6
+    },
+    {
+     "op": "fx",
+     "n": "tornado_sand",
+     "at": "tfeet",
+     "anchor": "bottom",
+     "s": 1.3,
+     "dy": 4,
+     "life": 0.9
+    },
+    {
+     "op": "pfx",
+     "n": "feather",
+     "at": "target",
+     "amount": 12,
+     "vmin": 30,
+     "vmax": 80,
+     "tangent": 160,
+     "radius": 18,
+     "gravity": [
+      0,
+      -20
+     ]
+    },
+    {
+     "op": "repeat",
+     "n": 3,
+     "do": [
+      {
+       "op": "hit",
+       "fx": "smoke_sand",
+       "s": 0.7,
+       "jit": 12
+      },
+      {
+       "op": "wait",
+       "t": 0.12
+      }
+     ]
+    },
+    {
+     "op": "hit",
+     "fx": "claw",
+     "s": 1.5,
+     "shake": 7,
+     "stop": 0.08
+    },
+    {
+     "op": "dark",
+     "a": 0,
+     "d": 0.3
+    },
+    {
+     "op": "back",
+     "dur": 0.22,
+     "arc": 0
+    }
+   ]
+  },
+  "capitao_varrick": {
+   "e_ult_varrick": [
+    {
+     "op": "charge",
+     "n": "aura_red",
+     "dur": 0.8,
+     "dark": 0.45,
+     "shake": 1.5,
+     "undark": false
+    },
+    {
+     "op": "zoom",
+     "on": "self",
+     "z": 1.15,
+     "d": 0.25
+    },
+    {
+     "op": "pose",
+     "p": "guard"
+    },
+    {
+     "op": "fx",
+     "n": "dome",
+     "at": "self",
+     "s": 1.3
+    },
+    {
+     "op": "wait",
+     "t": 0.25
+    },
+    {
+     "op": "unzoom",
+     "d": 0.2
+    },
+    {
+     "op": "move",
+     "to": "target",
+     "ghosts": true,
+     "dur": 0.2,
+     "arc": 10,
+     "p": "attack",
+     "f": 0,
+     "gc": "#ff6a6a"
+    },
+    {
+     "op": "repeat",
+     "n": 2,
+     "do": [
+      {
+       "op": "pose",
+       "p": "attack",
+       "f": 2
+      },
+      {
+       "op": "hit",
+       "fx": "slash_fire",
+       "s": 1.3,
+       "rnd": true,
+       "shake": 4
+      },
+      {
+       "op": "wait",
+       "t": 0.07
+      },
+      {
+       "op": "pose",
+       "p": "attack",
+       "f": 1
+      },
+      {
+       "op": "wait",
+       "t": 0.05
+      }
+     ]
+    },
+    {
+     "op": "pose",
+     "p": "attack",
+     "f": 2
+    },
+    {
+     "op": "screen",
+     "c": "#ff4a4a",
+     "a": 0.5,
+     "d": 0.15
+    },
+    {
+     "op": "hit",
+     "fx": "slash_x",
+     "s": 2.0,
+     "fx2": "hit_big",
+     "shake": 9,
+     "stop": 0.14
+    },
+    {
+     "op": "fx",
+     "n": "crack",
+     "at": "tfeet",
+     "s": 1.1
+    },
+    {
+     "op": "wait",
+     "t": 0.3
+    },
+    {
+     "op": "dark",
+     "a": 0,
+     "d": 0.3
+    },
+    {
+     "op": "back",
+     "dur": 0.32
+    }
+   ]
+  },
+  "lyra_corrompida": {
+   "e_ult_lyra": [
+    {
+     "op": "dark",
+     "a": 0.65,
+     "d": 0.3
+    },
+    {
+     "op": "charge",
+     "n": "aura_purple",
+     "dur": 0.6,
+     "undark": false,
+     "dark": 0.65
+    },
+    {
+     "op": "fx",
+     "n": "nova_dark",
+     "at": "mid",
+     "s": 1.9
+    },
+    {
+     "op": "pillar",
+     "n": "pillar_dark",
+     "sx": 1.5,
+     "sy": 1.4,
+     "t": 0.2
+    },
+    {
+     "op": "hit",
+     "fx": "explode_dark",
+     "s": 1.2,
+     "shake": 9,
+     "stop": 0.12
+    },
+    {
+     "op": "wait",
+     "t": 0.4
+    },
+    {
+     "op": "dark",
+     "a": 0,
+     "d": 0.4
+    }
+   ]
+  },
+  "caelum": {
+   "e_ult_caelum": [
+    {
+     "op": "dark",
+     "a": 0.55,
+     "d": 0.3
+    },
+    {
+     "op": "charge",
+     "n": "aura_gold",
+     "dur": 0.8,
+     "dark": 0.55,
+     "undark": false
+    },
+    {
+     "op": "pose",
+     "p": "cast"
+    },
+    {
+     "op": "circle",
+     "n": "circle_holy",
+     "dur": 1.1,
+     "s": 1.5
+    },
+    {
+     "op": "fx",
+     "n": "nova",
+     "at": "mid",
+     "s": 1.7
+    },
+    {
+     "op": "pillar",
+     "n": "pillar_holy",
+     "sx": 1.4,
+     "sy": 1.4,
+     "t": 0.25
+    },
+    {
+     "op": "hit",
+     "fx": "explode_dark",
+     "s": 1.2,
+     "shake": 8,
+     "stop": 0.12
+    },
+    {
+     "op": "wait",
+     "t": 0.4
+    },
+    {
+     "op": "dark",
+     "a": 0,
+     "d": 0.4
+    }
+   ]
+  },
+  "rainha_cogumelo": {
+   "e_ult_rainha": [
+    {
+     "op": "pose",
+     "p": "cast"
+    },
+    {
+     "op": "fx",
+     "n": "mist",
+     "at": "target",
+     "s": 1.6
+    },
+    {
+     "op": "burst",
+     "k": "poison",
+     "at": "target",
+     "n": 18
+    },
+    {
+     "op": "repeat",
+     "n": 2,
+     "do": [
+      {
+       "op": "hit",
+       "fx": "smoke",
+       "s": 0.8,
+       "jit": 10,
+       "shake": 3
+      },
+      {
+       "op": "wait",
+       "t": 0.12
+      }
+     ]
+    },
+    {
+     "op": "wait",
+     "t": 0.3
+    }
+   ]
+  },
+  "fera_branca": {
+   "e_ult_fera": [
+    {
+     "op": "pose",
+     "p": "attack",
+     "f": 1
+    },
+    {
+     "op": "fx",
+     "n": "roar",
+     "at": "front",
+     "s": 2.4
+    },
+    {
+     "op": "shake",
+     "a": 9,
+     "d": 0.8
+    },
+    {
+     "op": "repeat",
+     "n": 3,
+     "do": [
+      {
+       "op": "proj",
+       "n": "rock",
+       "path": "drop",
+       "dur": 0.26,
+       "count": 4,
+       "gap": 0.05,
+       "spread": 16,
+       "s": 2.4,
+       "spin": 6.0
+      },
+      {
+       "op": "hit",
+       "fx": "smoke",
+       "s": 0.9,
+       "jit": 12,
+       "burst": "ice",
+       "shake": 5
+      }
+     ]
+    },
+    {
+     "op": "wait",
+     "t": 0.3
+    }
+   ]
+  },
+  "grifo_negro": {
+   "e_ult_grifo": [
+    {
+     "op": "dark",
+     "a": 0.5,
+     "d": 0.2
+    },
+    {
+     "op": "move",
+     "to": "backoff",
+     "dist": 10,
+     "dur": 0.14,
+     "dust": false,
+     "lift": 50,
+     "p": "attack",
+     "f": 0
+    },
+    {
+     "op": "lines",
+     "mode": "speed",
+     "dur": 0.6,
+     "c": "#ffe27a",
+     "a": 0.7
+    },
+    {
+     "op": "move",
+     "to": "mid",
+     "k": 0.8,
+     "dur": 0.16,
+     "ghosts": true,
+     "dust": false,
+     "p": "attack",
+     "f": 1,
+     "lift": 14
+    },
+    {
+     "op": "screen",
+     "c": "#fff6a0",
+     "a": 0.5,
+     "d": 0.15
+    },
+    {
+     "op": "hit",
+     "fx": "hit_big",
+     "s": 1.4,
+     "burst": "thunder",
+     "shake": 8,
+     "stop": 0.1
+    },
+    {
+     "op": "wait",
+     "t": 0.2
+    },
+    {
+     "op": "dark",
+     "a": 0,
+     "d": 0.3
+    },
+    {
+     "op": "back",
+     "dur": 0.24,
+     "arc": 0
+    }
+   ]
+  }
+ }
+}

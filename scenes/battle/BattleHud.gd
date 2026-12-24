@@ -888,6 +888,12 @@ func _draw_info(u: Dictionary) -> void:
 		if known_r.is_empty() and hidden_r == 0:
 			wr.add_child(UiKit.label("-", UiKit.FONT_SIZE, UiKit.TEXT_DIM))
 		v.add_child(wr)
+		for g in (u.get("passives", {}) as Dictionary).values():
+			v.add_child(UiKit.label(I18n.t("boss_gift", {"name": I18n.tr_obj(g.get("name", ""))}), UiKit.FONT_SIZE, Color("#ffd27a")))
+			var gd := UiKit.label(I18n.tr_obj(g.get("desc", "")), UiKit.FONT_SIZE, UiKit.TEXT_DIM)
+			gd.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			gd.custom_minimum_size = Vector2(196, 0)
+			v.add_child(gd)
 	if not Combat.buff_summary(u).is_empty():
 		var st := StatusStrip.new()
 		st.u = u
@@ -1448,7 +1454,9 @@ func boss_intro(boss: Dictionary) -> void:
 		nm.add_theme_font_size_override("font_size", UiKit.FONT_SIZE)
 		nm.position.y = 34
 	band.add_child(nm)
-	var sub := UiKit.label(I18n.t("battle_start_boss", {"name": boss["name"]}), UiKit.FONT_SIZE, UiKit.TEXT_DIM)
+	var gifts: Array = (boss.get("passives", {}) as Dictionary).values()
+	var sub_txt := I18n.t("battle_start_boss", {"name": boss["name"]}) if gifts.is_empty() else I18n.t("boss_gift", {"name": I18n.tr_obj(gifts[0].get("name", ""))})
+	var sub := UiKit.label(sub_txt, UiKit.FONT_SIZE, UiKit.TEXT_DIM)
 	sub.position = Vector2(px, 62)
 	band.add_child(sub)
 	var tw := root.create_tween()
@@ -2047,4 +2055,11 @@ class BossBar extends Control:
 				draw_rect(Rect2(x, by, fill, 1), col.lightened(0.4))
 			for k in range(1, 4):
 				draw_rect(Rect2(x + floorf(w * k / 4.0), by, 1, 5), Color(0, 0, 0, 0.35))
+			if str(e.get("ult_id", "")) != "":
+				var ff := clampf(float(e.get("fulgor", 0)) / float(Combat.FULGOR_MAX), 0.0, 1.0)
+				var fcol := Color("#ffa82a")
+				if ff >= 1.0:
+					fcol = Color("#ffd23a").lerp(Color.WHITE, 0.25 + 0.25 * sin(Time.get_ticks_msec() * 0.008))
+				draw_rect(Rect2(x, by + 6, w, 2), Color(0.22, 0.15, 0.05))
+				draw_rect(Rect2(x, by + 6, floorf(w * ff), 2), fcol)
 			y += 30.0

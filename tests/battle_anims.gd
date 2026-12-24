@@ -1,7 +1,7 @@
 extends Node
 
 const SHOTS := "/home/user/spec/godot_shots"
-const MEMBERS := ["aren", "brann", "sef", "mira", "kael", "tova", "lyra"]
+const MEMBERS := ["aren", "brann", "sef", "mira", "kael", "tova", "lyra", "varrick"]
 const SETS := [["aren", "brann", "mira", "sef"], ["aren", "kael", "tova", "lyra"], ["sef", "kael", "mira", "tova"], ["aren", "mira", "tova", "brann"]]
 const BUDGET := 7.0
 const BUDGET_BIG := 12.0
