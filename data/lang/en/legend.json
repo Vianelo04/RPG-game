@@ -1,0 +1,19 @@
+{
+ "lg_got": "{item} is in your hands!",
+ "lg_nothing": "Nothing here is ready to become something else. Take a piece to +3 first.",
+ "lg_who": "Whose equipment?",
+ "lg_what": "What goes into the fire?",
+ "lg_not_yet": "{name} couldn't use the result yet. {reason}.",
+ "lg_ask": "It will become {item}. It costs {cost}. Shall we?",
+ "lg_ask_sword": "It's ready. I don't know what it will become. It costs {cost}. Shall we?",
+ "lg_done": "Done. {item}. Treat it well.",
+ "lg_veil": "Veil of Ash: no blow can reach him!",
+ "lg_veil_say": "No blade in this world can cut the night, {hero}. Enough. Rest.",
+ "lg_veil_tag": "VEIL",
+ "lg_veil_broken": "Dawnbringer tears the veil!",
+ "lg_awake_1": "It's no use... It's become too heavy. I can't lift it. Not alone.",
+ "lg_awake_2": "Then don't lift it alone. Our hands are on the hilt too.",
+ "lg_awake_title": "The vigil is over",
+ "lg_awake_3": "That light... It was never dead. It was waiting for someone to ask for help.",
+ "lg_awake_goal": "Only Dawnbringer cuts the veil: attack with {name}!"
+}

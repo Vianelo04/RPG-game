@@ -1,0 +1,145 @@
+{
+ "sq_vigilia": {
+  "id": "sq_vigilia",
+  "kind": "side",
+  "type": "historia",
+  "difficulty": 2,
+  "giver": "caelum",
+  "companion": "aren",
+  "chapter": 1,
+  "title": {
+   "pt": "A Espada que Espera",
+   "en": "The Sword That Waits",
+   "it": "La Spada che Attende",
+   "es": "La Espada que Espera",
+   "ja": "待ち続ける剣"
+  },
+  "desc": {
+   "pt": "Vigília já é mais forte do que qualquer espada comum, mas parece guardar alguma coisa. Um bom ferreiro pode ajudá-la a mudar a cada grande batalha.",
+   "en": "Vigil is already stronger than any common sword, but it seems to be keeping something back. A good smith can help it change after every great battle.",
+   "it": "Vigilia è già più forte di qualsiasi spada comune, ma sembra nascondere qualcosa. Un buon fabbro può aiutarla a cambiare dopo ogni grande battaglia.",
+   "es": "Vigilia ya es más fuerte que cualquier espada común, pero parece guardar algo. Un buen herrero puede ayudarla a cambiar tras cada gran batalla.",
+   "ja": "宵守りはすでに並の剣より強いが、何かを秘めているようだ。腕のいい鍛冶屋なら、大きな戦いのたびに剣の変化を助けられる。"
+  },
+  "steps": [
+   {
+    "type": "flag",
+    "target": "vigilia_f2",
+    "count": 1,
+    "text": {
+     "pt": "Vença o Lobo Alfa no Bosque e peça a Oswin, na ferraria de Vila Aurora, para evoluir a Vigília.",
+     "en": "Defeat the Alpha Wolf in the Woods, then ask Oswin at the Aurora Village smithy to evolve Vigil.",
+     "it": "Sconfiggi il Lupo Alfa nel Bosco e chiedi a Oswin, alla ferreria di Villa Aurora, di evolvere Vigilia.",
+     "es": "Vence al Lobo Alfa en el Bosque y pide a Oswin, en la herrería de Villa Aurora, que evolucione Vigilia.",
+     "ja": "森のアルファウルフを倒し、オーロラ村の鍛冶場でオズウィンに宵守りの進化を頼もう。"
+    },
+    "marker": {
+     "map": "ferraria",
+     "x": 8,
+     "y": 4,
+     "w": 7,
+     "h": 5
+    }
+   },
+   {
+    "type": "flag",
+    "target": "vigilia_f3",
+    "count": 1,
+    "text": {
+     "pt": "Vença o Golem de Cristal e evolua a Vigília com Oswin, ou com Durval na forja de Porto Lumen.",
+     "en": "Defeat the Crystal Golem and evolve Vigil with Oswin, or with Durval at the Port Lumen forge.",
+     "it": "Sconfiggi il Golem di Cristallo ed evolvi Vigilia con Oswin, o con Durval alla forgia di Porto Lumen.",
+     "es": "Vence al Gólem de Cristal y evoluciona Vigilia con Oswin, o con Durval en la forja de Puerto Lumen.",
+     "ja": "水晶ゴーレムを倒し、オズウィンか、ルーメン港の鍛冶場のドゥルヴァルに宵守りを進化させてもらおう。"
+    },
+    "marker": {
+     "map": "ferraria",
+     "x": 8,
+     "y": 4,
+     "w": 7,
+     "h": 5
+    }
+   },
+   {
+    "type": "flag",
+    "target": "vigilia_f4",
+    "count": 1,
+    "text": {
+     "pt": "Reúna os três fragmentos da aurora e leve a Vigília a um ferreiro.",
+     "en": "Gather the three aurora fragments and take Vigil to a smith.",
+     "it": "Riunisci i tre frammenti dell'aurora e porta Vigilia da un fabbro.",
+     "es": "Reúne los tres fragmentos de la aurora y lleva Vigilia a un herrero.",
+     "ja": "三つのオーロラの欠片を集め、宵守りを鍛冶屋に見せよう。"
+    },
+    "marker": {
+     "map": "ferraria",
+     "x": 8,
+     "y": 4,
+     "w": 7,
+     "h": 5
+    }
+   },
+   {
+    "type": "flag",
+    "target": "vigilia_f5",
+    "count": 1,
+    "text": {
+     "pt": "Encontre alguém que saiba bater ferro estelar e volte à forja com essa pessoa.",
+     "en": "Find someone who can hammer star iron and return to the forge with them.",
+     "it": "Trova qualcuno che sappia battere il ferro stellare e torna alla forgia insieme.",
+     "es": "Encuentra a alguien que sepa golpear hierro estelar y vuelve a la forja con esa persona.",
+     "ja": "星鉄を打てる者を見つけ、共に鍛冶場へ戻ろう。"
+    },
+    "marker": {
+     "map": "ferraria",
+     "x": 8,
+     "y": 4,
+     "w": 7,
+     "h": 5
+    }
+   },
+   {
+    "type": "flag",
+    "target": "vigilia_f6",
+    "count": 1,
+    "text": {
+     "pt": "Descubra quem conhece o resto da canção que a Vigília cantarola e volte à forja.",
+     "en": "Find out who knows the rest of the song Vigil hums, then return to the forge.",
+     "it": "Scopri chi conosce il resto della canzone che Vigilia canticchia e torna alla forgia.",
+     "es": "Descubre quién conoce el resto de la canción que tararea Vigilia y vuelve a la forja.",
+     "ja": "宵守りが口ずさむ歌の続きを知る者を探し、鍛冶場へ戻ろう。"
+    },
+    "marker": {
+     "map": "ferraria",
+     "x": 8,
+     "y": 4,
+     "w": 7,
+     "h": 5
+    }
+   },
+   {
+    "type": "flag",
+    "target": "alvorada",
+    "count": 1,
+    "text": {
+     "pt": "Descubra o que a espada está esperando.",
+     "en": "Discover what the sword is waiting for.",
+     "it": "Scopri che cosa sta aspettando la spada.",
+     "es": "Descubre qué está esperando la espada.",
+     "ja": "剣が何を待っているのかを確かめよう。"
+    },
+    "marker": {
+     "map": "santuario_veu",
+     "x": 19,
+     "y": 0,
+     "w": 12,
+     "h": 6
+    }
+   }
+  ],
+  "rewards": {
+   "gold": 0,
+   "xp": 800
+  }
+ }
+}

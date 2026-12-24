@@ -346,6 +346,8 @@ func _run() -> void:
 		await wait(0.5)
 	hud.refresh_all()
 	while true:
+		if Legend.due(allies, enemies):
+			await _legend_awaken()
 		var end := outcome()
 		if end != "":
 			await _finish(end)
@@ -1178,6 +1180,14 @@ func _hit(actor: Dictionary, info: Dictionary, t: Dictionary, fx_kind: String = 
 	var av := view(actor)
 	if r["kind"] == "heal" and r.get("def_up", false):
 		popup(t, "%s ▲" % BattleText.stat_short("def"), UiKit.stat_color("def").lightened(0.2), false, 0.2)
+	if r.get("veiled", false):
+		popup(t, "0", Color("#a8a8b8"), false, 0.0, I18n.t("lg_veil_tag"), Color("#c8b8e0"))
+		BattleFx.ring(fx_root, tv.center(), Color("#8a7a9a"), 6, 50, 0.4, 0.8, 3)
+		Sfx.play("cursor", 0.7)
+		hud.refresh_all()
+		return r
+	if r.get("veil_broken", false):
+		_veil_break(t)
 	if r.get("dodged", false):
 		popup(t, I18n.t("prog_dodge"), Color("#b8f0ff"), true)
 		tv.hurt(-1.0 if t["side"] == "ally" else 1.0, 0.3)
@@ -1875,6 +1885,8 @@ func _do_item(actor: Dictionary, act: Dictionary) -> void:
 
 
 func reserve_ids() -> Array:
+	if str(current.get("member_id", "")) == Legend.hero_id() and Legend.sealed_battle(enemies):
+		return []
 	var active := {}
 	for a in allies:
 		active[str(a.get("member_id", ""))] = true
@@ -1995,6 +2007,81 @@ func _phase_check() -> void:
 		var ph := Combat.check_phase(u)
 		if not ph.is_empty():
 			await _phase_banner(u, ph)
+		if bool(u.get("veil", false)) and not bool(u.get("veil_told", false)):
+			u["veil_told"] = true
+			await _veil_rise(u)
+
+
+func _veil_rise(u: Dictionary) -> void:
+	var v := view(u)
+	Sfx.play("debuff")
+	shake(5.0, 0.6)
+	v.aura_on("aura_purple", 1.4)
+	BattleFx.ring(fx_root, v.center(), Color("#8a7a9a"), 10, 110, 1.0, 0.6, 4)
+	BattleFx.burst(fx_root, v.center(), "dark", 30)
+	v.flash(Color("#6a5a7a"), 0.9, 0.9)
+	await hud.boss_line(u, I18n.t("lg_veil_say"))
+	hud.banner(I18n.t("lg_veil"), Color("#c8b8e0"), 2.0, u)
+	await wait(1.2)
+
+
+func _veil_break(u: Dictionary) -> void:
+	var v := view(u)
+	v.aura_off(0.2)
+	BattleFx.flash_rect(fx_root, Color(1.0, 0.95, 0.75, 0.8), 0.35)
+	BattleFx.ring(fx_root, v.center(), UiKit.GOLD, 8, 140, 0.8, 0.8, 5)
+	BattleFx.burst(fx_root, v.center(), "holy", 40, 1.6)
+	shake(8.0, 0.5)
+	Sfx.play("crit")
+	hud.banner(I18n.t("lg_veil_broken"), UiKit.GOLD, 1.8, u)
+
+
+func _legend_awaken() -> void:
+	var boss := Legend.veiled(enemies)
+	var hid := Legend.hero_id()
+	var hero: Dictionary = {}
+	var friend: Dictionary = {}
+	for a in allies:
+		if str(a.get("member_id", "")) == hid:
+			hero = a
+		elif friend.is_empty() or (a["alive"] and not friend["alive"]):
+			friend = a
+	if hero.is_empty():
+		return
+	phase = "awaken"
+	hud.close_menu()
+	Music.stop(0.8)
+	var tw := create_tween()
+	tw.tween_property(darken, "color:a", 0.65, 0.6)
+	await wait(0.7)
+	await hud.boss_line(hero, I18n.t("lg_awake_1"))
+	if friend.is_empty():
+		friend = {"id": "lyra", "name": Db.char_name("lyra")}
+	await hud.boss_line(friend, I18n.t("lg_awake_2"))
+	var res := Legend.awaken_units(allies)
+	for u in res["revived"]:
+		view(u).revive()
+		popup(u, BattleText.tx("revived"), Color("#fff3b0"))
+	for a in allies:
+		var av := view(a)
+		BattleFx.beam(fx_root, av.feet() + Vector2(av.cx(), 0), BattleFx.colors("holy"), 24, 200, 0.9)
+		BattleFx.burst(fx_root, av.center(), "heal", 16)
+	Sfx.play("levelup")
+	var hv := view(hero)
+	hv.pose("victory")
+	hv.aura_on("aura_gold", 1.4)
+	hud.rebuild_cards()
+	hud.refresh_all()
+	await wait(0.8)
+	await CutIn.play(hud, [hid], I18n.t("lg_awake_title"), Db.item_name(Legend.awakened_id()), UiKit.GOLD.lightened(0.2), "determined")
+	Music.play("final")
+	await hud.boss_line(boss, I18n.t("lg_awake_3"))
+	var tw2 := create_tween()
+	tw2.tween_property(darken, "color:a", 0.0, 0.4)
+	hv.aura_off(0.6)
+	hv.rest_pose()
+	hud.banner(I18n.t("lg_awake_goal", {"name": hero["name"]}), UiKit.GOLD, 2.6, hero)
+	await wait(1.4)
 
 
 func _phase_banner(u: Dictionary, ph: Dictionary) -> void:

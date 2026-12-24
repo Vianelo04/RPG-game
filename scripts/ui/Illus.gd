@@ -54,6 +54,8 @@ static func skill(id: String, anim: String = "") -> Texture2D:
 
 static func item(id: String) -> Texture2D:
 	var p := _pick("items", id)
+	if p == "" and ResourceLoader.exists("res://assets/illus/item_%s.png" % id):
+		p = "res://assets/illus/item_%s.png" % id
 	if p == "":
 		var it: Dictionary = Db.items.get(id, {})
 		var ic := str(it.get("icon", "potion"))

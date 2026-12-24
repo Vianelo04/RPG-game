@@ -211,6 +211,7 @@ static func make_enemy(enemy_id: String, slot: int = 0) -> Dictionary:
 		"phase_index": 0,
 		"dmg_mult": Progression.enemy_dmg_mult(enemy_id),
 		"revealed": Progression.discovered(enemy_id),
+		"seal_at": num(e.get("seal_at"), 0.0),
 	}, true)
 	u["element"] = str(e.get("element")) if e.get("element") is String else unit_element(skills)
 	u["actions"] = maxi(1, int(num(e.get("actions_per_round"), 2.0 if is_boss else 1.0)))
@@ -605,7 +606,14 @@ static func item_damage(user: Dictionary, target: Dictionary, dmg: Dictionary) -
 
 static func apply_hp(u: Dictionary, delta: float) -> int:
 	var before := int(u["hp"])
+	if delta < 0.0 and bool(u.get("veil", false)):
+		return 0
 	u["hp"] = clampi(int(round(float(u["hp"]) + delta)), 0, int(u["stats"]["hp"]))
+	if delta < 0.0 and num(u.get("seal_at"), 0.0) > 0.0 and not bool(u.get("seal_broken", false)):
+		var low := maxi(1, int(floor(float(u["stats"]["hp"]) * num(u["seal_at"], 0.0))))
+		if int(u["hp"]) <= low:
+			u["hp"] = low
+			u["veil"] = true
 	if u["hp"] <= 0:
 		u["alive"] = false
 	return int(u["hp"]) - before
@@ -1021,7 +1029,7 @@ static func apply_item(user: Dictionary, item: Dictionary, targets: Array, bonus
 				r["cleansed"] = true
 		if t["alive"] and t["side"] != user["side"]:
 			if eff.get("damage") is Dictionary:
-				r["dmg"] = item_damage(user, t, eff["damage"])
+				r["dmg"] = 0 if bool(t.get("veil", false)) else item_damage(user, t, eff["damage"])
 				apply_hp(t, -float(r["dmg"]))
 				var el = eff["damage"].get("element")
 				if el is String and el != "none":
@@ -1141,6 +1149,14 @@ static func resolve_hit(actor: Dictionary, info: Dictionary, target: Dictionary,
 	if target.get("side") == "ally" and actor.get("side") == "enemy" and has_passive(target, "sef_esquiva") and randf() < pval(target, "sef_esquiva", "chance", 0.12):
 		return {"unit": target, "kind": "damage", "amount": 0, "crit": false, "weak": false, "resist": false, "stab": false, "first": false, "defended": false, "dodged": true, "killed": false, "passive": ""}
 	var r := calc_damage(actor, target, info)
+	if bool(target.get("veil", false)):
+		if bool(actor.get("dawn", false)) or bool(info.get("dawn", false)):
+			target["veil"] = false
+			target["seal_broken"] = true
+			r["veil_broken"] = true
+		else:
+			r["amount"] = 0
+			r["veiled"] = true
 	if actor.get("side") == "enemy":
 		var cover := find_cover(target, friends)
 		if not cover.is_empty():
@@ -1274,6 +1290,8 @@ static func end_round(u: Dictionary) -> Dictionary:
 	var ev := {"hp": 0, "mp": 0, "sp": 0, "dot": 0, "expired": []}
 	u["guard"] = false
 	u["defend"] = false
+	if bool(u.get("veil", false)):
+		u["veil_rounds"] = int(u.get("veil_rounds", 0)) + 1
 	var hp_gain := float(u["regen"]["hp"])
 	var mp_gain := float(u["regen"]["mp"])
 	var sp_gain := float(u["regen"]["sp"])
@@ -1421,6 +1439,10 @@ static func fulgor_full(u: Dictionary) -> bool:
 
 
 static func ultimate_id(member_id: String) -> String:
+	var weapon := str(Party.member(member_id).get("equip", {}).get("weapon", ""))
+	for sid in Db.skills:
+		if str(Db.skills[sid].get("ultimate_weapon", "")) == weapon and weapon != "" and str(Db.skills[sid].get("ultimate_for", "")) == member_id:
+			return str(sid)
 	for sid in Db.skills:
 		var sk: Dictionary = Db.skills[sid]
 		if str(sk.get("ultimate_of", "")) == member_id:
@@ -1528,6 +1550,7 @@ static func combo_info(cid: String, units: Array) -> Dictionary:
 		"charged": false,
 		"crit_bonus": num(c.get("crit_bonus"), 0.0),
 		"off_override": off,
+		"dawn": units.any(func(u): return bool(u.get("dawn", false))),
 	}
 
 

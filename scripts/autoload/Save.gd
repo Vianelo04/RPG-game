@@ -85,6 +85,7 @@ func load(slot: int) -> bool:
 		return false
 	Game.state = normalize_state(d["state"])
 	Quests.reset()
+	Legend.sync_save(Game.state)
 	Game.battle_ctx = {}
 	Game.gold_changed.emit(Game.gold())
 	Game.party_changed.emit()

@@ -289,7 +289,7 @@ static func register_upgrades(items: Dictionary) -> void:
 	var base_ids := []
 	for id in items:
 		var it = items[id]
-		if it is Dictionary and UPGRADE_KINDS.has(str(it.get("kind", ""))) and not it.has("upgradeOf"):
+		if it is Dictionary and UPGRADE_KINDS.has(str(it.get("kind", ""))) and not it.has("upgradeOf") and not bool(it.get("legend", false)):
 			base_ids.append(id)
 	for id in base_ids:
 		var it: Dictionary = items[id]
@@ -341,7 +341,7 @@ static func upgrade_cost(id: String) -> Dictionary:
 	var tiers: Array = cfg().get("upgrade", [])
 	if lv == tiers.size() + 1:
 		return Sides.master_cost(id, base_of(id))
-	if lv < 1 or lv > tiers.size() or not UPGRADE_KINDS.has(str(Db.items.get(id, {}).get("kind", ""))):
+	if lv < 1 or lv > tiers.size() or not UPGRADE_KINDS.has(str(Db.items.get(id, {}).get("kind", ""))) or bool(Db.items.get(id, {}).get("legend", false)):
 		return {}
 	var t: Dictionary = tiers[lv - 1]
 	var base: Dictionary = Db.items.get(base_of(id), {})
@@ -621,7 +621,7 @@ static func _storage(runner: Node) -> void:
 			for e in Inventory.list():
 				var id := str(e.get("id", ""))
 				var it: Dictionary = Db.items.get(id, {})
-				if id != "" and str(it.get("kind", "")) != "key":
+				if id != "" and str(it.get("kind", "")) != "key" and not bool(it.get("legend", false)):
 					bag.append(id)
 			var picked := await _pick_item(d, bag)
 			if picked != "":

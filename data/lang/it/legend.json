@@ -1,0 +1,19 @@
+{
+ "lg_got": "{item} è nelle tue mani!",
+ "lg_nothing": "Qui non c'è nulla pronto a diventare altro. Porta prima un pezzo a +3.",
+ "lg_who": "Di chi è l'equipaggiamento?",
+ "lg_what": "Che cosa va nel fuoco?",
+ "lg_not_yet": "{name} non potrebbe ancora usare il risultato. {reason}.",
+ "lg_ask": "Diventerà {item}. Costa {cost}. Procediamo?",
+ "lg_ask_sword": "È pronta. Non so che cosa diventerà. Costa {cost}. Procediamo?",
+ "lg_done": "Fatto: {item}. Abbine cura.",
+ "lg_veil": "Velo di Cenere: nessun colpo lo raggiunge!",
+ "lg_veil_say": "Nessuna lama di questo mondo taglia la notte, {hero}. Basta così. Riposate.",
+ "lg_veil_tag": "VELO",
+ "lg_veil_broken": "Albeggiante squarcia il velo!",
+ "lg_awake_1": "È inutile... È diventata troppo pesante. Non riesco ad alzarla. Non da solo.",
+ "lg_awake_2": "Allora non alzarla da solo. Anche le nostre mani sono sull'elsa.",
+ "lg_awake_title": "La veglia è finita",
+ "lg_awake_3": "Quella luce... Non è mai morta. Aspettava che qualcuno chiedesse aiuto.",
+ "lg_awake_goal": "Solo Albeggiante taglia il velo: attacca con {name}!"
+}

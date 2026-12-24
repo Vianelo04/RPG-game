@@ -3033,7 +3033,8 @@
    }
   ],
   "actions_per_round": 2,
-  "hardHp": 3.3
+  "hardHp": 3.3,
+  "seal_at": 0.33
  },
  "rainha_cogumelo": {
   "id": "rainha_cogumelo",
