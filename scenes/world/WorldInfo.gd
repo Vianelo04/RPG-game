@@ -33,7 +33,7 @@ static func bg_for_map(id: String) -> String:
 
 static func is_interior(id: String) -> bool:
 	var m: Dictionary = Db.map(id)
-	return str(m.get("tileset", "")) == "interior"
+	return str(m.get("tileset", "")) == "interior" or m.get("secret", false)
 
 
 static func parent_map(id: String) -> String:

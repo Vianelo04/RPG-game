@@ -162,6 +162,11 @@ func _arp(buf: PackedFloat32Array, notes: Array, step: float, o: Dictionary) -> 
 
 func _bake(sfx_name: String) -> AudioStreamWAV:
 	var b: PackedFloat32Array
+	if sfx_name.begins_with("note_"):
+		b = buffer(0.7)
+		tone(b, RATE, {"type": "sine", "freq": note_freq(sfx_name.trim_prefix("note_")), "dur": 0.65, "vol": 0.2})
+		tone(b, RATE, {"type": "triangle", "freq": note_freq(sfx_name.trim_prefix("note_")) * 2.0, "dur": 0.3, "vol": 0.05})
+		return to_wav(b, RATE)
 	match sfx_name:
 		"cursor":
 			b = buffer(0.06)
