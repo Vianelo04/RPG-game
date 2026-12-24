@@ -55,7 +55,7 @@ func _ready() -> void:
 	m_released = not Input.is_physical_key_pressed(KEY_M)
 	cur_map = WorldInfo.parent_map(str(Game.state.get("map", "")))
 	obj_map = WorldInfo.parent_map(WorldInfo.objective_map())
-	hero_tex = Art.walk_frame(str(Game.state.get("hero", "aren")), "down")
+	hero_tex = Art.walk_frame_small(str(Game.state.get("hero", "aren")), "down")
 	var bg := ColorRect.new()
 	bg.color = Color(0.02, 0.03, 0.08, 0.94)
 	UiKit.full_rect(bg)

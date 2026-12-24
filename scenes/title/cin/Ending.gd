@@ -168,10 +168,10 @@ func _b2(stage: Node2D) -> void:
 	var tex_cache := {}
 	for c in crowd:
 		if not tex_cache.has(c["id"]):
-			tex_cache[c["id"]] = Art.walk_frame(c["id"], "up")
+			tex_cache[c["id"]] = Art.walk_frame_small(c["id"], "up")
 	for id in PARTY + ["aren"]:
-		tex_cache[id] = Art.walk_frame(id, "down")
-	tex_cache["aren_v"] = Art.walk_frame("aren", "down", 1)
+		tex_cache[id] = Art.walk_frame_small(id, "down")
+	tex_cache["aren_v"] = Art.walk_frame_small("aren", "down", 1)
 	paint.append(K.painter(stage, func(ci: CanvasItem) -> void:
 		var t := float(v.get("t", 0.0))
 		_mountains(ci, 160.0, Color("#232a5a"), Color("#8a9ad8"), 2.1)

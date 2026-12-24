@@ -1,10 +1,16 @@
 class_name WorldInfo
 extends RefCounted
 
-const TS := 16
+const TS := 32
 const GROUND_BY_SET := {"grass": "grass", "town": "grass", "forest": "grass", "cave": "floor", "snow": "snow", "desert": "sand", "castle": "floor", "ruins": "floor", "interior": "floor", "void": "floor"}
 const BG_BY_SET := {"grass": "field", "town": "town", "forest": "forest", "cave": "cave", "snow": "snow", "desert": "desert", "castle": "castle", "ruins": "ruins", "interior": "town", "void": "void"}
 const BG_BY_MAP := {"costa_leste": "coast", "gruta_farol": "grotto", "vale_fundo": "vale", "celeiro_vale": "vale", "pedreira_funda": "quarry", "ermo_ambar": "amber", "torre_ventos": "windtower", "norte_claro": "north", "poco_cinza": "ashwell", "abismo_auroras_1": "abyss", "abismo_auroras_2": "abyss", "abismo_auroras_3": "abyss", "torre_aurora": "auratower", "torre_corredor": "auratower"}
+const ART_BY_MAP := {
+	"costa_leste": "coast", "vale_fundo": "valley", "norte_claro": "north", "jardim_boreal": "garden",
+	"gruta_farol": "grotto", "pedreira_funda": "quarry", "torre_ventos": "windtower", "santuario_veu": "sanctuary",
+	"torre_aurora": "aurora", "torre_corredor": "aurora", "abismo_auroras_1": "abyss", "abismo_auroras_2": "abyss", "abismo_auroras_3": "abyss",
+	"taverna": "tavern", "ferraria": "forge", "forja_durval": "forge", "academia_lumen": "academy",
+}
 const BASE_BGS := ["field", "forest", "cave", "town", "snow", "desert", "castle", "ruins", "void"]
 const LAYOUT := {
 	"vila_aurora": Vector2(0.2, 0.74),
@@ -318,3 +324,8 @@ static func next_warp_toward(from_map: String, to_map: String) -> Dictionary:
 				return first[to]
 			queue.append(to)
 	return {}
+
+
+static func art_set(map_id: String, tileset: String) -> String:
+	var d: Dictionary = Db.map(map_id) if Db.maps.has(map_id) else {}
+	return str(d.get("art", ART_BY_MAP.get(map_id, tileset)))

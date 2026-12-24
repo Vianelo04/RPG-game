@@ -156,7 +156,7 @@ func _place(p: Control) -> void:
 	var hero = sc.get("hero")
 	if not (hero is Node2D):
 		return
-	var sy: float = ((hero as Node2D).position.y - sc.cam_screen_origin().y) * 2.0
+	var sy: float = sc.screen_of((hero as Node2D).position).y if sc.has_method("screen_of") else 180.0
 	var ph := p.get_combined_minimum_size().y
 	if sy < 200.0 and sy > 60.0:
 		p.position.y = maxf(8.0, 352.0 - ph)

@@ -1,7 +1,8 @@
 class_name WorldActor
 extends Node2D
 
-const TS := 16
+const TS := WorldInfo.TS
+const U := TS / 16
 const DIRS := {"up": Vector2i(0, -1), "down": Vector2i(0, 1), "left": Vector2i(-1, 0), "right": Vector2i(1, 0)}
 
 var id := ""
@@ -39,12 +40,14 @@ var lane_side := 0.0
 var lane := 0.0
 var carry := 0.0
 var turn_hold := 0.0
+var info: Dictionary = {}
 
 
 func setup(actor_id: String, character: String, at: Vector2i, facing: String) -> void:
 	id = actor_id
 	char_id = character
 	frames = Art.walk(character)
+	info = Art.walk_info(character)
 	place(at, facing)
 	breath = randf() * 6.0
 	wander_t = randf_range(1.0, 4.0)
@@ -76,7 +79,7 @@ func update_lane(delta: float) -> void:
 		lane = 0.0
 		return
 	var want := lane_side if dir == "up" or dir == "down" else 0.0
-	lane = move_toward(lane, want, delta * 40.0)
+	lane = move_toward(lane, want, delta * 40.0 * U)
 
 
 func start_move(d: String, spd: float) -> void:
@@ -140,7 +143,10 @@ func frame_tex() -> Texture2D:
 		return null
 	var idx := 0
 	if anim.begins_with("walk_"):
-		idx = (int(floor(walk * 2.0)) + 1) % n
+		if n >= 6:
+			idx = int(floor(walk * float(n) * 0.5)) % n
+		else:
+			idx = (int(floor(walk * 2.0)) + 1) % n
 	return frames.get_frame_texture(anim, idx)
 
 
@@ -148,30 +154,48 @@ func walk_hold() -> bool:
 	return false
 
 
+func sprite_top() -> float:
+	var foot := float(info.get("foot", 31))
+	var top := float(info.get("top", 4))
+	var sz: Vector2 = info.get("size", Vector2(24, 32))
+	if not bool(info.get("hd", false)):
+		return -sz.y + 2.0
+	return -(foot - top) * float(info.get("scale", 1.0)) - 2.0
+
+
 func _draw() -> void:
 	if cloaked or alpha <= 0.01:
 		return
 	var mod := Color(1, 1, 1, alpha)
-	draw_set_transform(Vector2(0, -1.5), 0.0, Vector2(1.0, 0.38))
-	draw_circle(Vector2.ZERO, 6.5, Color(0.03, 0.02, 0.1, 0.2 * alpha))
-	draw_circle(Vector2.ZERO, 4.5, Color(0.03, 0.02, 0.1, 0.22 * alpha))
+	var hd := bool(info.get("hd", false))
+	var sw := 11.0 if hd else 6.5
+	draw_set_transform(Vector2(0, -2.0 if hd else -1.5), 0.0, Vector2(1.0, 0.36))
+	draw_circle(Vector2.ZERO, sw, Color(0.03, 0.02, 0.1, 0.18 * alpha))
+	draw_circle(Vector2.ZERO, sw * 0.7, Color(0.03, 0.02, 0.1, 0.22 * alpha))
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	var bob := 0.0
 	if not moving and not is_hero and not follower:
 		bob = 1.0 if fmod(breath, 1.6) > 1.3 else 0.0
 	var tex := frame_tex()
-	var top := -26.0
+	var top := sprite_top()
 	if tex != null:
 		var sz := tex.get_size()
-		top = -sz.y + 2.0
-		draw_texture(tex, Vector2(-sz.x * 0.5, -sz.y + bob - 1.0).round(), mod)
+		var k := float(info.get("scale", 1.0))
+		var foot := float(info.get("foot", sz.y - 1.0)) if hd else sz.y - 1.0
+		var oy := -foot - 1.0
+		draw_set_transform(Vector2(0, bob), 0.0, Vector2(k, k))
+		draw_texture(tex, Vector2(-sz.x * 0.5, oy).round(), mod)
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	if on_grass and grass_tex != null:
-		draw_texture_rect_region(grass_tex, Rect2(-8, -6, 16, 6), Rect2(0, 10, 16, 6), mod)
+		var gs := grass_tex.get_size()
+		var gk := float(TS) / gs.x
+		var gh := roundf(gs.y * 0.375)
+		draw_texture_rect_region(grass_tex, Rect2(-TS * 0.5, -gh * gk, TS, gh * gk), Rect2(0, gs.y - gh, gs.x, gh), mod)
 	if emote_icon != "":
 		var pop := clampf(emote_t / 0.12, 0.0, 1.0)
-		PixelGlyph.draw_bubble(self, emote_icon, Vector2(0, top - roundf(sin(emote_t * 6.0))), 1.0, pop)
+		PixelGlyph.draw_bubble(self, emote_icon, Vector2(0, top - roundf(sin(emote_t * 6.0)) * U), float(U), pop)
 	elif marker:
-		var y := top - 2.0 - roundf(absf(sin(marker_t * 3.0)) * 2.0)
-		PixelGlyph.draw_glyph(self, "!", Vector2(-3, y - 1), 1.0, UiKit.OUTLINE)
-		PixelGlyph.draw_glyph(self, "!", Vector2(-1, y + 1), 1.0, UiKit.OUTLINE)
-		PixelGlyph.draw_glyph(self, "!", Vector2(-2, y), 1.0, Color("#ffd24a"))
+		var y := top - 8.0 * U - roundf(absf(sin(marker_t * 3.0)) * 2.0) * U
+		PixelGlyph.draw_glyph(self, "!", Vector2(-3 * U, y - U), float(U), UiKit.OUTLINE)
+		PixelGlyph.draw_glyph(self, "!", Vector2(-U, y + U), float(U), UiKit.OUTLINE)
+		PixelGlyph.draw_glyph(self, "!", Vector2(-2 * U, y), float(U), Color("#ffd24a"))

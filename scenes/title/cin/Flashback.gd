@@ -156,8 +156,8 @@ func _u2(t: float, _dt: float) -> void:
 
 
 func _room_floor(ci: CanvasItem, w: int, wall_h: int, total_h: int) -> void:
-	var wall := Art.tile("interior", "wall")
-	var floor_t := Art.tile("interior", "floor")
+	var wall := Art.tile_small("interior", "wall")
+	var floor_t := Art.tile_small("interior", "floor")
 	var y := 0
 	while y < wall_h:
 		var x := 0
@@ -217,14 +217,14 @@ func _b3(stage: Node2D) -> void:
 			var fh := 12.0 + 7.0 * absf(sin(t * 7.0 + float(i) * 1.9)) + 3.0 * sin(t * 13.0 + float(i))
 			ci.draw_colored_polygon(PackedVector2Array([Vector2(fx - 4, 138), Vector2(round(fx + sin(t * 9.0 + i) * 2.0), round(138 - fh)), Vector2(fx + 4, 138)]), Color("#ff6a2a"))
 			ci.draw_colored_polygon(PackedVector2Array([Vector2(fx - 2, 138), Vector2(round(fx + sin(t * 11.0 + i) * 1.5), round(138 - fh * 0.6)), Vector2(fx + 2, 138)]), Color("#ffd070"))
-		var shelf := Art.tile("interior", "bookshelf")
+		var shelf := Art.tile_small("interior", "bookshelf")
 		ci.draw_texture(shelf, Vector2(146, 96))
 		ci.draw_texture(shelf, Vector2(162, 96))
 		ci.draw_texture(shelf, Vector2(146, 112))
 		ci.draw_texture(shelf, Vector2(162, 112))
 		ci.draw_texture(shelf, Vector2(146, 128))
 		ci.draw_texture(shelf, Vector2(162, 128))
-		ci.draw_texture(Art.tile("interior", "barrel"), Vector2(124, 128))
+		ci.draw_texture(Art.tile_small("interior", "barrel"), Vector2(124, 128))
 		var nook := PackedVector2Array([Vector2(196, 144), Vector2(316, 44), Vector2(320, 44), Vector2(320, 144)])
 		ci.draw_colored_polygon(nook, Color("#1e140e"))
 		for i in 6:
@@ -236,7 +236,7 @@ func _b3(stage: Node2D) -> void:
 			ci.draw_rect(Rect2(sx, sy, 13, 2), Color("#7a5030"))
 			ci.draw_rect(Rect2(sx, sy + 9, 13, 1), Color("#2a1a10"))
 		ci.draw_line(Vector2(196, 145), Vector2(320, 41), Color("#2a1a10"), 2.0)
-		var kid := Art.walk_frame("aren", "down")
+		var kid := Art.walk_frame_small("aren", "down")
 		K.sprite(ci, kid, Vector2(231, 129), 0.875, 17, Color(0.78, 0.78, 0.9))
 		ci.draw_rect(Rect2(212, 114, 54, 6), Color("#1a0e08"))
 		ci.draw_rect(Rect2(213, 115, 52, 4), Color("#6a4428"))
@@ -260,7 +260,7 @@ func _b3(stage: Node2D) -> void:
 		var lean := 1.0 if t > 2.6 and t < 6.8 else 0.0
 		var lx := 196.0 + push + lean
 		var ly := 124.0
-		K.sprite(ci, Art.walk_frame("lyra", "right"), Vector2(round(lx), ly), 1.0, 20, Color(0.82, 0.8, 0.9))
+		K.sprite(ci, Art.walk_frame_small("lyra", "right"), Vector2(round(lx), ly), 1.0, 20, Color(0.82, 0.8, 0.9))
 		var pulse := 0.6 + 0.4 * sin(t * 3.2)
 		var neck := Vector2(round(lx) + 10.0, ly + 13.0)
 		K.glow(ci, neck, 7.0 + 2.0 * pulse, Color(0.5, 1.0, 0.75, 0.55 * pulse + 0.2))
@@ -333,8 +333,8 @@ func _b4(stage: Node2D) -> void:
 		if op > 0.0:
 			var spill := PackedVector2Array([Vector2(ox, 100), Vector2(ox + ow, 100), Vector2(ox + ow + 46.0 * op, 136), Vector2(ox - 34.0 * op, 136)])
 			ci.draw_colored_polygon(spill, Color(0.85, 0.8, 0.95, 0.28 * op))
-		ci.draw_texture(Art.tile("interior", "crate"), Vector2(60, 84))
-		ci.draw_texture(Art.tile("interior", "barrel"), Vector2(140, 84))
+		ci.draw_texture(Art.tile_small("interior", "crate"), Vector2(60, 84))
+		ci.draw_texture(Art.tile_small("interior", "barrel"), Vector2(140, 84))
 	))
 	var a1 := K.Ash.new()
 	a1.vel = Vector2(-9, 11)
@@ -380,7 +380,7 @@ func _b4(stage: Node2D) -> void:
 			alpha = 1.0 - K.seg(t, 4.1, 4.6)
 		if alpha <= 0.0:
 			return
-		var tex := Art.walk_frame("lyra", dir, frame)
+		var tex := Art.walk_frame_small("lyra", dir, frame)
 		var sw := 16.0 * s
 		var pos := Vector2(round(107.0 - sw / 2.0), round(y + 24.0 - 24.0 * s))
 		if op > 0.05:
@@ -573,7 +573,7 @@ func _b6(stage: Node2D) -> void:
 		var lf := float(v.get("lyra", -1.0))
 		if lf >= 0.0 and lf < 1.0:
 			var lp := _along(path, lf)
-			var tex := Art.walk_frame("lyra", "up", int(t * 10.0) % 4)
+			var tex := Art.walk_frame_small("lyra", "up", int(t * 10.0) % 4)
 			K.sprite(ci, tex, (lp - Vector2(8, 24)).round(), 1.0, -1, Color(0.62, 0.66, 0.8))
 			ci.draw_rect(Rect2(round(lp.x), round(lp.y) - 12, 1, 1), Color("#bfffe0"))
 		for hs in houses:
