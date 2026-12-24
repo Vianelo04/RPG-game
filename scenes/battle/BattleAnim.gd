@@ -651,7 +651,7 @@ func move_dest(st: Dictionary) -> Vector2:
 		"behind":
 			var tv: BattleUnit = tviews()[0] if not tviews().is_empty() else null
 			if tv:
-				var x := tv.home.x + tv.cx() + v.facing * (tv.width() * 0.5 + v.width() * gap)
+				var x := tv.home.x + tv.cx() + v.facing * (tv.width() * 0.5 + v.width() * gap + v.reach())
 				d = Vector2(x - v.home.x - v.cx(), tv.home.y - v.home.y + 2.0)
 		"above":
 			var mp := mid_of(true)

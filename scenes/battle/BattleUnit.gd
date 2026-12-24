@@ -4,7 +4,10 @@ extends Node2D
 const SHADER := preload("res://scenes/battle/battle_unit.gdshader")
 const FLYERS := ["bat", "spirit"]
 
+const MAP_SCALE := 1.0
+
 static var _bbox_cache: Dictionary = {}
+static var map_sprites := true
 
 var u: Dictionary = {}
 var art_id := ""
@@ -36,6 +39,18 @@ var prompt_on := false
 var prompt_t := 0.0
 var hp_hold := 0.0
 var auras: Array = []
+var map_mode := false
+var walk_id := ""
+var leans: Dictionary = {}
+var user_flip := false
+var walking := false
+var walk_back := false
+var _walk_restore: Array = []
+var _last_pos := Vector2.ZERO
+var _move_n := 0
+var _still_n := 0
+var _explicit := "idle"
+var fall_k := 0.0
 
 
 func setup(unit: Dictionary, scale_px: float = 2.0) -> void:
@@ -45,14 +60,26 @@ func setup(unit: Dictionary, scale_px: float = 2.0) -> void:
 	art_id = str(u.get("member_id", u.get("id", ""))) if ally else str(u.get("id", ""))
 	facing = -1.0 if ally else 1.0
 	hover = (not ally) and Combat.sprite_type(u) in FLYERS
-	var size := Art.battler_size(art_id)
-	fw = size.x
-	fh = size.y
+	walk_id = Art.map_battler_id(art_id, ally) if map_sprites else ""
+	map_mode = walk_id != ""
 	spr = AnimatedSprite2D.new()
-	spr.sprite_frames = Art.battler(art_id)
+	if map_mode:
+		var sfm := Art.map_battler(walk_id, ally)
+		spr.sprite_frames = sfm
+		leans = sfm.get_meta("lean", {})
+		fw = 128
+		fh = Art.MAP_BATTLER_FOOT
+	else:
+		var size := Art.battler_size(art_id)
+		fw = size.x
+		fh = size.y
+		spr.sprite_frames = Art.battler(art_id)
 	spr.centered = true
 	spr.offset = Vector2(0, -fh / 2.0)
-	spr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR if px_scale < 0.99 else CanvasItem.TEXTURE_FILTER_NEAREST
+	if map_sprites:
+		spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	else:
+		spr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR if px_scale < 0.99 else CanvasItem.TEXTURE_FILTER_NEAREST
 	mat = ShaderMaterial.new()
 	mat.shader = SHADER
 	spr.material = mat
@@ -78,8 +105,9 @@ func setup(unit: Dictionary, scale_px: float = 2.0) -> void:
 
 
 func _content_rect() -> Rect2:
-	if _bbox_cache.has(art_id):
-		return _bbox_cache[art_id]
+	var ck := ("m|" + walk_id + str(u.get("side"))) if map_mode else art_id
+	if _bbox_cache.has(ck):
+		return _bbox_cache[ck]
 	var r := Rect2(0, 0, fw, fh)
 	var tex: Texture2D = null
 	if spr.sprite_frames and spr.sprite_frames.has_animation("idle") and spr.sprite_frames.get_frame_count("idle") > 0:
@@ -90,7 +118,7 @@ func _content_rect() -> Rect2:
 			var used := img.get_used_rect()
 			if used.size.x > 0:
 				r = Rect2(used)
-	_bbox_cache[art_id] = r
+	_bbox_cache[ck] = r
 	return r
 
 
@@ -135,6 +163,10 @@ func hand() -> Vector2:
 	return center() + Vector2(facing * width() * 0.42, -height() * 0.08)
 
 
+func reach() -> float:
+	return 20.0 * px_scale if map_mode else 0.0
+
+
 func front_point() -> Vector2:
 	return home + Vector2(cx() + facing * width() * 0.5, 0)
 
@@ -152,8 +184,58 @@ func _process(delta: float) -> void:
 		_pose_lock -= delta
 		if _pose_lock <= 0.0 and u.get("alive", false) and spr.animation == "hurt":
 			pose("guard" if u.get("guard", false) else "idle")
+	if map_mode:
+		_auto_walk()
 	_apply()
 	overhead.queue_redraw()
+
+
+func _walk_ok() -> bool:
+	if dead_done or not u.get("alive", false):
+		return false
+	if _explicit == "idle" or _explicit == "attack:0" or _explicit == "walk":
+		return lift < 14.0
+	return false
+
+
+func _auto_walk() -> void:
+	var p := home + off
+	var d := p - _last_pos
+	_last_pos = p
+	if absf(d.x) > 0.12 and _walk_ok():
+		_move_n += 1
+		_still_n = 0
+		if _move_n >= 1:
+			var back := signf(d.x) != signf(facing) and absf(off.x) > 12.0
+			if not walking:
+				_walk_restore = [spr.animation, spr.frame, spr.is_playing()]
+				walking = true
+				spr.play("walk")
+				spr.speed_scale = 1.0
+			walk_back = back
+			spr.speed_scale = clampf(absf(d.x) / maxf(get_process_delta_time(), 0.001) / 90.0, 1.0, 2.5)
+	else:
+		_move_n = 0
+		if walking:
+			_still_n += 1
+			if _still_n >= 3:
+				_end_walk(true)
+
+
+func _end_walk(restore: bool) -> void:
+	if not walking:
+		return
+	walking = false
+	walk_back = false
+	if restore and _walk_restore.size() == 3:
+		var a: String = _walk_restore[0]
+		if spr.sprite_frames.has_animation(a):
+			spr.animation = a
+			spr.set_frame_and_progress(int(_walk_restore[1]), 0.0)
+			if bool(_walk_restore[2]):
+				spr.play(a)
+			else:
+				spr.pause()
 
 
 func _apply() -> void:
@@ -163,9 +245,32 @@ func _apply() -> void:
 		bob = round(sin(hover_t * 3.0) * 3.0) - 6.0
 	spr.position = Vector2(0, round(-lift + bob))
 	spr.scale = Vector2(px_scale * sq.x, px_scale * sq.y)
+	if map_mode:
+		_apply_map()
 	if not auras.is_empty():
 		_physics_aura()
 	queue_redraw()
+
+
+func _apply_map() -> void:
+	spr.flip_h = user_flip != walk_back
+	var a := spr.animation
+	var l := 0.0
+	var arr: Array = leans.get(a, [])
+	if spr.frame < arr.size():
+		l = float(arr[spr.frame])
+	spr.skew = -facing * l if not spr.flip_h else facing * l
+	if a == "dead":
+		fall_k = move_toward(fall_k, 1.0, get_process_delta_time() * 5.0)
+	else:
+		fall_k = 0.0
+	if fall_k > 0.0:
+		var e := 1.0 - pow(1.0 - fall_k, 2.0)
+		spr.rotation = -facing * PI * 0.5 * e
+		spr.skew = 0.0
+		spr.position += Vector2(facing * height() * 0.45 * e, -round(bbox.size.x * 0.3 * px_scale * e))
+	else:
+		spr.rotation = 0.0
 
 
 func _draw() -> void:
@@ -185,6 +290,9 @@ func pose(p: String) -> void:
 		return
 	if dead_done and p != "dead" and not u.get("alive", false):
 		return
+	if map_mode:
+		_explicit = p
+		_end_walk(false)
 	var was := spr.animation
 	spr.play(p)
 	if p == "idle" or p == "victory":
@@ -200,6 +308,9 @@ func pose(p: String) -> void:
 func frame(p: String, i: int) -> void:
 	if spr == null or not spr.sprite_frames.has_animation(p):
 		return
+	if map_mode:
+		_explicit = "%s:%d" % [p, i]
+		_end_walk(false)
 	spr.animation = p
 	var n := spr.sprite_frames.get_frame_count(p)
 	spr.set_frame_and_progress(clampi(i, 0, maxi(0, n - 1)), 0.0)
@@ -243,6 +354,8 @@ func set_tint(col: Color) -> void:
 
 
 func move_to(target_off: Vector2, dur: float, arc: float = 0.0, trans: Tween.TransitionType = Tween.TRANS_QUAD, ease_type: Tween.EaseType = Tween.EASE_IN_OUT, to_lift: float = 0.0) -> Tween:
+	if map_mode and arc <= 16.0 and to_lift == 0.0 and lift == 0.0:
+		arc = 0.0
 	var tw := create_tween()
 	var from := off
 	var l0 := lift
@@ -266,6 +379,9 @@ func afterimage(parent: Node, col: Color = Color(0.6, 0.85, 1.0, 0.45)) -> void:
 	g.centered = true
 	g.offset = spr.offset
 	g.scale = spr.scale
+	g.flip_h = spr.flip_h
+	g.skew = spr.skew
+	g.rotation = spr.rotation
 	g.texture_filter = spr.texture_filter
 	g.global_position = spr.global_position
 	g.modulate = col
@@ -322,7 +438,10 @@ func set_alpha(a: float) -> void:
 
 
 func face_flip(on: bool) -> void:
-	if spr:
+	if map_mode:
+		user_flip = on
+		_apply_map()
+	elif spr:
 		spr.flip_h = on
 
 

@@ -100,8 +100,18 @@ static func face(id: String, is_enemy: bool, size: int) -> Texture2D:
 	var out: Texture2D = null
 	var img: Image = null
 	if is_enemy:
+		var wid := Art.map_battler_id(id, false) if BattleUnit.map_sprites else ""
+		if wid != "":
+			var wt := Art.walk_frame(wid, "down")
+			if wt:
+				img = wt.get_image()
+				if img and not img.is_empty():
+					if img.is_compressed():
+						img.decompress()
+					var ur := img.get_used_rect()
+					img = img.get_region(Rect2i(ur.position.x, ur.position.y, ur.size.x, mini(ur.size.y, ur.size.x)))
 		var sf := Art.battler(id)
-		if sf.has_animation("idle") and sf.get_frame_count("idle") > 0:
+		if img == null and sf.has_animation("idle") and sf.get_frame_count("idle") > 0:
 			var tex := sf.get_frame_texture("idle", 0)
 			if tex:
 				img = tex.get_image()

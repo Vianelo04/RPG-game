@@ -7,6 +7,13 @@ const DIRS := ["down", "left", "right", "up"]
 const POSES := ["idle", "attack", "cast", "hurt", "dead", "guard", "victory"]
 const FALLBACK_CHAR := "aldeao"
 const FALLBACK_BATTLER := "limo_tutorial"
+const BATTLE128_DIR := "res://assets/battle128"
+const MAP_BATTLER_ALIAS := {
+	"chefe_contrabando": "mao_torta", "capitao_varrick": "varrick", "caelum_arauto": "caelum_herald",
+	"lyra_corrompida": "lyra_ash", "cavaleiro_aldren": "cavaleiro_aldren", "kael_rival": "kael",
+	"bandido_trilha": "orlo", "soldado_rubro": "guarda", "besteiro_rubro": "ruy",
+}
+const MAP_BATTLER_FOOT := 124
 
 var manifest: Dictionary = {}
 var _sheets: Dictionary = {}
@@ -349,6 +356,123 @@ func battler(id: String) -> SpriteFrames:
 			var t := _region(path, Rect2i(f * fw, row * fh, fw, fh))
 			if t != null:
 				sf.add_frame(p, t)
+	_frames[key] = sf
+	return sf
+
+
+func map_battler_id(id: String, ally: bool) -> String:
+	var wid := id if ally else str(MAP_BATTLER_ALIAS.get(id, ""))
+	if wid == "" or _walk128_path(wid) == "":
+		return ""
+	return wid
+
+
+func has_battle_pose(walk_id: String, p: String) -> bool:
+	var path := "%s/%s/%s.png" % [BATTLE128_DIR, walk_id, p]
+	return ResourceLoader.exists(path) or FileAccess.file_exists(path)
+
+
+func _img_of(tex: Texture2D) -> Image:
+	if tex == null:
+		return null
+	var img := tex.get_image()
+	if img == null or img.is_empty():
+		return null
+	if img.is_compressed():
+		img.decompress()
+	img.convert(Image.FORMAT_RGBA8)
+	return img
+
+
+func _map_frame(img: Image, flip: bool) -> Image:
+	var out := img.get_region(Rect2i(0, 0, img.get_width(), mini(MAP_BATTLER_FOOT, img.get_height())))
+	if flip:
+		out.flip_x()
+	return out
+
+
+func _breath(img: Image) -> Image:
+	var used := img.get_used_rect()
+	var out := img.duplicate() as Image
+	if used.size.y < 8:
+		return out
+	var waist := used.position.y + int(used.size.y * 0.52)
+	var top := used.position.y
+	var part := img.get_region(Rect2i(0, top, img.get_width(), waist - top))
+	out.fill_rect(Rect2i(0, top, img.get_width(), 1), Color(0, 0, 0, 0))
+	out.blit_rect(part, Rect2i(Vector2i.ZERO, part.get_size()), Vector2i(0, top + 1))
+	return out
+
+
+func map_battler(walk_id: String, ally: bool) -> SpriteFrames:
+	var key := "mapb|%s|%s" % [walk_id, "a" if ally else "e"]
+	if _frames.has(key):
+		return _frames[key]
+	var wf := walk(walk_id)
+	var side := "left" if ally else "right"
+	var tex_of := func(im: Image) -> Texture2D:
+		return ImageTexture.create_from_image(im)
+	var idle_img := _map_frame(_img_of(wf.get_frame_texture("idle_" + side, 0)), false)
+	var walk_imgs: Array = []
+	for i in wf.get_frame_count("walk_" + side):
+		walk_imgs.append(_map_frame(_img_of(wf.get_frame_texture("walk_" + side, i)), false))
+	if walk_imgs.is_empty():
+		walk_imgs.append(idle_img)
+	var front_img := _map_frame(_img_of(wf.get_frame_texture("idle_down", 0)), false)
+	var poses := {}
+	var pmeta: Dictionary = {}
+	var pj := "%s/%s/poses.json" % [BATTLE128_DIR, walk_id]
+	if FileAccess.file_exists(pj):
+		var parsed = JSON.parse_string(FileAccess.get_file_as_string(pj))
+		if parsed is Dictionary and parsed.get("facing") is Dictionary:
+			pmeta = parsed["facing"]
+	for p in ["golpe", "guarda", "cast"]:
+		if has_battle_pose(walk_id, p):
+			var pi := _img_of(_sheet("%s/%s/%s.png" % [BATTLE128_DIR, walk_id, p]))
+			if pi != null:
+				var faces_left := str(pmeta.get(p, "right")) == "left"
+				poses[p] = _map_frame(pi, ally != faces_left)
+	var stride: Image = walk_imgs[0]
+	var best := 0
+	for im in walk_imgs:
+		var w: int = (im as Image).get_used_rect().size.x
+		if w > best:
+			best = w
+			stride = im
+	var idle_t: Texture2D = tex_of.call(idle_img)
+	var breath_t: Texture2D = tex_of.call(_breath(idle_img))
+	var stride_t: Texture2D = tex_of.call(stride)
+	var guard_t: Texture2D = tex_of.call(poses["guarda"]) if poses.has("guarda") else idle_t
+	var golpe_t: Texture2D = tex_of.call(poses["golpe"]) if poses.has("golpe") else null
+	var cast_t: Texture2D = tex_of.call(poses["cast"]) if poses.has("cast") else guard_t
+	var sf := SpriteFrames.new()
+	if sf.has_animation("default"):
+		sf.remove_animation("default")
+	var lean := {}
+	var add := func(anim: String, texs: Array, fps: float, loop: bool, leans: Array) -> void:
+		sf.add_animation(anim)
+		sf.set_animation_speed(anim, fps)
+		sf.set_animation_loop(anim, loop)
+		for t in texs:
+			sf.add_frame(anim, t)
+		lean[anim] = leans
+	add.call("idle", [idle_t, breath_t], 1.7, true, [0.0, 0.0])
+	var wt: Array = []
+	for im in walk_imgs:
+		wt.append(tex_of.call(im))
+	add.call("walk", wt, 12.0, true, [])
+	if golpe_t != null:
+		add.call("attack", [guard_t, golpe_t, golpe_t, golpe_t, guard_t], 12.0, false, [0.0, 0.0, 0.0, 0.0, 0.0])
+	else:
+		add.call("attack", [idle_t, stride_t, stride_t, stride_t, idle_t], 12.0, false, [-0.12, 0.22, 0.26, 0.14, 0.04])
+	var cast_lean := 0.0 if poses.has("cast") or poses.has("guarda") else -0.1
+	add.call("cast", [cast_t, cast_t], 4.0, true, [cast_lean, cast_lean])
+	add.call("hurt", [idle_t], 1.0, false, [-0.28])
+	add.call("dead", [idle_t], 1.0, false, [0.0])
+	add.call("guard", [guard_t], 1.0, false, [0.0 if poses.has("guarda") else -0.08])
+	add.call("victory", [tex_of.call(front_img), tex_of.call(_breath(front_img))], 2.0, true, [0.0, 0.0])
+	sf.set_meta("lean", lean)
+	sf.set_meta("golpe", golpe_t != null)
 	_frames[key] = sf
 	return sf
 

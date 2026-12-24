@@ -279,6 +279,8 @@ func _make_view(u: Dictionary) -> BattleUnit:
 func unit_scale(u: Dictionary) -> float:
 	var id := str(u.get("member_id", u.get("id", ""))) if u.get("side") == "ally" else str(u.get("id", ""))
 	var sz := Art.battler_size(id)
+	if BattleUnit.map_sprites:
+		return map_scale(u, id, sz)
 	if Art.battler_res(id) > 1.0:
 		if u.get("side") != "ally" and not u.get("boss", false) and enemies.size() >= 4:
 			return 0.75
@@ -289,6 +291,17 @@ func unit_scale(u: Dictionary) -> float:
 	if sz.y <= 64 and not crowded:
 		return 2.5
 	return 2.0
+
+
+func map_scale(u: Dictionary, id: String, sz: Vector2i) -> float:
+	if Art.map_battler_id(id, u.get("side") == "ally") != "":
+		return BattleUnit.MAP_SCALE
+	var boss: bool = u.get("boss", false)
+	if Art.battler_res(id) > 1.0:
+		return 1.0 if boss else 0.5
+	if boss:
+		return 2.0 if sz.y <= 64 else 1.5
+	return 1.5 if sz.y <= 64 else 1.0
 
 
 func layout() -> void:
@@ -321,6 +334,9 @@ func layout() -> void:
 				var big := v3.width() > 90.0
 				if big and enemies.size() <= 2:
 					v3.home.x -= 20.0
+	if BattleUnit.map_sprites:
+		for v in views.values():
+			v.home.y = roundf(222.0 + (v.home.y - 226.0) * 0.75)
 	for v in views.values():
 		v._apply()
 
@@ -1057,7 +1073,7 @@ func approach_offset(actor: Dictionary, targets: Array, gap: float = 0.3) -> Vec
 		edge = maxf(edge, tv.width() * 0.5)
 	px /= float(live.size())
 	py /= float(live.size())
-	var dest_x := px - av.facing * (edge + av.width() * gap)
+	var dest_x := px - av.facing * (edge + av.width() * gap + av.reach())
 	return Vector2(dest_x - av.home.x - av.cx(), py - av.home.y + 2.0)
 
 
