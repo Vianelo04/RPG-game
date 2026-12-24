@@ -22,7 +22,12 @@ func check(cond: bool, label: String) -> void:
 
 
 func wait(s: float) -> void:
+	var last := Engine.get_process_frames() + int(s * 30.0)
 	await tree.create_timer(s, true, false, true).timeout
+	var guard := 0
+	while guard < 600 and (Game.transitioning or Engine.get_process_frames() < last):
+		guard += 1
+		await tree.process_frame
 
 
 func shot(name: String) -> void:
