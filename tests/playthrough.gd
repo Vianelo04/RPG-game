@@ -400,6 +400,10 @@ func _drive_battle(b: Node) -> void:
 		b.set_meta("cheated", true)
 		for e in b.enemies:
 			e["hp"] = 1
+	if cheat and b.started:
+		for e in b.enemies:
+			if e.get("seal_broken", false) and e["alive"]:
+				e["hp"] = 1
 	match str(hud.state):
 		"command":
 			var want := "attack"
