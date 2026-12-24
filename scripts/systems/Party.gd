@@ -33,6 +33,12 @@ static func make_member(id: String, level: int = 1) -> Dictionary:
 		if Db.items.has(str(starter[slot])) and m["equip"].has(slot):
 			m["equip"][slot] = str(starter[slot])
 	Stats.starter_skills(m)
+	if bool(ch.get("veteran", false)):
+		var gear: Dictionary = ch.get("gear", {})
+		for slot in gear:
+			if Db.items.has(str(gear[slot])):
+				m["equip"][slot] = str(gear[slot])
+		Postgame._auto_learn(m, 1)
 	Stats.heal_full(m)
 	return m
 

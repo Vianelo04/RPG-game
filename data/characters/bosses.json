@@ -1,0 +1,136 @@
+{
+ "varrick": {
+  "id": "varrick",
+  "playable": true,
+  "voice": "low",
+  "name": {
+   "pt": "Varrick",
+   "en": "Varrick",
+   "it": "Varrick",
+   "es": "Varrick",
+   "ja": "ヴァリック"
+  },
+  "title": {
+   "pt": "Comandante da Guarda Rubra",
+   "en": "Commander of the Red Guard",
+   "it": "Comandante della Guardia Rossa",
+   "es": "Comandante de la Guardia Roja",
+   "ja": "紅衛兵司令官"
+  },
+  "bio": {
+   "pt": "Comandou a Guarda Rubra e queimou Vale Fundo por ordem de uma voz que nunca viu. Perdeu a filha Elin para a febre de cinza e chamou de ordem o que era luto. Agora anda na frente, onde Brann pode vê-lo.",
+   "en": "He led the Red Guard and burned Deepvale on the orders of a voice he never saw. He lost his daughter Elin to ash fever and gave his grief the name of order. Now he walks in front, where Brann can see him.",
+   "it": "Comandò la Guardia Rossa e bruciò Valle Fondo per ordine di una voce mai vista. Perse la figlia Elin per la febbre di cenere e chiamò ordine il proprio lutto. Ora cammina davanti, dove Brann può vederlo.",
+   "es": "Comandó la Guardia Roja y quemó Valle Hondo por orden de una voz que nunca vio. Perdió a su hija Elin por la fiebre de ceniza y llamó orden a su duelo. Ahora camina delante, donde Brann puede verlo.",
+   "ja": "紅衛兵を率い、姿も知らぬ声の命令で深谷を焼いた。灰熱で娘エリンを失い、その悲しみを秩序と呼んだ。今はブランの目が届く先頭を歩く。"
+  },
+  "look": {
+   "skin": "#e0b090",
+   "hair": "#1a1a1a",
+   "hairStyle": "short",
+   "eyes": "#b22222",
+   "outfit": "#8b0000",
+   "outfit2": "#2f2f2f",
+   "accent": "#ffd700",
+   "build": "broad",
+   "extra": [
+    "scar",
+    "eyepatch"
+   ]
+  },
+  "personality": {
+   "pt": "Seco, disciplinado, aprendendo a dizer não",
+   "en": "Dry, disciplined, learning to say no",
+   "it": "Asciutto, disciplinato, sta imparando a dire di no",
+   "es": "Seco, disciplinado, aprendiendo a decir no",
+   "ja": "寡黙で規律正しく、「否」を学びつつある"
+  },
+  "classId": "knight",
+  "veteran": true,
+  "gear": {
+   "weapon": "espada_aco",
+   "armor": "armadura_rubra"
+  },
+  "passives": [
+   {
+    "id": "brann_muralha_viva",
+    "role": true,
+    "value": {
+     "share": 0.35
+    },
+    "name": {
+     "pt": "Primeiro a Cair",
+     "en": "First to Fall",
+     "it": "Primo a Cadere",
+     "es": "Primero en Caer",
+     "ja": "先に倒れる者"
+    },
+    "desc": {
+     "pt": "Usava soldados como escudo. Agora recebe 35% do dano no lugar de aliados com menos de 35% de PV.",
+     "en": "He used soldiers as shields. Now he takes 35% of the damage for allies below 35% HP.",
+     "it": "Usava i soldati come scudi. Ora subisce il 35% dei danni al posto degli alleati sotto il 35% di PV.",
+     "es": "Usaba soldados como escudo. Ahora recibe el 35% del daño en lugar de aliados con menos del 35% de PV.",
+     "ja": "かつては兵を盾にした。今はHP35%未満の味方が受けるダメージの35%を引き受ける。"
+    }
+   },
+   {
+    "id": "kael_sobrenome",
+    "unlock": {
+     "level": 27
+    },
+    "value": {
+     "dmg": 0.1
+    },
+    "name": {
+     "pt": "Conta a Acertar",
+     "en": "Score to Settle",
+     "it": "Conto in Sospeso",
+     "es": "Cuenta Pendiente",
+     "ja": "清算"
+    },
+    "desc": {
+     "pt": "Causa 10% mais dano em chefes.",
+     "en": "Deals 10% more damage to bosses.",
+     "it": "Infligge il 10% di danni in più ai boss.",
+     "es": "Causa un 10% más de daño a jefes.",
+     "ja": "ボスへのダメージが10%増える。"
+    }
+   },
+   {
+    "id": "brann_veterano",
+    "unlock": {
+     "level": 32
+    },
+    "value": {
+     "cut": 0.1
+    },
+    "name": {
+     "pt": "Disciplina",
+     "en": "Discipline",
+     "it": "Disciplina",
+     "es": "Disciplina",
+     "ja": "規律"
+    },
+    "desc": {
+     "pt": "Recebe 10% menos dano de chefes.",
+     "en": "Takes 10% less damage from bosses.",
+     "it": "Subisce il 10% di danni in meno dai boss.",
+     "es": "Recibe un 10% menos de daño de jefes.",
+     "ja": "ボスから受けるダメージが10%減る。"
+    }
+   }
+  ],
+  "temperament": {
+   "up": "def",
+   "down": "res",
+   "pct": 0.1,
+   "name": {
+    "pt": "Rígido",
+    "en": "Rigid",
+    "it": "Rigido",
+    "es": "Rígido",
+    "ja": "堅物"
+   }
+  }
+ }
+}

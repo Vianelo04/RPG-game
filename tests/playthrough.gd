@@ -1606,9 +1606,15 @@ func flow_lyra() -> void:
 	cheat = true
 	var ok := await jump("ruinas_celestes", 23, 9, "up")
 	await run_until_idle(60.0)
+	Game.set_flag("varrick_defeated", true)
+	if not Party.is_guest("varrick"):
+		world().runner.run([{"script": "ev_varrick_ruinas"}])
+		await run_until_idle(60.0)
+	step("varrick arrives as guest", Party.is_guest("varrick"))
 	var r := await walk_to(Vector2i(23, 5), false, true, 60.0)
 	await until(func() -> bool: return battle() == null and idle(), 200.0)
 	step("lyra_corrompida fight won", Game.has_flag("lyra_freed"), r)
+	step("varrick joins after lyra", Game.has_flag("varrick_joined") and (Game.state.get("roster", []) as Array).has("varrick") and not Party.is_guest("varrick"))
 	step("caelum_revealed set -> mq11", Game.has_flag("caelum_revealed") and Quests.status("mq10_ruinas") == "done")
 	ok = await talk("lyra")
 	await run_until_idle(90.0)

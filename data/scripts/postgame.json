@@ -968,6 +968,24 @@
    }
   },
   {
+   "if": {
+    "party": "varrick"
+   },
+   "then": [
+    {
+     "say": "varrick",
+     "expr": "neutral",
+     "text": {
+      "pt": "Eu conheço essa armadura. Pesa menos vazia do que pesava comigo dentro.",
+      "en": "I know that armor. It weighs less empty than it did with me inside.",
+      "it": "Conosco quell'armatura. Pesa meno vuota di quanto pesasse con me dentro.",
+      "es": "Conozco esa armadura. Pesa menos vacía que conmigo dentro.",
+      "ja": "あの鎧は知っている。中に私がいた頃より、空っぽの今の方が軽い。"
+     }
+    }
+   ]
+  },
+  {
    "battle": {
     "enemies": [
      "eco_varrick"

@@ -327,11 +327,11 @@
    "ja": "マン・トルタ"
   },
   "desc": {
-   "pt": "Rei do contrabando de Porto Lumen. Usa a gruta do farol como cofre e a cinza como sócia.",
-   "en": "Smuggling king of Port Lumen. Uses the lighthouse grotto as a vault and the ash as a partner.",
-   "it": "Re del contrabbando di Porto Lumen. Usa la grotta del faro come cassaforte e la cenere come socia.",
-   "es": "Rey del contrabando de Puerto Lumen. Usa la gruta del faro como caja fuerte y la ceniza como socia.",
-   "ja": "ルーメン港の密輸王。灯台の洞窟を金庫に、灰を相棒にしている。"
+   "pt": "Rei do contrabando. Perdeu treze homens na noite em que o farol apagou e guarda a luz só para si.",
+   "en": "Smuggling king. He lost thirteen men the night the lighthouse went dark, and keeps the light to himself.",
+   "it": "Re del contrabbando. Perse tredici uomini la notte in cui il faro si spense, e tiene la luce per sé.",
+   "es": "Rey del contrabando. Perdió a trece hombres la noche en que el faro se apagó y guarda la luz para sí.",
+   "ja": "密輸王。灯台が消えた夜に十三人の手下を失い、光を独り占めしている。"
   },
   "classId": "assassin",
   "level": 13,
@@ -408,7 +408,31 @@
     ]
    }
   ],
-  "area": "costa_leste"
+  "area": "costa_leste",
+  "gifts": [
+   {
+    "id": "sef_primeiro_golpe",
+    "value": {
+     "dmg": 0.2
+    },
+    "name": {
+     "pt": "Golpe Primeiro",
+     "en": "Strike First",
+     "it": "Colpisci per Primo",
+     "es": "Golpea Primero",
+     "ja": "先手必勝"
+    },
+    "desc": {
+     "pt": "Causa 20% mais dano em quem ainda não agiu. Foi ele que ensinou isso à Sef.",
+     "en": "Deals 20% more damage to anyone who has not acted yet. He taught this to Sef.",
+     "it": "Infligge il 20% di danni in più a chi non ha ancora agito. È lui che l'ha insegnato a Sef.",
+     "es": "Causa un 20% más de daño a quien aún no ha actuado. Él se lo enseñó a Sef.",
+     "ja": "まだ行動していない相手へのダメージが20%増える。セフに教えたのは彼だ。"
+    }
+   }
+  ],
+  "ultimate": "e_ult_mao",
+  "fulgorRate": 1.8
  },
  "brasa_viva": {
   "id": "brasa_viva",
@@ -686,11 +710,11 @@
    "ja": "燠の巨像"
   },
   "desc": {
-   "pt": "Vigas queimadas da aldeia antiga, costuradas pela cinza num gigante que não para de arder.",
-   "en": "Burned beams of the old village, sewn by the ash into a giant that never stops burning.",
-   "it": "Travi bruciate del vecchio villaggio, cucite dalla cenere in un gigante che arde senza sosta.",
-   "es": "Vigas quemadas de la vieja aldea, cosidas por la ceniza en un gigante que no deja de arder.",
-   "ja": "旧村の焼けた梁を灰が縫い合わせた、燃え続ける巨人。"
+   "pt": "As vigas das trinta casas queimadas de Vale Fundo, de pé outra vez. Arde para que ninguém esqueça.",
+   "en": "The beams of Deepvale's thirty burned houses, standing again. It burns so no one will forget.",
+   "it": "Le travi delle trenta case bruciate di Valle Fondo, di nuovo in piedi. Arde perché nessuno dimentichi.",
+   "es": "Las vigas de las treinta casas quemadas de Valle Hondo, de pie otra vez. Arde para que nadie olvide.",
+   "ja": "焼かれた深谷村の三十軒の梁が、再び立ち上がった姿。忘れられぬよう燃え続ける。"
   },
   "classId": "tank",
   "level": 14,
@@ -752,7 +776,32 @@
     ]
    }
   ],
-  "area": "vale_fundo"
+  "area": "vale_fundo",
+  "gifts": [
+   {
+    "id": "tova_sangue_quente",
+    "value": {
+     "dmg": 0.03,
+     "max": 6
+    },
+    "name": {
+     "pt": "Brasa Acesa",
+     "en": "Living Ember",
+     "it": "Brace Viva",
+     "es": "Brasa Encendida",
+     "ja": "消えぬ熾火"
+    },
+    "desc": {
+     "pt": "Cada golpe recebido aumenta o dano dele em 3% (até 18%).",
+     "en": "Every hit it takes raises its damage by 3% (up to 18%).",
+     "it": "Ogni colpo subito aumenta i suoi danni del 3% (fino al 18%).",
+     "es": "Cada golpe recibido aumenta su daño un 3% (hasta 18%).",
+     "ja": "攻撃を受けるたびに与えるダメージが3%増える（最大18%）。"
+    }
+   }
+  ],
+  "ultimate": "e_ult_colosso",
+  "fulgorRate": 1.6
  },
  "escorpiao_ambar": {
   "id": "escorpiao_ambar",
@@ -1025,11 +1074,11 @@
    "ja": "琥珀の女王ハーピー"
   },
   "desc": {
-   "pt": "Fez ninho no topo da Torre dos Ventos, em volta do fragmento caído. Não divide nada.",
-   "en": "Nested atop the Tower of Winds around the fallen shard. Shares nothing.",
-   "it": "Ha fatto il nido in cima alla Torre dei Venti attorno al frammento caduto. Non divide nulla.",
-   "es": "Anidó en lo alto de la Torre de los Vientos, alrededor del fragmento caído. No comparte nada.",
-   "ja": "風の塔の頂、落ちた欠片の周りに巣を作った。何ひとつ分け与えない。"
+   "pt": "Rouba pedras-d'água para acordar os filhos, que a cinza transformou em vidro dentro dos ovos.",
+   "en": "Steals water-stones to wake her young, turned to glass inside their eggs by the ash.",
+   "it": "Ruba pietre d'acqua per svegliare i figli, che la cenere ha trasformato in vetro dentro le uova.",
+   "es": "Roba piedras de agua para despertar a sus crías, que la ceniza volvió vidrio dentro de los huevos.",
+   "ja": "灰によって卵の中でガラスになった子らを起こそうと、水石を盗む。"
   },
   "classId": "beast",
   "level": 14,
@@ -1091,7 +1140,31 @@
     ]
    }
   ],
-  "area": "ermo_ambar"
+  "area": "ermo_ambar",
+  "gifts": [
+   {
+    "id": "kael_presa_marcada",
+    "value": {
+     "dmg": 0.2
+    },
+    "name": {
+     "pt": "Olho de Rainha",
+     "en": "Queen's Eye",
+     "it": "Occhio di Regina",
+     "es": "Ojo de Reina",
+     "ja": "女王の眼"
+    },
+    "desc": {
+     "pt": "Causa 20% mais dano em quem está com a defesa reduzida.",
+     "en": "Deals 20% more damage to anyone with lowered defense.",
+     "it": "Infligge il 20% di danni in più a chi ha la difesa ridotta.",
+     "es": "Causa un 20% más de daño a quien tiene la defensa reducida.",
+     "ja": "防御が下がった相手へのダメージが20%増える。"
+    }
+   }
+  ],
+  "ultimate": "e_ult_harpia",
+  "fulgorRate": 1.1
  },
  "kael_rival": {
   "id": "kael_rival",

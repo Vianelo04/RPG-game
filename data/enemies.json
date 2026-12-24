@@ -2335,11 +2335,11 @@
    "ja": "灰狼アルファ"
   },
   "desc": {
-   "pt": "O líder da alcateia, com a juba coberta de cinzas incandescentes.",
-   "en": "The pack leader, its mane covered in glowing ash.",
-   "it": "Il capobranco, con la criniera coperta di cenere incandescente.",
-   "es": "El líder de la manada, con la melena cubierta de ceniza incandescente.",
-   "ja": "灼熱の灰をたてがみにまとう群れの長。"
+   "pt": "Velho líder da matilha. Engoliu a cinza da toca para que os filhotes não a respirassem.",
+   "en": "Old leader of the pack. He swallowed the ash in the den so his pups wouldn't breathe it.",
+   "it": "Vecchio capobranco. Ha inghiottito la cenere della tana perché i cuccioli non la respirassero.",
+   "es": "Viejo líder de la manada. Se tragó la ceniza de la guarida para que sus cachorros no la respiraran.",
+   "ja": "群れの老いた長。子狼たちが吸わずにすむよう、巣穴の灰を飲み込んだ。"
   },
   "classId": "beast",
   "level": 7,
@@ -2400,7 +2400,31 @@
    }
   ],
   "actions_per_round": 2,
-  "hardHp": 2.4
+  "hardHp": 2.4,
+  "gifts": [
+   {
+    "id": "alfa_matilha",
+    "value": {
+     "dmg": 0.15
+    },
+    "name": {
+     "pt": "Instinto de Matilha",
+     "en": "Pack Instinct",
+     "it": "Istinto del Branco",
+     "es": "Instinto de Manada",
+     "ja": "群れの本能"
+    },
+    "desc": {
+     "pt": "Causa 15% mais dano enquanto houver um lobo ao lado dele.",
+     "en": "Deals 15% more damage while a wolf stands beside him.",
+     "it": "Infligge il 15% di danni in più finché ha un lupo accanto.",
+     "es": "Causa un 15% más de daño mientras haya un lobo a su lado.",
+     "ja": "そばに狼がいる間、与えるダメージが15%増える。"
+    }
+   }
+  ],
+  "ultimate": "e_ult_alfa",
+  "fulgorRate": 2.4
  },
  "golem_cristal": {
   "id": "golem_cristal",
@@ -2432,11 +2456,11 @@
    "ja": "クリスタルゴーレム"
   },
   "desc": {
-   "pt": "O coração das cavernas, pulsando com um fragmento da aurora.",
-   "en": "The heart of the caverns, pulsing with a fragment of the aurora.",
-   "it": "Il cuore delle caverne, che pulsa con un frammento dell'aurora.",
-   "es": "El corazón de las cavernas, latiendo con un fragmento de la aurora.",
-   "ja": "オーロラの欠片で脈打つ、洞窟の心臓。"
+   "pt": "Sentinela das sete guardiãs. Há mil anos protege o fragmento e espera alguém render o posto.",
+   "en": "Sentinel of the seven guardians. For a thousand years it has kept the shard, waiting to be relieved.",
+   "it": "Sentinella delle sette custodi. Da mille anni protegge il frammento e aspetta il cambio.",
+   "es": "Centinela de las siete guardianas. Hace mil años protege el fragmento y espera su relevo.",
+   "ja": "七人の守り手の番人。千年のあいだ欠片を守り、交代を待っている。"
   },
   "classId": "tank",
   "level": 12,
@@ -2496,7 +2520,31 @@
    }
   ],
   "actions_per_round": 2,
-  "hardHp": 1.15
+  "hardHp": 1.15,
+  "gifts": [
+   {
+    "id": "golem_memoria",
+    "value": {
+     "cut": 0.2
+    },
+    "name": {
+     "pt": "Memória de Pedra",
+     "en": "Stone Memory",
+     "it": "Memoria di Pietra",
+     "es": "Memoria de Piedra",
+     "ja": "石の記憶"
+    },
+    "desc": {
+     "pt": "Recebe 20% menos dano do mesmo tipo de golpe usado duas vezes seguidas.",
+     "en": "Takes 20% less damage from the same kind of blow used twice in a row.",
+     "it": "Subisce il 20% di danni in meno dallo stesso tipo di colpo usato due volte di fila.",
+     "es": "Recibe un 20% menos de daño del mismo tipo de golpe usado dos veces seguidas.",
+     "ja": "同じ種類の攻撃が続くと、受けるダメージが20%減る。"
+    }
+   }
+  ],
+  "ultimate": "e_ult_golem",
+  "fulgorRate": 0.8
  },
  "capitao_varrick": {
   "id": "capitao_varrick",
@@ -2527,11 +2575,11 @@
    "ja": "ヴァリック隊長"
   },
   "desc": {
-   "pt": "Comandante da Guarda Rubra. Promete ordem e cobra em medo.",
-   "en": "Commander of the Red Guard. Promises order and collects in fear.",
-   "it": "Comandante della Guardia Rossa. Promette ordine e riscuote in paura.",
-   "es": "Comandante de la Guardia Roja. Promete orden y cobra en miedo.",
-   "ja": "紅衛兵の司令官。秩序を約束し、恐怖で取り立てる。"
+   "pt": "Comandante da Guarda Rubra. Perdeu a filha para a febre da cinza e jurou que ninguém mais teria esperança.",
+   "en": "Commander of the Red Guard. He lost his daughter to the ash fever and swore no one would hope again.",
+   "it": "Comandante della Guardia Rossa. Perse la figlia per la febbre della cenere e giurò che nessuno avrebbe più sperato.",
+   "es": "Comandante de la Guardia Roja. Perdió a su hija por la fiebre de la ceniza y juró que nadie volvería a tener esperanza.",
+   "ja": "紅衛兵の司令官。灰の熱で娘を失い、もう誰にも希望を持たせぬと誓った。"
   },
   "classId": "knight",
   "level": 20,
@@ -2630,7 +2678,31 @@
    }
   ],
   "actions_per_round": 2,
-  "hardHp": 2.9
+  "hardHp": 2.9,
+  "gifts": [
+   {
+    "id": "varrick_escudo_alheio",
+    "value": {
+     "share": 0.4
+    },
+    "name": {
+     "pt": "Escudo Alheio",
+     "en": "Borrowed Shield",
+     "it": "Scudo Altrui",
+     "es": "Escudo Ajeno",
+     "ja": "他人の盾"
+    },
+    "desc": {
+     "pt": "Enquanto tiver um soldado vivo, 40% do dano em Varrick cai no soldado.",
+     "en": "While a soldier lives, 40% of the damage to Varrick falls on the soldier.",
+     "it": "Finché un soldato è vivo, il 40% dei danni a Varrick ricade sul soldato.",
+     "es": "Mientras quede un soldado vivo, el 40% del daño a Varrick cae en el soldado.",
+     "ja": "兵が生きている間、ヴァリックへのダメージの40%を兵が受ける。"
+    }
+   }
+  ],
+  "ultimate": "e_ult_varrick",
+  "fulgorRate": 2.6
  },
  "lyra_corrompida": {
   "id": "lyra_corrompida",
@@ -2758,7 +2830,31 @@
    }
   ],
   "actions_per_round": 2,
-  "hardHp": 1.5
+  "hardHp": 1.5,
+  "gifts": [
+   {
+    "id": "aren_lyra",
+    "value": {
+     "fulgor": 30
+    },
+    "name": {
+     "pt": "Canção Partida",
+     "en": "Broken Song",
+     "it": "Canzone Spezzata",
+     "es": "Canción Rota",
+     "ja": "砕けた歌"
+    },
+    "desc": {
+     "pt": "Começa a luta com 30 de Fulgor. A canção nunca parou.",
+     "en": "Starts the fight with 30 Fulgor. The song never stopped.",
+     "it": "Inizia lo scontro con 30 di Fulgore. La canzone non si è mai fermata.",
+     "es": "Empieza el combate con 30 de Fulgor. La canción nunca se detuvo.",
+     "ja": "輝力30で戦闘を始める。歌は一度も止まらなかった。"
+    }
+   }
+  ],
+  "ultimate": "e_ult_lyra",
+  "fulgorRate": 1.1
  },
  "caelum": {
   "id": "caelum",
@@ -2864,7 +2960,31 @@
    }
   ],
   "actions_per_round": 2,
-  "hardHp": 2.5
+  "hardHp": 2.5,
+  "gifts": [
+   {
+    "id": "mira_escudo_estudioso",
+    "value": {
+     "turns": 2
+    },
+    "name": {
+     "pt": "Mãos de Curandeiro",
+     "en": "Healer's Hands",
+     "it": "Mani di Guaritore",
+     "es": "Manos de Sanador",
+     "ja": "癒し手"
+    },
+    "desc": {
+     "pt": "Quando se cura, também aumenta a própria defesa por 2 turnos.",
+     "en": "When he heals, he also raises his own defense for 2 turns.",
+     "it": "Quando si cura, aumenta anche la propria difesa per 2 turni.",
+     "es": "Cuando se cura, también aumenta su defensa durante 2 turnos.",
+     "ja": "回復すると、2ターンの間、自分の防御も上がる。"
+    }
+   }
+  ],
+  "ultimate": "e_ult_caelum",
+  "fulgorRate": 1.6
  },
  "caelum_arauto": {
   "id": "caelum_arauto",
@@ -3122,7 +3242,31 @@
     ]
    }
   ],
-  "actions_per_round": 2
+  "actions_per_round": 2,
+  "gifts": [
+   {
+    "id": "mira_escudo_estudioso",
+    "value": {
+     "turns": 2
+    },
+    "name": {
+     "pt": "Micélio Vivo",
+     "en": "Living Mycelium",
+     "it": "Micelio Vivo",
+     "es": "Micelio Vivo",
+     "ja": "生きた菌糸"
+    },
+    "desc": {
+     "pt": "Quando cura alguém, também aumenta a defesa dele por 2 turnos.",
+     "en": "When she heals someone, she also raises their defense for 2 turns.",
+     "it": "Quando cura qualcuno, ne aumenta anche la difesa per 2 turni.",
+     "es": "Cuando cura a alguien, también aumenta su defensa durante 2 turnos.",
+     "ja": "誰かを回復すると、2ターンの間、その防御も上がる。"
+    }
+   }
+  ],
+  "ultimate": "e_ult_rainha",
+  "fulgorRate": 1.4
  },
  "chefe_contrabando": {
   "id": "chefe_contrabando",
@@ -3218,7 +3362,31 @@
     ]
    }
   ],
-  "actions_per_round": 2
+  "actions_per_round": 2,
+  "gifts": [
+   {
+    "id": "sef_primeiro_golpe",
+    "value": {
+     "dmg": 0.2
+    },
+    "name": {
+     "pt": "Golpe Primeiro",
+     "en": "Strike First",
+     "it": "Colpisci per Primo",
+     "es": "Golpea Primero",
+     "ja": "先手必勝"
+    },
+    "desc": {
+     "pt": "Causa 20% mais dano em quem ainda não agiu. Foi ele que ensinou isso à Sef.",
+     "en": "Deals 20% more damage to anyone who has not acted yet. He taught this to Sef.",
+     "it": "Infligge il 20% di danni in più a chi non ha ancora agito. È lui che l'ha insegnato a Sef.",
+     "es": "Causa un 20% más de daño a quien aún no ha actuado. Él se lo enseñó a Sef.",
+     "ja": "まだ行動していない相手へのダメージが20%増える。セフに教えたのは彼だ。"
+    }
+   }
+  ],
+  "ultimate": "e_ult_mao",
+  "fulgorRate": 1.8
  },
  "fera_branca": {
   "id": "fera_branca",
@@ -3313,7 +3481,32 @@
     ]
    }
   ],
-  "actions_per_round": 2
+  "actions_per_round": 2,
+  "gifts": [
+   {
+    "id": "tova_sangue_quente",
+    "value": {
+     "dmg": 0.04,
+     "max": 5
+    },
+    "name": {
+     "pt": "Fúria do Inverno",
+     "en": "Winter's Fury",
+     "it": "Furia dell'Inverno",
+     "es": "Furia del Invierno",
+     "ja": "冬の怒り"
+    },
+    "desc": {
+     "pt": "Cada golpe recebido aumenta o dano dela em 4% (até 20%).",
+     "en": "Every hit it takes raises its damage by 4% (up to 20%).",
+     "it": "Ogni colpo subito aumenta i suoi danni del 4% (fino al 20%).",
+     "es": "Cada golpe recibido aumenta su daño un 4% (hasta 20%).",
+     "ja": "攻撃を受けるたびに与えるダメージが4%増える（最大20%）。"
+    }
+   }
+  ],
+  "ultimate": "e_ult_fera",
+  "fulgorRate": 1.4
  },
  "grifo_negro": {
   "id": "grifo_negro",
@@ -3408,7 +3601,31 @@
     ]
    }
   ],
-  "actions_per_round": 2
+  "actions_per_round": 2,
+  "gifts": [
+   {
+    "id": "sef_esquiva",
+    "value": {
+     "chance": 0.1
+    },
+    "name": {
+     "pt": "Asas de Tempestade",
+     "en": "Storm Wings",
+     "it": "Ali di Tempesta",
+     "es": "Alas de Tormenta",
+     "ja": "嵐の翼"
+    },
+    "desc": {
+     "pt": "Tem 10% de chance de esquivar de cada golpe.",
+     "en": "Has a 10% chance to dodge each blow.",
+     "it": "Ha il 10% di probabilità di schivare ogni colpo.",
+     "es": "Tiene un 10% de probabilidad de esquivar cada golpe.",
+     "ja": "攻撃を10%の確率でかわす。"
+    }
+   }
+  ],
+  "ultimate": "e_ult_grifo",
+  "fulgorRate": 1.4
  },
  "devorador_auroras": {
   "id": "devorador_auroras",

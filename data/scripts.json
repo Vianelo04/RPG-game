@@ -3297,6 +3297,26 @@
    }
   },
   {
+   "narrate": {
+    "pt": "Atrás dele, no fundo da toca, três filhotes dormem amontoados. O pelo deles está limpo. Não há um só grão de cinza ali dentro.",
+    "en": "Behind him, deep in the den, three pups sleep in a heap. Their fur is clean. There is not one speck of ash in there.",
+    "it": "Dietro di lui, in fondo alla tana, tre cuccioli dormono ammucchiati. Il loro pelo è pulito. Là dentro non c'è un solo granello di cenere.",
+    "es": "Detrás de él, al fondo de la guarida, tres cachorros duermen amontonados. Su pelaje está limpio. Ahí dentro no hay ni una mota de ceniza.",
+    "ja": "その後ろ、巣穴の奥で、三匹の子狼が折り重なって眠っている。毛はきれいなままだ。そこには灰がひと粒もない。"
+   }
+  },
+  {
+   "say": "brann",
+   "expr": "sad",
+   "text": {
+    "pt": "Ele não está caçando, garoto. Está de guarda. Só não sabe mais quem é amigo.",
+    "en": "He isn't hunting, boy. He's standing guard. He just can't tell who's a friend anymore.",
+    "it": "Non sta cacciando, ragazzo. Sta facendo la guardia. Solo che non sa più chi è amico.",
+    "es": "No está cazando, chico. Está de guardia. Solo que ya no sabe quién es amigo.",
+    "ja": "狩りじゃねえ、小僧。あいつは見張りをしてるんだ。もう誰が味方かわからなくなってるだけだ。"
+   }
+  },
+  {
    "say": "aren",
    "expr": "hurt",
    "text": {
@@ -3343,22 +3363,22 @@
    "win": [
     {
      "narrate": {
-      "pt": "O Alfa cambaleia. A cinza escorre de seu pelo como água suja, revelando um lobo velho e cansado. Ele olha para {hero}, deita-se e fecha os olhos.",
-      "en": "The Alpha staggers. Ash runs from its fur like dirty water, revealing an old, tired wolf. It looks at {hero}, lies down and closes its eyes.",
-      "it": "L'Alfa barcolla. La cenere cola dal pelo come acqua sporca, rivelando un lupo vecchio e stanco. Guarda {hero}, si sdraia e chiude gli occhi.",
-      "es": "El Alfa se tambalea. La ceniza le escurre del pelaje como agua sucia, revelando un lobo viejo y cansado. Mira a {hero}, se tumba y cierra los ojos.",
-      "ja": "アルファがよろめく。灰が汚れた水のように毛から流れ落ち、年老いた疲れた狼が現れた。狼は{hero}を見つめ、横たわって目を閉じた。"
+      "pt": "O Alfa cambaleia. A cinza escorre de seu pelo como água suja, revelando um lobo velho e cansado. Três filhotes passam correndo entre as pernas de {hero} e se encostam nele. O velho lambe a cabeça do menor, olha para {hero} e abaixa as orelhas.",
+      "en": "The Alpha staggers. Ash runs from its fur like dirty water, revealing an old, tired wolf. Three pups dash between {hero}'s legs and press against him. The old wolf licks the smallest one's head, looks at {hero} and lowers his ears.",
+      "it": "L'Alfa barcolla. La cenere cola dal pelo come acqua sporca, rivelando un lupo vecchio e stanco. Tre cuccioli corrono tra le gambe di {hero} e si stringono a lui. Il vecchio lecca la testa del più piccolo, guarda {hero} e abbassa le orecchie.",
+      "es": "El Alfa se tambalea. La ceniza le escurre del pelaje como agua sucia, revelando un lobo viejo y cansado. Tres cachorros corren entre las piernas de {hero} y se aprietan contra él. El viejo lame la cabeza del más pequeño, mira a {hero} y baja las orejas.",
+      "ja": "アルファがよろめく。灰が汚れた水のように毛から流れ落ち、年老いた疲れた狼が現れた。三匹の子狼が{hero}の足の間を駆け抜け、寄り添う。老いた狼はいちばん小さな子の頭をなめ、{hero}を見て、そっと耳を伏せた。"
      }
     },
     {
      "say": "aren",
      "expr": "sad",
      "text": {
-      "pt": "Ele não era mau. Era só um lobo... e a cinza o enlouqueceu. Como fez com tanta gente naquela noite.",
-      "en": "It wasn't evil. It was just a wolf... and the ash drove it mad. Like it did to so many people that night.",
-      "it": "Non era cattivo. Era solo un lupo... e la cenere lo ha fatto impazzire. Come ha fatto con tanta gente quella notte.",
-      "es": "No era malo. Solo era un lobo... y la ceniza lo enloqueció. Como hizo con tanta gente aquella noche.",
-      "ja": "悪い奴じゃなかった。ただの狼で……灰に狂わされたんだ。あの夜、たくさんの人がそうされたみたいに。"
+      "pt": "Ele não era mau. Ele puxou toda a cinza da toca para si, para não sobrar nenhuma para os pequenos. Foi isso que o enlouqueceu.",
+      "en": "He wasn't evil. He drew all the ash in the den into himself, so there'd be none left for the little ones. That's what drove him mad.",
+      "it": "Non era cattivo. Ha preso su di sé tutta la cenere della tana, perché non ne restasse per i piccoli. È questo che lo ha fatto impazzire.",
+      "es": "No era malo. Se tragó toda la ceniza de la guarida para que no quedara nada para los pequeños. Eso fue lo que lo enloqueció.",
+      "ja": "悪い奴じゃなかった。巣穴の灰を全部自分で引き受けたんだ。小さい子たちの分が残らないように。それで狂ってしまったんだ。"
      }
     },
     {
@@ -7024,6 +7044,35 @@
    }
   },
   {
+   "narrate": {
+    "pt": "O golem ergue o punho, mas para. Os olhos se demoram na lâmina de {hero}. \"SÉTIMO... VOCÊ... VOLTOU?\"",
+    "en": "The golem raises its fist, then stops. Its eyes linger on {hero}'s blade. \"SEVENTH... HAVE YOU... RETURNED?\"",
+    "it": "Il golem alza il pugno, ma si ferma. Gli occhi indugiano sulla lama di {hero}. \"SETTIMO... SEI... TORNATO?\"",
+    "es": "El gólem alza el puño, pero se detiene. Sus ojos se demoran en la hoja de {hero}. \"SÉPTIMO... ¿HAS... VUELTO?\"",
+    "ja": "ゴーレムは拳を上げ、止まった。その目が{hero}の刃に留まる。「七番目……戻ッテ……キタノカ？」"
+   }
+  },
+  {
+   "say": "aren",
+   "expr": "surprised",
+   "text": {
+    "pt": "Sétimo? Não. Eu sou {hero}. Eu nunca estive aqui.",
+    "en": "Seventh? No. I'm {hero}. I've never been here.",
+    "it": "Settimo? No. Io sono {hero}. Non sono mai stato qui.",
+    "es": "¿Séptimo? No. Soy {hero}. Nunca he estado aquí.",
+    "ja": "七番目？違うよ。僕は{hero}。ここに来たのは初めてだ。"
+   }
+  },
+  {
+   "narrate": {
+    "pt": "A luz nos olhos dele endurece. \"ENTÃO... INTRUSO.\"",
+    "en": "The light in its eyes hardens. \"THEN... INTRUDER.\"",
+    "it": "La luce nei suoi occhi si indurisce. \"ALLORA... INTRUSO.\"",
+    "es": "La luz de sus ojos se endurece. \"ENTONCES... INTRUSO.\"",
+    "ja": "その目の光が硬くなる。「ナラバ……侵入者。」"
+   }
+  },
+  {
    "battle": {
     "enemies": [
      "golem_cristal"
@@ -7035,6 +7084,26 @@
    "win": [
     {
      "narrate": {
+      "pt": "O golem cai sobre um joelho. A voz é pedra raspando em água. \"MIL ANOS DE GUARDA... ALGUÉM... RENDE O POSTO?\"",
+      "en": "The golem drops to one knee. Its voice is stone grinding in water. \"A THOUSAND YEARS ON WATCH... WILL SOMEONE... RELIEVE ME?\"",
+      "it": "Il golem cade su un ginocchio. La voce è pietra che gratta nell'acqua. \"MILLE ANNI DI GUARDIA... QUALCUNO... MI DÀ IL CAMBIO?\"",
+      "es": "El gólem cae sobre una rodilla. Su voz es piedra raspando en agua. \"MIL AÑOS DE GUARDIA... ¿ALGUIEN... ME RELEVA?\"",
+      "ja": "ゴーレムが片膝をつく。水の中で石がこすれるような声。「千年ノ見張リ……誰カ……交代シテ……クレルカ？」"
+     }
+    },
+    {
+     "say": "aren",
+     "expr": "sad",
+     "text": {
+      "pt": "Eu rendo. Pode descansar. Daqui para a frente a gente cuida dela.",
+      "en": "I relieve you. You can rest. We'll look after it from here.",
+      "it": "Ti do io il cambio. Puoi riposare. Da qui in poi ce ne occupiamo noi.",
+      "es": "Yo te relevo. Puedes descansar. De aquí en adelante la cuidamos nosotros.",
+      "ja": "僕が交代するよ。もう休んでいい。ここから先は、僕たちが守るから。"
+     }
+    },
+    {
+     "narrate": {
       "pt": "O golem se desfaz em mil estilhaços cintilantes. No meio deles, o Fragmento flutua, quente como uma mão.",
       "en": "The golem shatters into a thousand glittering shards. Among them the Fragment floats, warm as a hand.",
       "it": "Il golem si dissolve in mille schegge scintillanti. In mezzo a esse il Frammento fluttua, caldo come una mano.",
@@ -7044,6 +7113,26 @@
     },
     {
      "flag": "golem_defeated"
+    },
+    {
+     "narrate": {
+      "pt": "Atrás do pedestal, na poeira de mil anos, alguém deixou uma xícara de barro. O chá ainda está morno.",
+      "en": "Behind the pedestal, in the dust of a thousand years, someone left a clay cup. The tea is still warm.",
+      "it": "Dietro il piedistallo, nella polvere di mille anni, qualcuno ha lasciato una tazza di terracotta. Il tè è ancora tiepido.",
+      "es": "Detrás del pedestal, en el polvo de mil años, alguien dejó una taza de barro. El té sigue tibio.",
+      "ja": "台座の裏、千年分の埃の中に、誰かが土の茶碗を残していた。お茶はまだ温かい。"
+     }
+    },
+    {
+     "say": "mira",
+     "expr": "surprised",
+     "text": {
+      "pt": "Morno? Alguém esteve aqui hoje. E o golem deixou passar.",
+      "en": "Warm? Someone was here today. And the golem let them through.",
+      "it": "Tiepido? Qualcuno è stato qui oggi. E il golem l'ha lasciato passare.",
+      "es": "¿Tibio? Alguien estuvo aquí hoy. Y el gólem lo dejó pasar.",
+      "ja": "温かい？今日、誰かがここにいたんだ。しかもゴーレムが通した。"
+     }
     },
     {
      "narrate": {
@@ -8838,6 +8927,39 @@
   },
   {
    "say": "varrick",
+   "expr": "neutral",
+   "text": {
+    "pt": "Minha filha se chamava Elin. Tinha sete anos. A febre da cinza levou onze dias, e nos onze eu prometi que ela ia melhorar. A esperança foi a pior parte da febre. Eu não deixo mais ninguém pegar essa doença.",
+    "en": "My daughter's name was Elin. She was seven. The ash fever took eleven days, and on all eleven I promised she would get better. Hope was the worst part of the fever. I won't let anyone else catch it.",
+    "it": "Mia figlia si chiamava Elin. Aveva sette anni. La febbre della cenere durò undici giorni, e per undici giorni le promisi che sarebbe guarita. La speranza fu la parte peggiore della febbre. Non lascerò che altri la prendano.",
+    "es": "Mi hija se llamaba Elin. Tenía siete años. La fiebre de la ceniza duró once días, y los once le prometí que se pondría bien. La esperanza fue lo peor de la fiebre. No dejo que nadie más se contagie.",
+    "ja": "娘の名はエリン。七つだった。灰の熱は十一日続き、その十一日とも、私は必ず良くなると約束した。熱より何より、希望がいちばん酷かった。もう誰にもあの病はうつさせん。"
+   }
+  },
+  {
+   "say": "brann",
+   "expr": "surprised",
+   "text": {
+    "pt": "...Você nunca me contou isso.",
+    "en": "...You never told me that.",
+    "it": "...Non me l'hai mai detto.",
+    "es": "...Nunca me contaste eso.",
+    "ja": "……そんな話、一度も聞いてねえぞ。"
+   }
+  },
+  {
+   "say": "varrick",
+   "expr": "neutral",
+   "text": {
+    "pt": "Você nunca perguntou, sargento. Só jogou a farda no chão.",
+    "en": "You never asked, sergeant. You just threw your uniform on the floor.",
+    "it": "Non l'hai mai chiesto, sergente. Hai solo buttato la divisa per terra.",
+    "es": "Nunca preguntaste, sargento. Solo tiraste el uniforme al suelo.",
+    "ja": "お前は訊かなかった、軍曹。軍服を床に投げ捨てただけだ。"
+   }
+  },
+  {
+   "say": "varrick",
    "expr": "angry",
    "text": {
     "pt": "Então vamos ver quanto tempo essa coragem dura, garoto. Guardas!",
@@ -8899,6 +9021,50 @@
       "it": "Non ho mai visto il suo volto... Solo la voce. Calma. Gentile. Come quella di un prete... che dà l'estrema unzione...",
       "es": "Nunca vi su rostro... Solo la voz. Tranquila. Amable. Como la de un sacerdote... dando la extremaunción...",
       "ja": "顔は見たことがない……声だけだ。穏やかで……優しい。まるで……臨終の祈りを捧げる司祭のような……"
+     }
+    },
+    {
+     "say": "varrick",
+     "expr": "sad",
+     "text": {
+      "pt": "Toda semana eu achava uma xícara de chá na porta do quarto dela. Ainda morna. Nunca ouvi os passos.",
+      "en": "Every week I found a cup of tea at the door of her room. Still warm. I never heard the footsteps.",
+      "it": "Ogni settimana trovavo una tazza di tè alla porta della sua stanza. Ancora tiepida. Mai sentito i passi.",
+      "es": "Cada semana encontraba una taza de té en la puerta de su cuarto. Aún tibia. Nunca oí los pasos.",
+      "ja": "毎週、あの子の部屋の前に茶が一杯置いてあった。まだ温かかった。足音は一度も聞かなかった。"
+     }
+    },
+    {
+     "say": "mira",
+     "expr": "surprised",
+     "text": {
+      "pt": "Uma xícara de barro? ...{hero}, é a mesma pessoa. Tem que ser.",
+      "en": "A clay cup? ...{hero}, it's the same person. It has to be.",
+      "it": "Una tazza di terracotta? ...{hero}, è la stessa persona. Dev'essere così.",
+      "es": "¿Una taza de barro? ...{hero}, es la misma persona. Tiene que serlo.",
+      "ja": "土の茶碗？……{hero}、同じ人よ。間違いない。"
+     }
+    },
+    {
+     "say": "varrick",
+     "expr": "hurt",
+     "text": {
+      "pt": "Acabe logo com isso, sargento.",
+      "en": "Get it over with, sergeant.",
+      "it": "Facciamola finita, sergente.",
+      "es": "Acaba de una vez, sargento.",
+      "ja": "さっさと終わらせろ、軍曹。"
+     }
+    },
+    {
+     "say": "brann",
+     "expr": "determined",
+     "text": {
+      "pt": "Não. Você vai para a cela de onde a Tova saiu e vai ficar lá até Vale Fundo mandar te buscar. São trinta famílias. Elas perguntam, você responde.",
+      "en": "No. You're going to the cell Tova walked out of, and you'll stay there until Deepvale sends for you. Thirty families. They ask, you answer.",
+      "it": "No. Vai nella cella da cui è uscita Tova e ci resti finché Valle Fondo non manda a prenderti. Sono trenta famiglie. Loro chiedono, tu rispondi.",
+      "es": "No. Vas a la celda de la que salió Tova y te quedas ahí hasta que Valle Hondo mande a buscarte. Son treinta familias. Ellas preguntan, tú respondes.",
+      "ja": "断る。お前はトーヴァが出た牢に入れ。深谷村から迎えが来るまでな。三十家族だ。向こうが訊く、お前が答える。"
      }
     },
     {
@@ -9038,242 +9204,7 @@
    },
    "then": [
     {
-     "say": "varrick",
-     "expr": "smirk",
-     "text": {
-      "pt": "Então o sargento desertor voltou para casa. E trouxe crianças. Que comovente.",
-      "en": "So the deserter sergeant has come home. And brought children. How touching.",
-      "it": "Dunque il sergente disertore è tornato a casa. E ha portato dei bambini. Che commovente.",
-      "es": "Así que el sargento desertor volvió a casa. Y trajo niños. Qué conmovedor.",
-      "ja": "脱走した軍曹のお帰りか。子どもまで連れて。泣かせるじゃないか。"
-     }
-    },
-    {
-     "say": "brann",
-     "expr": "angry",
-     "text": {
-      "pt": "Você me mandou queimar Vale Fundo, Varrick. Trinta famílias. Porque tossiam cinza.",
-      "en": "You ordered me to burn Deepvale, Varrick. Thirty families. Because they coughed ash.",
-      "it": "Mi hai ordinato di bruciare Valfondo, Varrick. Trenta famiglie. Perché tossivano cenere.",
-      "es": "Me ordenaste quemar Valle Hondo, Varrick. Treinta familias. Porque tosían ceniza.",
-      "ja": "深谷村を焼けと命じたな、ヴァリック。三十家族だ。灰を咳き込んでたってだけで。"
-     }
-    },
-    {
-     "say": "varrick",
-     "expr": "neutral",
-     "text": {
-      "pt": "Ordem, Brann. Ordem custa caro. O Arauto me prometeu um mundo sem aurora: sem esperança, sem decepção. Só ordem. Pessoas cansadas não sonham. Não se revoltam.",
-      "en": "Order, Brann. Order is expensive. The Herald promised me a world without aurora: no hope, no disappointment. Only order. Tired people don't dream. They don't revolt.",
-      "it": "Ordine, Brann. L'ordine costa caro. L'Araldo mi ha promesso un mondo senza aurora: niente speranza, niente delusione. Solo ordine. La gente stanca non sogna. Non si ribella.",
-      "es": "Orden, Brann. El orden sale caro. El Heraldo me prometió un mundo sin aurora: sin esperanza, sin decepción. Solo orden. La gente cansada no sueña. No se rebela.",
-      "ja": "秩序だよ、ブラン。秩序は高くつく。使者はオーロラのない世界を約束してくれた。希望も失望もない、秩序だけの世界をな。疲れた人間は夢を見ない。逆らわない。"
-     }
-    },
-    {
-     "say": "aren",
-     "expr": "determined",
-     "text": {
-      "pt": "Você não vende ordem. Vende medo. Eu vivi cinco anos com medo, e sabe o que eu aprendi? Medo não é paz. É só uma escada para se esconder embaixo.",
-      "en": "You don't sell order. You sell fear. I lived five years in fear, and you know what I learned? Fear isn't peace. It's just a staircase to hide under.",
-      "it": "Tu non vendi ordine. Vendi paura. Ho vissuto cinque anni nella paura, e sai cosa ho imparato? La paura non è pace. È solo una scala sotto cui nascondersi.",
-      "es": "Tú no vendes orden. Vendes miedo. Viví cinco años con miedo, ¿y sabes qué aprendí? El miedo no es paz. Solo es una escalera bajo la que esconderse.",
-      "ja": "あんたが売ってるのは秩序じゃない。恐怖だ。僕は五年間、恐怖の中で生きてきた。わかったことがある。恐怖は安らぎじゃない。ただの、下に隠れるための階段だ。"
-     }
-    },
-    {
-     "say": "varrick",
-     "expr": "angry",
-     "text": {
-      "pt": "Então vamos ver quanto tempo essa coragem dura, garoto. Guardas!",
-      "en": "Then let's see how long that courage lasts, boy. Guards!",
-      "it": "Allora vediamo quanto dura quel coraggio, ragazzo. Guardie!",
-      "es": "Entonces veamos cuánto dura ese valor, chico. ¡Guardias!",
-      "ja": "ならその勇気がいつまで続くか見せてもらおう、小僧。衛兵！"
-     }
-    },
-    {
-     "battle": {
-      "enemies": [
-       "soldado_rubro",
-       "capitao_varrick",
-       "besteiro_rubro"
-      ],
-      "boss": true,
-      "bg": "castle",
-      "canFlee": false
-     },
-     "win": [
-      {
-       "narrate": {
-        "pt": "Varrick cai de joelhos. A espada vermelha escorrega de sua mão e se parte nos degraus do trono.",
-        "en": "Varrick falls to his knees. The red sword slips from his hand and shatters on the steps of the throne.",
-        "it": "Varrick cade in ginocchio. La spada rossa gli scivola di mano e si spezza sui gradini del trono.",
-        "es": "Varrick cae de rodillas. La espada roja se le escurre de la mano y se rompe en los escalones del trono.",
-        "ja": "ヴァリックが膝をつく。赤い剣が手から滑り落ち、玉座の階段で砕けた。"
-       }
-      },
-      {
-       "say": "varrick",
-       "expr": "hurt",
-       "text": {
-        "pt": "O Arauto... vai apagar tudo... e vocês vão agradecer por isso...",
-        "en": "The Herald... will put out everything... and you will thank him for it...",
-        "it": "L'Araldo... spegnerà tutto... e voi lo ringrazierete...",
-        "es": "El Heraldo... lo apagará todo... y vosotros se lo agradeceréis...",
-        "ja": "使者が……すべてを消す……お前たちは……感謝することになる……"
-       }
-      },
-      {
-       "say": "mira",
-       "expr": "determined",
-       "text": {
-        "pt": "Quem é o Arauto? Responda!",
-        "en": "Who is the Herald? Answer!",
-        "it": "Chi è l'Araldo? Rispondi!",
-        "es": "¿Quién es el Heraldo? ¡Responde!",
-        "ja": "使者って誰なの？答えて！"
-       }
-      },
-      {
-       "say": "varrick",
-       "expr": "hurt",
-       "text": {
-        "pt": "Nunca vi o rosto dele... Só a voz. Calma. Gentil. Como a de um padre... dando a extrema-unção...",
-        "en": "I never saw his face... Only the voice. Calm. Gentle. Like a priest's... giving last rites...",
-        "it": "Non ho mai visto il suo volto... Solo la voce. Calma. Gentile. Come quella di un prete... che dà l'estrema unzione...",
-        "es": "Nunca vi su rostro... Solo la voz. Tranquila. Amable. Como la de un sacerdote... dando la extremaunción...",
-        "ja": "顔は見たことがない……声だけだ。穏やかで……優しい。まるで……臨終の祈りを捧げる司祭のような……"
-       }
-      },
-      {
-       "flag": "varrick_defeated"
-      },
-      {
-       "narrate": {
-        "pt": "Nos aposentos do capitão, entre mapas e ordens de prisão, há uma caixa de madeira com o selo da aurora. Dentro, uma carta amarelada, endereçada a {hero}.",
-        "en": "In the captain's quarters, among maps and arrest orders, there is a wooden box bearing the aurora seal. Inside, a yellowed letter, addressed to {hero}.",
-        "it": "Negli alloggi del capitano, tra mappe e ordini d'arresto, c'è una scatola di legno con il sigillo dell'aurora. Dentro, una lettera ingiallita, indirizzata ad {hero}.",
-        "es": "En los aposentos del capitán, entre mapas y órdenes de arresto, hay una caja de madera con el sello de la aurora. Dentro, una carta amarillenta, dirigida a {hero}.",
-        "ja": "隊長の部屋、地図や逮捕状の間に、オーロラの印が押された木箱があった。中には、{hero}宛ての黄ばんだ手紙。"
-       }
-      },
-      {
-       "give": {
-        "item": "carta_lyra",
-        "count": 1
-       }
-      },
-      {
-       "say": "brann",
-       "expr": "sad",
-       "text": {
-        "pt": "Varrick patrulhava Vila Aurora na Noite Cinzenta. Deve ter achado isso nos escombros e guardado. Ele guardava tudo que podia virar moeda.",
-        "en": "Varrick patrolled Aurora Village on the Grey Night. He must have found this in the rubble and kept it. He kept anything that could become a coin.",
-        "it": "Varrick pattugliava Villa Aurora nella Notte Grigia. Deve averla trovata tra le macerie e conservata. Teneva tutto ciò che poteva diventare moneta.",
-        "es": "Varrick patrullaba Villa Aurora en la Noche Gris. Debió de encontrar esto entre los escombros y guardarlo. Guardaba todo lo que pudiera volverse moneda.",
-        "ja": "ヴァリックは灰色の夜にオーロラ村を巡回していた。瓦礫の中で見つけて、取っておいたんだろう。金になりそうなものは何でも取っておく奴だった。"
-       }
-      },
-      {
-       "say": "aren",
-       "expr": "sad",
-       "text": {
-        "pt": "É a letra dela...",
-        "en": "It's her handwriting...",
-        "it": "È la sua calligrafia...",
-        "es": "Es su letra...",
-        "ja": "姉さんの字だ……"
-       }
-      },
-      {
-       "narrate": {
-        "pt": "\"{hero}, se você está lendo isto, eu não voltei. Não procure culpa onde não existe. Eu mandei você se esconder porque precisava que você vivesse. Alguém me chamou para as Ruínas Celestes, dizendo que só uma guardiã pode salvar a aurora. Eu vou. Cuide da vó. Cante para ela quando chover. Eu te amo, pequena brasa. — Lyra\"",
-        "en": "\"{hero}, if you are reading this, I did not come back. Do not look for guilt where there is none. I told you to hide because I needed you to live. Someone has called me to the Celestial Ruins, saying only a guardian can save the aurora. I am going. Look after Grandma. Sing to her when it rains. I love you, little ember. — Lyra\"",
-        "it": "\"{hero}, se stai leggendo questa lettera, non sono tornata. Non cercare colpe dove non ce ne sono. Ti ho detto di nasconderti perché avevo bisogno che tu vivessi. Qualcuno mi ha chiamata alle Rovine Celesti, dicendo che solo una custode può salvare l'aurora. Vado. Prenditi cura della nonna. Canta per lei quando piove. Ti voglio bene, piccola brace. — Lyra\"",
-        "es": "\"{hero}, si estás leyendo esto, no volví. No busques culpa donde no la hay. Te dije que te escondieras porque necesitaba que vivieras. Alguien me ha llamado a las Ruinas Celestes, diciendo que solo una guardiana puede salvar la aurora. Voy. Cuida de la abuela. Cántale cuando llueva. Te quiero, pequeña brasa. — Lyra\"",
-        "ja": "「{hero}、これを読んでいるなら、私は帰れなかったのね。罪のないところに罪を探さないで。隠れてと言ったのは、あなたに生きていてほしかったから。誰かが私を天空の遺跡に呼んだの。守り手にしかオーロラは救えないって。行ってくる。ばあちゃんをお願い。雨の日は歌ってあげて。愛してるわ、小さな火。――リラ」"
-       }
-      },
-      {
-       "say": "aren",
-       "expr": "hurt",
-       "text": {
-        "pt": "\"Não procure culpa onde não existe\"... Cinco anos. Cinco anos carregando isso, e ela... ela já tinha me perdoado antes mesmo de ir.",
-        "en": "\"Do not look for guilt where there is none\"... Five years. Five years carrying it, and she... she had already forgiven me before she even left.",
-        "it": "\"Non cercare colpe dove non ce ne sono\"... Cinque anni. Cinque anni a portarmelo dietro, e lei... mi aveva già perdonato prima ancora di partire.",
-        "es": "\"No busques culpa donde no la hay\"... Cinco años. Cinco años cargándolo, y ella... ya me había perdonado antes de irse.",
-        "ja": "「罪のないところに罪を探さないで」……五年だ。五年も背負ってきたのに、姉さんは……出ていく前から、僕を許してたんだ。"
-       }
-      },
-      {
-       "narrate": {
-        "pt": "{hero} chora. Sef é a primeira a abraçá-lo, sem nenhuma piada. Depois Mira. Depois Tova, que abraça todos de uma vez. Brann fica de guarda na porta, de costas, para ninguém ver o rosto dele.",
-        "en": "{hero} weeps. Sef is the first to hug him, without a single joke. Then Mira. Then Tova, who hugs them all at once. Brann stands guard at the door, back turned, so no one can see his face.",
-        "it": "{hero} piange. Sef è la prima ad abbracciarlo, senza nessuna battuta. Poi Mira. Poi Tova, che li abbraccia tutti insieme. Brann fa la guardia alla porta, di spalle, perché nessuno veda il suo volto.",
-        "es": "{hero} llora. Sef es la primera en abrazarlo, sin ninguna broma. Luego Mira. Luego Tova, que los abraza a todos a la vez. Brann monta guardia en la puerta, de espaldas, para que nadie le vea la cara.",
-        "ja": "{hero}は泣いた。最初に抱きしめたのはセフだった。冗談ひとつ言わずに。次にミラ。それからトーヴァが全員まとめて抱きしめた。ブランは扉の前で見張りに立ち、誰にも顔を見られないよう背を向けていた。"
-       }
-      },
-      {
-       "journal": "j_carta"
-      },
-      {
-       "script": "ev_tova_fica"
-      },
-      {
-       "say": "kael",
-       "expr": "neutral",
-       "text": {
-        "pt": "\"Alguém me chamou para as Ruínas\"... Quem? E como se chega lá? Os Picos ao norte são uma muralha de neve.",
-        "en": "\"Someone called me to the Ruins\"... Who? And how do you get there? The northern Peaks are a wall of snow.",
-        "it": "\"Qualcuno mi ha chiamata alle Rovine\"... Chi? E come ci si arriva? I Picchi a nord sono un muro di neve.",
-        "es": "\"Alguien me llamó a las Ruinas\"... ¿Quién? ¿Y cómo se llega allí? Los Picos del norte son una muralla de nieve.",
-        "ja": "「誰かが遺跡に呼んだ」……誰が？それにどうやって行く？北の峰は雪の壁だよ。"
-       }
-      },
-      {
-       "say": "aren",
-       "expr": "determined",
-       "text": {
-        "pt": "O Irmão Caelum. Ele sempre sabe o caminho. Vamos voltar aos Picos e pedir a ajuda dele.",
-        "en": "Brother Caelum. He always knows the way. Let's go back to the Peaks and ask for his help.",
-        "it": "Fratello Caelum. Lui conosce sempre la strada. Torniamo ai Picchi e chiediamo il suo aiuto.",
-        "es": "El Hermano Caelum. Siempre conoce el camino. Volvamos a los Picos y pidámosle ayuda.",
-        "ja": "カエルム修道士だ。あの人はいつも道を知ってる。峰に戻って助けを頼もう。"
-       }
-      },
-      {
-       "fame": 12
-      },
-      {
-       "save": true
-      }
-     ],
-     "lose": [
-      {
-       "heal": true
-      },
-      {
-       "say": "tova",
-       "expr": "hurt",
-       "text": {
-        "pt": "Ai! Esse capitão bate mais forte do que eu lembrava. Recuar, respirar e martelar de novo!",
-        "en": "Ow! That captain hits harder than I remembered. Fall back, breathe and hammer again!",
-        "it": "Ahi! Quel capitano picchia più forte di quanto ricordassi. Ritirarsi, respirare e martellare di nuovo!",
-        "es": "¡Ay! Ese capitán pega más fuerte de lo que recordaba. ¡Retirarse, respirar y volver a martillar!",
-        "ja": "いてて！あの隊長、覚えてたより強いね。下がって、息して、もう一回ぶっ叩く！"
-       }
-      },
-      {
-       "warp": {
-        "map": "fortaleza_rubra",
-        "x": 25,
-        "y": 8,
-        "dir": "down"
-       }
-      }
-     ]
+     "script": "ev_varrick"
     }
    ],
    "else": [
@@ -9322,6 +9253,30 @@
     "es": "El colgante está caliente. Muy caliente. Ella está aquí. Lo siento.",
     "ja": "ペンダントが温かい。すごく温かい。姉さんはここにいる。感じるんだ。"
    }
+  },
+  {
+   "if": {
+    "all": [
+     {
+      "flag": "varrick_defeated"
+     },
+     {
+      "not": {
+       "flag": "varrick_guest"
+      }
+     },
+     {
+      "not": {
+       "flag": "varrick_joined"
+      }
+     }
+    ]
+   },
+   "then": [
+    {
+     "script": "ev_varrick_ruinas"
+    }
+   ]
   }
  ],
  "ev_ruinas_eco": [
@@ -9547,6 +9502,24 @@
      }
     },
     {
+     "if": {
+      "flag": "varrick_guest"
+     },
+     "then": [
+      {
+       "say": "varrick",
+       "expr": "surprised",
+       "text": {
+        "pt": "É essa. A voz da porta. É essa.",
+        "en": "That's it. The voice at the door. That's the one.",
+        "it": "È quella. La voce dietro la porta. È quella.",
+        "es": "Es esa. La voz de la puerta. Es esa.",
+        "ja": "これだ。扉の向こうの声だ。間違いない。"
+       }
+      }
+     ]
+    },
+    {
      "say": "lyra",
      "expr": "hurt",
      "text": {
@@ -9603,6 +9576,41 @@
       "es": "A mí también.",
       "ja": "僕もだよ。"
      }
+    },
+    {
+     "say": "mira",
+     "expr": "sad",
+     "text": {
+      "pt": "As xícaras de barro. Na caverna do golem, na gruta do Mão-Torta, no ninho da rainha, na porta do Varrick. Sempre mornas. Ele tinha acabado de sair.",
+      "en": "The clay cups. In the golem's cave, in Crookhand's grotto, in the queen's nest, at Varrick's door. Always warm. He had only just left.",
+      "it": "Le tazze di terracotta. Nella caverna del golem, nella grotta di Manostorta, nel nido della regina, alla porta di Varrick. Sempre tiepide. Se n'era appena andato.",
+      "es": "Las tazas de barro. En la cueva del gólem, en la gruta de Manotuerta, en el nido de la reina, en la puerta de Varrick. Siempre tibias. Acababa de irse.",
+      "ja": "土の茶碗。ゴーレムの洞窟、マン・トルタの洞窟、女王の巣、ヴァリックの部屋の前。いつも温かかった。あの人は、いつも立ち去ったばかりだったのよ。"
+     }
+    },
+    {
+     "say": "aren",
+     "expr": "determined",
+     "text": {
+      "pt": "Cada um deles estava guardando alguma coisa que amava. Ele só ensinou a apertar mais forte.",
+      "en": "Every one of them was guarding something they loved. He just taught them to grip it harder.",
+      "it": "Ognuno di loro custodiva qualcosa che amava. Lui ha solo insegnato a stringere più forte.",
+      "es": "Cada uno de ellos guardaba algo que amaba. Él solo les enseñó a apretar más fuerte.",
+      "ja": "みんな、大切なものを守っていただけなんだ。あの人は、もっと強く握れって教えただけだ。"
+     }
+    },
+    {
+     "journal": "j_guardioes"
+    },
+    {
+     "if": {
+      "flag": "varrick_guest"
+     },
+     "then": [
+      {
+       "script": "ev_varrick_fica"
+      }
+     ]
     },
     {
      "journal": "j_verdade"
@@ -9648,280 +9656,7 @@
  ],
  "npc_lyra_casulo": [
   {
-   "narrate": {
-    "pt": "No alto do templo, um casulo de cinza do tamanho de uma pessoa pulsa como um coração. Dentro dele, uma silhueta encolhida. E uma voz, cantando muito baixinho.",
-    "en": "At the top of the temple, a person-sized cocoon of ash pulses like a heart. Inside it, a curled-up silhouette. And a voice, singing very softly.",
-    "it": "In cima al tempio, un bozzolo di cenere grande come una persona pulsa come un cuore. Dentro, una sagoma rannicchiata. E una voce che canta piano piano.",
-    "es": "En lo alto del templo, un capullo de ceniza del tamaño de una persona late como un corazón. Dentro, una silueta encogida. Y una voz, cantando muy bajito.",
-    "ja": "神殿の最上部で、人ほどの大きさの灰の繭が心臓のように脈打っている。中には丸くなった人影。そして、とても小さな歌声。"
-   }
-  },
-  {
-   "say": "lyra",
-   "expr": "happy",
-   "text": {
-    "pt": "♪ Dorme, pequena brasa, que o céu canta por ti... quando a noite cair, eu acendo a luz por ti. ♪",
-    "en": "♪ Sleep, little ember, the sky sings for you... and when the night falls, I will light the way for you. ♪",
-    "it": "♪ Dormi, piccola brace, il cielo canta per te... e quando cala la notte, accendo la luce per te. ♪",
-    "es": "♪ Duerme, pequeña brasa, que el cielo canta por ti... y cuando caiga la noche, encenderé la luz por ti. ♪",
-    "ja": "♪ おやすみ、小さな火よ　空があなたを歌う……夜が来たなら　わたしが灯りをともすから ♪"
-   }
-  },
-  {
-   "say": "aren",
-   "expr": "hurt",
-   "text": {
-    "pt": "Lyra... LYRA! Sou eu! Sou o {hero}!",
-    "en": "Lyra... LYRA! It's me! It's {hero}!",
-    "it": "Lyra... LYRA! Sono io! Sono {hero}!",
-    "es": "Lyra... ¡LYRA! ¡Soy yo! ¡Soy {hero}!",
-    "ja": "リラ……リラ！僕だよ！{hero}だよ！"
-   }
-  },
-  {
-   "shake": 0.6
-  },
-  {
-   "narrate": {
-    "pt": "O casulo se rasga. O que sai dele tem o rosto de Lyra, mas os olhos são poços de cinza, e a voz vem de muito longe.",
-    "en": "The cocoon tears open. What emerges has Lyra's face, but its eyes are wells of ash, and its voice comes from very far away.",
-    "it": "Il bozzolo si squarcia. Ciò che ne esce ha il volto di Lyra, ma gli occhi sono pozzi di cenere, e la voce viene da molto lontano.",
-    "es": "El capullo se rasga. Lo que sale tiene el rostro de Lyra, pero sus ojos son pozos de ceniza, y su voz viene de muy lejos.",
-    "ja": "繭が裂けた。出てきたものはリラの顔をしていたが、その目は灰の井戸で、声ははるか遠くから聞こえた。"
-   }
-  },
-  {
-   "say": "lyra_ash",
-   "expr": "angry",
-   "text": {
-    "pt": "Por que você se escondeu, {hero}? Eu chamei. Eu chamei e você não veio. Cinco anos chamando.",
-    "en": "Why did you hide, {hero}? I called. I called and you didn't come. Five years calling.",
-    "it": "Perché ti sei nascosto, {hero}? Ho chiamato. Ho chiamato e non sei venuto. Cinque anni a chiamare.",
-    "es": "¿Por qué te escondiste, {hero}? Te llamé. Te llamé y no viniste. Cinco años llamando.",
-    "ja": "どうして隠れたの、{hero}？呼んだのに。呼んだのに来なかった。五年も呼び続けたのに。"
-   }
-  },
-  {
-   "say": "mira",
-   "expr": "surprised",
-   "text": {
-    "pt": "{hero}, não é ela falando! A cinza usa a sua culpa como voz. Ela é uma âncora: alguém a prendeu aqui para segurar a aurora apagada!",
-    "en": "{hero}, that's not her talking! The ash is using your guilt as a voice. She is an anchor: someone bound her here to hold the aurora down!",
-    "it": "{hero}, non è lei che parla! La cenere usa la tua colpa come voce. È un'ancora: qualcuno l'ha legata qui per tenere spenta l'aurora!",
-    "es": "¡{hero}, no es ella la que habla! La ceniza usa tu culpa como voz. ¡Es un ancla: alguien la ató aquí para mantener la aurora apagada!",
-    "ja": "{hero}、あれは彼女の言葉じゃない！灰はあなたの罪悪感を声にしてるの。彼女は錨よ。誰かがオーロラを消したままにするため、ここに縛りつけたの！"
-   }
-  },
-  {
-   "say": "aren",
-   "expr": "determined",
-   "text": {
-    "pt": "Eu sei. Eu li a carta dela. ...Lyra, eu não vou me esconder desta vez. E não vou te machucar. Eu vou só segurar sua mão até você lembrar.",
-    "en": "I know. I read her letter. ...Lyra, I won't hide this time. And I won't hurt you. I'm just going to hold your hand until you remember.",
-    "it": "Lo so. Ho letto la sua lettera. ...Lyra, questa volta non mi nasconderò. E non ti farò del male. Ti terrò solo la mano finché non ricorderai.",
-    "es": "Lo sé. Leí su carta. ...Lyra, esta vez no me esconderé. Y no te haré daño. Solo voy a sostener tu mano hasta que recuerdes.",
-    "ja": "わかってる。姉さんの手紙を読んだから。……リラ、今度は隠れない。傷つけもしない。思い出すまで、ただ手を握ってるよ。"
-   }
-  },
-  {
-   "battle": {
-    "enemies": [
-     "lyra_corrompida"
-    ],
-    "boss": true,
-    "bg": "ruins",
-    "canFlee": false
-   },
-   "win": [
-    {
-     "narrate": {
-      "pt": "A cinza se quebra em volta de Lyra como uma casca. {hero} corre e a segura antes que ela caia. No peito dela, presa num cordão, brilha a outra metade do pingente.",
-      "en": "The ash cracks around Lyra like a shell. {hero} runs and catches her before she falls. On her chest, on a cord, shines the other half of the pendant.",
-      "it": "La cenere si spezza intorno a Lyra come un guscio. {hero} corre e la sorregge prima che cada. Sul suo petto, appesa a un cordino, brilla l'altra metà del ciondolo.",
-      "es": "La ceniza se quiebra alrededor de Lyra como una cáscara. {hero} corre y la sujeta antes de que caiga. En su pecho, colgada de un cordón, brilla la otra mitad del colgante.",
-      "ja": "灰が殻のようにリラの周りで割れた。{hero}は駆け寄り、倒れる前に彼女を抱きとめた。その胸の紐には、ペンダントのもう半分が光っていた。"
-     }
-    },
-    {
-     "narrate": {
-      "pt": "As duas metades se tocam. Há um som como de sino distante, e uma luz morna e azul envolve os dois irmãos.",
-      "en": "The two halves touch. There is a sound like a distant bell, and a warm blue light wraps around the two siblings.",
-      "it": "Le due metà si toccano. C'è un suono come di campana lontana, e una luce calda e azzurra avvolge i due fratelli.",
-      "es": "Las dos mitades se tocan. Suena algo como una campana lejana, y una luz tibia y azul envuelve a los dos hermanos.",
-      "ja": "ふたつの半分が触れ合った。遠くの鐘のような音がして、温かく青い光が姉弟を包みこんだ。"
-     }
-    },
-    {
-     "say": "lyra",
-     "expr": "sad",
-     "text": {
-      "pt": "...{hero}? Você está... tão alto. Quanto tempo eu dormi?",
-      "en": "...{hero}? You're... so tall. How long did I sleep?",
-      "it": "...{hero}? Sei... così alto. Quanto ho dormito?",
-      "es": "...¿{hero}? Estás... tan alto. ¿Cuánto tiempo dormí?",
-      "ja": "……{hero}？ずいぶん……背が伸びたのね。私、どれくらい眠ってたの？"
-     }
-    },
-    {
-     "say": "aren",
-     "expr": "hurt",
-     "text": {
-      "pt": "Cinco anos. Lyra, eu sinto muito. Eu fiquei debaixo da escada. Eu devia ter saído, eu devia ter ido atrás de você...",
-      "en": "Five years. Lyra, I'm so sorry. I stayed under the stairs. I should have come out, I should have gone after you...",
-      "it": "Cinque anni. Lyra, mi dispiace tanto. Sono rimasto sotto le scale. Avrei dovuto uscire, avrei dovuto venirti dietro...",
-      "es": "Cinco años. Lyra, lo siento mucho. Me quedé bajo la escalera. Debí salir, debí ir tras de ti...",
-      "ja": "五年だよ。リラ、本当にごめん。階段の下にいたんだ。出ていくべきだった。追いかけるべきだったのに……"
-     }
-    },
-    {
-     "say": "lyra",
-     "expr": "happy",
-     "text": {
-      "pt": "Você tinha catorze anos e me obedeceu. E agora atravessou o mundo inteiro para me desobedecer. Você sempre foi péssimo em se esconder, pequena brasa.",
-      "en": "You were fourteen and you obeyed me. And now you crossed the whole world to disobey me. You were always terrible at hiding, little ember.",
-      "it": "Avevi quattordici anni e mi hai obbedito. E ora hai attraversato il mondo intero per disobbedirmi. Sei sempre stato pessimo a nasconderti, piccola brace.",
-      "es": "Tenías catorce años y me obedeciste. Y ahora cruzaste el mundo entero para desobedecerme. Siempre fuiste pésimo escondiéndote, pequeña brasa.",
-      "ja": "あなたは十四歳で、私の言うことを聞いた。そして今、私に逆らうために世界の果てまで来てくれた。昔から隠れるのが下手なのよ、小さな火。"
-     }
-    },
-    {
-     "flag": "lyra_freed"
-    },
-    {
-     "shake": 0.8
-    },
-    {
-     "sfx": "debuff"
-    },
-    {
-     "narrate": {
-      "pt": "O céu escurece de repente. Uma voz mansa, conhecida demais, desce de todas as direções ao mesmo tempo.",
-      "en": "The sky suddenly darkens. A gentle voice, all too familiar, descends from every direction at once.",
-      "it": "Il cielo si oscura all'improvviso. Una voce mite, fin troppo familiare, scende da ogni direzione contemporaneamente.",
-      "es": "El cielo se oscurece de repente. Una voz mansa, demasiado conocida, desciende desde todas las direcciones a la vez.",
-      "ja": "空が急に暗くなった。穏やかで、聞き慣れすぎた声が、あらゆる方向から同時に降りてきた。"
-     }
-    },
-    {
-     "say": "caelum_herald",
-     "expr": "sad",
-     "text": {
-      "pt": "Então você conseguiu, {hero}. Eu sabia que conseguiria. Por isso o ajudei. Por isso curei suas feridas, servi seu chá, abri a neve para você.",
-      "en": "So you did it, {hero}. I knew you would. That is why I helped you. That is why I healed your wounds, poured your tea, parted the snow for you.",
-      "it": "Dunque ce l'hai fatta, {hero}. Sapevo che ci saresti riuscito. Per questo ti ho aiutato. Per questo ho curato le tue ferite, ti ho servito il tè, ho aperto la neve per te.",
-      "es": "Así que lo lograste, {hero}. Sabía que lo lograrías. Por eso te ayudé. Por eso curé tus heridas, te serví el té, abrí la nieve para ti.",
-      "ja": "やり遂げたね、{hero}。君ならできると思っていた。だから助けたんだ。だから傷を癒し、お茶を注ぎ、雪を開いた。"
-     }
-    },
-    {
-     "say": "aren",
-     "expr": "surprised",
-     "text": {
-      "pt": "Irmão... Caelum?",
-      "en": "Brother... Caelum?",
-      "it": "Fratello... Caelum?",
-      "es": "¿Hermano... Caelum?",
-      "ja": "カエルム……修道士？"
-     }
-    },
-    {
-     "say": "lyra",
-     "expr": "hurt",
-     "text": {
-      "pt": "Foi ele, {hero}. Foi ele quem me chamou naquela noite. O sétimo guardião. O Arauto das Cinzas. Foi ele quem apagou o céu.",
-      "en": "It was him, {hero}. He was the one who called me that night. The seventh guardian. The Herald of Ash. He is the one who put out the sky.",
-      "it": "È stato lui, {hero}. È lui che mi ha chiamata quella notte. Il settimo custode. L'Araldo della Cenere. È lui che ha spento il cielo.",
-      "es": "Fue él, {hero}. Él fue quien me llamó aquella noche. El séptimo guardián. El Heraldo de las Cenizas. Él apagó el cielo.",
-      "ja": "あの人よ、{hero}。あの夜、私を呼んだのはあの人。七人目の守り手。灰の使者。空を消したのは、あの人なの。"
-     }
-    },
-    {
-     "say": "caelum_herald",
-     "expr": "neutral",
-     "text": {
-      "pt": "Eu precisava da âncora quebrada por alguém que a amasse. Agora a aurora não tem mais nada que a prenda a este mundo. Venham ao Santuário do Véu, acima destas ruínas. Vou terminar o que comecei há cinco anos.",
-      "en": "I needed the anchor broken by someone who loved her. Now the aurora has nothing left to bind it to this world. Come to the Sanctum of the Veil, above these ruins. I will finish what I began five years ago.",
-      "it": "Avevo bisogno che l'ancora fosse spezzata da qualcuno che la amasse. Ora l'aurora non ha più nulla che la leghi a questo mondo. Venite al Santuario del Velo, sopra queste rovine. Finirò ciò che ho iniziato cinque anni fa.",
-      "es": "Necesitaba que el ancla la rompiera alguien que la amara. Ahora la aurora ya no tiene nada que la ate a este mundo. Venid al Santuario del Velo, sobre estas ruinas. Terminaré lo que empecé hace cinco años.",
-      "ja": "錨は、彼女を愛する者に壊してもらう必要があった。もうオーロラをこの世界に繋ぎとめるものは何もない。この遺跡の上、ヴェールの聖域へ来なさい。五年前に始めたことを終わらせよう。"
-     }
-    },
-    {
-     "say": "caelum_herald",
-     "expr": "sad",
-     "text": {
-      "pt": "Eu sinto muito, {hero}. De verdade. O chá era sincero.",
-      "en": "I am sorry, {hero}. Truly. The tea was sincere.",
-      "it": "Mi dispiace, {hero}. Davvero. Il tè era sincero.",
-      "es": "Lo siento, {hero}. De verdad. El té era sincero.",
-      "ja": "すまない、{hero}。本当に。あのお茶だけは本心だった。"
-     }
-    },
-    {
-     "flag": "caelum_revealed"
-    },
-    {
-     "say": "sef",
-     "expr": "angry",
-     "text": {
-      "pt": "Eu SABIA. Ninguém é tão gentil de graça. Eu sabia e mesmo assim gostei do chá dele.",
-      "en": "I KNEW it. Nobody is that kind for free. I knew, and I still liked his tea.",
-      "it": "Lo SAPEVO. Nessuno è così gentile gratis. Lo sapevo e mi è piaciuto lo stesso il suo tè.",
-      "es": "Lo SABÍA. Nadie es tan amable gratis. Lo sabía y aun así me gustó su té.",
-      "ja": "やっぱりね。タダで親切な人なんていない。わかってたのに、あのお茶は好きだった。"
-     }
-    },
-    {
-     "say": "aren",
-     "expr": "sad",
-     "text": {
-      "pt": "Eu também.",
-      "en": "So did I.",
-      "it": "Anche a me.",
-      "es": "A mí también.",
-      "ja": "僕もだよ。"
-     }
-    },
-    {
-     "journal": "j_verdade"
-    },
-    {
-     "fame": 12
-    }
-   ],
-   "lose": [
-    {
-     "heal": true
-    },
-    {
-     "narrate": {
-      "pt": "Lyra hesita no último golpe. Os olhos de cinza piscam, e por um instante parecem azuis. Ela recua para dentro do casulo, cantando.",
-      "en": "Lyra hesitates on the final blow. The ash eyes flicker, and for an instant they seem blue. She retreats into the cocoon, singing.",
-      "it": "Lyra esita sull'ultimo colpo. Gli occhi di cenere tremolano, e per un istante sembrano azzurri. Si ritira nel bozzolo, cantando.",
-      "es": "Lyra duda en el último golpe. Los ojos de ceniza parpadean, y por un instante parecen azules. Se retira al capullo, cantando.",
-      "ja": "リラは最後の一撃をためらった。灰の目が揺らぎ、一瞬だけ青く見えた。彼女は歌いながら繭の中へ戻っていく。"
-     }
-    },
-    {
-     "say": "aren",
-     "expr": "determined",
-     "text": {
-      "pt": "Ela não quis me ferir. Ela ainda está lá dentro. Eu volto, Lyra. Quantas vezes forem precisas.",
-      "en": "She didn't want to hurt me. She's still in there. I'll come back, Lyra. As many times as it takes.",
-      "it": "Non voleva ferirmi. È ancora lì dentro. Tornerò, Lyra. Tutte le volte che servirà.",
-      "es": "No quiso herirme. Sigue ahí dentro. Volveré, Lyra. Todas las veces que haga falta.",
-      "ja": "僕を傷つけたくなかったんだ。まだあの中にいる。また来るよ、リラ。何度でも。"
-     }
-    },
-    {
-     "warp": {
-      "map": "ruinas_celestes",
-      "x": 24,
-      "y": 13,
-      "dir": "up"
-     }
-    }
-   ]
+   "script": "ev_lyra"
   }
  ],
  "npc_lyra_ruinas": [
@@ -10520,6 +10255,43 @@
     }
    ],
    "else": []
+  },
+  {
+   "if": {
+    "all": [
+     {
+      "flag": "varrick_defeated"
+     },
+     {
+      "not": {
+       "flag": "varrick_joined"
+      }
+     }
+    ]
+   },
+   "then": [
+    {
+     "script": "ev_varrick_tardio"
+    }
+   ]
+  },
+  {
+   "if": {
+    "flag": "varrick_joined"
+   },
+   "then": [
+    {
+     "say": "varrick",
+     "expr": "determined",
+     "text": {
+      "pt": "Eu vou na frente. Não é uma ordem. É um pedido.",
+      "en": "I'll go first. That's not an order. It's a request.",
+      "it": "Vado avanti io. Non è un ordine. È una richiesta.",
+      "es": "Yo voy delante. No es una orden. Es una petición.",
+      "ja": "私が先に立つ。命令ではない。頼みだ。"
+     }
+    }
+   ]
   },
   {
    "script": "ev_finale_ajuda"
