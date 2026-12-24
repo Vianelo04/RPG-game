@@ -5,6 +5,7 @@ const BUILD := ["roof", "house", "door", "window"]
 const EAVE := 18
 const FOUND := 52
 const SHADE := Color(0.05, 0.03, 0.1)
+const ROOF_STYLE := "gable"
 
 static var _stamp_cache: Dictionary = {}
 
@@ -106,7 +107,7 @@ static func _building(w: Node, img: Image, r: Rect2i, P: int, ts: String) -> voi
 	var eave := yr * P + EAVE if yr > r.position.y else (yr + 1) * P - 1
 	var found := ybot * P + FOUND
 	var ov := 6
-	var sw := 18
+	var sw := 26 if ROOF_STYLE == "gable" else 18
 	var right_free := true
 	var left_free := true
 	for yy in range(r.position.y, r.position.y + r.size.y):
@@ -160,63 +161,491 @@ static func _building(w: Node, img: Image, r: Rect2i, P: int, ts: String) -> voi
 				var col: Color
 				var ly2 := posmod(sy, P)
 				if sy >= (yr + 1) * P and ly2 >= FOUND:
-					col = _tile_px(ts, "house_plain", 30 + i, ly2).darkened(0.5)
+					col = _tile_px(ts, "house_plain", 30 + i * 18 / sw, ly2).darkened(0.5)
 				elif sy >= (yr + 1) * P:
-					col = _tile_px(ts, "house_plain", 44 + i, ly2).darkened(0.46)
+					col = _tile_px(ts, "house_plain", 44 + i * 18 / sw, ly2).darkened(0.46)
 				else:
-					col = _tile_px(ts, "roof_b", 44 + i, sy - yr * P).darkened(0.46)
+					col = _tile_px(ts, "roof_b", 44 + i * 18 / sw, sy - yr * P).darkened(0.46)
 				if i >= sw - 3:
 					col = _tile_px(ts, "house_er", 59 + (i - (sw - 3)), 30).darkened(0.25 + 0.12 * float(i - sw + 3))
-				if y - face_top < 7:
-					col = col.lerp(SHADE, 0.45 * (1.0 - float(y - face_top) / 7.0))
+				var gd := 3 if ROOF_STYLE == "gable" else 7
+				if y - face_top < gd:
+					col = col.lerp(SHADE, (0.3 if gd == 3 else 0.45) * (1.0 - float(y - face_top) / float(gd)))
 				if y == face_bot - 1:
 					col = col.darkened(0.35)
 				_put(img, x, y, col)
 			_put(img, x, face_top, Color(SHADE, 0.5))
-		var rw := sw + ov
-		for x in range(R - 6, R):
-			for y in range(T, eave - 2):
-				var sy0 := y - T
-				var nm0 := _roof_row(sy0 / P, yr - r.position.y)
-				_put(img, x, y, _tile_px(ts, nm0, (x - R + 30) % P, sy0 % P))
-		for i in rw:
-			var x := R + i
-			var rise := mini(i, sw) / 2
-			var top := T - rise
-			var bot := eave + 1 - rise
-			for y in range(top, bot):
-				var sy := y + rise - T
-				var nm2 := _roof_row(sy / P, yr - r.position.y)
-				var col := _tile_px(ts, nm2, (24 + i) % P, sy % P)
-				col = col.darkened(0.26 + 0.012 * float(i))
-				if i >= rw - 2:
-					col = _tile_px(ts, "roof_rb", 62, 4).darkened(0.35)
-				_put(img, x, y, col)
-			_put(img, x, top, _tile_px(ts, "roof_t", 10, 2).darkened(0.1))
-			_put(img, x, top + 1, _tile_px(ts, "roof_t", 10, 4).darkened(0.2))
-			_put(img, x, bot - 1, _tile_px(ts, "roof_b", 30, EAVE - 2).darkened(0.35))
-			_put(img, x, bot - 2, _tile_px(ts, "roof_b", 30, EAVE - 1).darkened(0.2))
-			_put(img, x, bot, Color(SHADE, 0.45))
-			_put(img, x, bot + 1, Color(SHADE, 0.25))
-		var ridge := _tile_px(ts, "roof_t", 3, 2)
-		for y in range(T, eave - 1):
-			_put(img, R - 2, y, ridge.lightened(0.05))
-			_put(img, R - 1, y, ridge.darkened(0.05))
-			_put(img, R, y, ridge.darkened(0.45))
-			if (y - T) % 8 == 7:
-				_put(img, R - 2, y, ridge.darkened(0.3))
-				_put(img, R - 1, y, ridge.darkened(0.35))
-	if left_free:
-		for i in ov + 6:
-			var x := L - ov + i
-			for y in range(T, eave + 1):
-				var col := src.get_pixel(clampi(i, 0, R - L - 1), y - T)
-				if i == 0:
-					col = col.darkened(0.3)
-				_put(img, x, y, col)
-			if i < ov:
-				_put(img, x, eave + 1, Color(SHADE, 0.45))
-				_put(img, x, eave + 2, Color(SHADE, 0.22))
+	var x0 := L - ov if left_free else L
+	var xf := R + ov if right_free else R
+	var x1 := R + sw + ov if right_free else R
+	if ROOF_STYLE == "gable":
+		_roof_gable(w, img, r, ts, P, x0, xf, x1, T, eave, R, sw)
+	else:
+		_roof(w, img, r, ts, P, x0, xf, x1, T, eave, sw / 2 if right_free else 0)
+	for x in range(x0, L):
+		_shadow(img, x, eave + 1, 0.45)
+		_shadow(img, x, eave + 2, 0.22)
+		_shadow(img, x, eave + 3, 0.1)
+
+
+static func _roof_pal(ts: String) -> Array:
+	var key := "roofpal|" + ts
+	if _stamp_cache.has(key):
+		return _stamp_cache[key]
+	var t: Image = TerrainDeco.tile_image(ts, "roof_m")
+	var uniq := {}
+	if t != null:
+		for y in t.get_height():
+			for x in t.get_width():
+				var c := t.get_pixel(x, y)
+				if c.a > 0.9:
+					uniq[c.to_html(false)] = c
+	var cols: Array = uniq.values()
+	cols.sort_custom(func(a: Color, b: Color) -> bool: return a.get_luminance() < b.get_luminance())
+	if cols.size() < 5:
+		cols = [Color("#55282a"), Color("#713630"), Color("#8c4638"), Color("#a65c45"), Color("#c07a5c")]
+	var pal: Array = cols.slice(cols.size() - 5)
+	var wood := [_tile_px(ts, "roof_b", 1, EAVE), _tile_px(ts, "roof_b", 1, EAVE - 1), _tile_px(ts, "roof_b", 1, EAVE - 2)]
+	var out := [pal, wood]
+	_stamp_cache[key] = out
+	return out
+
+
+static func _tone(pal: Array, t: float) -> Color:
+	var q := clampf(round(t * 2.0) / 2.0, -1.0, 5.0)
+	if q < 0.0:
+		return (pal[0] as Color).lerp(SHADE, -q * 0.45)
+	if q > 4.0:
+		return (pal[4] as Color).lerp(Color(1, 0.96, 0.86), (q - 4.0) * 0.22)
+	var i := int(floor(q))
+	if i >= 4:
+		return pal[4]
+	return (pal[i] as Color).lerp(pal[i + 1], q - float(i))
+
+
+static func _hn(a: int, b: int, c: int) -> float:
+	return float(absi(hash(Vector3i(a, b, c))) % 1000) / 1000.0
+
+
+static func _courses(len: int, n: int, pw: float) -> Array:
+	var out := [0]
+	for k in range(1, n):
+		out.append(int(round(float(len) * pow(float(k) / float(n), pw))))
+	out.append(len)
+	return out
+
+
+static func _course_of(bounds: Array, v: int) -> int:
+	for k in range(bounds.size() - 1):
+		if v < int(bounds[k + 1]):
+			return k
+	return bounds.size() - 2
+
+
+static func _roof(w: Node, img: Image, r: Rect2i, ts: String, P: int, x0: int, xf: int, x1: int, T: int, E: int, dy: int) -> void:
+	var pw: Array = _roof_pal(ts)
+	var pal: Array = pw[0]
+	var wood: Array = pw[1]
+	var H := E - T + 1
+	var bh := clampi(int(round(float(H) * 0.15)), 7, 20)
+	var rg := T + bh
+	var cap := 8
+	var yF := rg + cap - 1
+	var fas := 5
+	var yB := E - fas - 1
+	var hf := yB - yF + 1
+	var hw := mini(int(round(float(E - rg) * 0.62)), (xf - x0) / 2 - 16)
+	hw = maxi(hw, 12)
+	var axl := x0 + hw
+	var axr := xf - hw
+	var seed := r.position.x * 131 + r.position.y * 17
+	var nfr := maxi(3, int(round(float(hf) / 8.5)))
+	var fb := _courses(hf, nfr, 1.22)
+	var nbk := maxi(2, bh / 3)
+	var bb := _courses(bh, nbk, 0.85)
+	var cols := {}
+	for x in range(x0, x1 + 1):
+		var ybot := E
+		if x > xf and x1 > xf:
+			ybot = E - int(round(float(x - xf) * float(dy) / float(x1 - xf)))
+		for y in range(T, ybot + 1):
+			var c: Color
+			var lxl: float
+			var rxl: float
+			if y >= rg:
+				lxl = float(axl) - float(y - rg) * float(axl - x0) / float(E - rg)
+				rxl = float(axr) + float(y - rg) * float(xf - axr) / float(E - rg)
+			else:
+				lxl = float(axl) - float(rg - y) * float(axl - x0) / float(rg - T)
+				rxl = float(axr) + float(rg - y) * float(x1 - axr) / float(rg - T)
+			var dl := float(x) - lxl
+			var dr := float(x) - rxl
+			if dl < -2.5:
+				c = _hip_px(pal, x, y, x0, axl, T, E, true, seed)
+			elif dr > 2.5:
+				c = _side_px(pal, x, y, xf, x1, E, dy, seed)
+			elif dl < 2.5:
+				c = _tone(pal, 4.5 if dl < -1.0 else 3.9 if dl < 0.0 else 2.6 if dl < 1.0 else 1.0)
+				if y < rg and dl >= 1.0:
+					c = _tone(pal, 2.4)
+			elif dr > -2.5:
+				c = _tone(pal, 4.0 if dr < -1.0 else 3.2 if dr < 0.0 else 1.5 if dr < 1.0 else 0.2)
+			elif y < rg - 1:
+				var ky := _course_of(bb, y - T)
+				var ly := y - T - int(bb[ky])
+				var hh := int(bb[ky + 1]) - int(bb[ky])
+				var sx := posmod(x + ky * 4, 9)
+				var tb := 3.7 + 0.2 * float(ky) / float(maxi(1, nbk - 1))
+				if ly == hh - 1:
+					tb -= 1.2
+				elif ly == 0:
+					tb += 0.5
+				if sx == 0 and ly < hh - 1:
+					tb -= 0.9
+				c = _tone(pal, tb)
+			elif y < yF:
+				c = _ridge_px(pal, x, y - (rg - 1), axl, axr)
+			elif y <= yB:
+				c = _front_px(pal, x, y - yF, fb, nfr, seed)
+			elif y == yB + 1:
+				c = _tone(pal, 4.0)
+			else:
+				var fy := y - (yB + 2)
+				if fy <= 0:
+					c = (wood[2] as Color).lightened(0.08)
+				elif fy >= fas - 2:
+					c = (wood[0] as Color).darkened(0.25)
+				else:
+					c = wood[1]
+				if posmod(x - x0, 22) == 0 and fy > 0:
+					c = (wood[0] as Color).darkened(0.3)
+			if x > xf and y >= ybot - 3:
+				var fy2 := y - (ybot - 3)
+				c = (wood[1] as Color).darkened(0.3) if fy2 < 3 else (wood[0] as Color).darkened(0.45)
+				if fy2 == 0:
+					c = (wood[2] as Color).darkened(0.15)
+			if x == x0 or x == x0 + 1:
+				c = _tone(pal, 4.3 if x == x0 + 1 else 2.2) if y < E - fas else c
+			if x == x1 or x == x1 - 1:
+				c = _tone(pal, 0.2 if x == x1 - 1 else -0.6)
+			if y == T:
+				c = _tone(pal, -0.4)
+			elif y == T + 1 and x > x0 + 1 and x < x1 - 1:
+				c = _tone(pal, 4.0)
+			if y == ybot or x == x0:
+				c = c.lerp(SHADE, 0.55)
+			cols[Vector2i(x, y)] = c
+	_chimney(w, r, ts, P, rg, yF, yB, cols)
+	for k in cols:
+		_put(img, k.x, k.y, cols[k])
+
+
+static func _body_px(pal: Array, wood: Array, x: int, y: int, x0: int, T: int, rg: int, yF: int, yB: int, fas: int, bb: Array, nbk: int, fb: Array, nfr: int, axl: int, axr: int, seed: int) -> Color:
+	var c: Color
+	if y < rg - 1:
+		var ky := _course_of(bb, y - T)
+		var ly := y - T - int(bb[ky])
+		var hh := int(bb[ky + 1]) - int(bb[ky])
+		var sx := posmod(x + ky * 4, 9)
+		var tb := 3.5 + 0.3 * float(ky) / float(maxi(1, nbk - 1))
+		if ly == hh - 1:
+			tb -= 1.2
+		elif ly == 0:
+			tb += 0.5
+		if sx == 0 and ly < hh - 1:
+			tb -= 0.9
+		c = _tone(pal, tb)
+	elif y < yF:
+		c = _ridge_px(pal, x, y - (rg - 1), axl, axr)
+	elif y <= yB:
+		c = _front_px(pal, x, y - yF, fb, nfr, seed)
+	elif y == yB + 1:
+		c = _tone(pal, 4.0)
+	else:
+		var fy := y - (yB + 2)
+		if fy <= 0:
+			c = (wood[2] as Color).lightened(0.08)
+		elif fy >= fas - 2:
+			c = (wood[0] as Color).darkened(0.25)
+		else:
+			c = wood[1]
+		if posmod(x - x0, 22) == 0 and fy > 0:
+			c = (wood[0] as Color).darkened(0.3)
+	return c
+
+
+static func _gable_wall(ts: String, P: int, x: int, y: int, R: int, sw: int) -> Color:
+	var i := clampi(x - R, 0, sw - 1)
+	var sy := y + i / 2
+	return _tile_px(ts, "house_plain", 44 + i * 18 / sw, 10 + posmod(sy, 36)).darkened(0.46)
+
+
+static func _roof_gable(w: Node, img: Image, r: Rect2i, ts: String, P: int, x0: int, xf: int, x1: int, T: int, E: int, R: int, sw: int) -> void:
+	var pw: Array = _roof_pal(ts)
+	var pal: Array = pw[0]
+	var wood: Array = pw[1]
+	var H := E - T + 1
+	var bh := 0
+	var rg := T + bh
+	var cap := 8
+	var yF := rg + cap - 1
+	var fas := 5
+	var yB := E - fas - 1
+	var hf := yB - yF + 1
+	var seed := r.position.x * 131 + r.position.y * 17
+	var nfr := maxi(3, int(round(float(hf) / 8.5)))
+	var fb := _courses(hf, nfr, 1.22)
+	var nbk := maxi(2, bh / 3)
+	var bb := _courses(bh, nbk, 0.85)
+	var rf := x1 > xf
+	var ax := R + sw / 2 + (xf - R) if rf else xf
+	var yE := E - sw / 2 - 1
+	var bw := 4
+	var lw: Color = (wood[2] as Color).lightened(0.12)
+	var mw: Color = wood[1]
+	var dw: Color = (wood[0] as Color).darkened(0.2)
+	var ol: Color = (wood[0] as Color).darkened(0.55)
+	var cols := {}
+	for y in range(T, E + 1):
+		var xr := float(xf)
+		if rf:
+			if y >= rg:
+				xr = float(xf) + float(E - y) * float(ax - xf) / float(E - rg)
+			else:
+				xr = float(ax) - float(rg - y) * 0.34
+		var xe := int(round(xr))
+		for x in range(x0, xe + 1):
+			var c := _body_px(pal, wood, x, y, x0, T, rg, yF, yB, fas, bb, nbk, fb, nfr, x0 + 12, xe - 12, seed)
+			var d := xe - x
+			if d == 0:
+				c = ol
+			elif d <= 3 and (y < yB + 2 or not rf):
+				c = [dw, mw, (wood[1] as Color).darkened(0.12)][d - 1] if rf else [dw, mw, mw][d - 1]
+				if y < rg and rf:
+					c = [mw, lw, lw][d - 1]
+			elif d == 4 and y < yB + 2:
+				c = _tone(pal, 3.6)
+			elif d == 5 and y < yB + 2:
+				c = _tone(pal, -0.3)
+			var lx := x - x0
+			if lx == 0:
+				c = ol
+			elif lx <= 3 and y < E - 1:
+				c = mw if lx == 3 else lw
+			elif lx == 4 and y < yB + 2:
+				c = _tone(pal, 4.6)
+			elif lx == 5 and y < yB + 2:
+				c = _tone(pal, 0.8)
+			if y == T:
+				c = ol if lx == 0 or d == 0 else _tone(pal, -0.4)
+			elif y == T + 1 and lx > 3 and d > 3:
+				c = _tone(pal, 4.0)
+			if y == E:
+				c = c.lerp(SHADE, 0.55)
+			cols[Vector2i(x, y)] = c
+		if not rf or y < rg:
+			continue
+		var t := float(y - rg) / float(maxi(1, yE - rg))
+		var xb := int(round(float(ax) + t * float(x1 - ax)))
+		if y > yE + 2:
+			xb = -1
+		for x in range(xe + 1, x1 + 1):
+			var base := E - (x - R) / 2
+			var c2 := Color(0, 0, 0, 0)
+			var db := xb - x
+			if xb >= 0 and db >= 0 and db <= bw + 1:
+				if db == 0:
+					c2 = ol
+				elif db == 1:
+					c2 = _tone(pal, 0.6)
+				elif db == 2:
+					c2 = _tone(pal, 1.8)
+				elif db <= bw:
+					c2 = dw if db == bw else mw.darkened(0.18)
+				else:
+					c2 = ol.lerp(dw, 0.4)
+				if y >= yE:
+					c2 = ol if y == yE + 2 or db == 0 or db == bw + 1 else dw
+			elif (xb < 0 or x < xb) and y < base and x < R + sw:
+				c2 = _gable_wall(ts, P, x, y, R, sw)
+				var kp := R + sw / 2
+				var tw := _tile_px(ts, "house_er", 59, 30).darkened(0.3)
+				var vx := x - (kp + 2)
+				var vy := y - (base - 15 - maxi(0, (E - rg - 60) / 3))
+				if vx >= 0 and vx < 5 and vy >= 0 and vy < 7 and E - rg > 40:
+					c2 = tw
+					if vx > 0 and vx < 4 and vy > 0 and vy < 6:
+						c2 = SHADE.lerp(tw, 0.25) if posmod(vy, 2) == 1 else tw.darkened(0.35)
+				if y >= base - 2:
+					c2 = tw if y == base - 2 else tw.darkened(0.25)
+				var sh := 0.0
+				if x - xe <= 2:
+					sh = maxf(sh, 0.4 * (1.0 - float(x - xe - 1) / 2.0))
+				if xb >= 0 and db - (bw + 1) <= 3:
+					sh = maxf(sh, 0.45 * (1.0 - float(db - bw - 2) / 3.0))
+				c2 = c2.lerp(SHADE, sh)
+			if c2.a > 0.0:
+				cols[Vector2i(x, y)] = c2
+	_chimney(w, r, ts, P, rg, yF, yB, cols)
+	for k in cols:
+		_put(img, k.x, k.y, cols[k])
+
+
+static func _hip_px(pal: Array, x: int, y: int, xe: int, ax: int, T: int, E: int, lit: bool, seed: int) -> Color:
+	var dist := absi(x - xe)
+	var span := maxi(1, absi(ax - xe))
+	var n := maxi(2, int(round(float(span) / 7.0)))
+	var cb := _courses(span, n, 0.9)
+	var k := _course_of(cb, dist)
+	var lx := dist - int(cb[k])
+	var cw := int(cb[k + 1]) - int(cb[k])
+	var ry := posmod(y + k * 5 + seed, 10)
+	var base := 3.1 if lit else 1.1
+	base += (0.25 if lit else -0.2) * (1.0 - float(dist) / float(span))
+	var t := base
+	if lx == cw - 1:
+		t -= 1.5
+	elif lx == 0:
+		t += 0.6 if lit else 0.4
+	elif lx == cw - 2:
+		t -= 0.4
+	if ry == 0 and lx < cw - 1:
+		t -= 1.1
+	elif ry == 1 and lx < cw - 1:
+		t += 0.4
+	if _hn(k, (y + k * 5 + seed) / 10, seed) < 0.12:
+		t -= 0.4
+	return _tone(pal, t)
+
+
+static func _side_px(pal: Array, x: int, y: int, xf: int, x1: int, E: int, dy: int, seed: int) -> Color:
+	var slope := float(dy) / float(maxi(1, x1 - xf)) if dy > 0 else 0.0
+	var eb := float(E) - float(x - xf) * slope
+	var v := int(floor(eb - float(y)))
+	var ch := 7
+	var k := v / ch
+	var ly := ch - 1 - posmod(v, ch)
+	var sw := 9
+	var xx := x + (k % 2) * 4 + seed
+	var lx := posmod(xx, sw)
+	var t := 1.25 - 0.25 * minf(1.0, float(x1 - x) / 40.0)
+	if _hn(floori(float(xx) / float(sw)), k, seed + 7) < 0.14:
+		t -= 0.4
+	if ly == 0:
+		t -= 0.9
+	elif ly == ch - 1:
+		t += 0.7
+	if lx == 0 and ly < ch - 1:
+		t -= 0.9
+	elif lx == 1 and ly > 0 and ly < ch - 1:
+		t += 0.4
+	return _tone(pal, t)
+
+
+static func _ridge_px(pal: Array, x: int, ly: int, axl: int, axr: int) -> Color:
+	var seg := posmod(x - axl, 12)
+	var rows := [-0.6, 4.6, 4.2, 3.6, 2.9, 2.0, 1.0, -0.4]
+	var t: float = rows[clampi(ly, 0, rows.size() - 1)]
+	if ly >= 1 and ly <= 6:
+		if seg == 0:
+			t = 0.6
+		elif seg == 1:
+			t += 0.4
+		elif seg == 11:
+			t -= 0.8
+	if x <= axl + 1 or x >= axr - 1:
+		if ly == 1 or ly == 6:
+			t -= 0.6
+	return _tone(pal, t)
+
+
+static func _front_px(pal: Array, x: int, v: int, fb: Array, n: int, seed: int) -> Color:
+	var k := _course_of(fb, v)
+	var ly := v - int(fb[k])
+	var h := int(fb[k + 1]) - int(fb[k])
+	var sw := 8 + int(round(3.0 * float(k) / float(maxi(1, n - 1))))
+	var off := (sw / 2) if k % 2 == 1 else 0
+	var xx := x + off + seed
+	var id := floori(float(xx) / float(sw))
+	var lx := posmod(xx, sw)
+	var u := float(k) / float(maxi(1, n - 1))
+	var t := 3.3 - 1.8 * u
+	if v < 2:
+		t -= 1.6 - 0.6 * float(v)
+	elif v < 4:
+		t -= 0.5
+	var rnd := _hn(id, k, seed)
+	if rnd < 0.14:
+		t -= 0.5
+	elif rnd > 0.9:
+		t += 0.4
+	if ly == 0:
+		t -= 1.3
+	elif ly == 1:
+		t -= 0.5
+	elif ly == h - 1:
+		t += 0.9
+	elif ly == h - 2:
+		t += 0.3
+	if lx == 0 and ly < h - 1:
+		t -= 1.4
+	elif lx == 1 and ly > 0 and ly < h - 1:
+		t += 0.6
+	elif lx == sw - 1 and ly > 1:
+		t -= 0.5
+	if ly == h - 1 and (lx == 0 or lx == sw - 1):
+		t -= 1.0
+	return _tone(pal, t)
+
+
+static func _chimney(w: Node, r: Rect2i, ts: String, P: int, rg: int, yF: int, yB: int, cols: Dictionary) -> void:
+	if r.size.x < 3:
+		return
+	var cc := Vector2i(r.position.x + 1, r.position.y)
+	if w.has_method("_cell_hash") and int(w._cell_hash(cc, 3)) % 3 == 0:
+		return
+	var t: Image = TerrainDeco.tile_image(ts, "roof_chimney")
+	if t == null:
+		return
+	var cx := cc.x * P + 38
+	var top := rg - 6
+	var body := mini(yF + 30, yB - 12) - top
+	for yy in range(4, body + 9):
+		for xx in range(0, 14):
+			var k := Vector2i(cx + xx + 8, top + yy + 5)
+			if cols.has(k) and k.y <= yB:
+				var a := 0.5 if yy < body + 4 else 0.5 * float(body + 9 - yy) / 5.0
+				cols[k] = (cols[k] as Color).lerp(SHADE, a)
+	for yy in range(4, body):
+		var band := (yy - 4) / 6
+		for xx in range(0, 14):
+			var k2 := Vector2i(cx + xx, top + yy)
+			var bx := posmod(xx + (band % 2) * 4, 8)
+			var c: Color = t.get_pixel(38 + 1 + posmod(xx, 12), 2 + posmod(yy - 4, 30))
+			if xx == 0 or xx == 13:
+				c = Color(0.13, 0.08, 0.1)
+			elif xx >= 10:
+				c = c.darkened(0.28)
+			elif xx <= 2:
+				c = c.lightened(0.08)
+			if yy == body - 1:
+				c = c.darkened(0.45)
+			if bx == 7 or posmod(yy - 4, 6) == 5:
+				c = c.darkened(0.2)
+			cols[k2] = c
+	for yy in range(0, 5):
+		for xx in range(-2, 16):
+			var k3 := Vector2i(cx + xx, top + yy)
+			var c3: Color = t.get_pixel(38 + clampi(xx, -2, 15), clampi(yy, 0, 3))
+			if yy == 4:
+				c3 = Color(0.12, 0.07, 0.1)
+			if xx == -2 or xx == 15:
+				c3 = Color(0.13, 0.08, 0.1)
+			cols[k3] = c3
+	for xx in range(-1, 15):
+		var kb := Vector2i(cx + xx, top + body)
+		if cols.has(kb):
+			cols[kb] = (cols[kb] as Color).lerp(SHADE, 0.6)
 
 
 const CONTACT := {
