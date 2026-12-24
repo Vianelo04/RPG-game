@@ -711,6 +711,7 @@ func _bake_ground() -> void:
 	img.fill(bg)
 	var objs := _objects()
 	var walls := WALL_SETS.has(tileset)
+	var deferred: Array[Vector2i] = []
 	for yy in h:
 		for xx in w:
 			var c := Vector2i(xx, yy)
@@ -729,9 +730,17 @@ func _bake_ground() -> void:
 				else:
 					_draw_cap(img, c)
 				continue
+			if px >= 64 and objs.has(nm) and nm != "flowers" and nm != "tallgrass":
+				deferred.append(c)
+				continue
 			for ly in _layers(nm, c):
 				_blit(img, str(ly[0]), c, 0, int(ly[1]))
 	TerrainDeco.decorate(self, img)
+	DepthDeco.contact(self, img)
+	DepthDeco.rock_edges(self, img)
+	for c2 in deferred:
+		for ly in _layers(str(tiles[c2.y][c2.x]), c2):
+			_blit(img, str(ly[0]), c2, 0, int(ly[1]))
 	var shadow := Image.create(px, maxi(1, 3 * px / 32), false, Image.FORMAT_RGBA8)
 	shadow.fill(Color(0.04, 0.02, 0.12, 0.22))
 	for yy in range(0, h - 1):
@@ -742,6 +751,8 @@ func _bake_ground() -> void:
 			if walls and nm2 == "wall":
 				continue
 			if objs.has(nm2) or nm2 == "chest" or nm2 == "chest_open":
+				continue
+			if px >= 64 and DepthDeco.is_building_cell(self, Vector2i(xx, yy)):
 				continue
 			if not solid[yy + 1][xx] and not (nm2 == "roof" and px >= 64):
 				img.blend_rect(shadow, Rect2i(Vector2i.ZERO, shadow.get_size()), Vector2i(xx * px, (yy + 1) * px))
@@ -755,6 +766,7 @@ func _bake_ground() -> void:
 				var o := Vector2i(xx * px + rng.randi_range(2, px - 5), yy * px + rng.randi_range(3, px - 4))
 				img.fill_rect(Rect2i(o, Vector2i(3, 1)), Color(0.55, 0.62, 0.82, 0.8))
 				img.fill_rect(Rect2i(o + Vector2i(0, -1), Vector2i(3, 1)), Color(1, 1, 1, 0.9))
+	DepthDeco.draw_buildings(self, img)
 	ground_sprite.texture = ImageTexture.create_from_image(img)
 	var sh := TerrainDeco.shade(self)
 	shade_sprite.texture = ImageTexture.create_from_image(sh) if sh != null else null
@@ -792,6 +804,8 @@ func _build_tall() -> void:
 			s.scale = Vector2(ak, ak)
 			s.position = Vector2(xx * TS, yy * TS + TS)
 			entities.add_child(s)
+			if nm == "tree" and yy == 0 and px >= 64:
+				_add_crown(tex, xx, yy)
 			if LIGHT_TILES.has(nm):
 				var ly := yy * TS - 6 * U if px < 64 else yy * TS + TS - 57
 				if nm == "hearth" or nm == "forge":
@@ -808,6 +822,51 @@ func _build_tall() -> void:
 				var c3 := Vector2i(xx, yy)
 				if _is(c3, ["house", "window"]) and _is(c3 + Vector2i(0, -1), ["roof"]) and _house_win(c3):
 					light_points.append([Vector2(xx * TS + TS * 0.5, yy * TS - 8), "window"])
+
+
+var _crown_cache := {}
+
+
+func _crown_bottom(tex: Texture2D) -> int:
+	if _crown_cache.has(tex):
+		return _crown_cache[tex]
+	var out := tex.get_height() * 2 / 3
+	var img: Image = null
+	var reg := Rect2i(0, 0, tex.get_width(), tex.get_height())
+	if tex is AtlasTexture:
+		img = _image_of(tex.atlas)
+		reg = Rect2i(tex.region)
+	else:
+		img = _image_of(tex)
+	if img != null:
+		for yy in range(reg.size.y - 1, 0, -1):
+			var n := 0
+			for xx in range(0, reg.size.x, 2):
+				if img.get_pixel(reg.position.x + xx, reg.position.y + yy).a > 0.5:
+					n += 1
+			if n * 2 > reg.size.x * 2 / 5:
+				out = yy + 1
+				break
+	_crown_cache[tex] = out
+	return out
+
+
+func _add_crown(tex: Texture2D, xx: int, yy: int) -> void:
+	var cb := _crown_bottom(tex)
+	var at := AtlasTexture.new()
+	if tex is AtlasTexture:
+		at.atlas = tex.atlas
+		at.region = Rect2(tex.region.position, Vector2(tex.region.size.x, cb))
+	else:
+		at.atlas = tex
+		at.region = Rect2(0, 0, tex.get_width(), cb)
+	var sp := Sprite2D.new()
+	sp.texture = at
+	sp.centered = false
+	sp.offset = Vector2(-(tex.get_width() - px) / 2, -cb)
+	sp.scale = Vector2(ak, ak)
+	sp.position = Vector2(xx * TS, yy * TS + TS + 3 + _cell_hash(Vector2i(xx, yy), 41) % 9)
+	entities.add_child(sp)
 
 
 func _build_waystone() -> void:
