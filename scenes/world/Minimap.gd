@@ -60,11 +60,11 @@ func build() -> void:
 	var bg := Color.from_string(str(world.def.get("bg", "#101018")), Color("#101018")).darkened(0.3)
 	img.fill(bg)
 	var walls: bool = ["interior", "ruins", "castle"].has(world.tileset)
-	var ground_col := tile_color(world.tileset, world.ground)
+	var ground_col := tile_color(world.artset, world.ground)
 	for y in h:
 		for x in w:
 			var nm: String = world.tiles[y][x]
-			var c := tile_color(world.tileset, nm)
+			var c := tile_color(world.artset, nm)
 			if nm == "wall" and walls:
 				var role: String = world.wall_role(Vector2i(x, y))
 				if role == "void":
@@ -135,7 +135,7 @@ func _draw() -> void:
 	if tex == null or world == null or world.hero == null:
 		return
 	var inner := Rect2(Vector2(3, 3), Vector2(VIEW))
-	var hero_px: Vector2 = world.hero.px() / 16.0 * PX + Vector2(PX, PX) * 0.5
+	var hero_px: Vector2 = world.hero.px() / float(WorldInfo.TS) * PX + Vector2(PX, PX) * 0.5
 	var full := Vector2(map_size * PX)
 	var off := Vector2.ZERO
 	for i in 2:

@@ -68,16 +68,196 @@ func _region(path: String, rect: Rect2i) -> AtlasTexture:
 	return at
 
 
+const WALK64_DIR := "res://assets/walk64"
+const WALK128_DIR := "res://assets/walk128"
+
+var _walk_info: Dictionary = {}
+
+
 func has_walk(char_id: String) -> bool:
-	return _m("walk").get("files", {}).has(char_id)
+	return _walk128_path(char_id) != "" or _walk64_path(char_id) != "" or _m("walk").get("files", {}).has(char_id)
 
 
-func has_battler(id: String) -> bool:
-	return _m("battler").get("files", {}).has(id)
+func _walk128_path(char_id: String) -> String:
+	var p := "%s/%s.png" % [WALK128_DIR, char_id]
+	if ResourceLoader.exists(p) or FileAccess.file_exists(p):
+		return p
+	var files: Dictionary = _m("walk128").get("files", {})
+	return str(files.get(char_id, ""))
+
+
+func _walk64_path(char_id: String) -> String:
+	var p := "%s/%s.png" % [WALK64_DIR, char_id]
+	if ResourceLoader.exists(p) or FileAccess.file_exists(p):
+		return p
+	var files: Dictionary = _m("walk64").get("files", {})
+	return str(files.get(char_id, ""))
+
+
+func _num(d: Dictionary, keys: Array, def: int) -> int:
+	for k in keys:
+		var v = d.get(k)
+		if v is float or v is int:
+			return int(v)
+		if v is String and str(v).is_valid_int():
+			return int(v)
+	return def
+
+
+func _walk_meta(png: String, big: bool) -> Dictionary:
+	var meta: Dictionary = {}
+	var jp := png.get_basename() + ".json"
+	if FileAccess.file_exists(jp):
+		var parsed = JSON.parse_string(FileAccess.get_file_as_string(jp))
+		if parsed is Dictionary:
+			meta = parsed
+	var base: Dictionary = _m("walk128") if big else _m("walk64")
+	var fw := 128 if big else 64
+	var fh := fw
+	for key in ["frame", "frame_size", "frameSize", "size", "tile_size"]:
+		var v = meta.get(key)
+		if v is Array and (v as Array).size() >= 2:
+			fw = int(v[0])
+			fh = int(v[1])
+		elif v is Dictionary:
+			fw = _num(v, ["w", "width", "x"], fw)
+			fh = _num(v, ["h", "height", "y"], fh)
+		elif v is float or v is int:
+			fw = int(v)
+			fh = int(v)
+	fw = _num(meta, ["frame_w", "frame_width", "frameWidth", "fw", "width_per_frame"], fw)
+	fh = _num(meta, ["frame_h", "frame_height", "frameHeight", "fh", "height_per_frame"], fh)
+	var n := _num(meta, ["walk_frames", "frames_per_row", "frame_count", "frameCount", "frames", "count"], int(base.get("walk_frames", 8)))
+	var rows: Array = []
+	for key in ["rows", "row_order", "rowOrder", "directions", "dirs", "order"]:
+		var r = meta.get(key)
+		if r is Array and not (r as Array).is_empty():
+			for e in r:
+				if e is Dictionary:
+					rows.append(str(e.get("dir", e.get("direction", e.get("name", "")))).to_lower())
+				else:
+					rows.append(str(e).to_lower())
+			break
+		if r is Dictionary and not (r as Dictionary).is_empty():
+			var tmp := {}
+			for k in r:
+				tmp[int(r[k])] = str(k).to_lower()
+			var ks := tmp.keys()
+			ks.sort()
+			for k in ks:
+				rows.append(tmp[k])
+			break
+	if rows.is_empty():
+		rows = DIRS.duplicate()
+	var idle := _num(meta, ["idle_col", "idle_column", "idleCol", "idle_frame", "idle"], -1)
+	var first := _num(meta, ["walk_col", "walk_start", "first_walk_col", "walkStart"], -1)
+	var fps := float(meta.get("fps", base.get("fps", 10)))
+	var anchor := _num(meta, ["foot_y", "anchor_y", "baseline", "feet_y"], -1)
+	var sc := float(meta.get("scale", 64.0 / float(maxi(fw, 1))))
+	return {"fw": fw, "fh": fh, "n": n, "rows": rows, "idle": idle, "first": first, "fps": fps, "anchor": anchor, "scale": sc}
+
+
+func _scan_rows(img: Image, rect: Rect2i) -> Vector2i:
+	var top := -1
+	var bottom := -1
+	for y in range(rect.position.y, rect.end.y):
+		for x in range(rect.position.x, rect.end.x):
+			if img.get_pixel(x, y).a > 0.5:
+				if top < 0:
+					top = y - rect.position.y
+				bottom = y - rect.position.y
+				break
+	return Vector2i(top, bottom)
+
+
+func walk_info(char_id: String) -> Dictionary:
+	walk(char_id)
+	return _walk_info.get(char_id, {"size": Vector2(24, 32), "foot": 31, "top": 4, "hd": false, "scale": 1.0})
 
 
 func walk(char_id: String) -> SpriteFrames:
 	var key := "walk|" + char_id
+	if _frames.has(key):
+		return _frames[key]
+	var p64 := _walk128_path(char_id)
+	var big := p64 != ""
+	if p64 == "":
+		p64 = _walk64_path(char_id)
+	if p64 == "" and not _m("walk").get("files", {}).has(char_id):
+		p64 = _walk128_path(FALLBACK_CHAR)
+		big = p64 != ""
+		if p64 == "":
+			p64 = _walk64_path(FALLBACK_CHAR)
+	if p64 != "":
+		var sf64 := _walk64(char_id, p64, big)
+		if sf64 != null:
+			_frames[key] = sf64
+			return sf64
+	var sf := walk_small(char_id)
+	_walk_info[char_id] = {"size": Vector2(24, 32), "foot": 31, "top": 4, "hd": false, "scale": 1.0}
+	_frames[key] = sf
+	return sf
+
+
+func _walk64(char_id: String, path: String, big: bool = false) -> SpriteFrames:
+	var tex := _sheet(path)
+	if tex == null:
+		return null
+	var m := _walk_meta(path, big)
+	var fw: int = m["fw"]
+	var fh: int = m["fh"]
+	var cols := maxi(1, tex.get_width() / fw)
+	var n: int = mini(m["n"], cols)
+	var idle: int = m["idle"]
+	var first: int = m["first"]
+	if first < 0:
+		first = 1 if (idle == 0 or (idle < 0 and cols > n)) else 0
+	if idle < 0:
+		idle = 0
+	n = mini(n, cols - first)
+	var sf := SpriteFrames.new()
+	if sf.has_animation("default"):
+		sf.remove_animation("default")
+	var rows: Array = m["rows"]
+	for dd in DIRS:
+		var d: String = dd
+		var r := rows.find(d)
+		if r < 0:
+			r = DIRS.find(d)
+		var wa := "walk_" + d
+		var ia := "idle_" + d
+		sf.add_animation(wa)
+		sf.set_animation_loop(wa, true)
+		sf.set_animation_speed(wa, float(m["fps"]))
+		sf.add_animation(ia)
+		sf.set_animation_loop(ia, true)
+		sf.set_animation_speed(ia, 1.0)
+		var it := _region(path, Rect2i(idle * fw, r * fh, fw, fh))
+		if it != null:
+			sf.add_frame(ia, it)
+		for f in n:
+			var t := _region(path, Rect2i((first + f) * fw, r * fh, fw, fh))
+			if t != null:
+				sf.add_frame(wa, t)
+	var foot := fh - 3
+	var top := 4
+	var img := tex.get_image()
+	if img != null:
+		if img.is_compressed():
+			img.decompress()
+		var down_row := maxi(0, rows.find("down"))
+		var tb := _scan_rows(img, Rect2i(idle * fw, down_row * fh, fw, fh))
+		if tb.y >= 0:
+			foot = tb.y
+			top = tb.x
+	if int(m["anchor"]) >= 0:
+		foot = int(m["anchor"])
+	_walk_info[char_id] = {"size": Vector2(fw, fh), "foot": foot, "top": top, "hd": true, "scale": float(m["scale"])}
+	return sf
+
+
+func walk_small(char_id: String) -> SpriteFrames:
+	var key := "walk_small|" + char_id
 	if _frames.has(key):
 		return _frames[key]
 	var w := _m("walk")
@@ -115,6 +295,14 @@ func walk(char_id: String) -> SpriteFrames:
 
 func walk_frame(char_id: String, dir: String = "down", frame: int = -1) -> Texture2D:
 	var sf := walk(char_id)
+	var anim := ("idle_" if frame < 0 else "walk_") + dir
+	if not sf.has_animation(anim) or sf.get_frame_count(anim) == 0:
+		return null
+	return sf.get_frame_texture(anim, maxi(frame, 0) % sf.get_frame_count(anim))
+
+
+func walk_frame_small(char_id: String, dir: String = "down", frame: int = -1) -> Texture2D:
+	var sf := walk_small(char_id)
 	var anim := ("idle_" if frame < 0 else "walk_") + dir
 	if not sf.has_animation(anim) or sf.get_frame_count(anim) == 0:
 		return null
@@ -233,7 +421,10 @@ func portrait(char_id: String, expr: String = "neutral", blink: bool = false) ->
 
 
 func tile_names() -> Array:
-	return _m("tiles").get("names", {}).keys()
+	return _m(_tsect()).get("names", {}).keys()
+
+
+const ART_FALLBACK := {"valley": "grass", "coast": "grass", "north": "grass", "garden": "forest", "grotto": "cave", "quarry": "cave", "sanctuary": "ruins", "windtower": "ruins", "aurora": "ruins", "abyss": "void", "tavern": "interior", "forge": "interior", "academy": "interior"}
 
 
 func tile_for_char(ch: String) -> String:
@@ -244,34 +435,100 @@ func is_solid(name: String) -> bool:
 	return (_m("tiles").get("solid", []) as Array).has(name)
 
 
+func _tsect() -> String:
+	return "tiles64" if not (_m("tiles64").get("sets", {}) as Dictionary).is_empty() else "tiles"
+
+
 func tile_frames(name: String) -> int:
-	var info: Dictionary = _m("tiles").get("names", {}).get(name, {})
+	var info: Dictionary = _m(_tsect()).get("names", {}).get(name, {})
 	return int(info.get("frames", 1))
 
 
-func tile(tileset: String, name: String, frame: int = 0) -> Texture2D:
-	var t := _m("tiles")
+func tile_size() -> int:
+	return int(_m(_tsect()).get("size", 16))
+
+
+func has_tiles64(tileset: String) -> bool:
+	return (_m("tiles64").get("sets", {}) as Dictionary).has(tileset)
+
+
+func tile_px(_tileset: String = "") -> int:
+	return tile_size()
+
+
+func _tile_from(sect: String, tileset: String, name: String, frame: int, variant: int) -> Texture2D:
+	var t := _m(sect)
 	var sets: Dictionary = t.get("sets", {})
-	var ts := tileset if sets.has(tileset) else "grass"
+	if sets.is_empty():
+		return null
+	var ts := tileset if sets.has(tileset) else str(ART_FALLBACK.get(tileset, "grass"))
+	if not sets.has(ts):
+		ts = str(sets.keys()[0])
 	var names: Dictionary = t.get("names", {})
 	var n := name if names.has(name) else "grass"
 	var info: Dictionary = names.get(n, {"row": 0, "frames": 1})
 	var frames := maxi(1, int(info.get("frames", 1)))
-	var f := posmod(frame, frames)
+	var col := posmod(frame, frames)
+	var vars := int(info.get("variants", 1))
+	if vars > 1 and variant >= 0:
+		col = posmod(variant, vars)
 	var s := int(t.get("size", 16))
-	return _region(sets.get(ts, ""), Rect2i(f * s, int(info.get("row", 0)) * s, s, s))
+	return _region(sets.get(ts, ""), Rect2i(col * s, int(info.get("row", 0)) * s, s, s))
 
 
-func tile_tall(tileset: String, name: String) -> Texture2D:
-	var t := _m("tall")
+func tile(tileset: String, name: String, frame: int = 0) -> Texture2D:
+	return _tile_from(_tsect(), tileset, name, frame, -1)
+
+
+func tile_variant(tileset: String, name: String, variant: int) -> Texture2D:
+	return _tile_from(_tsect(), tileset, name, 0, variant)
+
+
+func tile_variants(name: String) -> int:
+	var info: Dictionary = _m(_tsect()).get("names", {}).get(name, {})
+	return maxi(1, int(info.get("variants", 1)))
+
+
+func has_tile(name: String, _tileset: String = "") -> bool:
+	return _m(_tsect()).get("names", {}).has(name)
+
+
+func tile_small(tileset: String, name: String, frame: int = 0) -> Texture2D:
+	var t := _tile_from("tiles16", tileset, name, frame, -1)
+	return t if t != null else tile(tileset, name, frame)
+
+
+func _tall_sect() -> Dictionary:
+	var t := _m("tall64")
+	return t if not (t.get("files", {}) as Dictionary).is_empty() else _m("tall")
+
+
+func tall_variants(name: String) -> int:
+	return maxi(1, int((_tall_sect().get("variants", {}) as Dictionary).get(name, 1)))
+
+
+func tall_frames(name: String) -> int:
+	return maxi(1, int((_tall_sect().get("frames", {}) as Dictionary).get(name, 1)))
+
+
+func tall_fps() -> float:
+	return float(_tall_sect().get("fps", 5))
+
+
+func tile_tall(tileset: String, name: String, variant: int = 0, frame: int = 0) -> Texture2D:
+	var t := _tall_sect()
 	var files: Dictionary = t.get("files", {})
-	var ts := tileset if files.has(tileset) else "grass"
+	var ts := tileset if files.has(tileset) else str(ART_FALLBACK.get(tileset, "grass"))
+	if not files.has(ts):
+		ts = "grass"
 	var names: Array = t.get("names", [])
 	var i := names.find(name)
 	if i < 0:
 		return null
+	var nf := tall_frames(name)
+	var row := posmod(variant, tall_variants(name)) * nf + posmod(frame, nf)
 	var size: Array = t.get("size", [16, 32])
-	return _region(files.get(ts, ""), Rect2i(i * int(size[0]), 0, int(size[0]), int(size[1])))
+	return _region(files.get(ts, ""), Rect2i(i * int(size[0]), row * int(size[1]), int(size[0]), int(size[1])))
 
 
 func icon(name: String) -> Texture2D:

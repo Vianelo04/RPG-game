@@ -1,6 +1,7 @@
 const path = require('path');
 const fs = require('fs');
 const { openPage, savePng, loadData } = require('./page.js');
+const { buildTiles64, buildWalk } = require('./build_map.js');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const OUT = path.join(ROOT, 'assets');
@@ -99,6 +100,8 @@ async function main() {
   savePng(path.join(OUT, 'logo.png'), logo);
   fs.mkdirSync(path.join(OUT, 'portraits_hd'), { recursive: true });
   fs.mkdirSync(path.join(OUT, 'cg'), { recursive: true });
+  await buildTiles64(page, manifest);
+  await buildWalk(page, manifest, D, '');
   fs.writeFileSync(path.join(OUT, 'manifest.json'), JSON.stringify(manifest, null, 1));
   await buildFx(page);
   await browser.close();

@@ -38,7 +38,7 @@ func run(tree: SceneTree) -> void:
 
 func check_api() -> void:
 	for id in Db.characters.keys():
-		if Art.walk(id).get_frame_count("walk_down") != 4:
+		if Art.walk(id).get_frame_count("walk_down") < 4:
 			errors += 1
 			printerr("walk frames ", id)
 		if Art.portrait(id, "happy") == null or Art.portrait(id, "sad", true) == null:
@@ -126,14 +126,15 @@ func page_walk(tree: SceneTree) -> void:
 		var x := 6 + (i % 11) * 58
 		var y := 4 + int(i / 11) * 52
 		var sf := Art.walk(id)
-		anim(sf, "idle_down", Vector2(x, y), 0, 2.0)
-		anim(sf, "walk_right", Vector2(x + 28, y), 1, 1.0)
-		anim(sf, "idle_up", Vector2(x + 28, y + 24), 0, 1.0)
+		var hk := 1.0 if bool(Art.walk_info(id).get("hd", false)) else 2.0
+		anim(sf, "idle_down", Vector2(x, y), 0, hk * 0.75)
+		anim(sf, "walk_right", Vector2(x + 28, y), 1, hk * 0.5)
+		anim(sf, "idle_up", Vector2(x + 28, y + 24), 0, hk * 0.5)
 		i += 1
 	var hx := 6
 	for d in ["down", "left", "right", "up"]:
 		for f in 4:
-			anim(Art.walk("aren"), "walk_" + d, Vector2(hx, 300), f, 2.0)
+			anim(Art.walk("aren"), "walk_" + d, Vector2(hx, 296), f * 2, 0.75)
 			hx += 36
 	await shot(tree, "walk")
 
@@ -187,27 +188,30 @@ func page_map(tree: SceneTree, map_id: String, origin: Vector2i) -> void:
 	var m: Dictionary = Db.maps.get(map_id, {})
 	var rows: Array = m.get("rows", [])
 	var ts := str(m.get("tileset", "grass"))
+	var k := 32.0 / float(Art.tile_size())
 	var tall: Array = []
 	for y in range(0, mini(12, rows.size() - origin.y)):
 		var row := str(rows[y + origin.y])
 		for x in range(0, mini(20, row.length() - origin.x)):
 			var n := Art.tile_for_char(row[x + origin.x])
-			spr(Art.tile(ts, n, 1), Vector2(x * 32, y * 32), 2.0)
+			spr(Art.tile(ts, n, 1), Vector2(x * 32, y * 32), k)
 			if n == "lamp" or n == "pillar" or n == "crystal":
 				tall.append([n, x, y])
 	for t in tall:
 		var tex := Art.tile_tall(ts, t[0])
 		if tex != null:
-			spr(Art.tile(ts, "floor" if ts in ["cave", "castle", "ruins", "interior"] else "grass", 0), Vector2(t[1] * 32, t[2] * 32), 2.0)
-			spr(tex, Vector2(t[1] * 32, (t[2] - 1) * 32), 2.0)
+			spr(Art.tile(ts, "floor" if ts in ["cave", "castle", "ruins", "interior"] else "grass", 0), Vector2(t[1] * 32, t[2] * 32), k)
+			spr(tex, Vector2(t[1] * 32 - (tex.get_width() * k - 32) * 0.5, (t[2] + 1) * 32 - tex.get_height() * k), k)
 	var sp: Dictionary = m.get("spawn", {"x": 5, "y": 5})
 	var px := int(sp.get("x", 5)) - origin.x
 	var py := int(sp.get("y", 5)) - origin.y
 	px = clampi(px, 1, 18)
 	py = clampi(py, 1, 10)
-	anim(Art.walk("aren"), "idle_down", Vector2(px * 32, py * 32 - 16), 0, 2.0)
-	anim(Art.walk("edda"), "idle_left", Vector2((px + 2) * 32, py * 32 - 16), 0, 2.0)
-	anim(Art.walk("mira"), "walk_right", Vector2((px - 2) * 32, py * 32 - 16), 1, 2.0)
+	var wk := 1.0 if bool(Art.walk_info("aren").get("hd", false)) else 2.0
+	var wo := -32.0 if wk == 1.0 else -16.0
+	anim(Art.walk("aren"), "idle_down", Vector2(px * 32 - (16 if wk == 1.0 else 0), py * 32 + wo), 0, wk)
+	anim(Art.walk("edda"), "idle_left", Vector2((px + 2) * 32 - (16 if wk == 1.0 else 0), py * 32 + wo), 0, wk)
+	anim(Art.walk("mira"), "walk_right", Vector2((px - 2) * 32 - (16 if wk == 1.0 else 0), py * 32 + wo), 1, wk)
 	await shot(tree, "map_" + map_id)
 
 
