@@ -128,6 +128,9 @@
 
   X.enemyBattler = function (id, e) {
     const def = e.sprite || { type: 'slime' };
+    if (A.monster128Body && A.monster128Body(id)) {
+      return { url: battlerSheet(function (pose, f) { return A.monster128(id, def, pose, f).toCanvas(); }, 128, 128), w: 128, h: 128, px: true };
+    }
     const size = +def.size || 1;
     const boss = !!e.boss;
     if (HUMANOID[def.type] && def.type !== 'skeleton') {

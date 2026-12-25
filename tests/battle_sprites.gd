@@ -65,7 +65,7 @@ func run(t: SceneTree) -> void:
 	var pre := "" if tag == "" else tag + "_"
 	save("%s/%smenu.png" % [SHOTS, pre])
 	if tag == "":
-		save("%s/batalha_sprites_mapa.png" % OUT)
+		save("%s/batalha_polida.png" % OUT)
 	var aren: Dictionary = battle.allies[0]
 	var target: Dictionary = battle.enemies[0]
 	target["stats"]["hp"] = 9999
@@ -93,7 +93,7 @@ func run(t: SceneTree) -> void:
 			await sleep(0.04)
 			save("%s/%sgolpe.png" % [SHOTS, pre])
 			if tag == "":
-				save("%s/batalha_sprites_golpe.png" % OUT)
+				save("%s/batalha_polida_golpe.png" % OUT)
 	for k in 8:
 		await sleep(1.0 / 24.0)
 		frames += 1

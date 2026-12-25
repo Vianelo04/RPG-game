@@ -11,7 +11,7 @@ const BATTLE128_DIR := "res://assets/battle128"
 const MAP_BATTLER_ALIAS := {
 	"chefe_contrabando": "mao_torta", "capitao_varrick": "varrick", "caelum_arauto": "caelum_herald",
 	"lyra_corrompida": "lyra_ash", "cavaleiro_aldren": "cavaleiro_aldren", "kael_rival": "kael",
-	"bandido_trilha": "orlo", "soldado_rubro": "guarda", "besteiro_rubro": "ruy",
+	"bandido_trilha": "orlo", "mao_torta": "mao_torta", "caelum": "caelum", "soldado_rubro": "guarda", "besteiro_rubro": "ruy",
 }
 const MAP_BATTLER_FOOT := 124
 
@@ -321,6 +321,11 @@ func battler_size(id: String) -> Vector2i:
 	var e: Dictionary = files.get(id, files.get(FALLBACK_BATTLER, {}))
 	var fr: Array = e.get("frame", [48, 48])
 	return Vector2i(int(fr[0]), int(fr[1]))
+
+
+func battler_px(id: String) -> bool:
+	var files: Dictionary = _m("battler").get("files", {})
+	return bool(files.get(id, {}).get("px", false))
 
 
 func battler_res(id: String) -> float:

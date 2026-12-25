@@ -276,12 +276,16 @@ func _apply_map() -> void:
 func _draw() -> void:
 	if gone:
 		return
-	var w := maxf(10.0, width() * 0.38)
-	var a := 0.38 * clampf(1.0 - lift / 120.0, 0.3, 1.0)
+	var w := maxf(12.0, width() * 0.5)
+	var a := clampf(1.0 - lift / 120.0, 0.3, 1.0)
 	if dissolve_v > 0.0:
 		a *= 1.0 - dissolve_v
-	draw_set_transform(Vector2(cx(), -1), 0.0, Vector2(1.0, 0.22))
-	draw_circle(Vector2.ZERO, w, Color(0.0, 0.02, 0.05, a))
+	var sc := 1.0 - clampf(lift / 160.0, 0.0, 0.4)
+	var col := Color(0.05, 0.02, 0.09)
+	draw_set_transform(Vector2(cx(), -1), 0.0, Vector2(sc, 0.26 * sc))
+	draw_circle(Vector2.ZERO, w, Color(col, 0.16 * a), true, -1.0, false)
+	draw_circle(Vector2.ZERO, w * 0.78, Color(col, 0.18 * a), true, -1.0, false)
+	draw_circle(Vector2.ZERO, w * 0.52, Color(col, 0.2 * a), true, -1.0, false)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 

@@ -33,6 +33,37 @@ async function main() {
     console.log('fx sprites: ' + n);
     return;
   }
+  if (process.argv.includes('monsters')) {
+    const D = loadData(ROOT);
+    const ids = await page.evaluate(() => G.Art.monster128Ids);
+    const mpath = path.join(OUT, 'manifest.json');
+    const man = JSON.parse(fs.readFileSync(mpath, 'utf8'));
+    for (const id of ids) {
+      if (!D.enemies[id]) continue;
+      const url = await page.evaluate(([id, def]) => {
+        const P = G.Art.Export.POSES;
+        const mc = G.Art.makeCanvas(128 * 5, 128 * P.length);
+        P.forEach((p, r) => { for (let f = 0; f < p[1]; f++) mc.ctx.drawImage(G.Art.monster128(id, def, p[0], f).toCanvas(), f * 128, r * 128); });
+        return mc.canvas.toDataURL();
+      }, [id, D.enemies[id].sprite || { type: 'slime' }]);
+      savePng(path.join(OUT, 'battlers', 'enemy_' + id + '.png'), url);
+      man.battler.files[id] = { file: 'res://assets/battlers/enemy_' + id + '.png', frame: [128, 128], facing: 'right', hd: false, px: true };
+    }
+    fs.writeFileSync(mpath, JSON.stringify(man, null, 1));
+    await browser.close();
+    console.log('monsters: ' + ids.length);
+    return;
+  }
+  if (process.argv.includes('bg')) {
+    const names = await page.evaluate(() => G.Art.bgNames);
+    for (const n of names) {
+      const L = await page.evaluate((n) => G.Art.Export.bg(n), n);
+      L.forEach((u, i) => savePng(path.join(OUT, 'bg', n + '_' + i + '.png'), u));
+    }
+    await browser.close();
+    console.log('bg sets: ' + names.length);
+    return;
+  }
   await page.evaluate(() => { G.Art.DITHER_K = 4; G.Art.PORTRAIT_BARE = true; });
   const info = await page.evaluate(() => ({
     tiles: G.Art.tileInfo,
@@ -74,7 +105,7 @@ async function main() {
     const b = await page.evaluate(([id, e]) => G.Art.Export.enemyBattler(id, e), [id, e]);
     const fname = 'enemy_' + id;
     savePng(path.join(OUT, 'battlers', fname + '.png'), b.url);
-    manifest.battler.files[id] = { file: 'res://assets/battlers/' + fname + '.png', frame: [b.w, b.h], facing: 'right', hd: true };
+    manifest.battler.files[id] = b.px ? { file: 'res://assets/battlers/' + fname + '.png', frame: [b.w, b.h], facing: 'right', hd: false, px: true } : { file: 'res://assets/battlers/' + fname + '.png', frame: [b.w, b.h], facing: 'right', hd: true };
     process.stdout.write('+');
   }
   for (const ts of info.tiles.sets) {

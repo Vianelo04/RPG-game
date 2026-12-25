@@ -567,7 +567,8 @@
      128
     ],
     "facing": "right",
-    "hd": true
+    "hd": false,
+    "px": true
    },
    "limo_orvalho": {
     "file": "res://assets/battlers/enemy_limo_orvalho.png",
@@ -576,7 +577,8 @@
      128
     ],
     "facing": "right",
-    "hd": true
+    "hd": false,
+    "px": true
    },
    "morcego_vaga": {
     "file": "res://assets/battlers/enemy_morcego_vaga.png",
@@ -594,7 +596,8 @@
      128
     ],
     "facing": "right",
-    "hd": true
+    "hd": false,
+    "px": true
    },
    "lobinho_cinza": {
     "file": "res://assets/battlers/enemy_lobinho_cinza.png",
@@ -603,7 +606,8 @@
      128
     ],
     "facing": "right",
-    "hd": true
+    "hd": false,
+    "px": true
    },
    "vagalume_cinza": {
     "file": "res://assets/battlers/enemy_vagalume_cinza.png",
@@ -621,7 +625,8 @@
      128
     ],
     "facing": "right",
-    "hd": true
+    "hd": false,
+    "px": true
    },
    "cogumelo_sussurro": {
     "file": "res://assets/battlers/enemy_cogumelo_sussurro.png",
@@ -630,7 +635,8 @@
      128
     ],
     "facing": "right",
-    "hd": true
+    "hd": false,
+    "px": true
    },
    "bandido_trilha": {
     "file": "res://assets/battlers/enemy_bandido_trilha.png",
@@ -675,7 +681,8 @@
      128
     ],
     "facing": "right",
-    "hd": true
+    "hd": false,
+    "px": true
    },
    "golem_seixo": {
     "file": "res://assets/battlers/enemy_golem_seixo.png",
@@ -720,7 +727,8 @@
      128
     ],
     "facing": "right",
-    "hd": true
+    "hd": false,
+    "px": true
    },
    "espirito_geada": {
     "file": "res://assets/battlers/enemy_espirito_geada.png",
@@ -792,7 +800,8 @@
      128
     ],
     "facing": "right",
-    "hd": true
+    "hd": false,
+    "px": true
    },
    "sacerdote_rubro": {
     "file": "res://assets/battlers/enemy_sacerdote_rubro.png",
@@ -990,7 +999,8 @@
      128
     ],
     "facing": "right",
-    "hd": true
+    "hd": false,
+    "px": true
    },
    "cervo_boreal": {
     "file": "res://assets/battlers/enemy_cervo_boreal.png",
@@ -1035,7 +1045,8 @@
      128
     ],
     "facing": "right",
-    "hd": true
+    "hd": false,
+    "px": true
    },
    "cinza_primeva": {
     "file": "res://assets/battlers/enemy_cinza_primeva.png",
@@ -1044,7 +1055,8 @@
      128
     ],
     "facing": "right",
-    "hd": true
+    "hd": false,
+    "px": true
    },
    "espectro_faminto": {
     "file": "res://assets/battlers/enemy_espectro_faminto.png",
@@ -1089,7 +1101,8 @@
      128
     ],
     "facing": "right",
-    "hd": true
+    "hd": false,
+    "px": true
    },
    "arauto_faminto": {
     "file": "res://assets/battlers/enemy_arauto_faminto.png",
@@ -1251,7 +1264,8 @@
      128
     ],
     "facing": "right",
-    "hd": true
+    "hd": false,
+    "px": true
    },
    "gaivota_cinza": {
     "file": "res://assets/battlers/enemy_gaivota_cinza.png",
@@ -1296,7 +1310,8 @@
      128
     ],
     "facing": "right",
-    "hd": true
+    "hd": false,
+    "px": true
    },
    "lobo_carvao": {
     "file": "res://assets/battlers/enemy_lobo_carvao.png",
@@ -1305,7 +1320,8 @@
      128
     ],
     "facing": "right",
-    "hd": true
+    "hd": false,
+    "px": true
    },
    "toupeira_cinza": {
     "file": "res://assets/battlers/enemy_toupeira_cinza.png",

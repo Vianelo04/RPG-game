@@ -17,6 +17,10 @@ const ENEMY_SLOTS := {
 	5: [Vector2(288, 236), Vector2(226, 262), Vector2(160, 236), Vector2(96, 262), Vector2(38, 236)],
 	6: [Vector2(290, 236), Vector2(236, 262), Vector2(180, 236), Vector2(124, 262), Vector2(70, 236), Vector2(24, 262)],
 }
+const MAP_ALLY_SLOTS := [Vector2(460, 232), Vector2(504, 249), Vector2(548, 229), Vector2(590, 247)]
+const MAP_ROWS := [236.0, 250.0, 228.0, 246.0, 232.0, 250.0]
+const MAP_FRONT := 280.0
+const MAP_LEFT := 14.0
 const BOSS_SLOT := Vector2(148, 262)
 const BOSS_ESCORTS := [Vector2(296, 234), Vector2(334, 262), Vector2(276, 270), Vector2(36, 238)]
 const AMBIENT := {
@@ -211,10 +215,21 @@ func _build_stage() -> void:
 		bg_root.add_child(ground)
 	var amb: Dictionary = AMBIENT.get(bg_name, AMBIENT["field"])
 	BattleFx.spawn_particles(bg_root, Vector2(320, 160), {"amount": int(amb["amount"]), "one_shot": false, "explosive": 0.0, "colors": amb["colors"], "vmin": 2, "vmax": 10, "gravity": amb["gravity"], "life": 6.0, "box": Vector2(340, 130), "smin": 1, "smax": 1, "add": amb.get("add", false)})
-	var floor_shade := ColorRect.new()
-	floor_shade.color = Color(0.0, 0.02, 0.06, 0.18)
-	floor_shade.position = Vector2(-40, 262)
-	floor_shade.size = Vector2(720, 140)
+	var grad := Gradient.new()
+	grad.set_color(0, Color(0.0, 0.02, 0.06, 0.0))
+	grad.set_color(1, Color(0.0, 0.02, 0.06, 0.26))
+	var gtex := GradientTexture2D.new()
+	gtex.gradient = grad
+	gtex.fill_from = Vector2(0, 0)
+	gtex.fill_to = Vector2(0, 1)
+	gtex.width = 8
+	gtex.height = 64
+	var floor_shade := TextureRect.new()
+	floor_shade.texture = gtex
+	floor_shade.stretch_mode = TextureRect.STRETCH_SCALE
+	floor_shade.position = Vector2(-40, 244)
+	floor_shade.size = Vector2(720, 156)
+	floor_shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bg_root.add_child(floor_shade)
 	units_root = Node2D.new()
 	units_root.name = "Units"
@@ -281,6 +296,8 @@ func unit_scale(u: Dictionary) -> float:
 	var sz := Art.battler_size(id)
 	if BattleUnit.map_sprites:
 		return map_scale(u, id, sz)
+	if Art.battler_px(id):
+		return 1.0
 	if Art.battler_res(id) > 1.0:
 		if u.get("side") != "ally" and not u.get("boss", false) and enemies.size() >= 4:
 			return 0.75
@@ -305,6 +322,9 @@ func map_scale(u: Dictionary, id: String, sz: Vector2i) -> float:
 
 
 func layout() -> void:
+	if BattleUnit.map_sprites:
+		_map_layout()
+		return
 	for i in allies.size():
 		var v := view(allies[i])
 		if v:
@@ -334,11 +354,77 @@ func layout() -> void:
 				var big := v3.width() > 90.0
 				if big and enemies.size() <= 2:
 					v3.home.x -= 20.0
-	if BattleUnit.map_sprites:
-		for v in views.values():
-			v.home.y = roundf(222.0 + (v.home.y - 226.0) * 0.75)
 	for v in views.values():
 		v._apply()
+
+
+func _map_layout() -> void:
+	for i in allies.size():
+		var v := view(allies[i])
+		if v:
+			v.home = MAP_ALLY_SLOTS[mini(i, MAP_ALLY_SLOTS.size() - 1)]
+	var list: Array = []
+	var boss_v: BattleUnit = null
+	for e in enemies:
+		var ev := view(e)
+		if ev == null:
+			continue
+		if e.get("boss", false) and boss_v == null:
+			boss_v = ev
+		else:
+			list.append(ev)
+	var front := MAP_FRONT
+	var left := MAP_LEFT
+	if boss_v != null:
+		var bw := boss_v.width()
+		var bx := clampf(MAP_FRONT - 84.0 - bw * 0.5, 30.0 + bw * 0.5, 180.0) if not list.is_empty() else clampf(MAP_FRONT - 50.0 - bw * 0.5, 30.0 + bw * 0.5, 210.0)
+		boss_v.home = Vector2(bx - boss_v.cx(), 246.0)
+		var bl := bx - bw * 0.5
+		var br := bx + bw * 0.5
+		var fwd: Array = []
+		var back: Array = []
+		for i in list.size():
+			if i % 2 == 0 or bl < 90.0:
+				fwd.append(list[i])
+			else:
+				back.append(list[i])
+		_map_line(fwd, MAP_FRONT + float(maxi(fwd.size() - 2, 0)) * 12.0, maxf(br - 24.0, 150.0), [232.0, 250.0])
+		_map_line(back, maxf(bl + 24.0, 70.0), left, [228.0, 248.0])
+	else:
+		_map_line(list, front + float(maxi(list.size() - 3, 0)) * 12.0, left, MAP_ROWS)
+	for v in views.values():
+		v._apply()
+
+
+func _map_line(list: Array, right: float, left: float, rows: Array) -> void:
+	var n := list.size()
+	if n == 0:
+		return
+	var xs: Array = []
+	var x := 0.0
+	var prev_w := 0.0
+	for i in n:
+		var v: BattleUnit = list[i]
+		var w := v.width()
+		if i > 0:
+			x -= maxf(46.0, (prev_w + w) * 0.5 * 0.92)
+		xs.append(x)
+		prev_w = w
+	var w0: float = (list[0] as BattleUnit).width()
+	var wl: float = (list[n - 1] as BattleUnit).width()
+	var span: float = -float(xs[n - 1])
+	var room := (right - w0 * 0.5) - (left + wl * 0.5)
+	var k := 1.0
+	if span > room and span > 0.0:
+		k = room / span
+	var x0 := right - w0 * 0.5
+	if n == 1:
+		x0 = minf(x0, (right + left) * 0.5 + 40.0)
+	for i in n:
+		var v2: BattleUnit = list[i]
+		var cxp := x0 + float(xs[i]) * k
+		var ry: float = rows[i % rows.size()] if n > 1 else 244.0
+		v2.home = Vector2(roundf(cxp - v2.cx()), ry)
 
 
 func outcome() -> String:
