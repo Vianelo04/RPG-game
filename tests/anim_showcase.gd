@@ -31,6 +31,8 @@ func run(t: SceneTree) -> void:
 	var third := "mira"
 	if shot in ["kael", "lyra", "tova"]:
 		third = shot
+	elif shot == "vitoria":
+		third = "kael"
 	elif shot == "herois_b":
 		third = "lyra"
 	var crew := ["aren", "brann", third]
@@ -71,7 +73,7 @@ func run(t: SceneTree) -> void:
 	elif shot == "lyra":
 		foes = ["esqueleto_mineiro", "cavaleiro_ossos", "afogado"]
 		bg = "cave"
-	elif shot == "brann_atk":
+	elif shot == "brann_atk" or shot == "brann_axe":
 		foes = ["desertor_rubro", "mago_rubro", "saqueador_ambar"]
 		bg = "desert"
 	elif shot == "boss_a":
@@ -162,6 +164,8 @@ func run(t: SceneTree) -> void:
 			await battle._do_skill(mira, {"info": Combat.basic_attack(mira), "targets": [battle.enemies[0]]})
 		"brann_atk":
 			await battle._do_skill(brann, {"info": Combat.basic_attack(brann), "targets": [battle.enemies[0]]})
+		"brann_axe":
+			await battle._do_skill(brann, {"info": Combat.skill_info(brann, "brann_quebra_armadura", 1), "targets": [battle.enemies[0]]})
 		"lyra":
 			await battle._do_skill(mira, {"info": Combat.skill_info(mira, "lyra_lanca_aurora", 1), "targets": [battle.enemies[1]]})
 		"inimigo":

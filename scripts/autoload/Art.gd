@@ -461,7 +461,16 @@ func _pose_meta(walk_id: String) -> Dictionary:
 		out["foot_y"] = int(d["foot_y"])
 	if d.get("float") is float or d.get("float") is int:
 		out["float"] = int(d["float"])
+	if d.get("victory") is String:
+		out["victory"] = str(d["victory"])
 	return out
+
+
+func _pose_key(fname: String) -> String:
+	for k in POSE_NAMES:
+		if (POSE_NAMES[k] as Array).has(fname):
+			return k
+	return ""
 
 
 func _pose_file(walk_id: String, key: String) -> String:
@@ -600,10 +609,28 @@ func map_battler(walk_id: String, ally: bool) -> SpriteFrames:
 	add.call("hurt", [pt.get("dano", idle_t)], 1.0, false, [0.0 if pt.has("dano") else -0.28])
 	add.call("dead", [pt.get("derrota", idle_t)], 1.0, false, [0.0])
 	add.call("guard", [guard_t], 1.0, false, [0.0 if pt.has("guarda") else -0.08])
+	var vjump := false
+	var vk := _pose_key(str(meta.get("victory", "")))
+	if vk == "" or not pt.has(vk):
+		vk = "guarda"
 	if pt.has("vitoria"):
 		add.call("victory", [pt["vitoria"], tex_of.call(_breath(poses["vitoria"]))], 2.0, true, [])
+	elif full and pt.has(vk):
+		add.call("victory", [pt[vk], tex_of.call(_breath(poses[vk]))], 2.0, true, [])
+		vjump = true
 	else:
 		add.call("victory", [tex_of.call(front_img), tex_of.call(_breath(front_img))], 2.0, true, [0.0, 0.0])
+	var dash := false
+	if full and pt.has("c1"):
+		add.call("dash", [pt["c1"]], 1.0, false, [])
+		add.call("retreat", [guard_t], 1.0, false, [])
+		dash = true
+	for sk in sq:
+		if str(sk) in ["ataque", "attack", "magia", "magic", "cast"] or sf.has_animation(str(sk)):
+			continue
+		var xs: Array = seq_of.call(sq[sk] if sq[sk] is Array else [], [])
+		if not xs.is_empty():
+			add.call(str(sk), xs, 12.0, false, [])
 	if pt.has("salto"):
 		add.call("jump", [pt["salto"]], 1.0, false, [])
 	if pt.has("giro"):
@@ -614,6 +641,8 @@ func map_battler(walk_id: String, ally: bool) -> SpriteFrames:
 	sf.set_meta("dano", pt.has("dano"))
 	sf.set_meta("derrota", pt.has("derrota"))
 	sf.set_meta("full", full)
+	sf.set_meta("dash", dash)
+	sf.set_meta("vjump", vjump)
 	_frames[key] = sf
 	return sf
 

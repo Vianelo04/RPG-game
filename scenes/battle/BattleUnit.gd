@@ -5,6 +5,7 @@ const SHADER := preload("res://scenes/battle/battle_unit.gdshader")
 const FLYERS := ["bat", "spirit"]
 
 const MAP_SCALE := 1.0
+const POSE_ALIAS := {"axe": "attack", "dash": "attack", "retreat": "guard"}
 
 static var _bbox_cache: Dictionary = {}
 static var map_sprites := true
@@ -69,6 +70,13 @@ var _sq_tw: Tween
 var _hurt_seq := 0
 var pose_dano := false
 var pose_ko := false
+var dash_mode := false
+var vjump := false
+var hop_y := 0.0
+var _hop_go := 0.0
+var _hop_len := 0.0
+var _ghost_t := 0.0
+var _vic_seq := 0
 
 
 func setup(unit: Dictionary, scale_px: float = 2.0) -> void:
@@ -88,6 +96,8 @@ func setup(unit: Dictionary, scale_px: float = 2.0) -> void:
 		fw = int(sfm.get_meta("fw", 128))
 		pose_dano = bool(sfm.get_meta("dano", false))
 		pose_ko = bool(sfm.get_meta("derrota", false))
+		dash_mode = bool(sfm.get_meta("dash", false))
+		vjump = bool(sfm.get_meta("vjump", false))
 		fh = int(sfm.get_meta("fh", Art.MAP_BATTLER_FOOT))
 	else:
 		var size := Art.battler_size(art_id)
@@ -216,7 +226,7 @@ func _walk_ok() -> bool:
 	if dead_done or not u.get("alive", false):
 		return false
 	if _explicit == "idle" or _explicit == "attack:0" or _explicit == "walk":
-		return lift < 14.0
+		return dash_mode or lift < 14.0
 	return false
 
 
@@ -224,6 +234,9 @@ func _auto_walk() -> void:
 	var p := home + off
 	var d := p - _last_pos
 	_last_pos = p
+	if dash_mode:
+		_auto_dash(d)
+		return
 	if absf(d.x) > 0.12 and _walk_ok():
 		_move_n += 1
 		_still_n = 0
@@ -244,7 +257,61 @@ func _auto_walk() -> void:
 				_end_walk(true)
 
 
+func _auto_dash(d: Vector2) -> void:
+	var dt := get_process_delta_time()
+	if absf(d.x) > 0.12 and _walk_ok():
+		_still_n = 0
+		var back := signf(d.x) != signf(facing)
+		var anim := "retreat" if back else "dash"
+		if not walking:
+			_walk_restore = [spr.animation, spr.frame, spr.is_playing()]
+			walking = true
+			_hop_len = 0.0
+			_ghost_t = 0.0
+			if fx_host:
+				BattleFx.dust_puff(fx_host, feet() + Vector2(cx(), 0), -signf(d.x), 5, 0.9)
+		if spr.animation != anim:
+			spr.play(anim)
+			spr.speed_scale = 1.0
+		walk_back = false
+		if back:
+			_hop_step(absf(d.x))
+		else:
+			hop_y = 0.0
+			_ghost_t -= dt
+			if _ghost_t <= 0.0:
+				_ghost_t = 0.035
+				afterimage(get_parent(), Color(0.75, 0.88, 1.0, 0.38))
+				if fx_host and lift < 4.0:
+					BattleFx.dust_puff(fx_host, feet() + Vector2(cx(), 0), -signf(d.x), 2, 0.6)
+	elif walking:
+		_still_n += 1
+		if _still_n >= 3:
+			_end_walk(true)
+
+
+func _hop_step(dx: float) -> void:
+	if lift > 0.5:
+		_hop_len = 0.0
+		hop_y = 0.0
+		return
+	if _hop_len <= 0.0:
+		var rem := absf(off.x) + dx
+		var n := clampi(roundi(rem / 70.0), 1, 2)
+		_hop_len = maxf(rem / float(n), 12.0)
+		_hop_go = 0.0
+	var k0 := floori(_hop_go / _hop_len)
+	_hop_go += dx
+	var k1 := floori(_hop_go / _hop_len)
+	hop_y = absf(sin(PI * _hop_go / _hop_len)) * 7.0
+	if k1 != k0 and fx_host:
+		BattleFx.dust_puff(fx_host, feet() + Vector2(cx(), 0), facing, 3, 0.7)
+		squash(1.12, 0.9, 0.12)
+
+
 func _end_walk(restore: bool) -> void:
+	hop_y = 0.0
+	_hop_len = 0.0
 	if not walking:
 		return
 	walking = false
@@ -270,7 +337,9 @@ func _apply() -> void:
 	var bob := 0.0
 	if hover and not dead_done:
 		bob = round(sin(hover_t * 3.0) * 3.0) - 6.0
-	spr.position = Vector2(0, round(-lift - air + bob))
+	if vjump and spr.animation == "victory" and not dead_done:
+		bob -= round(absf(sin(hover_t * 3.4)) * 2.0)
+	spr.position = Vector2(0, round(-lift - air - hop_y + bob))
 	spr.scale = Vector2(px_scale * sq.x, px_scale * sq.y)
 	if map_mode:
 		_apply_map()
@@ -333,6 +402,8 @@ func _draw() -> void:
 
 
 func pose(p: String) -> void:
+	if spr != null and not spr.sprite_frames.has_animation(p):
+		p = str(POSE_ALIAS.get(p, p))
 	if spr == null or not spr.sprite_frames.has_animation(p):
 		return
 	if dead_done and p != "dead" and not u.get("alive", false):
@@ -342,6 +413,8 @@ func pose(p: String) -> void:
 		_end_walk(false)
 	var was := spr.animation
 	spr.play(p)
+	if p == "victory" and vjump and was != "victory":
+		_victory_hop()
 	if p == "idle" or p == "victory":
 		var hsh := absi(hash(art_id + str(u.get("uid", 0))))
 		spr.speed_scale = 0.82 + float(hsh % 7) * 0.06
@@ -352,7 +425,24 @@ func pose(p: String) -> void:
 		spr.speed_scale = 1.0
 
 
+func _victory_hop() -> void:
+	_vic_seq += 1
+	var seq := _vic_seq
+	var hsh := absi(hash(art_id))
+	await get_tree().create_timer(0.05 + float(hsh % 5) * 0.06, false).timeout
+	if not is_instance_valid(self) or seq != _vic_seq or spr.animation != "victory":
+		return
+	squash(1.15, 0.86, 0.12)
+	var tw := set_air(20.0, 0.2, Tween.EASE_OUT)
+	await tw.finished
+	if not is_instance_valid(self) or seq != _vic_seq:
+		return
+	await land(0.18, 0.7)
+
+
 func frame(p: String, i: int) -> void:
+	if spr != null and not spr.sprite_frames.has_animation(p):
+		p = str(POSE_ALIAS.get(p, p))
 	if spr == null or not spr.sprite_frames.has_animation(p):
 		return
 	if map_mode:
