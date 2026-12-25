@@ -17,7 +17,7 @@ const ENEMY_SLOTS := {
 	5: [Vector2(288, 236), Vector2(226, 262), Vector2(160, 236), Vector2(96, 262), Vector2(38, 236)],
 	6: [Vector2(290, 236), Vector2(236, 262), Vector2(180, 236), Vector2(124, 262), Vector2(70, 236), Vector2(24, 262)],
 }
-const MAP_ALLY_SLOTS := [Vector2(460, 232), Vector2(504, 249), Vector2(548, 229), Vector2(590, 247)]
+const MAP_ALLY_SLOTS := [Vector2(440, 232), Vector2(496, 250), Vector2(552, 230), Vector2(602, 248)]
 const MAP_ROWS := [236.0, 250.0, 228.0, 246.0, 232.0, 250.0]
 const MAP_FRONT := 238.0
 const MAP_LEFT := 14.0
@@ -380,6 +380,13 @@ func _map_layout() -> void:
 	var left := MAP_LEFT
 	if boss_v != null:
 		var bw := boss_v.width()
+		if bw > 110.0 and not list.is_empty():
+			var bxl := MAP_LEFT + bw * 0.5 + 6.0
+			boss_v.home = Vector2(roundf(bxl - boss_v.cx()), 244.0)
+			_map_line(list, MAP_FRONT + 36.0 + float(maxi(list.size() - 2, 0)) * 10.0, bxl + bw * 0.5 - bw * 0.36, [252.0, 238.0, 258.0, 242.0])
+			for v0 in views.values():
+				v0._apply()
+			return
 		var bx := clampf(MAP_FRONT - 84.0 - bw * 0.5, 30.0 + bw * 0.5, 180.0) if not list.is_empty() else clampf(MAP_FRONT - 50.0 - bw * 0.5, 30.0 + bw * 0.5, 210.0)
 		boss_v.home = Vector2(bx - boss_v.cx(), 246.0)
 		var bl := bx - bw * 0.5

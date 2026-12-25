@@ -9,6 +9,8 @@ const SHEETS := [
 	{"file": "inimigos_estilo_3_norte_imperio_veu", "title": "Inimigos comuns: Norte, Imperio, Ruinas e Veu", "ids": ["lobo_neve", "espirito_geada", "urso_gelido", "serpe_gelo", "cacador_cinza", "soldado_rubro", "besteiro_rubro", "mago_rubro", "sacerdote_rubro", "cao_guerra", "sentinela_celeste", "espectro_ruina", "draco_cinza", "cavaleiro_ossos", "harpia_cinza", "acolito_veu", "cavaleiro_veu", "devorador_cinzas", "eco_sombrio", "serpe_cinzas"]},
 	{"file": "inimigos_estilo_4_posjogo", "title": "Inimigos comuns: Pos-jogo", "ids": ["lobo_aurora", "cervo_boreal", "coruja_estelar", "golem_musgo", "fada_boreal", "centelha_errante", "cinza_primeva", "espectro_faminto", "cavaleiro_primevo", "serpe_abissal", "fome_alada", "boca_abissal", "arauto_faminto", "sentinela_vazio", "armadura_viva", "espelho_aurora", "quimera_torre", "cervo_dourado"]},
 	{"file": "inimigos_estilo_5_chefes", "title": "Chefes da historia", "boss": true, "ids": ["lobo_alfa", "rainha_cogumelo", "golem_cristal", "chefe_contrabando", "mao_torta", "colosso_brasa", "harpia_ambar", "kael_rival", "fera_branca", "capitao_varrick", "grifo_negro", "lyra_corrompida", "caelum", "caelum_arauto"]},
+	{"file": "leva2_inimigos", "title": "Leva 2: inimigos novos", "ids": ["capanga_mao", "contrabandista", "saqueador_ambar", "desertor_rubro", "cacador_cinza", "bandido_trilha", "mago_rubro", "sacerdote_rubro", "acolito_veu", "afogado", "esqueleto_mineiro", "cavaleiro_ossos", "limo_orvalho", "morcego_vaga", "lobo_cinzento", "cogumelo_sussurro", "javali_cinza", "broto_espinho"]},
+	{"file": "leva2_chefes", "title": "Leva 2: chefes novos", "boss": true, "ids": ["lobo_alfa", "golem_cristal", "colosso_brasa", "harpia_ambar", "rainha_cogumelo", "devorador_auroras", "sombra_devorador", "eco_lobo_alfa", "eco_golem"]},
 	{"file": "inimigos_estilo_6_chefes_posjogo", "title": "Chefes do pos-jogo", "boss": true, "ids": ["sombra_devorador", "eco_lobo_alfa", "eco_golem", "sentinela_primeva", "eco_varrick", "mestre_forja", "guardiao_corredor", "eco_lyra", "vigia_cume", "eco_caelum", "devorador_auroras", "campeao_aurora"]},
 ]
 
@@ -46,6 +48,8 @@ func run(t: SceneTree) -> void:
 
 
 func _kind(id: String) -> String:
+	if Art.enemy_art(id) != "":
+		return "novo"
 	if Art.map_battler_id(id, false) != "":
 		return "mapa"
 	var files: Dictionary = Art._m("battler").get("files", {})
@@ -178,7 +182,7 @@ func _sheet(sh: Dictionary) -> void:
 			v.home = Vector2(roundf(x - v.cx()), base)
 			v._apply()
 			if it.has("id"):
-				_label(ui, str(it["u"]["name"]), Vector2(x - 74, base + 8), 148, Color("#f4f0e8"), 16)
+				_label(ui, str(it["u"]["name"]), Vector2(x - 74, base + 8), 148, Color("#f4f0e8"), 13 if str(it["u"]["name"]).length() > 17 else 16)
 				_tag(ui, it["kind"], Vector2(x, base + 50))
 				stats[it["kind"]].append(it["id"])
 		var av := BattleUnit.new()

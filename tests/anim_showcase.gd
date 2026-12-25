@@ -28,9 +28,22 @@ func run(t: SceneTree) -> void:
 	Settings.battle_anim = "fast" if fast else "full"
 	Settings.apply()
 	Game.state["members"]["aren"] = Party.make_member("aren", 20)
-	Party.recruit("brann", 20)
-	Party.recruit("mira", 20)
-	Party.set_active(["aren", "brann", "mira"])
+	var third := "mira"
+	if shot in ["kael", "lyra", "tova"]:
+		third = shot
+	elif shot == "herois_b":
+		third = "lyra"
+	var crew := ["aren", "brann", third]
+	if shot == "herois_a":
+		crew = ["aren", "brann", "kael"]
+	elif shot == "herois_b":
+		crew = ["tova", "lyra", "sef"]
+	for c in crew:
+		if c != "aren":
+			Party.recruit(c, 20)
+	if not "mira" in crew:
+		Party.recruit("mira", 20)
+	Party.set_active(crew)
 	for m in Party.active():
 		Stats.heal_full(m)
 	for tid in Db.tutorials:
@@ -49,6 +62,30 @@ func run(t: SceneTree) -> void:
 		bg = "desert"
 	elif shot == "skill3":
 		bg = "castle"
+	elif shot in ["kael", "inimigo", "herois_a"]:
+		foes = ["lobo_cinzento", "bandido_trilha", "lobo_cinzento"]
+		bg = "forest"
+	elif shot == "tova":
+		foes = ["javali_cinza", "capanga_mao", "contrabandista"]
+		bg = "field"
+	elif shot == "lyra":
+		foes = ["esqueleto_mineiro", "cavaleiro_ossos", "afogado"]
+		bg = "cave"
+	elif shot == "brann_atk":
+		foes = ["desertor_rubro", "mago_rubro", "saqueador_ambar"]
+		bg = "desert"
+	elif shot == "boss_a":
+		foes = ["lobo_alfa", "lobo_cinzento", "lobo_cinzento"]
+		bg = "forest"
+	elif shot == "boss_b":
+		foes = ["devorador_auroras"]
+		bg = "castle"
+	elif shot == "boss_c":
+		foes = ["golem_cristal", "esqueleto_mineiro", "morcego_vaga", "limo_orvalho"]
+		bg = "cave"
+	elif shot == "herois_b":
+		foes = ["mago_rubro", "sacerdote_rubro", "acolito_veu", "morcego_vaga"]
+		bg = "ruins"
 	Game.start_battle({"enemies": foes, "bg": bg, "keep_bg": true, "can_flee": false})
 	var n := 0
 	while n < 100:
@@ -117,6 +154,24 @@ func run(t: SceneTree) -> void:
 			await battle._do_skill(a1, {"info": Combat.basic_attack(a1), "targets": [aren]})
 			await battle._death_check()
 			await sleep(0.4)
+		"kael":
+			await battle._do_skill(mira, {"info": Combat.basic_attack(mira), "targets": [battle.enemies[1]]})
+			await sleep(0.3)
+			await battle._do_skill(mira, {"info": Combat.skill_info(mira, "kael_chuva_flechas", 1), "targets": battle.enemies.duplicate()})
+		"tova":
+			await battle._do_skill(mira, {"info": Combat.basic_attack(mira), "targets": [battle.enemies[0]]})
+		"brann_atk":
+			await battle._do_skill(brann, {"info": Combat.basic_attack(brann), "targets": [battle.enemies[0]]})
+		"lyra":
+			await battle._do_skill(mira, {"info": Combat.skill_info(mira, "lyra_lanca_aurora", 1), "targets": [battle.enemies[1]]})
+		"inimigo":
+			await battle._do_skill(battle.enemies[0], {"info": Combat.basic_attack(battle.enemies[0]), "targets": [brann]})
+			await sleep(0.2)
+			await battle._do_skill(battle.enemies[1], {"info": Combat.basic_attack(battle.enemies[1]), "targets": [aren]})
+		"herois_a", "herois_b", "boss_a", "boss_b", "boss_c":
+			await sleep(1.2)
+			var img := get_viewport().get_texture().get_image()
+			img.save_png("/tmp/bsw/%s.png" % shot)
 		"vitoria":
 			for e in battle.enemies:
 				e["alive"] = false

@@ -126,39 +126,81 @@
   "brann": [
    {
     "op": "pose",
+    "p": "guard"
+   },
+   {
+    "op": "squash",
+    "x": 1.12,
+    "y": 0.9,
+    "d": 0.2
+   },
+   {
+    "op": "move",
+    "to": "backoff",
+    "dist": 8,
+    "dur": 0.12,
+    "ease": "out",
+    "dust": true
+   },
+   {
+    "op": "wait",
+    "t": 0.06
+   },
+   {
+    "op": "move",
+    "to": "target",
+    "gap": 0.12,
+    "dur": 0.2,
+    "ease": "in",
+    "ghosts": true,
     "p": "attack",
-    "f": 0
+    "f": 1,
+    "gc": "#d8e4f0"
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 2
    },
    {
     "op": "squash",
     "x": 0.9,
-    "y": 1.1
+    "y": 1.1,
+    "d": 0.14
    },
    {
     "op": "wait",
     "t": 0.12
    },
    {
-    "op": "move",
-    "to": "target",
-    "ghosts": true,
-    "dur": 0.2,
-    "arc": 0,
-    "p": "attack",
-    "f": 0,
-    "gap": 0.15,
-    "ease": "in"
-   },
-   {
     "op": "pose",
     "p": "attack",
-    "f": 1
+    "f": 3
+   },
+   {
+    "op": "squash",
+    "x": 1.18,
+    "y": 0.86,
+    "d": 0.14
+   },
+   {
+    "op": "arc",
+    "at": "self",
+    "dx": 20,
+    "dy": -4,
+    "r": 32,
+    "wd": 12,
+    "a0": -120,
+    "a1": 80,
+    "c": "#e8eef8",
+    "life": 0.24
    },
    {
     "op": "hit",
     "fx": "hit",
     "shake": 3,
-    "stop": 0.06
+    "stop": 0.07,
+    "p": 0.7
    },
    {
     "op": "shock",
@@ -167,11 +209,28 @@
    },
    {
     "op": "wait",
-    "t": 0.18
+    "t": 0.1
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 4
+   },
+   {
+    "op": "kb",
+    "d": 10,
+    "out": 0.1,
+    "hold": 0.08,
+    "back": 0.2
+   },
+   {
+    "op": "wait",
+    "t": 0.2
    },
    {
     "op": "back",
-    "dur": 0.3
+    "hop": 0.5,
+    "walk_t": 0.28
    }
   ],
   "sef": [
@@ -263,9 +322,43 @@
     "f": 0
    },
    {
+    "op": "wait",
+    "t": 0.05
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 1
+   },
+   {
+    "op": "wait",
+    "t": 0.1
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 2
+   },
+   {
     "op": "squash",
-    "x": 1.05,
-    "y": 0.95
+    "x": 0.96,
+    "y": 1.04,
+    "d": 0.12
+   },
+   {
+    "op": "wait",
+    "t": 0.08
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 3
+   },
+   {
+    "op": "fx",
+    "n": "glint",
+    "at": "hand",
+    "s": 1.2
    },
    {
     "op": "wait",
@@ -274,7 +367,13 @@
    {
     "op": "pose",
     "p": "attack",
-    "f": 1
+    "f": 4
+   },
+   {
+    "op": "squash",
+    "x": 1.1,
+    "y": 0.92,
+    "d": 0.12
    },
    {
     "op": "proj",
@@ -284,53 +383,72 @@
    {
     "op": "hit",
     "fx": "hit",
-    "s": 0.8
+    "s": 0.8,
+    "p": 0.8
+   },
+   {
+    "op": "wait",
+    "t": 0.22
    },
    {
     "op": "pose",
     "p": "attack",
-    "f": 2
+    "f": 0
    },
    {
     "op": "wait",
-    "t": 0.12
+    "t": 0.06
    }
   ],
   "tova": [
    {
-    "op": "move",
-    "to": "target",
-    "ghosts": true,
-    "dur": 0.24,
-    "arc": 14,
-    "p": "attack",
-    "f": 0
-   },
-   {
     "op": "pose",
     "p": "attack",
-    "f": 0
+    "f": 1
    },
    {
     "op": "squash",
-    "x": 0.9,
-    "y": 1.12
+    "x": 1.14,
+    "y": 0.86,
+    "d": 0.2
    },
    {
     "op": "wait",
-    "t": 0.12
+    "t": 0.14
+   },
+   {
+    "op": "move",
+    "to": "target",
+    "ghosts": true,
+    "dur": 0.26,
+    "arc": 18,
+    "gap": 0.14,
+    "ease": "in",
+    "p": "attack",
+    "f": 2,
+    "gc": "#ffb07a"
+   },
+   {
+    "op": "wait",
+    "t": 0.06
    },
    {
     "op": "pose",
     "p": "attack",
-    "f": 2
+    "f": 3
+   },
+   {
+    "op": "squash",
+    "x": 1.22,
+    "y": 0.8,
+    "d": 0.16
    },
    {
     "op": "hit",
     "fx": "hit_big",
     "s": 0.8,
     "shake": 4,
-    "stop": 0.07
+    "stop": 0.08
    },
    {
     "op": "shock",
@@ -346,37 +464,64 @@
    },
    {
     "op": "wait",
+    "t": 0.14
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 4
+   },
+   {
+    "op": "wait",
     "t": 0.2
    },
    {
     "op": "back",
-    "dur": 0.32
+    "hop": 0.5,
+    "walk_t": 0.3
    }
   ],
   "lyra": [
-   {
-    "op": "pose",
-    "p": "cast"
-   },
-   {
-    "op": "circle",
-    "n": "circle_holy",
-    "dur": 0.5
-   },
-   {
-    "op": "wait",
-    "t": 0.25
-   },
    {
     "op": "pose",
     "p": "attack",
     "f": 1
    },
    {
+    "op": "circle",
+    "n": "circle_holy",
+    "dur": 0.45,
+    "s": 0.6
+   },
+   {
+    "op": "wait",
+    "t": 0.2
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 2
+   },
+   {
+    "op": "wait",
+    "t": 0.06
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 3
+   },
+   {
+    "op": "squash",
+    "x": 1.12,
+    "y": 0.9,
+    "d": 0.14
+   },
+   {
     "op": "proj",
     "n": "orb_holy",
     "dur": 0.22,
-    "arc": 16
+    "arc": 12
    },
    {
     "op": "hit",
@@ -386,6 +531,15 @@
    {
     "op": "wait",
     "t": 0.1
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 4
+   },
+   {
+    "op": "wait",
+    "t": 0.14
    }
   ]
  },
@@ -1301,6 +1455,11 @@
     "gc": "#bfe0ff"
    },
    {
+    "op": "pose",
+    "p": "attack",
+    "f": 4
+   },
+   {
     "op": "spikes",
     "at": "tfront",
     "r": 46,
@@ -1360,8 +1519,14 @@
   "brann_provocar": [
    {
     "op": "pose",
-    "p": "attack",
-    "f": 1
+    "p": "cast",
+    "f": 2
+   },
+   {
+    "op": "squash",
+    "x": 0.9,
+    "y": 1.1,
+    "d": 0.16
    },
    {
     "op": "fx",
@@ -1410,7 +1575,8 @@
   "brann_muralha": [
    {
     "op": "pose",
-    "p": "guard"
+    "p": "cast",
+    "f": 1
    },
    {
     "op": "squash",
@@ -1449,8 +1615,8 @@
   "brann_baluarte": [
    {
     "op": "pose",
-    "p": "attack",
-    "f": 0
+    "p": "cast",
+    "f": 1
    },
    {
     "op": "wait",
@@ -1458,7 +1624,8 @@
    },
    {
     "op": "pose",
-    "p": "guard"
+    "p": "cast",
+    "f": 2
    },
    {
     "op": "shock",
@@ -1486,7 +1653,7 @@
    {
     "op": "pose",
     "p": "attack",
-    "f": 0
+    "f": 1
    },
    {
     "op": "wait",
@@ -1499,13 +1666,13 @@
     "dur": 0.32,
     "arc": 46,
     "p": "attack",
-    "f": 0,
+    "f": 2,
     "gap": 0.2
    },
    {
     "op": "pose",
     "p": "attack",
-    "f": 2
+    "f": 3
    },
    {
     "op": "hit",
@@ -1513,6 +1680,15 @@
     "fx2": "shards",
     "shake": 6,
     "stop": 0.08
+   },
+   {
+    "op": "wait",
+    "t": 0.07
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 4
    },
    {
     "op": "fx",
@@ -1546,8 +1722,14 @@
   "brann_rugido": [
    {
     "op": "pose",
-    "p": "attack",
-    "f": 1
+    "p": "cast",
+    "f": 2
+   },
+   {
+    "op": "squash",
+    "x": 0.9,
+    "y": 1.1,
+    "d": 0.16
    },
    {
     "op": "lines",
@@ -1667,7 +1849,7 @@
    {
     "op": "pose",
     "p": "attack",
-    "f": 2
+    "f": 3
    },
    {
     "op": "proj",
@@ -1675,6 +1857,15 @@
     "path": "drop",
     "dur": 0.25,
     "s": 2.0
+   },
+   {
+    "op": "wait",
+    "t": 0.07
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 4
    },
    {
     "op": "hit",
@@ -1697,7 +1888,7 @@
    {
     "op": "pose",
     "p": "attack",
-    "f": 0
+    "f": 1
    },
    {
     "op": "squash",
@@ -1716,7 +1907,7 @@
    {
     "op": "pose",
     "p": "attack",
-    "f": 2
+    "f": 3
    },
    {
     "op": "hover",
@@ -1739,6 +1930,15 @@
     "at": "feet",
     "s": 1.5,
     "dx": 40
+   },
+   {
+    "op": "wait",
+    "t": 0.07
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 4
    },
    {
     "op": "shock",
@@ -1801,13 +2001,22 @@
      {
       "op": "pose",
       "p": "attack",
-      "f": 1
+      "f": 3
      },
      {
       "op": "hit",
       "fx": "hit",
       "jit": 10,
       "shake": 3
+     },
+     {
+      "op": "wait",
+      "t": 0.07
+     },
+     {
+      "op": "pose",
+      "p": "attack",
+      "f": 4
      },
      {
       "op": "wait",
@@ -1826,7 +2035,7 @@
    {
     "op": "pose",
     "p": "attack",
-    "f": 2
+    "f": 3
    },
    {
     "op": "pillar",
@@ -1840,6 +2049,15 @@
     "shake": 7,
     "stop": 0.1,
     "flash": "#ffffff"
+   },
+   {
+    "op": "wait",
+    "t": 0.07
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 4
    },
    {
     "op": "wait",
@@ -2890,7 +3108,25 @@
    {
     "op": "pose",
     "p": "attack",
-    "f": 0
+    "f": 1
+   },
+   {
+    "op": "wait",
+    "t": 0.08
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 2
+   },
+   {
+    "op": "wait",
+    "t": 0.06
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 3
    },
    {
     "op": "wait",
@@ -2903,7 +3139,7 @@
      {
       "op": "pose",
       "p": "attack",
-      "f": 1
+      "f": 4
      },
      {
       "op": "proj",
@@ -2918,7 +3154,16 @@
      {
       "op": "pose",
       "p": "attack",
-      "f": 0
+      "f": 2
+     },
+     {
+      "op": "wait",
+      "t": 0.04
+     },
+     {
+      "op": "pose",
+      "p": "attack",
+      "f": 3
      },
      {
       "op": "wait",
@@ -2929,7 +3174,7 @@
    {
     "op": "pose",
     "p": "attack",
-    "f": 2
+    "f": 0
    },
    {
     "op": "wait",
@@ -2939,7 +3184,8 @@
   "kael_olho_aguia": [
    {
     "op": "pose",
-    "p": "cast"
+    "p": "cast",
+    "f": 1
    },
    {
     "op": "aura",
@@ -2978,7 +3224,25 @@
    {
     "op": "pose",
     "p": "attack",
-    "f": 0
+    "f": 1
+   },
+   {
+    "op": "wait",
+    "t": 0.08
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 2
+   },
+   {
+    "op": "wait",
+    "t": 0.06
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 3
    },
    {
     "op": "wait",
@@ -2987,7 +3251,13 @@
    {
     "op": "pose",
     "p": "attack",
-    "f": 1
+    "f": 4
+   },
+   {
+    "op": "squash",
+    "x": 1.1,
+    "y": 0.92,
+    "d": 0.12
    },
    {
     "op": "proj",
@@ -3014,7 +3284,25 @@
    {
     "op": "pose",
     "p": "attack",
-    "f": 0
+    "f": 1
+   },
+   {
+    "op": "wait",
+    "t": 0.08
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 2
+   },
+   {
+    "op": "wait",
+    "t": 0.06
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 3
    },
    {
     "op": "charge",
@@ -3023,12 +3311,18 @@
     "lines": false,
     "shake": 0.5,
     "p": "attack",
-    "f": 0
+    "f": 3
    },
    {
     "op": "pose",
     "p": "attack",
-    "f": 1
+    "f": 4
+   },
+   {
+    "op": "squash",
+    "x": 1.1,
+    "y": 0.92,
+    "d": 0.12
    },
    {
     "op": "beam",
@@ -3064,8 +3358,12 @@
   "kael_chuva_flechas": [
    {
     "op": "pose",
-    "p": "attack",
-    "f": 0
+    "p": "cast",
+    "f": 1
+   },
+   {
+    "op": "wait",
+    "t": 0.12
    },
    {
     "op": "wait",
@@ -3073,8 +3371,8 @@
    },
    {
     "op": "pose",
-    "p": "attack",
-    "f": 1
+    "p": "cast",
+    "f": 2
    },
    {
     "op": "proj",
@@ -3115,7 +3413,7 @@
    {
     "op": "pose",
     "p": "attack",
-    "f": 2
+    "f": 0
    },
    {
     "op": "wait",
@@ -3126,7 +3424,25 @@
    {
     "op": "pose",
     "p": "attack",
-    "f": 0
+    "f": 1
+   },
+   {
+    "op": "wait",
+    "t": 0.08
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 2
+   },
+   {
+    "op": "wait",
+    "t": 0.06
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 3
    },
    {
     "op": "wait",
@@ -3135,7 +3451,13 @@
    {
     "op": "pose",
     "p": "attack",
-    "f": 1
+    "f": 4
+   },
+   {
+    "op": "squash",
+    "x": 1.1,
+    "y": 0.92,
+    "d": 0.12
    },
    {
     "op": "proj",
@@ -3199,8 +3521,17 @@
   "kael_flechas_enredantes": [
    {
     "op": "pose",
-    "p": "attack",
+    "p": "cast",
     "f": 1
+   },
+   {
+    "op": "wait",
+    "t": 0.12
+   },
+   {
+    "op": "pose",
+    "p": "cast",
+    "f": 2
    },
    {
     "op": "proj",
@@ -3252,7 +3583,25 @@
    {
     "op": "pose",
     "p": "attack",
-    "f": 0
+    "f": 1
+   },
+   {
+    "op": "wait",
+    "t": 0.08
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 2
+   },
+   {
+    "op": "wait",
+    "t": 0.06
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 3
    },
    {
     "op": "charge",
@@ -3260,12 +3609,18 @@
     "dur": 0.3,
     "lines": false,
     "p": "attack",
-    "f": 0
+    "f": 3
    },
    {
     "op": "pose",
     "p": "attack",
-    "f": 1
+    "f": 4
+   },
+   {
+    "op": "squash",
+    "x": 1.1,
+    "y": 0.92,
+    "d": 0.12
    },
    {
     "op": "proj",
@@ -3297,7 +3652,25 @@
    {
     "op": "pose",
     "p": "attack",
-    "f": 0
+    "f": 1
+   },
+   {
+    "op": "wait",
+    "t": 0.08
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 2
+   },
+   {
+    "op": "wait",
+    "t": 0.06
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 3
    },
    {
     "op": "fx",
@@ -3312,7 +3685,7 @@
     "dark": 0.4,
     "undark": false,
     "p": "attack",
-    "f": 0
+    "f": 3
    },
    {
     "op": "zoom",
@@ -3323,7 +3696,13 @@
    {
     "op": "pose",
     "p": "attack",
-    "f": 1
+    "f": 4
+   },
+   {
+    "op": "squash",
+    "x": 1.1,
+    "y": 0.92,
+    "d": 0.12
    },
    {
     "op": "screen",
@@ -3370,7 +3749,25 @@
    {
     "op": "pose",
     "p": "attack",
-    "f": 0
+    "f": 1
+   },
+   {
+    "op": "wait",
+    "t": 0.08
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 2
+   },
+   {
+    "op": "wait",
+    "t": 0.06
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 3
    },
    {
     "op": "wait",
@@ -3379,7 +3776,13 @@
    {
     "op": "pose",
     "p": "attack",
-    "f": 1
+    "f": 4
+   },
+   {
+    "op": "squash",
+    "x": 1.1,
+    "y": 0.92,
+    "d": 0.12
    },
    {
     "op": "proj",
@@ -3410,7 +3813,7 @@
    {
     "op": "pose",
     "p": "attack",
-    "f": 0
+    "f": 1
    },
    {
     "op": "squash",
@@ -3428,13 +3831,13 @@
     "dur": 0.32,
     "arc": 44,
     "p": "attack",
-    "f": 0,
+    "f": 2,
     "gap": 0.2
    },
    {
     "op": "pose",
     "p": "attack",
-    "f": 2
+    "f": 3
    },
    {
     "op": "hit",
@@ -3442,6 +3845,15 @@
     "s": 0.8,
     "shake": 5,
     "stop": 0.07
+   },
+   {
+    "op": "wait",
+    "t": 0.07
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 4
    },
    {
     "op": "shock",
@@ -3480,7 +3892,8 @@
   "tova_gargalhada": [
    {
     "op": "pose",
-    "p": "victory"
+    "p": "cast",
+    "f": 1
    },
    {
     "op": "aura",
@@ -3518,7 +3931,7 @@
    {
     "op": "pose",
     "p": "attack",
-    "f": 0
+    "f": 1
    },
    {
     "op": "squash",
@@ -3536,13 +3949,13 @@
     "dur": 0.42,
     "arc": 80,
     "p": "attack",
-    "f": 0,
+    "f": 2,
     "gap": 0.18
    },
    {
     "op": "pose",
     "p": "attack",
-    "f": 2
+    "f": 3
    },
    {
     "op": "hit",
@@ -3550,6 +3963,15 @@
     "s": 1.1,
     "shake": 7,
     "stop": 0.1
+   },
+   {
+    "op": "wait",
+    "t": 0.07
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 4
    },
    {
     "op": "fx",
@@ -3582,12 +4004,12 @@
     "dur": 0.24,
     "arc": 10,
     "p": "attack",
-    "f": 0
+    "f": 2
    },
    {
     "op": "pose",
     "p": "attack",
-    "f": 0
+    "f": 1
    },
    {
     "op": "wait",
@@ -3596,13 +4018,22 @@
    {
     "op": "pose",
     "p": "attack",
-    "f": 2
+    "f": 3
    },
    {
     "op": "fx",
     "n": "hit_big",
     "at": "target",
     "s": 0.7
+   },
+   {
+    "op": "wait",
+    "t": 0.07
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 4
    },
    {
     "op": "fx",
@@ -3682,8 +4113,8 @@
   "tova_brado_forja": [
    {
     "op": "pose",
-    "p": "attack",
-    "f": 0
+    "p": "cast",
+    "f": 1
    },
    {
     "op": "wait",
@@ -3691,8 +4122,14 @@
    },
    {
     "op": "pose",
-    "p": "attack",
+    "p": "cast",
     "f": 2
+   },
+   {
+    "op": "squash",
+    "x": 1.12,
+    "y": 0.9,
+    "d": 0.16
    },
    {
     "op": "shock",
@@ -3733,8 +4170,14 @@
   "tova_intimidar": [
    {
     "op": "pose",
-    "p": "attack",
+    "p": "cast",
     "f": 2
+   },
+   {
+    "op": "squash",
+    "x": 1.12,
+    "y": 0.9,
+    "d": 0.16
    },
    {
     "op": "shock",
@@ -3775,7 +4218,7 @@
    {
     "op": "pose",
     "p": "attack",
-    "f": 0
+    "f": 1
    },
    {
     "op": "aura",
@@ -3789,13 +4232,22 @@
    {
     "op": "pose",
     "p": "attack",
-    "f": 2
+    "f": 3
    },
    {
     "op": "shock",
     "at": "feet",
     "s": 0.8,
     "c": "#ffb02e"
+   },
+   {
+    "op": "wait",
+    "t": 0.07
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 4
    },
    {
     "op": "proj",
@@ -3838,7 +4290,7 @@
    {
     "op": "pose",
     "p": "attack",
-    "f": 0
+    "f": 1
    },
    {
     "op": "move",
@@ -3847,7 +4299,7 @@
     "dur": 0.55,
     "arc": 130,
     "p": "attack",
-    "f": 0,
+    "f": 2,
     "gap": 0.18,
     "gc": "#ff9a6a"
    },
@@ -3858,7 +4310,7 @@
    {
     "op": "pose",
     "p": "attack",
-    "f": 2
+    "f": 3
    },
    {
     "op": "screen",
@@ -3873,6 +4325,15 @@
     "fx2": "explode",
     "shake": 9,
     "stop": 0.14
+   },
+   {
+    "op": "wait",
+    "t": 0.07
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 4
    },
    {
     "op": "fx",
@@ -3924,7 +4385,8 @@
   "lyra_luz_boreal": [
    {
     "op": "pose",
-    "p": "cast"
+    "p": "cast",
+    "f": 1
    },
    {
     "op": "circle",
@@ -3938,7 +4400,22 @@
    {
     "op": "pose",
     "p": "attack",
-    "f": 1
+    "f": 2
+   },
+   {
+    "op": "wait",
+    "t": 0.05
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 3
+   },
+   {
+    "op": "squash",
+    "x": 1.12,
+    "y": 0.9,
+    "d": 0.14
    },
    {
     "op": "beam",
@@ -3960,7 +4437,8 @@
   "lyra_cancao_ninar": [
    {
     "op": "pose",
-    "p": "cast"
+    "p": "cast",
+    "f": 1
    },
    {
     "op": "circle",
@@ -3989,6 +4467,17 @@
     "t": 0.3
    },
    {
+    "op": "pose",
+    "p": "cast",
+    "f": 2
+   },
+   {
+    "op": "squash",
+    "x": 0.92,
+    "y": 1.08,
+    "d": 0.16
+   },
+   {
     "op": "pillar",
     "n": "pillar_heal",
     "at": "tfeet",
@@ -4006,7 +4495,8 @@
   "lyra_lanca_aurora": [
    {
     "op": "pose",
-    "p": "cast"
+    "p": "cast",
+    "f": 1
    },
    {
     "op": "circle",
@@ -4020,7 +4510,22 @@
    {
     "op": "pose",
     "p": "attack",
-    "f": 1
+    "f": 2
+   },
+   {
+    "op": "wait",
+    "t": 0.05
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 3
+   },
+   {
+    "op": "squash",
+    "x": 1.12,
+    "y": 0.9,
+    "d": 0.14
    },
    {
     "op": "proj",
@@ -4053,7 +4558,8 @@
   "lyra_veu_guardia": [
    {
     "op": "pose",
-    "p": "cast"
+    "p": "cast",
+    "f": 1
    },
    {
     "op": "circle",
@@ -4064,6 +4570,17 @@
    {
     "op": "wait",
     "t": 0.2
+   },
+   {
+    "op": "pose",
+    "p": "cast",
+    "f": 2
+   },
+   {
+    "op": "squash",
+    "x": 0.92,
+    "y": 1.08,
+    "d": 0.16
    },
    {
     "op": "fx",
@@ -4080,7 +4597,8 @@
   "lyra_selo_cinza": [
    {
     "op": "pose",
-    "p": "cast"
+    "p": "cast",
+    "f": 1
    },
    {
     "op": "circle",
@@ -4090,6 +4608,17 @@
    {
     "op": "wait",
     "t": 0.2
+   },
+   {
+    "op": "pose",
+    "p": "cast",
+    "f": 2
+   },
+   {
+    "op": "squash",
+    "x": 0.92,
+    "y": 1.08,
+    "d": 0.16
    },
    {
     "op": "circle",
@@ -4119,7 +4648,8 @@
   "lyra_coro_aurora": [
    {
     "op": "pose",
-    "p": "cast"
+    "p": "cast",
+    "f": 1
    },
    {
     "op": "circle",
@@ -4136,6 +4666,17 @@
    {
     "op": "wait",
     "t": 0.3
+   },
+   {
+    "op": "pose",
+    "p": "cast",
+    "f": 2
+   },
+   {
+    "op": "squash",
+    "x": 0.92,
+    "y": 1.08,
+    "d": 0.16
    },
    {
     "op": "pillar",
@@ -4177,7 +4718,8 @@
   "lyra_chuva_estelar": [
    {
     "op": "pose",
-    "p": "cast"
+    "p": "cast",
+    "f": 1
    },
    {
     "op": "circle",
@@ -4188,6 +4730,17 @@
    {
     "op": "wait",
     "t": 0.3
+   },
+   {
+    "op": "pose",
+    "p": "cast",
+    "f": 2
+   },
+   {
+    "op": "squash",
+    "x": 0.92,
+    "y": 1.08,
+    "d": 0.16
    },
    {
     "op": "repeat",
@@ -4219,6 +4772,11 @@
   ],
   "lyra_despertar": [
    {
+    "op": "pose",
+    "p": "cast",
+    "f": 1
+   },
+   {
     "op": "charge",
     "n": "aura_gold",
     "dur": 0.9,
@@ -4236,6 +4794,17 @@
     "on": "targets",
     "z": 1.1,
     "d": 0.3
+   },
+   {
+    "op": "pose",
+    "p": "cast",
+    "f": 2
+   },
+   {
+    "op": "squash",
+    "x": 0.9,
+    "y": 1.1,
+    "d": 0.16
    },
    {
     "op": "pillar",

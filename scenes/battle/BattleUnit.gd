@@ -88,7 +88,7 @@ func setup(unit: Dictionary, scale_px: float = 2.0) -> void:
 		fw = int(sfm.get_meta("fw", 128))
 		pose_dano = bool(sfm.get_meta("dano", false))
 		pose_ko = bool(sfm.get_meta("derrota", false))
-		fh = Art.MAP_BATTLER_FOOT
+		fh = int(sfm.get_meta("fh", Art.MAP_BATTLER_FOOT))
 	else:
 		var size := Art.battler_size(art_id)
 		fw = size.x
@@ -319,7 +319,7 @@ func _apply_map() -> void:
 func _draw() -> void:
 	if gone:
 		return
-	var w := maxf(12.0, width() * 0.5)
+	var w := maxf(12.0, width() * (0.32 if hover else 0.5))
 	var a := clampf(1.0 - lift / 120.0, 0.3, 1.0)
 	if dissolve_v > 0.0:
 		a *= 1.0 - dissolve_v

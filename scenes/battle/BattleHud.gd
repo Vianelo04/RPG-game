@@ -102,7 +102,7 @@ static func face(id: String, is_enemy: bool, size: int) -> Texture2D:
 	if is_enemy:
 		var wid := Art.map_battler_id(id, false) if BattleUnit.map_sprites else ""
 		if wid != "":
-			var wt := Art.walk_frame(wid, "down")
+			var wt := Art.map_face(wid)
 			if wt:
 				img = wt.get_image()
 				if img and not img.is_empty():

@@ -14,6 +14,8 @@ const MAP_BATTLER_ALIAS := {
 	"bandido_trilha": "orlo", "mao_torta": "mao_torta", "caelum": "caelum", "soldado_rubro": "guarda", "besteiro_rubro": "ruy",
 }
 const MAP_BATTLER_FOOT := 124
+const ENEMY_ART := {"eco_lobo_alfa": "lobo_alfa", "eco_golem": "golem_cristal", "sombra_devorador": "devorador_auroras"}
+const ENEMY_TINT := {"eco_lobo_alfa": "eco", "eco_golem": "eco", "sombra_devorador": "sombra"}
 
 var manifest: Dictionary = {}
 var _sheets: Dictionary = {}
@@ -365,7 +367,22 @@ func battler(id: String) -> SpriteFrames:
 	return sf
 
 
+func enemy_art(id: String) -> String:
+	var a := str(ENEMY_ART.get(id, id))
+	return a if has_battle_pose(a, "parado") else ""
+
+
+func map_face(wid: String) -> Texture2D:
+	var a := enemy_art(wid)
+	if a == "":
+		return walk_frame(wid, "down")
+	var sf := map_battler(wid, false)
+	return sf.get_frame_texture("idle", 0)
+
+
 func map_battler_id(id: String, ally: bool) -> String:
+	if not ally and enemy_art(id) != "":
+		return id
 	var wid := id if ally else str(MAP_BATTLER_ALIAS.get(id, ""))
 	if wid == "" or _walk128_path(wid) == "":
 		return ""
@@ -408,11 +425,12 @@ const POSE_NAMES := {
 	"m1": ["magia1", "cast_1", "magia_1"], "m2": ["magia2", "cast_2", "magia_2"], "m3": ["magia3", "cast_3", "magia_3"],
 	"dano": ["dano", "hurt"], "derrota": ["derrota", "ko"], "vitoria": ["vitoria", "victory"],
 	"salto": ["salto", "jump"], "giro": ["giro", "spin"], "p1": ["parado_1", "parado1"], "p2": ["parado_2", "parado2"],
+	"parado": ["parado"], "ataque": ["ataque"],
 }
 
 
 func _pose_meta(walk_id: String) -> Dictionary:
-	var out := {"facing": "right", "facing_of": {}, "foot_x": 64, "foot_of": {}, "seq": {}}
+	var out := {"facing": "right", "facing_of": {}, "foot_x": 64, "foot_of": {}, "seq": {}, "foot_y": MAP_BATTLER_FOOT - 1, "float": 0}
 	var pj := "%s/%s/poses.json" % [BATTLE128_DIR, walk_id]
 	if not FileAccess.file_exists(pj):
 		return out
@@ -439,6 +457,10 @@ func _pose_meta(walk_id: String) -> Dictionary:
 					out["facing_of"][k] = str(ps[k]["facing"])
 	if d.get("sequences") is Dictionary:
 		out["seq"] = d["sequences"]
+	if d.get("foot_y") is float or d.get("foot_y") is int:
+		out["foot_y"] = int(d["foot_y"])
+	if d.get("float") is float or d.get("float") is int:
+		out["float"] = int(d["float"])
 	return out
 
 
@@ -449,9 +471,9 @@ func _pose_file(walk_id: String, key: String) -> String:
 	return ""
 
 
-func _pose_frame(img: Image, foot_x: int, w: int, flip: bool) -> Image:
-	var src := img.get_region(Rect2i(0, 0, img.get_width(), mini(MAP_BATTLER_FOOT, img.get_height())))
-	var out := Image.create(w, src.get_height(), false, Image.FORMAT_RGBA8)
+func _pose_frame(img: Image, foot_x: int, w: int, flip: bool, h: int = MAP_BATTLER_FOOT, pad: int = 0) -> Image:
+	var src := img.get_region(Rect2i(0, 0, img.get_width(), mini(h, img.get_height())))
+	var out := Image.create(w, h + pad, false, Image.FORMAT_RGBA8)
 	out.blit_rect(src, Rect2i(Vector2i.ZERO, src.get_size()), Vector2i(w / 2 - foot_x, 0))
 	if flip:
 		out.flip_x()
@@ -462,21 +484,27 @@ func map_battler(walk_id: String, ally: bool) -> SpriteFrames:
 	var key := "mapb|%s|%s" % [walk_id, "a" if ally else "e"]
 	if _frames.has(key):
 		return _frames[key]
-	var wf := walk(walk_id)
+	var art := walk_id
+	var solo := false
+	if not ally and enemy_art(walk_id) != "":
+		art = enemy_art(walk_id)
+		solo = true
 	var side := "left" if ally else "right"
 	var tex_of := func(im: Image) -> Texture2D:
 		return ImageTexture.create_from_image(im)
-	var meta := _pose_meta(walk_id)
+	var meta := _pose_meta(art)
 	var raw := {}
 	var feet := {}
 	var w := 128
 	for k in POSE_NAMES:
-		var fname := _pose_file(walk_id, k)
+		var fname := _pose_file(art, k)
 		if fname == "":
 			continue
-		var pi := _img_of(_sheet("%s/%s/%s.png" % [BATTLE128_DIR, walk_id, fname]))
+		var pi := _img_of(_sheet("%s/%s/%s.png" % [BATTLE128_DIR, art, fname]))
 		if pi == null:
 			continue
+		if ENEMY_TINT.has(walk_id) and not ally:
+			_tint(pi, str(ENEMY_TINT[walk_id]))
 		var fx := int(meta["foot_of"].get(fname, meta["foot_x"]))
 		var faces_left := str(meta["facing_of"].get(fname, meta["facing"])) == "left"
 		if ally != faces_left:
@@ -486,6 +514,11 @@ func map_battler(walk_id: String, ally: bool) -> SpriteFrames:
 		feet[k] = fx
 		w = maxi(w, 2 * maxi(fx, pi.get_width() - fx))
 	w += w % 2
+	if solo:
+		var sfs := _solo_battler(raw, feet, w, int(meta["foot_y"]) + 1, maxi(0, int(meta["float"])))
+		_frames[key] = sfs
+		return sfs
+	var wf := walk(walk_id)
 	var norm := func(im: Image, fx: int) -> Image:
 		return _pose_frame(im, fx, w, false)
 	var idle_img: Image = norm.call(_img_of(wf.get_frame_texture("idle_" + side, 0)), 64)
@@ -582,6 +615,70 @@ func map_battler(walk_id: String, ally: bool) -> SpriteFrames:
 	sf.set_meta("derrota", pt.has("derrota"))
 	sf.set_meta("full", full)
 	_frames[key] = sf
+	return sf
+
+
+func _tint(img: Image, mode: String) -> void:
+	for y in img.get_height():
+		for x in img.get_width():
+			var c := img.get_pixel(x, y)
+			if c.a <= 0.0:
+				continue
+			if mode == "eco":
+				var l := c.get_luminance()
+				var g := Color(0.5, 0.97, 0.9) * (0.28 + l * 1.15)
+				c = Color(lerpf(c.r, g.r, 0.7), lerpf(c.g, g.g, 0.7), lerpf(c.b, g.b, 0.7), c.a * 0.84)
+			else:
+				var hv := 0.74 + 0.06 * sin(c.h * TAU)
+				c = Color.from_hsv(hv, clampf(c.s * 0.7 + 0.18, 0.0, 1.0), clampf(c.v * 0.92 + 0.1, 0.0, 1.0), c.a)
+			img.set_pixel(x, y, c)
+
+
+func _solo_battler(raw: Dictionary, feet: Dictionary, w: int, h: int, flt: int) -> SpriteFrames:
+	var norm := func(k: String) -> Image:
+		return _pose_frame(raw[k], int(feet[k]), w, false, h, flt)
+	var tex_of := func(im: Image) -> Texture2D:
+		return ImageTexture.create_from_image(im)
+	var pk := "parado" if raw.has("parado") else str(raw.keys()[0])
+	var p_img: Image = norm.call(pk)
+	var p_t: Texture2D = tex_of.call(p_img)
+	var b_t: Texture2D = tex_of.call(_breath(p_img))
+	var has_a := raw.has("ataque")
+	var a_t: Texture2D = tex_of.call(norm.call("ataque")) if has_a else p_t
+	var sf := SpriteFrames.new()
+	if sf.has_animation("default"):
+		sf.remove_animation("default")
+	var lean := {}
+	var add := func(anim: String, texs: Array, fps: float, loop: bool, leans: Array) -> void:
+		sf.add_animation(anim)
+		sf.set_animation_speed(anim, fps)
+		sf.set_animation_loop(anim, loop)
+		for t in texs:
+			sf.add_frame(anim, t)
+		var ls: Array = leans.duplicate()
+		while ls.size() < texs.size():
+			ls.append(0.0)
+		lean[anim] = ls
+	add.call("idle", [p_t, b_t], 1.7, true, [])
+	add.call("walk", [p_t, b_t], 7.0, true, [0.04, 0.04])
+	if has_a:
+		add.call("attack", [p_t, a_t, a_t, a_t, p_t], 12.0, false, [-0.12, 0.08, 0.1, 0.04, 0.0])
+		add.call("cast", [a_t, a_t], 4.0, true, [-0.04, -0.04])
+	else:
+		add.call("attack", [p_t, p_t, p_t, p_t, p_t], 12.0, false, [-0.14, 0.2, 0.24, 0.12, 0.03])
+		add.call("cast", [p_t, b_t], 4.0, true, [-0.08, -0.08])
+	add.call("hurt", [p_t], 1.0, false, [-0.28])
+	add.call("dead", [p_t], 1.0, false, [0.0])
+	add.call("guard", [p_t], 1.0, false, [-0.08])
+	add.call("victory", [p_t, b_t], 2.0, true, [])
+	sf.set_meta("lean", lean)
+	sf.set_meta("golpe", has_a)
+	sf.set_meta("fw", w)
+	sf.set_meta("fh", h + flt)
+	sf.set_meta("dano", false)
+	sf.set_meta("derrota", false)
+	sf.set_meta("full", false)
+	sf.set_meta("solo", true)
 	return sf
 
 
