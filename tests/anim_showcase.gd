@@ -1,0 +1,120 @@
+extends Node
+
+var tree: SceneTree
+var battle: Node
+var shot := "ataque"
+
+
+func sleep(t: float) -> void:
+	await tree.create_timer(t, true, false, true).timeout
+
+
+func mark(s: String) -> void:
+	print("SHOWCASE_MARK %s %d" % [s, Engine.get_frames_drawn()])
+
+
+func run(t: SceneTree) -> void:
+	tree = t
+	var fast := false
+	for a in OS.get_cmdline_user_args():
+		if str(a).begins_with("--shot="):
+			shot = str(a).substr(7)
+		if str(a) == "--fast":
+			fast = true
+	await tree.process_frame
+	Game.new_game("Aren")
+	I18n.set_lang("pt")
+	Settings.speed = 1
+	Settings.battle_anim = "fast" if fast else "full"
+	Settings.apply()
+	Game.state["members"]["aren"] = Party.make_member("aren", 20)
+	Party.recruit("brann", 20)
+	Party.recruit("mira", 20)
+	Party.set_active(["aren", "brann", "mira"])
+	for m in Party.active():
+		Stats.heal_full(m)
+	for tid in Db.tutorials:
+		Tutorial.mark_seen(str(tid))
+	_tutorial_watch()
+	var foes := ["soldado_rubro", "besteiro_rubro", "soldado_rubro"]
+	var bg := "field"
+	if shot == "dano":
+		foes = ["lobo_cinzento", "lobo_cinzento"]
+		bg = "forest"
+	elif shot == "mira":
+		bg = "ruins"
+	elif shot == "brann":
+		bg = "cave"
+	elif shot == "skill2":
+		bg = "desert"
+	elif shot == "skill3":
+		bg = "castle"
+	Game.start_battle({"enemies": foes, "bg": bg, "keep_bg": true, "can_flee": false})
+	var n := 0
+	while n < 100:
+		await sleep(0.1)
+		n += 1
+		var cs := tree.current_scene
+		if cs != null and cs.has_signal("menu_opened") and cs.started:
+			break
+	battle = tree.current_scene
+	if battle == null or not battle.has_signal("menu_opened"):
+		printerr("SHOWCASE no battle")
+		tree.quit(1)
+		return
+	battle.auto_defense = "fail"
+	var seen := [false]
+	battle.menu_opened.connect(func(_a): seen[0] = true)
+	n = 0
+	while not seen[0] and n < 150:
+		await sleep(0.1)
+		n += 1
+	battle.hud.visible = false
+	await sleep(0.3)
+	var aren: Dictionary = battle.allies[0]
+	var brann: Dictionary = battle.allies[1]
+	var mira: Dictionary = battle.allies[2]
+	for e in battle.enemies:
+		e["stats"]["hp"] = 9999
+		e["hp"] = 9999
+	mark("start")
+	await sleep(0.4)
+	match shot:
+		"ataque":
+			await battle._do_skill(aren, {"info": Combat.basic_attack(aren), "targets": [battle.enemies[0]]})
+		"skill1":
+			var t0: Dictionary = battle.enemies[0]
+			t0["hp"] = 40
+			await battle._do_skill(aren, {"info": Combat.skill_info(aren, "aren_lamina_rubra", 1), "targets": [t0]})
+			await battle._death_check()
+		"skill2":
+			await battle._do_skill(aren, {"info": Combat.skill_info(aren, "aren_onda_brasas", 1), "targets": battle.enemies.duplicate()})
+		"skill3":
+			var info := Combat.skill_info(aren, "aren_chama_aurora", 1)
+			info["ultimate"] = true
+			info["spends_fulgor"] = true
+			info["power"] = float(info["power"]) * 1.25
+			await battle._do_skill(aren, {"info": info, "targets": battle.enemies.duplicate()})
+		"mira":
+			await battle._do_skill(mira, {"info": Combat.skill_info(mira, "mira_raio_arcano", 1), "targets": [battle.enemies[1]]})
+		"brann":
+			await battle._do_skill(brann, {"info": Combat.skill_info(brann, "brann_golpe_escudo", 1), "targets": [battle.enemies[0]]})
+		"dano":
+			var w0: Dictionary = battle.enemies[0]
+			var w1: Dictionary = battle.enemies[1]
+			await battle._do_skill(w0, {"info": Combat.basic_attack(w0), "targets": [brann]})
+			await sleep(0.2)
+			mira["hp"] = 1
+			await battle._do_skill(w1, {"info": Combat.basic_attack(w1), "targets": [mira]})
+			await battle._death_check()
+	await sleep(0.6)
+	mark("end")
+	await sleep(0.1)
+	tree.quit(0)
+
+
+func _tutorial_watch() -> void:
+	while true:
+		await sleep(0.1)
+		if Tutorial.is_open():
+			Tutorial.close_now()

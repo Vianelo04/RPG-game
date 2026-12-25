@@ -427,6 +427,14 @@ func finish() -> void:
 			await c.wait_done()
 	children.clear()
 	if is_instance_valid(v):
+		v.tilt = 0.0
+		v.z_index = 0
+		for t in targets:
+			var ttv: BattleUnit = b.view(t)
+			if ttv:
+				ttv.z_index = 0
+				if ttv.air > 0.5 and not ttv.dead_done:
+					ttv.land(0.14, 1.0)
 		v.aura_off(0.25)
 		v.face_flip(false)
 		v.set_alpha(1.0)
@@ -491,6 +499,9 @@ func step(st: Dictionary) -> void:
 			if not bool(g(st, "async", false)):
 				await tw.finished
 		"back":
+			if gf(st, "hop", 0.0) > 0.0:
+				await op_back_hop(st)
+				return
 			v.pose("idle")
 			var tw2 := v.move_to(Vector2.ZERO, gf(st, "dur", 0.28) * tempo, gf(st, "arc", 14.0), Tween.TRANS_QUAD, Tween.EASE_OUT)
 			if bool(g(st, "ghosts", false)):
@@ -502,6 +513,54 @@ func step(st: Dictionary) -> void:
 				v.rest_pose()
 		"spin":
 			await op_spin(st)
+		"tilt":
+			var twt := v.create_tween()
+			twt.tween_property(v, "tilt", deg_to_rad(gf(st, "a", 0.0)), maxf(0.01, gf(st, "d", 0.08) * tempo))
+		"dust":
+			BattleFx.dust_puff(fx_parent(), v.feet() + Vector2(v.cx(), 0), v.facing * gf(st, "dir", 1.0), int(gf(st, "n", 6)), gf(st, "p", 1.0))
+		"arc":
+			var ata := gs(st, "at", "front")
+			for tv in each_list(st, ata):
+				var ac := gc(st, "c", Color("#bfe6ff"))
+				var o := {"r": gf(st, "r", 34.0), "w": gf(st, "wd", 9.0), "a0": deg_to_rad(gf(st, "a0", -140.0)), "a1": deg_to_rad(gf(st, "a1", 60.0)), "flat": gf(st, "flat", 1.0), "rot": deg_to_rad(gf(st, "rot", 0.0)), "col": ac, "core": gc(st, "core", Color.WHITE), "life": gf(st, "life", 0.26) * tempo, "z": int(gf(st, "z", 4))}
+				BattleFx.arc(fx_parent(), pos(ata, tv, st), v.facing * (-1.0 if bool(g(st, "back", false)) else 1.0), o)
+		"spikes":
+			var ats := gs(st, "at", "target")
+			for tv in each_list(st, ats):
+				BattleFx.spikes(fx_parent(), pos(ats, tv, st), gc(st, "c", Color.WHITE), gf(st, "r", 40.0), gf(st, "life", 0.18), int(gf(st, "n", 14)))
+		"punch":
+			var pf := v.center() if gs(st, "on", "target") == "self" else mid_of(false)
+			b.cam_punch(pf, gf(st, "z", 1.08), gf(st, "d", 0.22) * tempo)
+		"spot":
+			var son := bool(g(st, "on", true))
+			v.z_index = 12 if son else 0
+			if bool(g(st, "targets", true)):
+				for tv in tviews():
+					tv.z_index = 11 if son else 0
+		"launch":
+			for tv in tviews():
+				tv.set_air(gf(st, "h", 60.0), gf(st, "dur", 0.22) * tempo, Tween.EASE_OUT)
+				if gf(st, "kb", 0.0) != 0.0:
+					tv.knock(v.facing * gf(st, "kb", 0.0), gf(st, "dur", 0.22) * tempo, 0.0, 0.0)
+			if not bool(g(st, "async", true)):
+				await pause(gf(st, "dur", 0.22))
+		"drop":
+			var last: BattleUnit = null
+			for tv in tviews():
+				tv.land(gf(st, "dur", 0.14) * tempo, gf(st, "p", 1.6))
+				last = tv
+			await pause(gf(st, "dur", 0.14))
+			for tv in tviews():
+				BattleFx.sprite(fx_parent(), "crack", tv.feet() + Vector2(tv.cx(), 2), {"s": 0.8, "z": -1})
+				tv.flash(Color.WHITE, 0.12, 0.8)
+				tv.jit = 3.0
+			b.shake(gf(st, "shake", 6.0), 0.25)
+			if bool(g(st, "home", true)):
+				for tv in tviews():
+					tv.knock(0.0, 0.01, 0.2, 0.3)
+		"kb":
+			for tv in tviews():
+				tv.knock(v.facing * gf(st, "d", 20.0), gf(st, "out", 0.1) * tempo, gf(st, "hold", 0.1) * tempo, gf(st, "back", 0.3) * tempo)
 		"charge":
 			await op_charge(st)
 		"aura":
@@ -548,7 +607,7 @@ func step(st: Dictionary) -> void:
 			var at5 := gs(st, "at", "tfeet")
 			for tv in each_list(st, at5):
 				BattleFx.sprite(fx_parent(), gs(st, "n", "bolt"), pos(at5, tv, st) + Vector2(0, 4), {"anchor": "bottom", "s": Vector2(gf(st, "sx", 1.0), gf(st, "sy", 1.3)), "life": 0.32 * tempo, "z": 3})
-			BattleFx.flash_rect(fx_parent(), Color(1, 1, 0.85, 0.4), 0.14)
+			BattleFx.flash_rect(fx_parent(), Color(1, 1, 0.85, gf(st, "fa", 0.4)), 0.14)
 			Sfx.play("crit", 1.4)
 		"shock":
 			var at6 := gs(st, "at", "feet")
@@ -630,6 +689,15 @@ func plan_left() -> int:
 	return n
 
 
+func dust_trail(dur: float) -> void:
+	var n := maxi(1, int(dur / 0.04))
+	for k in n:
+		if not is_instance_valid(v) or v.lift > 10.0:
+			return
+		BattleFx.dust_puff(fx_parent(), v.feet() + Vector2(v.cx(), 0), v.facing, 2, 0.7)
+		await b.wait(0.04)
+
+
 func ghosts(dur: float, col: Color) -> void:
 	var n := maxi(1, int(dur / 0.045))
 	for k in n:
@@ -682,13 +750,42 @@ func op_move(st: Dictionary) -> void:
 		else:
 			v.pose(gs(st, "p", "idle"))
 	if bool(g(st, "dust", true)):
-		BattleFx.burst(fx_parent(), v.feet(), "dust", 6, 0.8)
+		BattleFx.dust_puff(fx_parent(), v.feet() + Vector2(v.cx(), 0), v.facing, 6, 1.0)
+	if st.has("tilt"):
+		v.tilt = deg_to_rad(gf(st, "tilt", 0.0))
 	var tw := v.move_to(dest, dur, gf(st, "arc", 0.0), tr, e, gf(st, "lift", 0.0))
 	if bool(g(st, "ghosts", false)):
 		ghosts(dur, gc(st, "gc", Color(0.6, 0.85, 1.0, 0.45)))
+	if bool(g(st, "trail", false)):
+		dust_trail(dur)
 	if bool(g(st, "async", false)):
 		return
 	await tw.finished
+	if st.has("tilt") and not bool(g(st, "keep_tilt", false)):
+		v.tilt = 0.0
+
+
+func op_back_hop(st: Dictionary) -> void:
+	v.tilt = 0.0
+	v.pose("idle")
+	var hop := gf(st, "hop", 0.5)
+	v.squash(1.15, 0.85, 0.1 * tempo)
+	BattleFx.dust_puff(fx_parent(), v.feet() + Vector2(v.cx(), 0), -v.facing, 5, 1.0)
+	var mid := v.off * (1.0 - hop)
+	var tw := v.move_to(mid, gf(st, "hop_t", 0.2) * tempo, gf(st, "arc", 22.0), Tween.TRANS_QUAD, Tween.EASE_OUT)
+	var twt := v.create_tween()
+	twt.tween_property(v, "tilt", deg_to_rad(-14.0), 0.08 * tempo)
+	twt.tween_property(v, "tilt", 0.0, 0.12 * tempo)
+	await tw.finished
+	v.lift = 0.0
+	v.squash(1.2, 0.82, 0.14 * tempo)
+	BattleFx.dust_puff(fx_parent(), v.feet() + Vector2(v.cx(), 0), v.facing, 5, 0.9)
+	if v.off.length() > 2.0:
+		await b.wait(0.05 * tempo)
+		var tw2 := v.move_to(Vector2.ZERO, gf(st, "walk_t", 0.32) * tempo, 0.0, Tween.TRANS_LINEAR, Tween.EASE_IN_OUT)
+		await tw2.finished
+	v.off = Vector2.ZERO
+	v.rest_pose()
 
 
 func op_blink(st: Dictionary) -> void:
@@ -849,13 +946,18 @@ func op_hit(st: Dictionary) -> void:
 	var typ := str(info.get("type", ""))
 	var damaging := typ in ["physical", "magical", "heal"]
 	var sfx := gs(st, "sfx", "")
+	var mod := {}
+	for mk in ["heavy", "noair", "power", "stop"]:
+		if st.has(mk):
+			mod[mk] = g(st, mk)
+	b.hit_mod = mod
 	for t in targets:
 		var tv: BattleUnit = b.view(t)
 		if tv == null or tv.gone:
 			continue
 		if not damaging or pe.has("none"):
 			impact_fx(st, tv, false)
-			tv.hurt(v.facing, 0.5)
+			tv.hurt(v.facing, 0.5, el)
 			continue
 		if bool(pe["sub"]):
 			sub_hit(st, t, tv)
@@ -872,6 +974,7 @@ func op_hit(st: Dictionary) -> void:
 				R.held[int(t["uid"])] = {"view": tv, "left": int(pe["parts"]) - 1, "remain": int(r.get("amount", 0)) - int(r.get("shown", 0)), "r": r}
 			else:
 				R.held.erase(int(t["uid"]))
+	b.hit_mod = {}
 	R.real_done += int(pe.get("real", 0))
 	if sfx != "":
 		Sfx.play(sfx, gf(st, "p", 1.0))
@@ -902,13 +1005,13 @@ func sub_hit(st: Dictionary, t: Dictionary, tv: BattleUnit) -> void:
 		tv.hp_hold = 0.0
 		R.held.erase(key)
 	impact_fx(st, tv, false)
-	tv.hurt(v.facing, 0.7)
+	tv.hurt(v.facing, float(g(st, "power", 0.7)), el, bool(g(st, "heavy", false)) and not bool(g(st, "noair", false)))
 	var r: Dictionary = h["r"]
 	if part > 0:
 		b.popup(t, str(part), r.get("col", Color.WHITE), false)
 	Sfx.play("hit", randf_range(0.95, 1.15))
 	b.shake(1.5, 0.08)
-	b.hitstop(0.035)
+	b.hitstop(gf(st, "stop", 0.04))
 
 
 func path_pos(path: String, a: Vector2, z: Vector2, f: float, arc: float, ctrl: Vector2) -> Vector2:

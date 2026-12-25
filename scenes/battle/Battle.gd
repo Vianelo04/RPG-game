@@ -96,6 +96,8 @@ var hitstop_until := 0
 var cam_z := 1.0
 var cam_focus := Vector2(320, 200)
 var last_anim: BattleAnim
+var hit_mod: Dictionary = {}
+var _punch_tw: Tween
 
 
 func setup(params: Dictionary) -> void:
@@ -285,6 +287,7 @@ func _build_units() -> void:
 
 func _make_view(u: Dictionary) -> BattleUnit:
 	var v := BattleUnit.new()
+	v.fx_host = fx_root
 	v.setup(u, unit_scale(u))
 	units_root.add_child(v)
 	views[int(u["uid"])] = v
@@ -864,13 +867,28 @@ func hitstop(t: float = 0.06) -> void:
 
 
 func cam_zoom(focus: Vector2, z: float, dur: float = 0.3) -> void:
+	if _punch_tw and _punch_tw.is_valid():
+		_punch_tw.kill()
 	cam_focus = focus
 	var tw := create_tween()
 	tw.tween_property(self, "cam_z", z, dur).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	await tw.finished
 
 
+func cam_punch(focus: Vector2, z: float = 1.08, dur: float = 0.22) -> void:
+	if cam_z > 1.001:
+		return
+	cam_focus = focus
+	var tw := create_tween()
+	_punch_tw = tw
+	tw.tween_property(self, "cam_z", z, dur * 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(dur * 0.25)
+	tw.tween_property(self, "cam_z", 1.0, dur * 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+
+
 func cam_reset(dur: float = 0.3) -> void:
+	if _punch_tw and _punch_tw.is_valid():
+		_punch_tw.kill()
 	var tw := create_tween()
 	tw.tween_property(self, "cam_z", 1.0, dur).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 	await tw.finished
@@ -1198,7 +1216,7 @@ func _do_skill(actor: Dictionary, act: Dictionary) -> void:
 				if el != "none":
 					col = (BattleFx.colors(el)[0] as Color).lightened(0.3)
 		hud.banner(str(info.get("name", "")), col, 1.4, actor)
-		await wait(0.2)
+		await wait(0.2 if Settings.battle_anim == "full" else 0.08)
 	var motion := Combat.motion_for(actor, info)
 	var spec := BattleAnim.lookup(actor, info)
 	if spec.is_empty() and offensive and motion in ["melee", "lunge", "leap", "slam", "bounce", "swoop", "whip"]:
@@ -1256,7 +1274,7 @@ func _do_skill(actor: Dictionary, act: Dictionary) -> void:
 		if not res.is_empty():
 			_effect_fx(res)
 			hud.refresh_all()
-			await wait(0.5)
+			await wait(0.5 if Settings.battle_anim == "full" else 0.28)
 	if not def_target.is_empty():
 		def_target["defend"] = false
 	if info.get("basic", false) and actor["side"] == "ally" and actor["alive"]:
@@ -1267,7 +1285,7 @@ func _do_skill(actor: Dictionary, act: Dictionary) -> void:
 	if av:
 		av.rest_pose()
 	hud.refresh_all()
-	await wait(0.15)
+	await wait(0.15 if Settings.battle_anim == "full" else 0.06)
 
 
 func _hit(actor: Dictionary, info: Dictionary, t: Dictionary, fx_kind: String = "", parts: int = 1, quiet: bool = false) -> Dictionary:
@@ -1282,7 +1300,7 @@ func _hit(actor: Dictionary, info: Dictionary, t: Dictionary, fx_kind: String = 
 		popup(t, "%s ▲" % BattleText.stat_short("def"), UiKit.stat_color("def").lightened(0.2), false, 0.2)
 	if r.get("dodged", false):
 		popup(t, I18n.t("prog_dodge"), Color("#b8f0ff"), true)
-		tv.hurt(-1.0 if t["side"] == "ally" else 1.0, 0.3)
+		tv.dodge(-1.0 if t["side"] == "ally" else 1.0)
 		Sfx.play("cursor", 1.5)
 		hud.refresh_all()
 		return r
@@ -1312,7 +1330,14 @@ func _hit(actor: Dictionary, info: Dictionary, t: Dictionary, fx_kind: String = 
 	var kind := fx_kind if fx_kind != "" else Combat.fx_for(info)
 	var c := tv.center()
 	var dir := av.facing if av else (1.0 if t["side"] == "ally" else -1.0)
-	tv.hurt(dir, 1.8 if crit else 1.0)
+	var ratio := clampf(float(r["amount"]) / maxf(1.0, float(t["stats"]["hp"])), 0.0, 1.0)
+	var heavy: bool = bool(hit_mod.get("heavy", crit or ratio >= 0.22 or str(info.get("anim", "")) == "heavy"))
+	if bool(hit_mod.get("noair", false)):
+		heavy = false
+	var pw := float(hit_mod.get("power", (1.8 if crit else 1.0) + ratio * 1.5))
+	tv.hurt(dir, pw, el, heavy)
+	if crit:
+		cam_punch(tv.center(), 1.08)
 	var isz := clampf(tv.height() * 0.42, 22.0, 64.0)
 	if not quiet:
 		if el != "none":
@@ -1365,14 +1390,13 @@ func _hit(actor: Dictionary, info: Dictionary, t: Dictionary, fx_kind: String = 
 	r["col"] = col
 	popup(t, str(shown), col, crit or r.get("weak", false), 0.0, tag, tag_col)
 	Sfx.play("crit" if crit else "hit")
-	var ratio := clampf(float(r["amount"]) / maxf(1.0, float(t["stats"]["hp"])), 0.0, 1.0)
 	var amp := 1.0 + ratio * 12.0 + (2.0 if crit else 0.0)
 	if t["side"] == "enemy" and not crit and ratio < 0.08:
 		amp *= 0.5
 	shake(minf(amp, 9.0), 0.1 + ratio * 0.3)
 	if crit:
 		BattleFx.flash_rect(fx_root, Color(1, 1, 1, 0.25), 0.12)
-	hitstop(0.06 if not crit else 0.09)
+	hitstop(float(hit_mod.get("stop", 0.07 + ratio * 0.08)) if not crit else 0.13)
 	hud.refresh_all()
 	return r
 

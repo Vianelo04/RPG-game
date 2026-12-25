@@ -51,6 +51,22 @@ var _move_n := 0
 var _still_n := 0
 var _explicit := "idle"
 var fall_k := 0.0
+var fx_host: Node
+var kb := Vector2.ZERO
+var air := 0.0
+var tilt := 0.0
+var spin_r := 0.0
+var jit := 0.0
+var jit_decay := 12.0
+var wob_amp := 0.0
+var wob_t := 0.0
+var base_tint := Color.WHITE
+var last_dir := 1.0
+var _kb_tw: Tween
+var _air_tw: Tween
+var _tint_tw: Tween
+var _sq_tw: Tween
+var _hurt_seq := 0
 
 
 func setup(unit: Dictionary, scale_px: float = 2.0) -> void:
@@ -141,12 +157,12 @@ func cx() -> float:
 
 
 func feet() -> Vector2:
-	return home + off
+	return home + off + kb
 
 
 func center() -> Vector2:
 	var foot_gap := (fh - (bbox.position.y + bbox.size.y)) * px_scale
-	return home + off + Vector2(cx(), -foot_gap - height() * 0.5 - lift)
+	return home + off + kb + Vector2(cx(), -foot_gap - height() * 0.5 - lift - air)
 
 
 func home_center() -> Vector2:
@@ -156,7 +172,7 @@ func home_center() -> Vector2:
 
 func top() -> Vector2:
 	var foot_gap := (fh - (bbox.position.y + bbox.size.y)) * px_scale
-	return home + off + Vector2(cx(), -foot_gap - height() - lift)
+	return home + off + kb + Vector2(cx(), -foot_gap - height() - lift - air)
 
 
 func hand() -> Vector2:
@@ -239,14 +255,33 @@ func _end_walk(restore: bool) -> void:
 
 
 func _apply() -> void:
-	position = (home + off).round()
+	var dt := get_process_delta_time()
+	var jx := Vector2.ZERO
+	if jit > 0.0:
+		jit = move_toward(jit, 0.0, dt * jit_decay)
+		jx = Vector2(randf_range(-jit, jit), randf_range(-jit, jit) * 0.4)
+	position = (home + off + kb + jx).round()
 	var bob := 0.0
 	if hover and not dead_done:
 		bob = round(sin(hover_t * 3.0) * 3.0) - 6.0
-	spr.position = Vector2(0, round(-lift + bob))
+	spr.position = Vector2(0, round(-lift - air + bob))
 	spr.scale = Vector2(px_scale * sq.x, px_scale * sq.y)
 	if map_mode:
 		_apply_map()
+	else:
+		spr.rotation = 0.0
+	var extra := tilt * facing
+	if wob_amp != 0.0:
+		wob_t += dt
+		var dec := exp(-wob_t * 5.5)
+		extra += wob_amp * dec * sin(wob_t * 30.0)
+		if dec < 0.02:
+			wob_amp = 0.0
+	spr.rotation += extra
+	if spin_r != 0.0:
+		var hc := height() * 0.5 + (fh - (bbox.position.y + bbox.size.y)) * px_scale
+		spr.rotation += spin_r
+		spr.position += Vector2(0, -hc) - Vector2(0, -hc).rotated(spin_r)
 	if not auras.is_empty():
 		_physics_aura()
 	queue_redraw()
@@ -259,6 +294,8 @@ func _apply_map() -> void:
 	var arr: Array = leans.get(a, [])
 	if spr.frame < arr.size():
 		l = float(arr[spr.frame])
+	if a == "hurt":
+		l = -0.12
 	spr.skew = -facing * l if not spr.flip_h else facing * l
 	if a == "dead":
 		fall_k = move_toward(fall_k, 1.0, get_process_delta_time() * 5.0)
@@ -354,7 +391,20 @@ func flash(col: Color = Color.WHITE, time: float = 0.18, strength: float = 1.0) 
 
 
 func set_tint(col: Color) -> void:
+	base_tint = col
+	if _tint_tw and _tint_tw.is_valid():
+		_tint_tw.kill()
 	mat.set_shader_parameter("tint", col)
+
+
+func tint_fade(from: Color, dur: float, hold: float = 0.0) -> void:
+	if _tint_tw and _tint_tw.is_valid():
+		_tint_tw.kill()
+	mat.set_shader_parameter("tint", from)
+	_tint_tw = create_tween()
+	if hold > 0.0:
+		_tint_tw.tween_interval(hold)
+	_tint_tw.tween_method(func(c: Color): mat.set_shader_parameter("tint", c), from, base_tint, dur)
 
 
 func move_to(target_off: Vector2, dur: float, arc: float = 0.0, trans: Tween.TransitionType = Tween.TRANS_QUAD, ease_type: Tween.EaseType = Tween.EASE_IN_OUT, to_lift: float = 0.0) -> Tween:
@@ -450,41 +500,178 @@ func face_flip(on: bool) -> void:
 
 
 func squash(x: float, y: float, dur: float = 0.12) -> void:
-	var tw := create_tween()
-	tw.tween_property(self, "sq", Vector2(x, y), dur * 0.4)
-	tw.tween_property(self, "sq", Vector2.ONE, dur * 0.6)
+	if _sq_tw and _sq_tw.is_valid():
+		_sq_tw.kill()
+	_sq_tw = create_tween()
+	_sq_tw.tween_property(self, "sq", Vector2(x, y), dur * 0.4)
+	_sq_tw.tween_property(self, "sq", Vector2.ONE, dur * 0.6)
 
 
-func hurt(dir: float, power: float = 1.0) -> void:
-	flash(Color.WHITE, 0.16)
+func set_air(h: float, dur: float, ease_type: Tween.EaseType = Tween.EASE_OUT, trans: Tween.TransitionType = Tween.TRANS_QUAD) -> Tween:
+	if _air_tw and _air_tw.is_valid():
+		_air_tw.kill()
+	_air_tw = create_tween()
+	_air_tw.tween_property(self, "air", h, maxf(dur, 0.01)).set_trans(trans).set_ease(ease_type)
+	return _air_tw
+
+
+func land(dur: float = 0.16, power: float = 1.0) -> void:
+	var tw := set_air(0.0, dur, Tween.EASE_IN)
+	await tw.finished
+	if not is_instance_valid(self):
+		return
+	squash(1.25, 0.78, 0.22)
+	var fp := feet() + Vector2(cx(), 0)
+	BattleFx.dust_puff(fx_host, fp + Vector2(-8, 0), 1.0, int(5 * power), power)
+	BattleFx.dust_puff(fx_host, fp + Vector2(8, 0), -1.0, int(5 * power), power)
+	if power > 1.2 and fx_host:
+		BattleFx.ring(fx_host, fp, Color(0.9, 0.85, 0.7, 0.7), 6, 34 * power, 0.3, 0.3, 2)
+
+
+func knock(dx: float, out_t: float, hold: float, back_t: float) -> void:
+	if _kb_tw and _kb_tw.is_valid():
+		_kb_tw.kill()
+	_kb_tw = create_tween()
+	_kb_tw.tween_property(self, "kb", Vector2(kb.x + dx, 0), out_t).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	if hold > 0.0:
+		_kb_tw.tween_interval(hold)
+	if back_t > 0.0:
+		_kb_tw.tween_property(self, "kb", Vector2.ZERO, back_t).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+
+
+const HURT_TINT := {
+	"fire": Color(1.6, 0.75, 0.35), "ice": Color(0.6, 1.0, 1.6), "thunder": Color(1.5, 1.45, 0.5),
+	"holy": Color(1.5, 1.35, 0.8), "light": Color(1.5, 1.35, 0.8), "dark": Color(0.85, 0.5, 1.3),
+	"poison": Color(0.8, 1.35, 0.5), "wind": Color(0.85, 1.35, 1.0), "earth": Color(1.25, 1.0, 0.7),
+}
+
+
+func hurt(dir: float, power: float = 1.0, el: String = "none", heavy: bool = false) -> void:
+	last_dir = dir
+	_hurt_seq += 1
+	var seq := _hurt_seq
+	flash(Color.WHITE, 0.1, 1.0)
+	var p := clampf(power, 0.2, 2.5)
 	if u.get("alive", false):
 		pose("hurt")
-		_pose_lock = 0.32
-	var kb := 6.0 * power
-	var base := off
-	var tw := create_tween()
-	tw.tween_property(self, "off", base + Vector2(dir * kb, 0), 0.06).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tw.tween_property(self, "off", base, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
-	var tw2 := create_tween()
-	tw2.tween_property(self, "sq", Vector2(1.12, 0.9), 0.05)
-	tw2.tween_property(self, "sq", Vector2.ONE, 0.12)
+		_pose_lock = 0.36 + (0.3 if heavy else 0.0)
+	var tcol: Color = HURT_TINT.get(el, Color(1.55, 0.55, 0.55))
+	tint_fade(tcol, 0.42 if el != "ice" else 0.35, 0.05 if el != "ice" else 0.45)
+	var dist := (7.0 + 9.0 * p) * (1.7 if heavy else 1.0)
+	knock(dir * dist, 0.1, 0.1 if not heavy else 0.22, 0.34)
+	if _sq_tw and _sq_tw.is_valid():
+		_sq_tw.kill()
+	_sq_tw = create_tween()
+	_sq_tw.tween_property(self, "sq", Vector2(0.8, 1.16), 0.04)
+	_sq_tw.tween_property(self, "sq", Vector2(1.12, 0.92), 0.08)
+	_sq_tw.tween_property(self, "sq", Vector2.ONE, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	wob_amp = -dir * facing * 0.1 * clampf(p, 0.5, 1.4) * (0.35 if el == "ice" else 1.0)
+	wob_t = 0.0
+	jit = 2.0 + 1.6 * p
+	jit_decay = 10.0
+	if el == "thunder":
+		jit = 5.0
+		jit_decay = 9.0
+	if fx_host:
+		BattleFx.dust_puff(fx_host, feet() + Vector2(cx(), 0), dir, 4 + int(p * 2.0), 0.8 + p * 0.3)
+	if heavy and u.get("alive", false) and air < 4.0:
+		_hop(18.0 + 8.0 * p, seq)
+	_el_flavor(el, seq)
+
+
+func dodge(dir: float) -> void:
+	afterimage(get_parent(), Color(0.7, 0.95, 1.0, 0.5))
+	knock(dir * 20.0, 0.07, 0.16, 0.22)
+	var tw := set_air(10.0, 0.08, Tween.EASE_OUT)
+	tw.tween_property(self, "air", 0.0, 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	squash(0.9, 1.1, 0.2)
+
+
+func _hop(h: float, seq: int) -> void:
+	var tw := set_air(h, 0.16, Tween.EASE_OUT)
+	await tw.finished
+	if not is_instance_valid(self) or seq != _hurt_seq:
+		return
+	await land(0.2, 1.0)
+
+
+func _el_flavor(el: String, seq: int) -> void:
+	if fx_host == null:
+		return
+	match el:
+		"fire":
+			var e := BattleFx.spawn_particles(fx_host, center() + Vector2(0, height() * 0.2), {"amount": 14, "one_shot": false, "explosive": 0.0, "colors": [Color("#fff3a0"), Color("#ff9a3a"), Color("#c8321e")], "vmin": 10, "vmax": 30, "gravity": Vector2(0, -90), "life": 0.6, "box": Vector2(width() * 0.3, height() * 0.3), "smin": 1, "smax": 2, "add": true, "z": 3})
+			for i in 5:
+				await get_tree().create_timer(0.07, false).timeout
+				if not is_instance_valid(self):
+					break
+				mat.set_shader_parameter("tint", Color(1.7, 0.8, 0.4) if i % 2 == 0 else base_tint.lerp(Color(1.4, 0.8, 0.5), 0.5))
+			if is_instance_valid(self) and seq == _hurt_seq:
+				tint_fade(Color(1.3, 0.8, 0.6), 0.25)
+			if is_instance_valid(e):
+				e.emitting = false
+				e.get_tree().create_timer(0.7, false).timeout.connect(e.queue_free)
+		"ice":
+			BattleFx.spawn_particles(fx_host, center(), {"amount": 10, "colors": [Color("#ffffff"), Color("#9ae8ff"), Color("#3a8ad8")], "vmin": 40, "vmax": 110, "dir": Vector2(-last_dir, -1).normalized(), "spread": 70.0, "gravity": Vector2(0, 320), "life": 0.6, "smin": 2, "smax": 3, "z": 3})
+			BattleFx.sprite(fx_host, "ice_spikes", feet() + Vector2(cx(), 0), {"anchor": "bottom", "s": 0.7, "z": 3, "mod": Color(1, 1, 1, 0.85)})
+		"thunder":
+			for i in 6:
+				if not is_instance_valid(self):
+					break
+				flash(Color("#fff7a0") if i % 2 == 0 else Color.WHITE, 0.04, 0.9 if i % 2 == 0 else 0.4)
+				await get_tree().create_timer(0.045, false).timeout
+			if is_instance_valid(self):
+				BattleFx.burst(fx_host, center(), "thunder", 8, 0.8)
+		"holy", "light":
+			BattleFx.burst(fx_host, center(), "holy", 10, 1.0)
+		"dark":
+			BattleFx.burst(fx_host, center(), "dark", 12, 1.0)
 
 
 func die(fx_parent: Node) -> void:
 	if dead_done:
 		return
 	dead_done = true
+	_pose_lock = 0.0
+	var dir := last_dir
 	if u.get("side") == "enemy":
-		flash(Color.WHITE, 0.12)
+		flash(Color.WHITE, 0.2)
 		frame("hurt", 0)
+		tint_fade(Color(1.6, 0.6, 0.6), 0.5)
+		knock(dir * 34.0, 0.5, 0.0, 0.0)
+		var up := create_tween()
+		up.tween_property(self, "air", 26.0, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		up.tween_property(self, "air", 0.0, 0.22).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		var sp := create_tween()
+		sp.tween_property(self, "spin_r", dir * (TAU + PI * 0.5), 0.42).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		var tw := create_tween()
-		tw.tween_interval(0.12)
-		tw.tween_method(_set_dissolve, 0.0, 1.0, 0.85)
+		tw.tween_interval(0.42)
+		tw.tween_callback(func():
+			BattleFx.dust_puff(fx_parent, feet() + Vector2(cx(), 0), -dir, 8, 1.3)
+			BattleFx.burst(fx_parent, center(), "death", 30)
+			BattleFx.spawn_particles(fx_parent, center(), {"amount": 18, "colors": [Color.WHITE, Color("#ffe9a8"), Color("#c8b8ff")], "vmin": 30, "vmax": 90, "gravity": Vector2(0, -40), "damp": 40.0, "life": 0.9, "smin": 1, "smax": 2, "add": true, "z": 4})
+			flash(Color.WHITE, 0.3, 0.8))
+		tw.tween_method(_set_dissolve, 0.0, 1.0, 0.7)
 		tw.tween_callback(_vanish)
-		BattleFx.burst(fx_parent, center(), "death", 28)
 	else:
-		pose("dead")
+		flash(Color.WHITE, 0.2)
+		frame("hurt", 0)
+		knock(dir * 20.0, 0.4, 0.0, 0.0)
+		var up2 := create_tween()
+		up2.tween_property(self, "air", 22.0, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		up2.tween_property(self, "air", 0.0, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		up2.tween_callback(func():
+			pose("dead")
+			fall_k = 0.6
+			BattleFx.dust_puff(fx_parent, feet() + Vector2(cx(), 0), -dir, 10, 1.3)
+			BattleFx.dust_puff(fx_parent, feet() + Vector2(cx(), 0), dir, 6, 1.0)
+			BattleFx.burst(fx_parent, center(), "death", 14)
+			squash(1.2, 0.8, 0.2))
+		var sp2 := create_tween()
+		sp2.tween_property(self, "spin_r", -facing * TAU, 0.38).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		sp2.tween_callback(func(): spin_r = 0.0)
 		set_tint(Color(0.75, 0.7, 0.8))
+		tint_fade(Color(1.6, 0.55, 0.55), 0.6)
 
 
 func _set_dissolve(v: float) -> void:
@@ -500,6 +687,11 @@ func _vanish() -> void:
 func revive() -> void:
 	dead_done = false
 	gone = false
+	spin_r = 0.0
+	air = 0.0
+	kb = Vector2.ZERO
+	wob_amp = 0.0
+	jit = 0.0
 	visible = true
 	spr.visible = true
 	_set_dissolve(0.0)

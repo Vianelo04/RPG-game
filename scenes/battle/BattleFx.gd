@@ -994,3 +994,107 @@ class FxStar extends FxSig:
 		draw_colored_polygon(pts, ca(1, fade * 0.85))
 		draw_polyline(pts + PackedVector2Array([pts[0]]), ca(2, fade), 1.0, false)
 		draw_arc(Vector2.ZERO, size * (0.4 + kk * 1.2), 0.0, TAU, 28, ca(0, fade * 0.7), 2.0, false)
+
+
+static func arc(parent: Node, pos: Vector2, facing: float, o: Dictionary = {}) -> FxArc:
+	if parent == null:
+		return null
+	var f := FxArc.new()
+	f.position = pos.round()
+	f.facing = facing
+	f.radius = float(o.get("r", 34.0))
+	f.thick = float(o.get("w", 9.0))
+	f.a0 = float(o.get("a0", -2.5))
+	f.a1 = float(o.get("a1", 1.0))
+	f.flat = float(o.get("flat", 1.0))
+	f.col = o.get("col", Color("#bfe6ff"))
+	f.core = o.get("core", Color.WHITE)
+	f.life = float(o.get("life", 0.26))
+	f.rotation = float(o.get("rot", 0.0)) * facing
+	f.z_index = int(o.get("z", 4))
+	f.material = add_material() if bool(o.get("add", true)) else null
+	parent.add_child(f)
+	return f
+
+
+static func spikes(parent: Node, pos: Vector2, col: Color, r: float = 40.0, life: float = 0.18, n: int = 14) -> FxSpikes:
+	if parent == null:
+		return null
+	var f := FxSpikes.new()
+	f.position = pos.round()
+	f.col = col
+	f.r = r
+	f.life = life
+	f.n = n
+	f.z_index = 5
+	parent.add_child(f)
+	return f
+
+
+static func dust_puff(parent: Node, pos: Vector2, dir: float, amount: int = 6, power: float = 1.0) -> void:
+	if parent == null:
+		return
+	spawn_particles(parent, pos + Vector2(0, -2), {"amount": amount, "colors": [Color("#e8dcc0"), Color("#b8a888"), Color("#7a6a58")], "vmin": 20 * power, "vmax": 60 * power, "dir": Vector2(-dir, -0.5).normalized(), "spread": 40.0, "gravity": Vector2(0, 40), "damp": 80.0, "life": 0.4, "smin": 1, "smax": 2, "box": Vector2(6, 2), "z": 1})
+
+
+class FxArc extends Fx:
+	var col := Color("#bfe6ff")
+	var core := Color.WHITE
+	var radius := 34.0
+	var thick := 9.0
+	var a0 := -2.5
+	var a1 := 1.0
+	var flat := 1.0
+	var facing := 1.0
+
+	func _draw() -> void:
+		var kk := k()
+		var hk := 1.0 - pow(1.0 - minf(1.0, kk / 0.3), 3.0)
+		var tk := clampf((kk - 0.12) / 0.88, 0.0, 1.0)
+		tk = tk * tk
+		var head := lerpf(a0, a1, hk)
+		var tail := lerpf(a0, a1, tk)
+		if head - tail < 0.02:
+			return
+		var fade := 1.0 - clampf((kk - 0.45) / 0.55, 0.0, 1.0)
+		_band(tail, head, thick, Color(col.r, col.g, col.b, col.a * fade))
+		_band(tail, head, thick * 0.45, Color(core.r, core.g, core.b, core.a * fade))
+
+	func _band(ta: float, hd: float, w0: float, c: Color) -> void:
+		var n := 16
+		var prev_o := Vector2.ZERO
+		var prev_i := Vector2.ZERO
+		for i in n + 1:
+			var f := float(i) / float(n)
+			var ang := lerpf(ta, hd, f)
+			var w := w0 * clampf(sin(f * PI * 0.95 + 0.08) * (0.35 + 0.65 * f), 0.05, 1.0)
+			var dv := Vector2(cos(ang) * facing, sin(ang) * flat)
+			var po := dv * (radius + w * 0.5)
+			var pi := dv * (radius - w * 0.5)
+			if i > 0:
+				draw_primitive(PackedVector2Array([prev_o, po, pi, prev_i]), PackedColorArray([c, c, c, c]), PackedVector2Array())
+			prev_o = po
+			prev_i = pi
+
+
+class FxSpikes extends Fx:
+	var col := Color.WHITE
+	var r := 40.0
+	var n := 14
+	var seeds: Array = []
+
+	func _ready() -> void:
+		for i in n:
+			seeds.append([TAU * float(i) / float(n) + randf_range(-0.2, 0.2), randf_range(0.55, 1.15)])
+
+	func _draw() -> void:
+		var kk := k()
+		var e := 1.0 - pow(1.0 - kk, 2.0)
+		var a := 1.0 - kk
+		draw_circle(Vector2.ZERO, r * 0.32 * (1.0 - kk), Color(1, 1, 1, a))
+		for s in seeds:
+			var dv := Vector2(cos(float(s[0])), sin(float(s[0])))
+			var r0 := r * 0.25 + r * 0.6 * e
+			var r1 := r0 + r * float(s[1]) * (1.0 - kk * 0.6)
+			var side := Vector2(-dv.y, dv.x) * (2.5 * (1.0 - kk) + 0.5)
+			draw_colored_polygon(PackedVector2Array([dv * r0 + side, dv * r1, dv * r0 - side]), Color(col.r, col.g, col.b, a))
