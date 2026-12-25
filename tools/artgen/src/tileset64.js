@@ -206,7 +206,7 @@
   const ANIM = { water: 4, lava: 4, flowers: 4, tallgrass: 4, crystal: 4, void: 4, waystone: 4, seal: 4, campfire: 4 };
   const VARIANTS = { grass: 4, snow: 4, sand: 4, path: 3, floor: 3, wall_top: 3, house: 2, wall: 2, wall_hi: 3 };
   const TALL = ['tree', 'lamp', 'pillar', 'crystal', 'statue', 'waystone', 'house_front', 'well', 'bookshelf', 'hearth', 'forge', 'bed', 'table'];
-  const TALL_VAR = { tree: 3, pillar: 2, crystal: 2 };
+  const TALL_VAR = { tree: 3, pillar: 3, crystal: 3 };
   const TALL_FR = { lamp: 4, crystal: 4, hearth: 4, forge: 4 };
   const COLS = 4;
   const EAVE = 18;
@@ -2341,11 +2341,251 @@
     lampTall(b, S);
   }
 
+  function cylTone(p, nx, bias) {
+    const pts = [[-1, 1.6], [-0.82, 2.4], [-0.62, 3.6], [-0.4, 3.7], [-0.22, 2.9], [0.12, 2.2], [0.36, 1.5], [0.6, 0.6], [0.76, 0.5], [0.86, 1.2], [0.95, 0.6], [1, 0.2]];
+    let l = pts[0][1];
+    for (let i = 1; i < pts.length; i++) {
+      if (nx <= pts[i][0]) { const q = (nx - pts[i - 1][0]) / (pts[i][0] - pts[i - 1][0]); l = pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * q; break; }
+      l = pts[i][1];
+    }
+    return l + (bias || 0) * 2.5;
+  }
+
+  function cylCol(p, l, x, y) {
+    const i = Math.max(0, Math.min(4, Math.floor(l + 0.5)));
+    const fr = l + 0.5 - Math.floor(l + 0.5);
+    if (fr > 0.82 && i < 4 && ((x + y) & 1)) return p[i + 1];
+    if (fr < 0.18 && i > 0 && ((x + y) & 1)) return p[i - 1];
+    return p[i];
+  }
+
+  function ring(b, p, cx, y0, y1, r0, r1, bias, round) {
+    for (let y = y0; y <= y1; y++) {
+      const t = y1 > y0 ? (y - y0) / (y1 - y0) : 0.5;
+      const r = r0 + (r1 - r0) * t;
+      const vb = round ? (0.5 - t) * 0.7 : 0;
+      for (let x = Math.floor(cx - r); x < Math.ceil(cx + r); x++) {
+        const nx = (x + 0.5 - cx) / r;
+        if (nx < -1 || nx > 1) continue;
+        b.set(x, y, cylCol(p, cylTone(p, nx, (bias || 0) + vb), x, y));
+      }
+    }
+  }
+
+  function slab(b, p, cx, y0, h, hw, topLit) {
+    for (let y = y0; y < y0 + h; y++) for (let x = cx - hw; x < cx + hw; x++) {
+      let c = p[2];
+      if (y === y0) c = topLit ? p[4] : p[3];
+      else if (y === y0 + 1) c = p[3];
+      else if (y === y0 + h - 1) c = p[1];
+      if (x === cx - hw) c = y === y0 ? p[4] : p[3];
+      if (x >= cx + hw - 2) c = y === y0 ? p[3] : (x === cx + hw - 1 ? p[0] : p[1]);
+      b.set(x, y, c);
+    }
+  }
+
+  function column(b, S, v, o) {
+    const p = o.p, cx = TW / 2;
+    const r = o.r || 14;
+    const baseY = TH - 8;
+    const plinthH = 9, torusH = 5, capH = o.capH || 16;
+    const shaftBot = baseY - plinthH - torusH * 2 - 1;
+    const shaftTop = o.capital === false ? o.top : o.top + capH;
+    shadowEll(b, cx + 8, baseY + 1, r + 18, 7, '58');
+    const flutes = o.flutes || 0;
+    for (let y = shaftTop; y <= shaftBot; y++) {
+      const t = (y - shaftTop) / (shaftBot - shaftTop);
+      const rr = r * (0.93 + 0.07 * t);
+      for (let x = Math.floor(cx - rr); x < Math.ceil(cx + rr); x++) {
+        const nx = (x + 0.5 - cx) / rr;
+        if (nx < -1 || nx > 1) continue;
+        let l = cylTone(p, nx, 0);
+        if (t > 0.9) l -= (t - 0.9) * 8;
+        if (t < 0.05) l -= (0.05 - t) * 16;
+        if (o.grain) l += (vnoise(x, y * 0.5, o.grain + v, 8) - 0.5) * 0.5;
+        let c = cylCol(p, l, x, y);
+        if (flutes) {
+          const ph = Math.asin(Math.max(-1, Math.min(1, nx))) / Math.PI * flutes;
+          const fr = ph - Math.floor(ph);
+          const w = 0.16 / Math.max(0.35, Math.sqrt(1 - nx * nx));
+          if (fr < w * 0.5 && Math.abs(nx) < 0.93) c = p[Math.max(0, Math.round(l) - 1)];
+          else if (fr < w && Math.abs(nx) < 0.9 && nx < 0.5) c = p[Math.min(4, Math.round(l) + 1)];
+        }
+        b.set(x, y, c);
+      }
+    }
+    if (o.capital !== false) {
+      const ct = o.top;
+      ring(b, p, cx, shaftTop - 3, shaftTop - 1, r - 0.5, r - 0.5, 0.15, true);
+      b.hline(cx - r + 1, cx + r - 2, shaftTop - 4, p[0]);
+      ring(b, p, cx, ct + 7, shaftTop - 5, r + 7, r + 0.5, -0.05, false);
+      ring(b, p, cx, ct + 7, ct + 8, r + 7, r + 6.5, 0.3, false);
+      for (let x = cx - r - 5; x < cx + r + 5; x++) if (b.get(x, ct + 7)) b.set(x, ct + 7, p[4]);
+      slab(b, p, cx, ct, 7, r + 9, true);
+      if (o.capBand) for (let x = cx - r - 8; x < cx + r + 8; x++) { b.set(x, ct + 3, o.capBand[3]); b.set(x, ct + 4, o.capBand[1]); }
+    }
+    ring(b, p, cx, shaftBot + 1, shaftBot + 1, r + 1, r + 1, -0.5, false);
+    ring(b, p, cx, shaftBot + 2, shaftBot + 1 + torusH, r + 3, r + 3, 0.05, true);
+    b.hline(cx - r - 1, cx + r, shaftBot + 2 + torusH, p[0]);
+    ring(b, p, cx, shaftBot + 3 + torusH, shaftBot + 2 + torusH * 2, r + 6, r + 6, 0.05, true);
+    slab(b, p, cx, baseY - plinthH, plinthH, r + 9, true);
+    for (let x = cx - r - 8; x < cx + r + 8; x++) b.set(x, baseY, A.mix(p[0], DEEP, 0.4));
+  }
+
+  function chips(b, p, cx, r, y0, y1, seed, n) {
+    for (let i = 0; i < n; i++) {
+      const side = H(i, 1, seed) < 0.5 ? -1 : 1;
+      const y = Math.round(y0 + H(i, 2, seed) * (y1 - y0));
+      const d = 2 + Math.floor(H(i, 3, seed) * 3);
+      for (let j = 0; j < d; j++) for (let q = 0; q < d - j; q++) {
+        const x = side < 0 ? cx - r + q : cx + r - 1 - q;
+        b.clear(x, y + j);
+      }
+      const ex = side < 0 ? cx - r + d : cx + r - 1 - d;
+      b.set(ex, y, p[side < 0 ? 4 : 0]); b.set(ex, y + 1, p[side < 0 ? 3 : 0]);
+    }
+  }
+
+  function crack(b, p, x, y, len, seed) {
+    for (let i = 0; i < len; i++) {
+      if (!b.get(x, y)) break;
+      b.set(x, y, p[0]);
+      if (b.get(x - 1, y)) b.set(x - 1, y, p[3]);
+      y++;
+      const h = H(i, seed, 91);
+      if (h < 0.3) x--; else if (h > 0.7) x++;
+    }
+  }
+
+  function mossCol(b, cx, r, y0, y1, v, seed, amt) {
+    const m = ['#22382a', '#2c4c32', '#3a643c', '#52804a', '#70a05a'];
+    for (let x = cx - r - 10; x < cx + r + 10; x++) {
+      const l = Math.floor(vnoise(x, v, seed, 8) * amt * 0.6 + vnoise(x, v, seed + 5, 4) * amt * 0.4);
+      for (let y = y1 - l; y <= y1; y++) {
+        const c = b.get(x, y);
+        if (!c) continue;
+        const n = vnoise(x, y, seed + 9, 4);
+        if (y < y1 - l + 2 && n < 0.45) continue;
+        const nx = (x - cx) / (r + 9);
+        let i = 2.6 - nx * 1.5 + (n - 0.5) * 1.6 - (y - (y1 - l)) * 0.03;
+        if (y === y1 - l) i += 1;
+        b.set(x, y, m[Math.max(0, Math.min(4, Math.round(i)))]);
+      }
+    }
+    for (let i = 0; i < 1; i++) {
+      let x = cx - r + 3 + Math.floor(H(i, v, seed) * r), y = y0;
+      const len = 18 + Math.floor(H(i, v + 5, seed) * 34);
+      for (let j = 0; j < len; j++) {
+        if (!b.get(x, y)) break;
+        b.set(x, y, m[1]);
+        if (j % 5 === 2) { b.set(x - 1, y, m[3]); b.set(x - 2, y - 1, m[4]); b.set(x + 1, y, m[2]); }
+        if (j % 5 === 4) { b.set(x + 1, y, m[2]); b.set(x + 2, y + 1, m[1]); }
+        y++; if (H(j, i, seed + 1) < 0.2) x += H(j, i, seed + 2) < 0.5 ? -1 : 1;
+      }
+    }
+  }
+
+  function brokenTop(b, p, cx, r, top, seed) {
+    for (let x = cx - r - 10; x <= cx + r + 10; x++) {
+      const j = Math.round(Math.abs(Math.sin(x * 0.19 + seed)) * 8 + H(x >> 2, 0, seed) * 4 + (x - cx) * 0.3);
+      for (let y = 0; y < top + j; y++) b.clear(x, y);
+      if (b.get(x, top + j)) { b.set(x, top + j, p[4]); if (b.get(x, top + j + 1)) b.set(x, top + j + 1, p[3]); }
+    }
+  }
+
+  function pillarNew(b, S, v, st) {
+    const cx = TW / 2;
+    const stp = S.stone;
+    if (st === 'marble') {
+      const mp = S.stone.map(function (c, i) { return i === 0 ? A.mix(c, DEEP, 0.25) : A.mix(c, '#ece8f4', [0, 0.02, 0.14, 0.3, 0.5][i]); });
+      const broken = v === 1;
+      column(b, S, v, { p: mp, r: 14, top: broken ? 62 : 18, flutes: 7, capital: !broken });
+      if (broken) {
+        brokenTop(b, mp, cx, 14, 62, v * 3 + 1);
+        lumpRock(b, S, cx + 30, TH - 12, 9, 6, 3501, mp);
+        lumpRock(b, S, cx - 31, TH - 9, 6, 4, 3502, mp);
+      }
+      chips(b, mp, cx, 13, broken ? 80 : 50, TH - 34, 3611 + v, 2);
+      crack(b, mp, cx - 4, broken ? 72 : 44, 26, 3 + v);
+      crack(b, mp, cx + 6, 96, 14, 9 + v);
+      if (S.moss) mossCol(b, cx, 14, broken ? 70 : 36, TH - 9, v, 3521, v === 2 ? 34 : 18);
+      outline(b, 0.6);
+      return true;
+    }
+    if (st === 'column') {
+      column(b, S, v, { p: stp, r: 14, top: 18, flutes: 6 });
+      if (v === 2) crack(b, stp, cx - 3, 50, 22, 5);
+      outline(b, 0.6);
+      return true;
+    }
+    if (st === 'redpillar') {
+      const rp = ['#3a1014', '#5e1a1e', '#842a28', '#a8443a', '#cc6a54'];
+      const gd = ['#6a4214', '#9a681e', '#c89a34', '#ecc85a', '#fff0a8'];
+      column(b, S, v, { p: stp, r: 15, top: 18, capital: true, capBand: gd });
+      const top = 18 + 16, bot = TH - 8 - 9 - 11;
+      for (let y = top; y <= bot; y++) for (let x = cx - 15; x < cx + 15; x++) {
+        if (!b.get(x, y)) continue;
+        const nx = (x + 0.5 - cx) / 14;
+        if (nx < -1 || nx > 1) continue;
+        b.set(x, y, cylCol(rp, cylTone(rp, nx, 0.08), x, y));
+      }
+      [top + 2, bot - 6].forEach(function (y) { ring(b, gd, cx, y, y + 4, 14.5, 14.5, 0.1, true); });
+      if (v === 1) {
+        const c = S.cloth;
+        for (let y = top + 10; y < 116; y++) for (let x = cx - 11; x <= cx + 11; x++) {
+          if (y > 104 && Math.abs(x - cx) > (116 - y)) continue;
+          const sw = Math.sin((x - cx) * 0.5) * 0.3;
+          b.set(x, y, x <= cx - 10 ? c[2] : x >= cx + 10 ? c[0] : (x === cx - 8 || x === cx + 8) ? c[3] : (sw > 0.15 ? c[2] : c[1]));
+        }
+        b.hline(cx - 12, cx + 12, top + 10, gd[3]); b.hline(cx - 12, cx + 12, top + 11, gd[1]);
+        b.ellipse(cx, 70, 6, 7, null, function (nx, ny, d) { return d > 0.55 ? c[3] : c[4]; });
+      } else {
+        for (let y = top + 14; y < bot - 10; y += 2) b.set(cx - 7, y, rp[4]);
+      }
+      outline(b, 0.6);
+      return true;
+    }
+    if (st === 'aurora') {
+      const ap = stp.map(function (c, i) { return A.mix(c, '#f4eef0', [0.2, 0.24, 0.28, 0.32, 0.4][i]); });
+      const gd = S.metal, k = S.crystal;
+      column(b, S, v, { p: ap, r: 14, top: 18, flutes: 5, capBand: gd });
+      [36, 96, TH - 32].forEach(function (y) { ring(b, gd, cx, y, y + 3, 14, 14, 0.15, true); });
+      prism(b, k, cx, 80, 5, 14, 0, 7, 5, true);
+      for (let y = 58; y < 92; y++) for (let x = cx - 9; x <= cx + 9; x++) { const c = b.get(x, y); if (c && c !== k[0] && c !== k[1] && c !== k[2] && c !== k[3] && c !== k[4] && dith(x, y, 0.5 - Math.hypot(x - cx, (y - 74) * 0.6) / 18)) b.set(x, y, A.mix(c, k[3], 0.45)); }
+      outline(b, 0.6);
+      return true;
+    }
+    if (st === 'rune' || st === 'obsidian') {
+      const k = S.crystal;
+      const op = st === 'obsidian' ? ['#0e0a14', '#1a1424', '#2a2238', '#40365a', '#6c5c90'] : stp;
+      column(b, S, v, { p: op, r: 14, top: 18, flutes: st === 'rune' ? 0 : 0, capBand: st === 'rune' ? k : null });
+      if (st === 'obsidian') {
+        for (let y = 36; y < TH - 30; y++) { const x = cx - 8 + Math.round(Math.sin(y * 0.09) * 2); b.set(x, y, '#9a8ac0'); if (y % 3 === 0) b.set(x + 1, y, op[4]); }
+        for (let i = 0; i < 3; i++) { let x = cx - 4 + i * 5, y = 44 + i * 26; for (let j = 0; j < 16; j++) { if (b.get(x, y)) b.set(x, y, j % 5 === 0 ? k[4] : k[2]); y++; x += (j + i) % 3 === 0 ? 1 : 0; } }
+      } else {
+        for (let i = 0; i < 4; i++) {
+          const y = 42 + i * 22;
+          const g = [[0, 0, 6, 5], [6, 5, 0, 10], [0, 10, 6, 15]];
+          if (i % 2) g.splice(0, 3, [3, 0, 3, 15], [0, 5, 6, 5], [0, 11, 6, 9]);
+          for (let yy = y - 4; yy < y + 20; yy++) for (let xx = cx - 9; xx <= cx + 6; xx++) { const c = b.get(xx, yy); if (c && dith(xx, yy, 0.7 - Math.hypot(xx - cx + 1, (yy - y - 7) * 0.7) / 13)) b.set(xx, yy, A.mix(c, k[2], 0.5)); }
+          g.forEach(function (q) {
+            b.line(cx - 4 + q[0] + 1, y + q[1] + 1, cx - 4 + q[2] + 1, y + q[3] + 1, k[1]);
+            b.line(cx - 4 + q[0], y + q[1], cx - 4 + q[2], y + q[3], k[3]);
+          });
+          b.set(cx - 4, y, k[4]);
+        }
+      }
+      outline(b, 0.6);
+      return true;
+    }
+    return false;
+  }
+
   function pillarStyle(b, S, v) {
     const st = S.pillar || 'column';
     const cx = TW / 2;
     const p = S.rockP || S.stone;
-    if (st === 'column') { pillarTall(b, S); return; }
+    if (pillarNew(b, S, v, st)) return;
     if (st === 'menhir' || st === 'obelisk') {
       shadowEll(b, cx + 4, TH - 6, 22, 6);
       const top = v === 1 ? 60 : 30;
@@ -2486,29 +2726,124 @@
     outline(b, 0.55);
   }
 
-  function crystalStyle(b, S, v, f) {
-    const k = S.crystal;
-    const cx = TW / 2;
-    shadowEll(b, cx + 3, TH - 8, 30, 7);
-    const shards = v === 1
-      ? [[cx - 6, 34, 15, 0], [cx + 18, 70, 11, 1], [cx - 26, 84, 10, 2], [cx + 6, 100, 8, 3]]
-      : [[cx, 20, 14, 0], [cx - 24, 70, 10, 1], [cx + 24, 62, 11, 2]];
-    shards.forEach(function (s) {
-      const tipX = s[0] + (s[3] === 1 ? 4 : s[3] === 2 ? -4 : 0);
-      b.poly([tipX, s[1], s[0] + s[2], s[1] + 30, s[0] + s[2] - 2, TH - 8, s[0] - s[2] + 2, TH - 8, s[0] - s[2], s[1] + 30], null, function (x, y, u) {
-        return u < 0.3 ? k[4] : u < 0.5 ? k[3] : u > 0.78 ? k[1] : k[2];
-      });
-    });
-    const fr = f | 0;
-    const gy = 40 + fr * 16;
-    for (let x = cx - 40; x < cx + 40; x++) for (let y = gy; y < gy + 3; y++) {
-      const c = b.get(x, y + Math.round((x - cx) * 0.3));
-      if (c && c !== k[0]) b.set(x, y + Math.round((x - cx) * 0.3), A.mix(c, '#ffffff', 0.35));
+  const CRYSTAL2 = {
+    cave: ['#1e3a5e', '#2a5a8a', '#4a88c0', '#8ac0ea', '#e0f2ff'],
+    grotto: ['#24405a', '#34607e', '#5088a8', '#90c0d8', '#e4f6ff'],
+    aurora: ['#3a2a6a', '#5a3e9a', '#8a66d0', '#bca0f0', '#f0e6ff'],
+    sanctuary: ['#3a4a7a', '#5a70a8', '#8aa4d8', '#c0d4f4', '#f4f8ff'],
+    abyss: ['#2e2a6a', '#46409a', '#6a66d0', '#a6a0f0', '#ecebff'],
+    void: ['#501440', '#7a1e64', '#b03a8a', '#e070b8', '#ffd0ec'],
+    quarry: ['#6a4a10', '#a07a1a', '#d0aa3a', '#f0d870', '#fffad0'],
+    desert: ['#6a4a10', '#a07a1a', '#d0aa3a', '#f0d870', '#fffad0'],
+    windtower: ['#2a4a6a', '#3a6a9a', '#5a9ac8', '#9ad0ec', '#eef8ff'],
+    ruins: ['#3a2a6a', '#5a3e9a', '#8a66d0', '#bca0f0', '#f0e6ff']
+  };
+  const ICE = ['#3a5a86', '#5a84b0', '#86b2d8', '#c0dcf0', '#f6fcff'];
+
+  function crystalPal(S, ts) {
+    return S.snowcap ? ICE : S.crystal;
+  }
+
+  function dith(x, y, a) {
+    const m = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5][(y & 3) * 4 + (x & 3)];
+    return a * 16 > m + 0.5;
+  }
+
+  function prism(b, k, bx, by, w, h, lean, th, seed, rimOnly) {
+    const top = by - h - th;
+    const spec = A.mix(k[4], '#ffffff', 0.55);
+    const frA = 0.3 + H(seed, 1, 77) * 0.35, frB = frA + 0.12 + H(seed, 2, 77) * 0.15;
+    const frU = -0.2 + H(seed, 3, 77) * 0.3;
+    for (let y = Math.floor(top); y <= by; y++) {
+      const t = (by - y) / h;
+      const ax = bx + lean * t;
+      let hw;
+      if (t <= 1) hw = w * (1 - 0.06 * t);
+      else hw = w * 0.94 * Math.max(0, 1 - (t - 1) * h / th);
+      if (hw < 0.5) { if (y >= top) b.set(Math.round(ax), y, k[4]); continue; }
+      const x0 = Math.floor(ax - hw), x1 = Math.ceil(ax + hw);
+      for (let x = x0; x <= x1; x++) {
+        const u = (x + 0.5 - ax) / hw;
+        if (u < -1.02 || u > 1.02) continue;
+        let c;
+        const tip = t > 1;
+        const lb = -0.38, rb = 0.3;
+        const face = u < lb ? 0 : u < rb ? 1 : 2;
+        if (tip) {
+          const s2 = (t - 1) * h / th;
+          c = face === 0 ? k[4] : face === 1 ? (s2 > 0.55 ? k[4] : k[3]) : (u > 0.72 ? k[1] : k[2]);
+        } else {
+          if (face === 0) c = u < -0.84 ? k[4] : (t > 0.55 || u < -0.62 ? k[3] : (dith(x, y, (0.55 - t) * 1.6) ? k[2] : k[3]));
+          else if (face === 1) {
+            c = k[2];
+            const band = u > -0.22 && u < 0.06;
+            if (band && t > 0.12 && t < 0.86) {
+              const e = Math.min((t - 0.12) / 0.16, (0.86 - t) / 0.2, 1);
+              if (dith(x, y, e)) c = k[3];
+            }
+            if (u > 0.14 && dith(x, y, (u - 0.14) * 3)) c = k[1];
+          } else c = u > 0.8 ? k[0] : (u > 0.6 && ((x + y) & 1) ? k[0] : k[1]);
+          if (t < 0.1 && dith(x, y, (0.1 - t) * 9)) c = face === 0 ? k[2] : face === 1 ? k[1] : k[0];
+          if (!rimOnly && face === 1 && t > frA && t < frB) {
+            const fu = frU + (t - frA) / (frB - frA) * 0.35;
+            if (Math.abs(u - fu) < 0.08) c = k[4];
+          }
+        }
+        if (!tip && Math.abs(u - lb) < 0.07 && t > 0.25) c = t > 0.5 ? spec : k[4];
+        if (tip && Math.abs(u - lb) < 0.1) c = spec;
+        if (!tip && t > 0.97) c = face === 2 ? k[2] : k[4];
+        if (u > 0.92) c = A.mix(k[0], DEEP, 0.35);
+        b.set(x, y, c);
+      }
     }
-    b.line(shards[0][0] - 5, shards[0][1] + 18, shards[0][0] - 5, shards[0][1] + 70, k[4]);
-    outline(b, 0.55);
-    const sp = [[cx - 18, 30], [cx + 28, 44], [cx - 4, 12], [cx + 14, 90]][fr % 4];
-    b.set(sp[0], sp[1], '#ffffff'); b.set(sp[0] - 1, sp[1], k[4]); b.set(sp[0] + 1, sp[1], k[4]); b.set(sp[0], sp[1] - 1, k[4]); b.set(sp[0], sp[1] + 1, k[4]);
+  }
+
+  function shardBit(b, k, x, y, h, dir) {
+    for (let i = 0; i < h; i++) {
+      const hw = Math.max(0, Math.round((h - i) / h * 2.2));
+      const ax = x + Math.round(dir * i * 0.35);
+      for (let j = -hw; j <= hw; j++) b.set(ax + j, y - i, j < 0 ? k[4] : j === 0 ? k[3] : k[1]);
+    }
+  }
+
+  const CLUSTERS = [
+    [[15, -5, 11, 54, 8, 15, 1], [-5, 0, 15, 76, -3, 20, 0], [-27, 1, 11, 36, -12, 13, 0], [24, 3, 10, 26, 11, 11, 1], [5, 6, 8, 14, 3, 8, 0]],
+    [[-15, -2, 12, 48, -10, 15, 0], [13, -3, 13, 62, 7, 17, 1], [-32, 3, 9, 24, -13, 10, 1], [31, 3, 9, 22, 13, 9, 0], [-1, 5, 10, 24, 1, 11, 0]],
+    [[12, -1, 12, 66, 6, 18, 1], [-8, -3, 14, 86, -2, 22, 0], [-28, 3, 8, 22, -10, 9, 1], [28, 4, 8, 18, 10, 8, 0], [-12, 7, 7, 11, -3, 7, 1]]
+  ];
+
+  function crystalStyle(b, S, v, f, ts) {
+    const k = crystalPal(S, ts);
+    const k2 = S.snowcap ? ICE : (CRYSTAL2[ts] || k);
+    const rock = S.rockP || S.stone;
+    const cx = TW / 2, gy = TH - 10;
+    const cl = CLUSTERS[(v | 0) % CLUSTERS.length];
+    const mir = (v | 0) === 1 ? -1 : 1;
+    shadowEll(b, cx + 6, gy + 1, 38, 8, '58');
+    lumpRock(b, S, cx - 16 * mir, gy - 2, 22, 10, 4101 + v, rock);
+    lumpRock(b, S, cx + 18 * mir, gy - 1, 19, 9, 4111 + v, rock);
+    cl.forEach(function (p, i) {
+      prism(b, p[6] ? k2 : k, cx + p[0] * mir, gy + p[1], p[2], p[3], p[4] * mir, p[5], v * 10 + i, false);
+    });
+    lumpRock(b, S, cx - 32, gy + 4, 9, 5, 4121 + v, rock);
+    lumpRock(b, S, cx + 36, gy + 4, 8, 5, 4131 + v, rock);
+    lumpRock(b, S, cx + 6, gy + 7, 11, 4, 4141 + v, rock);
+    shardBit(b, k, cx - 38, gy + 5, 9, -1);
+    shardBit(b, k2, cx + 40, gy + 6, 7, 1);
+    shardBit(b, k, cx + 14 * mir, gy + 8, 6, mir);
+    shardBit(b, k2, cx - 20 * mir, gy + 8, 5, -mir);
+    outline(b, 0.6);
+    const main = cl[1];
+    const fr = f | 0;
+    const tt = [0.42, 0.58, 0.74, 0.9][fr % 4];
+    const ax = cx + main[0] * mir + main[4] * mir * tt - main[2] * 0.42 * (1 - 0.06 * tt);
+    const sy = gy + main[1] - main[3] * tt;
+    const big = fr % 4 === 3 ? 3 : 2;
+    b.set(ax, sy, '#ffffff');
+    for (let i = 1; i <= big; i++) { const c = i === 1 ? '#ffffff' : k[4]; b.set(ax - i, sy, c); b.set(ax + i, sy, c); b.set(ax, sy - i, c); b.set(ax, sy + i, c); }
+    const sp = [[cx - 30, 70], [cx + 30, 84], [cx + 4, 38], [cx - 22, 100]][fr];
+    const sx = cx + (sp[0] - cx) * mir;
+    b.set(sx, sp[1], k[4]); b.set(sx - 1, sp[1], k[3]); b.set(sx + 1, sp[1], k[3]); b.set(sx, sp[1] - 1, k[3]); b.set(sx, sp[1] + 1, k[3]);
   }
 
   function bookshelfTall(b, S) {
@@ -2765,17 +3100,6 @@
     outline(b, 0.55);
   }
 
-  function crystalTall(b, S) {
-    const k = S.crystal;
-    const cx = TW / 2;
-    shadowEll(b, cx + 3, TH - 8, 30, 7);
-    b.poly([cx, 20, cx + 14, 52, cx + 12, TH - 8, cx - 12, TH - 8, cx - 14, 52], null, function (x, y, u) { return u < 0.3 ? k[4] : u < 0.5 ? k[3] : u > 0.78 ? k[1] : k[2]; });
-    b.poly([cx - 24, 70, cx - 12, 84, cx - 14, TH - 8, cx - 28, TH - 8, cx - 30, 88], null, function (x, y, u) { return u < 0.45 ? k[3] : k[1]; });
-    b.poly([cx + 24, 62, cx + 32, 82, cx + 30, TH - 8, cx + 16, TH - 8, cx + 16, 82], null, function (x, y, u) { return u < 0.4 ? k[2] : k[1]; });
-    b.line(cx - 6, 40, cx - 6, 96, k[4]);
-    outline(b, 0.55);
-  }
-
   function statueTall(b, S) {
     const st = S.stone;
     const cx = TW / 2;
@@ -2848,7 +3172,7 @@
     if (name === 'tree') treeStyle(b, S, v);
     else if (name === 'lamp') lampStyle(b, S, f);
     else if (name === 'pillar') pillarStyle(b, S, v);
-    else if (name === 'crystal') crystalStyle(b, S, v, f);
+    else if (name === 'crystal') crystalStyle(b, S, v, f, ts);
     else if (name === 'statue') statueStyle(b, S);
     else if (name === 'waystone') waystoneTall(b, S);
     else if (name === 'well') wellTall(b, S);
