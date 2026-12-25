@@ -19,7 +19,7 @@ const ENEMY_SLOTS := {
 }
 const MAP_ALLY_SLOTS := [Vector2(460, 232), Vector2(504, 249), Vector2(548, 229), Vector2(590, 247)]
 const MAP_ROWS := [236.0, 250.0, 228.0, 246.0, 232.0, 250.0]
-const MAP_FRONT := 280.0
+const MAP_FRONT := 238.0
 const MAP_LEFT := 14.0
 const BOSS_SLOT := Vector2(148, 262)
 const BOSS_ESCORTS := [Vector2(296, 234), Vector2(334, 262), Vector2(276, 270), Vector2(36, 238)]
@@ -422,7 +422,7 @@ func _map_line(list: Array, right: float, left: float, rows: Array) -> void:
 		k = room / span
 	var x0 := right - w0 * 0.5
 	if n == 1:
-		x0 = minf(x0, (right + left) * 0.5 + 40.0)
+		x0 = minf(x0, (right + left) * 0.5 + 10.0)
 	for i in n:
 		var v2: BattleUnit = list[i]
 		var cxp := x0 + float(xs[i]) * k
