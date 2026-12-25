@@ -38,7 +38,7 @@ func run(t: SceneTree) -> void:
 	_tutorial_watch()
 	var foes := ["soldado_rubro", "besteiro_rubro", "soldado_rubro"]
 	var bg := "field"
-	if shot == "dano":
+	if shot == "dano" or shot == "aren_dano":
 		foes = ["lobo_cinzento", "lobo_cinzento"]
 		bg = "forest"
 	elif shot == "mira":
@@ -107,6 +107,25 @@ func run(t: SceneTree) -> void:
 			mira["hp"] = 1
 			await battle._do_skill(w1, {"info": Combat.basic_attack(w1), "targets": [mira]})
 			await battle._death_check()
+		"aren_dano":
+			var a0: Dictionary = battle.enemies[0]
+			var a1: Dictionary = battle.enemies[1]
+			await battle._do_skill(a0, {"info": Combat.basic_attack(a0), "targets": [aren]})
+			await sleep(0.3)
+			aren["hp"] = 1
+			brann["hp"] = int(float(brann["stats"]["hp"]) * 0.2)
+			await battle._do_skill(a1, {"info": Combat.basic_attack(a1), "targets": [aren]})
+			await battle._death_check()
+			await sleep(0.4)
+		"vitoria":
+			for e in battle.enemies:
+				e["alive"] = false
+				battle.view(e).die(battle.fx_root)
+			await sleep(0.9)
+			for a in battle.allies:
+				if a["alive"]:
+					battle.view(a).pose("victory")
+			await sleep(1.2)
 	await sleep(0.6)
 	mark("end")
 	await sleep(0.1)

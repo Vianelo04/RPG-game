@@ -389,13 +389,6 @@ func _img_of(tex: Texture2D) -> Image:
 	return img
 
 
-func _map_frame(img: Image, flip: bool) -> Image:
-	var out := img.get_region(Rect2i(0, 0, img.get_width(), mini(MAP_BATTLER_FOOT, img.get_height())))
-	if flip:
-		out.flip_x()
-	return out
-
-
 func _breath(img: Image) -> Image:
 	var used := img.get_used_rect()
 	var out := img.duplicate() as Image
@@ -409,6 +402,62 @@ func _breath(img: Image) -> Image:
 	return out
 
 
+const POSE_NAMES := {
+	"guarda": ["guarda", "guard"], "golpe": ["golpe"], "cast": ["cast"],
+	"c1": ["corte1", "golpe_1", "corte_1"], "c2": ["corte2", "golpe_2", "corte_2"], "c3": ["corte3", "golpe_3", "corte_3"],
+	"m1": ["magia1", "cast_1", "magia_1"], "m2": ["magia2", "cast_2", "magia_2"], "m3": ["magia3", "cast_3", "magia_3"],
+	"dano": ["dano", "hurt"], "derrota": ["derrota", "ko"], "vitoria": ["vitoria", "victory"],
+	"salto": ["salto", "jump"], "giro": ["giro", "spin"], "p1": ["parado_1", "parado1"], "p2": ["parado_2", "parado2"],
+}
+
+
+func _pose_meta(walk_id: String) -> Dictionary:
+	var out := {"facing": "right", "facing_of": {}, "foot_x": 64, "foot_of": {}, "seq": {}}
+	var pj := "%s/%s/poses.json" % [BATTLE128_DIR, walk_id]
+	if not FileAccess.file_exists(pj):
+		return out
+	var d = JSON.parse_string(FileAccess.get_file_as_string(pj))
+	if not (d is Dictionary):
+		return out
+	var fc = d.get("facing")
+	if fc is String:
+		out["facing"] = fc
+	elif fc is Dictionary:
+		out["facing_of"] = (fc as Dictionary).duplicate()
+	var fx = d.get("foot_x")
+	if fx is float or fx is int:
+		out["foot_x"] = int(fx)
+	elif fx is Dictionary:
+		out["foot_of"] = (fx as Dictionary).duplicate()
+	var ps = d.get("poses")
+	if ps is Dictionary:
+		for k in ps:
+			if ps[k] is Dictionary:
+				if ps[k].has("foot_x"):
+					out["foot_of"][k] = int(ps[k]["foot_x"])
+				if ps[k].has("facing"):
+					out["facing_of"][k] = str(ps[k]["facing"])
+	if d.get("sequences") is Dictionary:
+		out["seq"] = d["sequences"]
+	return out
+
+
+func _pose_file(walk_id: String, key: String) -> String:
+	for n in POSE_NAMES.get(key, [key]):
+		if has_battle_pose(walk_id, str(n)):
+			return str(n)
+	return ""
+
+
+func _pose_frame(img: Image, foot_x: int, w: int, flip: bool) -> Image:
+	var src := img.get_region(Rect2i(0, 0, img.get_width(), mini(MAP_BATTLER_FOOT, img.get_height())))
+	var out := Image.create(w, src.get_height(), false, Image.FORMAT_RGBA8)
+	out.blit_rect(src, Rect2i(Vector2i.ZERO, src.get_size()), Vector2i(w / 2 - foot_x, 0))
+	if flip:
+		out.flip_x()
+	return out
+
+
 func map_battler(walk_id: String, ally: bool) -> SpriteFrames:
 	var key := "mapb|%s|%s" % [walk_id, "a" if ally else "e"]
 	if _frames.has(key):
@@ -417,67 +466,121 @@ func map_battler(walk_id: String, ally: bool) -> SpriteFrames:
 	var side := "left" if ally else "right"
 	var tex_of := func(im: Image) -> Texture2D:
 		return ImageTexture.create_from_image(im)
-	var idle_img := _map_frame(_img_of(wf.get_frame_texture("idle_" + side, 0)), false)
+	var meta := _pose_meta(walk_id)
+	var raw := {}
+	var feet := {}
+	var w := 128
+	for k in POSE_NAMES:
+		var fname := _pose_file(walk_id, k)
+		if fname == "":
+			continue
+		var pi := _img_of(_sheet("%s/%s/%s.png" % [BATTLE128_DIR, walk_id, fname]))
+		if pi == null:
+			continue
+		var fx := int(meta["foot_of"].get(fname, meta["foot_x"]))
+		var faces_left := str(meta["facing_of"].get(fname, meta["facing"])) == "left"
+		if ally != faces_left:
+			fx = pi.get_width() - 1 - fx
+			pi.flip_x()
+		raw[k] = pi
+		feet[k] = fx
+		w = maxi(w, 2 * maxi(fx, pi.get_width() - fx))
+	w += w % 2
+	var norm := func(im: Image, fx: int) -> Image:
+		return _pose_frame(im, fx, w, false)
+	var idle_img: Image = norm.call(_img_of(wf.get_frame_texture("idle_" + side, 0)), 64)
 	var walk_imgs: Array = []
 	for i in wf.get_frame_count("walk_" + side):
-		walk_imgs.append(_map_frame(_img_of(wf.get_frame_texture("walk_" + side, i)), false))
+		walk_imgs.append(norm.call(_img_of(wf.get_frame_texture("walk_" + side, i)), 64))
 	if walk_imgs.is_empty():
 		walk_imgs.append(idle_img)
-	var front_img := _map_frame(_img_of(wf.get_frame_texture("idle_down", 0)), false)
+	var front_img: Image = norm.call(_img_of(wf.get_frame_texture("idle_down", 0)), 64)
 	var poses := {}
-	var pmeta: Dictionary = {}
-	var pj := "%s/%s/poses.json" % [BATTLE128_DIR, walk_id]
-	if FileAccess.file_exists(pj):
-		var parsed = JSON.parse_string(FileAccess.get_file_as_string(pj))
-		if parsed is Dictionary and parsed.get("facing") is Dictionary:
-			pmeta = parsed["facing"]
-	for p in ["golpe", "guarda", "cast"]:
-		if has_battle_pose(walk_id, p):
-			var pi := _img_of(_sheet("%s/%s/%s.png" % [BATTLE128_DIR, walk_id, p]))
-			if pi != null:
-				var faces_left := str(pmeta.get(p, "right")) == "left"
-				poses[p] = _map_frame(pi, ally != faces_left)
+	for k in raw:
+		poses[k] = norm.call(raw[k], int(feet[k]))
+	var pt := {}
+	for k in poses:
+		pt[k] = tex_of.call(poses[k])
 	var stride: Image = walk_imgs[0]
 	var best := 0
 	for im in walk_imgs:
-		var w: int = (im as Image).get_used_rect().size.x
-		if w > best:
-			best = w
+		var uw: int = (im as Image).get_used_rect().size.x
+		if uw > best:
+			best = uw
 			stride = im
 	var idle_t: Texture2D = tex_of.call(idle_img)
-	var breath_t: Texture2D = tex_of.call(_breath(idle_img))
 	var stride_t: Texture2D = tex_of.call(stride)
-	var guard_t: Texture2D = tex_of.call(poses["guarda"]) if poses.has("guarda") else idle_t
-	var golpe_t: Texture2D = tex_of.call(poses["golpe"]) if poses.has("golpe") else null
-	var cast_t: Texture2D = tex_of.call(poses["cast"]) if poses.has("cast") else guard_t
+	var guard_t: Texture2D = pt.get("guarda", idle_t)
+	var golpe_t: Texture2D = pt.get("golpe", null)
+	var cast_t: Texture2D = pt.get("cast", guard_t)
+	var full := pt.has("c1") and pt.has("golpe")
 	var sf := SpriteFrames.new()
 	if sf.has_animation("default"):
 		sf.remove_animation("default")
 	var lean := {}
-	var add := func(anim: String, texs: Array, fps: float, loop: bool, leans: Array) -> void:
+	var add := func(anim: String, texs: Array, fps: float, loop: bool, leans: Array, durs: Array = []) -> void:
 		sf.add_animation(anim)
 		sf.set_animation_speed(anim, fps)
 		sf.set_animation_loop(anim, loop)
-		for t in texs:
-			sf.add_frame(anim, t)
-		lean[anim] = leans
-	add.call("idle", [idle_t, breath_t], 1.7, true, [0.0, 0.0])
+		for i in texs.size():
+			sf.add_frame(anim, texs[i], float(durs[i]) if i < durs.size() else 1.0)
+		var ls: Array = leans.duplicate()
+		while ls.size() < texs.size():
+			ls.append(0.0)
+		lean[anim] = ls
+	var seq_of := func(names: Array, keys: Array) -> Array:
+		var out: Array = []
+		for n in names:
+			for k in POSE_NAMES:
+				if (POSE_NAMES[k] as Array).has(str(n)) and pt.has(k):
+					out.append(pt[k])
+					break
+		if out.is_empty():
+			for k in keys:
+				if pt.has(k):
+					out.append(pt[k])
+		return out
+	if pt.has("p1"):
+		add.call("idle", [pt["p1"], pt.get("p2", tex_of.call(_breath(poses["p1"])))], 1.7, true, [])
+	elif full and pt.has("guarda"):
+		add.call("idle", [guard_t, tex_of.call(_breath(poses["guarda"]))], 1.7, true, [])
+	else:
+		add.call("idle", [idle_t, tex_of.call(_breath(idle_img))], 1.7, true, [0.0, 0.0])
 	var wt: Array = []
 	for im in walk_imgs:
 		wt.append(tex_of.call(im))
 	add.call("walk", wt, 12.0, true, [])
-	if golpe_t != null:
+	var sq: Dictionary = meta["seq"]
+	if full:
+		var atk: Array = seq_of.call(sq.get("ataque", sq.get("attack", [])), ["guarda", "c1", "c2", "golpe", "c3"])
+		add.call("attack", atk, 12.0, false, [])
+	elif golpe_t != null:
 		add.call("attack", [guard_t, golpe_t, golpe_t, golpe_t, guard_t], 12.0, false, [0.0, 0.0, 0.0, 0.0, 0.0])
 	else:
 		add.call("attack", [idle_t, stride_t, stride_t, stride_t, idle_t], 12.0, false, [-0.12, 0.22, 0.26, 0.14, 0.04])
-	var cast_lean := 0.0 if poses.has("cast") or poses.has("guarda") else -0.1
-	add.call("cast", [cast_t, cast_t], 4.0, true, [cast_lean, cast_lean])
-	add.call("hurt", [idle_t], 1.0, false, [-0.28])
-	add.call("dead", [idle_t], 1.0, false, [0.0])
-	add.call("guard", [guard_t], 1.0, false, [0.0 if poses.has("guarda") else -0.08])
-	add.call("victory", [tex_of.call(front_img), tex_of.call(_breath(front_img))], 2.0, true, [0.0, 0.0])
+	if pt.has("m1"):
+		var mg: Array = seq_of.call(sq.get("magia", sq.get("magic", sq.get("cast", []))), ["guarda", "m1", "m2", "m3"])
+		add.call("cast", mg, 10.0, false, [], [1.6, 1.4, 1.0, 1.0])
+	else:
+		var cast_lean := 0.0 if pt.has("cast") or pt.has("guarda") else -0.1
+		add.call("cast", [cast_t, cast_t], 4.0, true, [cast_lean, cast_lean])
+	add.call("hurt", [pt.get("dano", idle_t)], 1.0, false, [0.0 if pt.has("dano") else -0.28])
+	add.call("dead", [pt.get("derrota", idle_t)], 1.0, false, [0.0])
+	add.call("guard", [guard_t], 1.0, false, [0.0 if pt.has("guarda") else -0.08])
+	if pt.has("vitoria"):
+		add.call("victory", [pt["vitoria"], tex_of.call(_breath(poses["vitoria"]))], 2.0, true, [])
+	else:
+		add.call("victory", [tex_of.call(front_img), tex_of.call(_breath(front_img))], 2.0, true, [0.0, 0.0])
+	if pt.has("salto"):
+		add.call("jump", [pt["salto"]], 1.0, false, [])
+	if pt.has("giro"):
+		add.call("spin", [pt["giro"]], 1.0, false, [])
 	sf.set_meta("lean", lean)
 	sf.set_meta("golpe", golpe_t != null)
+	sf.set_meta("fw", w)
+	sf.set_meta("dano", pt.has("dano"))
+	sf.set_meta("derrota", pt.has("derrota"))
+	sf.set_meta("full", full)
 	_frames[key] = sf
 	return sf
 

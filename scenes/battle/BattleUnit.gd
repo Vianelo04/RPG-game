@@ -67,6 +67,8 @@ var _air_tw: Tween
 var _tint_tw: Tween
 var _sq_tw: Tween
 var _hurt_seq := 0
+var pose_dano := false
+var pose_ko := false
 
 
 func setup(unit: Dictionary, scale_px: float = 2.0) -> void:
@@ -83,7 +85,9 @@ func setup(unit: Dictionary, scale_px: float = 2.0) -> void:
 		var sfm := Art.map_battler(walk_id, ally)
 		spr.sprite_frames = sfm
 		leans = sfm.get_meta("lean", {})
-		fw = 128
+		fw = int(sfm.get_meta("fw", 128))
+		pose_dano = bool(sfm.get_meta("dano", false))
+		pose_ko = bool(sfm.get_meta("derrota", false))
 		fh = Art.MAP_BATTLER_FOOT
 	else:
 		var size := Art.battler_size(art_id)
@@ -126,7 +130,9 @@ func _content_rect() -> Rect2:
 		return _bbox_cache[ck]
 	var r := Rect2(0, 0, fw, fh)
 	var tex: Texture2D = null
-	if spr.sprite_frames and spr.sprite_frames.has_animation("idle") and spr.sprite_frames.get_frame_count("idle") > 0:
+	if map_mode and spr.sprite_frames.has_animation("walk") and spr.sprite_frames.get_frame_count("walk") > 0:
+		tex = spr.sprite_frames.get_frame_texture("walk", 0)
+	elif spr.sprite_frames and spr.sprite_frames.has_animation("idle") and spr.sprite_frames.get_frame_count("idle") > 0:
 		tex = spr.sprite_frames.get_frame_texture("idle", 0)
 	if tex:
 		var img := tex.get_image()
@@ -294,10 +300,10 @@ func _apply_map() -> void:
 	var arr: Array = leans.get(a, [])
 	if spr.frame < arr.size():
 		l = float(arr[spr.frame])
-	if a == "hurt":
+	if a == "hurt" and not pose_dano:
 		l = -0.12
 	spr.skew = -facing * l if not spr.flip_h else facing * l
-	if a == "dead":
+	if a == "dead" and not pose_ko:
 		fall_k = move_toward(fall_k, 1.0, get_process_delta_time() * 5.0)
 	else:
 		fall_k = 0.0
@@ -667,9 +673,10 @@ func die(fx_parent: Node) -> void:
 			BattleFx.dust_puff(fx_parent, feet() + Vector2(cx(), 0), dir, 6, 1.0)
 			BattleFx.burst(fx_parent, center(), "death", 14)
 			squash(1.2, 0.8, 0.2))
-		var sp2 := create_tween()
-		sp2.tween_property(self, "spin_r", -facing * TAU, 0.38).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		sp2.tween_callback(func(): spin_r = 0.0)
+		if not pose_ko:
+			var sp2 := create_tween()
+			sp2.tween_property(self, "spin_r", -facing * TAU, 0.38).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			sp2.tween_callback(func(): spin_r = 0.0)
 		set_tint(Color(0.75, 0.7, 0.8))
 		tint_fade(Color(1.6, 0.55, 0.55), 0.6)
 
