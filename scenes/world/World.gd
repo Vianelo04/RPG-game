@@ -62,6 +62,7 @@ var hero: WorldActor
 var followers: Array[WorldActor] = []
 var npcs: Array[WorldActor] = []
 var creatures: Array = []
+var secrets := SecretField.new()
 var decals: Node2D
 var chests: Array = []
 var waystone := Vector2i(-1, -1)
@@ -246,6 +247,7 @@ func load_map(id: String, x: int = -1, y: int = -1, facing: String = "down", fro
 	_build_chests()
 	_build_npcs()
 	GuideMarks.build(self)
+	secrets.build(self)
 	var sp: Dictionary = def.get("spawn", {"x": w / 2, "y": h / 2})
 	var hx := x if x >= 0 else int(sp.get("x", w / 2))
 	var hy := y if y >= 0 else int(sp.get("y", h / 2))
@@ -371,6 +373,8 @@ func _parse_rows() -> void:
 			for xx in w:
 				if (def["walkTiles"] as Array).has(tiles[yy][xx]):
 					solid[yy][xx] = false
+	for hc in def.get("hidden", []):
+		solid[int(hc[1])][int(hc[0])] = false
 	_apply_field()
 
 
@@ -1251,7 +1255,7 @@ func passable(c: Vector2i, for_npc: bool = false) -> bool:
 		return false
 	if npc_at(c) != null:
 		return false
-	if GuideMarks.creature_at(self, c) != null:
+	if GuideMarks.creature_at(self, c) != null or secrets.blocks(c):
 		return false
 	if for_npc:
 		if hero.cell == c or (hero.moving and hero.from == c):
@@ -1521,6 +1525,12 @@ func _update_hero(delta: float) -> void:
 				return
 			chain = true
 			hero.carry = clampf(over, 0.0, 0.5)
+			var slide := secrets.slide_dir()
+			if slide != "":
+				var from := hero.cell
+				hero.start_move(slide, RUN_SPEED)
+				_move_followers(from, RUN_SPEED)
+				return
 	if Input.is_action_just_pressed("menu"):
 		open_menu()
 		return
@@ -1552,7 +1562,11 @@ func _update_hero(delta: float) -> void:
 			Game.set_flag(_trigger_key(bt, int(bt["_i"])), true)
 		run_script(bt.get("script", ""))
 		return
-	if passable(nc):
+	var free := passable(nc)
+	if not free and secrets.push(nc, d):
+		free = true
+		spd = WALK_SPEED
+	if free:
 		var o := hero.cell
 		hero.start_move(d, spd)
 		_move_followers(o, spd)
@@ -1596,6 +1610,8 @@ func _on_arrive() -> bool:
 	var wp := warp_at(hero.cell)
 	if not wp.is_empty():
 		_do_warp(wp)
+		return true
+	if secrets.arrive(hero.cell):
 		return true
 	if _check_triggers():
 		return true
@@ -1807,6 +1823,7 @@ func refresh_state() -> void:
 	for n2 in npcs:
 		n2.marker = obj_npc != "" and (n2.id == obj_npc or n2.char_id == obj_npc) and not n2.cloaked
 	GuideMarks.refresh(self)
+	secrets.refresh()
 	rebuild_followers(false)
 	Towns.check_pages()
 	hud.refresh()
@@ -1838,6 +1855,8 @@ func interact() -> bool:
 	var fo := field_target()
 	if not fo.is_empty():
 		use_field(fo)
+		return true
+	if secrets.interact(f):
 		return true
 	if f == waystone:
 		use_waystone()
