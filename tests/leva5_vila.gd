@@ -34,7 +34,8 @@ func run(t: SceneTree) -> void:
 	var row2 := ["estudante", "ilda", "anselmo", "ilsa", "hakon", "bartolomeu", "nara", "pescador", "dalva"]
 	var row3 := ["orlo", "ruy", "yara", "ordo", "cavaleiro_aldren", "oriana", "vulto", "eco", "bartolomeu"]
 	var dirs3 := ["down", "down", "down", "down", "down", "down", "down", "down", "left"]
-	var rows := [[row1, 13], [row2, 14], [row3, 15]]
+	var row4 := ["aldea", "aldeao", "marinheiro", "tito", "caco", "jonas", "aldea", "tito", "caco"]
+	var rows := [[row1, 13], [row2, 14], [row3, 15], [row4, 16]]
 	for r in rows:
 		var ids: Array = r[0]
 		for i in ids.size():
@@ -42,6 +43,8 @@ func run(t: SceneTree) -> void:
 			var d := "down"
 			if ids == row3:
 				d = dirs3[i]
+			if ids == row4 and i >= 6:
+				d = "right"
 			a.setup("l5_%s_%d" % [ids[i], int(r[1])], str(ids[i]), Vector2i(11 + i, int(r[1])), d)
 			w.entities.add_child(a)
 	w.update_camera(true)
