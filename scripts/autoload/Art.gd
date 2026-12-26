@@ -463,6 +463,8 @@ func _pose_meta(walk_id: String) -> Dictionary:
 		out["float"] = int(d["float"])
 	if d.get("victory") is String:
 		out["victory"] = str(d["victory"])
+	if d.get("lunge") is float or d.get("lunge") is int:
+		out["lunge"] = float(d["lunge"])
 	return out
 
 
@@ -524,7 +526,10 @@ func map_battler(walk_id: String, ally: bool) -> SpriteFrames:
 		w = maxi(w, 2 * maxi(fx, pi.get_width() - fx))
 	w += w % 2
 	if solo:
-		var sfs := _solo_battler(raw, feet, w, int(meta["foot_y"]) + 1, maxi(0, int(meta["float"])))
+		var lg := clampf(float(meta.get("lunge", 0.0)), 0.0, 2.0)
+		if lg > 0.0:
+			w += 2 * ceili(12.0 * lg)
+		var sfs := _solo_battler(raw, feet, w, int(meta["foot_y"]) + 1, maxi(0, int(meta["float"])), lg)
 		_frames[key] = sfs
 		return sfs
 	var wf := walk(walk_id)
@@ -663,9 +668,9 @@ func _tint(img: Image, mode: String) -> void:
 			img.set_pixel(x, y, c)
 
 
-func _solo_battler(raw: Dictionary, feet: Dictionary, w: int, h: int, flt: int) -> SpriteFrames:
-	var norm := func(k: String) -> Image:
-		return _pose_frame(raw[k], int(feet[k]), w, false, h, flt)
+func _solo_battler(raw: Dictionary, feet: Dictionary, w: int, h: int, flt: int, lg: float = 0.0) -> SpriteFrames:
+	var norm := func(k: String, sh: int = 0) -> Image:
+		return _pose_frame(raw[k], int(feet[k]) - sh, w, false, h, flt)
 	var tex_of := func(im: Image) -> Texture2D:
 		return ImageTexture.create_from_image(im)
 	var pk := "parado" if raw.has("parado") else str(raw.keys()[0])
@@ -690,7 +695,14 @@ func _solo_battler(raw: Dictionary, feet: Dictionary, w: int, h: int, flt: int) 
 		lean[anim] = ls
 	add.call("idle", [p_t, b_t], 1.7, true, [])
 	add.call("walk", [p_t, b_t], 7.0, true, [0.04, 0.04])
-	if has_a:
+	if has_a and lg > 0.0:
+		var back_t: Texture2D = tex_of.call(norm.call(pk, -roundi(5.0 * lg)))
+		var a1: Texture2D = tex_of.call(norm.call("ataque", roundi(8.0 * lg)))
+		var a2: Texture2D = tex_of.call(norm.call("ataque", roundi(12.0 * lg)))
+		var a3: Texture2D = tex_of.call(norm.call("ataque", roundi(5.0 * lg)))
+		add.call("attack", [back_t, a1, a2, a3, p_t], 12.0, false, [-0.12 - 0.14 * lg, 0.08 + 0.16 * lg, 0.1 + 0.2 * lg, 0.04 + 0.08 * lg, 0.0])
+		add.call("cast", [a_t, a_t], 4.0, true, [-0.04, -0.04])
+	elif has_a:
 		add.call("attack", [p_t, a_t, a_t, a_t, p_t], 12.0, false, [-0.12, 0.08, 0.1, 0.04, 0.0])
 		add.call("cast", [a_t, a_t], 4.0, true, [-0.04, -0.04])
 	else:

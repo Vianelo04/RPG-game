@@ -278,18 +278,30 @@
   ],
   "mira": [
    {
-    "op": "move",
-    "to": "target",
-    "ghosts": true,
-    "dur": 0.26,
-    "arc": 12,
+    "op": "pose",
     "p": "attack",
-    "f": 0
+    "f": 1
+   },
+   {
+    "op": "circle",
+    "n": "circle_arcane",
+    "dur": 0.45,
+    "s": 0.6
+   },
+   {
+    "op": "fx",
+    "n": "glint",
+    "at": "hand",
+    "s": 1.1
+   },
+   {
+    "op": "wait",
+    "t": 0.2
    },
    {
     "op": "pose",
     "p": "attack",
-    "f": 0
+    "f": 2
    },
    {
     "op": "wait",
@@ -298,12 +310,24 @@
    {
     "op": "pose",
     "p": "attack",
-    "f": 2
+    "f": 3
+   },
+   {
+    "op": "squash",
+    "x": 1.12,
+    "y": 0.9,
+    "d": 0.14
+   },
+   {
+    "op": "proj",
+    "n": "orb_crystal",
+    "dur": 0.22,
+    "arc": 10
    },
    {
     "op": "hit",
-    "fx": "hit",
-    "fx2": "glint"
+    "fx": "spark",
+    "s": 0.8
    },
    {
     "op": "pfx",
@@ -315,10 +339,16 @@
    },
    {
     "op": "wait",
-    "t": 0.14
+    "t": 0.1
    },
    {
-    "op": "back"
+    "op": "pose",
+    "p": "attack",
+    "f": 4
+   },
+   {
+    "op": "wait",
+    "t": 0.14
    }
   ],
   "kael": [
@@ -2537,7 +2567,8 @@
   "mira_raio_arcano": [
    {
     "op": "pose",
-    "p": "cast"
+    "p": "cast",
+    "f": 1
    },
    {
     "op": "squash",
@@ -2588,7 +2619,22 @@
    {
     "op": "pose",
     "p": "attack",
-    "f": 1
+    "f": 2
+   },
+   {
+    "op": "wait",
+    "t": 0.05
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 3
+   },
+   {
+    "op": "squash",
+    "x": 1.12,
+    "y": 0.9,
+    "d": 0.14
    },
    {
     "op": "proj",
@@ -2660,7 +2706,8 @@
   "mira_toque_cura": [
    {
     "op": "pose",
-    "p": "cast"
+    "p": "cast",
+    "f": 1
    },
    {
     "op": "circle",
@@ -2686,6 +2733,17 @@
    {
     "op": "wait",
     "t": 0.3
+   },
+   {
+    "op": "pose",
+    "p": "cast",
+    "f": 2
+   },
+   {
+    "op": "squash",
+    "x": 0.92,
+    "y": 1.08,
+    "d": 0.16
    },
    {
     "op": "pillar",
@@ -2733,7 +2791,8 @@
   "mira_cura": [
    {
     "op": "pose",
-    "p": "cast"
+    "p": "cast",
+    "f": 1
    },
    {
     "op": "circle",
@@ -2759,6 +2818,17 @@
    {
     "op": "wait",
     "t": 0.3
+   },
+   {
+    "op": "pose",
+    "p": "cast",
+    "f": 2
+   },
+   {
+    "op": "squash",
+    "x": 0.92,
+    "y": 1.08,
+    "d": 0.16
    },
    {
     "op": "pillar",
@@ -2812,27 +2882,38 @@
   ],
   "mira_golpe_cajado": [
    {
-    "op": "move",
-    "to": "target",
-    "ghosts": true,
-    "dur": 0.26,
-    "arc": 20,
-    "p": "attack",
-    "f": 0
-   },
-   {
     "op": "pose",
-    "p": "attack",
-    "f": 0
+    "p": "guard"
    },
    {
     "op": "squash",
-    "x": 0.9,
-    "y": 1.1
+    "x": 1.12,
+    "y": 0.9,
+    "d": 0.2
+   },
+   {
+    "op": "move",
+    "to": "backoff",
+    "dist": 8,
+    "dur": 0.12,
+    "ease": "out",
+    "dust": true
    },
    {
     "op": "wait",
-    "t": 0.1
+    "t": 0.06
+   },
+   {
+    "op": "move",
+    "to": "target",
+    "gap": 0.12,
+    "dur": 0.22,
+    "ease": "in",
+    "ghosts": true,
+    "arc": 10,
+    "p": "attack",
+    "f": 1,
+    "gc": "#c9b8ff"
    },
    {
     "op": "pose",
@@ -2840,11 +2921,45 @@
     "f": 2
    },
    {
+    "op": "squash",
+    "x": 0.9,
+    "y": 1.1,
+    "d": 0.14
+   },
+   {
+    "op": "wait",
+    "t": 0.12
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 3
+   },
+   {
+    "op": "squash",
+    "x": 1.18,
+    "y": 0.86,
+    "d": 0.14
+   },
+   {
+    "op": "arc",
+    "at": "target",
+    "dx": 0,
+    "dy": -6,
+    "r": 30,
+    "wd": 10,
+    "a0": -150,
+    "a1": 60,
+    "c": "#d8ccff",
+    "life": 0.22
+   },
+   {
     "op": "hit",
     "fx": "hit_big",
     "s": 0.7,
     "fx2": "glint",
-    "shake": 3
+    "shake": 3,
+    "stop": 0.07
    },
    {
     "op": "fx",
@@ -2854,16 +2969,35 @@
    },
    {
     "op": "wait",
-    "t": 0.15
+    "t": 0.1
    },
    {
-    "op": "back"
+    "op": "pose",
+    "p": "attack",
+    "f": 4
+   },
+   {
+    "op": "kb",
+    "d": 8,
+    "out": 0.1,
+    "hold": 0.08,
+    "back": 0.2
+   },
+   {
+    "op": "wait",
+    "t": 0.18
+   },
+   {
+    "op": "back",
+    "hop": 0.5,
+    "walk_t": 0.28
    }
   ],
   "mira_cura_coletiva": [
    {
     "op": "pose",
-    "p": "cast"
+    "p": "cast",
+    "f": 1
    },
    {
     "op": "circle",
@@ -2880,6 +3014,17 @@
    {
     "op": "wait",
     "t": 0.3
+   },
+   {
+    "op": "pose",
+    "p": "cast",
+    "f": 2
+   },
+   {
+    "op": "squash",
+    "x": 0.92,
+    "y": 1.08,
+    "d": 0.16
    },
    {
     "op": "pfx",
@@ -2921,7 +3066,8 @@
   "mira_escudo_luz": [
    {
     "op": "pose",
-    "p": "cast"
+    "p": "cast",
+    "f": 1
    },
    {
     "op": "circle",
@@ -2931,6 +3077,17 @@
    {
     "op": "wait",
     "t": 0.2
+   },
+   {
+    "op": "pose",
+    "p": "cast",
+    "f": 2
+   },
+   {
+    "op": "squash",
+    "x": 0.92,
+    "y": 1.08,
+    "d": 0.16
    },
    {
     "op": "fx",
@@ -2958,7 +3115,8 @@
   "mira_bencao": [
    {
     "op": "pose",
-    "p": "cast"
+    "p": "cast",
+    "f": 1
    },
    {
     "op": "circle",
@@ -2969,6 +3127,17 @@
    {
     "op": "wait",
     "t": 0.25
+   },
+   {
+    "op": "pose",
+    "p": "cast",
+    "f": 2
+   },
+   {
+    "op": "squash",
+    "x": 0.92,
+    "y": 1.08,
+    "d": 0.16
    },
    {
     "op": "circle",
@@ -3003,7 +3172,8 @@
   "mira_maldicao": [
    {
     "op": "pose",
-    "p": "cast"
+    "p": "cast",
+    "f": 1
    },
    {
     "op": "circle",
@@ -3017,7 +3187,22 @@
    {
     "op": "pose",
     "p": "attack",
-    "f": 1
+    "f": 2
+   },
+   {
+    "op": "wait",
+    "t": 0.05
+   },
+   {
+    "op": "pose",
+    "p": "attack",
+    "f": 3
+   },
+   {
+    "op": "squash",
+    "x": 1.12,
+    "y": 0.9,
+    "d": 0.14
    },
    {
     "op": "proj",
@@ -3047,7 +3232,8 @@
   "mira_nevoa_gelida": [
    {
     "op": "pose",
-    "p": "cast"
+    "p": "cast",
+    "f": 1
    },
    {
     "op": "circle",
@@ -3057,6 +3243,17 @@
    {
     "op": "wait",
     "t": 0.3
+   },
+   {
+    "op": "pose",
+    "p": "cast",
+    "f": 2
+   },
+   {
+    "op": "squash",
+    "x": 0.92,
+    "y": 1.08,
+    "d": 0.16
    },
    {
     "op": "fx",
@@ -3091,6 +3288,11 @@
    }
   ],
   "mira_julgamento": [
+   {
+    "op": "pose",
+    "p": "cast",
+    "f": 1
+   },
    {
     "op": "charge",
     "n": "aura_gold",
@@ -3138,6 +3340,17 @@
    {
     "op": "wait",
     "t": 0.35
+   },
+   {
+    "op": "pose",
+    "p": "cast",
+    "f": 2
+   },
+   {
+    "op": "squash",
+    "x": 0.92,
+    "y": 1.08,
+    "d": 0.16
    },
    {
     "op": "pillar",

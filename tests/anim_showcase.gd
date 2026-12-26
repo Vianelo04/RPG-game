@@ -76,6 +76,9 @@ func run(t: SceneTree) -> void:
 	elif shot == "brann_atk" or shot == "brann_axe":
 		foes = ["desertor_rubro", "mago_rubro", "saqueador_ambar"]
 		bg = "desert"
+	elif shot == "mira3" or shot == "lunge3":
+		foes = ["escorpiao_ambar", "cavaleiro_veu", "serpe_areia"]
+		bg = "desert"
 	elif shot == "boss_a":
 		foes = ["lobo_alfa", "lobo_cinzento", "lobo_cinzento"]
 		bg = "forest"
@@ -168,6 +171,17 @@ func run(t: SceneTree) -> void:
 			await battle._do_skill(brann, {"info": Combat.skill_info(brann, "brann_quebra_armadura", 1), "targets": [battle.enemies[0]]})
 		"lyra":
 			await battle._do_skill(mira, {"info": Combat.skill_info(mira, "lyra_lanca_aurora", 1), "targets": [battle.enemies[1]]})
+		"mira3":
+			await battle._do_skill(mira, {"info": Combat.basic_attack(mira), "targets": [battle.enemies[0]]})
+			await sleep(0.3)
+			brann["hp"] = int(float(brann["stats"]["hp"]) * 0.4)
+			await battle._do_skill(mira, {"info": Combat.skill_info(mira, "mira_cura", 1), "targets": [brann]})
+			await sleep(0.3)
+			await battle._do_skill(mira, {"info": Combat.skill_info(mira, "mira_golpe_cajado", 1), "targets": [battle.enemies[1]]})
+		"lunge3":
+			await battle._do_skill(battle.enemies[0], {"info": Combat.basic_attack(battle.enemies[0]), "targets": [brann]})
+			await sleep(0.2)
+			await battle._do_skill(battle.enemies[1], {"info": Combat.basic_attack(battle.enemies[1]), "targets": [aren]})
 		"inimigo":
 			await battle._do_skill(battle.enemies[0], {"info": Combat.basic_attack(battle.enemies[0]), "targets": [brann]})
 			await sleep(0.2)
