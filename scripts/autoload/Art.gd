@@ -14,8 +14,15 @@ const MAP_BATTLER_ALIAS := {
 	"bandido_trilha": "orlo", "mao_torta": "mao_torta", "caelum": "caelum", "soldado_rubro": "guarda", "besteiro_rubro": "ruy",
 }
 const MAP_BATTLER_FOOT := 124
-const ENEMY_ART := {"eco_lobo_alfa": "lobo_alfa", "eco_golem": "golem_cristal", "sombra_devorador": "devorador_auroras"}
-const ENEMY_TINT := {"eco_lobo_alfa": "eco", "eco_golem": "eco", "sombra_devorador": "sombra"}
+const ENEMY_ART := {
+	"eco_lobo_alfa": "lobo_alfa", "eco_golem": "golem_cristal", "sombra_devorador": "devorador_auroras",
+	"capitao_varrick": "varrick", "eco_varrick": "varrick", "chefe_contrabando": "mao_torta", "mao_torta": "mao_torta",
+	"caelum": "caelum", "eco_caelum": "caelum", "caelum_arauto": "caelum_herald", "lyra_corrompida": "lyra_ash", "eco_lyra": "lyra_ash",
+}
+const ENEMY_TINT := {
+	"eco_lobo_alfa": "eco", "eco_golem": "eco", "sombra_devorador": "sombra",
+	"eco_varrick": "eco", "eco_caelum": "eco", "eco_lyra": "eco",
+}
 
 var manifest: Dictionary = {}
 var _sheets: Dictionary = {}

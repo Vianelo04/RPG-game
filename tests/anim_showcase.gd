@@ -84,6 +84,9 @@ func run(t: SceneTree) -> void:
 	elif shot == "sef":
 		foes = ["eco_sombrio", "cavaleiro_primevo", "serpe_cinzas"]
 		bg = "ruins"
+	elif shot == "chefe5":
+		foes = ["fera_branca"]
+		bg = "snow"
 	elif shot == "boss_a":
 		foes = ["lobo_alfa", "lobo_cinzento", "lobo_cinzento"]
 		bg = "forest"
@@ -193,6 +196,9 @@ func run(t: SceneTree) -> void:
 			await battle._do_skill(mira, {"info": Combat.skill_info(mira, "sef_rajada", 1), "targets": [battle.enemies[0]]})
 			await sleep(0.3)
 			await battle._do_skill(mira, {"info": Combat.skill_info(mira, "sef_lamina_sombria", 1), "targets": [battle.enemies[1]]})
+		"chefe5":
+			await battle._do_skill(battle.enemies[0], {"info": Combat.basic_attack(battle.enemies[0]), "targets": [brann]})
+			await sleep(0.3)
 		"inimigo":
 			await battle._do_skill(battle.enemies[0], {"info": Combat.basic_attack(battle.enemies[0]), "targets": [brann]})
 			await sleep(0.2)
