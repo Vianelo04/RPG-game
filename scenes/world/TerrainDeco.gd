@@ -41,6 +41,25 @@ static func terrain(w: Node, c: Vector2i) -> String:
 	return ""
 
 
+static func grid(w: Node) -> Array:
+	var out := []
+	for yy in int(w.h):
+		var row := []
+		for xx in int(w.w):
+			row.append(terrain(w, Vector2i(xx, yy)))
+		out.append(row)
+	return out
+
+
+static func _tt(tg: Array, c: Vector2i) -> String:
+	if c.y < 0 or c.y >= tg.size():
+		return ""
+	var row: Array = tg[c.y]
+	if c.x < 0 or c.x >= row.size():
+		return ""
+	return row[c.x]
+
+
 static func h01(x: int, y: int, s: int) -> float:
 	var n := (x * 374761393 + y * 668265263 + s * 2147483647) & 0x7fffffff
 	n = ((n ^ (n >> 13)) * 1274126177) & 0x7fffffff
@@ -52,26 +71,34 @@ static func decorate(w: Node, img: Image) -> void:
 		return
 	var ts := str(w.artset)
 	var seed := hash(str(w.map_id)) & 0xffff
+	var tg := grid(w)
 	for yy in int(w.h):
 		for xx in int(w.w):
 			var c := Vector2i(xx, yy)
-			var me := terrain(w, c)
+			var me := _tt(tg, c)
 			if me == "":
 				continue
 			var r := int(RANK.get(me, 0))
 			for k in 4:
 				var d: Vector2i = SIDES[k]
-				var nb := terrain(w, c + d)
+				var nb := _tt(tg, c + d)
 				if nb != "" and int(RANK.get(nb, 0)) > r:
 					_fringe(img, tile_image(ts, nb), c, k, seed)
 			for d2 in CORNERS:
-				var nb2 := terrain(w, c + d2)
+				var nb2 := _tt(tg, c + d2)
 				if nb2 == "" or int(RANK.get(nb2, 0)) <= r:
 					continue
-				var a := terrain(w, c + Vector2i(d2.x, 0))
-				var b := terrain(w, c + Vector2i(0, d2.y))
+				var a := _tt(tg, c + Vector2i(d2.x, 0))
+				var b := _tt(tg, c + Vector2i(0, d2.y))
 				if int(RANK.get(a, 0)) <= r and int(RANK.get(b, 0)) <= r:
 					_corner(img, tile_image(ts, nb2), c, d2)
+			if P >= 64:
+				for d3 in CORNERS:
+					var oa := _tt(tg, c + Vector2i(d3.x, 0))
+					var ob := _tt(tg, c + Vector2i(0, d3.y))
+					if oa != "" and ob != "" and int(RANK.get(oa, 0)) > r and int(RANK.get(ob, 0)) > r:
+						_outer(img, tile_image(ts, oa), c, d3, seed)
+				_pebbles(w, tg, img, c, me, r, seed)
 			if str(w.tiles[yy][xx]) == me:
 				_detail(img, ts, me, c, seed)
 
@@ -102,7 +129,88 @@ static func _fringe(img: Image, src: Image, c: Vector2i, side: int, seed: int) -
 				img.set_pixelv(o + p, src.get_pixelv(p))
 			else:
 				var cur := img.get_pixelv(o + p)
-				img.set_pixelv(o + p, cur.darkened(0.3 if side == 0 else 0.18))
+				img.set_pixelv(o + p, cur.darkened(0.34 if side == 0 else 0.2))
+				if P >= 64 and side != 1:
+					var p2: Vector2i = p + (Vector2i(0, 1) if side == 0 else (Vector2i(1, 0) if side == 2 else Vector2i(-1, 0)))
+					img.set_pixelv(o + p2, img.get_pixelv(o + p2).darkened(0.16))
+
+
+static func _outer(img: Image, src: Image, c: Vector2i, d: Vector2i, seed: int) -> void:
+	if src == null:
+		return
+	var o := c * P
+	var cx := 0 if d.x < 0 else P - 1
+	var cy := 0 if d.y < 0 else P - 1
+	var rr := 28.0 + h01(c.x, c.y, seed + d.x * 3 + d.y * 7) * 8.0
+	var n := int(rr) + 2
+	for j in n:
+		for i in n:
+			var dx := rr - float(i) - 0.5
+			var dy := rr - float(j) - 0.5
+			if dx < 0.0 or dy < 0.0:
+				continue
+			var dist := sqrt(dx * dx + dy * dy)
+			var p := Vector2i(cx - i * d.x, cy - j * d.y)
+			if dist > rr + 0.6:
+				img.set_pixelv(o + p, src.get_pixelv(p))
+			elif dist > rr - 1.2:
+				var cur := img.get_pixelv(o + p)
+				if not cur.is_equal_approx(src.get_pixelv(p)):
+					img.set_pixelv(o + p, cur.darkened(0.3 if d.y < 0 else 0.16))
+
+
+static func _pebbles(w: Node, tg: Array, img: Image, c: Vector2i, me: String, r: int, seed: int) -> void:
+	if me != "path" and me != "sand" and me != "snow":
+		return
+	for k in 4:
+		var d: Vector2i = SIDES[k]
+		var nb := _tt(tg, c + d)
+		if nb == "" or int(RANK.get(nb, 0)) <= r:
+			continue
+		for q in 3:
+			var hv := h01(c.x * 7 + q, c.y * 5 + k, seed + 77)
+			if hv > 0.55:
+				continue
+			var along := 8 + int(h01(c.x + q, c.y + k, seed + 78) * float(P - 16))
+			var inset := 7 + int(h01(c.x + k, c.y + q, seed + 79) * 5.0)
+			var p: Vector2i
+			match k:
+				0:
+					p = Vector2i(along, inset)
+				1:
+					p = Vector2i(along, P - 1 - inset)
+				2:
+					p = Vector2i(inset, along)
+				_:
+					p = Vector2i(P - 1 - inset, along)
+			var at := c * P + p
+			var base := img.get_pixelv(at)
+			if hv < 0.25:
+				var lt := base.lightened(0.32)
+				var dk := base.darkened(0.4)
+				img.set_pixelv(at, lt)
+				img.set_pixelv(at + Vector2i(1, 0), lt.darkened(0.08))
+				img.set_pixelv(at + Vector2i(0, 1), base.darkened(0.12))
+				img.set_pixelv(at + Vector2i(1, 1), base.darkened(0.12))
+				img.set_pixelv(at + Vector2i(0, 2), dk)
+				img.set_pixelv(at + Vector2i(1, 2), dk)
+				img.set_pixelv(at + Vector2i(2, 2), dk.lerp(base, 0.4))
+			else:
+				var g := tile_image(str(w.artset), nb)
+				if g == null:
+					continue
+				var gc := g.get_pixel(32, 32)
+				var gd := gc.darkened(0.25)
+				var gl := gc.lightened(0.15)
+				img.set_pixelv(at + Vector2i(0, -2), gl)
+				img.set_pixelv(at + Vector2i(-1, -1), gc)
+				img.set_pixelv(at + Vector2i(1, -1), gc)
+				img.set_pixelv(at + Vector2i(0, -1), gc)
+				img.set_pixelv(at + Vector2i(-2, 0), gd)
+				img.set_pixelv(at + Vector2i(0, 0), gd)
+				img.set_pixelv(at + Vector2i(2, 0), gd)
+				img.set_pixelv(at + Vector2i(-1, 1), base.darkened(0.3))
+				img.set_pixelv(at + Vector2i(1, 1), base.darkened(0.3))
 
 
 static func _corner(img: Image, src: Image, c: Vector2i, d: Vector2i) -> void:
@@ -256,15 +364,21 @@ static func bank(w: Node) -> Image:
 	if WorldInfo.TS < 32:
 		return null
 	var any := false
+	var voids := false
 	for row in w.tiles:
 		if (row as Array).has("water") or (row as Array).has("lava"):
 			any = true
-			break
-	if not any:
+		if (row as Array).has("void"):
+			voids = true
+	if not any and not (voids and P >= 64):
 		return null
 	var ts := str(w.artset)
 	var img := Image.create(maxi(1, int(w.w) * P), maxi(1, int(w.h) * P), false, Image.FORMAT_RGBA8)
 	var seed := hash(str(w.map_id)) & 0xffff
+	if voids and P >= 64:
+		_void_ledges(w, img, ts, seed)
+	if not any:
+		return img
 	for yy in int(w.h):
 		for xx in int(w.w):
 			var nm: String = w.tiles[yy][xx]
@@ -280,7 +394,7 @@ static func bank(w: Node) -> Image:
 				if src == null:
 					continue
 				var kb := maxi(1, P / 32)
-				var face := 7 if (k == 0 and kb >= 2) else 0
+				var face := 7 if (k == 0 and kb >= 2) else (3 if (k >= 2 and kb >= 2) else 0)
 				for i in P:
 					var gx := xx * P + i if k < 2 else yy * P + i
 					var gf := float(gx) / float(kb)
@@ -311,6 +425,8 @@ static func bank(w: Node) -> Image:
 						elif j < depth + face:
 							var r := j - depth
 							var ec := Color("#8a6f52") if r == 0 else (Color("#6f5741") if r < 3 else Color("#58442f"))
+							if k >= 2:
+								ec = Color("#6f5741") if r == 0 else (Color("#58442f") if r == 1 else Color("#3e2f22"))
 							if gx % 9 == 0 and r > 0:
 								ec = ec.darkened(0.18)
 							elif gx % 13 == 4 and r > 1:
@@ -344,4 +460,131 @@ static func bank(w: Node) -> Image:
 							img.set_pixelv(o + p2, src2.get_pixelv(p2))
 						elif dist < 5.6 and img.get_pixelv(o + p2).a < 0.5:
 							img.set_pixelv(o + p2, Color(0.02, 0.03, 0.12, 0.4))
+	if P >= 64:
+		_bank_outer(w, img, ts, seed)
+		_water_depth(w, img)
 	return img
+
+
+static func _bank_outer(w: Node, img: Image, ts: String, seed: int) -> void:
+	for yy in int(w.h):
+		for xx in int(w.w):
+			var nm: String = w.tiles[yy][xx]
+			if nm != "water" and nm != "lava":
+				continue
+			var c := Vector2i(xx, yy)
+			for d in CORNERS:
+				var la := _land_kind(w, c + Vector2i(d.x, 0))
+				var lb := _land_kind(w, c + Vector2i(0, d.y))
+				if la == "" or lb == "":
+					continue
+				var src := tile_image(ts, lb)
+				if src == null:
+					continue
+				var o := c * P
+				var cx := 0 if d.x < 0 else P - 1
+				var cy := 0 if d.y < 0 else P - 1
+				var rr := 22.0 + h01(c.x, c.y, seed + 5) * 6.0
+				var n := int(rr) + 1
+				for j in n:
+					for i in n:
+						var dx := rr - float(i) - 0.5
+						var dy := rr - float(j) - 0.5
+						var dist := sqrt(dx * dx + dy * dy)
+						var p := Vector2i(cx - i * d.x, cy - j * d.y)
+						if dist > rr + 0.5:
+							var col := src.get_pixelv(p)
+							if dist < rr + 2.0:
+								col = col.darkened(0.3)
+							img.set_pixelv(o + p, col)
+						elif dist > rr - 2.5 and img.get_pixelv(o + p).a < 0.5:
+							img.set_pixelv(o + p, Color(0.86, 0.93, 0.9, 0.6) if dist > rr - 1.0 else Color(0.03, 0.04, 0.1, 0.45))
+
+
+static func _water_depth(w: Node, img: Image) -> void:
+	for yy in int(w.h):
+		for xx in int(w.w):
+			var nm: String = w.tiles[yy][xx]
+			if nm != "water":
+				continue
+			var c := Vector2i(xx, yy)
+			var o := c * P
+			for k in 4:
+				var c2: Vector2i = c + SIDES[k]
+				if not w.in_bounds(c2):
+					continue
+				var nb: String = w.tiles[c2.y][c2.x]
+				if nb == "water" or nb == "lava":
+					continue
+				var is_br := nb == "bridge" or nb == "boat"
+				var g := 16 if k == 0 else 10
+				var amax := 0.3 if k == 0 else 0.16
+				if is_br:
+					if k == 1 or k == 3:
+						continue
+					g = 12
+					amax = 0.42
+				for j in g:
+					var al := amax * pow(1.0 - float(j) / float(g), 1.5)
+					for i in P:
+						var p: Vector2i
+						match k:
+							0:
+								p = Vector2i(i, j)
+							1:
+								p = Vector2i(i, P - 1 - j)
+							2:
+								p = Vector2i(j, i)
+							_:
+								p = Vector2i(P - 1 - j, i)
+						var cur := img.get_pixelv(o + p)
+						if cur.a < 0.05:
+							img.set_pixelv(o + p, Color(0.01, 0.03, 0.08, al))
+
+
+static func _void_ledges(w: Node, img: Image, ts: String, seed: int) -> void:
+	for yy in int(w.h):
+		for xx in int(w.w):
+			if str(w.tiles[yy][xx]) != "void":
+				continue
+			var c := Vector2i(xx, yy)
+			var o := c * P
+			for k in 4:
+				var lk := _land_kind(w, c + SIDES[k])
+				if lk == "" or str(w.tiles[(c + SIDES[k]).y][(c + SIDES[k]).x]) == "void":
+					continue
+				var src := tile_image(ts, lk)
+				if src == null:
+					continue
+				for i in P:
+					var gx := xx * P + i if k < 2 else yy * P + i
+					var wob := int(round(sin(float(gx) * 0.23 + float(seed % 9)) * 2.0 + h01(gx >> 3, k, seed + 61) * 3.0))
+					if k == 0:
+						var fh := 20 + wob
+						for j in fh + 10:
+							var p := Vector2i(i, j)
+							if j < fh:
+								var base := src.get_pixel(i, (j * 3) % P)
+								var t := float(j) / float(fh)
+								var col := base.darkened(0.15 + 0.45 * t)
+								if j == 0:
+									col = base.lightened(0.18)
+								elif j == 1:
+									col = base.lightened(0.05)
+								if (gx + j * 3) % 17 == 0:
+									col = col.darkened(0.25)
+								img.set_pixelv(o + p, col)
+							else:
+								var q := float(j - fh) / 10.0
+								img.set_pixelv(o + p, Color(0.0, 0.0, 0.02, 0.6 * (1.0 - q)))
+					elif k == 1:
+						for j in 3:
+							img.set_pixelv(o + Vector2i(i, P - 1 - j), Color(0.0, 0.0, 0.02, 0.45 - 0.13 * float(j)))
+					else:
+						var sw := 4 + clampi(wob, 0, 4)
+						for j in sw + 6:
+							var p2 := Vector2i(j, i) if k == 2 else Vector2i(P - 1 - j, i)
+							if j < sw:
+								img.set_pixelv(o + p2, src.get_pixel(p2.x, p2.y).darkened(0.55 + 0.06 * float(j)))
+							else:
+								img.set_pixelv(o + p2, Color(0.0, 0.0, 0.02, 0.45 * (1.0 - float(j - sw) / 6.0)))
