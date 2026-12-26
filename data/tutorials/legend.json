@@ -1,0 +1,22 @@
+{
+ "legend_sword": {
+  "id": "legend_sword",
+  "portrait": "oswin",
+  "order": 63,
+  "story": false,
+  "title": {
+   "pt": "Evolução na forja",
+   "en": "Evolving at the forge",
+   "it": "Evoluzione alla forgia",
+   "es": "Evolución en la forja",
+   "ja": "鍛冶場での進化"
+  },
+  "text": {
+   "pt": "Vigília só responde a {hero} e muda de forma depois das grandes batalhas da história: leve-a a Oswin ou Durval com ouro e material. O resto do equipamento também evolui: quando uma peça chega a +3, o ferreiro pode transformá-la na próxima da mesma linha.",
+   "en": "Vigil answers only to {hero} and changes form after the story's great battles: take it to Oswin or Durval with gold and materials. Other equipment evolves too: when a piece reaches +3, the smith can turn it into the next one in its line.",
+   "it": "Vigilia risponde solo a {hero} e cambia forma dopo le grandi battaglie della storia: portala da Oswin o Durval con oro e materiali. Anche il resto dell'equipaggiamento evolve: quando un pezzo arriva a +3, il fabbro può trasformarlo nel successivo della stessa linea.",
+   "es": "Vigilia solo responde a {hero} y cambia de forma tras las grandes batallas de la historia: llévala a Oswin o Durval con oro y materiales. El resto del equipo también evoluciona: cuando una pieza llega a +3, el herrero puede transformarla en la siguiente de su línea.",
+   "ja": "宵守りは{hero}にしか応えず、物語の大きな戦いのあとに姿を変える。金と素材を持ってオズウィンかドゥルヴァルを訪ねよう。他の装備も進化する。+3になった品は、同じ系統の次の品に生まれ変わる。"
+  }
+ }
+}

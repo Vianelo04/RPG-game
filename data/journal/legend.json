@@ -1,0 +1,53 @@
+{
+ "j_vigilia": {
+  "id": "j_vigilia",
+  "title": {
+   "pt": "A Espada Muda",
+   "en": "The Silent Sword",
+   "it": "La Spada Muta",
+   "es": "La Espada Muda",
+   "ja": "黙した剣"
+  },
+  "text": {
+   "pt": "Um monge que acabei de conhecer me deu uma espada chamada Vigília. Não brilha, mas zumbe quando eu a seguro, como se quisesse lembrar uma música. Tem meia frase gravada: \"Aquele que segura a luz...\" Quem será o guardião que falhou?",
+   "en": "A monk I had only just met gave me a sword called Vigil. It doesn't shine, but it hums when I hold it, as if trying to remember a song. Half a phrase is engraved on it: \"The one who holds the light...\" Who was the guardian who failed?",
+   "it": "Un monaco appena conosciuto mi ha dato una spada di nome Vigilia. Non brilla, ma ronza quando la impugno, come se volesse ricordare una canzone. C'è incisa mezza frase: \"Chi regge la luce...\" Chi sarà il guardiano che ha fallito?",
+   "es": "Un monje al que acababa de conocer me dio una espada llamada Vigilia. No brilla, pero zumba cuando la sostengo, como si quisiera recordar una canción. Tiene media frase grabada: \"Quien sostiene la luz...\" ¿Quién será el guardián que falló?",
+   "ja": "会ったばかりの修道士が「宵守り」という剣をくれた。輝きはないが、握ると唸る。歌を思い出そうとしているみたいに。「光を抱く者は……」と途切れた文が刻まれている。しくじった守り手とは誰だろう？"
+  }
+ },
+ "j_vigilia_dono": {
+  "id": "j_vigilia_dono",
+  "title": {
+   "pt": "De Quem Era a Vigília",
+   "en": "Whose Vigil It Was",
+   "it": "Di Chi Era Vigilia",
+   "es": "De Quién Era Vigilia",
+   "ja": "宵守りの主"
+  },
+  "text": {
+   "pt": "A Vigília era do Caelum. O guardião que falhou é ele. A Lyra acha que uma parte dele quer ser impedida. Eu carrego a espada do homem que preciso parar, e ela ainda está esperando alguma coisa.",
+   "en": "Vigil was Caelum's. He is the guardian who failed. Lyra thinks a part of him wants to be stopped. I carry the sword of the man I have to stop, and it is still waiting for something.",
+   "it": "Vigilia era di Caelum. Il guardiano che ha fallito è lui. Lyra pensa che una parte di lui voglia essere fermata. Porto la spada dell'uomo che devo fermare, e lei aspetta ancora qualcosa.",
+   "es": "Vigilia era de Caelum. El guardián que falló es él. Lyra cree que una parte de él quiere que lo detengan. Llevo la espada del hombre al que debo detener, y ella todavía espera algo.",
+   "ja": "宵守りはカエルムの剣だった。しくじった守り手とは彼のことだ。リラは、彼が心のどこかで止めてほしがっていると言う。俺は止めるべき男の剣を持っている。そして剣は、まだ何かを待っている。"
+  }
+ },
+ "j_alvorada": {
+  "id": "j_alvorada",
+  "title": {
+   "pt": "Alvorada",
+   "en": "Dawnbringer",
+   "it": "Albeggiante",
+   "es": "Albor",
+   "ja": "暁の聖剣"
+  },
+  "text": {
+   "pt": "Ela não esperava um escolhido. Esperava alguém que admitisse que não consegue sozinho. Agora a frase está inteira no aço: \"Aquele que segura a luz não deve segurá-la sozinho.\"",
+   "en": "It wasn't waiting for a chosen one. It was waiting for someone who would admit they can't do it alone. Now the phrase is whole on the steel: \"The one who holds the light must not hold it alone.\"",
+   "it": "Non aspettava un prescelto. Aspettava qualcuno che ammettesse di non farcela da solo. Ora la frase è intera sull'acciaio: \"Chi regge la luce non deve reggerla da solo.\"",
+   "es": "No esperaba a un elegido. Esperaba a alguien que admitiera que no puede solo. Ahora la frase está entera en el acero: \"Quien sostiene la luz no debe sostenerla solo.\"",
+   "ja": "剣が待っていたのは選ばれし者じゃない。ひとりでは無理だと認める誰かだった。今、鋼には全文が刻まれている。「光を抱く者は、ひとりで抱いてはならない」"
+  }
+ }
+}

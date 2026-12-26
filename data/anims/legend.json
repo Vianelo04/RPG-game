@@ -1,0 +1,110 @@
+{
+ "ultimates": {
+  "aren_primeiro_amanhecer": [
+   {
+    "op": "dark",
+    "a": 0.65,
+    "d": 0.25
+   },
+   {
+    "op": "charge",
+    "n": "aura_gold",
+    "dur": 1.4,
+    "lines": true,
+    "dark": 0.65,
+    "shake": 3.0,
+    "undark": false
+   },
+   {
+    "op": "zoom",
+    "on": "self",
+    "z": 1.3,
+    "d": 0.3
+   },
+   {
+    "op": "pose",
+    "p": "victory"
+   },
+   {
+    "op": "fx",
+    "n": "glint",
+    "at": "hand",
+    "s": 5
+   },
+   {
+    "op": "fx",
+    "n": "pillar_holy",
+    "at": "feet",
+    "anchor": "bottom",
+    "s": [
+     1.6,
+     1.8
+    ]
+   },
+   {
+    "op": "wait",
+    "t": 0.4
+   },
+   {
+    "op": "unzoom",
+    "d": 0.2
+   },
+   {
+    "op": "screen",
+    "c": "#ffffff",
+    "a": 0.85,
+    "d": 0.3
+   },
+   {
+    "op": "lines",
+    "mode": "speed",
+    "dur": 0.7,
+    "c": "#ffe08a",
+    "a": 0.8
+   },
+   {
+    "op": "pillar",
+    "n": "pillar_holy",
+    "sx": 2.2,
+    "sy": 1.7,
+    "t": 0.3
+   },
+   {
+    "op": "fx",
+    "n": "nova",
+    "at": "mid",
+    "s": 2.3
+   },
+   {
+    "op": "hit",
+    "fx": "explode_holy",
+    "s": 1.7,
+    "shake": 12,
+    "stop": 0.18,
+    "flash": "#ffffff",
+    "fa": 0.8
+   },
+   {
+    "op": "pfx",
+    "n": "star",
+    "at": "target",
+    "amount": 16,
+    "vmin": 60,
+    "vmax": 150,
+    "gravity": [
+     0,
+     140
+    ]
+   },
+   {
+    "op": "wait",
+    "t": 0.6
+   },
+   {
+    "op": "dark",
+    "a": 0,
+    "d": 0.35
+   }
+  ]
+ }
+}

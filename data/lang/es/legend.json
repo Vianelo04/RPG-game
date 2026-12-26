@@ -1,0 +1,19 @@
+{
+ "lg_got": "¡{item} está en tus manos!",
+ "lg_nothing": "Aquí no hay nada listo para convertirse en otra cosa. Lleva primero una pieza a +3.",
+ "lg_who": "¿De quién es el equipo?",
+ "lg_what": "¿Qué va al fuego?",
+ "lg_not_yet": "{name} todavía no podría usar el resultado. {reason}.",
+ "lg_ask": "Se convertirá en {item}. Cuesta {cost}. ¿Lo hacemos?",
+ "lg_ask_sword": "Está lista. No sé en qué se convertirá. Cuesta {cost}. ¿Lo hacemos?",
+ "lg_done": "Listo: {item}. Cuida bien de esto.",
+ "lg_veil": "Velo de Ceniza: ¡ningún golpe lo alcanza!",
+ "lg_veil_say": "Ninguna hoja de este mundo corta la noche, {hero}. Ya basta. Descansen.",
+ "lg_veil_tag": "VELO",
+ "lg_veil_broken": "¡Albor rasga el velo!",
+ "lg_awake_1": "Es inútil... Se ha vuelto demasiado pesada. No puedo levantarla. No solo.",
+ "lg_awake_2": "Entonces no la levantes solo. Nuestras manos también están en la empuñadura.",
+ "lg_awake_title": "La vigilia ha terminado",
+ "lg_awake_3": "Esa luz... Nunca estuvo muerta. Esperaba que alguien pidiera ayuda.",
+ "lg_awake_goal": "Solo Albor corta el velo: ¡ataca con {name}!"
+}

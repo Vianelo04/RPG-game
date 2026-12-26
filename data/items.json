@@ -1571,45 +1571,6 @@
   "wtype": "sword",
   "sell": 2400
  },
- "espada_alvorada": {
-  "id": "espada_alvorada",
-  "kind": "weapon",
-  "category": "equipamento",
-  "tier": "divine",
-  "price": 15000,
-  "icon": "sword",
-  "stats": {
-   "atk": 62,
-   "mag": 34,
-   "crit": 8,
-   "spd": 4
-  },
-  "req": {
-   "level": 40,
-   "classes": [
-    "spellblade"
-   ],
-   "stats": {
-    "mag": 80
-   }
-  },
-  "name": {
-   "pt": "Alvorada, a Espada Eterna",
-   "en": "Dawnbringer",
-   "it": "Albeggiante, la Spada Eterna",
-   "es": "Albor, la Espada Eterna",
-   "ja": "暁の聖剣"
-  },
-  "desc": {
-   "pt": "A espada que reacendeu o primeiro amanhecer. Arde com fogo sagrado.",
-   "en": "The sword that rekindled the first dawn. It burns with sacred fire.",
-   "it": "La spada che riaccese la prima alba. Arde di fuoco sacro.",
-   "es": "La espada que reavivó el primer amanecer. Arde con fuego sagrado.",
-   "ja": "最初の夜明けを灯した剣。聖なる炎を宿している。"
-  },
-  "wtype": "sword",
-  "sell": 7500
- },
  "arco_curto": {
   "id": "arco_curto",
   "kind": "weapon",
