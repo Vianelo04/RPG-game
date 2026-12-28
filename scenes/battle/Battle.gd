@@ -753,6 +753,7 @@ func _end_round() -> void:
 		if not u["alive"]:
 			Combat.end_round(u)
 			continue
+		var flavors := Combat.dot_flavors(u)
 		var ev := Combat.end_round(u)
 		var v := view(u)
 		var i := 0
@@ -766,11 +767,14 @@ func _end_round() -> void:
 			popup(u, "+%d SP" % int(ev["sp"]), Color("#b8f07a"), false, 0.08 * i)
 			i += 1
 		if int(ev["dot"]) > 0 and v:
-			BattleFx.burst(fx_root, v.center(), "poison", 14)
+			for fl in flavors:
+				StatusFx.burst(fx_root, v.center(), fl, 14)
 			v.hurt(-v.facing, 0.5)
-			v.flash(Color("#a8e04a"), 0.3)
-			v.status_fx.pulse()
-			popup(u, str(int(ev["dot"])), Color("#c8ff6a"), false, 0.05)
+			v.flash(StatusFx.dot_color(flavors[0]).darkened(0.12), 0.3)
+			v.status_fx.pulse(flavors)
+			popup(u, str(int(ev["dot"])), StatusFx.dot_color(flavors[0]), false, 0.05)
+			if u["side"] == "enemy":
+				_fell(u)
 			Sfx.play("debuff")
 			any = true
 		for b in ev["expired"]:
@@ -1405,6 +1409,8 @@ func _hit(actor: Dictionary, info: Dictionary, t: Dictionary, fx_kind: String = 
 	if crit:
 		BattleFx.flash_rect(fx_root, Color(1, 1, 1, 0.25), 0.12)
 	hitstop(float(hit_mod.get("stop", 0.07 + ratio * 0.08)) if not crit else 0.13)
+	if not quiet and int(info.get("hits", 1)) <= 1 and t["side"] == "enemy":
+		_fell(t)
 	hud.refresh_all()
 	return r
 
@@ -1416,6 +1422,7 @@ func _hit_all(actor: Dictionary, info: Dictionary, targets: Array, fx_kind: Stri
 
 func _retreat(actor: Dictionary, dur: float = 0.28, arc: float = 14.0) -> void:
 	var v := view(actor)
+	_fell_enemies()
 	if v == null:
 		return
 	if actor["alive"]:
@@ -1857,8 +1864,8 @@ func _effect_fx(res: Array) -> void:
 					BattleFx.burst(fx_root, v.center(), "heal", 10)
 				"dot":
 					any_debuff = true
-					popup(u, BattleText.tx("dot"), Color("#c8ff6a"), false, 0.1 * i)
-					BattleFx.burst(fx_root, v.center(), "poison", 12)
+					popup(u, BattleText.tx("dot" if stt == "poison" else stt), StatusFx.dot_color(stt), false, 0.1 * i)
+					StatusFx.burst(fx_root, v.center(), stt, 12)
 				"stun":
 					popup(u, BattleText.tx("stun"), Color("#ffe14a"), false, 0.1 * i)
 					_stars(v)
@@ -2099,29 +2106,47 @@ func _do_flee() -> bool:
 	return false
 
 
-func _death_check() -> void:
-	var dying := all_units().filter(func(u): return not u["alive"] and not view(u).dead_done)
-	if dying.is_empty():
+func _fell(u: Dictionary) -> void:
+	var v := view(u)
+	if u["alive"] or v == null or v.dead_done:
 		return
-	for u in dying:
-		u["guard"] = false
-		u["buffs"] = []
-		u["regens"] = []
-		u["dots"] = []
-		u["stun"] = 0
-		u["taunt"] = 0
-		u["fulgor"] = 0
+	u["guard"] = false
+	u["buffs"] = []
+	u["regens"] = []
+	u["dots"] = []
+	u["stun"] = 0
+	u["taunt"] = 0
+	u["fulgor"] = 0
+	v.telegraph("")
+	v.die(fx_root)
+	log_add(I18n.t("battle_log_defeated" if u["side"] == "enemy" else "battle_log_ally_down", {"target": u["name"]}))
+	if u["side"] == "enemy":
+		Sfx.play("defeat", 1.4)
+	else:
+		popup(u, BattleText.tx("ko"), Color("#ff6b6b"))
+		shake(2.0, 0.2)
+
+
+func _fell_enemies() -> void:
+	for u in enemies:
+		_fell(u)
+
+
+func _death_check() -> void:
+	var ally_down := false
+	for u in all_units():
+		if not u["alive"] and not view(u).dead_done:
+			ally_down = ally_down or u["side"] == "ally"
+			_fell(u)
+	var left := 0.8 if ally_down else 0.0
+	for u in enemies:
 		var v := view(u)
-		v.telegraph("")
-		v.die(fx_root)
-		log_add(I18n.t("battle_log_defeated" if u["side"] == "enemy" else "battle_log_ally_down", {"target": u["name"]}))
-		if u["side"] == "enemy":
-			Sfx.play("defeat", 1.4)
-		else:
-			popup(u, BattleText.tx("ko"), Color("#ff6b6b"))
-			shake(2.0, 0.2)
+		if v:
+			left = maxf(left, v.fall_left)
+	if left <= 0.0:
+		return
 	hud.refresh_all()
-	await wait(0.8)
+	await wait(left)
 
 
 func _phase_check() -> void:

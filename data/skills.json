@@ -2193,6 +2193,7 @@
   "effects": [
    {
     "kind": "dot",
+    "flavor": "bleed",
     "pct": 5,
     "turns": 3,
     "chance": 40
@@ -2803,6 +2804,7 @@
   "effects": [
    {
     "kind": "dot",
+    "flavor": "bleed",
     "pct": 5,
     "turns": 2,
     "chance": 50
@@ -3051,6 +3053,7 @@
   "effects": [
    {
     "kind": "dot",
+    "flavor": "bleed",
     "pct": 5,
     "turns": 3,
     "chance": 50
@@ -3287,6 +3290,7 @@
   "effects": [
    {
     "kind": "dot",
+    "flavor": "bleed",
     "pct": 6,
     "turns": 3,
     "chance": 60

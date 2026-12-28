@@ -12,6 +12,13 @@ uniform vec4 glow_color : source_color = vec4(1.0, 0.25, 0.3, 1.0);
 uniform float sick : hint_range(0.0, 1.0) = 0.0;
 uniform float sick_surge : hint_range(0.0, 1.0) = 0.0;
 uniform float sick_t = 0.0;
+uniform float sick_base = 0.2;
+uniform float sick_wave = 0.34;
+uniform vec4 sick_dark : source_color = vec4(0.03, 0.11, 0.08, 1.0);
+uniform vec4 sick_mid : source_color = vec4(0.36, 0.72, 0.2, 1.0);
+uniform vec4 sick_light : source_color = vec4(0.93, 1.0, 0.68, 1.0);
+uniform float crack : hint_range(0.0, 1.0) = 0.0;
+uniform float crack_top = -1000.0;
 
 varying vec2 lp;
 
@@ -21,6 +28,27 @@ void vertex() {
 
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+}
+
+float crack_edge(vec2 p) {
+	vec2 g = p / 15.0;
+	vec2 cell = floor(g);
+	float d1 = 9.0;
+	float d2 = 9.0;
+	for (int y = -1; y <= 1; y++) {
+		for (int x = -1; x <= 1; x++) {
+			vec2 n = cell + vec2(float(x), float(y));
+			vec2 o = vec2(hash(n), hash(n + 17.0));
+			float d = length(g - n - o);
+			if (d < d1) {
+				d2 = d1;
+				d1 = d;
+			} else if (d < d2) {
+				d2 = d;
+			}
+		}
+	}
+	return d2 - d1 + (hash(cell + 5.0) > 0.6 ? 0.2 : 0.0);
 }
 
 void fragment() {
@@ -47,10 +75,19 @@ void fragment() {
 		if (sick > 0.0) {
 			vec2 q = floor(lp / 2.0) * 2.0;
 			float wave = 0.5 + 0.5 * sin(q.y * 0.13 + sin(q.x * 0.16 + sick_t) * 1.2 + sick_t * 3.2);
-			float amt = 0.2 + 0.34 * smoothstep(0.45, 0.8, wave) + 0.4 * sick_surge;
+			float amt = sick_base + sick_wave * smoothstep(0.45, 0.8, wave) + 0.4 * sick_surge;
 			float lum = dot(c.rgb, vec3(0.3, 0.59, 0.11));
-			vec3 toxic = lum < 0.5 ? mix(vec3(0.03, 0.11, 0.08), vec3(0.36, 0.72, 0.2), lum * 2.0) : mix(vec3(0.36, 0.72, 0.2), vec3(0.93, 1.0, 0.68), lum * 2.0 - 1.0);
+			vec3 toxic = lum < 0.5 ? mix(sick_dark.rgb, sick_mid.rgb, lum * 2.0) : mix(sick_mid.rgb, sick_light.rgb, lum * 2.0 - 1.0);
 			c.rgb = mix(c.rgb, toxic, clamp(amt, 0.0, 0.9) * sick);
+		}
+		if (crack > 0.0 && lp.y > crack_top) {
+			float e0 = crack_edge(floor(lp));
+			float e1 = crack_edge(floor(lp) - vec2(1.0, 1.0));
+			if (e0 < 0.075) {
+				c.rgb = mix(c.rgb, vec3(0.05, 0.04, 0.1), 0.75 * crack);
+			} else if (e1 < 0.075) {
+				c.rgb = mix(c.rgb, vec3(0.8, 0.88, 1.0), 0.4 * crack);
+			}
 		}
 		c.rgb *= tint.rgb;
 		c.rgb = mix(c.rgb, silhouette_color.rgb, silhouette);

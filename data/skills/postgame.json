@@ -909,6 +909,7 @@
   "effects": [
    {
     "kind": "dot",
+    "flavor": "bleed",
     "pct": 5,
     "turns": 3,
     "chance": 50

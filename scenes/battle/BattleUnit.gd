@@ -3,8 +3,11 @@ extends Node2D
 
 const SHADER := preload("res://scenes/battle/battle_unit.gdshader")
 const FLYERS := ["bat", "spirit"]
+const SLUMPERS := ["slime", "golem", "plant"]
+const BIG_HEIGHT := 100.0
 
 const MAP_SCALE := 1.0
+const FALL_TIME := 1.3
 const POSE_ALIAS := {"axe": "attack", "dash": "attack", "retreat": "guard"}
 
 static var _bbox_cache: Dictionary = {}
@@ -17,6 +20,7 @@ var spr: AnimatedSprite2D
 var mat: ShaderMaterial
 var overhead: Overhead
 var status_fx: StatusFx
+var idle_rate := 1.0
 var bbox := Rect2(0, 0, 48, 48)
 var fw := 48
 var fh := 48
@@ -53,6 +57,7 @@ var _move_n := 0
 var _still_n := 0
 var _explicit := "idle"
 var fall_k := 0.0
+var fall_left := 0.0
 var fx_host: Node
 var kb := Vector2.ZERO
 var air := 0.0
@@ -209,6 +214,7 @@ func front_point() -> Vector2:
 
 func _process(delta: float) -> void:
 	hover_t += delta
+	fall_left = maxf(0.0, fall_left - delta)
 	if telegraph_text != "" and not dead_done:
 		mat.set_shader_parameter("glow", 0.55 + 0.45 * sin(hover_t * 9.0))
 	if prompt_on:
@@ -224,6 +230,8 @@ func _process(delta: float) -> void:
 		_auto_walk()
 	_apply()
 	status_fx.step(delta)
+	if spr.animation == "idle" and not walking:
+		spr.speed_scale = idle_rate * status_fx.idle_speed()
 	overhead.queue_redraw()
 
 
@@ -405,11 +413,8 @@ func _draw() -> void:
 	draw_circle(Vector2.ZERO, w, Color(col, 0.16 * a), true, -1.0, false)
 	draw_circle(Vector2.ZERO, w * 0.78, Color(col, 0.18 * a), true, -1.0, false)
 	draw_circle(Vector2.ZERO, w * 0.52, Color(col, 0.2 * a), true, -1.0, false)
-	if status_fx and status_fx.k > 0.0 and not dead_done:
-		var pk := status_fx.puddle() * a
-		draw_circle(Vector2.ZERO, w * 1.12, Color(StatusFx.INK, 0.45 * pk), true, -1.0, false)
-		draw_circle(Vector2.ZERO, w, Color(StatusFx.DARK, 0.6 * pk), true, -1.0, false)
-		draw_circle(Vector2(-w * 0.2, -w * 0.15), w * 0.55, Color(StatusFx.MID, 0.45 * pk), true, -1.0, false)
+	if status_fx and not dead_done:
+		status_fx.draw_ground(self, w, a)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
@@ -429,7 +434,8 @@ func pose(p: String) -> void:
 		_victory_hop()
 	if p == "idle" or p == "victory":
 		var hsh := absi(hash(art_id + str(u.get("uid", 0))))
-		spr.speed_scale = 0.82 + float(hsh % 7) * 0.06
+		idle_rate = 0.82 + float(hsh % 7) * 0.06
+		spr.speed_scale = idle_rate
 		if was != p:
 			var n := spr.sprite_frames.get_frame_count(p)
 			spr.set_frame_and_progress((hsh / 7) % maxi(1, n), float(hsh % 10) / 10.0)
@@ -655,6 +661,8 @@ const HURT_TINT := {
 
 
 func hurt(dir: float, power: float = 1.0, el: String = "none", heavy: bool = false) -> void:
+	if dead_done:
+		return
 	last_dir = dir
 	_hurt_seq += 1
 	var seq := _hurt_seq
@@ -743,23 +751,26 @@ func die(fx_parent: Node) -> void:
 	_pose_lock = 0.0
 	var dir := last_dir
 	if u.get("side") == "enemy":
+		_hurt_seq += 1
+		fall_left = FALL_TIME
 		flash(Color.WHITE, 0.2)
 		frame("hurt", 0)
 		tint_fade(Color(1.6, 0.6, 0.6), 0.5)
-		knock(dir * 34.0, 0.5, 0.0, 0.0)
-		var up := create_tween()
-		up.tween_property(self, "air", 26.0, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		up.tween_property(self, "air", 0.0, 0.22).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-		var sp := create_tween()
-		sp.tween_property(self, "spin_r", dir * (TAU + PI * 0.5), 0.42).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		if height() > BIG_HEIGHT or Combat.sprite_type(u) in SLUMPERS:
+			_slump(dir)
+		else:
+			_tumble(dir)
 		var tw := create_tween()
 		tw.tween_interval(0.42)
 		tw.tween_callback(func():
 			BattleFx.dust_puff(fx_parent, feet() + Vector2(cx(), 0), -dir, 8, 1.3)
+			BattleFx.dust_puff(fx_parent, feet() + Vector2(cx(), 0), dir, 6, 1.0))
+		tw.tween_interval(0.42)
+		tw.tween_callback(func():
 			BattleFx.burst(fx_parent, center(), "death", 30)
 			BattleFx.spawn_particles(fx_parent, center(), {"amount": 18, "colors": [Color.WHITE, Color("#ffe9a8"), Color("#c8b8ff")], "vmin": 30, "vmax": 90, "gravity": Vector2(0, -40), "damp": 40.0, "life": 0.9, "smin": 1, "smax": 2, "add": true, "z": 4})
 			flash(Color.WHITE, 0.3, 0.8))
-		tw.tween_method(_set_dissolve, 0.0, 1.0, 0.7)
+		tw.tween_method(_set_dissolve, 0.0, 1.0, 0.6)
 		tw.tween_callback(_vanish)
 	else:
 		flash(Color.WHITE, 0.2)
@@ -783,6 +794,37 @@ func die(fx_parent: Node) -> void:
 		tint_fade(Color(1.6, 0.55, 0.55), 0.6)
 
 
+func _tumble(dir: float) -> void:
+	knock(dir * 34.0, 0.5, 0.0, 0.0)
+	var tall := height() > width() * 1.1
+	var gap := (fh - (bbox.position.y + bbox.size.y)) * px_scale
+	var ground := -gap - (maxf(0.0, height() * 0.5 - width() * 0.4) if tall else 0.0)
+	if _air_tw and _air_tw.is_valid():
+		_air_tw.kill()
+	_air_tw = create_tween()
+	_air_tw.tween_property(self, "air", 26.0, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_air_tw.tween_property(self, "air", ground, 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	_air_tw.tween_property(self, "air", ground + 6.0, 0.08).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_air_tw.tween_property(self, "air", ground, 0.08).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	var sp := create_tween()
+	sp.tween_property(self, "spin_r", dir * (TAU + PI * 0.5 if tall else PI), 0.42).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+
+func _slump(dir: float) -> void:
+	var big := height() > BIG_HEIGHT
+	knock(dir * (8.0 if big else 18.0), 0.3, 0.0, 0.0)
+	set_air(0.0, 0.16, Tween.EASE_IN)
+	jit = 5.0
+	jit_decay = 7.0
+	if _sq_tw and _sq_tw.is_valid():
+		_sq_tw.kill()
+	_sq_tw = create_tween()
+	_sq_tw.tween_property(self, "sq", Vector2(0.94, 1.06), 0.12)
+	_sq_tw.tween_property(self, "sq", Vector2(1.08, 0.82) if big else Vector2(1.35, 0.5), 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	var tl := create_tween()
+	tl.tween_property(self, "tilt", dir * facing * (0.1 if big else 0.0), 0.42).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+
+
 func _set_dissolve(v: float) -> void:
 	dissolve_v = v
 	mat.set_shader_parameter("dissolve", v)
@@ -796,6 +838,9 @@ func _vanish() -> void:
 func revive() -> void:
 	dead_done = false
 	gone = false
+	fall_left = 0.0
+	tilt = 0.0
+	sq = Vector2.ONE
 	spin_r = 0.0
 	air = 0.0
 	kb = Vector2.ZERO

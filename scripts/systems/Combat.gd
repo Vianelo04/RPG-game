@@ -309,6 +309,19 @@ static func add_buff(u: Dictionary, stat_key: String, pct: float, turns: Variant
 	add_stage(u, stat_key, steps_for_pct(pct), turns)
 
 
+static func dot_flavors(u: Dictionary) -> Array:
+	var out := []
+	for d in u.get("dots", []):
+		var fl := str(d.get("flavor", "poison"))
+		if not out.has(fl):
+			out.append(fl)
+	return out
+
+
+static func dot_flavor(eff: Dictionary, element: String) -> String:
+	return str(eff.get("flavor", "burn" if element == "fire" else "poison"))
+
+
 static func buff_summary(u: Dictionary) -> Array:
 	var out := []
 	var seen := {}
@@ -325,11 +338,12 @@ static func buff_summary(u: Dictionary) -> Array:
 		for r in u["regens"]:
 			mt = maxi(mt, r["turns"])
 		out.append({"stat": "regen", "up": true, "turns": mt})
-	if not u["dots"].is_empty():
+	for fl in dot_flavors(u):
 		var md := 0
 		for r in u["dots"]:
-			md = maxi(md, r["turns"])
-		out.append({"stat": "dot", "up": false, "turns": md})
+			if str(r.get("flavor", "poison")) == fl:
+				md = maxi(md, r["turns"])
+		out.append({"stat": "dot" if fl == "poison" else fl, "up": false, "turns": md})
 	if u["stun"] > 0:
 		out.append({"stat": "stun", "up": false, "turns": u["stun"]})
 	if u["taunt"] > 0:
@@ -705,8 +719,9 @@ static func apply_effects(actor: Dictionary, info: Dictionary, targets: Array) -
 				var amt := maxi(1, int(round(minf(float(t["stats"]["hp"]) * pct, caster_stat * 1.6 + float(t["stats"]["hp"]) * 0.02))))
 				if actor.get("side") == "enemy":
 					amt = maxi(1, int(round(float(amt) * num(actor.get("dmg_mult"), 1.0))))
-				t["dots"].append({"amount": amt, "turns": maxi(1, int(num(eff.get("turns"), 3.0)))})
-				out.append({"unit": t, "kind": "dot"})
+				var fl := dot_flavor(eff, str(info.get("element", "none")))
+				t["dots"].append({"amount": amt, "turns": maxi(1, int(num(eff.get("turns"), 3.0))), "flavor": fl})
+				out.append({"unit": t, "kind": "dot", "stat": fl})
 			elif kind == "stun":
 				if t.get("boss", false) and randf() < 0.6:
 					out.append({"unit": t, "kind": "resist_stun"})

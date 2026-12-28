@@ -22,7 +22,7 @@ const ELEMENT_COLORS := {
 
 const ELEM_ALIAS := {"light": "holy", "lightning": "thunder", "electric": "thunder", "shadow": "dark", "air": "wind", "rock": "earth"}
 
-const STAT_ICONS := {"atk": "sword", "mag": "staff", "def": "shield", "res": "holy", "spd": "wind", "crit": "star", "hp": "heart", "mp": "mp", "sp": "sp", "regen": "heart", "dot": "poison", "stun": "thunder", "taunt": "eye", "guard": "guard"}
+const STAT_ICONS := {"atk": "sword", "mag": "staff", "def": "shield", "res": "holy", "spd": "wind", "crit": "star", "hp": "heart", "mp": "mp", "sp": "sp", "regen": "heart", "dot": "poison", "burn": "fire", "bleed": "heart", "stun": "thunder", "taunt": "eye", "guard": "guard"}
 
 const DIGITS := {
 	"0": ["111", "101", "101", "101", "111"],
@@ -216,7 +216,9 @@ static func draw_status(ci: CanvasItem, pos: Vector2, u: Dictionary, max_n: int 
 		var tex := Art.icon(STAT_ICONS.get(st, "star"))
 		var up: bool = bool(e.get("up", true))
 		var tint := Color(1, 1, 1)
-		if tex:
+		if st == "bleed":
+			StatusFx.draw_drop(ci, Vector2(x + 3, pos.y + 2))
+		elif tex:
 			ci.draw_texture_rect(tex, Rect2(x, pos.y, 16, 16), false, tint)
 		if st in ["atk", "mag", "def", "res", "spd", "crit"]:
 			draw_arrow(ci, Vector2(x + 11, pos.y), up, Color("#5cf07a") if up else Color("#ff5a5a"))

@@ -60,6 +60,16 @@ func run(t: SceneTree) -> void:
 		bg = "forest"
 	elif shot == "derrota":
 		foes = ["soldado_rubro"]
+	elif shot == "derrota_lobo":
+		foes = ["lobo_cinzento"]
+		bg = "forest"
+	elif shot == "derrota_grupo":
+		foes = ["besteiro_rubro", "morcego_vaga", "limo_orvalho"]
+	elif shot == "derrota_chefe":
+		foes = ["golem_cristal"]
+		bg = "cave"
+	elif shot.begins_with("debuff_"):
+		foes = ["bandido_trilha"]
 	elif shot == "veneno":
 		foes = ["bandido_trilha"]
 	elif shot == "mira":
@@ -136,7 +146,13 @@ func run(t: SceneTree) -> void:
 	match shot:
 		"ataque":
 			await battle._do_skill(aren, {"info": Combat.basic_attack(aren), "targets": [battle.enemies[0]]})
-		"derrota":
+		"derrota_grupo":
+			for e in battle.enemies:
+				e["hp"] = 1
+			await battle._do_skill(aren, {"info": Combat.skill_info(aren, "aren_onda_brasas", 1), "targets": battle.enemies.duplicate()})
+			await battle._death_check()
+			await sleep(0.4)
+		"derrota", "derrota_lobo", "derrota_chefe":
 			battle.enemies[0]["hp"] = 1
 			await battle._do_skill(aren, {"info": Combat.basic_attack(aren), "targets": [battle.enemies[0]]})
 			await battle._death_check()
@@ -235,10 +251,41 @@ func run(t: SceneTree) -> void:
 				if a["alive"]:
 					battle.view(a).pose("victory")
 			await sleep(1.2)
+	if shot.begins_with("debuff_"):
+		for st in shot.trim_prefix("debuff_").split("-"):
+			mark(st)
+			for u in [battle.enemies[0], aren]:
+				_apply_status(u, st)
+			battle.hud.refresh_all()
+			if st in ["burn", "bleed", "poison"]:
+				await sleep(2.0)
+				await battle._end_round()
+				await sleep(0.6)
+			else:
+				await sleep(2.9)
+			for u in [battle.enemies[0], aren]:
+				u["dots"] = []
+				u["buffs"] = []
+				u["stun"] = 0
+			await sleep(0.6)
 	await sleep(0.6)
 	mark("end")
 	await sleep(0.1)
 	tree.quit(0)
+
+
+func _apply_status(u: Dictionary, st: String) -> void:
+	for s in st.split("+"):
+		var kind := "debuff"
+		if s in ["burn", "bleed", "poison"]:
+			kind = "dot"
+			u["dots"].append({"amount": 12, "turns": 3, "flavor": s})
+		elif s == "stun":
+			kind = "stun"
+			u["stun"] = 2
+		else:
+			Combat.add_buff(u, s, -20, 3)
+		battle._effect_fx([{"unit": u, "kind": kind, "stat": s}])
 
 
 func _tutorial_watch() -> void:

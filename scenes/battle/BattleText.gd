@@ -12,6 +12,8 @@ const STR := {
 	"cleansed": ["PURIFICADO", "CLEANSED", "PURIFICATO", "PURIFICADO", "浄化"],
 	"regen": ["REGEN", "REGEN", "RIGEN", "REGEN", "リジェネ"],
 	"dot": ["VENENO", "POISON", "VELENO", "VENENO", "毒"],
+	"burn": ["QUEIMADURA", "BURN", "USTIONE", "QUEMADURA", "火傷"],
+	"bleed": ["SANGRAMENTO", "BLEEDING", "EMORRAGIA", "SANGRADO", "出血"],
 	"stun": ["ATORDOADO", "STUNNED", "STORDITO", "ATURDIDO", "スタン"],
 	"taunt": ["PROVOCAÇÃO", "TAUNT", "PROVOCAZIONE", "PROVOCACIÓN", "挑発"],
 	"immune": ["RESISTIU", "RESISTED", "RESISTITO", "RESISTIÓ", "無効"],
