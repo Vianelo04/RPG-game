@@ -58,6 +58,10 @@ func run(t: SceneTree) -> void:
 	if shot == "dano" or shot == "aren_dano":
 		foes = ["lobo_cinzento", "lobo_cinzento"]
 		bg = "forest"
+	elif shot == "derrota":
+		foes = ["soldado_rubro"]
+	elif shot == "veneno":
+		foes = ["bandido_trilha"]
 	elif shot == "mira":
 		bg = "ruins"
 	elif shot == "brann":
@@ -132,6 +136,21 @@ func run(t: SceneTree) -> void:
 	match shot:
 		"ataque":
 			await battle._do_skill(aren, {"info": Combat.basic_attack(aren), "targets": [battle.enemies[0]]})
+		"derrota":
+			battle.enemies[0]["hp"] = 1
+			await battle._do_skill(aren, {"info": Combat.basic_attack(aren), "targets": [battle.enemies[0]]})
+			await battle._death_check()
+			await sleep(0.4)
+		"veneno":
+			for u in [battle.enemies[0], aren]:
+				u["dots"].append({"amount": 12, "turns": 3})
+				battle._effect_fx([{"unit": u, "kind": "dot"}])
+			await sleep(3.6)
+			await battle._end_round()
+			await sleep(2.2)
+			for u in [battle.enemies[0], aren]:
+				u["dots"] = []
+			await sleep(1.0)
 		"skill1":
 			var t0: Dictionary = battle.enemies[0]
 			t0["hp"] = 40

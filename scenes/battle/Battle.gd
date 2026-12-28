@@ -769,6 +769,7 @@ func _end_round() -> void:
 			BattleFx.burst(fx_root, v.center(), "poison", 14)
 			v.hurt(-v.facing, 0.5)
 			v.flash(Color("#a8e04a"), 0.3)
+			v.status_fx.pulse()
 			popup(u, str(int(ev["dot"])), Color("#c8ff6a"), false, 0.05)
 			Sfx.play("debuff")
 			any = true

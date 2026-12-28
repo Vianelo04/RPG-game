@@ -16,6 +16,7 @@ var px_scale := 2.0
 var spr: AnimatedSprite2D
 var mat: ShaderMaterial
 var overhead: Overhead
+var status_fx: StatusFx
 var bbox := Rect2(0, 0, 48, 48)
 var fw := 48
 var fh := 48
@@ -115,6 +116,9 @@ func setup(unit: Dictionary, scale_px: float = 2.0) -> void:
 	spr.material = mat
 	add_child(spr)
 	bbox = _content_rect()
+	status_fx = StatusFx.new()
+	status_fx.unit = self
+	add_child(status_fx)
 	overhead = Overhead.new()
 	overhead.unit = self
 	overhead.z_index = 30
@@ -219,6 +223,7 @@ func _process(delta: float) -> void:
 	if map_mode:
 		_auto_walk()
 	_apply()
+	status_fx.step(delta)
 	overhead.queue_redraw()
 
 
@@ -346,6 +351,8 @@ func _apply() -> void:
 	else:
 		spr.rotation = 0.0
 	var extra := tilt * facing
+	if status_fx and not walking and spr.animation == "idle":
+		extra += status_fx.sway()
 	if wob_amp != 0.0:
 		wob_t += dt
 		var dec := exp(-wob_t * 5.5)
@@ -398,6 +405,11 @@ func _draw() -> void:
 	draw_circle(Vector2.ZERO, w, Color(col, 0.16 * a), true, -1.0, false)
 	draw_circle(Vector2.ZERO, w * 0.78, Color(col, 0.18 * a), true, -1.0, false)
 	draw_circle(Vector2.ZERO, w * 0.52, Color(col, 0.2 * a), true, -1.0, false)
+	if status_fx and status_fx.k > 0.0 and not dead_done:
+		var pk := status_fx.puddle() * a
+		draw_circle(Vector2.ZERO, w * 1.12, Color(StatusFx.INK, 0.45 * pk), true, -1.0, false)
+		draw_circle(Vector2.ZERO, w, Color(StatusFx.DARK, 0.6 * pk), true, -1.0, false)
+		draw_circle(Vector2(-w * 0.2, -w * 0.15), w * 0.55, Color(StatusFx.MID, 0.45 * pk), true, -1.0, false)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
@@ -789,6 +801,7 @@ func revive() -> void:
 	kb = Vector2.ZERO
 	wob_amp = 0.0
 	jit = 0.0
+	status_fx.clear()
 	visible = true
 	spr.visible = true
 	_set_dissolve(0.0)
