@@ -1,7 +1,7 @@
 extends Node
 
 const MAIN := ["mq01_cinzas_vila", "mq02_trilha", "mq03_bosque", "mq04_porto", "mq05_cavernas", "mq06_asas", "mq13_costa", "mq14_vale", "mq15_ermo", "mq07_picos", "mq08_fortaleza", "mq09_carta", "mq10_ruinas", "mq11_verdade", "mq12_aurora", "pg01_depois_aurora"]
-const KNOWN := ["say", "text", "expr", "side", "narrate", "choice", "label", "goto", "if", "then", "else", "end", "script", "title_card", "crowd", "fame", "flag", "value", "give", "silent", "take", "gold", "xp", "join", "leave", "quest", "questNotify", "journal", "unlockFastTravel", "sfx", "music", "shake", "face", "npcHide", "npcShow", "heal", "wait", "emote", "fade", "move", "warp", "tutorial", "shop", "save", "battle", "win", "lose", "cinematic", "name_entry", "guideHint", "towns", "who", "difficulty", "respec", "guest", "unguest", "storyLocks", "bondTalk", "bondFinish", "postgame", "id", "i", "rule"]
+const KNOWN := ["say", "text", "expr", "side", "narrate", "choice", "label", "goto", "if", "then", "else", "end", "script", "title_card", "crowd", "fame", "flag", "value", "give", "silent", "take", "gold", "xp", "join", "leave", "quest", "questNotify", "journal", "unlockFastTravel", "sfx", "music", "shake", "face", "npcHide", "npcShow", "heal", "wait", "emote", "fade", "move", "warp", "tutorial", "shop", "save", "battle", "win", "lose", "cinematic", "name_entry", "guideHint", "towns", "who", "difficulty", "respec", "guest", "unguest", "storyLocks", "bondTalk", "bondFinish", "postgame", "legend", "id", "i", "rule"]
 const DIRS := [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
 
 var problems: Array = []
@@ -470,18 +470,37 @@ func exec_sym(cmds: Variant, depth: int = 0) -> void:
 			Game.state["fastTravel"]["unlocked"] = true
 		elif c.has("postgame"):
 			Postgame.sim_cmd(c)
+		elif c.has("legend"):
+			_sim_legend(str(c["legend"]))
 		elif c.has("warp"):
 			Game.state["map"] = str(c["warp"].get("map", Game.state.get("map")))
 			Quests.notify({"type": "reach", "map": Game.state["map"]})
 		elif c.get("battle") is Dictionary:
 			var boss := bool(c["battle"].get("boss", false))
 			for e in c["battle"].get("enemies", []):
+				if float(Db.enemies.get(str(e), {}).get("seal_at", 0.0)) > 0.0:
+					Legend.awaken()
 				Quests.notify({"type": "kill", "enemy": str(e)})
 				if boss or bool(Db.enemies.get(str(e), {}).get("boss", false)):
 					Quests.notify({"type": "boss", "enemy": str(e)})
 			if c.get("win") is Array:
 				exec_sym(c["win"], depth + 1)
 		Quests.recheck()
+
+
+func _sim_legend(what: String) -> void:
+	match what:
+		"grant":
+			Legend.grant()
+		"awaken":
+			Legend.awaken()
+		"forge":
+			if Legend.form_ready(Legend.next_form()):
+				var cost := Legend.form_cost(Legend.next_form())
+				Game.add_gold(int(cost["gold"]))
+				for k in cost["mats"]:
+					Inventory.add(str(k), int(cost["mats"][k]))
+				Legend.evolve_sword()
 
 
 func entries(maps: Dictionary) -> Array:
