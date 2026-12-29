@@ -47,6 +47,13 @@ func run(t: SceneTree) -> void:
 			Party.recruit(c, 20)
 	if not "mira" in crew:
 		Party.recruit("mira", 20)
+	if shot == "queda_a":
+		crew = ["aren", "brann", "mira", "kael"]
+	elif shot == "queda_b":
+		crew = ["tova", "lyra", "sef"]
+	for c in crew:
+		if c != "aren" and Party.member(c).is_empty():
+			Party.recruit(c, 20)
 	Party.set_active(crew)
 	for m in Party.active():
 		Stats.heal_full(m)
@@ -58,6 +65,8 @@ func run(t: SceneTree) -> void:
 	if shot == "dano" or shot == "aren_dano":
 		foes = ["lobo_cinzento", "lobo_cinzento"]
 		bg = "forest"
+	elif shot.begins_with("queda_"):
+		foes = ["lobo_cinzento"]
 	elif shot == "derrota":
 		foes = ["soldado_rubro"]
 	elif shot == "derrota_lobo":
@@ -146,6 +155,13 @@ func run(t: SceneTree) -> void:
 	match shot:
 		"ataque":
 			await battle._do_skill(aren, {"info": Combat.basic_attack(aren), "targets": [battle.enemies[0]]})
+		"queda_a", "queda_b":
+			for h in battle.allies.duplicate():
+				h["hp"] = 1
+				mark(str(h.get("member_id", "")))
+				await battle._do_skill(battle.enemies[0], {"info": Combat.basic_attack(battle.enemies[0]), "targets": [h]})
+				await battle._death_check()
+				await sleep(0.5)
 		"derrota_grupo":
 			for e in battle.enemies:
 				e["hp"] = 1

@@ -8,6 +8,8 @@ const BIG_HEIGHT := 100.0
 
 const MAP_SCALE := 1.0
 const FALL_TIME := 1.3
+const ASH_FALL_TIME := 1.9
+const ASH_DEATH := ["soldado_rubro"]
 const POSE_ALIAS := {"axe": "attack", "dash": "attack", "retreat": "guard"}
 
 static var _bbox_cache: Dictionary = {}
@@ -750,7 +752,9 @@ func die(fx_parent: Node) -> void:
 	dead_done = true
 	_pose_lock = 0.0
 	var dir := last_dir
-	if u.get("side") == "enemy":
+	if u.get("side") == "enemy" and art_id in ASH_DEATH:
+		_ash_death(fx_parent, dir)
+	elif u.get("side") == "enemy":
 		_hurt_seq += 1
 		fall_left = FALL_TIME
 		flash(Color.WHITE, 0.2)
@@ -792,6 +796,106 @@ func die(fx_parent: Node) -> void:
 			sp2.tween_callback(func(): spin_r = 0.0)
 		set_tint(Color(0.75, 0.7, 0.8))
 		tint_fade(Color(1.6, 0.55, 0.55), 0.6)
+
+
+func _foot_gap() -> float:
+	return fh - (bbox.position.y + bbox.size.y)
+
+
+func _ash_death(fx_parent: Node, dir: float) -> void:
+	_hurt_seq += 1
+	fall_left = ASH_FALL_TIME
+	flash(Color.WHITE, 0.26)
+	frame("hurt", 0)
+	tint_fade(Color(1.6, 0.6, 0.6), 0.5)
+	BattleFx.spikes(fx_parent, center(), Color("#ffe9b0"), 46.0, 0.24, 16)
+	jit = 0.0
+	wob_amp = 0.0
+	if _kb_tw and _kb_tw.is_valid():
+		_kb_tw.kill()
+	_kb_tw = create_tween()
+	_kb_tw.tween_property(self, "kb", kb + Vector2(dir * 40.0, 0), 0.5)
+	_kb_tw.tween_property(self, "kb", kb + Vector2(dir * 54.0, 0), 0.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	var ground := -_foot_gap() * px_scale - maxf(0.0, height() * 0.5 - width() * 0.4)
+	if _air_tw and _air_tw.is_valid():
+		_air_tw.kill()
+	_air_tw = create_tween()
+	_air_tw.tween_property(self, "air", 40.0, 0.22).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_air_tw.tween_property(self, "air", ground, 0.28).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	_air_tw.tween_callback(_ash_thud.bind(fx_parent, dir, 1.0))
+	_air_tw.tween_property(self, "air", ground + 11.0, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_air_tw.tween_property(self, "air", ground, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	_air_tw.tween_callback(_ash_thud.bind(fx_parent, dir, 0.55))
+	var sp := create_tween()
+	sp.tween_property(self, "spin_r", dir * (TAU + PI * 0.42), 0.5)
+	sp.tween_property(self, "spin_r", dir * (TAU + PI * 0.5), 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	var gh := create_tween()
+	for i in 6:
+		gh.tween_callback(afterimage.bind(get_parent(), Color(1.0, 0.75, 0.6, 0.4)))
+		gh.tween_interval(0.07)
+	await get_tree().create_timer(0.95, false).timeout
+	if not is_instance_valid(self) or not dead_done or not is_instance_valid(fx_parent):
+		return
+	await _burn_to_ash(fx_parent, dir)
+
+
+func _ash_thud(fx_parent: Node, dir: float, power: float) -> void:
+	var fp := feet() + Vector2(cx(), 0)
+	BattleFx.dust_puff(fx_parent, fp + Vector2(-14, 0), 1.0, int(9 * power), 1.3 * power)
+	BattleFx.dust_puff(fx_parent, fp + Vector2(14, 0), -1.0, int(9 * power), 1.3 * power)
+	if power > 0.9:
+		BattleFx.ring(fx_parent, fp, Color(0.9, 0.85, 0.7, 0.7), 8, 46, 0.32, 0.28, 2)
+		Sfx.play("hit", 0.6)
+
+
+func _burn_to_ash(fx_parent: Node, dir: float) -> void:
+	var img: Image = null
+	var tex := spr.sprite_frames.get_frame_texture(spr.animation, spr.frame)
+	if tex:
+		img = tex.get_image()
+	if img and img.is_compressed():
+		img.decompress()
+	mat.set_shader_parameter("ash_foot", -_foot_gap())
+	mat.set_shader_parameter("ash_height", bbox.size.y)
+	var fx := AshFx.new()
+	fx.wind = dir
+	fx.ground = feet().y - 4.0
+	fx.z_index = 4
+	fx_parent.add_child(fx)
+	var dur := 0.95
+	var el := 0.0
+	var acc := 0.0
+	while el < dur:
+		await get_tree().process_frame
+		if not is_instance_valid(self) or not is_instance_valid(fx):
+			return
+		if not dead_done:
+			fx.finish(center())
+			return
+		var dt := get_process_delta_time()
+		el += dt
+		var k := minf(1.0, el / dur)
+		dissolve_v = k
+		mat.set_shader_parameter("ash", k)
+		acc += dt * 150.0
+		while acc >= 1.0:
+			acc -= 1.0
+			_shed_at(fx, img, clampf(k * 1.42 - 0.18, 0.0, 1.0))
+	fx.finish(center())
+	_vanish()
+
+
+func _shed_at(fx: AshFx, img: Image, along: float) -> void:
+	var y := int(bbox.position.y + bbox.size.y - 1.0 - along * (bbox.size.y - 1.0))
+	for tries in 6:
+		var x := randi_range(int(bbox.position.x), int(bbox.end.x) - 1)
+		var col := Color(0.5, 0.48, 0.55)
+		if img:
+			col = img.get_pixel(clampi(x, 0, img.get_width() - 1), clampi(y, 0, img.get_height() - 1))
+			if col.a < 0.5:
+				continue
+		fx.shed(position + spr.transform * Vector2(x - fw * 0.5, y - fh), Color(col, 1.0))
+		return
 
 
 func _tumble(dir: float) -> void:
@@ -850,6 +954,7 @@ func revive() -> void:
 	visible = true
 	spr.visible = true
 	_set_dissolve(0.0)
+	mat.set_shader_parameter("ash", 0.0)
 	set_tint(Color.WHITE)
 	pose("idle")
 
