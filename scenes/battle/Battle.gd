@@ -525,6 +525,8 @@ func _run() -> void:
 		if field_down():
 			for e in enemies:
 				_clear_telegraph(e)
+			if Legend.due(allies, enemies):
+				continue
 			await _reserve_enter()
 		await _end_round()
 		phase = ""
@@ -2320,7 +2322,38 @@ func _veil_break(u: Dictionary) -> void:
 	hud.banner(I18n.t("lg_veil_broken"), UiKit.GOLD, 1.8, u)
 
 
+func _legend_hero_back() -> void:
+	var hid := Legend.hero_id()
+	if allies.any(func(a): return str(a.get("member_id", "")) == hid):
+		return
+	var back: Array = benched.filter(func(b): return str(b.get("member_id", "")) == hid)
+	if back.is_empty():
+		return
+	var hero: Dictionary = back[0]
+	benched.erase(hero)
+	if allies.size() >= Party.MAX_ACTIVE:
+		var idx := allies.size() - 1
+		for i in allies.size():
+			if not allies[i]["alive"]:
+				idx = i
+		var out: Dictionary = allies[idx]
+		Combat.sync_members([out])
+		if view(out):
+			view(out).visible = false
+		benched.append(out)
+		allies.remove_at(idx)
+	allies.push_front(hero)
+	for i in allies.size():
+		allies[i]["slot"] = i
+	Combat.update_rows(allies)
+	if view(hero) == null:
+		_make_view(hero)
+	view(hero).visible = true
+	layout()
+
+
 func _legend_awaken() -> void:
+	_legend_hero_back()
 	var boss := Legend.veiled(enemies)
 	var hid := Legend.hero_id()
 	var hero: Dictionary = {}
@@ -2334,31 +2367,38 @@ func _legend_awaken() -> void:
 		return
 	phase = "awaken"
 	hud.close_menu()
+	var form := Legend.form_index(Legend.current()) + 1
 	Music.stop(0.8)
 	var tw := create_tween()
-	tw.tween_property(darken, "color:a", 0.65, 0.6)
+	tw.tween_property(darken, "color:a", 1.0, 0.6)
 	await wait(0.7)
-	await hud.boss_line(hero, I18n.t("lg_awake_1"))
 	if friend.is_empty():
-		friend = {"id": "lyra", "name": Db.char_name("lyra")}
-	await hud.boss_line(friend, I18n.t("lg_awake_2"))
+		friend = {"id": "lyra", "member_id": "lyra", "name": Db.char_name("lyra")}
+	var others: Array = allies.filter(func(a): return a != hero).map(func(a): return str(a.get("member_id", "")))
+	others.erase(str(friend["member_id"]))
+	others.push_front(str(friend["member_id"]))
 	var res := Legend.awaken_units(allies)
 	for u in res["revived"]:
 		view(u).revive()
-		popup(u, BattleText.tx("revived"), Color("#fff3b0"))
+	hud.rebuild_cards()
+	hud.refresh_all()
+	tw.kill()
+	darken.color.a = 0.35
+	await AwakenScene.play(hud, {
+		"form": form, "friends": others, "hero": hid, "hero_name": hero["name"], "friend_name": friend["name"],
+		"line1": I18n.t("lg_awake_1"), "line2": I18n.t("lg_awake_2"), "vow": I18n.t("lg_awake_vow"),
+		"title": I18n.t("lg_awake_title"), "sword_name": Db.item_name(Legend.awakened_id()),
+	})
+	var hv := view(hero)
+	hv.pose("victory")
+	hv.aura_on("aura_gold", 1.4)
 	for a in allies:
 		var av := view(a)
 		BattleFx.beam(fx_root, av.feet() + Vector2(av.cx(), 0), BattleFx.colors("holy"), 24, 200, 0.9)
 		BattleFx.burst(fx_root, av.center(), "heal", 16)
-	Sfx.play("levelup")
-	var hv := view(hero)
-	hv.pose("victory")
-	hv.aura_on("aura_gold", 1.4)
-	hud.rebuild_cards()
-	hud.refresh_all()
-	await wait(0.8)
-	await CutIn.play(hud, [hid], I18n.t("lg_awake_title"), Db.item_name(Legend.awakened_id()), UiKit.GOLD.lightened(0.2), "determined")
-	Music.play("final")
+	for u in res["revived"]:
+		popup(u, BattleText.tx("revived"), Color("#fff3b0"))
+	await wait(0.6)
 	await hud.boss_line(boss, I18n.t("lg_awake_3"))
 	var tw2 := create_tween()
 	tw2.tween_property(darken, "color:a", 0.0, 0.4)
