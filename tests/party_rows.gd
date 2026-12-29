@@ -10,7 +10,7 @@ func check(ok: bool, what: String) -> void:
 	checks += 1
 	if not ok:
 		fails += 1
-	print("PARTY_ROWS %s %s" % ["ok" if ok else "FAIL", what])
+	print("PARTY_ROWS %s %s @%d" % ["ok" if ok else "FAIL", what, Engine.get_frames_drawn()])
 
 
 func sleep(t: float) -> void:
@@ -58,6 +58,7 @@ func run(t: SceneTree) -> void:
 	await tree.process_frame
 	if shots != "":
 		RenderingServer.render_loop_enabled = false
+	Tutorial.enabled = false
 	Game.new_game("Aren")
 	I18n.set_lang("pt")
 	Settings.speed = 1
@@ -69,6 +70,7 @@ func run(t: SceneTree) -> void:
 		Tutorial.mark_seen(str(tid))
 	rules()
 	menu_order()
+	await formation()
 	await fight()
 	print("PARTY_ROWS done checks=%d fails=%d" % [checks, fails])
 	tree.quit(0 if fails == 0 else 1)
@@ -109,6 +111,52 @@ func menu_order() -> void:
 	ids = Party.reserve().map(func(m): return str(m["id"]))
 	check(ids == ["lyra", "tova", "sef"], "reserve order can change")
 	Party.swap_order("sef", "lyra")
+
+
+func press(act: String) -> void:
+	var ev := InputEventAction.new()
+	ev.action = act
+	ev.pressed = true
+	Input.parse_input_event(ev)
+	await sleep(0.05)
+	var up := InputEventAction.new()
+	up.action = act
+	Input.parse_input_event(up)
+	await sleep(0.35)
+
+
+func formation() -> void:
+	var menu: Node = Game.push_overlay("res://scenes/menu/Menu.tscn")
+	await sleep(0.4)
+	await press("confirm")
+	var r: Node = menu.current().roster()
+	for k in 4:
+		if r.row == 2:
+			break
+		await press("move_down")
+	await press("confirm")
+	check(r.swap, "formation mode opens")
+	await press("confirm")
+	await shot("0_formacao")
+	await press("confirm")
+	check(Party.row_of("aren") == "back", "same card twice changes the row")
+	await press("confirm")
+	await press("confirm")
+	check(Party.row_of("aren") == "front", "and back again")
+	await press("move_down")
+	await press("confirm")
+	await press("move_right")
+	await press("confirm")
+	check(str(Party.reserve()[0]["id"]) == "tova", "reserve reordered in the menu")
+	await press("confirm")
+	await press("move_left")
+	await press("confirm")
+	check(str(Party.reserve()[0]["id"]) == "sef", "and restored")
+	for k in 4:
+		if not is_instance_valid(menu) or menu.is_queued_for_deletion():
+			break
+		await press("cancel")
+	await sleep(0.3)
 
 
 func fight() -> void:

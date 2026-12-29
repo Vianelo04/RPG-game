@@ -26,8 +26,11 @@ func build() -> void:
 	add(K.rect(Rect2(0, y - 2, W, 1), K.SUB_BORDER))
 	var tw := W - BTN_W * 2 - 16
 	var cur := id_at(g, row, col) if row < 2 else ""
-	if swap:
-		add(K.lbl(I18n.t("party_picked") if picked != null else I18n.t("menu_formation_hint"), UiKit.GOLD, Vector2(0, y + 8), tw))
+	if swap and picked != null:
+		add(K.lbl(I18n.t("formation_swap"), UiKit.GOLD, Vector2(0, y), tw))
+		add(K.lbl(I18n.t("formation_row"), UiKit.GOLD, Vector2(0, y + 16), tw))
+	elif swap:
+		add(K.lbl(I18n.t("menu_formation_hint"), UiKit.GOLD, Vector2(0, y + 8), tw))
 	elif cur != "":
 		var m := Party.member(cur)
 		var ttl := K.char_title(cur)
@@ -101,6 +104,7 @@ func handle(ev: InputEvent) -> bool:
 		elif row == 2:
 			swap = true
 			row = 0
+			col = 0
 			picked = null
 			Sfx.play("confirm")
 			Tutorial.trigger("menu_party")

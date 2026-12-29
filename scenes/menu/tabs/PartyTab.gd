@@ -76,8 +76,8 @@ func _card(id: String, r: Rect2, rr: int, cc: int, big: bool) -> void:
 		add(f)
 		add(K.lbl("%s%d" % [I18n.t("ui_lv_short"), int(m.get("level", 1))], UiKit.TEXT_DIM, r.position + Vector2(58, 4), r.size.x - 60))
 		if cc == 0:
-			add(K.lbl("★", UiKit.GOLD, r.position + Vector2(r.size.x - 16, 4)))
-		add(K.lbl(I18n.t("row_" + Party.row_of(id)), row_color(id), r.position + Vector2(58, 22), r.size.x - 60))
+			add(K.lbl("★", UiKit.GOLD, r.position + Vector2(6, 56)))
+		add(K.lbl(I18n.t("row_" + Party.row_of(id)), row_color(id), r.position + Vector2(57, 22), r.size.x - 57))
 		var s := Stats.get_stats(m)
 		var b := UiKit.bar("hp", float(m.get("hp", 0)), float(s["hp"]), int(r.size.x - 64), 4)
 		b.position = r.position + Vector2(58, 42)
@@ -91,8 +91,8 @@ func _card(id: String, r: Rect2, rr: int, cc: int, big: bool) -> void:
 		f2.position = r.position + Vector2(4, 7)
 		add(f2)
 		add(K.lbl(Db.char_name(id), UiKit.GOLD if sel else UiKit.TEXT, r.position + Vector2(36, 4), r.size.x - 38))
-		add(K.lbl(I18n.t("row_" + Party.row_of(id)), row_color(id), r.position + Vector2(36, 20), r.size.x - 38))
-		add(K.lbl(str(cc + 1), UiKit.GOLD, r.position + Vector2(r.size.x - 20, -7), 18, HORIZONTAL_ALIGNMENT_RIGHT))
+		add(K.lbl(I18n.t("row_" + Party.row_of(id)), row_color(id), r.position + Vector2(35, 20), r.size.x - 35))
+		add(K.lbl(str(cc + 1), UiKit.GOLD, r.position + Vector2(r.size.x - 20, -16), 18, HORIZONTAL_ALIGNMENT_RIGHT))
 
 
 func row_color(id: String) -> Color:
