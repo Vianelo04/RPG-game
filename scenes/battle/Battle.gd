@@ -818,8 +818,7 @@ func _end_round() -> void:
 			v.flash(StatusFx.dot_color(flavors[0]).darkened(0.12), 0.3)
 			v.status_fx.pulse(flavors)
 			popup(u, str(int(ev["dot"])), StatusFx.dot_color(flavors[0]), false, 0.05)
-			if u["side"] == "enemy":
-				_fell(u)
+			_fell(u)
 			Sfx.play("debuff")
 			any = true
 		for b in ev["expired"]:
@@ -1454,7 +1453,7 @@ func _hit(actor: Dictionary, info: Dictionary, t: Dictionary, fx_kind: String = 
 	if crit:
 		BattleFx.flash_rect(fx_root, Color(1, 1, 1, 0.25), 0.12)
 	hitstop(float(hit_mod.get("stop", 0.07 + ratio * 0.08)) if not crit else 0.13)
-	if not quiet and int(info.get("hits", 1)) <= 1 and t["side"] == "enemy":
+	if not quiet and int(info.get("hits", 1)) <= 1:
 		_fell(t)
 	hud.refresh_all()
 	return r
@@ -1467,7 +1466,7 @@ func _hit_all(actor: Dictionary, info: Dictionary, targets: Array, fx_kind: Stri
 
 func _retreat(actor: Dictionary, dur: float = 0.28, arc: float = 14.0) -> void:
 	var v := view(actor)
-	_fell_enemies()
+	_fell_all()
 	if v == null:
 		return
 	if actor["alive"]:
@@ -2233,23 +2232,39 @@ func _fell(u: Dictionary) -> void:
 	if u["side"] == "enemy":
 		Sfx.play("defeat", 1.4)
 	else:
-		popup(u, BattleText.tx("ko"), Color("#ff6b6b"))
+		popup(u, BattleText.tx("ko"), Color("#ff6b6b"), false, 0.95)
 		shake(2.0, 0.2)
 
 
-func _fell_enemies() -> void:
-	for u in enemies:
+func _fell_all() -> void:
+	for u in all_units():
 		_fell(u)
 
 
+func clear_fallen() -> void:
+	var last: BattleUnit = null
+	for u in allies:
+		var v := view(u)
+		if u["alive"] or v == null or v.gone:
+			continue
+		if last:
+			await wait(0.12)
+		v.fade_away(fx_root)
+		last = v
+	if last == null:
+		return
+	Sfx.play("heal", 0.7)
+	while is_instance_valid(last) and not last.gone:
+		await get_tree().process_frame
+	await wait(0.35)
+
+
 func _death_check() -> void:
-	var ally_down := false
 	for u in all_units():
 		if not u["alive"] and not view(u).dead_done:
-			ally_down = ally_down or u["side"] == "ally"
 			_fell(u)
-	var left := 0.8 if ally_down else 0.0
-	for u in enemies:
+	var left := 0.0
+	for u in all_units():
 		var v := view(u)
 		if v:
 			left = maxf(left, v.fall_left)

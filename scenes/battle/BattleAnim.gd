@@ -977,7 +977,7 @@ func op_hit(st: Dictionary) -> void:
 	b.hit_mod = {}
 	R.real_done += int(pe.get("real", 0))
 	if idx >= R.plan.size() - 1:
-		b._fell_enemies()
+		b._fell_all()
 	if sfx != "":
 		Sfx.play(sfx, gf(st, "p", 1.0))
 	var sh := gf(st, "shake", 0.0)
