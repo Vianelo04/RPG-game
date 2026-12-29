@@ -8,7 +8,11 @@ signal action_started(entry: Dictionary)
 signal defense_prompt(ally: Dictionary)
 signal confirm_opened
 
-const ALLY_SLOTS := [Vector2(414, 228), Vector2(472, 256), Vector2(530, 226), Vector2(586, 254)]
+const ROW_FRONT_X := 436.0
+const ROW_BACK_X := 604.0
+const ROW_STEP := 47.0
+const ROW_FULL_STEP := 55.0
+const ROW_YS := [232.0, 250.0]
 const ENEMY_SLOTS := {
 	1: [Vector2(196, 252)],
 	2: [Vector2(266, 242), Vector2(112, 262)],
@@ -17,7 +21,6 @@ const ENEMY_SLOTS := {
 	5: [Vector2(288, 236), Vector2(226, 262), Vector2(160, 236), Vector2(96, 262), Vector2(38, 236)],
 	6: [Vector2(290, 236), Vector2(236, 262), Vector2(180, 236), Vector2(124, 262), Vector2(70, 236), Vector2(24, 262)],
 }
-const MAP_ALLY_SLOTS := [Vector2(440, 232), Vector2(496, 250), Vector2(552, 230), Vector2(602, 248)]
 const MAP_ROWS := [236.0, 250.0, 228.0, 246.0, 232.0, 250.0]
 const MAP_FRONT := 238.0
 const MAP_LEFT := 14.0
@@ -328,10 +331,7 @@ func layout() -> void:
 	if BattleUnit.map_sprites:
 		_map_layout()
 		return
-	for i in allies.size():
-		var v := view(allies[i])
-		if v:
-			v.home = ALLY_SLOTS[mini(i, ALLY_SLOTS.size() - 1)]
+	_ally_layout()
 	var boss_i := -1
 	for i in enemies.size():
 		if enemies[i].get("boss", false):
@@ -361,11 +361,48 @@ func layout() -> void:
 		v._apply()
 
 
-func _map_layout() -> void:
-	for i in allies.size():
-		var v := view(allies[i])
+func ally_homes() -> Dictionary:
+	var front: Array = allies.filter(func(u): return str(u.get("row", "front")) == "front")
+	var back: Array = allies.filter(func(u): return str(u.get("row", "front")) != "front")
+	var out := {}
+	var step := ROW_STEP if not front.is_empty() and not back.is_empty() else ROW_FULL_STEP
+	for i in front.size():
+		out[int(front[i]["uid"])] = Vector2(ROW_FRONT_X + step * i, ROW_YS[i % 2])
+	for i in back.size():
+		out[int(back[i]["uid"])] = Vector2(ROW_BACK_X - step * (back.size() - 1 - i), ROW_YS[(i + front.size()) % 2])
+	return out
+
+
+func _ally_layout() -> void:
+	var homes := ally_homes()
+	for a in allies:
+		var v := view(a)
 		if v:
-			v.home = MAP_ALLY_SLOTS[mini(i, MAP_ALLY_SLOTS.size() - 1)]
+			v.home = homes[int(a["uid"])]
+
+
+func _slide_homes(before: Dictionary, skip: Array = []) -> void:
+	for a in allies:
+		var v := view(a)
+		var uid := int(a["uid"])
+		if v == null or skip.has(uid) or not before.has(uid) or v.home.is_equal_approx(before[uid]):
+			continue
+		v.off = before[uid] - v.home
+		v._apply()
+		v.move_to(Vector2.ZERO, 0.35, 0.0, Tween.TRANS_QUAD, Tween.EASE_IN_OUT)
+
+
+func _homes_now() -> Dictionary:
+	var out := {}
+	for a in allies:
+		var v := view(a)
+		if v:
+			out[int(a["uid"])] = v.home
+	return out
+
+
+func _map_layout() -> void:
+	_ally_layout()
 	var list: Array = []
 	var boss_v: BattleUnit = null
 	for e in enemies:
@@ -440,7 +477,7 @@ func _map_line(list: Array, right: float, left: float, rows: Array) -> void:
 func outcome() -> String:
 	if not enemies.any(func(u): return u["alive"]):
 		return "win"
-	if not allies.any(func(u): return u["alive"]):
+	if not allies.any(func(u): return u["alive"]) and reserve_ids().is_empty():
 		return "lose"
 	return ""
 
@@ -462,6 +499,8 @@ func _run() -> void:
 		if end != "":
 			await _finish(end)
 			return
+		if field_down():
+			await _reserve_enter()
 		round_n += 1
 		Combat.begin_round(all_units())
 		queue = []
@@ -481,6 +520,10 @@ func _run() -> void:
 			return
 		if outcome() != "":
 			continue
+		if field_down():
+			for e in enemies:
+				_clear_telegraph(e)
+			await _reserve_enter()
 		await _end_round()
 		phase = ""
 		current = {}
@@ -670,7 +713,7 @@ func _resolve_round(entries: Array) -> void:
 		if finished:
 			return
 		queue_index = qi
-		if outcome() != "":
+		if outcome() != "" or field_down():
 			break
 		var e: Dictionary = queue[qi]
 		var actor: Dictionary = e["actor"]
@@ -715,6 +758,8 @@ func _resolve_round(entries: Array) -> void:
 				var nu: Dictionary = await _do_swap(actor, e)
 				if not nu.is_empty():
 					nu["acted"] = true
+			"row":
+				await _do_row(actor)
 			"flee":
 				var fled: bool = await _do_flee()
 				if fled:
@@ -2059,12 +2104,15 @@ func _do_swap(actor: Dictionary, act: Dictionary) -> Dictionary:
 	benched.append(actor)
 	nu["next"] = actor["next"]
 	nu["slot"] = idx
+	var before := _homes_now()
 	allies[idx] = nu
+	Combat.update_rows(allies)
 	var nv := view(nu)
 	if nv == null:
 		nv = _make_view(nu)
 	nv.visible = true
 	layout()
+	_slide_homes(before, [int(nu["uid"])])
 	nv.off = Vector2(200, 0)
 	await nv.move_to(Vector2.ZERO, 0.35, 8.0, Tween.TRANS_QUAD, Tween.EASE_OUT).finished
 	BattleFx.burst(fx_root, nv.center(), "buff", 12)
@@ -2073,6 +2121,68 @@ func _do_swap(actor: Dictionary, act: Dictionary) -> Dictionary:
 	hud.rebuild_cards()
 	await wait(0.5)
 	return nu
+
+
+func field_down() -> bool:
+	return not allies.any(func(u): return u["alive"])
+
+
+func _reserve_enter() -> void:
+	var ids := reserve_ids().slice(0, Party.MAX_ACTIVE)
+	if ids.is_empty():
+		return
+	current = {}
+	hud.refresh_all()
+	await clear_fallen()
+	benched.append_array(allies)
+	allies = []
+	for id in ids:
+		var nu := {}
+		for b in benched:
+			if str(b.get("member_id", "")) == str(id) and b["alive"]:
+				nu = b
+				benched.erase(b)
+				break
+		if nu.is_empty():
+			nu = Combat.make_ally(str(id), allies.size())
+		nu["slot"] = allies.size()
+		nu["acted"] = true
+		allies.append(nu)
+		if view(nu) == null:
+			_make_view(nu)
+	Combat.update_rows(allies)
+	layout()
+	for i in allies.size():
+		var v := view(allies[i])
+		v.visible = true
+		v.pose("idle")
+		v.off = Vector2(220 + i * 24, 0)
+		v.move_to(Vector2.ZERO, 0.5 + i * 0.07, 6.0, Tween.TRANS_CUBIC, Tween.EASE_OUT)
+	hud.rebuild_cards()
+	Sfx.play("confirm")
+	hud.banner(BattleText.tx("reserve_in"), Color("#bff4ff"), 1.4)
+	log_add(BattleText.tx("reserve_in"))
+	await wait(0.75)
+	for a in allies:
+		BattleFx.burst(fx_root, view(a).feet(), "dust", 6, 0.6)
+		BattleFx.burst(fx_root, view(a).center(), "buff", 10)
+	hud.refresh_all()
+	await tut("battle_reserve")
+	await wait(0.5)
+
+
+func _do_row(actor: Dictionary) -> void:
+	var before := _homes_now()
+	actor["row"] = "back" if str(actor.get("row", "front")) == "front" else "front"
+	Combat.update_rows(allies)
+	Sfx.play("confirm")
+	layout()
+	_slide_homes(before)
+	hud.banner(BattleText.tx("row_" + str(actor["row"]), {"name": actor["name"]}), Color("#bff4ff"), 1.0)
+	hud.rebuild_cards()
+	await wait(0.6)
+	BattleFx.burst(fx_root, view(actor).feet(), "dust", 6)
+	view(actor).rest_pose()
 
 
 func _do_flee() -> bool:

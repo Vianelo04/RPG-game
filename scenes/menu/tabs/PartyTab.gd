@@ -76,9 +76,8 @@ func _card(id: String, r: Rect2, rr: int, cc: int, big: bool) -> void:
 		add(f)
 		add(K.lbl("%s%d" % [I18n.t("ui_lv_short"), int(m.get("level", 1))], UiKit.TEXT_DIM, r.position + Vector2(58, 4), r.size.x - 60))
 		if cc == 0:
-			add(K.lbl("★", UiKit.GOLD, r.position + Vector2(58, 22)))
-		elif Party.is_guest(id):
-			add(K.lbl(I18n.t("guest_tag"), UiKit.XP, r.position + Vector2(58, 22), r.size.x - 60))
+			add(K.lbl("★", UiKit.GOLD, r.position + Vector2(r.size.x - 16, 4)))
+		add(K.lbl(I18n.t("row_" + Party.row_of(id)), row_color(id), r.position + Vector2(58, 22), r.size.x - 60))
 		var s := Stats.get_stats(m)
 		var b := UiKit.bar("hp", float(m.get("hp", 0)), float(s["hp"]), int(r.size.x - 64), 4)
 		b.position = r.position + Vector2(58, 42)
@@ -86,16 +85,18 @@ func _card(id: String, r: Rect2, rr: int, cc: int, big: bool) -> void:
 		var b2 := UiKit.bar("mp", float(m.get("mp", 0)), float(s["mp"]), int(r.size.x - 64), 4)
 		b2.position = r.position + Vector2(58, 48)
 		add(b2)
-		add(K.lbl(Db.char_name(id), UiKit.GOLD if sel else UiKit.TEXT, r.position + Vector2(4, 56), r.size.x - 8, HORIZONTAL_ALIGNMENT_CENTER))
+		add(K.lbl(Db.char_name(id), UiKit.GOLD if sel else (UiKit.XP if Party.is_guest(id) else UiKit.TEXT), r.position + Vector2(4, 56), r.size.x - 8, HORIZONTAL_ALIGNMENT_CENTER))
 	else:
 		var f2 := K.face(id, 28, Db.char_color(id))
 		f2.position = r.position + Vector2(4, 7)
 		add(f2)
 		add(K.lbl(Db.char_name(id), UiKit.GOLD if sel else UiKit.TEXT, r.position + Vector2(36, 4), r.size.x - 38))
-		var lv_txt := "%s%d" % [I18n.t("ui_lv_short").strip_edges(), int(m.get("level", 1))]
-		if K.text_width(lv_txt) > r.size.x - 38:
-			lv_txt = str(int(m.get("level", 1)))
-		add(K.lbl(lv_txt, UiKit.TEXT_DIM, r.position + Vector2(36, 20), r.size.x - 38))
+		add(K.lbl(I18n.t("row_" + Party.row_of(id)), row_color(id), r.position + Vector2(36, 20), r.size.x - 38))
+		add(K.lbl(str(cc + 1), UiKit.GOLD, r.position + Vector2(r.size.x - 20, -7), 18, HORIZONTAL_ALIGNMENT_RIGHT))
+
+
+func row_color(id: String) -> Color:
+	return Color("#ff9a6a") if Party.row_of(id) == "front" else Color("#8ac0ff")
 
 
 func handle(ev: InputEvent) -> bool:
@@ -135,7 +136,12 @@ func handle(ev: InputEvent) -> bool:
 
 func _swap(g: Dictionary, a: Array, b: Array) -> void:
 	if a[0] == b[0] and a[1] == b[1]:
-		Sfx.play("cancel")
+		var same := id_at(g, a[0], a[1])
+		if same == "":
+			Sfx.play("cancel")
+			return
+		Party.toggle_row(same)
+		Sfx.play("confirm")
 		return
 	var top: Array = (g["top"] as Array).duplicate()
 	var res: Array = (g["reserve"] as Array).duplicate()
@@ -153,7 +159,7 @@ func _swap(g: Dictionary, a: Array, b: Array) -> void:
 		top[a[1]] = vb
 		top[b[1]] = va
 	elif a[0] == 1 and b[0] == 1:
-		Sfx.play("cancel")
+		Sfx.play("confirm" if Party.swap_order(va, vb) else "cancel")
 		return
 	else:
 		var tp: Array = a if a[0] == 0 else b
@@ -166,6 +172,8 @@ func _swap(g: Dictionary, a: Array, b: Array) -> void:
 		toast(I18n.t("party_min"), false)
 		return
 	if Party.set_active(ids):
+		if a[0] != b[0] and va != "" and vb != "":
+			Party.swap_order(va, vb)
 		Sfx.play("confirm")
 	var ng := grid()
 	if row == 1 and col >= ng["reserve"].size():

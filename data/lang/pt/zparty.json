@@ -1,0 +1,16 @@
+{
+ "row_front": "Frente",
+ "row_back": "Trás",
+ "row_go_front": "Avançar",
+ "row_go_back": "Recuar",
+ "row_go_back_desc": "Vai para a linha de trás: recebe menos dano físico e é menos atacado, mas bate mais fraco de perto. Magia, cura e arco não perdem força.",
+ "row_go_front_desc": "Vai para a linha da frente: bate com força total de perto e protege quem está atrás.",
+ "u3_swap_title": "Reserva e posição",
+ "menu_formation_hint": "Z em dois: trocar. Z duas vezes no mesmo: frente/trás.",
+ "party_picked": "Z em outro troca. Z no mesmo muda frente/trás.",
+ "tut_menu_party_title": "Grupo e posições",
+ "tut_menu_party_text": "Até quatro lutam juntos. A linha da frente protege a de trás, que sofre menos dano físico, mas bate mais fraco de perto. Se todos caírem, a reserva entra na ordem mostrada.",
+ "tut_battle_swap_text": "Trocar chama alguém da reserva ou muda sua linha: frente ou trás. Gasta o turno de quem usa. Se todos em campo caírem, a reserva entra sozinha.",
+ "tut_battle_reserve_title": "A reserva entrou!",
+ "tut_battle_reserve_text": "Quando todos em campo caem, quem está na reserva assume a luta. A ordem de entrada é a do menu Grupo, em Formação."
+}

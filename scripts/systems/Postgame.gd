@@ -450,6 +450,7 @@ static func _apply_preset(tc: Dictionary) -> void:
 		s["members"][id] = m
 		ids.append(id)
 	s["party"] = ids
+	s["roster"] = ids.duplicate()
 	var inv: Dictionary = (tc.get("items", {}) as Dictionary).duplicate()
 	for id in (s.get("inventory", {}) as Dictionary).keys():
 		var it: Dictionary = Db.items.get(str(id), {})

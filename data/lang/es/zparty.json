@@ -1,0 +1,16 @@
+{
+ "row_front": "Frente",
+ "row_back": "Atrás",
+ "row_go_front": "Avanzar",
+ "row_go_back": "Retroceder",
+ "row_go_back_desc": "Pasa a la fila de atrás: recibe menos daño físico y lo atacan menos, pero golpea más flojo de cerca. Magia, curación y arco no pierden fuerza.",
+ "row_go_front_desc": "Pasa a la fila del frente: golpea con toda su fuerza de cerca y protege a los de atrás.",
+ "u3_swap_title": "Reserva y posición",
+ "menu_formation_hint": "Z en dos: cambiar. Z dos veces: frente/atrás.",
+ "party_picked": "Z en otro cambia. Z en el mismo: frente/atrás.",
+ "tut_menu_party_title": "Grupo y posiciones",
+ "tut_menu_party_text": "Hasta cuatro luchan juntos. La fila del frente protege a la de atrás, que recibe menos daño físico pero golpea más flojo de cerca. Si todos caen, entra la reserva en el orden mostrado.",
+ "tut_battle_swap_text": "Cambiar llama a alguien de la reserva o cambia tu fila: frente o atrás. Gasta el turno. Si todos en el campo caen, la reserva entra sola.",
+ "tut_battle_reserve_title": "¡Entra la reserva!",
+ "tut_battle_reserve_text": "Cuando todos en el campo caen, la reserva toma el relevo. Entran en el orden del menú Grupo, en Formación."
+}

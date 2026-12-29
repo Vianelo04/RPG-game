@@ -2,6 +2,8 @@ class_name Party
 extends RefCounted
 
 const MAX_ACTIVE := 4
+const ROWS := ["front", "back"]
+const BACK_ROLES := ["mage", "ranger", "support", "summoner"]
 const START_INVENTORY := {"pocao_menor": 3, "eter_menor": 1, "tonico": 1}
 
 
@@ -216,6 +218,49 @@ static func reserve() -> Array:
 			if not m.is_empty():
 				out.append(m)
 	return out
+
+
+static func default_row(id: String) -> String:
+	var class_id := str(member(id).get("classId", Db.characters.get(id, {}).get("classId", "knight")))
+	return "back" if Combat.role_of(class_id) in BACK_ROLES else "front"
+
+
+static func row_of(id: String) -> String:
+	var rows = _st().get("rows", {})
+	if rows is Dictionary and str(rows.get(id, "")) in ROWS:
+		return str(rows[id])
+	return default_row(id)
+
+
+static func set_row(id: String, row: String) -> bool:
+	var st := _st()
+	if st.is_empty() or not row in ROWS or member(id).is_empty():
+		return false
+	if not st.get("rows") is Dictionary:
+		st["rows"] = {}
+	st["rows"][id] = row
+	Game.party_changed.emit()
+	return true
+
+
+static func toggle_row(id: String) -> String:
+	var row := "back" if row_of(id) == "front" else "front"
+	return row if set_row(id, row) else row_of(id)
+
+
+static func swap_order(a: String, b: String) -> bool:
+	var st := _st()
+	if st.is_empty():
+		return false
+	var roster: Array = st.get("roster", [])
+	var i := roster.find(a)
+	var j := roster.find(b)
+	if i < 0 or j < 0 or i == j:
+		return false
+	roster[i] = b
+	roster[j] = a
+	Game.party_changed.emit()
+	return true
 
 
 static func heal_all() -> void:

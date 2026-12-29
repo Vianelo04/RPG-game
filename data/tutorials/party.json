@@ -1,0 +1,8 @@
+{
+ "battle_reserve": {
+  "id": "battle_reserve",
+  "portrait": "brann",
+  "order": 14,
+  "story": false
+ }
+}

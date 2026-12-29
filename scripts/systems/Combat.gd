@@ -17,6 +17,10 @@ const STAB_MULT := 1.2
 const AOE_MULT := 0.75
 const FIRST_MULT := 1.15
 const DEFEND_MULT := 0.6
+const BACK_GUARD := 0.8
+const BACK_MELEE := 0.75
+const FRONT_FOCUS := 0.5
+const RANGED_ANIMS := ["arrow", "rain"]
 const CHARGE_BREAK := 0.15
 const ELEMENTS := ["fire", "ice", "thunder", "holy", "dark", "wind"]
 const MAGIC_ANIMS := ["fire", "ice", "thunder", "holy", "dark", "wind", "poison"]
@@ -98,6 +102,8 @@ static func base_unit(side: String, slot: int) -> Dictionary:
 		"hits_taken": 0,
 		"last_type": "",
 		"owned": [],
+		"row": "front",
+		"exposed": false,
 	}
 
 
@@ -153,6 +159,7 @@ static func make_ally(member_id: String, slot: int = 0) -> Dictionary:
 		"owned": all_owned,
 		"passives": Progression.active_passives(member),
 		"wtype": str(weapon.get("wtype", "")),
+		"row": Party.row_of(member_id),
 		"sprite": {},
 		"ai": "",
 	}, true)
@@ -511,11 +518,37 @@ static func damage_mult(actor: Dictionary, target: Dictionary, info: Dictionary,
 		m *= 0.5
 	if target.get("defend", false):
 		m *= DEFEND_MULT
+	m *= row_mult(actor, target, info)
 	var pm := passive_mult(actor, target, info, first)
 	m *= float(pm["mult"])
 	if actor.get("side") == "enemy":
 		m *= num(actor.get("dmg_mult"), 1.0)
 	return {"mult": m, "weak": weak, "resist": resist, "stab": stab, "first": first, "passive": pm["tag"]}
+
+
+static func update_rows(list: Array) -> void:
+	var covered := alive(list).any(func(u): return str(u.get("row", "front")) == "front")
+	for u in list:
+		u["exposed"] = not covered
+
+
+static func in_back(u: Dictionary) -> bool:
+	return str(u.get("row", "front")) == "back" and not bool(u.get("exposed", false))
+
+
+static func is_melee(info: Dictionary) -> bool:
+	return str(info.get("type", "")) == "physical" and not str(info.get("anim", "")) in RANGED_ANIMS and not bool(info.get("spends_fulgor", false))
+
+
+static func row_mult(actor: Dictionary, target: Dictionary, info: Dictionary) -> float:
+	if actor.get("side") == target.get("side"):
+		return 1.0
+	var m := 1.0
+	if in_back(actor) and is_melee(info):
+		m *= BACK_MELEE
+	if in_back(target) and str(info.get("type", "")) == "physical":
+		m *= BACK_GUARD
+	return m
 
 
 static func has_passive(u: Dictionary, pid: String) -> bool:
@@ -820,6 +853,9 @@ static func pick_target(list: Array, mode: String) -> Dictionary:
 	var taunters := al.filter(func(u): return u["taunt"] > 0)
 	if not taunters.is_empty() and randf() < 0.8:
 		return _pick(taunters)
+	var front := al.filter(func(u): return not in_back(u))
+	if not front.is_empty() and front.size() < al.size() and randf() < FRONT_FOCUS:
+		al = front
 	if mode == "focus":
 		var sf := al.duplicate()
 		sf.sort_custom(func(a, b): return float(a["hp"]) / float(a["stats"]["hp"]) < float(b["hp"]) / float(b["stats"]["hp"]))
@@ -1153,6 +1189,8 @@ static func resolve_hit(actor: Dictionary, info: Dictionary, target: Dictionary,
 		return hr
 	if not target["alive"]:
 		return {"unit": target, "kind": "none"}
+	if not friends.is_empty():
+		update_rows(friends)
 	if target.get("side") == "ally" and actor.get("side") == "enemy" and has_passive(target, "sef_esquiva") and randf() < pval(target, "sef_esquiva", "chance", 0.12):
 		return {"unit": target, "kind": "damage", "amount": 0, "crit": false, "weak": false, "resist": false, "stab": false, "first": false, "defended": false, "dodged": true, "killed": false, "passive": ""}
 	var r := calc_damage(actor, target, info)
@@ -1283,6 +1321,7 @@ static func begin_round(units: Array) -> void:
 		u["dmg_round"] = 0
 		u["defend"] = false
 		u["stun_fresh"] = false
+	update_rows(units.filter(func(u): return u["side"] == "ally"))
 
 
 static func end_round(u: Dictionary) -> Dictionary:
@@ -1331,7 +1370,7 @@ static func end_round(u: Dictionary) -> Dictionary:
 
 static func action_priority(act: Dictionary) -> float:
 	var kind := str(act.get("kind", ""))
-	if kind in ["item", "swap", "flee"]:
+	if kind in ["item", "swap", "row", "flee"]:
 		return PRI_ITEM
 	if kind == "combo":
 		return PRI_COMBO

@@ -383,7 +383,7 @@ func _cmd_enabled(c: String) -> bool:
 		"items":
 			return not item_rows().is_empty()
 		"swap":
-			return not swap_ids().is_empty() and not Party.is_guest(str(actor.get("member_id", "")))
+			return true
 		"flee":
 			return battle.can_flee
 		"fulgor":
@@ -495,6 +495,10 @@ func swap_ids() -> Array:
 	return battle.reserve_ids().filter(func(id): return not battle.reserved_swaps.has(str(id)))
 
 
+func row_key(u: Dictionary) -> String:
+	return "row_go_back" if str(u.get("row", "front")) == "front" else "row_go_front"
+
+
 func fulgor_rows() -> Array:
 	var out := []
 	if actor.is_empty():
@@ -562,6 +566,8 @@ func describe_choice(u: Dictionary, ch: Dictionary) -> String:
 			return I18n.t("b2_act_guard")
 		"swap":
 			return I18n.t("b2_act_swap", {"name": Db.char_name(str(ch.get("member_id", "")))})
+		"row":
+			return I18n.t(row_key(u))
 		"flee":
 			return I18n.t("b2_act_flee")
 		"stunned":
@@ -640,8 +646,10 @@ func _open_list(kind: String) -> void:
 		for r in item_rows():
 			list_rows.append({"kind": "item", "id": r["id"], "count": r["count"], "item": r["item"], "enabled": true})
 	elif kind == "swap":
-		for id in swap_ids():
-			list_rows.append({"kind": "swap", "id": id, "enabled": true})
+		if not Party.is_guest(str(actor.get("member_id", ""))):
+			for id in swap_ids():
+				list_rows.append({"kind": "swap", "id": id, "enabled": true})
+		list_rows.append({"kind": "row", "id": "", "enabled": true})
 	elif kind == "fulgor":
 		list_rows = fulgor_rows()
 	_draw_list()
@@ -783,6 +791,15 @@ func _list_row(r: Dictionary, sel: bool, w: float = 214.0) -> Control:
 			nm3.size = Vector2(w - 32.0 - ltw, 16)
 			nm3.position = Vector2(24, ty)
 			row.add_child(nm3)
+		"row":
+			var ri := UiKit.icon_rect("speed", 16)
+			ri.position = Vector2(3, 2)
+			row.add_child(ri)
+			var rl := UiKit.label(I18n.t(row_key(actor)), UiKit.FONT_SIZE, txt_col, sel)
+			rl.clip_text = true
+			rl.size = Vector2(w - 28.0, 16)
+			rl.position = Vector2(24, ty)
+			row.add_child(rl)
 	return row
 
 
@@ -984,7 +1001,7 @@ func _choice_icon(ch: Dictionary) -> String:
 			return str(Db.items.get(str(ch.get("item_id", "")), {}).get("icon", "bag"))
 		"guard":
 			return "guard"
-		"swap":
+		"swap", "row":
 			return "swap"
 		"flee":
 			return "flee"
@@ -1089,11 +1106,14 @@ func _draw_side(cur: Dictionary) -> void:
 		"swap":
 			title = Db.char_name(str(cur["id"]))
 			base = Db.char_color(str(cur["id"])).darkened(0.2)
+		"row":
+			title = I18n.t(row_key(actor))
+			base = Db.char_color(str(actor.get("member_id", ""))).darkened(0.2)
 	var rb := DsKit.ribbon(title, base, "", r.size.x - 12.0)
 	rb.position = r.position + Vector2(6, -9)
 	sp.add_child(rb)
-	if kind == "swap":
-		var id := str(cur["id"])
+	if kind == "swap" or kind == "row":
+		var id := str(cur["id"]) if kind == "swap" else str(actor.get("member_id", ""))
 		var pbx := DsKit.portrait_box(id, 64, Db.char_color(id))
 		pbx.position = Vector2(ix, iy)
 		sp.add_child(pbx)
@@ -1187,6 +1207,14 @@ func _draw_side(cur: Dictionary) -> void:
 				sb.position = Vector2(ix, by3)
 				sp.add_child(sb)
 				by3 += 24.0
+		"row":
+			_side_line(sp, Vector2(rx, y), "", I18n.t("row_" + str(actor.get("row", "front"))), UiKit.GOLD, rw)
+			_row_side(sp, Vector2(ix, iy + 76.0), fw, int((bottom - iy - 76.0) / 16.0))
+
+
+func _row_side(sp: Control, pos: Vector2, w: float, lines: int) -> void:
+	sp.add_child(_sep(pos + Vector2(0, -2), w))
+	_side_para(sp, I18n.t(row_key(actor) + "_desc"), pos, w, lines)
 
 
 func _sep(pos: Vector2, w: float) -> Control:
@@ -1352,6 +1380,9 @@ func choose_row(i: int) -> void:
 		"swap":
 			Sfx.play("confirm")
 			submit({"kind": "swap", "member_id": r["id"]})
+		"row":
+			Sfx.play("confirm")
+			submit({"kind": "row"})
 		"ultimate":
 			Sfx.play("confirm")
 			var uinfo: Dictionary = r["info"]

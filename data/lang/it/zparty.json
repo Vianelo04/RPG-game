@@ -1,0 +1,16 @@
+{
+ "row_front": "Davanti",
+ "row_back": "Dietro",
+ "row_go_front": "Avanza",
+ "row_go_back": "Arretra",
+ "row_go_back_desc": "Passa nella fila dietro: subisce meno danni fisici ed è attaccato meno, ma colpisce più piano da vicino. Magia, cure e arco restano a piena forza.",
+ "row_go_front_desc": "Passa nella fila davanti: colpisce a piena forza da vicino e protegge chi sta dietro.",
+ "u3_swap_title": "Riserva e posizione",
+ "menu_formation_hint": "Z su due: scambia. Z due volte: davanti/dietro.",
+ "party_picked": "Z su un altro scambia. Z sullo stesso: fila.",
+ "tut_menu_party_title": "Gruppo e posizioni",
+ "tut_menu_party_text": "Fino a quattro combattono insieme. La fila davanti protegge quella dietro, che subisce meno danni fisici ma colpisce più piano da vicino. Se cadono tutti, entra la riserva nell'ordine mostrato.",
+ "tut_battle_swap_text": "Cambia chiama qualcuno dalla riserva o cambia fila: davanti o dietro. Consuma il turno. Se cadono tutti in campo, la riserva entra da sola.",
+ "tut_battle_reserve_title": "Entra la riserva!",
+ "tut_battle_reserve_text": "Quando tutti in campo cadono, la riserva prende il loro posto. L'ordine è quello del menu Gruppo, in Formazione."
+}
