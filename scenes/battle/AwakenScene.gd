@@ -19,7 +19,7 @@ const CUES := {
 	"pulso": [[0.5, "hit", 0.45], [0.8, "hit", 0.4], [1.9, "hit", 0.5], [2.2, "hit", 0.45], [3.0, "magic", 0.6], [3.5, "hit", 0.6], [3.75, "hit", 0.6], [4.3, "magic", 0.9]],
 	"quebra": [[0.0, "crit", 0.7], [0.45, "crit", 0.5]],
 	"coluna": [[0.05, "encounter", 0.5], [0.3, "magic", 0.5]],
-	"asas": [[0.3, "buff", 0.8], [0.55, "buff", 1.0], [0.8, "buff", 1.2], [1.05, "levelup", 1.0], [2.5, "heal", 1.2]],
+	"asas": [[0.4, "buff", 0.8], [0.95, "buff", 1.2], [1.05, "levelup", 1.0], [2.5, "heal", 1.2]],
 	"olhos": [[0.0, "magic", 1.4]],
 	"ergue": [[0.2, "victory", 1.0]],
 	"corte": [[0.1, "buff", 1.6], [0.32, "crit", 1.3]],
@@ -318,7 +318,7 @@ func _update(s: String, real: float) -> void:
 		"asas":
 			fl = 1.0 - CinKit.seg(_t, 0.0, 0.45)
 			fc = PALE
-			for b in [0.3, 0.55, 0.8, 1.05]:
+			for b in [0.5, 1.05]:
 				if _t >= b:
 					fl = maxf(fl, 0.28 * (1.0 - CinKit.seg(_t, b, b + 0.18)))
 			if _t > 1.5 and _title.text == "":
@@ -513,7 +513,7 @@ func _draw_back(ci: CanvasItem) -> void:
 			_halo(ci, c, 150.0 + 6.0 * sin(_t * 4.0), GOLD, 0.42)
 			var w := CinKit.ease_io(CinKit.seg(_t, 1.0, 1.9))
 			if w > 0.0:
-				_put(ci, tex("asas_5"), Vector2(200, 246), Vector2(2.6, 2.3) * (0.6 + 0.4 * w), GEM, Color(1.0, 0.8, 0.4, 0.2 * w))
+				_put(ci, tex("asas_abertas"), Vector2(200, 246), Vector2(2.6, 2.3) * (0.6 + 0.4 * w), GEM, Color(1.0, 0.8, 0.4, 0.2 * w))
 		"olhos":
 			for j in 26:
 				var y := fposmod(j * 53.0, 300.0) + 30.0
@@ -537,16 +537,10 @@ func _shade(ci: CanvasItem, a: float, back: float) -> void:
 	_put(ci, tex("res://assets/battle128/caelum_herald/parado.png"), Vector2(96 - back, 312), Vector2(3, 3), Vector2(60, 123), Color(0.3, 0.2, 0.4, a))
 
 
-func _wing(t: float) -> int:
-	var n := -1
-	for b in [0.3, 0.55, 0.8, 1.05, 1.2]:
-		if t >= b:
-			n += 1
-	if t >= 1.36:
-		n = 4
-	elif n == 4:
-		n = 5
-	return n
+func _wing(t: float) -> String:
+	if t >= 1.05:
+		return "asas_abertas"
+	return "asas_meio" if t >= 0.5 else ""
 
 
 func _draw_main(ci: CanvasItem) -> void:
@@ -566,8 +560,8 @@ func _draw_main(ci: CanvasItem) -> void:
 		"asas":
 			var bob := Vector2(200, 246 + round(2.0 * sin(_t * 2.2)))
 			var n := _wing(_t)
-			if n >= 0:
-				_put(ci, tex("asas_%d" % n), bob, Vector2.ONE, GEM)
+			if n != "":
+				_put(ci, tex(n), bob, Vector2.ONE, GEM)
 			_put(ci, tex("espada_alvorada"), bob, Vector2.ONE, GEM)
 		"olhos":
 			var p := Art.portrait(str(lines.get("hero", "aren")), "determined")
@@ -582,7 +576,7 @@ func _draw_main(ci: CanvasItem) -> void:
 		"ergue":
 			for i in friends.size():
 				_put(ci, _friend_tex(i), FEET[i] + Vector2(-6, 6), Vector2(2, 2), Vector2(74, 123))
-			_put(ci, tex("aren_asas_vitoria_3"), KNEEL + Vector2(-12, 6), Vector2(2, 2))
+			_put(ci, tex("aren_asas_vitoria_0"), KNEEL + Vector2(-12, 6), Vector2(2, 2))
 			_put(ci, tex("aren_vitoria"), KNEEL + Vector2(-12, 6), Vector2(2, 2))
 		"corte":
 			var pose := "corte1" if _t < 0.24 else "corte2" if _t < 0.34 else "golpe"
@@ -606,10 +600,11 @@ func _draw_white(ci: CanvasItem) -> void:
 			var a := 1.0 - CinKit.seg(_t, 0.15, 0.6)
 			var bob := Vector2(200, 246 + round(2.0 * sin(_t * 2.2)))
 			_put(ci, tex("espada_alvorada"), bob, Vector2.ONE, GEM, Color(1, 1, 1, a))
-			for j in 4:
-				var b := 0.3 + j * 0.25
-				if _t >= b and _t < b + 0.12:
-					_put(ci, tex("asas_%d" % _wing(_t)), bob, Vector2.ONE, GEM, Color(1, 1, 1, 0.9))
+			for b in [0.5, 1.05]:
+				var q := CinKit.seg(_t, b - 0.14, b + 0.2)
+				if q > 0.0 and q < 1.0:
+					var grow := lerpf(0.55, 1.12, minf(1.0, q * 1.8))
+					_put(ci, tex("asas_meio" if b < 1.0 else "asas_abertas"), bob, Vector2(grow, grow), GEM, Color(1, 1, 1, minf(1.0, (1.0 - q) * 2.2)))
 
 
 func _draw_front(ci: CanvasItem) -> void:
