@@ -7,9 +7,9 @@ const SLUMPERS := ["slime", "golem", "plant"]
 const BIG_HEIGHT := 100.0
 
 const MAP_SCALE := 1.0
-const FALL_TIME := 1.3
 const ASH_FALL_TIME := 1.9
-const ASH_DEATH := ["soldado_rubro"]
+const ASH_COLS := [Color(1.0, 0.93, 0.62), Color(1.0, 0.5, 0.16), Color(0.55, 0.12, 0.08)]
+const LIGHT_COLS := [Color(0.92, 1.0, 0.97), Color(0.48, 0.94, 0.82), Color(0.3, 0.5, 0.92)]
 const POSE_ALIAS := {"axe": "attack", "dash": "attack", "retreat": "guard"}
 
 static var _bbox_cache: Dictionary = {}
@@ -60,6 +60,8 @@ var _still_n := 0
 var _explicit := "idle"
 var fall_k := 0.0
 var fall_left := 0.0
+var lying := false
+var _spin_tw: Tween
 var fx_host: Node
 var kb := Vector2.ZERO
 var air := 0.0
@@ -427,6 +429,10 @@ func pose(p: String) -> void:
 		return
 	if dead_done and p != "dead" and not u.get("alive", false):
 		return
+	if p == "dead" and _can_lie():
+		if not lying:
+			_lie_now()
+		return
 	if map_mode:
 		_explicit = p
 		_end_walk(false)
@@ -752,50 +758,74 @@ func die(fx_parent: Node) -> void:
 	dead_done = true
 	_pose_lock = 0.0
 	var dir := last_dir
-	if u.get("side") == "enemy" and art_id in ASH_DEATH:
+	_hurt_seq += 1
+	flash(Color.WHITE, 0.26)
+	frame("hurt", 0)
+	if u.get("side") == "enemy":
 		_ash_death(fx_parent, dir)
-	elif u.get("side") == "enemy":
-		_hurt_seq += 1
-		fall_left = FALL_TIME
-		flash(Color.WHITE, 0.2)
-		frame("hurt", 0)
-		tint_fade(Color(1.6, 0.6, 0.6), 0.5)
-		if height() > BIG_HEIGHT or Combat.sprite_type(u) in SLUMPERS:
-			_slump(dir)
-		else:
-			_tumble(dir)
-		var tw := create_tween()
-		tw.tween_interval(0.42)
-		tw.tween_callback(func():
-			BattleFx.dust_puff(fx_parent, feet() + Vector2(cx(), 0), -dir, 8, 1.3)
-			BattleFx.dust_puff(fx_parent, feet() + Vector2(cx(), 0), dir, 6, 1.0))
-		tw.tween_interval(0.42)
-		tw.tween_callback(func():
-			BattleFx.burst(fx_parent, center(), "death", 30)
-			BattleFx.spawn_particles(fx_parent, center(), {"amount": 18, "colors": [Color.WHITE, Color("#ffe9a8"), Color("#c8b8ff")], "vmin": 30, "vmax": 90, "gravity": Vector2(0, -40), "damp": 40.0, "life": 0.9, "smin": 1, "smax": 2, "add": true, "z": 4})
-			flash(Color.WHITE, 0.3, 0.8))
-		tw.tween_method(_set_dissolve, 0.0, 1.0, 0.6)
-		tw.tween_callback(_vanish)
 	else:
-		flash(Color.WHITE, 0.2)
-		frame("hurt", 0)
-		knock(dir * 20.0, 0.4, 0.0, 0.0)
-		var up2 := create_tween()
-		up2.tween_property(self, "air", 22.0, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		up2.tween_property(self, "air", 0.0, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-		up2.tween_callback(func():
-			pose("dead")
-			fall_k = 0.6
-			BattleFx.dust_puff(fx_parent, feet() + Vector2(cx(), 0), -dir, 10, 1.3)
-			BattleFx.dust_puff(fx_parent, feet() + Vector2(cx(), 0), dir, 6, 1.0)
-			BattleFx.burst(fx_parent, center(), "death", 14)
-			squash(1.2, 0.8, 0.2))
-		if not pose_ko:
-			var sp2 := create_tween()
-			sp2.tween_property(self, "spin_r", -facing * TAU, 0.38).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-			sp2.tween_callback(func(): spin_r = 0.0)
-		set_tint(Color(0.75, 0.7, 0.8))
-		tint_fade(Color(1.6, 0.55, 0.55), 0.6)
+		_knock_out(fx_parent, dir)
+
+
+func _can_lie() -> bool:
+	return map_mode and u.get("side") == "ally"
+
+
+func _lie_anim() -> String:
+	return "fallen" if spr.sprite_frames.has_animation("fallen") else "hurt"
+
+
+func _lie_air(dir: float) -> float:
+	var anim := _lie_anim()
+	var ext := width() * 0.4
+	var tex := spr.sprite_frames.get_frame_texture(anim, 0) if spr.sprite_frames.has_animation(anim) else null
+	var img := tex.get_image() if tex else null
+	if img:
+		var r := img.get_used_rect()
+		var right := (dir > 0.0) != spr.flip_h
+		ext = (r.end.x - fw * 0.5 if right else fw * 0.5 - r.position.x) * px_scale
+	return ext - height() * 0.5 - _foot_gap() * px_scale - 3.0
+
+
+func _lie_now() -> void:
+	frame(_lie_anim(), 0)
+	lying = true
+	spin_r = PI * 0.5
+	air = _lie_air(1.0)
+
+
+func _knock_out(fx_parent: Node, dir: float) -> void:
+	lying = true
+	fall_left = 0.95
+	tint_fade(Color(1.6, 0.55, 0.55), 0.6)
+	set_tint(Color(0.75, 0.7, 0.8))
+	tint_fade(Color(1.6, 0.55, 0.55), 0.6)
+	jit = 0.0
+	wob_amp = 0.0
+	if _kb_tw and _kb_tw.is_valid():
+		_kb_tw.kill()
+	_kb_tw = create_tween()
+	var slide := clampf(home.x + dir * 10.0, 56.0, 584.0) - home.x
+	_kb_tw.tween_property(self, "kb", Vector2(slide, 0), 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	var rest := _lie_air(dir)
+	if _air_tw and _air_tw.is_valid():
+		_air_tw.kill()
+	_air_tw = create_tween()
+	_air_tw.tween_property(self, "air", 18.0, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_air_tw.tween_property(self, "air", rest, 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	_air_tw.tween_callback(func(): frame(_lie_anim(), 0))
+	_air_tw.tween_callback(_ash_thud.bind(fx_parent, dir, 0.95))
+	_air_tw.tween_property(self, "air", rest + 6.0, 0.09).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_air_tw.tween_property(self, "air", rest, 0.09).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	_air_tw.tween_callback(_ash_thud.bind(fx_parent, dir, 0.4))
+	_spin_tw = create_tween()
+	_spin_tw.tween_property(self, "spin_r", dir * PI * 0.5, 0.44).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
+func fade_away(fx_parent: Node) -> void:
+	if gone:
+		return
+	await _burn_to_ash(fx_parent, 0.0, true)
 
 
 func _foot_gap() -> float:
@@ -803,36 +833,19 @@ func _foot_gap() -> float:
 
 
 func _ash_death(fx_parent: Node, dir: float) -> void:
-	_hurt_seq += 1
-	fall_left = ASH_FALL_TIME
-	flash(Color.WHITE, 0.26)
-	frame("hurt", 0)
+	var big := height() > BIG_HEIGHT
+	fall_left = ASH_FALL_TIME + (0.35 if big else 0.0)
 	tint_fade(Color(1.6, 0.6, 0.6), 0.5)
-	BattleFx.spikes(fx_parent, center(), Color("#ffe9b0"), 46.0, 0.24, 16)
+	BattleFx.spikes(fx_parent, center(), Color("#ffe9b0"), 70.0 if big else 46.0, 0.24, 16)
 	jit = 0.0
 	wob_amp = 0.0
-	if _kb_tw and _kb_tw.is_valid():
-		_kb_tw.kill()
-	_kb_tw = create_tween()
-	_kb_tw.tween_property(self, "kb", kb + Vector2(dir * 40.0, 0), 0.5)
-	_kb_tw.tween_property(self, "kb", kb + Vector2(dir * 54.0, 0), 0.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	var ground := -_foot_gap() * px_scale - maxf(0.0, height() * 0.5 - width() * 0.4)
-	if _air_tw and _air_tw.is_valid():
-		_air_tw.kill()
-	_air_tw = create_tween()
-	_air_tw.tween_property(self, "air", 40.0, 0.22).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	_air_tw.tween_property(self, "air", ground, 0.28).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	_air_tw.tween_callback(_ash_thud.bind(fx_parent, dir, 1.0))
-	_air_tw.tween_property(self, "air", ground + 11.0, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	_air_tw.tween_property(self, "air", ground, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	_air_tw.tween_callback(_ash_thud.bind(fx_parent, dir, 0.55))
-	var sp := create_tween()
-	sp.tween_property(self, "spin_r", dir * (TAU + PI * 0.42), 0.5)
-	sp.tween_property(self, "spin_r", dir * (TAU + PI * 0.5), 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	var gh := create_tween()
-	for i in 6:
-		gh.tween_callback(afterimage.bind(get_parent(), Color(1.0, 0.75, 0.6, 0.4)))
-		gh.tween_interval(0.07)
+	if big or Combat.sprite_type(u) in SLUMPERS:
+		_slump(dir)
+		get_tree().create_timer(0.42, false).timeout.connect(func():
+			if is_instance_valid(self) and dead_done and is_instance_valid(fx_parent):
+				_ash_thud(fx_parent, dir, 1.0))
+	else:
+		_tumble(fx_parent, dir)
 	await get_tree().create_timer(0.95, false).timeout
 	if not is_instance_valid(self) or not dead_done or not is_instance_valid(fx_parent):
 		return
@@ -848,7 +861,7 @@ func _ash_thud(fx_parent: Node, dir: float, power: float) -> void:
 		Sfx.play("hit", 0.6)
 
 
-func _burn_to_ash(fx_parent: Node, dir: float) -> void:
+func _burn_to_ash(fx_parent: Node, dir: float, light: bool = false) -> void:
 	var img: Image = null
 	var tex := spr.sprite_frames.get_frame_texture(spr.animation, spr.frame)
 	if tex:
@@ -857,12 +870,19 @@ func _burn_to_ash(fx_parent: Node, dir: float) -> void:
 		img.decompress()
 	mat.set_shader_parameter("ash_foot", -_foot_gap())
 	mat.set_shader_parameter("ash_height", bbox.size.y)
+	var cols := LIGHT_COLS if light else ASH_COLS
+	mat.set_shader_parameter("ash_hot", cols[0])
+	mat.set_shader_parameter("ash_mid", cols[1])
+	mat.set_shader_parameter("ash_low", cols[2])
+	mat.set_shader_parameter("ash_grey", 0.25 if light else 0.9)
 	var fx := AshFx.new()
 	fx.wind = dir
+	fx.light = light
 	fx.ground = feet().y - 4.0
 	fx.z_index = 4
 	fx_parent.add_child(fx)
-	var dur := 0.95
+	var dur := 1.3 if height() > BIG_HEIGHT else 0.95
+	var rate := 150.0 * clampf(width() / 48.0, 1.0, 3.0)
 	var el := 0.0
 	var acc := 0.0
 	while el < dur:
@@ -877,7 +897,7 @@ func _burn_to_ash(fx_parent: Node, dir: float) -> void:
 		var k := minf(1.0, el / dur)
 		dissolve_v = k
 		mat.set_shader_parameter("ash", k)
-		acc += dt * 150.0
+		acc += dt * rate
 		while acc >= 1.0:
 			acc -= 1.0
 			_shed_at(fx, img, clampf(k * 1.42 - 0.18, 0.0, 1.0))
@@ -898,20 +918,31 @@ func _shed_at(fx: AshFx, img: Image, along: float) -> void:
 		return
 
 
-func _tumble(dir: float) -> void:
-	knock(dir * 34.0, 0.5, 0.0, 0.0)
+func _tumble(fx_parent: Node, dir: float) -> void:
+	if _kb_tw and _kb_tw.is_valid():
+		_kb_tw.kill()
+	_kb_tw = create_tween()
+	_kb_tw.tween_property(self, "kb", kb + Vector2(dir * 40.0, 0), 0.5)
+	_kb_tw.tween_property(self, "kb", kb + Vector2(dir * 54.0, 0), 0.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	var tall := height() > width() * 1.1
-	var gap := (fh - (bbox.position.y + bbox.size.y)) * px_scale
-	var ground := -gap - (maxf(0.0, height() * 0.5 - width() * 0.4) if tall else 0.0)
+	var ground := _lie_air(dir) if tall else -_foot_gap() * px_scale
 	if _air_tw and _air_tw.is_valid():
 		_air_tw.kill()
 	_air_tw = create_tween()
-	_air_tw.tween_property(self, "air", 26.0, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	_air_tw.tween_property(self, "air", ground, 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	_air_tw.tween_property(self, "air", ground + 6.0, 0.08).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	_air_tw.tween_property(self, "air", ground, 0.08).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	var sp := create_tween()
-	sp.tween_property(self, "spin_r", dir * (TAU + PI * 0.5 if tall else PI), 0.42).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_air_tw.tween_property(self, "air", 40.0, 0.22).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_air_tw.tween_property(self, "air", ground, 0.28).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	_air_tw.tween_callback(_ash_thud.bind(fx_parent, dir, 1.0))
+	_air_tw.tween_property(self, "air", ground + 11.0, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_air_tw.tween_property(self, "air", ground, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	_air_tw.tween_callback(_ash_thud.bind(fx_parent, dir, 0.55))
+	var turn := TAU + PI * 0.5 if tall else PI
+	_spin_tw = create_tween()
+	_spin_tw.tween_property(self, "spin_r", dir * (turn - PI * 0.08), 0.5)
+	_spin_tw.tween_property(self, "spin_r", dir * turn, 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	var gh := create_tween()
+	for i in 6:
+		gh.tween_callback(afterimage.bind(get_parent(), Color(1.0, 0.75, 0.6, 0.4)))
+		gh.tween_interval(0.07)
 
 
 func _slump(dir: float) -> void:
@@ -945,8 +976,19 @@ func revive() -> void:
 	fall_left = 0.0
 	tilt = 0.0
 	sq = Vector2.ONE
-	spin_r = 0.0
-	air = 0.0
+	for tw in [_spin_tw, _air_tw, _kb_tw]:
+		if tw and tw.is_valid():
+			tw.kill()
+	if lying and spr.visible:
+		spin_r = wrapf(spin_r, -PI, PI)
+		_spin_tw = create_tween()
+		_spin_tw.tween_property(self, "spin_r", 0.0, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		_air_tw = create_tween()
+		_air_tw.tween_property(self, "air", 0.0, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	else:
+		spin_r = 0.0
+		air = 0.0
+	lying = false
 	kb = Vector2.ZERO
 	wob_amp = 0.0
 	jit = 0.0

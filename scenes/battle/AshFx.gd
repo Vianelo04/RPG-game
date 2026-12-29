@@ -7,6 +7,7 @@ const WISP := [Color("#eafff8"), Color("#7af0d0"), Color("#5a9cf0")]
 const WISP_TIME := 1.1
 
 var wind := -1.0
+var light := false
 var flakes: Array = []
 var pile: Dictionary = {}
 var pile_a := 1.0
@@ -18,6 +19,9 @@ var t := 0.0
 
 
 func shed(at: Vector2, col: Color) -> void:
+	if light:
+		flakes.append({"p": at, "v": Vector2(randf_range(-7.0, 7.0), randf_range(-46.0, -14.0)), "age": 0.0, "life": randf_range(0.6, 1.3), "hot": false, "col": WISP[randi() % 3], "ph": randf() * TAU, "s": 2 if randf() < 0.4 else 1})
+		return
 	var hot := randf() < 0.45
 	flakes.append({
 		"p": at, "v": Vector2(wind * randf_range(6.0, 30.0), randf_range(-34.0, -8.0)), "age": 0.0,
@@ -58,7 +62,7 @@ func _draw() -> void:
 		if f["hot"] and k < 0.6:
 			c = EMBER[mini(int(k * 5.0), 2)]
 		draw_rect(Rect2((f["p"] as Vector2).round(), Vector2(f["s"], f["s"])), Color(c, minf(1.0, 2.2 * (1.0 - k))))
-	if wisp_t >= 0.0 and wisp_t < WISP_TIME:
+	if not light and wisp_t >= 0.0 and wisp_t < WISP_TIME:
 		for i in 9:
 			var w := wisp_t - i * 0.035
 			if w > 0.0:
@@ -72,7 +76,7 @@ func _draw_pile() -> void:
 	var hi := int(pile.keys().max())
 	var mid := (lo + hi) * 0.5
 	var half := maxf(6.0, (hi - lo) * 0.42)
-	var tall := minf(7.0, 1.0 + half * 0.22)
+	var tall := minf(12.0, 1.0 + half * 0.22)
 	for x in range(int(mid - half), int(mid + half) + 1):
 		var q := (x - mid) / half
 		var h := int(round(tall * pow(maxf(0.0, 1.0 - q * q), 0.8) + 0.6 * sin(x * 1.3) * (1.0 - absf(q))))

@@ -571,6 +571,10 @@ func map_battler(walk_id: String, ally: bool) -> SpriteFrames:
 	var sf := SpriteFrames.new()
 	if sf.has_animation("default"):
 		sf.remove_animation("default")
+	var down_path := "%s/%s/caido.png" % [BATTLE128_DIR, art]
+	if ally and ResourceLoader.exists(down_path):
+		sf.add_animation("fallen")
+		sf.add_frame("fallen", tex_of.call(norm.call(_img_of(_sheet(down_path)), 64)))
 	var lean := {}
 	var add := func(anim: String, texs: Array, fps: float, loop: bool, leans: Array, durs: Array = []) -> void:
 		sf.add_animation(anim)

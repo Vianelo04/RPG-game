@@ -161,7 +161,20 @@ func run(t: SceneTree) -> void:
 				mark(str(h.get("member_id", "")))
 				await battle._do_skill(battle.enemies[0], {"info": Combat.basic_attack(battle.enemies[0]), "targets": [h]})
 				await battle._death_check()
-				await sleep(0.5)
+				await sleep(0.3)
+			await sleep(0.4)
+			mark("some")
+			await battle.clear_fallen()
+			await sleep(0.5)
+		"revive":
+			brann["hp"] = 0
+			brann["alive"] = false
+			battle._fell(brann)
+			await sleep(1.3)
+			brann["hp"] = 100
+			brann["alive"] = true
+			battle.view(brann).revive()
+			await sleep(0.8)
 		"derrota_grupo":
 			for e in battle.enemies:
 				e["hp"] = 1

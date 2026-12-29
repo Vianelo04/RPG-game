@@ -12,6 +12,10 @@ uniform vec4 glow_color : source_color = vec4(1.0, 0.25, 0.3, 1.0);
 uniform float ash : hint_range(0.0, 1.0) = 0.0;
 uniform float ash_foot = 0.0;
 uniform float ash_height = 64.0;
+uniform float ash_grey = 0.9;
+uniform vec4 ash_hot : source_color = vec4(1.0, 0.93, 0.62, 1.0);
+uniform vec4 ash_mid : source_color = vec4(1.0, 0.5, 0.16, 1.0);
+uniform vec4 ash_low : source_color = vec4(0.55, 0.12, 0.08, 1.0);
 uniform float sick : hint_range(0.0, 1.0) = 0.0;
 uniform float sick_surge : hint_range(0.0, 1.0) = 0.0;
 uniform float sick_t = 0.0;
@@ -99,15 +103,15 @@ void fragment() {
 			float at = along + (hash(floor(ap / 2.0)) - 0.5) * 0.12 + sin(ap.x * 0.35) * 0.03;
 			float front = ash * 1.42 - 0.12;
 			float lum = dot(c.rgb, vec3(0.3, 0.59, 0.11));
-			c.rgb = mix(c.rgb, vec3(lum * 0.75 + 0.05) * vec3(0.96, 0.92, 1.05), (1.0 - smoothstep(front, front + 0.45, at)) * 0.9);
+			c.rgb = mix(c.rgb, vec3(lum * 0.75 + 0.05) * vec3(0.96, 0.92, 1.05), (1.0 - smoothstep(front, front + 0.45, at)) * ash_grey);
 			if (at < front - 0.09) {
 				c.a = 0.0;
 			} else if (at < front - 0.055) {
-				c.rgb = vec3(1.0, 0.93, 0.62);
+				c.rgb = ash_hot.rgb;
 			} else if (at < front - 0.02) {
-				c.rgb = vec3(1.0, 0.5, 0.16);
+				c.rgb = ash_mid.rgb;
 			} else if (at < front + 0.02) {
-				c.rgb = mix(c.rgb, vec3(0.55, 0.12, 0.08), 0.8);
+				c.rgb = mix(c.rgb, ash_low.rgb, 0.8);
 			}
 		}
 		c.rgb = mix(c.rgb, silhouette_color.rgb, silhouette);
