@@ -94,7 +94,7 @@
   "priority": 0
  },
  "aren_lampejo": {
-  "id": "aren_lampejo",
+  "id": "aren_lampejo", "shape": "line",
   "name": {
    "pt": "Lampejo",
    "en": "Glimmer",
@@ -1557,7 +1557,7 @@
   "priority": 0
  },
  "kael_flecha_perfurante": {
-  "id": "kael_flecha_perfurante",
+  "id": "kael_flecha_perfurante", "shape": "line",
   "name": {
    "pt": "Flecha Perfurante",
    "en": "Piercing Arrow",
@@ -1869,7 +1869,7 @@
   "priority": 0
  },
  "tova_esmagar": {
-  "id": "tova_esmagar",
+  "id": "tova_esmagar", "shape": "blast",
   "name": {
    "pt": "Esmagar",
    "en": "Crush",
@@ -2608,7 +2608,7 @@
   "priority": 0
  },
  "e_bola_fogo": {
-  "id": "e_bola_fogo",
+  "id": "e_bola_fogo", "shape": "blast",
   "name": {
    "pt": "Bola de Fogo",
    "en": "Fireball",
@@ -2668,7 +2668,7 @@
   "priority": 0
  },
  "e_lanca_gelo": {
-  "id": "e_lanca_gelo",
+  "id": "e_lanca_gelo", "shape": "line",
   "name": {
    "pt": "Lança de Gelo",
    "en": "Ice Lance",
@@ -2927,7 +2927,7 @@
   "priority": 0
  },
  "e_investida": {
-  "id": "e_investida",
+  "id": "e_investida", "shape": "line",
   "name": {
    "pt": "Investida",
    "en": "Charge",

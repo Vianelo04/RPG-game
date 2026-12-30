@@ -170,7 +170,7 @@ func test_group(menu: Node) -> void:
 	await wait(0.1)
 	check(not g.in_sheet(), "sheet closed back to roster")
 	check(menu.focus == "content", "still in group content")
-	var before: Array = (Game.state["party"] as Array).duplicate()
+	var before := str(Party.layout(Game.state["party"]))
 	var r: Node = g.roster()
 	for k in 4:
 		if r.row == 2:
@@ -185,7 +185,7 @@ func test_group(menu: Node) -> void:
 	await press("confirm")
 	await wait(0.1)
 	await shot("group_formation")
-	check(Game.state["party"] != before, "formation swapped")
+	check(str(Party.layout(Game.state["party"])) != before, "formation swapped")
 	await press("cancel")
 	check(not r.swap, "formation mode off")
 	await press("cancel")

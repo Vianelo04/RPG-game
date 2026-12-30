@@ -440,6 +440,12 @@ func _drive_battle(b: Node) -> void:
 			tap("confirm")
 		"target":
 			tap("confirm")
+		"move":
+			var spot: Dictionary = hud.move_occupant(hud.move_row, hud.move_lane)
+			if spot.is_empty() or (spot != hud.actor and spot["alive"]):
+				tap("confirm")
+			else:
+				tap("move_down" if spot != hud.actor else "move_left")
 
 
 func _scan_texts() -> void:

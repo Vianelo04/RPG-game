@@ -44,6 +44,8 @@ var target_list: Array = []
 var target_index := 0
 var target_all := false
 var back_state := "command"
+var move_row := "front"
+var move_lane := 1
 var victory_root: Control
 var victory_open := false
 var _victory_ready := false
@@ -495,8 +497,109 @@ func swap_ids() -> Array:
 	return battle.reserve_ids().filter(func(id): return not battle.reserved_swaps.has(str(id)))
 
 
-func row_key(u: Dictionary) -> String:
-	return "row_go_back" if str(u.get("row", "front")) == "front" else "row_go_front"
+func aim_list() -> Array:
+	if target_all:
+		return target_list
+	var cur := _cur_target()
+	if cur.is_empty():
+		return []
+	if str(pending.get("info", {}).get("shape", "")) == "" or cur["side"] == actor.get("side", ""):
+		return [cur]
+	return Combat.shape_targets((pending["info"] as Dictionary).duplicate(), cur, battle.enemies)
+
+
+func aim_shape() -> String:
+	if state != "target" or target_all or _cur_target().is_empty() or _cur_target()["side"] == actor.get("side", ""):
+		return ""
+	return str(pending.get("info", {}).get("shape", ""))
+
+
+func target_key(info: Dictionary) -> String:
+	var tg := str(info.get("target", "enemy"))
+	var shape := str(info.get("shape", ""))
+	return shape if shape != "" and tg == "enemy" else tg
+
+
+func move_occupant(row: String, lane: int) -> Dictionary:
+	for a in battle.allies:
+		if str(a["row"]) == row and int(a["lane"]) == lane:
+			return a
+	return {}
+
+
+func _begin_move() -> void:
+	move_row = str(actor.get("row", "front"))
+	move_lane = int(actor.get("lane", 1))
+	state = "move"
+	_close_sub()
+	_draw_cmd()
+	_draw_move_info()
+
+
+func _draw_move_info() -> void:
+	_hide_info()
+	var ip := DsKit.window_at(Rect2(4, 34, 216, 0), DsKit.DARK, 9)
+	info_panel = ip
+	add_child(ip)
+	var v := UiKit.vbox(2)
+	ip.add_child(v)
+	v.add_child(UiKit.label("%s · %s" % [I18n.t("row_" + move_row), I18n.t("lane_%d" % move_lane)], UiKit.FONT_SIZE, UiKit.GOLD, true))
+	var who := move_occupant(move_row, move_lane)
+	var line := I18n.t("row_%s_desc" % move_row)
+	var col := UiKit.TEXT
+	if who == actor:
+		line = I18n.t("move_here")
+	elif not who.is_empty():
+		line = I18n.t("move_swap", {"name": who["name"]}) if who["alive"] else I18n.t("move_blocked")
+		col = UiKit.TEXT if who["alive"] else UiKit.BAD
+	var d := UiKit.label(line, UiKit.FONT_SIZE, col)
+	d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	d.custom_minimum_size = Vector2(196, 0)
+	v.add_child(d)
+
+
+func _input_move(up: bool, down: bool, left: bool, right: bool, ok: bool, back: bool) -> void:
+	if back:
+		Sfx.play("cancel")
+		_hide_info()
+		state = "swap"
+		_draw_list()
+		_draw_cmd()
+		return
+	if ok:
+		var who := move_occupant(move_row, move_lane)
+		if who == actor or (not who.is_empty() and not who["alive"]):
+			Sfx.play("error")
+			return
+		Sfx.play("confirm")
+		submit({"kind": "move", "row": move_row, "lane": move_lane})
+		return
+	if up:
+		move_lane = posmod(move_lane - 1, 3)
+	elif down:
+		move_lane = posmod(move_lane + 1, 3)
+	elif left or right:
+		move_row = "back" if move_row == "front" else "front"
+	Sfx.play("cursor")
+	_draw_move_info()
+
+
+func _aim_step(dir: Vector2) -> int:
+	var here: Vector2 = battle.view(_cur_target()).feet() * Vector2(1.0, 4.0)
+	var best := -1
+	var score := 1.0e9
+	for i in target_list.size():
+		if i == target_index:
+			continue
+		var d: Vector2 = battle.view(target_list[i]).feet() * Vector2(1.0, 4.0) - here
+		var along := d.dot(dir)
+		if along < 12.0:
+			continue
+		var s := along + 1.6 * absf(d.dot(dir.orthogonal()))
+		if s < score:
+			score = s
+			best = i
+	return best
 
 
 func fulgor_rows() -> Array:
@@ -566,8 +669,8 @@ func describe_choice(u: Dictionary, ch: Dictionary) -> String:
 			return I18n.t("b2_act_guard")
 		"swap":
 			return I18n.t("b2_act_swap", {"name": Db.char_name(str(ch.get("member_id", "")))})
-		"row":
-			return I18n.t(row_key(u))
+		"move":
+			return "%s: %s · %s" % [I18n.t("act_move"), I18n.t("row_" + str(ch.get("row", "front"))), I18n.t("lane_%d" % int(ch.get("lane", 1)))]
 		"flee":
 			return I18n.t("b2_act_flee")
 		"stunned":
@@ -649,7 +752,7 @@ func _open_list(kind: String) -> void:
 		if not Party.is_guest(str(actor.get("member_id", ""))):
 			for id in swap_ids():
 				list_rows.append({"kind": "swap", "id": id, "enabled": true})
-		list_rows.append({"kind": "row", "id": "", "enabled": true})
+		list_rows.append({"kind": "move", "id": "", "enabled": true})
 	elif kind == "fulgor":
 		list_rows = fulgor_rows()
 	_draw_list()
@@ -746,6 +849,12 @@ func _list_row(r: Dictionary, sel: bool, w: float = 214.0) -> Control:
 				nx_end -= 17.0
 				pi.position = Vector2(nx_end, 2)
 				row.add_child(pi)
+			elif target_key(info) in ["line", "blast"]:
+				var sg := ShapeGlyph.new()
+				sg.shape = target_key(info)
+				nx_end -= 19.0
+				sg.position = Vector2(nx_end, 2)
+				row.add_child(sg)
 			var nm := UiKit.label(str(info["name"]), UiKit.FONT_SIZE, txt_col if en else UiKit.TEXT_DISABLED, sel and en)
 			nm.clip_text = true
 			nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -791,11 +900,11 @@ func _list_row(r: Dictionary, sel: bool, w: float = 214.0) -> Control:
 			nm3.size = Vector2(w - 32.0 - ltw, 16)
 			nm3.position = Vector2(24, ty)
 			row.add_child(nm3)
-		"row":
+		"move":
 			var ri := UiKit.icon_rect("speed", 16)
 			ri.position = Vector2(3, 2)
 			row.add_child(ri)
-			var rl := UiKit.label(I18n.t(row_key(actor)), UiKit.FONT_SIZE, txt_col, sel)
+			var rl := UiKit.label(I18n.t("act_move"), UiKit.FONT_SIZE, txt_col, sel)
 			rl.clip_text = true
 			rl.size = Vector2(w - 28.0, 16)
 			rl.position = Vector2(24, ty)
@@ -1001,7 +1110,7 @@ func _choice_icon(ch: Dictionary) -> String:
 			return str(Db.items.get(str(ch.get("item_id", "")), {}).get("icon", "bag"))
 		"guard":
 			return "guard"
-		"swap", "row":
+		"swap", "move":
 			return "swap"
 		"flee":
 			return "flee"
@@ -1106,13 +1215,13 @@ func _draw_side(cur: Dictionary) -> void:
 		"swap":
 			title = Db.char_name(str(cur["id"]))
 			base = Db.char_color(str(cur["id"])).darkened(0.2)
-		"row":
-			title = I18n.t(row_key(actor))
+		"move":
+			title = I18n.t("act_move")
 			base = Db.char_color(str(actor.get("member_id", ""))).darkened(0.2)
 	var rb := DsKit.ribbon(title, base, "", r.size.x - 12.0)
 	rb.position = r.position + Vector2(6, -9)
 	sp.add_child(rb)
-	if kind == "swap" or kind == "row":
+	if kind == "swap" or kind == "move":
 		var id := str(cur["id"]) if kind == "swap" else str(actor.get("member_id", ""))
 		var pbx := DsKit.portrait_box(id, 64, Db.char_color(id))
 		pbx.position = Vector2(ix, iy)
@@ -1165,8 +1274,8 @@ func _draw_side(cur: Dictionary) -> void:
 				ttxt = "%s · %s" % [I18n.t("b2_combo"), Combat.combo_names(cur["def"])]
 			_side_line(sp, Vector2(ix, by), "skills", ttxt, DsKit.TYPE_COLORS.get(str(info2.get("type", "")), UiKit.GOLD).lerp(Color.WHITE, 0.35), fw)
 			by += 17.0
-			var tg := str(info2.get("target", "enemy"))
-			_side_line(sp, Vector2(ix, by), "party" if tg.begins_with("all") else "eye", I18n.t("target_" + tg) if I18n.has("target_" + tg) else tg, UiKit.TEXT, fw)
+			var tg := target_key(info2)
+			_side_line(sp, Vector2(ix, by), "party" if tg.begins_with("all") or tg in ["line", "blast"] else "eye", I18n.t("target_" + tg) if I18n.has("target_" + tg) else tg, UiKit.TEXT, fw)
 			by += 19.0
 			sp.add_child(_sep(Vector2(ix, by - 2), fw))
 			_side_para(sp, str(info2.get("desc", "")), Vector2(ix, by), fw, int((bottom - by) / 16.0))
@@ -1207,14 +1316,15 @@ func _draw_side(cur: Dictionary) -> void:
 				sb.position = Vector2(ix, by3)
 				sp.add_child(sb)
 				by3 += 24.0
-		"row":
+		"move":
 			_side_line(sp, Vector2(rx, y), "", I18n.t("row_" + str(actor.get("row", "front"))), UiKit.GOLD, rw)
+			_side_line(sp, Vector2(rx, y + 17.0), "", I18n.t("lane_%d" % int(actor.get("lane", 1))), UiKit.TEXT, rw)
 			_row_side(sp, Vector2(ix, iy + 76.0), fw, int((bottom - iy - 76.0) / 16.0))
 
 
 func _row_side(sp: Control, pos: Vector2, w: float, lines: int) -> void:
 	sp.add_child(_sep(pos + Vector2(0, -2), w))
-	_side_para(sp, I18n.t(row_key(actor) + "_desc"), pos, w, lines)
+	_side_para(sp, I18n.t("move_desc"), pos, w, lines)
 
 
 func _sep(pos: Vector2, w: float) -> Control:
@@ -1260,6 +1370,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				confirm_round(false)
 		"target":
 			_input_target(up, down, left, right, ok, back)
+		"move":
+			_input_move(up, down, left, right, ok, back)
 
 
 func _input_command(up: bool, down: bool, left: bool, right: bool, ok: bool, back: bool) -> void:
@@ -1380,9 +1492,9 @@ func choose_row(i: int) -> void:
 		"swap":
 			Sfx.play("confirm")
 			submit({"kind": "swap", "member_id": r["id"]})
-		"row":
+		"move":
 			Sfx.play("confirm")
-			submit({"kind": "row"})
+			_begin_move()
 		"ultimate":
 			Sfx.play("confirm")
 			var uinfo: Dictionary = r["info"]
@@ -1417,7 +1529,8 @@ func _input_target(up: bool, down: bool, left: bool, right: bool, ok: bool, back
 	if right or down:
 		d = 1
 	if d != 0 and target_list.size() > 1:
-		target_index = posmod(target_index + d, target_list.size())
+		var near := _aim_step(Vector2(float(right) - float(left), float(down) - float(up)))
+		target_index = near if near >= 0 else posmod(target_index + d, target_list.size())
 		Sfx.play("cursor")
 		_draw_info(_cur_target())
 		cursor_layer.queue_redraw()
@@ -1694,7 +1807,7 @@ class Cursors extends Control:
 
 	func _process(delta: float) -> void:
 		t += delta
-		if hud and hud.state in ["target", "command", "skills", "items", "swap", "fulgor", "confirm"]:
+		if hud and hud.state in ["target", "command", "skills", "items", "swap", "fulgor", "confirm", "move"]:
 			queue_redraw()
 
 	func _draw() -> void:
@@ -1704,7 +1817,8 @@ class Cursors extends Control:
 		var bob: float = roundf(sin(t * 8.0) * 2.0)
 		var off: Vector2 = b.stage.position
 		if hud.state == "target":
-			var list: Array = hud.target_list if hud.target_all else [hud._cur_target()]
+			var list: Array = hud.aim_list()
+			var main: Dictionary = hud._cur_target()
 			for u in list:
 				if u.is_empty():
 					continue
@@ -1714,10 +1828,11 @@ class Cursors extends Control:
 				var p: Vector2 = (v.top() + off + Vector2(0, -24 + bob)).round()
 				if u["side"] == "enemy":
 					p.y -= 18
-				_arrow(p, UiKit.GOLD)
+				var tone: Color = UiKit.GOLD if hud.target_all or u == main else Color("#ff9a5a")
+				_arrow(p, tone)
 				var fp: Vector2 = (v.feet() + off + Vector2(v.cx(), 0)).round()
 				draw_set_transform(fp, 0.0, Vector2(1.0, 0.3))
-				draw_arc(Vector2.ZERO, maxf(14.0, v.width() * 0.45), 0.0, TAU, 32, Color(UiKit.GOLD.r, UiKit.GOLD.g, UiKit.GOLD.b, 0.8), 3.0, false)
+				draw_arc(Vector2.ZERO, maxf(14.0, v.width() * 0.45), 0.0, TAU, 32, Color(tone.r, tone.g, tone.b, 0.8), 3.0, false)
 				draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		elif hud.state != "closed" and not hud.actor.is_empty():
 			var v2: BattleUnit = b.view(hud.actor)
@@ -1730,6 +1845,81 @@ class Cursors extends Control:
 		draw_colored_polygon(PackedVector2Array([p + Vector2(-6, -7), p + Vector2(6, -7), p + Vector2(0, 1)]), o)
 		draw_colored_polygon(PackedVector2Array([p + Vector2(-4, -6), p + Vector2(4, -6), p + Vector2(0, -1)]), col)
 		draw_rect(Rect2(p + Vector2(-3, -6), Vector2(2, 1)), col.lightened(0.5))
+
+
+class ShapeGlyph extends Control:
+	var shape := "line"
+
+	func _ready() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		custom_minimum_size = Vector2(17, 16)
+
+	func _draw() -> void:
+		var on := {"line": [3, 4, 5], "blast": [1, 3, 4, 5, 7]}.get(shape, []) as Array
+		for i in 9:
+			var r := Rect2(1 + (i % 3) * 5, 1 + int(i / 3.0) * 5, 4, 4)
+			var hot := on.has(i)
+			var col := Color("#ffb060") if hot else Color(0.5, 0.6, 0.85, 0.35)
+			if shape == "blast" and i == 4:
+				col = Color("#fff0a0")
+			draw_rect(r, col)
+
+
+class GroundMarks extends Node2D:
+	var hud: Node
+	var t := 0.0
+	var was := false
+
+	func _process(delta: float) -> void:
+		t += delta
+		var on: bool = hud != null and is_instance_valid(hud) and (hud.state == "move" or hud.aim_shape() != "")
+		if on or was:
+			queue_redraw()
+		was = on
+
+	func _oval(p: Vector2, rad: float, fill: Color, edge: Color) -> void:
+		draw_set_transform(p, 0.0, Vector2(1.0, 0.3))
+		draw_circle(Vector2.ZERO, rad, fill)
+		draw_arc(Vector2.ZERO, rad, 0.0, TAU, 36, edge, 2.5, false)
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+	func _draw() -> void:
+		if hud == null or not is_instance_valid(hud) or hud.battle == null:
+			return
+		var pulse := 0.5 + 0.5 * sin(t * 6.0)
+		var b = hud.battle
+		if hud.state == "move":
+			for row in Party.ROWS:
+				for lane in 3:
+					var p: Vector2 = b.cell_pos("ally", row, lane)
+					var sel: bool = row == hud.move_row and lane == hud.move_lane
+					var who: Dictionary = hud.move_occupant(row, lane)
+					var c := Color("#ffd86a") if sel else Color("#8ac8ff")
+					if not who.is_empty() and not who["alive"]:
+						c = Color("#ff6a6a")
+					_oval(p, 30.0, Color(c.r, c.g, c.b, (0.3 + 0.25 * pulse) if sel else 0.14), Color(c.r, c.g, c.b, 0.95 if sel else 0.5))
+			return
+		var shape: String = hud.aim_shape()
+		if shape == "":
+			return
+		var hot := Color("#ff9a4a")
+		var list: Array = hud.aim_list()
+		if shape == "line":
+			var y: float = b.lane_y("enemy", list)
+			var from: float = b.view(hud.actor).feet().x - 30.0
+			var col := Color(hot.r, hot.g, hot.b, 0.24 + 0.14 * pulse)
+			draw_colored_polygon(PackedVector2Array([Vector2(from, y - 6), Vector2(from, y + 6), Vector2(-40, y + 6), Vector2(-40, y - 6)]), col)
+			var k := fposmod(-t * 90.0, 36.0)
+			while k < from:
+				var x := k
+				draw_polyline(PackedVector2Array([Vector2(x + 5, y - 5), Vector2(x, y), Vector2(x + 5, y + 5)]), Color(1.0, 0.9, 0.6, 0.6), 2.0)
+				k += 36.0
+			return
+		for u in list:
+			var v: BattleUnit = b.view(u)
+			var f: Vector2 = v.feet() + Vector2(v.cx(), 0)
+			var main: bool = u == hud._cur_target()
+			_oval(f, maxf(30.0, v.width() * 0.6), Color(hot.r, hot.g, hot.b, (0.32 if main else 0.18) + 0.14 * pulse), Color(1.0, 0.8, 0.45, 0.8))
 
 
 class StatusStrip extends Control:

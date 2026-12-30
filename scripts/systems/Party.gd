@@ -3,6 +3,8 @@ extends RefCounted
 
 const MAX_ACTIVE := 4
 const ROWS := ["front", "back"]
+const LANES := 3
+const LANE_ORDER := {"front": [1, 0, 2], "back": [1, 2, 0]}
 const BACK_ROLES := ["mage", "ranger", "support", "summoner"]
 const START_INVENTORY := {"pocao_menor": 3, "eter_menor": 1, "tonico": 1}
 
@@ -225,27 +227,112 @@ static func default_row(id: String) -> String:
 	return "back" if Combat.role_of(class_id) in BACK_ROLES else "front"
 
 
+static func cell_of(id: String) -> Dictionary:
+	var cells = _st().get("cells", {})
+	var c = cells.get(id) if cells is Dictionary else null
+	if c is Dictionary and str(c.get("row", "")) in ROWS:
+		return {"row": str(c["row"]), "lane": clampi(int(c.get("lane", 1)), 0, LANES - 1)}
+	return {}
+
+
 static func row_of(id: String) -> String:
-	var rows = _st().get("rows", {})
-	if rows is Dictionary and str(rows.get(id, "")) in ROWS:
-		return str(rows[id])
-	return default_row(id)
+	var ids: Array = _st().get("party", [])
+	if ids.has(id):
+		return str(layout(ids)[id]["row"])
+	var c := cell_of(id)
+	return str(c["row"]) if not c.is_empty() else default_row(id)
 
 
-static func set_row(id: String, row: String) -> bool:
+static func layout(ids: Array) -> Dictionary:
+	var out := {}
+	var used := {}
+	var rest := []
+	for i in ids:
+		var c := cell_of(str(i))
+		var key := "%s%d" % [c.get("row", ""), int(c.get("lane", -1))]
+		if c.is_empty() or used.has(key):
+			rest.append(str(i))
+			continue
+		used[key] = true
+		out[str(i)] = c
+	for id in rest:
+		var row := default_row(id)
+		var best := {}
+		var score := 99
+		for r in [row, "back" if row == "front" else "front"]:
+			var order: Array = LANE_ORDER[r]
+			for k in order.size():
+				var lane: int = order[k]
+				if used.has("%s%d" % [r, lane]):
+					continue
+				var sharing := int(used.has("front%d" % lane)) + int(used.has("back%d" % lane))
+				var s := sharing * 4 + k + (20 if r != row else 0)
+				if s < score:
+					score = s
+					best = {"row": r, "lane": lane}
+		if best.is_empty():
+			best = {"row": row, "lane": 1}
+		used["%s%d" % [best["row"], best["lane"]]] = true
+		out[id] = best
+	return out
+
+
+static func place(id: String, row: String, lane: int) -> bool:
 	var st := _st()
 	if st.is_empty() or not row in ROWS or member(id).is_empty():
 		return false
-	if not st.get("rows") is Dictionary:
-		st["rows"] = {}
-	st["rows"][id] = row
+	var cells: Dictionary = st["cells"] if st.get("cells") is Dictionary else {}
+	var now := layout(st.get("party", []))
+	for k in now:
+		cells[k] = now[k]
+	var spot := {"row": row, "lane": clampi(lane, 0, LANES - 1)}
+	var from: Dictionary = now.get(id, {})
+	for k in now:
+		if k != id and now[k]["row"] == spot["row"] and now[k]["lane"] == spot["lane"] and not from.is_empty():
+			cells[k] = from
+	cells[id] = spot
+	st["cells"] = cells
 	Game.party_changed.emit()
 	return true
 
 
-static func toggle_row(id: String) -> String:
-	var row := "back" if row_of(id) == "front" else "front"
-	return row if set_row(id, row) else row_of(id)
+static func at_cell(row: String, lane: int) -> String:
+	var now := layout(_st().get("party", []))
+	for k in now:
+		if now[k]["row"] == row and int(now[k]["lane"]) == lane:
+			return str(k)
+	return ""
+
+
+static func sort_by_cells() -> void:
+	var st := _st()
+	var now := layout(st.get("party", []))
+	var rank := func(id) -> int: return ROWS.find(now[id]["row"]) * LANES + int(now[id]["lane"])
+	st["party"].sort_custom(func(a, b): return rank.call(a) < rank.call(b))
+
+
+static func enter_at(id: String, row: String, lane: int) -> bool:
+	var st := _st()
+	if st.is_empty() or not st["roster"].has(id) or st["party"].has(id):
+		return false
+	var out := at_cell(row, lane)
+	if out != "" and is_guest(out):
+		return false
+	if out == "" and st["party"].size() >= MAX_ACTIVE:
+		return false
+	var cells: Dictionary = st["cells"] if st.get("cells") is Dictionary else {}
+	var now := layout(st["party"])
+	for k in now:
+		cells[k] = now[k]
+	cells[id] = {"row": row, "lane": lane}
+	st["cells"] = cells
+	if out != "":
+		st["party"][st["party"].find(out)] = id
+		swap_order(out, id)
+	else:
+		st["party"].append(id)
+	Game.party_changed.emit()
+	return true
 
 
 static func swap_order(a: String, b: String) -> bool:

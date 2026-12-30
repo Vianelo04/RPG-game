@@ -79,9 +79,21 @@ func run(t: SceneTree) -> void:
 func rules() -> void:
 	check(Party.row_of("aren") == "front" and Party.row_of("brann") == "front", "melee roles start in front")
 	check(Party.row_of("mira") == "back" and Party.row_of("kael") == "back", "support and ranger start in back")
-	Party.toggle_row("aren")
-	check(Party.row_of("aren") == "back" and Combat.make_ally("aren")["row"] == "back", "row choice is stored")
-	Party.toggle_row("aren")
+	Party.set_active(["aren", "brann", "mira", "kael"])
+	var cells := Party.layout(Game.state["party"])
+	var keys := cells.values().map(func(c): return "%s%d" % [c["row"], c["lane"]])
+	keys.sort()
+	for i in range(1, keys.size()):
+		check(keys[i] != keys[i - 1], "default cells do not repeat: %s" % str(keys))
+	var home: Dictionary = cells["aren"]
+	Party.place("aren", "back", 0)
+	check(Party.row_of("aren") == "back" and Party.layout(Game.state["party"])["aren"]["lane"] == 0, "chosen cell is stored")
+	var taken: Dictionary = Party.layout(Game.state["party"])["brann"]
+	Party.place("aren", taken["row"], taken["lane"])
+	check(Party.at_cell("back", 0) == "brann" and Party.at_cell(taken["row"], taken["lane"]) == "aren", "moving onto someone swaps the two")
+	Game.state.erase("cells")
+	check(Party.layout(Game.state["party"])["aren"] == home, "defaults come back")
+	shapes()
 	var a := Combat.make_ally("aren", 0)
 	var m := Combat.make_ally("mira", 1)
 	var e := Combat.make_enemy("lobo_cinzento", 0)
@@ -101,6 +113,42 @@ func rules() -> void:
 	a["alive"] = false
 	Combat.update_rows(pair)
 	check(Combat.row_mult(e, m, phys) == 1.0 and Combat.row_mult(m, e, phys) == 1.0, "back is exposed without a front")
+
+
+func foe(i: int, key: String) -> Dictionary:
+	var u := Combat.make_enemy("lobo_cinzento", i)
+	u["uid"] = 100 + i
+	Combat.set_cell(u, key)
+	return u
+
+
+func shapes() -> void:
+	var foes := [foe(0, "f0"), foe(1, "f1"), foe(2, "f2"), foe(3, "b0"), foe(4, "b1"), foe(5, "b2")]
+	var cells := func(l: Array) -> Array: return l.map(func(u): return "%s%d" % [str(u["row"])[0], u["lane"]])
+	var line := {"shape": "line", "target": "enemy", "type": "physical"}
+	check(cells.call(Combat.shape_targets(line, foes[4], foes)) == ["f1", "b1"], "line pierces the lane from the front")
+	check(line["splash"] == {104: 0.7}, "the first in the lane takes full damage, the next 70%")
+	var blast := {"shape": "blast", "target": "enemy", "type": "magical"}
+	var hit: Array = cells.call(Combat.shape_targets(blast, foes[1], foes))
+	hit.sort()
+	check(hit == ["b1", "f0", "f1", "f2"], "blast takes the neighbours but not the diagonals: %s" % str(hit))
+	check(not blast["splash"].has(101) and blast["splash"][100] == 0.5, "neighbours take half")
+	foes[0]["alive"] = false
+	check(cells.call(Combat.shape_targets(line, foes[3], foes)) == ["b0"] and line["splash"].is_empty(), "the dead do not shield or count")
+	check(cells.call(Combat.shape_targets({"target": "enemy"}, foes[2], foes)) == ["f2"], "plain skills still hit one")
+	var boss := foe(6, "b1")
+	boss["big"] = true
+	foes = [boss, foe(7, "f0"), foe(8, "f2")]
+	check(Combat.shape_targets(line, foes[1], foes).has(boss), "a big boss fills every lane")
+	for n in range(1, 7):
+		var pack := []
+		for i in n:
+			pack.append(foe(i, "f0"))
+		Combat.place_enemies(pack)
+		var seen := {}
+		for u in pack:
+			seen["%s%d" % [u["row"], u["lane"]]] = true
+		check(seen.size() == n, "%d enemies get %d different cells" % [n, n])
 
 
 func menu_order() -> void:
@@ -136,22 +184,43 @@ func formation() -> void:
 		await press("move_down")
 	await press("confirm")
 	check(r.swap, "formation mode opens")
+	Party.place("aren", "front", 0)
+	Party.place("brann", "front", 1)
+	Party.place("mira", "back", 1)
+	Party.place("kael", "back", 2)
+	r.refresh()
 	await press("confirm")
+	await press("move_down")
+	await press("move_down")
 	await shot("0_formacao")
 	await press("confirm")
-	check(Party.row_of("aren") == "back", "same card twice changes the row")
+	check(Party.at_cell("front", 2) == "aren" and Party.at_cell("front", 0) == "", "aren moves to a free cell")
 	await press("confirm")
+	await press("move_up")
+	await press("move_up")
 	await press("confirm")
-	check(Party.row_of("aren") == "front", "and back again")
+	check(Party.at_cell("front", 0) == "aren", "and back again")
+	r.col = 2
+	r.row = 0
+	await press("confirm")
 	await press("move_down")
-	await press("confirm")
-	await press("move_right")
 	await press("confirm")
 	check(str(Party.reserve()[0]["id"]) == "tova", "reserve reordered in the menu")
 	await press("confirm")
-	await press("move_left")
+	await press("move_up")
 	await press("confirm")
 	check(str(Party.reserve()[0]["id"]) == "sef", "and restored")
+	await press("confirm")
+	r.col = 0
+	r.row = 1
+	await press("confirm")
+	check(Party.at_cell("front", 1) == "sef" and str(Party.reserve()[0]["id"]) == "brann", "reserve enters in the chosen cell")
+	await press("confirm")
+	r.col = 2
+	r.row = 0
+	await press("confirm")
+	check(Party.at_cell("front", 1) == "brann" and str(Party.reserve()[0]["id"]) == "sef", "and swaps back")
+	await shot("0_formacao_b")
 	for k in 4:
 		if not is_instance_valid(menu) or menu.is_queued_for_deletion():
 			break
@@ -176,11 +245,15 @@ func fight() -> void:
 	b.hud.choose_command("swap")
 	await sleep(0.3)
 	var last: int = b.hud.list_rows.size() - 1
-	check(b.hud.list_rows[last]["kind"] == "row", "row option in the swap list")
+	check(b.hud.list_rows[last]["kind"] == "move", "move option in the swap list")
 	b.hud.list_index = last
 	b.hud._draw_list()
 	await shot("2_posicao")
 	b.hud.choose_row(last)
+	check(b.hud.state == "move", "move opens the grid")
+	b.hud._input_move(false, false, false, true, false, false)
+	await shot("2b_mover")
+	b.hud._input_move(false, false, false, false, true, false)
 	var aren: Dictionary = b.allies[0]
 	for i in 200:
 		drive(b)
@@ -209,7 +282,7 @@ func fight() -> void:
 			check(b.outcome() == "", "not lost while the reserve can fight")
 			await sleep(0.5)
 			await shot("4_caidos")
-		if names(b.allies)[0] == "sef":
+		if names(b.allies).has("sef"):
 			break
 	check(names(b.allies) == ["sef", "lyra"], "living reserve enters in order, tova at 0 hp stays out: %s" % str(names(b.allies)))
 	check(b.benched.size() == 4, "fallen are kept for rewards")

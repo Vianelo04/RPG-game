@@ -159,6 +159,9 @@ func _build_detail(m: Dictionary, inf: Dictionary) -> void:
 	add(eic)
 	add(K.lbl(I18n.t("element_" + el) if I18n.has("element_" + el) else el, ELEMENT_COLORS.get(el, UiKit.TEXT), Vector2(rx + tw + 26, 42), rw - tw - 26))
 	var tg := str(eff.get("target", sk.get("target", "enemy")))
+	var shp := str(sk.get("shape", ""))
+	if shp != "" and tg == "enemy":
+		tg = shp
 	var cost: Dictionary = eff.get("cost", {}) if eff.get("cost") is Dictionary else {}
 	var cost_txt := I18n.t("skill_cost_free")
 	if inf["ultimate"]:

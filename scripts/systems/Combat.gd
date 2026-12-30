@@ -20,6 +20,17 @@ const DEFEND_MULT := 0.6
 const BACK_GUARD := 0.8
 const BACK_MELEE := 0.75
 const FRONT_FOCUS := 0.5
+const LINE_FALLOFF := 0.7
+const BLAST_FALLOFF := 0.5
+const ENEMY_CELLS := {
+	1: [["f1"]],
+	2: [["f0", "f2"], ["f1", "b1"], ["f0", "b2"], ["f2", "b0"]],
+	3: [["f0", "f2", "b1"], ["f1", "b0", "b2"], ["f0", "f2", "b0"], ["f0", "f1", "b1"]],
+	4: [["f0", "f2", "b0", "b2"], ["f0", "f1", "f2", "b1"], ["f0", "f2", "b1", "b2"]],
+	5: [["f0", "f1", "f2", "b0", "b2"], ["f0", "f1", "f2", "b0", "b1"]],
+	6: [["f0", "f1", "f2", "b0", "b1", "b2"]],
+}
+const ESCORT_CELLS := ["f0", "f2", "f1", "b0", "b2"]
 const RANGED_ANIMS := ["arrow", "rain"]
 const CHARGE_BREAK := 0.15
 const ELEMENTS := ["fire", "ice", "thunder", "holy", "dark", "wind"]
@@ -103,6 +114,8 @@ static func base_unit(side: String, slot: int) -> Dictionary:
 		"last_type": "",
 		"owned": [],
 		"row": "front",
+		"lane": 1,
+		"big": false,
 		"exposed": false,
 	}
 
@@ -389,6 +402,7 @@ static func skill_info(u: Dictionary, sid: String, level: int = 1) -> Dictionary
 		"desc": I18n.tr_obj(sk.get("desc", "")),
 		"type": typ,
 		"target": str(sk.get("target", "enemy")),
+		"shape": str(sk.get("shape", "")),
 		"power": power,
 		"hits": maxi(1, int(num(sk.get("hits"), 1.0))),
 		"anim": str(sk.get("anim", "fire" if typ == "magical" else "slash")),
@@ -520,6 +534,7 @@ static func damage_mult(actor: Dictionary, target: Dictionary, info: Dictionary,
 	if target.get("defend", false):
 		m *= DEFEND_MULT
 	m *= row_mult(actor, target, info)
+	m *= float((info.get("splash", {}) as Dictionary).get(int(target.get("uid", -1)), 1.0))
 	var pm := passive_mult(actor, target, info, first)
 	m *= float(pm["mult"])
 	if actor.get("side") == "enemy":
@@ -534,7 +549,87 @@ static func update_rows(list: Array) -> void:
 
 
 static func in_back(u: Dictionary) -> bool:
-	return str(u.get("row", "front")) == "back" and not bool(u.get("exposed", false))
+	return str(u.get("row", "front")) == "back" and not bool(u.get("exposed", false)) and not bool(u.get("boss", false))
+
+
+static func set_cell(u: Dictionary, key: String) -> void:
+	u["row"] = "front" if key.begins_with("f") else "back"
+	u["lane"] = int(key.substr(1))
+
+
+static func place_allies(list: Array) -> void:
+	var cells := Party.layout(list.map(func(u): return str(u.get("member_id", ""))))
+	for u in list:
+		var c: Dictionary = cells.get(str(u.get("member_id", "")), {})
+		u["row"] = str(c.get("row", "front"))
+		u["lane"] = int(c.get("lane", 1))
+	update_rows(list)
+
+
+static func place_enemies(list: Array) -> void:
+	var boss: Dictionary = {}
+	for u in list:
+		if bool(u.get("boss", false)):
+			boss = u
+			break
+	var rest: Array = list.filter(func(u): return u != boss)
+	var cells: Array = []
+	if not boss.is_empty():
+		boss["lane"] = 1
+		boss["row"] = "front" if rest.is_empty() else "back"
+		boss["big"] = true
+		cells = ESCORT_CELLS.slice(0, rest.size())
+	elif not rest.is_empty():
+		cells = (_pick(ENEMY_CELLS[clampi(rest.size(), 1, 6)]) as Array).duplicate()
+	var front: Array = cells.filter(func(c): return str(c).begins_with("f"))
+	var back: Array = cells.filter(func(c): return str(c).begins_with("b"))
+	var order: Array = rest.filter(func(u): return not prefers_back(u)) + rest.filter(prefers_back)
+	for u in order:
+		var pool: Array = back if (prefers_back(u) and not back.is_empty()) or front.is_empty() else front
+		if pool.is_empty():
+			break
+		set_cell(u, str(pool.pop_front()))
+	update_rows(list)
+
+
+static func prefers_back(u: Dictionary) -> bool:
+	return str(u.get("ai", "")) in ["caster", "support"] or sprite_type(u) in ["mage", "spirit"]
+
+
+static func lanes_of(u: Dictionary) -> Array:
+	return [0, 1, 2] if bool(u.get("big", false)) else [int(u.get("lane", 1))]
+
+
+static func cell_distance(a: Dictionary, b: Dictionary) -> int:
+	var best := 9
+	for la in lanes_of(a):
+		for lb in lanes_of(b):
+			best = mini(best, absi(int(la) - int(lb)))
+	return best + (0 if str(a.get("row", "front")) == str(b.get("row", "front")) else 1)
+
+
+static func shape_targets(info: Dictionary, primary: Dictionary, foes: Array) -> Array:
+	var shape := str(info.get("shape", ""))
+	info.erase("splash")
+	if shape == "" or primary.is_empty() or str(info.get("target", "")) != "enemy":
+		return [primary]
+	var out: Array = [primary]
+	var splash := {}
+	if shape == "line":
+		var lane := int(primary.get("lane", 1))
+		out = foes.filter(func(u): return u["alive"] and lanes_of(u).has(lane))
+		if not out.has(primary):
+			out.append(primary)
+		out.sort_custom(func(a, b): return str(a.get("row", "front")) == "front" and str(b.get("row", "front")) != "front")
+		for i in range(1, out.size()):
+			splash[int(out[i]["uid"])] = LINE_FALLOFF
+	elif shape == "blast":
+		for u in foes:
+			if u != primary and u["alive"] and cell_distance(u, primary) <= 1:
+				out.append(u)
+				splash[int(u["uid"])] = BLAST_FALLOFF
+	info["splash"] = splash
+	return out
 
 
 static func is_melee(info: Dictionary) -> bool:
@@ -1337,7 +1432,8 @@ static func begin_round(units: Array) -> void:
 		u["dmg_round"] = 0
 		u["defend"] = false
 		u["stun_fresh"] = false
-	update_rows(units.filter(func(u): return u["side"] == "ally"))
+	for side in ["ally", "enemy"]:
+		update_rows(units.filter(func(u): return u["side"] == side))
 
 
 static func end_round(u: Dictionary) -> Dictionary:
@@ -1388,7 +1484,7 @@ static func end_round(u: Dictionary) -> Dictionary:
 
 static func action_priority(act: Dictionary) -> float:
 	var kind := str(act.get("kind", ""))
-	if kind in ["item", "swap", "row", "flee"]:
+	if kind in ["item", "swap", "move", "flee"]:
 		return PRI_ITEM
 	if kind == "combo":
 		return PRI_COMBO

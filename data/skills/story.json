@@ -203,7 +203,7 @@
   "charged": true
  },
  "e_canhao_cinza": {
-  "id": "e_canhao_cinza",
+  "id": "e_canhao_cinza", "shape": "line",
   "name": {
    "pt": "Disparo de Cinza",
    "en": "Ash Shot",
