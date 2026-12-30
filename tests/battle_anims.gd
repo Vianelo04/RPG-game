@@ -26,6 +26,8 @@ var tree: SceneTree
 var battle: Node
 var shots := false
 var only := ""
+var part := 0
+var parts := 1
 var ok := 0
 var fails: Array = []
 var slow: Array = []
@@ -47,6 +49,10 @@ func run(t: SceneTree) -> void:
 	for a in OS.get_cmdline_user_args():
 		if str(a).begins_with("--only="):
 			only = str(a).substr(7)
+		if str(a).begins_with("--part="):
+			var pt := str(a).substr(7).split("/")
+			part = int(pt[0]) - 1
+			parts = maxi(1, int(pt[1]))
 	await tree.process_frame
 	Game.new_game("Aren")
 	I18n.set_lang("pt")
@@ -69,6 +75,8 @@ func run(t: SceneTree) -> void:
 	check_data()
 	if only == "" or only == "party":
 		for i in SETS.size():
+			if i % parts != part:
+				continue
 			await party_set(SETS[i], i)
 	if only == "" or only == "enemies":
 		await enemy_pass()
@@ -76,7 +84,8 @@ func run(t: SceneTree) -> void:
 		Settings.speed = 1
 		Settings.battle_anim = "fast"
 		Settings.apply()
-		await fast_pass()
+		if part == 0:
+			await fast_pass()
 		Settings.battle_anim = "full"
 	print("BATTLE_ANIMS ok=%d fails=%d slow=%d missing=%d worst=%.2fs fps_min=%.0f" % [ok, fails.size(), slow.size(), missing.size(), worst, fps_min if fps_min < 999.0 else -1.0])
 	if not fails.is_empty():
@@ -88,11 +97,18 @@ func run(t: SceneTree) -> void:
 	tree.quit(0 if fails.is_empty() and slow.is_empty() and missing.is_empty() else 1)
 
 
+func is_ultimate(sid: String) -> bool:
+	var sk: Dictionary = Db.skills[sid]
+	return str(sk.get("ultimate_of", "")) != "" or str(sk.get("ultimate_for", "")) != ""
+
+
 func check_data() -> void:
 	var D := BattleAnim.db()
 	for sid in Db.skills:
 		var s := str(sid)
 		var owner := s.split("_")[0]
+		if is_ultimate(s) and D.get("ultimates", {}).has(s):
+			continue
 		if owner in MEMBERS and not D.get("skills", {}).has(s) and s != "sef_recibo_falso":
 			missing.append(s)
 	for cid in Db.combos:
@@ -212,6 +228,7 @@ func timed(key: String, big: bool, c: Callable) -> void:
 	if el > (BUDGET_BIG if big else BUDGET):
 		slow.append("%s=%.1f" % [key, el])
 	ok += 1
+	print("BATTLE_ANIMS item %s %.1f" % [key, el])
 	await sleep(0.15)
 
 
@@ -245,7 +262,7 @@ func party_set(party: Array, idx: int) -> void:
 			var info := Combat.skill_info(u, str(sid), 1)
 			if info.is_empty():
 				continue
-			var big := bool((Db.skills[sid] as Dictionary).get("ultimate_of", "") != "")
+			var big := is_ultimate(str(sid))
 			await timed(str(sid), big, func(): await battle._do_skill(u, {"info": info, "targets": []}))
 			if big:
 				var uinfo := info.duplicate()
@@ -302,7 +319,12 @@ func enemy_groups() -> Array:
 
 
 func enemy_pass() -> void:
-	for grp in enemy_groups():
+	var groups := enemy_groups()
+	print("BATTLE_ANIMS groups=%d" % groups.size())
+	for gi in groups.size():
+		if gi % parts != part:
+			continue
+		var grp: Array = groups[gi]
 		if shots and not grp.any(func(x): return SHOT_KEYS.keys().any(func(k): return str(k).begins_with(str(x) + ":") or str(k) == "phase:" + str(x))):
 			continue
 		if not await start(grp, ["aren", "brann", "mira", "sef"]):
