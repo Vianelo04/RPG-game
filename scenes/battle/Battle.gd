@@ -8,11 +8,10 @@ signal action_started(entry: Dictionary)
 signal defense_prompt(ally: Dictionary)
 signal confirm_opened
 
-const ROW_FRONT_X := 436.0
-const ROW_BACK_X := 604.0
-const ROW_STEP := 47.0
-const ROW_FULL_STEP := 55.0
-const ROW_YS := [232.0, 250.0]
+const LANE_Y := [215.0, 238.0, 261.0]
+const LANE_SKEW := 30.0
+const ALLY_X := {"front": 424.0, "back": 536.0}
+const ENEMY_X := {"front": 246.0, "back": 134.0}
 const ENEMY_SLOTS := {
 	1: [Vector2(196, 252)],
 	2: [Vector2(266, 242), Vector2(112, 262)],
@@ -21,7 +20,6 @@ const ENEMY_SLOTS := {
 	5: [Vector2(288, 236), Vector2(226, 262), Vector2(160, 236), Vector2(96, 262), Vector2(38, 236)],
 	6: [Vector2(290, 236), Vector2(236, 262), Vector2(180, 236), Vector2(124, 262), Vector2(70, 236), Vector2(24, 262)],
 }
-const MAP_ROWS := [236.0, 250.0, 228.0, 246.0, 232.0, 250.0]
 const MAP_FRONT := 238.0
 const MAP_LEFT := 14.0
 const BOSS_SLOT := Vector2(148, 262)
@@ -68,6 +66,7 @@ var stage: Node2D
 var bg_root: Node2D
 var bg_layers: Array = []
 var units_root: Node2D
+var ground_marks: BattleHud.GroundMarks
 var fx_root: Node2D
 var pop_root: Node2D
 var darken: ColorRect
@@ -124,6 +123,7 @@ func _ready() -> void:
 	hud_layer.layer = 10
 	add_child(hud_layer)
 	hud = BattleHud.new()
+	ground_marks.hud = hud
 	hud.battle = self
 	hud_layer.add_child(hud)
 	Music.play("boss" if is_boss else "battle")
@@ -236,6 +236,8 @@ func _build_stage() -> void:
 	floor_shade.size = Vector2(720, 156)
 	floor_shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bg_root.add_child(floor_shade)
+	ground_marks = BattleHud.GroundMarks.new()
+	stage.add_child(ground_marks)
 	units_root = Node2D.new()
 	units_root.name = "Units"
 	units_root.y_sort_enabled = true
@@ -283,6 +285,8 @@ func _build_units() -> void:
 			seen[id] = int(seen.get(id, 0)) + 1
 			e["name"] = "%s %s" % [e["name"], char(64 + int(seen[id]))]
 		enemies.append(e)
+	Combat.place_allies(allies)
+	Combat.place_enemies(enemies)
 	for u in all_units():
 		_make_view(u)
 	layout()
@@ -361,24 +365,28 @@ func layout() -> void:
 		v._apply()
 
 
-func ally_homes() -> Dictionary:
-	var front: Array = allies.filter(func(u): return str(u.get("row", "front")) == "front")
-	var back: Array = allies.filter(func(u): return str(u.get("row", "front")) != "front")
-	var out := {}
-	var step := ROW_STEP if not front.is_empty() and not back.is_empty() else ROW_FULL_STEP
-	for i in front.size():
-		out[int(front[i]["uid"])] = Vector2(ROW_FRONT_X + step * i, ROW_YS[i % 2])
-	for i in back.size():
-		out[int(back[i]["uid"])] = Vector2(ROW_BACK_X - step * (back.size() - 1 - i), ROW_YS[(i + front.size()) % 2])
-	return out
+func cell_pos(side: String, row: String, lane: int) -> Vector2:
+	if side == "ally":
+		return Vector2(float(ALLY_X[row]) + LANE_SKEW * lane, LANE_Y[lane])
+	return Vector2(float(ENEMY_X[row]) - LANE_SKEW * lane, LANE_Y[lane])
+
+
+func lane_y(side: String, list: Array) -> float:
+	for u in list:
+		if not u.get("big", false):
+			return cell_pos(side, "front", int(u["lane"])).y
+	return LANE_Y[1]
+
+
+func _place_view(u: Dictionary, p: Vector2) -> void:
+	var v := view(u)
+	if v:
+		v.home = Vector2(roundf(p.x - v.cx()), p.y)
 
 
 func _ally_layout() -> void:
-	var homes := ally_homes()
 	for a in allies:
-		var v := view(a)
-		if v:
-			v.home = homes[int(a["uid"])]
+		_place_view(a, cell_pos("ally", str(a["row"]), int(a["lane"])))
 
 
 func _slide_homes(before: Dictionary, skip: Array = []) -> void:
@@ -403,75 +411,32 @@ func _homes_now() -> Dictionary:
 
 func _map_layout() -> void:
 	_ally_layout()
-	var list: Array = []
-	var boss_v: BattleUnit = null
+	var boss: Dictionary = {}
 	for e in enemies:
-		var ev := view(e)
-		if ev == null:
+		if e.get("boss", false) and view(e):
+			boss = e
+			break
+	var shift := 0.0
+	if not boss.is_empty():
+		var bv := view(boss)
+		var bw := bv.width()
+		var alone := enemies.size() == 1
+		boss["big"] = bw > 84.0 or alone
+		var bx := MAP_LEFT + bw * 0.5 + 6.0
+		if bw <= 110.0 or alone:
+			bx = clampf(MAP_FRONT - (50.0 if alone else 104.0) - bw * 0.5, 30.0 + bw * 0.5, 210.0)
+		_place_view(boss, Vector2(bx, 244.0))
+		shift = clampf(bx + bw * 0.5 + 6.0 - float(ENEMY_X["front"]), 0.0, 60.0)
+	for e in enemies:
+		if e == boss:
 			continue
-		if e.get("boss", false) and boss_v == null:
-			boss_v = ev
-		else:
-			list.append(ev)
-	var front := MAP_FRONT
-	var left := MAP_LEFT
-	if boss_v != null:
-		var bw := boss_v.width()
-		if bw > 110.0 and not list.is_empty():
-			var bxl := MAP_LEFT + bw * 0.5 + 6.0
-			boss_v.home = Vector2(roundf(bxl - boss_v.cx()), 244.0)
-			_map_line(list, MAP_FRONT + 36.0 + float(maxi(list.size() - 2, 0)) * 10.0, bxl + bw * 0.5 - bw * 0.36, [252.0, 238.0, 258.0, 242.0])
-			for v0 in views.values():
-				v0._apply()
-			return
-		var bx := clampf(MAP_FRONT - 84.0 - bw * 0.5, 30.0 + bw * 0.5, 180.0) if not list.is_empty() else clampf(MAP_FRONT - 50.0 - bw * 0.5, 30.0 + bw * 0.5, 210.0)
-		boss_v.home = Vector2(bx - boss_v.cx(), 246.0)
-		var bl := bx - bw * 0.5
-		var br := bx + bw * 0.5
-		var fwd: Array = []
-		var back: Array = []
-		for i in list.size():
-			if i % 2 == 0 or bl < 90.0:
-				fwd.append(list[i])
-			else:
-				back.append(list[i])
-		_map_line(fwd, MAP_FRONT + float(maxi(fwd.size() - 2, 0)) * 12.0, maxf(br - 24.0, 150.0), [232.0, 250.0])
-		_map_line(back, maxf(bl + 24.0, 70.0), left, [228.0, 248.0])
-	else:
-		_map_line(list, front + float(maxi(list.size() - 3, 0)) * 12.0, left, MAP_ROWS)
+		var p := cell_pos("enemy", str(e["row"]), int(e["lane"]))
+		var ev := view(e)
+		if ev and str(e["row"]) == "back":
+			p.x = maxf(p.x, 8.0 + ev.width() * 0.5)
+		_place_view(e, p + Vector2(shift, 0))
 	for v in views.values():
 		v._apply()
-
-
-func _map_line(list: Array, right: float, left: float, rows: Array) -> void:
-	var n := list.size()
-	if n == 0:
-		return
-	var xs: Array = []
-	var x := 0.0
-	var prev_w := 0.0
-	for i in n:
-		var v: BattleUnit = list[i]
-		var w := v.width()
-		if i > 0:
-			x -= maxf(46.0, (prev_w + w) * 0.5 * 0.92)
-		xs.append(x)
-		prev_w = w
-	var w0: float = (list[0] as BattleUnit).width()
-	var wl: float = (list[n - 1] as BattleUnit).width()
-	var span: float = -float(xs[n - 1])
-	var room := (right - w0 * 0.5) - (left + wl * 0.5)
-	var k := 1.0
-	if span > room and span > 0.0:
-		k = room / span
-	var x0 := right - w0 * 0.5
-	if n == 1:
-		x0 = minf(x0, (right + left) * 0.5 + 10.0)
-	for i in n:
-		var v2: BattleUnit = list[i]
-		var cxp := x0 + float(xs[i]) * k
-		var ry: float = rows[i % rows.size()] if n > 1 else 244.0
-		v2.home = Vector2(roundf(cxp - v2.cx()), ry)
 
 
 func outcome() -> String:
@@ -758,8 +723,8 @@ func _resolve_round(entries: Array) -> void:
 				var nu: Dictionary = await _do_swap(actor, e)
 				if not nu.is_empty():
 					nu["acted"] = true
-			"row":
-				await _do_row(actor)
+			"move":
+				await _do_move(actor, e)
 			"flee":
 				var fled: bool = await _do_flee()
 				if fled:
@@ -1248,8 +1213,11 @@ func _do_skill(actor: Dictionary, act: Dictionary) -> void:
 		targets = [actor]
 	info = info.duplicate()
 	var offensive: bool = str(info.get("type", "")) in ["physical", "magical"]
+	var shaped := str(info.get("shape", "")) != "" and str(info.get("target", "")) == "enemy"
+	if shaped:
+		targets = Combat.shape_targets(info, targets[0], enemies if actor["side"] == "ally" else allies)
 	if offensive:
-		info["n_targets"] = targets.size()
+		info["n_targets"] = 1 if shaped else targets.size()
 	if actor["side"] == "ally":
 		await tut("battle_attack" if info.get("basic", false) else "battle_skill")
 	if info.get("basic", false):
@@ -1295,6 +1263,8 @@ func _do_skill(actor: Dictionary, act: Dictionary) -> void:
 			ca.setup(actor, info, targets)
 			ca.vars = (cs.get("vars", {}) as Dictionary).duplicate()
 			await ca.run_seq(cs["seq"])
+	if shaped and str(info["shape"]) == "line":
+		await _step_to_lane(actor, targets)
 	if not spec.is_empty():
 		last_anim = BattleAnim.new(self)
 		await last_anim.run(actor, info, targets, spec)
@@ -1339,9 +1309,21 @@ func _do_skill(actor: Dictionary, act: Dictionary) -> void:
 			popup(actor, "+%d SP" % gain, Color("#b8f07a"))
 	var av := view(actor)
 	if av:
+		if shaped and av.off.length() > 1.0:
+			av.move_to(Vector2.ZERO, 0.22, 0.0, Tween.TRANS_QUAD, Tween.EASE_OUT)
 		av.rest_pose()
 	hud.refresh_all()
 	await wait(0.15 if Settings.battle_anim == "full" else 0.06)
+
+
+func _step_to_lane(actor: Dictionary, targets: Array) -> void:
+	var av := view(actor)
+	if av == null or targets.is_empty():
+		return
+	var dy := lane_y(str(targets[0]["side"]), targets) - av.home.y
+	if absf(dy) < 2.0:
+		return
+	await av.move_to(Vector2(av.facing * 14.0, dy), 0.2, 0.0, Tween.TRANS_QUAD, Tween.EASE_IN_OUT).finished
 
 
 func _hit(actor: Dictionary, info: Dictionary, t: Dictionary, fx_kind: String = "", parts: int = 1, quiet: bool = false) -> Dictionary:
@@ -2105,6 +2087,8 @@ func _do_swap(actor: Dictionary, act: Dictionary) -> Dictionary:
 	nu["slot"] = idx
 	var before := _homes_now()
 	allies[idx] = nu
+	nu["row"] = actor["row"]
+	nu["lane"] = actor["lane"]
 	Combat.update_rows(allies)
 	var nv := view(nu)
 	if nv == null:
@@ -2149,7 +2133,7 @@ func _reserve_enter() -> void:
 		allies.append(nu)
 		if view(nu) == null:
 			_make_view(nu)
-	Combat.update_rows(allies)
+	Combat.place_allies(allies)
 	layout()
 	for i in allies.size():
 		var v := view(allies[i])
@@ -2170,14 +2154,25 @@ func _reserve_enter() -> void:
 	await wait(0.5)
 
 
-func _do_row(actor: Dictionary) -> void:
+func _do_move(actor: Dictionary, act: Dictionary) -> void:
+	var row := str(act.get("row", actor["row"]))
+	var lane := int(act.get("lane", actor["lane"]))
 	var before := _homes_now()
-	actor["row"] = "back" if str(actor.get("row", "front")) == "front" else "front"
+	for a in allies:
+		if a != actor and str(a["row"]) == row and int(a["lane"]) == lane:
+			if not a["alive"]:
+				hud.banner(I18n.t("move_blocked"), Color("#ff8a8a"), 1.0)
+				await wait(0.6)
+				return
+			a["row"] = actor["row"]
+			a["lane"] = actor["lane"]
+	actor["row"] = row
+	actor["lane"] = lane
 	Combat.update_rows(allies)
 	Sfx.play("confirm")
 	layout()
 	_slide_homes(before)
-	hud.banner(BattleText.tx("row_" + str(actor["row"]), {"name": actor["name"]}), Color("#bff4ff"), 1.0)
+	hud.banner(I18n.t("move_done", {"name": actor["name"]}), Color("#bff4ff"), 1.0)
 	hud.rebuild_cards()
 	await wait(0.6)
 	BattleFx.burst(fx_root, view(actor).feet(), "dust", 6)

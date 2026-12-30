@@ -330,6 +330,14 @@ func pos(at: String, tv: BattleUnit, st: Dictionary) -> Vector2:
 	return p
 
 
+func piercing() -> bool:
+	return str(info.get("shape", "")) == "line" and str(info.get("target", "")) == "enemy"
+
+
+func lane_end(from: Vector2) -> Vector2:
+	return Vector2(700.0 if v.facing > 0.0 else -60.0, from.y)
+
+
 func each_list(st: Dictionary, at: String) -> Array:
 	var each_d: bool = at.begins_with("t")
 	if bool(g(st, "each", each_d)):
@@ -707,15 +715,25 @@ func ghosts(dur: float, col: Color) -> void:
 		await b.wait(0.045)
 
 
+func move_targets() -> Array:
+	var l := live_targets() if not live_targets().is_empty() else targets
+	return l.slice(0, 1) if str(info.get("shape", "")) == "blast" else l
+
+
 func move_dest(st: Dictionary) -> Vector2:
 	var to := gs(st, "to", "target")
 	var gap := gf(st, "gap", 0.3)
 	var d := Vector2.ZERO
+	if piercing() and to == "target":
+		var last: BattleUnit = tviews()[-1] if not tviews().is_empty() else null
+		if last:
+			var lx := last.home.x + last.cx() + v.facing * (last.width() * 0.5 + v.width() * 0.4)
+			return Vector2(clampf(lx, 24.0, 616.0) - v.home.x - v.cx(), last.home.y - v.home.y + 1.0)
 	match to:
 		"target":
-			d = b.approach_offset(actor, live_targets() if not live_targets().is_empty() else targets, gap)
+			d = b.approach_offset(actor, move_targets(), gap)
 		"mid":
-			d = b.approach_offset(actor, live_targets() if not live_targets().is_empty() else targets, gap) * gf(st, "k", 0.5)
+			d = b.approach_offset(actor, move_targets(), gap) * gf(st, "k", 0.5)
 		"behind":
 			var tv: BattleUnit = tviews()[0] if not tviews().is_empty() else null
 			if tv:
@@ -951,10 +969,14 @@ func op_hit(st: Dictionary) -> void:
 		if st.has(mk):
 			mod[mk] = g(st, mk)
 	b.hit_mod = mod
+	var nth := 0
 	for t in targets:
 		var tv: BattleUnit = b.view(t)
 		if tv == null or tv.gone:
 			continue
+		nth += 1
+		if nth > 1 and piercing():
+			await b.wait(0.09 * tempo)
 		if not damaging or pe.has("none"):
 			impact_fx(st, tv, false)
 			tv.hurt(v.facing, 0.5, el)
@@ -1039,6 +1061,10 @@ func op_proj(st: Dictionary) -> void:
 	var from_s := gs(st, "from", "hand")
 	var to_s := gs(st, "to", "target")
 	var tl := each_list(st, to_s)
+	var pierce := piercing() and to_s == "target" and path in ["line", "arc"]
+	if pierce:
+		tl = tl.slice(0, 1)
+		path = "line"
 	var total := 0.0
 	for k in count:
 		for tv in tl:
@@ -1054,6 +1080,12 @@ func op_proj(st: Dictionary) -> void:
 			elif path == "ground":
 				a = v.feet() + Vector2(v.cx() + v.facing * 20.0, 0)
 				z = (tv.feet() + Vector2(tv.cx(), 0)) if tv else mid_of(true)
+			if pierce:
+				var reach := maxf(20.0, absf(z.x - a.x))
+				a.y = z.y
+				var far := lane_end(a)
+				launch(st, name, path, a, far, dur * absf(far.x - a.x) / reach, 0.0, a, k * gap)
+				continue
 			var ctrl := a.lerp(z, 0.5) + Vector2(randf_range(-40, 40), randf_range(-90, -30))
 			launch(st, name, path, a, z, dur, gf(st, "arc", 20.0), ctrl, k * gap)
 		total = k * gap + dur
@@ -1111,10 +1143,16 @@ func launch(st: Dictionary, name: String, path: String, a: Vector2, z: Vector2, 
 func op_beam(st: Dictionary) -> void:
 	var from_s := gs(st, "from", "hand")
 	var dur := gf(st, "dur", 0.5) * tempo
-	for tv in each_list(st, gs(st, "to", "target")):
+	var blist := each_list(st, gs(st, "to", "target"))
+	if piercing():
+		blist = blist.slice(0, 1)
+	for tv in blist:
 		var bm := BattleFx.FxBeamH.new()
 		bm.a = pos(from_s, tv, {"dx": gf(st, "fdx", 0.0), "dy": gf(st, "fdy", 0.0)})
 		bm.b = pos(gs(st, "to", "target"), tv, {"dx": gf(st, "dx", 0.0), "dy": 0.0})
+		if piercing():
+			bm.a.y = bm.b.y
+			bm.b = lane_end(bm.a)
 		var ek := gs(st, "c", el if el != "none" else "ice")
 		bm.cols = BattleFx.colors(ek)
 		bm.width = gf(st, "wd", 10.0)

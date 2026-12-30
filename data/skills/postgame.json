@@ -65,7 +65,7 @@
   "priority": 0
  },
  "lyra_lanca_aurora": {
-  "id": "lyra_lanca_aurora",
+  "id": "lyra_lanca_aurora", "shape": "line",
   "name": {
    "pt": "Lança da Aurora",
    "en": "Aurora Lance",

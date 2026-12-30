@@ -584,8 +584,11 @@ func do_skill(actor: Dictionary, info_in: Dictionary, targets_in: Array, allies:
 	if targets.is_empty():
 		targets = [actor]
 	var offensive: bool = str(info.get("type", "")) in ["physical", "magical"]
+	var shaped := str(info.get("shape", "")) != "" and str(info.get("target", "")) == "enemy"
+	if shaped:
+		targets = Combat.shape_targets(info, targets[0], foes)
 	if offensive:
-		info["n_targets"] = targets.size()
+		info["n_targets"] = 1 if shaped else targets.size()
 	if not info.get("basic", false):
 		Combat.pay(actor, info)
 	var def_target: Dictionary = {}
@@ -625,6 +628,8 @@ func fight(enemy_ids: Array, boss_fight: bool, stats: Dictionary) -> Dictionary:
 	var enemies := []
 	for i in enemy_ids.size():
 		enemies.append(Combat.make_enemy(str(enemy_ids[i]), i))
+	Combat.place_allies(allies)
+	Combat.place_enemies(enemies)
 	var units := allies + enemies
 	var hp0 := 0.0
 	var mx := 0.0
