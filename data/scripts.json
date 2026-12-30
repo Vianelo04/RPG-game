@@ -10650,696 +10650,614 @@
     ],
     "boss": true,
     "bg": "ruins",
-    "canFlee": false
+    "canFlee": false,
+    "finale": true
    },
    "win": [
     {
-     "shake": 0.8
+     "shake": 1
+    },
+    {
+     "sfx": "heal"
+    },
+    {
+     "narrate": {
+      "pt": "A cinza se desfaz em flocos dourados. No centro do santuário, Caelum está de joelhos, humano outra vez, as mãos abertas como quem finalmente solta algo pesado.",
+      "en": "The ash breaks apart into golden flakes. At the heart of the sanctum, Caelum kneels, human again, hands open like someone finally letting go of something heavy.",
+      "it": "La cenere si sfalda in fiocchi dorati. Al centro del santuario, Caelum è in ginocchio, di nuovo umano, le mani aperte come chi finalmente lascia andare qualcosa di pesante.",
+      "es": "La ceniza se deshace en copos dorados. En el centro del santuario, Caelum está de rodillas, humano otra vez, con las manos abiertas como quien por fin suelta algo pesado.",
+      "ja": "灰は金色の欠片となって崩れていく。聖域の中心で、カエルムは再び人の姿で膝をつき、重いものをやっと手放した人のように両手を開いていた。"
+     }
+    },
+    {
+     "script": "lg_final_depois"
     },
     {
      "say": "caelum_herald",
-     "expr": "hurt",
+     "expr": "sad",
      "text": {
-      "pt": "Ainda... não. Se eu cair agora, o céu volta a cobrar. Que a cinza termine o que comecei!",
-      "en": "Not... yet. If I fall now, the sky will start collecting again. Let the ash finish what I began!",
-      "it": "Non... ancora. Se cado adesso, il cielo tornerà a riscuotere. Che la cenere finisca ciò che ho iniziato!",
-      "es": "Todavía... no. Si caigo ahora, el cielo volverá a cobrar. ¡Que la ceniza termine lo que empecé!",
-      "ja": "まだ……だ。今倒れれば、空はまた代償を取り立てる。灰よ、私が始めたことを終わらせろ！"
+      "pt": "A aurora vai pedir um guardião, {hero}. Sempre pede.",
+      "en": "The aurora will ask for a guardian, {hero}. It always does.",
+      "it": "L'aurora chiederà un guardiano, {hero}. Lo chiede sempre.",
+      "es": "La aurora pedirá un guardián, {hero}. Siempre lo pide.",
+      "ja": "オーロラは守護者を求めるよ、{hero}。いつだってそうだ。"
      }
-    },
-    {
-     "sfx": "debuff"
-    },
-    {
-     "shake": 1.2
-    },
-    {
-     "narrate": {
-      "pt": "A cinza do mundo inteiro se ergue em espiral e envolve o monge. O que resta dele já não tem rosto: apenas um vazio com a forma de um homem cansado.",
-      "en": "The ash of the whole world rises in a spiral and wraps around the monk. What remains of him no longer has a face: only a void shaped like a tired man.",
-      "it": "La cenere del mondo intero si alza a spirale e avvolge il monaco. Ciò che resta di lui non ha più volto: solo un vuoto con la forma di un uomo stanco.",
-      "es": "La ceniza del mundo entero se alza en espiral y envuelve al monje. Lo que queda de él ya no tiene rostro: solo un vacío con la forma de un hombre cansado.",
-      "ja": "世界中の灰が渦を巻いて立ち上り、修道士を包み込む。残ったものにもう顔はない。疲れ果てた男の形をした虚無だけだ。"
-     }
-    },
-    {
-     "if": {
-      "flag": "lyra_freed"
-     },
-     "then": [
-      {
-       "narrate": {
-        "pt": "De longe, por cima do vento, alguém canta: \"Dorme, pequena brasa...\"",
-        "en": "From far away, above the wind, someone is singing: \"Sleep, little ember...\"",
-        "it": "Da lontano, sopra il vento, qualcuno canta: \"Dormi, piccola brace...\"",
-        "es": "A lo lejos, por encima del viento, alguien canta: \"Duerme, pequeña brasa...\"",
-        "ja": "遠く、風の上で誰かが歌っている。「眠れ、小さな残り火よ……」"
-       }
-      }
-     ],
-     "else": []
     },
     {
      "say": "aren",
-     "expr": "determined",
+     "expr": "happy",
      "text": {
-      "pt": "Pessoal... comigo. Dessa vez ninguém segura a luz sozinho!",
-      "en": "Everyone... with me. This time nobody holds the light alone!",
-      "it": "Tutti... con me. Stavolta nessuno regge la luce da solo!",
-      "es": "Todos... conmigo. ¡Esta vez nadie sostiene la luz solo!",
-      "ja": "みんな……一緒に。今度は、誰もひとりで光を抱えたりしない！"
+      "pt": "Então ela vai ter vários. Um pouco de cada um de nós, todo dia, em vez de alguém inteiro de uma vez. Foi isso que a inscrição quis dizer.",
+      "en": "Then it will have many. A little of each of us, every day, instead of one person all at once. That is what the inscription meant.",
+      "it": "Allora ne avrà tanti. Un po' di ciascuno di noi, ogni giorno, invece di una persona intera in una volta. È questo che voleva dire l'iscrizione.",
+      "es": "Entonces tendrá muchos. Un poco de cada uno de nosotros, cada día, en lugar de alguien entero de una vez. Eso quería decir la inscripción.",
+      "ja": "なら、守護者はたくさんいればいい。誰かひとりを一度に差し出すんじゃなく、僕たちみんなが毎日少しずつ。碑文はそういう意味だったんだ。"
      }
     },
     {
+     "say": "caelum_herald",
+     "expr": "happy",
+     "text": {
+      "pt": "Ninguém sozinho... Eu esqueci a parte mais simples. Obrigado, pequena brasa.",
+      "en": "Nobody alone... I forgot the simplest part. Thank you, little ember.",
+      "it": "Nessuno da solo... Ho dimenticato la parte più semplice. Grazie, piccola brace.",
+      "es": "Nadie solo... Olvidé la parte más sencilla. Gracias, pequeña brasa.",
+      "ja": "誰もひとりじゃない……一番簡単なことを忘れていた。ありがとう、小さな残り火。"
+     }
+    },
+    {
+     "npcHide": "caelum_final"
+    },
+    {
+     "flag": "aurora_rekindled"
+    },
+    {
+     "fame": 25
+    },
+    {
+     "questNotify": {
+      "type": "flag",
+      "flag": "aurora_rekindled"
+     }
+    },
+    {
+     "journal": "j_aurora"
+    },
+    {
+     "music": "title"
+    },
+    {
      "narrate": {
-      "pt": "Um fio de aurora atravessa a cinza e envolve o grupo. As feridas se fecham, o fôlego volta. Ninguém está sozinho.",
-      "en": "A thread of aurora pierces the ash and wraps around the party. Wounds close, breath returns. No one stands alone.",
-      "it": "Un filo d'aurora attraversa la cenere e avvolge il gruppo. Le ferite si chiudono, il fiato ritorna. Nessuno è solo.",
-      "es": "Un hilo de aurora atraviesa la ceniza y envuelve al grupo. Las heridas se cierran, el aliento vuelve. Nadie está solo.",
-      "ja": "一筋のオーロラが灰を貫き、仲間たちを包みこむ。傷はふさがり、息が戻る。誰も一人じゃない。"
+      "pt": "Naquela noite, pela primeira vez em cinco anos, a aurora acendeu inteira sobre Valdoria. Verde, dourada, violeta. E em cada casa, alguém olhou para cima.",
+      "en": "That night, for the first time in five years, the aurora lit up whole over Valdoria. Green, gold, violet. And in every house, someone looked up.",
+      "it": "Quella notte, per la prima volta in cinque anni, l'aurora si accese intera sopra Valdoria. Verde, dorata, viola. E in ogni casa, qualcuno alzò lo sguardo.",
+      "es": "Esa noche, por primera vez en cinco años, la aurora se encendió entera sobre Valdoria. Verde, dorada, violeta. Y en cada casa, alguien miró hacia arriba.",
+      "ja": "その夜、五年ぶりにオーロラがヴァルドリアの空いっぱいに灯った。緑、金、紫。そしてどの家でも、誰かが空を見上げた。"
+     }
+    },
+    {
+     "title_card": {
+      "text": {
+       "pt": "Epílogo — A Festa da Aurora",
+       "en": "Epilogue — The Aurora Festival",
+       "it": "Epilogo — La Festa dell'Aurora",
+       "es": "Epílogo — La Fiesta de la Aurora",
+       "ja": "エピローグ　オーロラの祭り"
+      }
+     }
+    },
+    {
+     "warp": {
+      "map": "vila_aurora",
+      "x": 20,
+      "y": 18,
+      "dir": "down"
      }
     },
     {
      "heal": true
     },
     {
-     "battle": {
-      "enemies": [
-       "caelum_arauto"
+     "music": "town"
+    },
+    {
+     "narrate": {
+      "pt": "Três dias depois, Vila Aurora não cabe em si. Há lanternas em cada janela, guirlandas de flores de vagalume na cerca do Dario e cheiro de pão de mel no ar. Pela primeira vez em cinco anos, ninguém olha para o céu com medo.",
+      "en": "Three days later, Aurora Village can hardly contain itself. There are lanterns in every window, garlands of firefly blossoms on Dario's fence and the smell of honey bread in the air. For the first time in five years, no one looks at the sky in fear.",
+      "it": "Tre giorni dopo, Villa Aurora non sta più nella pelle. Lanterne a ogni finestra, ghirlande di fiori di lucciola sul recinto di Dario e profumo di pane al miele nell'aria. Per la prima volta in cinque anni, nessuno guarda il cielo con paura.",
+      "es": "Tres días después, Villa Aurora no cabe en sí. Hay faroles en cada ventana, guirnaldas de flores de luciérnaga en la cerca de Dario y olor a pan de miel en el aire. Por primera vez en cinco años, nadie mira al cielo con miedo.",
+      "ja": "三日後、オーロラ村はお祭り騒ぎだった。どの窓にもランタンが灯り、ダリオの柵には蛍花の花輪が掛けられ、蜂蜜パンの香りが村じゅうに漂う。五年ぶりに、空を怖がって見上げる者は一人もいなかった。"
+     }
+    },
+    {
+     "crowd": {
+      "chars": [
+       "tito",
+       "dario",
+       "ivone",
+       "aldea",
+       "aldeao"
       ],
-      "boss": true,
-      "bg": "void",
-      "canFlee": false
-     },
-     "win": [
-      {
-       "shake": 1
-      },
-      {
-       "sfx": "heal"
-      },
-      {
-       "narrate": {
-        "pt": "A cinza se desfaz em flocos dourados. No centro do santuário, Caelum está de joelhos, humano outra vez, as mãos abertas como quem finalmente solta algo pesado.",
-        "en": "The ash breaks apart into golden flakes. At the heart of the sanctum, Caelum kneels, human again, hands open like someone finally letting go of something heavy.",
-        "it": "La cenere si sfalda in fiocchi dorati. Al centro del santuario, Caelum è in ginocchio, di nuovo umano, le mani aperte come chi finalmente lascia andare qualcosa di pesante.",
-        "es": "La ceniza se deshace en copos dorados. En el centro del santuario, Caelum está de rodillas, humano otra vez, con las manos abiertas como quien por fin suelta algo pesado.",
-        "ja": "灰は金色の欠片となって崩れていく。聖域の中心で、カエルムは再び人の姿で膝をつき、重いものをやっと手放した人のように両手を開いていた。"
-       }
-      },
-      {
-       "script": "lg_final_depois"
-      },
-      {
-       "say": "caelum_herald",
-       "expr": "sad",
-       "text": {
-        "pt": "A aurora vai pedir um guardião, {hero}. Sempre pede.",
-        "en": "The aurora will ask for a guardian, {hero}. It always does.",
-        "it": "L'aurora chiederà un guardiano, {hero}. Lo chiede sempre.",
-        "es": "La aurora pedirá un guardián, {hero}. Siempre lo pide.",
-        "ja": "オーロラは守護者を求めるよ、{hero}。いつだってそうだ。"
-       }
-      },
-      {
-       "say": "aren",
-       "expr": "happy",
-       "text": {
-        "pt": "Então ela vai ter vários. Um pouco de cada um de nós, todo dia, em vez de alguém inteiro de uma vez. Foi isso que a inscrição quis dizer.",
-        "en": "Then it will have many. A little of each of us, every day, instead of one person all at once. That is what the inscription meant.",
-        "it": "Allora ne avrà tanti. Un po' di ciascuno di noi, ogni giorno, invece di una persona intera in una volta. È questo che voleva dire l'iscrizione.",
-        "es": "Entonces tendrá muchos. Un poco de cada uno de nosotros, cada día, en lugar de alguien entero de una vez. Eso quería decir la inscripción.",
-        "ja": "なら、守護者はたくさんいればいい。誰かひとりを一度に差し出すんじゃなく、僕たちみんなが毎日少しずつ。碑文はそういう意味だったんだ。"
-       }
-      },
-      {
-       "say": "caelum_herald",
-       "expr": "happy",
-       "text": {
-        "pt": "Ninguém sozinho... Eu esqueci a parte mais simples. Obrigado, pequena brasa.",
-        "en": "Nobody alone... I forgot the simplest part. Thank you, little ember.",
-        "it": "Nessuno da solo... Ho dimenticato la parte più semplice. Grazie, piccola brace.",
-        "es": "Nadie solo... Olvidé la parte más sencilla. Gracias, pequeña brasa.",
-        "ja": "誰もひとりじゃない……一番簡単なことを忘れていた。ありがとう、小さな残り火。"
-       }
-      },
-      {
-       "npcHide": "caelum_final"
-      },
-      {
-       "flag": "aurora_rekindled"
-      },
-      {
-       "fame": 25
-      },
-      {
-       "questNotify": {
-        "type": "flag",
-        "flag": "aurora_rekindled"
-       }
-      },
-      {
-       "journal": "j_aurora"
-      },
-      {
-       "music": "title"
-      },
-      {
-       "narrate": {
-        "pt": "Naquela noite, pela primeira vez em cinco anos, a aurora acendeu inteira sobre Valdoria. Verde, dourada, violeta. E em cada casa, alguém olhou para cima.",
-        "en": "That night, for the first time in five years, the aurora lit up whole over Valdoria. Green, gold, violet. And in every house, someone looked up.",
-        "it": "Quella notte, per la prima volta in cinque anni, l'aurora si accese intera sopra Valdoria. Verde, dorata, viola. E in ogni casa, qualcuno alzò lo sguardo.",
-        "es": "Esa noche, por primera vez en cinco años, la aurora se encendió entera sobre Valdoria. Verde, dorada, violeta. Y en cada casa, alguien miró hacia arriba.",
-        "ja": "その夜、五年ぶりにオーロラがヴァルドリアの空いっぱいに灯った。緑、金、紫。そしてどの家でも、誰かが空を見上げた。"
-       }
-      },
-      {
-       "title_card": {
-        "text": {
-         "pt": "Epílogo — A Festa da Aurora",
-         "en": "Epilogue — The Aurora Festival",
-         "it": "Epilogo — La Festa dell'Aurora",
-         "es": "Epílogo — La Fiesta de la Aurora",
-         "ja": "エピローグ　オーロラの祭り"
-        }
-       }
-      },
-      {
-       "warp": {
-        "map": "vila_aurora",
-        "x": 20,
-        "y": 18,
-        "dir": "down"
-       }
-      },
-      {
-       "heal": true
-      },
-      {
-       "music": "town"
-      },
-      {
-       "narrate": {
-        "pt": "Três dias depois, Vila Aurora não cabe em si. Há lanternas em cada janela, guirlandas de flores de vagalume na cerca do Dario e cheiro de pão de mel no ar. Pela primeira vez em cinco anos, ninguém olha para o céu com medo.",
-        "en": "Three days later, Aurora Village can hardly contain itself. There are lanterns in every window, garlands of firefly blossoms on Dario's fence and the smell of honey bread in the air. For the first time in five years, no one looks at the sky in fear.",
-        "it": "Tre giorni dopo, Villa Aurora non sta più nella pelle. Lanterne a ogni finestra, ghirlande di fiori di lucciola sul recinto di Dario e profumo di pane al miele nell'aria. Per la prima volta in cinque anni, nessuno guarda il cielo con paura.",
-        "es": "Tres días después, Villa Aurora no cabe en sí. Hay faroles en cada ventana, guirnaldas de flores de luciérnaga en la cerca de Dario y olor a pan de miel en el aire. Por primera vez en cinco años, nadie mira al cielo con miedo.",
-        "ja": "三日後、オーロラ村はお祭り騒ぎだった。どの窓にもランタンが灯り、ダリオの柵には蛍花の花輪が掛けられ、蜂蜜パンの香りが村じゅうに漂う。五年ぶりに、空を怖がって見上げる者は一人もいなかった。"
-       }
-      },
-      {
-       "crowd": {
-        "chars": [
-         "tito",
-         "dario",
-         "ivone",
-         "aldea",
-         "aldeao"
-        ],
-        "expr": "happy"
-       }
-      },
-      {
-       "say": "tito",
-       "expr": "happy",
-       "text": {
-        "pt": "É ELE! É o {hero}! Eu disse! Eu disse pra todo mundo que ele ia salvar o céu, e ninguém acreditou no Tito!",
-        "en": "IT'S HIM! It's {hero}! I told you! I told everyone he would save the sky, and nobody believed Tito!",
-        "it": "È LUI! È {hero}! Ve l'avevo detto! L'ho detto a tutti che avrebbe salvato il cielo, e nessuno credeva a Tito!",
-        "es": "¡ES ÉL! ¡Es {hero}! ¡Lo dije! ¡Le dije a todo el mundo que salvaría el cielo, y nadie le creyó a Tito!",
-        "ja": "来た！{hero}だ！ほら言ったでしょ！空を救うのは{hero}だって、みんなに言ったのに、誰もティトを信じなかったんだ！"
-       }
-      },
-      {
-       "say": "dario",
-       "expr": "happy",
-       "text": {
-        "pt": "{hero}! O Pintado botou dois ovos hoje. Dois! Isso é homenagem de galinha, rapaz. Não se faz pra qualquer um.",
-        "en": "{hero}! Speckles laid two eggs today. Two! That's a hen's tribute, lad. She doesn't do that for just anyone.",
-        "it": "{hero}! Pezzato oggi ha fatto due uova. Due! È l'omaggio di una gallina, ragazzo. Non lo fa per chiunque.",
-        "es": "¡{hero}! Pinto puso dos huevos hoy. ¡Dos! Eso es un homenaje de gallina, muchacho. No lo hace por cualquiera.",
-        "ja": "{hero}！ブチが今日、卵を二つも産んだんだ。二つだぞ！めんどりなりの勲章さ。誰にでもするこっちゃない。"
-       }
-      },
-      {
-       "say": "ivone",
-       "expr": "happy",
-       "text": {
-        "pt": "Tudo da mercearia é por conta da casa, {hero}. ...Hoje. Só hoje. Mas é tudo.",
-        "en": "Everything in the shop is on the house, {hero}. ...Today. Only today. But everything.",
-        "it": "Tutto il negozio è offerto dalla casa, {hero}. ...Oggi. Solo oggi. Ma tutto.",
-        "es": "Todo lo de la tienda corre por cuenta de la casa, {hero}. ...Hoy. Solo hoy. Pero todo.",
-        "ja": "{hero}、今日は店の品は全部おごりだよ。……今日だけね。でも全部だよ。"
-       }
-      },
-      {
-       "say": "oswin",
-       "expr": "neutral",
-       "text": {
-        "pt": "Vim avisar que você continua atrasado para o trabalho.",
-        "en": "I came to tell you that you're still late for work.",
-        "it": "Sono venuto a dirti che sei ancora in ritardo al lavoro.",
-        "es": "Vine a decirte que sigues llegando tarde al trabajo.",
-        "ja": "言っておくが、お前はまだ仕事に遅刻中だ。"
-       }
-      },
-      {
-       "say": "oswin",
-       "expr": "happy",
-       "text": {
-        "pt": "...E que eu nunca forjei nada de que me orgulhasse tanto quanto de você, garoto.",
-        "en": "...And that I have never forged anything I was as proud of as I am of you, boy.",
-        "it": "...E che non ho mai forgiato niente di cui andassi fiero quanto vado fiero di te, ragazzo.",
-        "es": "...Y que nunca forjé nada de lo que estuviera tan orgulloso como lo estoy de ti, muchacho.",
-        "ja": "……それと、わしが打ったどんな品よりも、お前を誇りに思っとる。"
-       }
-      },
-      {
-       "say": "tova",
-       "expr": "happy",
-       "text": {
-        "pt": "Ei, mestre! Isso foi quase um elogio! Alguém anota a data!",
-        "en": "Hey, master! That was almost a compliment! Somebody write down the date!",
-        "it": "Ehi, mastro! Quello era quasi un complimento! Qualcuno si segni la data!",
-        "es": "¡Eh, maestro! ¡Eso fue casi un cumplido! ¡Que alguien apunte la fecha!",
-        "ja": "ちょっと親方！今の、ほとんど褒め言葉じゃない！誰か日付を書いといて！"
-       }
-      },
-      {
-       "say": "edda",
-       "expr": "happy",
-       "text": {
-        "pt": "Olhe só para você. O menino que eu tirava de debaixo da mesa. Seu avô estaria explodindo de orgulho. E eu estou, na frente de todo mundo, sem vergonha nenhuma.",
-        "en": "Just look at you. The boy I used to pull out from under the table. Your grandfather would be bursting with pride. And so am I, in front of everyone, without a shred of shame.",
-        "it": "Guardati. Il bambino che tiravo fuori da sotto il tavolo. Tuo nonno scoppierebbe d'orgoglio. E io pure, davanti a tutti, senza un briciolo di vergogna.",
-        "es": "Mírate. El niño al que yo sacaba de debajo de la mesa. Tu abuelo estaría reventando de orgullo. Y yo también, delante de todos, sin ninguna vergüenza.",
-        "ja": "まあ、ごらんよ。テーブルの下から引っぱり出してたあの子がねえ。おじいさんが生きてたら、胸を張りすぎて破裂してるよ。わたしもさ。みんなの前で、恥ずかしげもなくね。"
-       }
-      },
-      {
-       "say": "aren",
-       "expr": "sad",
-       "text": {
-        "pt": "Vó... eu só fiz o que alguém tinha que fazer. E não fiz sozinho.",
-        "en": "Grandma... I only did what someone had to do. And I didn't do it alone.",
-        "it": "Nonna... ho solo fatto quello che qualcuno doveva fare. E non l'ho fatto da solo.",
-        "es": "Abuela... solo hice lo que alguien tenía que hacer. Y no lo hice solo.",
-        "ja": "ばあちゃん……僕は誰かがやらなきゃいけないことをしただけだよ。それに、一人じゃなかった。"
-       }
-      },
-      {
-       "say": "lyra",
-       "expr": "happy",
-       "text": {
-        "pt": "Naquela noite eu pedi que você ficasse escondido, porque tive medo de te perder. Hoje eu entendo: o mundo inteiro é que teria perdido. Eu tenho tanto orgulho de você, {hero}.",
-        "en": "That night I asked you to stay hidden, because I was afraid of losing you. Today I understand: it was the whole world that would have lost. I am so proud of you, {hero}.",
-        "it": "Quella notte ti chiesi di restare nascosto, perché avevo paura di perderti. Oggi capisco: era il mondo intero che avrebbe perso. Sono così fiera di te, {hero}.",
-        "es": "Aquella noche te pedí que te quedaras escondido, porque tenía miedo de perderte. Hoy lo entiendo: era el mundo entero el que habría perdido. Estoy tan orgullosa de ti, {hero}.",
-        "ja": "あの夜、隠れていてって言ったのは、あなたを失うのが怖かったから。でも今ならわかる。失うところだったのは、世界のほうだったのね。本当に誇りに思うわ、{hero}。"
-       }
-      },
-      {
-       "fame": 10
-      },
-      {
-       "narrate": {
-        "pt": "Mas a festa não termina em Vila Aurora. Quando a notícia chega ao litoral, Porto Lumen manda buscar o herói... em grifos.",
-        "en": "But the celebration does not end in Aurora Village. When the news reaches the coast, Port Lumen sends for the hero... on griffins.",
-        "it": "Ma la festa non finisce a Villa Aurora. Quando la notizia raggiunge la costa, Porto Lumen manda a prendere l'eroe... con i grifoni.",
-        "es": "Pero la fiesta no termina en Villa Aurora. Cuando la noticia llega a la costa, Puerto Lumen manda a buscar al héroe... en grifos.",
-        "ja": "だが祭りはオーロラ村だけでは終わらない。知らせが海辺に届くと、ルーメン港は英雄を迎えに来た……グリフォンに乗って。"
-       }
-      },
-      {
-       "say": "ilsa",
-       "expr": "happy",
-       "text": {
-        "pt": "A Brisa insistiu em vir buscar vocês pessoalmente. Eu só segurei as rédeas. Porto Lumen inteira está esperando, {hero}.",
-        "en": "Breeze insisted on coming to fetch you herself. I only held the reins. All of Port Lumen is waiting, {hero}.",
-        "it": "Brezza ha insistito per venire a prendervi di persona. Io ho solo tenuto le redini. Tutta Porto Lumen vi aspetta, {hero}.",
-        "es": "Brisa insistió en venir a buscaros en persona. Yo solo sujeté las riendas. Todo Puerto Lumen os espera, {hero}.",
-        "ja": "ブリーズがどうしても自分で迎えに行くって聞かなくてね。私は手綱を握ってただけ。ルーメン港のみんなが待ってるよ、{hero}。"
-       }
-      },
-      {
-       "warp": {
-        "map": "porto_lumen",
-        "x": 28,
-        "y": 18,
-        "dir": "down"
-       }
-      },
-      {
-       "music": "town"
-      },
-      {
-       "narrate": {
-        "pt": "Porto Lumen inteira está no cais. O farol do Velho Bento brilha em plena luz do dia, os barcos ostentam bandeiras com as cores da aurora, e até o vento parece ter sido convidado.",
-        "en": "All of Port Lumen has gathered on the docks. Old Bento's lighthouse shines in broad daylight, the boats fly flags in the colours of the aurora, and even the wind seems to have been invited.",
-        "it": "Tutta Porto Lumen è sul molo. Il faro del Vecchio Bento brilla in pieno giorno, le barche sventolano bandiere con i colori dell'aurora, e perfino il vento sembra essere stato invitato.",
-        "es": "Todo Puerto Lumen está en el muelle. El faro del Viejo Bento brilla a plena luz del día, los barcos lucen banderas con los colores de la aurora, y hasta el viento parece haber sido invitado.",
-        "ja": "ルーメン港の人々が総出で波止場に集まっていた。ベント爺さんの灯台は真昼から輝き、船という船にオーロラ色の旗がはためく。風まで招待されたかのようだった。"
-       }
-      },
-      {
-       "crowd": {
-        "chars": [
-         "bento",
-         "marisa",
-         "rosa",
-         "gaspar",
-         "durval",
-         "zeferina",
-         "pino",
-         "bartolomeu"
-        ],
-        "expr": "happy"
-       }
-      },
-      {
-       "say": "bento",
-       "expr": "happy",
-       "text": {
-        "pt": "Acendi o farol para você, {hero}. Uma luz para quem trouxe a luz de volta. A Marisa diz que é brega. Ela está chorando.",
-        "en": "I lit the lighthouse for you, {hero}. A light for the one who brought the light back. Marisa says it's corny. She's crying.",
-        "it": "Ho acceso il faro per te, {hero}. Una luce per chi ha riportato la luce. Marisa dice che è sdolcinato. Sta piangendo.",
-        "es": "Encendí el faro para ti, {hero}. Una luz para quien devolvió la luz. Marisa dice que es cursi. Está llorando.",
-        "ja": "お前さんのために灯台をともしたよ、{hero}。光を取り戻してくれた者への光さ。マリサはくさいって言うがね。泣いとるよ。"
-       }
-      },
-      {
-       "say": "marisa",
-       "expr": "happy",
-       "text": {
-        "pt": "Não estou nada! É maresia! ...Obrigada, {hero}. Por todos nós.",
-        "en": "I am not! It's the sea spray! ...Thank you, {hero}. For all of us.",
-        "it": "Non è vero! È la salsedine! ...Grazie, {hero}. Per tutti noi.",
-        "es": "¡Qué va! ¡Es la brisa del mar! ...Gracias, {hero}. Por todos nosotros.",
-        "ja": "泣いてないってば！潮風よ！……ありがとう、{hero}。みんなを代表して。"
-       }
-      },
-      {
-       "say": "rosa",
-       "expr": "happy",
-       "text": {
-        "pt": "Na minha taverna, {hero} não paga mais nada. Nunca. Está escrito na parede. A faca.",
-        "en": "In my tavern, {hero} never pays again. Ever. It's written on the wall. With a knife.",
-        "it": "Nella mia taverna, {hero} non paga più niente. Mai. È scritto sul muro. Col coltello.",
-        "es": "En mi taberna, {hero} no vuelve a pagar nada. Nunca. Está escrito en la pared. A cuchillo.",
-        "ja": "うちの酒場じゃ、{hero}はもう一銭も払わなくていい。永久にね。壁にナイフで刻んであるから。"
-       }
-      },
-      {
-       "say": "gaspar",
-       "expr": "happy",
-       "text": {
-        "pt": "Eu devia dinheiro a meio porto. Agora devo a você o resto da vida. É a única dívida que eu pago com gosto.",
-        "en": "I owed money to half the port. Now I owe you for the rest of my life. It's the only debt I'm glad to pay.",
-        "it": "Dovevo soldi a mezzo porto. Ora devo a te il resto della mia vita. È l'unico debito che pago volentieri.",
-        "es": "Le debía dinero a medio puerto. Ahora te debo el resto de mi vida. Es la única deuda que pago con gusto.",
-        "ja": "港の半分に借金があった俺が、今じゃ一生ぶんの借りをお前に作っちまった。喜んで返す借りなんて、これが初めてだ。"
-       }
-      },
-      {
-       "say": "pino",
-       "expr": "smirk",
-       "text": {
-        "pt": "Pino, o comerciante, tem a honra de anunciar: espadas de madeira do Herói da Aurora, autografadas! Com desconto para o próprio herói. Dez por cento. Não abuse.",
-        "en": "Pino the merchant is honoured to announce: wooden swords of the Hero of the Aurora, autographed! With a discount for the hero himself. Ten percent. Don't push it.",
-        "it": "Pino il mercante ha l'onore di annunciare: spade di legno dell'Eroe dell'Aurora, autografate! Con lo sconto per l'eroe in persona. Dieci per cento. Non approfittarne.",
-        "es": "Pino el comerciante tiene el honor de anunciar: ¡espadas de madera del Héroe de la Aurora, autografiadas! Con descuento para el propio héroe. Diez por ciento. No abuses.",
-        "ja": "商人ピーノより重大発表！「オーロラの英雄」サイン入り木剣、発売中！ご本人には特別割引、一割引き。調子に乗らないように。"
-       }
-      },
-      {
-       "say": "durval",
-       "expr": "happy",
-       "text": {
-        "pt": "O Oswin vai dizer que te ensinou tudo. Mentira. Metade foi o aço que eu te vendi.",
-        "en": "Oswin will say he taught you everything. Lies. Half of it was the steel I sold you.",
-        "it": "Oswin dirà che ti ha insegnato tutto. Bugie. Metà era l'acciaio che ti ho venduto io.",
-        "es": "Oswin dirá que te lo enseñó todo. Mentira. La mitad fue el acero que yo te vendí.",
-        "ja": "オズウィンの奴は全部自分が教えたって言うだろうが、嘘だ。半分は俺が売った鋼のおかげだ。"
-       }
-      },
-      {
-       "say": "zeferina",
-       "expr": "happy",
-       "text": {
-        "pt": "Preparei um chá que dá coragem. Mas olhando para você, acho que vou guardar para outra pessoa.",
-        "en": "I brewed a tea that grants courage. But looking at you, I think I'll save it for someone else.",
-        "it": "Ho preparato un tè che dona coraggio. Ma guardandoti, credo che lo terrò per qualcun altro.",
-        "es": "Preparé un té que da valor. Pero mirándote, creo que lo guardaré para otra persona.",
-        "ja": "勇気が出るお茶を淹れておいたのよ。でもあなたを見ていたら、ほかの誰かのために取っておくことにしたわ。"
-       }
-      },
-      {
-       "say": "bartolomeu",
-       "expr": "smirk",
-       "text": {
-        "pt": "Miau. Eu previ tudo isto, naturalmente. Profecias são fáceis quando se aposta nas pessoas certas.",
-        "en": "Meow. I foresaw all of this, naturally. Prophecy is easy when you bet on the right people.",
-        "it": "Miao. Avevo previsto tutto, naturalmente. Le profezie sono facili quando si punta sulle persone giuste.",
-        "es": "Miau. Lo preví todo, naturalmente. Las profecías son fáciles cuando se apuesta por las personas correctas.",
-        "ja": "ニャア。もちろん、すべて予言していたとも。正しい者に賭ければ、予言などたやすいものさ。"
-       }
-      },
-      {
-       "say": "mira",
-       "expr": "determined",
-       "text": {
-        "pt": "Hum. Em nome da Academia de Porto Lumen e de cada pessoa que voltou a dormir em paz... A Academia pediu que eu lesse isto. Eu. Que antes não conseguia nem pedir um livro em voz alta.",
-        "en": "Ahem. On behalf of the Lumen Academy and of everyone who can sleep in peace again... The Academy asked me to read this. Me. Who once couldn't even ask for a book out loud.",
-        "it": "Ehm. A nome dell'Accademia di Porto Lumen e di ogni persona che è tornata a dormire in pace... L'Accademia ha chiesto a me di leggerlo. A me. Che un tempo non riuscivo nemmeno a chiedere un libro ad alta voce.",
-        "es": "Ejem. En nombre de la Academia de Puerto Lumen y de cada persona que volvió a dormir en paz... La Academia me pidió que leyera esto. A mí. Que antes no podía ni pedir un libro en voz alta.",
-        "ja": "え、えっと。ルーメン学院と、また安心して眠れるようになったすべての人を代表して……学院から、これを読むよう頼まれました。わたしが。前は図書館で本ひとつ声に出して頼めなかった、このわたしが。"
-       }
-      },
-      {
-       "say": "mira",
-       "expr": "happy",
-       "text": {
-        "pt": "Pelo céu que voltou a cantar, nós declaramos: {hero} Valcor, Herói da Aurora!",
-        "en": "For the sky that sings again, we proclaim: {hero} Valcor, Hero of the Aurora!",
-        "it": "Per il cielo che è tornato a cantare, proclamiamo: {hero} Valcor, Eroe dell'Aurora!",
-        "es": "Por el cielo que volvió a cantar, proclamamos: ¡{hero} Valcor, Héroe de la Aurora!",
-        "ja": "ふたたび歌いはじめた空にかけて、ここに宣言します。{hero}・ヴァルコア、オーロラの英雄！"
-       }
-      },
-      {
-       "sfx": "victory"
-      },
-      {
-       "title_card": {
-        "text": {
-         "pt": "{hero} Valcor — Herói da Aurora",
-         "en": "{hero} Valcor — Hero of the Aurora",
-         "it": "{hero} Valcor — Eroe dell'Aurora",
-         "es": "{hero} Valcor — Héroe de la Aurora",
-         "ja": "{hero}・ヴァルコア　オーロラの英雄"
-        }
-       }
-      },
-      {
-       "flag": "heroi_da_aurora"
-      },
-      {
-       "fame": 30
-      },
-      {
-       "narrate": {
-        "pt": "O porto inteiro grita o nome dele. Chapéus voam, grifos riscam o céu, e a aurora, mesmo de dia, parece brilhar um pouco mais forte.",
-        "en": "The whole port shouts his name. Hats fly, griffins streak across the sky, and the aurora, even by day, seems to shine a little brighter.",
-        "it": "Il porto intero grida il suo nome. Volano cappelli, i grifoni solcano il cielo, e l'aurora, anche di giorno, sembra brillare un po' più forte.",
-        "es": "Todo el puerto grita su nombre. Vuelan sombreros, los grifos surcan el cielo, y la aurora, aun de día, parece brillar un poco más fuerte.",
-        "ja": "港じゅうが彼の名を叫ぶ。帽子が宙を舞い、グリフォンが空を駆け、昼間だというのに、オーロラはいつもより少しだけ明るく輝いて見えた。"
-       }
-      },
-      {
-       "say": "aren",
-       "expr": "surprised",
-       "text": {
-        "pt": "Herói da Aurora... eu? O garoto que se escondeu debaixo da mesa?",
-        "en": "Hero of the Aurora... me? The boy who hid under the table?",
-        "it": "Eroe dell'Aurora... io? Il ragazzo che si nascose sotto il tavolo?",
-        "es": "Héroe de la Aurora... ¿yo? ¿El chico que se escondió debajo de la mesa?",
-        "ja": "オーロラの英雄……僕が？テーブルの下に隠れてた、あの子供が？"
-       }
-      },
-      {
-       "say": "sef",
-       "expr": "smirk",
-       "text": {
-        "pt": "O mesmo garoto que saiu de baixo dela. Isso conta mais, sabia?",
-        "en": "The same boy who crawled out from under it. That counts for more, you know.",
-        "it": "Lo stesso ragazzo che ne è uscito. Conta di più, sai?",
-        "es": "El mismo chico que salió de debajo. Eso cuenta más, ¿sabes?",
-        "ja": "その下から這い出してきた子供でもあるでしょ。そっちのほうが大事なんだって。"
-       }
-      },
-      {
-       "crowd": {
-        "chars": [
-         "brann",
-         "sef",
-         "mira",
-         "kael",
-         "tova"
-        ],
-        "expr": "happy"
-       }
-      },
-      {
-       "say": "brann",
-       "expr": "neutral",
-       "text": {
-        "pt": "Vou voltar para as montanhas. Tem um filhote de lobo lá que precisa de alguém rabugento para cuidar dele.",
-        "en": "I'm heading back to the mountains. There's a wolf cub up there who needs someone grumpy to look after him.",
-        "it": "Torno sulle montagne. C'è un cucciolo di lupo lassù che ha bisogno di qualcuno di burbero che si prenda cura di lui.",
-        "es": "Vuelvo a las montañas. Hay un cachorro de lobo allá arriba que necesita a alguien gruñón que lo cuide.",
-        "ja": "俺は山へ戻る。狼の子が一匹いてな。面倒を見るには、気難しい奴が要るんだ。"
-       }
-      },
-      {
-       "say": "brann",
-       "expr": "happy",
-       "text": {
-        "pt": "...Se precisar de um escudo, garoto, é só assobiar.",
-        "en": "...If you ever need a shield, lad, just whistle.",
-        "it": "...Se ti serve uno scudo, ragazzo, basta un fischio.",
-        "es": "...Si alguna vez necesitas un escudo, chaval, solo silba.",
-        "ja": "……盾が要る時は、口笛ひとつで飛んでくるからな、坊主。"
-       }
-      },
-      {
-       "say": "sef",
-       "expr": "sad",
-       "text": {
-        "pt": "Eu vou ficar por aqui. Pela primeira vez tenho um lugar que eu não quero roubar, só... ficar. Não some, tá? Eu odeio quando as pessoas somem.",
-        "en": "I'm staying here. For the first time I have a place I don't want to rob, just... stay. Don't disappear, okay? I hate it when people disappear.",
-        "it": "Io resto qui. Per la prima volta ho un posto che non voglio derubare, solo... restarci. Non sparire, eh? Odio quando la gente sparisce.",
-        "es": "Yo me quedo aquí. Por primera vez tengo un lugar que no quiero robar, solo... quedarme. No desaparezcas, ¿vale? Odio cuando la gente desaparece.",
-        "ja": "あたしはここに残る。盗みたいんじゃなくて、ただ……居たいって思える場所、初めてなんだ。いなくならないでよね。人がいなくなるの、大っ嫌いなんだから。"
-       }
-      },
-      {
-       "say": "aren",
-       "expr": "happy",
-       "text": {
-        "pt": "Eu não vou sumir, Sef. Prometo. E dessa vez eu cumpro.",
-        "en": "I won't disappear, Sef. I promise. And this time I keep it.",
-        "it": "Non sparirò, Sef. Te lo prometto. E stavolta mantengo.",
-        "es": "No voy a desaparecer, Sef. Lo prometo. Y esta vez lo cumplo.",
-        "ja": "いなくならないよ、セフ。約束する。今度こそ守るから。"
-       }
-      },
-      {
-       "say": "mira",
-       "expr": "happy",
-       "text": {
-        "pt": "A Academia me ofereceu uma cátedra! Vou estudar a aurora nova. E vou escrever um livro sobre nós. Sem cortar as partes em que eu tremia.",
-        "en": "The Academy offered me a chair! I'll study the new aurora. And I'll write a book about us. Without cutting the parts where I was shaking.",
-        "it": "L'Accademia mi ha offerto una cattedra! Studierò la nuova aurora. E scriverò un libro su di noi. Senza tagliare le parti in cui tremavo.",
-        "es": "¡La Academia me ofreció una cátedra! Voy a estudiar la nueva aurora. Y escribiré un libro sobre nosotros. Sin cortar las partes en las que temblaba.",
-        "ja": "学院が講座を任せてくれるって！新しいオーロラを研究するの。それから、わたしたちのことを本に書くわ。わたしが震えてた場面も、ちゃんと全部残して。"
-       }
-      },
-      {
-       "say": "kael",
-       "expr": "smirk",
-       "text": {
-        "pt": "Meu pai mandou uma carta. Quer que eu volte como herdeiro. Eu vou voltar, sim. Para dizer a ele, olhando nos olhos, que agora sou eu quem escolhe quem sou. Aprendi isso com você, {hero}.",
-        "en": "My father sent a letter. He wants me back as his heir. I'll go back, all right. To tell him, looking him in the eye, that I choose who I am now. I learned that from you, {hero}.",
-        "it": "Mio padre mi ha scritto. Vuole che torni come erede. Tornerò, sì. Per dirgli, guardandolo negli occhi, che adesso sono io a scegliere chi sono. L'ho imparato da te, {hero}.",
-        "es": "Mi padre me escribió. Quiere que vuelva como heredero. Volveré, sí. Para decirle, mirándolo a los ojos, que ahora soy yo quien elige quién soy. Eso lo aprendí de ti, {hero}.",
-        "ja": "親父から手紙が来た。跡継ぎとして戻れってさ。戻るよ。目を見て言ってやるためにな。俺が何者かは、もう俺が決めるって。お前に教わったんだぜ、{hero}。"
-       }
-      },
-      {
-       "say": "tova",
-       "expr": "happy",
-       "text": {
-        "pt": "E eu volto para a forja do mestre! Alguém precisa ensinar o Pino a fazer espada de madeira que não quebre no primeiro autógrafo!",
-        "en": "And I'm going back to the master's forge! Someone has to teach Pino to make wooden swords that don't snap at the first autograph!",
-        "it": "E io torno alla fucina del mastro! Qualcuno deve insegnare a Pino a fare spade di legno che non si spezzino al primo autografo!",
-        "es": "¡Y yo vuelvo a la forja del maestro! ¡Alguien tiene que enseñarle a Pino a hacer espadas de madera que no se rompan con el primer autógrafo!",
-        "ja": "あたしは親方の鍛冶場に戻るよ！ピーノの木剣、サインひとつで折れないように作り方を教えてやらなきゃね！"
-       }
-      },
-      {
-       "script": "ev_varrick_epilogo"
-      },
-      {
-       "narrate": {
-        "pt": "Naquela noite, os seis dividem uma última mesa no cais, sob a aurora inteira. Ninguém fala muito. Não é preciso.",
-        "en": "That night, the six of them share one last table on the docks, beneath the whole aurora. No one says much. There is no need.",
-        "it": "Quella notte, i sei condividono un ultimo tavolo sul molo, sotto l'aurora intera. Nessuno parla molto. Non serve.",
-        "es": "Esa noche, los seis comparten una última mesa en el muelle, bajo la aurora entera. Nadie habla mucho. No hace falta.",
-        "ja": "その夜、六人は満天のオーロラの下、波止場で最後の食卓を囲んだ。誰も多くは語らない。その必要はなかった。"
-       }
-      },
-      {
-       "warp": {
-        "map": "vila_aurora",
-        "x": 20,
-        "y": 18,
-        "dir": "down"
-       }
-      },
-      {
-       "narrate": {
-        "pt": "Dizem que, em Valdoria, as mães ainda contam a história do ferreiro que tinha medo do escuro e devolveu a luz ao céu. E dizem o nome dele devagar, para as crianças lembrarem: {hero}.",
-        "en": "They say that in Valdoria mothers still tell the tale of the blacksmith who was afraid of the dark and gave the light back to the sky. And they say his name slowly, so the children will remember: {hero}.",
-        "it": "Si dice che in Valdoria le madri raccontino ancora la storia del fabbro che aveva paura del buio e restituì la luce al cielo. E pronunciano il suo nome piano, perché i bambini lo ricordino: {hero}.",
-        "es": "Dicen que en Valdoria las madres aún cuentan la historia del herrero que tenía miedo a la oscuridad y le devolvió la luz al cielo. Y dicen su nombre despacio, para que los niños lo recuerden: {hero}.",
-        "ja": "ヴァルドリアでは今も、母親たちが語り継いでいるという。暗闇を怖がっていた鍛冶屋が、空に光を返した物語を。子供たちが忘れないよう、その名をゆっくりと口にしながら。――{hero}、と。"
-       }
-      },
-      {
-       "say": "lyra",
-       "expr": "happy",
-       "text": {
-        "pt": "Ei, herói. Lembra da promessa daquela noite, de ficar escondido? Pode quebrar. De agora em diante, a gente sai por aquela porta junto.",
-        "en": "Hey, hero. Remember the promise from that night, to stay hidden? You can break it. From now on, we walk out that door together.",
-        "it": "Ehi, eroe. Ricordi la promessa di quella notte, di restare nascosto? Puoi infrangerla. D'ora in poi, da quella porta usciamo insieme.",
-        "es": "Oye, héroe. ¿Recuerdas la promesa de aquella noche, la de quedarte escondido? Puedes romperla. De ahora en adelante, salimos por esa puerta juntos.",
-        "ja": "ねえ、英雄さん。あの夜の約束、覚えてる？隠れてるって約束。もう破っていいわ。これからは、あの扉を一緒に出ていきましょう。"
-       }
-      },
-      {
-       "say": "aren",
-       "expr": "happy",
-       "text": {
-        "pt": "Juntos, Lyra. Sempre.",
-        "en": "Together, Lyra. Always.",
-        "it": "Insieme, Lyra. Sempre.",
-        "es": "Juntos, Lyra. Siempre.",
-        "ja": "一緒にね、リラ。これからずっと。"
-       }
-      },
-      {
-       "journal": "j_heroi"
-      },
-      {
-       "cinematic": "ending"
-      },
-      {
-       "narrate": {
-        "pt": "FIM — mas Valdoria continua aberta. Missões secundárias e segredos ainda esperam pelo Herói da Aurora.",
-        "en": "THE END — but Valdoria remains open. Side quests and secrets still await the Hero of the Aurora.",
-        "it": "FINE — ma Valdoria resta aperta. Missioni secondarie e segreti attendono ancora l'Eroe dell'Aurora.",
-        "es": "FIN — pero Valdoria sigue abierta. Misiones secundarias y secretos aún esperan al Héroe de la Aurora.",
-        "ja": "完――だがヴァルドリアの旅は続く。サブクエストと秘密が、まだオーロラの英雄を待っている。"
-       }
-      },
-      {
-       "save": true
+      "expr": "happy"
+     }
+    },
+    {
+     "say": "tito",
+     "expr": "happy",
+     "text": {
+      "pt": "É ELE! É o {hero}! Eu disse! Eu disse pra todo mundo que ele ia salvar o céu, e ninguém acreditou no Tito!",
+      "en": "IT'S HIM! It's {hero}! I told you! I told everyone he would save the sky, and nobody believed Tito!",
+      "it": "È LUI! È {hero}! Ve l'avevo detto! L'ho detto a tutti che avrebbe salvato il cielo, e nessuno credeva a Tito!",
+      "es": "¡ES ÉL! ¡Es {hero}! ¡Lo dije! ¡Le dije a todo el mundo que salvaría el cielo, y nadie le creyó a Tito!",
+      "ja": "来た！{hero}だ！ほら言ったでしょ！空を救うのは{hero}だって、みんなに言ったのに、誰もティトを信じなかったんだ！"
+     }
+    },
+    {
+     "say": "dario",
+     "expr": "happy",
+     "text": {
+      "pt": "{hero}! O Pintado botou dois ovos hoje. Dois! Isso é homenagem de galinha, rapaz. Não se faz pra qualquer um.",
+      "en": "{hero}! Speckles laid two eggs today. Two! That's a hen's tribute, lad. She doesn't do that for just anyone.",
+      "it": "{hero}! Pezzato oggi ha fatto due uova. Due! È l'omaggio di una gallina, ragazzo. Non lo fa per chiunque.",
+      "es": "¡{hero}! Pinto puso dos huevos hoy. ¡Dos! Eso es un homenaje de gallina, muchacho. No lo hace por cualquiera.",
+      "ja": "{hero}！ブチが今日、卵を二つも産んだんだ。二つだぞ！めんどりなりの勲章さ。誰にでもするこっちゃない。"
+     }
+    },
+    {
+     "say": "ivone",
+     "expr": "happy",
+     "text": {
+      "pt": "Tudo da mercearia é por conta da casa, {hero}. ...Hoje. Só hoje. Mas é tudo.",
+      "en": "Everything in the shop is on the house, {hero}. ...Today. Only today. But everything.",
+      "it": "Tutto il negozio è offerto dalla casa, {hero}. ...Oggi. Solo oggi. Ma tutto.",
+      "es": "Todo lo de la tienda corre por cuenta de la casa, {hero}. ...Hoy. Solo hoy. Pero todo.",
+      "ja": "{hero}、今日は店の品は全部おごりだよ。……今日だけね。でも全部だよ。"
+     }
+    },
+    {
+     "say": "oswin",
+     "expr": "neutral",
+     "text": {
+      "pt": "Vim avisar que você continua atrasado para o trabalho.",
+      "en": "I came to tell you that you're still late for work.",
+      "it": "Sono venuto a dirti che sei ancora in ritardo al lavoro.",
+      "es": "Vine a decirte que sigues llegando tarde al trabajo.",
+      "ja": "言っておくが、お前はまだ仕事に遅刻中だ。"
+     }
+    },
+    {
+     "say": "oswin",
+     "expr": "happy",
+     "text": {
+      "pt": "...E que eu nunca forjei nada de que me orgulhasse tanto quanto de você, garoto.",
+      "en": "...And that I have never forged anything I was as proud of as I am of you, boy.",
+      "it": "...E che non ho mai forgiato niente di cui andassi fiero quanto vado fiero di te, ragazzo.",
+      "es": "...Y que nunca forjé nada de lo que estuviera tan orgulloso como lo estoy de ti, muchacho.",
+      "ja": "……それと、わしが打ったどんな品よりも、お前を誇りに思っとる。"
+     }
+    },
+    {
+     "say": "tova",
+     "expr": "happy",
+     "text": {
+      "pt": "Ei, mestre! Isso foi quase um elogio! Alguém anota a data!",
+      "en": "Hey, master! That was almost a compliment! Somebody write down the date!",
+      "it": "Ehi, mastro! Quello era quasi un complimento! Qualcuno si segni la data!",
+      "es": "¡Eh, maestro! ¡Eso fue casi un cumplido! ¡Que alguien apunte la fecha!",
+      "ja": "ちょっと親方！今の、ほとんど褒め言葉じゃない！誰か日付を書いといて！"
+     }
+    },
+    {
+     "say": "edda",
+     "expr": "happy",
+     "text": {
+      "pt": "Olhe só para você. O menino que eu tirava de debaixo da mesa. Seu avô estaria explodindo de orgulho. E eu estou, na frente de todo mundo, sem vergonha nenhuma.",
+      "en": "Just look at you. The boy I used to pull out from under the table. Your grandfather would be bursting with pride. And so am I, in front of everyone, without a shred of shame.",
+      "it": "Guardati. Il bambino che tiravo fuori da sotto il tavolo. Tuo nonno scoppierebbe d'orgoglio. E io pure, davanti a tutti, senza un briciolo di vergogna.",
+      "es": "Mírate. El niño al que yo sacaba de debajo de la mesa. Tu abuelo estaría reventando de orgullo. Y yo también, delante de todos, sin ninguna vergüenza.",
+      "ja": "まあ、ごらんよ。テーブルの下から引っぱり出してたあの子がねえ。おじいさんが生きてたら、胸を張りすぎて破裂してるよ。わたしもさ。みんなの前で、恥ずかしげもなくね。"
+     }
+    },
+    {
+     "say": "aren",
+     "expr": "sad",
+     "text": {
+      "pt": "Vó... eu só fiz o que alguém tinha que fazer. E não fiz sozinho.",
+      "en": "Grandma... I only did what someone had to do. And I didn't do it alone.",
+      "it": "Nonna... ho solo fatto quello che qualcuno doveva fare. E non l'ho fatto da solo.",
+      "es": "Abuela... solo hice lo que alguien tenía que hacer. Y no lo hice solo.",
+      "ja": "ばあちゃん……僕は誰かがやらなきゃいけないことをしただけだよ。それに、一人じゃなかった。"
+     }
+    },
+    {
+     "say": "lyra",
+     "expr": "happy",
+     "text": {
+      "pt": "Naquela noite eu pedi que você ficasse escondido, porque tive medo de te perder. Hoje eu entendo: o mundo inteiro é que teria perdido. Eu tenho tanto orgulho de você, {hero}.",
+      "en": "That night I asked you to stay hidden, because I was afraid of losing you. Today I understand: it was the whole world that would have lost. I am so proud of you, {hero}.",
+      "it": "Quella notte ti chiesi di restare nascosto, perché avevo paura di perderti. Oggi capisco: era il mondo intero che avrebbe perso. Sono così fiera di te, {hero}.",
+      "es": "Aquella noche te pedí que te quedaras escondido, porque tenía miedo de perderte. Hoy lo entiendo: era el mundo entero el que habría perdido. Estoy tan orgullosa de ti, {hero}.",
+      "ja": "あの夜、隠れていてって言ったのは、あなたを失うのが怖かったから。でも今ならわかる。失うところだったのは、世界のほうだったのね。本当に誇りに思うわ、{hero}。"
+     }
+    },
+    {
+     "fame": 10
+    },
+    {
+     "narrate": {
+      "pt": "Mas a festa não termina em Vila Aurora. Quando a notícia chega ao litoral, Porto Lumen manda buscar o herói... em grifos.",
+      "en": "But the celebration does not end in Aurora Village. When the news reaches the coast, Port Lumen sends for the hero... on griffins.",
+      "it": "Ma la festa non finisce a Villa Aurora. Quando la notizia raggiunge la costa, Porto Lumen manda a prendere l'eroe... con i grifoni.",
+      "es": "Pero la fiesta no termina en Villa Aurora. Cuando la noticia llega a la costa, Puerto Lumen manda a buscar al héroe... en grifos.",
+      "ja": "だが祭りはオーロラ村だけでは終わらない。知らせが海辺に届くと、ルーメン港は英雄を迎えに来た……グリフォンに乗って。"
+     }
+    },
+    {
+     "say": "ilsa",
+     "expr": "happy",
+     "text": {
+      "pt": "A Brisa insistiu em vir buscar vocês pessoalmente. Eu só segurei as rédeas. Porto Lumen inteira está esperando, {hero}.",
+      "en": "Breeze insisted on coming to fetch you herself. I only held the reins. All of Port Lumen is waiting, {hero}.",
+      "it": "Brezza ha insistito per venire a prendervi di persona. Io ho solo tenuto le redini. Tutta Porto Lumen vi aspetta, {hero}.",
+      "es": "Brisa insistió en venir a buscaros en persona. Yo solo sujeté las riendas. Todo Puerto Lumen os espera, {hero}.",
+      "ja": "ブリーズがどうしても自分で迎えに行くって聞かなくてね。私は手綱を握ってただけ。ルーメン港のみんなが待ってるよ、{hero}。"
+     }
+    },
+    {
+     "warp": {
+      "map": "porto_lumen",
+      "x": 28,
+      "y": 18,
+      "dir": "down"
+     }
+    },
+    {
+     "music": "town"
+    },
+    {
+     "narrate": {
+      "pt": "Porto Lumen inteira está no cais. O farol do Velho Bento brilha em plena luz do dia, os barcos ostentam bandeiras com as cores da aurora, e até o vento parece ter sido convidado.",
+      "en": "All of Port Lumen has gathered on the docks. Old Bento's lighthouse shines in broad daylight, the boats fly flags in the colours of the aurora, and even the wind seems to have been invited.",
+      "it": "Tutta Porto Lumen è sul molo. Il faro del Vecchio Bento brilla in pieno giorno, le barche sventolano bandiere con i colori dell'aurora, e perfino il vento sembra essere stato invitato.",
+      "es": "Todo Puerto Lumen está en el muelle. El faro del Viejo Bento brilla a plena luz del día, los barcos lucen banderas con los colores de la aurora, y hasta el viento parece haber sido invitado.",
+      "ja": "ルーメン港の人々が総出で波止場に集まっていた。ベント爺さんの灯台は真昼から輝き、船という船にオーロラ色の旗がはためく。風まで招待されたかのようだった。"
+     }
+    },
+    {
+     "crowd": {
+      "chars": [
+       "bento",
+       "marisa",
+       "rosa",
+       "gaspar",
+       "durval",
+       "zeferina",
+       "pino",
+       "bartolomeu"
+      ],
+      "expr": "happy"
+     }
+    },
+    {
+     "say": "bento",
+     "expr": "happy",
+     "text": {
+      "pt": "Acendi o farol para você, {hero}. Uma luz para quem trouxe a luz de volta. A Marisa diz que é brega. Ela está chorando.",
+      "en": "I lit the lighthouse for you, {hero}. A light for the one who brought the light back. Marisa says it's corny. She's crying.",
+      "it": "Ho acceso il faro per te, {hero}. Una luce per chi ha riportato la luce. Marisa dice che è sdolcinato. Sta piangendo.",
+      "es": "Encendí el faro para ti, {hero}. Una luz para quien devolvió la luz. Marisa dice que es cursi. Está llorando.",
+      "ja": "お前さんのために灯台をともしたよ、{hero}。光を取り戻してくれた者への光さ。マリサはくさいって言うがね。泣いとるよ。"
+     }
+    },
+    {
+     "say": "marisa",
+     "expr": "happy",
+     "text": {
+      "pt": "Não estou nada! É maresia! ...Obrigada, {hero}. Por todos nós.",
+      "en": "I am not! It's the sea spray! ...Thank you, {hero}. For all of us.",
+      "it": "Non è vero! È la salsedine! ...Grazie, {hero}. Per tutti noi.",
+      "es": "¡Qué va! ¡Es la brisa del mar! ...Gracias, {hero}. Por todos nosotros.",
+      "ja": "泣いてないってば！潮風よ！……ありがとう、{hero}。みんなを代表して。"
+     }
+    },
+    {
+     "say": "rosa",
+     "expr": "happy",
+     "text": {
+      "pt": "Na minha taverna, {hero} não paga mais nada. Nunca. Está escrito na parede. A faca.",
+      "en": "In my tavern, {hero} never pays again. Ever. It's written on the wall. With a knife.",
+      "it": "Nella mia taverna, {hero} non paga più niente. Mai. È scritto sul muro. Col coltello.",
+      "es": "En mi taberna, {hero} no vuelve a pagar nada. Nunca. Está escrito en la pared. A cuchillo.",
+      "ja": "うちの酒場じゃ、{hero}はもう一銭も払わなくていい。永久にね。壁にナイフで刻んであるから。"
+     }
+    },
+    {
+     "say": "gaspar",
+     "expr": "happy",
+     "text": {
+      "pt": "Eu devia dinheiro a meio porto. Agora devo a você o resto da vida. É a única dívida que eu pago com gosto.",
+      "en": "I owed money to half the port. Now I owe you for the rest of my life. It's the only debt I'm glad to pay.",
+      "it": "Dovevo soldi a mezzo porto. Ora devo a te il resto della mia vita. È l'unico debito che pago volentieri.",
+      "es": "Le debía dinero a medio puerto. Ahora te debo el resto de mi vida. Es la única deuda que pago con gusto.",
+      "ja": "港の半分に借金があった俺が、今じゃ一生ぶんの借りをお前に作っちまった。喜んで返す借りなんて、これが初めてだ。"
+     }
+    },
+    {
+     "say": "pino",
+     "expr": "smirk",
+     "text": {
+      "pt": "Pino, o comerciante, tem a honra de anunciar: espadas de madeira do Herói da Aurora, autografadas! Com desconto para o próprio herói. Dez por cento. Não abuse.",
+      "en": "Pino the merchant is honoured to announce: wooden swords of the Hero of the Aurora, autographed! With a discount for the hero himself. Ten percent. Don't push it.",
+      "it": "Pino il mercante ha l'onore di annunciare: spade di legno dell'Eroe dell'Aurora, autografate! Con lo sconto per l'eroe in persona. Dieci per cento. Non approfittarne.",
+      "es": "Pino el comerciante tiene el honor de anunciar: ¡espadas de madera del Héroe de la Aurora, autografiadas! Con descuento para el propio héroe. Diez por ciento. No abuses.",
+      "ja": "商人ピーノより重大発表！「オーロラの英雄」サイン入り木剣、発売中！ご本人には特別割引、一割引き。調子に乗らないように。"
+     }
+    },
+    {
+     "say": "durval",
+     "expr": "happy",
+     "text": {
+      "pt": "O Oswin vai dizer que te ensinou tudo. Mentira. Metade foi o aço que eu te vendi.",
+      "en": "Oswin will say he taught you everything. Lies. Half of it was the steel I sold you.",
+      "it": "Oswin dirà che ti ha insegnato tutto. Bugie. Metà era l'acciaio che ti ho venduto io.",
+      "es": "Oswin dirá que te lo enseñó todo. Mentira. La mitad fue el acero que yo te vendí.",
+      "ja": "オズウィンの奴は全部自分が教えたって言うだろうが、嘘だ。半分は俺が売った鋼のおかげだ。"
+     }
+    },
+    {
+     "say": "zeferina",
+     "expr": "happy",
+     "text": {
+      "pt": "Preparei um chá que dá coragem. Mas olhando para você, acho que vou guardar para outra pessoa.",
+      "en": "I brewed a tea that grants courage. But looking at you, I think I'll save it for someone else.",
+      "it": "Ho preparato un tè che dona coraggio. Ma guardandoti, credo che lo terrò per qualcun altro.",
+      "es": "Preparé un té que da valor. Pero mirándote, creo que lo guardaré para otra persona.",
+      "ja": "勇気が出るお茶を淹れておいたのよ。でもあなたを見ていたら、ほかの誰かのために取っておくことにしたわ。"
+     }
+    },
+    {
+     "say": "bartolomeu",
+     "expr": "smirk",
+     "text": {
+      "pt": "Miau. Eu previ tudo isto, naturalmente. Profecias são fáceis quando se aposta nas pessoas certas.",
+      "en": "Meow. I foresaw all of this, naturally. Prophecy is easy when you bet on the right people.",
+      "it": "Miao. Avevo previsto tutto, naturalmente. Le profezie sono facili quando si punta sulle persone giuste.",
+      "es": "Miau. Lo preví todo, naturalmente. Las profecías son fáciles cuando se apuesta por las personas correctas.",
+      "ja": "ニャア。もちろん、すべて予言していたとも。正しい者に賭ければ、予言などたやすいものさ。"
+     }
+    },
+    {
+     "say": "mira",
+     "expr": "determined",
+     "text": {
+      "pt": "Hum. Em nome da Academia de Porto Lumen e de cada pessoa que voltou a dormir em paz... A Academia pediu que eu lesse isto. Eu. Que antes não conseguia nem pedir um livro em voz alta.",
+      "en": "Ahem. On behalf of the Lumen Academy and of everyone who can sleep in peace again... The Academy asked me to read this. Me. Who once couldn't even ask for a book out loud.",
+      "it": "Ehm. A nome dell'Accademia di Porto Lumen e di ogni persona che è tornata a dormire in pace... L'Accademia ha chiesto a me di leggerlo. A me. Che un tempo non riuscivo nemmeno a chiedere un libro ad alta voce.",
+      "es": "Ejem. En nombre de la Academia de Puerto Lumen y de cada persona que volvió a dormir en paz... La Academia me pidió que leyera esto. A mí. Que antes no podía ni pedir un libro en voz alta.",
+      "ja": "え、えっと。ルーメン学院と、また安心して眠れるようになったすべての人を代表して……学院から、これを読むよう頼まれました。わたしが。前は図書館で本ひとつ声に出して頼めなかった、このわたしが。"
+     }
+    },
+    {
+     "say": "mira",
+     "expr": "happy",
+     "text": {
+      "pt": "Pelo céu que voltou a cantar, nós declaramos: {hero} Valcor, Herói da Aurora!",
+      "en": "For the sky that sings again, we proclaim: {hero} Valcor, Hero of the Aurora!",
+      "it": "Per il cielo che è tornato a cantare, proclamiamo: {hero} Valcor, Eroe dell'Aurora!",
+      "es": "Por el cielo que volvió a cantar, proclamamos: ¡{hero} Valcor, Héroe de la Aurora!",
+      "ja": "ふたたび歌いはじめた空にかけて、ここに宣言します。{hero}・ヴァルコア、オーロラの英雄！"
+     }
+    },
+    {
+     "sfx": "victory"
+    },
+    {
+     "title_card": {
+      "text": {
+       "pt": "{hero} Valcor — Herói da Aurora",
+       "en": "{hero} Valcor — Hero of the Aurora",
+       "it": "{hero} Valcor — Eroe dell'Aurora",
+       "es": "{hero} Valcor — Héroe de la Aurora",
+       "ja": "{hero}・ヴァルコア　オーロラの英雄"
       }
-     ],
-     "lose": "gameover"
+     }
+    },
+    {
+     "flag": "heroi_da_aurora"
+    },
+    {
+     "fame": 30
+    },
+    {
+     "narrate": {
+      "pt": "O porto inteiro grita o nome dele. Chapéus voam, grifos riscam o céu, e a aurora, mesmo de dia, parece brilhar um pouco mais forte.",
+      "en": "The whole port shouts his name. Hats fly, griffins streak across the sky, and the aurora, even by day, seems to shine a little brighter.",
+      "it": "Il porto intero grida il suo nome. Volano cappelli, i grifoni solcano il cielo, e l'aurora, anche di giorno, sembra brillare un po' più forte.",
+      "es": "Todo el puerto grita su nombre. Vuelan sombreros, los grifos surcan el cielo, y la aurora, aun de día, parece brillar un poco más fuerte.",
+      "ja": "港じゅうが彼の名を叫ぶ。帽子が宙を舞い、グリフォンが空を駆け、昼間だというのに、オーロラはいつもより少しだけ明るく輝いて見えた。"
+     }
+    },
+    {
+     "say": "aren",
+     "expr": "surprised",
+     "text": {
+      "pt": "Herói da Aurora... eu? O garoto que se escondeu debaixo da mesa?",
+      "en": "Hero of the Aurora... me? The boy who hid under the table?",
+      "it": "Eroe dell'Aurora... io? Il ragazzo che si nascose sotto il tavolo?",
+      "es": "Héroe de la Aurora... ¿yo? ¿El chico que se escondió debajo de la mesa?",
+      "ja": "オーロラの英雄……僕が？テーブルの下に隠れてた、あの子供が？"
+     }
+    },
+    {
+     "say": "sef",
+     "expr": "smirk",
+     "text": {
+      "pt": "O mesmo garoto que saiu de baixo dela. Isso conta mais, sabia?",
+      "en": "The same boy who crawled out from under it. That counts for more, you know.",
+      "it": "Lo stesso ragazzo che ne è uscito. Conta di più, sai?",
+      "es": "El mismo chico que salió de debajo. Eso cuenta más, ¿sabes?",
+      "ja": "その下から這い出してきた子供でもあるでしょ。そっちのほうが大事なんだって。"
+     }
+    },
+    {
+     "crowd": {
+      "chars": [
+       "brann",
+       "sef",
+       "mira",
+       "kael",
+       "tova"
+      ],
+      "expr": "happy"
+     }
+    },
+    {
+     "say": "brann",
+     "expr": "neutral",
+     "text": {
+      "pt": "Vou voltar para as montanhas. Tem um filhote de lobo lá que precisa de alguém rabugento para cuidar dele.",
+      "en": "I'm heading back to the mountains. There's a wolf cub up there who needs someone grumpy to look after him.",
+      "it": "Torno sulle montagne. C'è un cucciolo di lupo lassù che ha bisogno di qualcuno di burbero che si prenda cura di lui.",
+      "es": "Vuelvo a las montañas. Hay un cachorro de lobo allá arriba que necesita a alguien gruñón que lo cuide.",
+      "ja": "俺は山へ戻る。狼の子が一匹いてな。面倒を見るには、気難しい奴が要るんだ。"
+     }
+    },
+    {
+     "say": "brann",
+     "expr": "happy",
+     "text": {
+      "pt": "...Se precisar de um escudo, garoto, é só assobiar.",
+      "en": "...If you ever need a shield, lad, just whistle.",
+      "it": "...Se ti serve uno scudo, ragazzo, basta un fischio.",
+      "es": "...Si alguna vez necesitas un escudo, chaval, solo silba.",
+      "ja": "……盾が要る時は、口笛ひとつで飛んでくるからな、坊主。"
+     }
+    },
+    {
+     "say": "sef",
+     "expr": "sad",
+     "text": {
+      "pt": "Eu vou ficar por aqui. Pela primeira vez tenho um lugar que eu não quero roubar, só... ficar. Não some, tá? Eu odeio quando as pessoas somem.",
+      "en": "I'm staying here. For the first time I have a place I don't want to rob, just... stay. Don't disappear, okay? I hate it when people disappear.",
+      "it": "Io resto qui. Per la prima volta ho un posto che non voglio derubare, solo... restarci. Non sparire, eh? Odio quando la gente sparisce.",
+      "es": "Yo me quedo aquí. Por primera vez tengo un lugar que no quiero robar, solo... quedarme. No desaparezcas, ¿vale? Odio cuando la gente desaparece.",
+      "ja": "あたしはここに残る。盗みたいんじゃなくて、ただ……居たいって思える場所、初めてなんだ。いなくならないでよね。人がいなくなるの、大っ嫌いなんだから。"
+     }
+    },
+    {
+     "say": "aren",
+     "expr": "happy",
+     "text": {
+      "pt": "Eu não vou sumir, Sef. Prometo. E dessa vez eu cumpro.",
+      "en": "I won't disappear, Sef. I promise. And this time I keep it.",
+      "it": "Non sparirò, Sef. Te lo prometto. E stavolta mantengo.",
+      "es": "No voy a desaparecer, Sef. Lo prometo. Y esta vez lo cumplo.",
+      "ja": "いなくならないよ、セフ。約束する。今度こそ守るから。"
+     }
+    },
+    {
+     "say": "mira",
+     "expr": "happy",
+     "text": {
+      "pt": "A Academia me ofereceu uma cátedra! Vou estudar a aurora nova. E vou escrever um livro sobre nós. Sem cortar as partes em que eu tremia.",
+      "en": "The Academy offered me a chair! I'll study the new aurora. And I'll write a book about us. Without cutting the parts where I was shaking.",
+      "it": "L'Accademia mi ha offerto una cattedra! Studierò la nuova aurora. E scriverò un libro su di noi. Senza tagliare le parti in cui tremavo.",
+      "es": "¡La Academia me ofreció una cátedra! Voy a estudiar la nueva aurora. Y escribiré un libro sobre nosotros. Sin cortar las partes en las que temblaba.",
+      "ja": "学院が講座を任せてくれるって！新しいオーロラを研究するの。それから、わたしたちのことを本に書くわ。わたしが震えてた場面も、ちゃんと全部残して。"
+     }
+    },
+    {
+     "say": "kael",
+     "expr": "smirk",
+     "text": {
+      "pt": "Meu pai mandou uma carta. Quer que eu volte como herdeiro. Eu vou voltar, sim. Para dizer a ele, olhando nos olhos, que agora sou eu quem escolhe quem sou. Aprendi isso com você, {hero}.",
+      "en": "My father sent a letter. He wants me back as his heir. I'll go back, all right. To tell him, looking him in the eye, that I choose who I am now. I learned that from you, {hero}.",
+      "it": "Mio padre mi ha scritto. Vuole che torni come erede. Tornerò, sì. Per dirgli, guardandolo negli occhi, che adesso sono io a scegliere chi sono. L'ho imparato da te, {hero}.",
+      "es": "Mi padre me escribió. Quiere que vuelva como heredero. Volveré, sí. Para decirle, mirándolo a los ojos, que ahora soy yo quien elige quién soy. Eso lo aprendí de ti, {hero}.",
+      "ja": "親父から手紙が来た。跡継ぎとして戻れってさ。戻るよ。目を見て言ってやるためにな。俺が何者かは、もう俺が決めるって。お前に教わったんだぜ、{hero}。"
+     }
+    },
+    {
+     "say": "tova",
+     "expr": "happy",
+     "text": {
+      "pt": "E eu volto para a forja do mestre! Alguém precisa ensinar o Pino a fazer espada de madeira que não quebre no primeiro autógrafo!",
+      "en": "And I'm going back to the master's forge! Someone has to teach Pino to make wooden swords that don't snap at the first autograph!",
+      "it": "E io torno alla fucina del mastro! Qualcuno deve insegnare a Pino a fare spade di legno che non si spezzino al primo autografo!",
+      "es": "¡Y yo vuelvo a la forja del maestro! ¡Alguien tiene que enseñarle a Pino a hacer espadas de madera que no se rompan con el primer autógrafo!",
+      "ja": "あたしは親方の鍛冶場に戻るよ！ピーノの木剣、サインひとつで折れないように作り方を教えてやらなきゃね！"
+     }
+    },
+    {
+     "script": "ev_varrick_epilogo"
+    },
+    {
+     "narrate": {
+      "pt": "Naquela noite, os seis dividem uma última mesa no cais, sob a aurora inteira. Ninguém fala muito. Não é preciso.",
+      "en": "That night, the six of them share one last table on the docks, beneath the whole aurora. No one says much. There is no need.",
+      "it": "Quella notte, i sei condividono un ultimo tavolo sul molo, sotto l'aurora intera. Nessuno parla molto. Non serve.",
+      "es": "Esa noche, los seis comparten una última mesa en el muelle, bajo la aurora entera. Nadie habla mucho. No hace falta.",
+      "ja": "その夜、六人は満天のオーロラの下、波止場で最後の食卓を囲んだ。誰も多くは語らない。その必要はなかった。"
+     }
+    },
+    {
+     "warp": {
+      "map": "vila_aurora",
+      "x": 20,
+      "y": 18,
+      "dir": "down"
+     }
+    },
+    {
+     "narrate": {
+      "pt": "Dizem que, em Valdoria, as mães ainda contam a história do ferreiro que tinha medo do escuro e devolveu a luz ao céu. E dizem o nome dele devagar, para as crianças lembrarem: {hero}.",
+      "en": "They say that in Valdoria mothers still tell the tale of the blacksmith who was afraid of the dark and gave the light back to the sky. And they say his name slowly, so the children will remember: {hero}.",
+      "it": "Si dice che in Valdoria le madri raccontino ancora la storia del fabbro che aveva paura del buio e restituì la luce al cielo. E pronunciano il suo nome piano, perché i bambini lo ricordino: {hero}.",
+      "es": "Dicen que en Valdoria las madres aún cuentan la historia del herrero que tenía miedo a la oscuridad y le devolvió la luz al cielo. Y dicen su nombre despacio, para que los niños lo recuerden: {hero}.",
+      "ja": "ヴァルドリアでは今も、母親たちが語り継いでいるという。暗闇を怖がっていた鍛冶屋が、空に光を返した物語を。子供たちが忘れないよう、その名をゆっくりと口にしながら。――{hero}、と。"
+     }
+    },
+    {
+     "say": "lyra",
+     "expr": "happy",
+     "text": {
+      "pt": "Ei, herói. Lembra da promessa daquela noite, de ficar escondido? Pode quebrar. De agora em diante, a gente sai por aquela porta junto.",
+      "en": "Hey, hero. Remember the promise from that night, to stay hidden? You can break it. From now on, we walk out that door together.",
+      "it": "Ehi, eroe. Ricordi la promessa di quella notte, di restare nascosto? Puoi infrangerla. D'ora in poi, da quella porta usciamo insieme.",
+      "es": "Oye, héroe. ¿Recuerdas la promesa de aquella noche, la de quedarte escondido? Puedes romperla. De ahora en adelante, salimos por esa puerta juntos.",
+      "ja": "ねえ、英雄さん。あの夜の約束、覚えてる？隠れてるって約束。もう破っていいわ。これからは、あの扉を一緒に出ていきましょう。"
+     }
+    },
+    {
+     "say": "aren",
+     "expr": "happy",
+     "text": {
+      "pt": "Juntos, Lyra. Sempre.",
+      "en": "Together, Lyra. Always.",
+      "it": "Insieme, Lyra. Sempre.",
+      "es": "Juntos, Lyra. Siempre.",
+      "ja": "一緒にね、リラ。これからずっと。"
+     }
+    },
+    {
+     "journal": "j_heroi"
+    },
+    {
+     "cinematic": "ending"
+    },
+    {
+     "narrate": {
+      "pt": "FIM — mas Valdoria continua aberta. Missões secundárias e segredos ainda esperam pelo Herói da Aurora.",
+      "en": "THE END — but Valdoria remains open. Side quests and secrets still await the Hero of the Aurora.",
+      "it": "FINE — ma Valdoria resta aperta. Missioni secondarie e segreti attendono ancora l'Eroe dell'Aurora.",
+      "es": "FIN — pero Valdoria sigue abierta. Misiones secundarias y secretos aún esperan al Héroe de la Aurora.",
+      "ja": "完――だがヴァルドリアの旅は続く。サブクエストと秘密が、まだオーロラの英雄を待っている。"
+     }
+    },
+    {
+     "save": true
     }
-   ],
-   "lose": "gameover"
+   ]
   }
  ],
  "ev_devorador": [

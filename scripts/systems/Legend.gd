@@ -330,46 +330,38 @@ static func _forge(runner: Node, who: String) -> void:
 			await d.say(who, "happy", I18n.t("lg_done", {"item": Db.item_name(str(cost["to"]))}), "", true)
 
 
-static func veiled(enemies: Array) -> Dictionary:
-	for e in enemies:
-		if bool(e.get("veil", false)) and e["alive"]:
-			return e
-	return {}
+static func solo_boss(boss: Dictionary) -> Dictionary:
+	var c: Dictionary = cfg().get("solo", {})
+	var hp := maxi(int(c.get("min_hp", 1)), int(round(float(boss["stats"]["hp"]) * float(c.get("hp", 1.0)))))
+	boss["stats"]["hp"] = hp
+	boss["hp"] = hp
+	boss["dmg_mult"] = float(boss["dmg_mult"]) * float(c.get("dmg", 1.0))
+	boss["resist"] = (boss["resist"] as Array).filter(func(e): return e != "holy")
+	for ph in boss["phases"]:
+		ph.erase("actions")
+		if ph.get("resist") is Array:
+			ph["resist"] = (ph["resist"] as Array).filter(func(e): return e != "holy")
+	return boss
 
 
-static func sealed_battle(enemies: Array) -> bool:
-	return enemies.any(func(e): return float(e.get("seal_at", 0.0)) > 0.0)
-
-
-static func due(allies: Array, enemies: Array) -> bool:
-	var e := veiled(enemies)
-	if e.is_empty() or allies.any(func(a): return bool(a.get("dawn", false))):
-		return false
-	return int(e.get("veil_rounds", 0)) >= 2 or not allies.any(func(a): return a["alive"])
-
-
-static func awaken_units(allies: Array) -> Dictionary:
+static func awaken_hero(allies: Array) -> Dictionary:
 	var hid := hero_id()
-	var hero := {}
-	var revived := []
 	awaken()
 	for a in allies:
-		if not a["alive"]:
-			a["alive"] = true
-			a["hp"] = 0
-			revived.append(a)
+		if str(a.get("member_id", "")) != hid:
+			continue
+		var fresh := Combat.make_ally(hid, int(a["slot"]))
+		for k in ["stats", "regen", "wtype", "skills", "owned"]:
+			a[k] = fresh[k]
+		for k in ["buffs", "regens", "dots"]:
+			a[k] = []
 		a["stun"] = 0
-		a["dots"] = []
-		if str(a.get("member_id", "")) == hid:
-			hero = a
-			var fresh := Combat.make_ally(hid, int(a["slot"]))
-			for k in ["stats", "regen", "wtype"]:
-				a[k] = fresh[k]
-			a["dawn"] = true
-			a["hp"] = int(a["stats"]["hp"])
-			a["mp"] = int(a["stats"]["mp"])
-			a["sp"] = int(a["stats"]["sp"])
-			a["fulgor"] = Combat.FULGOR_MAX
-		else:
-			a["hp"] = maxi(int(a["hp"]), int(round(float(a["stats"]["hp"]) * 0.6)))
-	return {"hero": hero, "revived": revived}
+		a["alive"] = true
+		a["dawn"] = true
+		a["hold"] = false
+		a["hp"] = int(a["stats"]["hp"])
+		a["mp"] = int(a["stats"]["mp"])
+		a["sp"] = int(a["stats"]["sp"])
+		a["fulgor"] = Combat.FULGOR_MAX
+		return a
+	return {}

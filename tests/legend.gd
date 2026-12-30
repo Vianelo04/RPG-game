@@ -38,8 +38,13 @@ func run(t: SceneTree) -> void:
 	_saves()
 	_veil()
 	await _scenes()
-	await _final_battle(false)
-	await _final_battle(true)
+	var only := -1
+	for a in OS.get_cmdline_user_args():
+		if str(a).begins_with("--lose="):
+			only = int(str(a).substr(7))
+	for n in [0, 2, 3]:
+		if only < 0 or only == n:
+			await _final_battle(n)
 	print("LEGEND done failures=%d" % fails)
 	Tutorial.enabled = true
 	tree.quit(0 if fails == 0 else 1)
@@ -170,29 +175,28 @@ func _veil() -> void:
 	_party()
 	var aren := Combat.make_ally("aren", 0)
 	var brann := Combat.make_ally("brann", 1)
-	var boss := Combat.make_enemy("caelum_arauto", 0)
+	var boss := Combat.make_enemy("caelum", 0)
+	check(not aren["skills"].any(func(k): return k["id"] == "aren_asas_alvorada"), "wings locked before the awakening")
+	boss["veil"] = true
+	boss["hold"] = true
+	var kinds := {"zero": 0, "dodge": 0, "other": 0}
+	for i in 60:
+		var hit := Combat.resolve_hit(aren, Combat.basic_attack(aren), boss)
+		var k := "dodge" if hit.get("dodged", false) else "zero" if int(hit["amount"]) == 0 else "other"
+		kinds[k] += 1
+	check(kinds["other"] == 0 and kinds["zero"] > 0 and kinds["dodge"] > 0 and int(boss["hp"]) == int(boss["stats"]["hp"]), "first fight only gives zero or dodge %s" % str(kinds))
 	Combat.apply_hp(boss, -999999.0)
-	check(boss["alive"] and boss["veil"], "boss cannot die before the awakening")
-	var hp0 := int(boss["hp"])
-	var hit := Combat.resolve_hit(aren, Combat.basic_attack(aren), boss)
-	check(int(hit["amount"]) == 0 and int(boss["hp"]) == hp0, "veil blocks the dormant sword")
-	check(not Combat.check_phase(boss).is_empty(), "phase two fires")
-	check(not Combat.check_phase(boss).is_empty(), "phase three fires at the veil")
-	check(not Legend.due([aren, brann], [boss]), "one helpless round first")
-	Combat.end_round(boss)
-	Combat.end_round(boss)
-	check(Legend.due([aren, brann], [boss]), "then the sword wakes")
+	check(int(boss["hp"]) == int(boss["stats"]["hp"]), "no other source hurts it")
+	boss["veil"] = false
+	Combat.apply_hp(boss, -999999.0)
+	check(boss["alive"] and int(boss["hp"]) == 1, "second fight stops at the scene")
 	brann["alive"] = false
 	brann["hp"] = 0
-	Legend.awaken_units([aren, brann])
-	check(brann["alive"] and aren["wtype"] == "sword" and Combat.fulgor_full(aren), "allies rise, ultimate ready")
-	check(not Legend.due([aren, brann], [boss]), "wakes once")
-	Combat.resolve_hit(brann, Combat.basic_attack(brann), boss)
-	check(boss["veil"] and int(boss["hp"]) == hp0, "other allies cannot cut the veil")
-	Combat.resolve_hit(aren, Combat.basic_attack(aren), boss)
-	check(not boss["veil"] and int(boss["hp"]) < hp0, "the awakened sword cuts it")
-	Combat.apply_hp(boss, -999999.0)
-	check(not boss["alive"], "boss can fall now")
+	Legend.awaken_hero([aren, brann])
+	check(not brann["alive"] and aren["dawn"] and Combat.fulgor_full(aren) and int(aren["hp"]) == int(aren["stats"]["hp"]), "only the hero rises")
+	check(str(aren["skills"][0]["id"]) == "aren_asas_alvorada", "wings unlocked by the awakened sword")
+	var solo := Legend.solo_boss(Combat.make_enemy("caelum_arauto", 0))
+	check(not solo["resist"].has("holy") and not solo["phases"].any(func(ph): return ph.get("resist", []).has("holy")), "dawn is never resisted alone")
 
 
 func _play(script: Variant, tag: String, max_wait: float = 60.0) -> void:
@@ -248,75 +252,99 @@ func _party() -> void:
 		Stats.heal_full(m)
 
 
-func _final_battle(wipe: bool) -> void:
+func _await_battle() -> void:
+	battle = null
+	for i in 200:
+		await sleep(0.1)
+		var c := tree.current_scene
+		if c and c.has_signal("menu_opened") and c.is_node_ready() and c.finale and c.hud:
+			battle = c
+			break
+	battle.auto_defense = "perfect"
+	battle.menu_opened.connect(func(actor):
+		var bt := battle
+		seen["round_%d" % bt.finale.stage] = bt.round_n
+		if str(actor["member_id"]) == "aren" and not bt.reserve_ids().is_empty():
+			seen["swap"] = true
+		if bt.finale.stage == 3 and bt.allies.size() != 1:
+			seen["crowd"] = true
+		await tree.process_frame
+		var act := {"kind": "attack", "info": Combat.basic_attack(actor), "targets": [bt.enemies[0]]}
+		if bool(actor.get("dawn", false)):
+			var wings := Combat.skill_info(actor, "aren_asas_alvorada")
+			if Combat.fulgor_full(actor):
+				act = {"kind": "ultimate", "info": Combat.ultimate_info(actor), "targets": [bt.enemies[0]]}
+			elif Combat.can_pay(actor, wings):
+				act = {"kind": "skill", "info": wings, "targets": [bt.enemies[0]]}
+		bt.hud.action_chosen.emit(act))
+	battle.confirm_opened.connect(func():
+		await tree.process_frame
+		battle.hud.confirm_round(true))
+
+
+var seen := {}
+
+
+func _final_battle(lose_at: int) -> void:
 	_party()
 	Progression.set_difficulty("easy")
 	Settings.speed = 2
 	Engine.time_scale = 4.0 if DisplayServer.get_name() == "headless" else 1.0
 	Settings.apply()
 	result = ""
-	Game.start_battle({"enemies": ["caelum_arauto"], "boss": true, "bg": "void", "can_flee": false, "on_win": func(_d): result = "win", "on_lose": func(_d): result = "lose"})
-	for i in 60:
-		await sleep(0.1)
-		if tree.current_scene and tree.current_scene.has_signal("menu_opened"):
-			break
-	battle = tree.current_scene
-	battle.auto_defense = "perfect"
-	var seen := {"veil": false, "awake": false, "broken": false, "swap": false}
-	battle.menu_opened.connect(func(actor):
-		if str(actor["member_id"]) == "aren":
-			seen["swap"] = seen["swap"] or not battle.reserve_ids().is_empty()
-		await tree.process_frame
-		var act := {"kind": "attack", "info": Combat.basic_attack(actor), "targets": [battle.enemies[0]]}
-		if bool(actor.get("dawn", false)) and Combat.fulgor_full(actor):
-			act = {"kind": "ultimate", "info": Combat.ultimate_info(actor), "targets": [battle.enemies[0]]}
-			battle.hud.refresh_all()
-			await sleep(0.3)
-			shot("4_menu")
-		battle.hud.action_chosen.emit(act))
-	battle.confirm_opened.connect(func():
-		await tree.process_frame
-		battle.hud.confirm_round(true))
-	var boss: Dictionary = battle.enemies[0]
+	seen = {}
+	Game.start_battle({"enemies": ["caelum"], "boss": true, "bg": "ruins", "finale": true, "can_flee": false, "scripted": true, "on_win": func(_d): result = "win", "on_lose": "gameover"})
+	await _await_battle()
 	var t0 := Time.get_ticks_msec()
-	var primed := false
-	while is_instance_valid(battle) and result == "" and Time.get_ticks_msec() - t0 < 150000:
+	var lost := false
+	var primed := 0
+	while result == "" and Time.get_ticks_msec() - t0 < 200000:
 		await sleep(0.05)
-		if not is_instance_valid(battle):
-			break
+		if Game.can_retry() and not Game.transitioning:
+			await sleep(0.5)
+			Game.retry_battle()
+			await _await_battle()
+			primed = 0
+			seen["again"] = battle.finale.stage
+			check(battle.finale.stage == lose_at, "retry goes back to fight %d" % lose_at)
+			continue
+		if not is_instance_valid(battle) or not battle.started:
+			continue
 		if battle.hud._line_wait and randf() < 0.1:
-			if boss.get("veil", false) and battle.phase != "awaken":
-				shot("1_veil")
-			elif battle.phase == "awaken":
-				shot("2_awaken_%d" % (1 if not battle.allies[0].get("dawn", false) else 2))
 			battle.hud._line_wait = false
-		if battle.started and not primed:
-			primed = true
-			boss["hp"] = int(boss["stats"]["hp"] * 0.35)
-		if boss.get("veil", false):
-			seen["veil"] = true
-			if wipe and battle.phase == "resolve" and not battle.allies.any(func(a): return a.get("dawn", false)):
-				for a in battle.allies:
-					Combat.apply_hp(a, -99999.0)
-		if battle.allies.any(func(a): return a.get("dawn", false)):
-			seen["awake"] = true
-			if battle.hud.find_children("*", "CutIn", true, false).size() > 0:
-				shot("3_cutin")
-		if boss.get("seal_broken", false):
-			if not seen["broken"]:
-				shot("5_break")
-			seen["broken"] = true
-			boss["hp"] = mini(int(boss["hp"]), 200)
+		var st: int = battle.finale.stage
+		var boss: Dictionary = battle.enemies[0]
+		if st == 1 and int(boss["hp"]) < int(boss["stats"]["hp"]):
+			seen["hurt"] = true
+		if st == 1 and battle.allies.any(func(a): return not a["alive"]):
+			seen["down"] = true
+		if st == lose_at and not lost and battle.phase == "resolve":
+			lost = true
+			for a in battle.allies:
+				Combat.apply_hp(a, -99999.0)
+			battle._fell_all()
+			for id in battle.reserve_ids():
+				Party.member(id)["hp"] = 0
+		elif st > 1 and primed < st and battle.phase == "command":
+			primed = st
+			boss["hp"] = mini(int(boss["hp"]), int(boss["stats"]["hp"] * 0.05))
+		if st == 3 and battle.phase == "command":
+			seen["art"] = battle.view(battle.allies[0]).walk_id
+			seen["boss"] = boss["id"]
 		if battle.hud.victory_open and battle.hud._victory_ready:
+			seen["up"] = battle.benched.all(func(a): return a["alive"])
 			battle.hud._close_victory()
 	for i in 60:
 		if result != "" and not Game.transitioning:
 			break
 		await sleep(0.1)
 	Engine.time_scale = 1.0
-	if result == "" and is_instance_valid(battle):
-		print("LEGEND stuck phase=%s hud=%s victory=%s boss=%d round=%d t=%d" % [battle.phase, battle.hud.state, battle.hud.victory_open, int(boss["hp"]), battle.round_no if "round_no" in battle else -1, Time.get_ticks_msec() - t0])
-	check(seen["veil"] and seen["awake"] and seen["broken"], "wipe=%s sequence %s" % [wipe, str(seen)])
-	check(not seen["swap"], "hero cannot leave the last fight")
-	check(result == "win", "wipe=%s result %s" % [wipe, result])
+	print("LEGEND finale lose=%d %s" % [lose_at, str(seen)])
+	check(result == "win", "lose=%d result %s" % [lose_at, result])
+	check(not seen.has("hurt") and not seen.has("down"), "first fight hurts nobody for good")
+	check(int(seen.get("round_1", 0)) == 3, "first fight lasts three turns")
+	check(seen.get("boss") == "caelum_arauto" and seen.get("art") == "aren_alvorada" and not seen.has("crowd"), "last fight is the hero alone")
+	check(not seen.has("swap"), "hero cannot leave the last fight")
+	check(lose_at == 0 or seen.has("again"), "defeat offers the same fight again")
+	check(seen.get("up", false), "friends stand up after the victory")
 	check(str(Party.member("aren")["equip"]["weapon"]) == "espada_alvorada", "sword stays awake after the fight")

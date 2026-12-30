@@ -13,9 +13,11 @@ const HOLD_SKIP := 0.8
 const GEM := Vector2(120, 264)
 const KNEEL := Vector2(160, 2)
 const KNEEL_GEM := Vector2(290, 222)
-const SHOTS := [["queda", 5.4], ["maos", 5.6], ["pulso", 5.0], ["quebra", 1.1], ["coluna", 3.2], ["asas", 4.4], ["olhos", 1.3], ["ergue", 3.0], ["corte", 1.5]]
+const SHOTS := [["queda", 5.0], ["caidos", 5.6], ["mao", 4.8], ["pulso", 5.0], ["quebra", 1.1], ["coluna", 3.2], ["asas", 4.4], ["olhos", 1.3], ["ergue", 3.0], ["corte", 1.5]]
 const CUES := {
 	"queda": [[0.1, "defeat", 0.7]],
+	"caidos": [[0.4, "heal", 0.7], [1.6, "heal", 0.9], [2.8, "heal", 1.05], [4.0, "heal", 1.2]],
+	"mao": [[0.3, "heal", 1.3], [1.6, "magic", 0.8], [3.2, "magic", 1.0]],
 	"pulso": [[0.5, "hit", 0.45], [0.8, "hit", 0.4], [1.9, "hit", 0.5], [2.2, "hit", 0.45], [3.0, "magic", 0.6], [3.5, "hit", 0.6], [3.75, "hit", 0.6], [4.3, "magic", 0.9]],
 	"quebra": [[0.0, "crit", 0.7], [0.45, "crit", 0.5]],
 	"coluna": [[0.05, "encounter", 0.5], [0.3, "magic", 0.5]],
@@ -24,11 +26,9 @@ const CUES := {
 	"ergue": [[0.2, "victory", 1.0]],
 	"corte": [[0.1, "buff", 1.6], [0.32, "crit", 1.3]],
 }
-const LIGHTS := {
-	"brann": Color("#ff9a4a"), "mira": Color("#b98cff"), "sef": Color("#4ad6d0"), "kael": Color("#7be86a"),
-	"tova": Color("#ffd04a"), "lyra": Color("#ff9ad0"), "aren": Color("#ffe9a0"),
-}
-const FEET := [Vector2(440, 272), Vector2(506, 286), Vector2(572, 274)]
+const LYING := [Vector2(392, 238), Vector2(196, 262), Vector2(24, 232), Vector2(300, 292)]
+const TEAL := Color("#7df5e6")
+const STAND := Vector2(424, 286)
 const GOLD := Color("#ffd86a")
 const PALE := Color("#fff6d8")
 
@@ -64,7 +64,7 @@ var _shown := 0
 static func play(parent: Node, data: Dictionary) -> void:
 	var c := AwakenScene.new()
 	c.form = clampi(int(data.get("form", 6)), 1, 7)
-	c.friends = (data.get("friends", []) as Array).slice(0, 3)
+	c.friends = (data.get("friends", []) as Array).slice(0, 4)
 	c.lines = data
 	parent.add_child(c)
 	await c.finished
@@ -200,7 +200,7 @@ func _next() -> void:
 	_title.text = ""
 	_sub.text = ""
 	_epithet.text = ""
-	_ash.visible = s in ["queda", "maos", "coluna"]
+	_ash.visible = s in ["queda", "caidos", "mao", "coluna"]
 	_ash.vel = Vector2(-60, -190) if s == "coluna" else Vector2(6, 22)
 	_sky.visible = s in ["coluna", "ergue"]
 	if s == "coluna" and _i > 0:
@@ -222,7 +222,7 @@ func _end() -> void:
 
 
 func skip() -> void:
-	if not _over and _i >= 0 and _i < 4:
+	if not _over and _i >= 0 and _i < 5:
 		Music.play("final")
 	_end()
 
@@ -291,14 +291,19 @@ func _update(s: String, real: float) -> void:
 			if _t > 1.0 and _text.text == "":
 				_say(str(lines.get("hero_name", "")), str(lines.get("line1", "")))
 			_type(1.0)
-		"maos":
-			if _t > 0.5 and _text.text == "":
-				_say(str(lines.get("friend_name", "")), str(lines.get("line2", "")))
-			_type(0.5)
-			for i in friends.size():
-				var at := _friend_at(i)
-				if _t >= at and _t - real < at:
-					Sfx.play("heal", 0.7 + i * 0.18)
+		"caidos":
+			fl = maxf(1.0 - CinKit.seg(_t, 0.0, 0.5), CinKit.seg(_t, 5.2, 5.6))
+			fc = Color("#05040a")
+			if _t > 0.7 and _text.text == "":
+				_say(str(lines.get("song_name", "")), str(lines.get("song", "")))
+			_type(0.7)
+		"mao":
+			fl = 1.0 - CinKit.seg(_t, 0.0, 0.4)
+			fc = Color("#05040a")
+			if _t > 0.9 and _text.text == "":
+				_say(str(lines.get("hero_name", "")), str(lines.get("line2", "")))
+			_type(0.9)
+			jolt = 1.5 * CinKit.seg(_t, 3.2, 4.8)
 		"pulso":
 			fl = 0.5 * (1.0 - CinKit.seg(_t, 0.0, 0.3))
 			fc = Color("#05040a")
@@ -363,10 +368,6 @@ func _sky_set(ashen: float, aurora: float, gold: float) -> void:
 	CinKit.setp(_sky, "amp", 1.4)
 
 
-func _friend_at(i: int) -> float:
-	return 0.9 + i * 0.95
-
-
 func _beat(t: float) -> float:
 	var out := 0.0
 	for b in [0.5, 0.8, 1.9, 2.2, 3.5, 3.75, 4.3]:
@@ -402,20 +403,30 @@ func _star(ci: CanvasItem, p: Vector2, r: int, col: Color) -> void:
 	ci.draw_rect(Rect2(q.x, q.y - r, 1, r * 2 + 1), col)
 
 
-func _friend_tex(i: int) -> Texture2D:
-	return tex("res://assets/battle128/%s/guarda.png" % str(friends[i]))
+func _lie(ci: CanvasItem, i: int, pos: Vector2, mod: Color, by: Vector2 = Vector2.ZERO) -> void:
+	var tx := tex("res://assets/battle128/%s/caido.png" % str(friends[i]))
+	if tx == null:
+		return
+	ci.draw_set_transform((pos + by).round(), PI * 0.5, Vector2(2, 2))
+	ci.draw_texture(tx, Vector2(-64, -123), mod)
+	ci.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
-func _light_of(i: int) -> Color:
-	return LIGHTS.get(str(friends[i]), GOLD)
+func _wisp() -> Vector2:
+	var k := CinKit.ease_io(CinKit.seg(_t, 0.4, 5.2))
+	return Vector2(lerpf(660.0, 40.0, k), 150.0 + sin(k * 9.0) * 26.0)
+
+
+func _pan() -> Vector2:
+	return Vector2(roundf(-14.0 + _t * 6.0), 0)
 
 
 func _draw_bg(ci: CanvasItem) -> void:
 	var s := shot_name()
 	match s:
-		"queda", "maos":
+		"queda", "caidos", "mao":
 			var bg := Art.battle_bg_layers("void")
-			var lit := 0.42 if s == "queda" else 0.42 + 0.14 * CinKit.seg(_t, 0.9, 4.0)
+			var lit := 0.42 if s == "queda" else 0.3 if s == "caidos" else 0.42 + 0.14 * CinKit.seg(_t, 0.9, 4.0)
 			for j in bg.size():
 				var sx := 0.0
 				if j > 0 and j < bg.size() - 1:
@@ -465,22 +476,18 @@ func _draw_flat(ci: CanvasItem) -> void:
 	match shot_name():
 		"queda":
 			_shade_rim(ci, CinKit.seg(_t, 0.4, 1.6), 0.0)
-		"maos":
-			_shade_rim(ci, 1.0 - CinKit.seg(_t, 0.6, 2.2), _t * 7.0)
+		"caidos":
 			for i in friends.size():
-				var k := CinKit.ease_io(CinKit.seg(_t, _friend_at(i), _friend_at(i) + 0.7))
-				if k <= 0.0:
-					continue
-				var c := _light_of(i)
-				var pos: Vector2 = FEET[i] + Vector2(26.0 * (1.0 - k), 0)
-				for e in [Vector2(-2, 0), Vector2(2, 0), Vector2(0, -2), Vector2(0, 2)]:
-					_put(ci, _friend_tex(i), pos + e, Vector2(2, 2), Vector2(74, 123), Color(c.r, c.g, c.b, 0.55 * k))
+				var near := clampf(1.0 - absf(_wisp().x - LYING[i].x - 84.0) / 150.0, 0.0, 1.0)
+				for e in [Vector2(0, -2), Vector2(2, 0)]:
+					_lie(ci, i, LYING[i] + _pan(), Color(TEAL, 0.75 * near), e)
+		"mao":
+			_shade_rim(ci, 1.0 - CinKit.seg(_t, 0.6, 2.2), _t * 7.0)
 		"coluna":
 			pass
 		"ergue":
-			for i in friends.size():
-				for e in [Vector2(-2, 0), Vector2(0, -2)]:
-					_put(ci, _friend_tex(i), FEET[i] + Vector2(-6, 6) + e, Vector2(2, 2), Vector2(74, 123), Color("#ffe6a0"))
+			for e in [Vector2(3, 0), Vector2(0, -3)]:
+				_put(ci, tex("res://assets/battle128/caelum_herald/parado.png"), Vector2(112, 300) + e, Vector2(3, 3), Vector2(60, 123), Color(1.0, 0.8, 0.5, 0.7))
 
 
 func _draw_back(ci: CanvasItem) -> void:
@@ -488,11 +495,16 @@ func _draw_back(ci: CanvasItem) -> void:
 	match s:
 		"queda":
 			pass
-		"maos":
-			var g := 0.0
-			for i in friends.size():
-				g += CinKit.seg(_t, _friend_at(i) + 0.6, _friend_at(i) + 1.2) / friends.size()
-			_halo(ci, KNEEL_GEM, 26.0 + 70.0 * g + 3.0 * sin(_t * 5.0), GOLD, 0.5 * g)
+		"caidos":
+			var w := _wisp()
+			_halo(ci, w, 60.0 + 6.0 * sin(_t * 5.0), TEAL, 0.4)
+			ci.draw_set_transform(Vector2(w.x, 286), 0.0, Vector2(1.0, 0.24))
+			_halo(ci, Vector2.ZERO, 130.0, TEAL, 0.22)
+			ci.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		"mao":
+			var g := CinKit.ease_io(CinKit.seg(_t, 0.3, 4.4))
+			_halo(ci, KNEEL_GEM, 18.0 + 100.0 * g + 4.0 * sin(_t * 6.0), TEAL.lerp(GOLD, g), 0.2 + 0.45 * g)
+			_rays(ci, KNEEL_GEM, 12, _t * 0.2, Color(1.0, 0.85, 0.5, 0.1 * CinKit.seg(_t, 2.6, 4.6)), 14.0)
 		"coluna":
 			var k := CinKit.ease_io(CinKit.seg(_t, 0.0, 0.5))
 			var c := 304.0
@@ -520,7 +532,7 @@ func _draw_back(ci: CanvasItem) -> void:
 				var x := 760.0 - fposmod(j * 97.0 + _t * (900.0 + j * 40.0), 980.0)
 				ci.draw_rect(Rect2(round(x), y, 90 + j * 5, 1 + j % 3), Color(1.0, 0.82, 0.45, 0.35))
 		"ergue":
-			var tip := KNEEL + Vector2(71, 81) * 2.0 + Vector2(-12, 6)
+			var tip := STAND - Vector2(0, 124)
 			_rays(ci, tip, 16, _t * 0.2, Color(1.0, 0.82, 0.45, 0.1), 12.0)
 			_halo(ci, tip - Vector2(0, 40), 104.0 + 5.0 * sin(_t * 6.0), GOLD, 0.5)
 		"corte":
@@ -548,12 +560,13 @@ func _draw_main(ci: CanvasItem) -> void:
 		"queda":
 			_shade(ci, CinKit.seg(_t, 0.4, 1.6), 0.0)
 			_put(ci, tex("aren_caido_%d" % form), KNEEL, Vector2(2, 2), Vector2.ZERO, Color(0.74, 0.72, 0.86))
-		"maos":
-			_shade(ci, 1.0 - CinKit.seg(_t, 0.6, 2.2), _t * 7.0)
+		"caidos":
 			for i in friends.size():
-				var k := CinKit.seg(_t, _friend_at(i) + 0.3, _friend_at(i) + 1.0)
-				_put(ci, _friend_tex(i), FEET[i], Vector2(2, 2), Vector2(74, 123), Color(1, 1, 1, k * 0.92))
-			_put(ci, tex("aren_caido_%d" % form), KNEEL, Vector2(2, 2), Vector2.ZERO, Color(0.74, 0.72, 0.86).lerp(Color(1.0, 0.98, 0.92), CinKit.seg(_t, 1.2, 4.0)))
+				var near := clampf(1.0 - absf(_wisp().x - LYING[i].x - 84.0) / 170.0, 0.0, 1.0)
+				_lie(ci, i, LYING[i] + _pan(), Color(0.5, 0.48, 0.64).lerp(Color(0.95, 1.0, 1.0), near))
+		"mao":
+			_shade(ci, 1.0 - CinKit.seg(_t, 0.6, 2.2), _t * 7.0)
+			_put(ci, tex("aren_caido_%d" % form), KNEEL, Vector2(2, 2), Vector2.ZERO, Color(0.74, 0.72, 0.86).lerp(Color(1.0, 0.98, 0.92), CinKit.seg(_t, 0.8, 4.0)))
 		"pulso":
 			var dim := 0.5 + 0.5 * CinKit.seg(_t, 0.4, 4.0)
 			_put(ci, tex(sword_id()), _planted(), Vector2(2, -2), GEM, Color(dim, dim, dim * 1.05))
@@ -574,10 +587,9 @@ func _draw_main(ci: CanvasItem) -> void:
 				ci.draw_texture_rect_region(p, Rect2(-320 - 20.0 * _t, -75, 680, 150), src)
 				ci.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		"ergue":
-			for i in friends.size():
-				_put(ci, _friend_tex(i), FEET[i] + Vector2(-6, 6), Vector2(2, 2), Vector2(74, 123))
-			_put(ci, tex("aren_asas_vitoria_0"), KNEEL + Vector2(-12, 6), Vector2(2, 2))
-			_put(ci, tex("aren_vitoria"), KNEEL + Vector2(-12, 6), Vector2(2, 2))
+			_put(ci, tex("res://assets/battle128/caelum_herald/parado.png"), Vector2(112, 300), Vector2(3, 3), Vector2(60, 123), Color(0.36, 0.24, 0.42))
+			_put(ci, tex("aren_asas_vitoria_0"), STAND, Vector2(2, 2), Vector2(94, 143))
+			_put(ci, tex("aren_vitoria"), STAND, Vector2(2, 2), Vector2(94, 143))
 		"corte":
 			var pose := "corte1" if _t < 0.24 else "corte2" if _t < 0.34 else "golpe"
 			if _t < 0.62:
@@ -609,24 +621,20 @@ func _draw_white(ci: CanvasItem) -> void:
 
 func _draw_front(ci: CanvasItem) -> void:
 	match shot_name():
-		"maos":
-			for i in friends.size():
-				var c := _light_of(i)
-				var k := CinKit.seg(_t, _friend_at(i) + 0.35, _friend_at(i) + 1.0)
-				if k <= 0.0:
-					continue
-				var from: Vector2 = FEET[i] + Vector2(-10, -92)
-				var mid := (from + KNEEL_GEM) * 0.5 + Vector2(0, -70 - i * 16)
-				for j in 46:
-					var q := j / 46.0
-					if q > k:
-						break
-					var p := from.lerp(mid, q).lerp(mid.lerp(KNEEL_GEM, q), q)
-					var pulse := 0.35 + 0.65 * maxf(0.0, sin(q * 14.0 - _t * 9.0 + i))
-					var sz := 2.0 if j % 2 == 0 else 3.0
-					ci.draw_rect(Rect2(p.round() - Vector2(1, 1), Vector2(sz, sz)), Color(c.r, c.g, c.b, pulse * 0.9))
-				if k >= 1.0:
-					_star(ci, KNEEL_GEM, 5 + int(3.0 * sin(_t * 8.0 + i)), Color(c.r, c.g, c.b, 0.7))
+		"caidos":
+			var w := _wisp()
+			_star(ci, w, 9 + int(3.0 * sin(_t * 8.0)), Color(1, 1, 1, 0.9))
+			for m in _motes.slice(0, 34):
+				var q := fposmod(_t * 0.6 * float(m["s"]) + float(m["p"]), 1.0)
+				var p := w + Vector2(q * 190.0, sin(float(m["a"]) + q * 5.0) * 34.0 * q + 22.0 * q)
+				ci.draw_rect(Rect2(p.round(), Vector2(2, 2)), Color(TEAL, (1.0 - q) * 0.9))
+		"mao":
+			var g := CinKit.seg(_t, 0.0, 1.0)
+			_star(ci, KNEEL_GEM, 5 + int(16.0 * CinKit.seg(_t, 0.4, 4.6) + 3.0 * sin(_t * 9.0)), Color(1, 1, 1, 0.9 * g))
+			for m in _motes.slice(0, 40):
+				var q := fposmod(_t * 0.5 * float(m["s"]) + float(m["p"]), 1.0)
+				var p := KNEEL_GEM + Vector2.from_angle(float(m["a"])) * (150.0 * (1.0 - q)) * Vector2(1.3, 0.8)
+				ci.draw_rect(Rect2(p.round(), Vector2(2, 2)), Color(TEAL.lerp(GOLD, q), q * CinKit.seg(_t, 0.6, 2.0)))
 		"pulso":
 			var o := _planted()
 			var b := _beat(_t)
@@ -670,7 +678,7 @@ func _draw_front(ci: CanvasItem) -> void:
 				var p := Vector2(200, 170) + Vector2(cos(float(m["a"])) * 150.0 * float(m["r"]), 120.0 - q * 250.0)
 				_star(ci, p, int(3.0 * sin(q * PI)), Color(1.0, 0.92, 0.65, sin(q * PI)))
 		"ergue":
-			_feathers(ci, Vector2(290, 120), _t + 0.4)
+			_feathers(ci, STAND - Vector2(0, 110), _t + 0.4)
 			for m in _motes.slice(0, 30):
 				var q := fposmod(_t * 0.5 * float(m["s"]) + float(m["p"]), 1.0)
 				var p := Vector2(320.0 + cos(float(m["a"])) * 330.0 * float(m["r"]), 300.0 - q * 260.0)

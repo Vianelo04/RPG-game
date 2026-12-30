@@ -606,6 +606,8 @@ func _battle(cmd: Dictionary) -> void:
 		"on_win": func(_d): _battle_finish("win"),
 		"on_flee": func(_d): _battle_finish("flee"),
 	}
+	if bool(b.get("finale", false)):
+		opts["finale"] = true
 	if b.has("music"):
 		opts["music"] = b["music"]
 	if lose is Array:

@@ -477,9 +477,11 @@ func exec_sym(cmds: Variant, depth: int = 0) -> void:
 			Quests.notify({"type": "reach", "map": Game.state["map"]})
 		elif c.get("battle") is Dictionary:
 			var boss := bool(c["battle"].get("boss", false))
-			for e in c["battle"].get("enemies", []):
-				if float(Db.enemies.get(str(e), {}).get("seal_at", 0.0)) > 0.0:
-					Legend.awaken()
+			var foes: Array = (c["battle"].get("enemies", []) as Array).duplicate()
+			if bool(c["battle"].get("finale", false)):
+				Legend.awaken()
+				foes.append(Finale.NEXT)
+			for e in foes:
 				Quests.notify({"type": "kill", "enemy": str(e)})
 				if boss or bool(Db.enemies.get(str(e), {}).get("boss", false)):
 					Quests.notify({"type": "boss", "enemy": str(e)})

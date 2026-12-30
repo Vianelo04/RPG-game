@@ -1,5 +1,6 @@
 {
  "awakened": "espada_alvorada",
+ "solo": {"hp": 0.55, "dmg": 0.55, "min_hp": 9500},
  "forms": [
   {
    "item": "vigilia_1"

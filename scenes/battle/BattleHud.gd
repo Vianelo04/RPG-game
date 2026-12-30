@@ -1627,14 +1627,16 @@ func boss_line(u: Dictionary, text: String) -> void:
 	var h := UiKit.hbox(8)
 	p.add_child(h)
 	var pid := portrait_id_for(u)
+	var foe: bool = u.get("side") != "ally"
+	var edge := Color("#ff4a5a") if foe else UiKit.GOLD
 	if pid != "":
-		h.add_child(face_rect(face(pid, false, 64), 64, Color("#ff4a5a")))
+		h.add_child(face_rect(face(pid, false, 64), 64, edge))
 	else:
-		h.add_child(face_rect(face(str(u["id"]), true, 64), 64, Color("#ff4a5a"), false))
+		h.add_child(face_rect(face(str(u["id"]), true, 64), 64, edge, false))
 	var v := UiKit.vbox(2)
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h.add_child(v)
-	v.add_child(UiKit.label(str(u["name"]), UiKit.FONT_SIZE, Color("#ff8a6a")))
+	v.add_child(UiKit.label(str(u["name"]), UiKit.FONT_SIZE, Color("#ff8a6a") if foe else UiKit.GOLD))
 	var rd := UiKit.rich(text)
 	rd.custom_minimum_size = Vector2(500, 0)
 	rd.visible_characters = 0

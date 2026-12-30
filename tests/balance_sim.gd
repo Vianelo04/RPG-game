@@ -80,6 +80,9 @@ func run(tree: SceneTree) -> void:
 			only = a.substr(11).to_lower()
 		if a.begins_with("--sim_diff="):
 			diffs = a.substr(11).split(",")
+		if a.begins_with("--sim_solo="):
+			var v := a.substr(11).split(",")
+			Legend.cfg()["solo"] = {"hp": float(v[0]), "dmg": float(v[1])}
 		if a.begins_with("--sim_out="):
 			out_path = a.substr(10)
 	Tutorial.enabled = false
@@ -647,6 +650,10 @@ func fight(enemy_ids: Array, boss_fight: bool, stats: Dictionary) -> Dictionary:
 	var enemies := []
 	for i in enemy_ids.size():
 		enemies.append(Combat.make_enemy(str(enemy_ids[i]), i))
+	if enemy_ids == ["caelum_arauto"]:
+		allies = allies.filter(func(a): return a["member_id"] == Legend.hero_id())
+		Legend.awaken_hero(allies)
+		Legend.solo_boss(enemies[0])
 	Combat.place_allies(allies)
 	Combat.place_enemies(enemies)
 	var units := allies + enemies
@@ -659,8 +666,6 @@ func fight(enemy_ids: Array, boss_fight: bool, stats: Dictionary) -> Dictionary:
 	Combat.battle_start(allies, enemies)
 	var rounds := 0
 	while rounds < 60:
-		if Legend.due(allies, enemies):
-			Legend.awaken_units(allies)
 		if not enemies.any(func(u): return u["alive"]) or not allies.any(func(u): return u["alive"]):
 			break
 		rounds += 1
@@ -679,8 +684,6 @@ func fight(enemy_ids: Array, boss_fight: bool, stats: Dictionary) -> Dictionary:
 			plan.append(act)
 		var queue := Combat.order_actions(plan)
 		for e in queue:
-			if Legend.due(allies, enemies):
-				Legend.awaken_units(allies)
 			if not enemies.any(func(u): return u["alive"]) or not allies.any(func(u): return u["alive"]):
 				break
 			var actor: Dictionary = e["actor"]

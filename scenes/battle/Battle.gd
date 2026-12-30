@@ -98,6 +98,7 @@ var hitstop_until := 0
 var cam_z := 1.0
 var cam_focus := Vector2(320, 200)
 var last_anim: BattleAnim
+var finale: Finale
 var hit_mod: Dictionary = {}
 var _punch_tw: Tween
 
@@ -117,6 +118,8 @@ func _ready() -> void:
 		bg_name = str(WorldInfo.BG_BY_MAP[here])
 	_build_stage()
 	_build_units()
+	if bool(opts.get("finale", false)):
+		finale = Finale.new(self)
 	is_boss = bool(opts.get("boss", false)) or enemies.any(func(e): return e.get("boss", false))
 	can_flee = bool(opts.get("can_flee", not is_boss))
 	hud_layer = CanvasLayer.new()
@@ -126,6 +129,8 @@ func _ready() -> void:
 	ground_marks.hud = hud
 	hud.battle = self
 	hud_layer.add_child(hud)
+	if finale:
+		finale.prepare()
 	Music.play("boss" if is_boss else "battle")
 	_run.call_deferred()
 
@@ -185,6 +190,39 @@ func _build_stage() -> void:
 	bg_root.name = "Bg"
 	bg_root.z_index = -100
 	stage.add_child(bg_root)
+	_fill_bg()
+	ground_marks = BattleHud.GroundMarks.new()
+	stage.add_child(ground_marks)
+	units_root = Node2D.new()
+	units_root.name = "Units"
+	units_root.y_sort_enabled = true
+	stage.add_child(units_root)
+	fx_root = Node2D.new()
+	fx_root.name = "Fx"
+	fx_root.z_index = 20
+	stage.add_child(fx_root)
+	darken = ColorRect.new()
+	darken.color = Color(0.01, 0.0, 0.04, 0.0)
+	darken.position = Vector2(-40, -40)
+	darken.size = Vector2(720, 440)
+	darken.z_index = 10
+	darken.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	stage.add_child(darken)
+	pop_root = Node2D.new()
+	pop_root.name = "Popups"
+	pop_root.z_index = 40
+	stage.add_child(pop_root)
+
+
+func set_bg(id: String) -> void:
+	bg_name = id
+	bg_layers.clear()
+	for c in bg_root.get_children():
+		c.queue_free()
+	_fill_bg()
+
+
+func _fill_bg() -> void:
 	var back := ColorRect.new()
 	back.color = UiKit.NAVY_DARK
 	back.position = Vector2(-40, -40)
@@ -236,27 +274,6 @@ func _build_stage() -> void:
 	floor_shade.size = Vector2(720, 156)
 	floor_shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bg_root.add_child(floor_shade)
-	ground_marks = BattleHud.GroundMarks.new()
-	stage.add_child(ground_marks)
-	units_root = Node2D.new()
-	units_root.name = "Units"
-	units_root.y_sort_enabled = true
-	stage.add_child(units_root)
-	fx_root = Node2D.new()
-	fx_root.name = "Fx"
-	fx_root.z_index = 20
-	stage.add_child(fx_root)
-	darken = ColorRect.new()
-	darken.color = Color(0.01, 0.0, 0.04, 0.0)
-	darken.position = Vector2(-40, -40)
-	darken.size = Vector2(720, 440)
-	darken.z_index = 10
-	darken.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	stage.add_child(darken)
-	pop_root = Node2D.new()
-	pop_root.name = "Popups"
-	pop_root.z_index = 40
-	stage.add_child(pop_root)
 
 
 func _build_units() -> void:
@@ -440,6 +457,8 @@ func _map_layout() -> void:
 
 
 func outcome() -> String:
+	if finale and finale.due():
+		return "scene"
 	if not enemies.any(func(u): return u["alive"]):
 		return "win"
 	if not allies.any(func(u): return u["alive"]) and reserve_ids().is_empty():
@@ -460,8 +479,8 @@ func _run() -> void:
 		await wait(0.5)
 	hud.refresh_all()
 	while true:
-		if Legend.due(allies, enemies):
-			await _legend_awaken()
+		if finale and finale.due():
+			await finale.step()
 		var end := outcome()
 		if end != "":
 			await _finish(end)
@@ -490,8 +509,6 @@ func _run() -> void:
 		if field_down():
 			for e in enemies:
 				_clear_telegraph(e)
-			if Legend.due(allies, enemies):
-				continue
 			await _reserve_enter()
 		await _end_round()
 		phase = ""
@@ -1103,6 +1120,10 @@ func _intro() -> void:
 			bv.flash(Color("#ff4a6a"), 0.6, 0.8)
 			BattleFx.ring(fx_root, bv.feet(), Color("#ff4a6a"), 10, 120, 0.8, 0.3, 2)
 		await hud.boss_intro(boss)
+		if finale and finale.stage == 1:
+			hud.banner(I18n.t("lg_veil"), Color("#c8b8e0"), 2.2, boss)
+			BattleFx.bubble(fx_root, bv.feet() + Vector2(bv.cx(), 0), Color("#c8b8e0"), 56.0, 1.2)
+			Sfx.play("debuff")
 	else:
 		var label := BattleText.tx("appears", {"name": enemies[0]["name"]}) if enemies.size() == 1 else BattleText.tx("enemies_appear")
 		hud.banner(label, Color("#ffe9a8"), 1.1)
@@ -1346,8 +1367,6 @@ func _hit(actor: Dictionary, info: Dictionary, t: Dictionary, fx_kind: String = 
 		Sfx.play("cursor", 0.7)
 		hud.refresh_all()
 		return r
-	if r.get("veil_broken", false):
-		_veil_break(t)
 	if r.get("dodged", false):
 		popup(t, I18n.t("prog_dodge"), Color("#b8f0ff"), true)
 		tv.dodge(-1.0 if t["side"] == "ally" else 1.0)
@@ -2054,7 +2073,7 @@ func _do_item(actor: Dictionary, act: Dictionary) -> void:
 
 
 func reserve_ids() -> Array:
-	if str(current.get("member_id", "")) == Legend.hero_id() and Legend.sealed_battle(enemies):
+	if finale and (finale.stage == 3 or str(current.get("member_id", "")) == Legend.hero_id()):
 		return []
 	var active := {}
 	for a in allies:
@@ -2288,22 +2307,6 @@ func _phase_check() -> void:
 		var ph := Combat.check_phase(u)
 		if not ph.is_empty():
 			await _phase_banner(u, ph)
-		if bool(u.get("veil", false)) and not bool(u.get("veil_told", false)):
-			u["veil_told"] = true
-			await _veil_rise(u)
-
-
-func _veil_rise(u: Dictionary) -> void:
-	var v := view(u)
-	Sfx.play("debuff")
-	shake(5.0, 0.6)
-	v.aura_on("aura_purple", 1.4)
-	BattleFx.ring(fx_root, v.center(), Color("#8a7a9a"), 10, 110, 1.0, 0.6, 4)
-	BattleFx.burst(fx_root, v.center(), "dark", 30)
-	v.flash(Color("#6a5a7a"), 0.9, 0.9)
-	await hud.boss_line(u, I18n.t("lg_veil_say"))
-	hud.banner(I18n.t("lg_veil"), Color("#c8b8e0"), 2.0, u)
-	await wait(1.2)
 
 
 func _veil_break(u: Dictionary) -> void:
@@ -2314,7 +2317,6 @@ func _veil_break(u: Dictionary) -> void:
 	BattleFx.burst(fx_root, v.center(), "holy", 40, 1.6)
 	shake(8.0, 0.5)
 	Sfx.play("crit")
-	hud.banner(I18n.t("lg_veil_broken"), UiKit.GOLD, 1.8, u)
 
 
 func _legend_hero_back() -> void:
@@ -2345,62 +2347,6 @@ func _legend_hero_back() -> void:
 		_make_view(hero)
 	view(hero).visible = true
 	layout()
-
-
-func _legend_awaken() -> void:
-	_legend_hero_back()
-	var boss := Legend.veiled(enemies)
-	var hid := Legend.hero_id()
-	var hero: Dictionary = {}
-	var friend: Dictionary = {}
-	for a in allies:
-		if str(a.get("member_id", "")) == hid:
-			hero = a
-		elif friend.is_empty() or (a["alive"] and not friend["alive"]):
-			friend = a
-	if hero.is_empty():
-		return
-	phase = "awaken"
-	hud.close_menu()
-	var form := Legend.form_index(Legend.current()) + 1
-	Music.stop(0.8)
-	var tw := create_tween()
-	tw.tween_property(darken, "color:a", 1.0, 0.6)
-	await wait(0.7)
-	if friend.is_empty():
-		friend = {"id": "lyra", "member_id": "lyra", "name": Db.char_name("lyra")}
-	var others: Array = allies.filter(func(a): return a != hero).map(func(a): return str(a.get("member_id", "")))
-	others.erase(str(friend["member_id"]))
-	others.push_front(str(friend["member_id"]))
-	var res := Legend.awaken_units(allies)
-	for u in res["revived"]:
-		view(u).revive()
-	hud.rebuild_cards()
-	hud.refresh_all()
-	tw.kill()
-	darken.color.a = 0.35
-	await AwakenScene.play(hud, {
-		"form": form, "friends": others, "hero": hid, "hero_name": hero["name"], "friend_name": friend["name"],
-		"line1": I18n.t("lg_awake_1"), "line2": I18n.t("lg_awake_2"), "vow": I18n.t("lg_awake_vow"),
-		"title": I18n.t("lg_awake_title"), "sword_name": Db.item_name(Legend.awakened_id()),
-	})
-	var hv := view(hero)
-	hv.pose("victory")
-	hv.aura_on("aura_gold", 1.4)
-	for a in allies:
-		var av := view(a)
-		BattleFx.beam(fx_root, av.feet() + Vector2(av.cx(), 0), BattleFx.colors("holy"), 24, 200, 0.9)
-		BattleFx.burst(fx_root, av.center(), "heal", 16)
-	for u in res["revived"]:
-		popup(u, BattleText.tx("revived"), Color("#fff3b0"))
-	await wait(0.6)
-	await hud.boss_line(boss, I18n.t("lg_awake_3"))
-	var tw2 := create_tween()
-	tw2.tween_property(darken, "color:a", 0.0, 0.4)
-	hv.aura_off(0.6)
-	hv.rest_pose()
-	hud.banner(I18n.t("lg_awake_goal", {"name": hero["name"]}), UiKit.GOLD, 2.6, hero)
-	await wait(1.4)
 
 
 func _phase_banner(u: Dictionary, ph: Dictionary) -> void:
@@ -2476,6 +2422,8 @@ func _victory() -> void:
 		if a["alive"]:
 			view(a).pose("victory")
 	await wait(0.6)
+	if finale:
+		await finale.victory()
 	var res := Combat.apply_victory(allies + benched, enemies, bonus, is_boss)
 	victory_data = res
 	await tut("victory")
