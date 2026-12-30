@@ -2255,6 +2255,7 @@ func _fell(u: Dictionary) -> void:
 	u["taunt"] = 0
 	u["fulgor"] = 0
 	v.telegraph("")
+	v.aura_off(0.3)
 	v.die(fx_root)
 	log_add(I18n.t("battle_log_defeated" if u["side"] == "enemy" else "battle_log_ally_down", {"target": u["name"]}))
 	if u["side"] == "enemy":
