@@ -41,6 +41,8 @@ func run(t: SceneTree) -> void:
 		if a.begins_with("--passeio="):
 			var q := a.substr(10).split(",")
 			await passeio(w, q[0], int(q[1]), int(q[2]), q[3], q[4] if q.size() > 4 else "dia")
+	if OS.get_cmdline_user_args().has("--missoes"):
+		await missoes(w)
 	print("fps ", Engine.get_frames_per_second())
 	tree.quit(0)
 
@@ -51,6 +53,9 @@ func passeio(w: Node, id: String, x: int, y: int, route: String, period: String 
 	w.pending_enter = false
 	w.hud.visible = false
 	w.update_camera(true)
+	w.def["encounters"] = null
+	for n in w.npcs:
+		n.wander = false
 	await wait(0.6)
 	for step in route.split(" ", false):
 		var d := str({"U": "move_up", "D": "move_down", "L": "move_left", "R": "move_right"}[step[0]])
@@ -68,3 +73,71 @@ func passeio(w: Node, id: String, x: int, y: int, route: String, period: String 
 			await tree.process_frame
 	print("PASSEIO ok ", w.hero.cell)
 	await wait(1.0)
+
+
+const MISSOES := {
+	"cd_lavrador": [["cd_horta", "cd_careca"], "gema_talento"],
+	"br_cerieira": [["br_l1", "br_l2", "br_l3", "br_l4"], "amuleto_coruja"],
+	"ca_carteiro": [["ca_n1", "ca_n2", "ca_n3"], "gema_talento"],
+	"vf_dona": [["vf_v1", "vf_v2", "vf_v3"], "seiva_antiga"],
+	"sf_capataz": [["sf_t1", "sf_t2", "sf_t3"], "tomo_ancestral"],
+	"gm_menina": [["gm_c1", "gm_c2", "gm_c3"], "incenso_mana"],
+	"vd_sineira": [["vd_b1", "vd_b2", "vd_b3"], "elixir"],
+}
+
+
+func missoes(w: Node) -> void:
+	var falhas := 0
+	for dono in MISSOES:
+		var item: String = MISSOES[dono][1]
+		var antes := Inventory.count(item)
+		await drive(w, dono)
+		var cedo := Inventory.count(item)
+		for passo in MISSOES[dono][0]:
+			await drive(w, passo)
+		await drive(w, dono)
+		var ganho := Inventory.count(item)
+		await drive(w, dono)
+		var ok := cedo == antes and ganho > antes and Inventory.count(item) == ganho
+		falhas += 0 if ok else 1
+		print("MISSAO ", dono, " ", "ok" if ok else "FALHOU", " ", antes, " ", cedo, " ", ganho)
+	print("MISSOES falhas=", falhas)
+
+
+func press(action: String) -> void:
+	var ev := InputEventAction.new()
+	ev.action = action
+	ev.pressed = true
+	Input.parse_input_event(ev)
+	await wait(0.08)
+	var up := InputEventAction.new()
+	up.action = action
+	up.pressed = false
+	Input.parse_input_event(up)
+	await wait(0.05)
+
+
+func drive(w: Node, script: Variant, picks: Array = []) -> void:
+	w.run_script(script)
+	var guard := 0
+	var pi := 0
+	await wait(0.3)
+	while w.runner.running and guard < 300:
+		guard += 1
+		var d = w.runner.dialog
+		var top = Game.top_overlay()
+		if top != null and top != d:
+			Game.pop_overlay(top)
+			await wait(0.3)
+			continue
+		if d == null or not is_instance_valid(d) or d.mode == "":
+			await wait(0.15)
+			continue
+		if d.mode == "choice":
+			var n := int(picks[pi]) if pi < picks.size() else 0
+			pi += 1
+			for k in n:
+				await press("move_down")
+		await press("confirm")
+		await wait(0.15)
+	await wait(0.3)
