@@ -90,6 +90,8 @@ var bank_sprite: Sprite2D
 var entities: Node2D
 var fx: FxLayer
 var cam: Camera2D
+var cam_target := Vector2.ZERO
+var cam_slide := Vector2.ZERO
 var canvas_mod: CanvasModulate
 var lights_root: Node2D
 var hero_light: PointLight2D
@@ -176,10 +178,10 @@ func _build_nodes() -> void:
 	add_child(lights_root)
 	canvas_mod = CanvasModulate.new()
 	add_child(canvas_mod)
+	get_viewport().snap_2d_transforms_to_pixel = false
+	get_viewport().snap_2d_vertices_to_pixel = false
 	cam = Camera2D.new()
 	cam.zoom = Vector2(ZOOM, ZOOM)
-	cam.position_smoothing_enabled = true
-	cam.position_smoothing_speed = 9.0
 	add_child(cam)
 	cam.make_current()
 	var wl := CanvasLayer.new()
@@ -1160,9 +1162,15 @@ func update_camera(snap: bool = false) -> void:
 	if hero == null:
 		return
 	var target := hero.position + Vector2(0, -12 * U)
-	cam.position = target.round()
 	if snap:
-		cam.reset_smoothing()
+		cam_slide = Vector2.ZERO
+	elif target.distance_to(cam_target) > TS * 2.0:
+		cam_slide += cam_target - target
+	cam_target = target
+	cam_slide *= exp(-9.0 * get_process_delta_time())
+	if cam_slide.length() < 0.5:
+		cam_slide = Vector2.ZERO
+	cam.position = WorldActor.snapped_px(target + cam_slide)
 	if shake_t > 0.0:
 		var a := shake_amp * float(U) * clampf(shake_t / 0.4, 0.0, 1.0)
 		cam.offset = Vector2(randf_range(-a, a), randf_range(-a, a)).round()
@@ -1267,6 +1275,11 @@ func passable(c: Vector2i, for_npc: bool = false) -> bool:
 	return true
 
 
+func _exit_tree() -> void:
+	get_tree().root.snap_2d_transforms_to_pixel = true
+	get_tree().root.snap_2d_vertices_to_pixel = true
+
+
 func can_control() -> bool:
 	if busy or runner.running or Game.input_blocked() or Game.transitioning or trans.active:
 		return false
@@ -1276,8 +1289,13 @@ func can_control() -> bool:
 func _process(delta: float) -> void:
 	t += delta
 	shake_t = maxf(0.0, shake_t - delta)
+	WorldActor.grid = maxf(1.0, roundf(get_viewport().get_final_transform().get_scale().x))
 	_animate(delta)
+	_control(delta)
 	update_camera()
+
+
+func _control(delta: float) -> void:
 	_handle_map_key(delta)
 	if _flag_dirty:
 		_flag_dirty = false
@@ -1307,7 +1325,7 @@ func _step_hero_only(delta: float) -> void:
 	for f in followers:
 		if f.moving:
 			f.prog = hero.prog if hero.moving else 1.0
-			f.walk += delta * f.speed
+			f.advance_walk(delta)
 			if not hero.moving:
 				f.moving = false
 				f.from = f.cell
@@ -1372,7 +1390,7 @@ func _animate(delta: float) -> void:
 		for f2 in followers:
 			if f2.moving and f2.path.is_empty():
 				f2.prog = hero.prog if hero.moving else 1.0
-				f2.walk += delta * f2.speed
+				f2.advance_walk(delta)
 				if not hero.moving:
 					f2.moving = false
 					f2.from = f2.cell
@@ -1471,8 +1489,9 @@ func _move_followers(o: Vector2i, spd: float) -> void:
 			else:
 				f.dir = "up"
 			f.moving = true
-			f.prog = 0.0
+			f.prog = hero.prog
 			f.speed = spd
+			f.sync_pos()
 		tgt = prev
 
 
@@ -1505,7 +1524,7 @@ func _update_hero(delta: float) -> void:
 		for f in followers:
 			if f.moving:
 				f.prog = hero.prog if hero.moving else 1.0
-				f.walk += delta * f.speed
+				f.advance_walk(delta)
 				if not hero.moving:
 					f.moving = false
 					f.from = f.cell
@@ -1532,7 +1551,7 @@ func _update_hero(delta: float) -> void:
 			return
 	var d := _held_dir()
 	if d == "":
-		hero.walk = 0.0
+		hero.rest()
 		hero.turn_hold = 0.0
 		return
 	if not chain and hero.dir != d:
@@ -1547,7 +1566,7 @@ func _update_hero(delta: float) -> void:
 	var bt := block_trigger_at(nc)
 	if not bt.is_empty():
 		hero.dir = d
-		hero.walk = 0.0
+		hero.rest()
 		if bt.get("once", false):
 			Game.set_flag(_trigger_key(bt, int(bt["_i"])), true)
 		run_script(bt.get("script", ""))
@@ -1556,18 +1575,12 @@ func _update_hero(delta: float) -> void:
 		var o := hero.cell
 		hero.start_move(d, spd)
 		_move_followers(o, spd)
-		if chain and hero.carry > 0.0:
-			hero.prog = hero.carry
-			hero.carry = 0.0
-			for f in followers:
-				if f.moving:
-					f.prog = hero.prog
 		if running and not ran:
 			ran = true
 			Tutorial.trigger("run")
 	else:
 		hero.dir = d
-		hero.walk = 0.0
+		hero.rest()
 		if not in_bounds(nc):
 			var ew := warp_at(hero.cell)
 			if not ew.is_empty():

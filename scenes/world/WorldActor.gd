@@ -5,6 +5,8 @@ const TS := WorldInfo.TS
 const U := TS / 16
 const DIRS := {"up": Vector2i(0, -1), "down": Vector2i(0, 1), "left": Vector2i(-1, 0), "right": Vector2i(1, 0)}
 
+static var grid := 1.0
+
 var id := ""
 var char_id := ""
 var frames: SpriteFrames
@@ -39,6 +41,7 @@ var follower := false
 var lane_side := 0.0
 var lane := 0.0
 var carry := 0.0
+var carry_frame := -1
 var turn_hold := 0.0
 var info: Dictionary = {}
 
@@ -71,7 +74,19 @@ func px() -> Vector2:
 
 func sync_pos() -> void:
 	var p := px()
-	position = Vector2(roundf(p.x + lane) + TS * 0.5, roundf(p.y) + TS)
+	position = snapped_px(p + Vector2(lane, 0)) + Vector2(TS * 0.5, TS)
+
+
+static func snapped_px(p: Vector2) -> Vector2:
+	return (p * grid).round() / grid
+
+
+func advance_walk(delta: float) -> void:
+	walk += delta * speed * (1.25 if speed < 3.5 else (0.7 if speed > 6.0 else 1.0))
+
+
+func rest() -> void:
+	walk = fposmod(roundf(walk), 2.0)
 
 
 func update_lane(delta: float) -> void:
@@ -87,8 +102,10 @@ func start_move(d: String, spd: float) -> void:
 	from = cell
 	cell = cell + DIRS[d]
 	moving = true
-	prog = 0.0
+	prog = carry if carry_frame == Engine.get_process_frames() else 0.0
+	carry = 0.0
 	speed = spd
+	sync_pos()
 
 
 func step(delta: float) -> bool:
@@ -96,9 +113,11 @@ func step(delta: float) -> bool:
 		sync_pos()
 		return false
 	prog += delta * speed
-	walk += delta * speed
+	advance_walk(delta)
 	var arrived := false
 	if prog >= 1.0:
+		carry = minf(prog - 1.0, 0.5)
+		carry_frame = Engine.get_process_frames()
 		prog = 1.0
 		moving = false
 		arrived = true
