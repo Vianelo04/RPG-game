@@ -46,6 +46,7 @@ const MAP_HOLD := 0.4
 
 var params: Dictionary = {}
 var map_id := ""
+static var grey_mat: ShaderMaterial
 var def: Dictionary = {}
 var w := 0
 var h := 0
@@ -1013,6 +1014,17 @@ func _refresh_npc(n: WorldActor) -> void:
 	if n.has_meta("sched_hidden") and n.get_meta("sched_hidden"):
 		n.cloaked = true
 	n.visible = not n.cloaked
+	if n.def.get("grey") != null:
+		n.material = _grey_material() if ScriptRunner.eval_cond(n.def["grey"]) else null
+
+
+static func _grey_material() -> ShaderMaterial:
+	if grey_mat == null:
+		var sh := Shader.new()
+		sh.code = "shader_type canvas_item; void fragment(){ float l = dot(COLOR.rgb, vec3(0.3, 0.5, 0.2)); COLOR.rgb = mix(COLOR.rgb, vec3(l * 0.8 + 0.08), 0.9); }"
+		grey_mat = ShaderMaterial.new()
+		grey_mat.shader = sh
+	return grey_mat
 
 
 func rebuild_followers(animate: bool) -> void:
@@ -1121,6 +1133,9 @@ func ambient() -> Color:
 
 
 func _base_ambient() -> Color:
+	var own = def.get("ambient")
+	if own is Array and (own as Array).size() >= 3:
+		return Color(float(own[0]), float(own[1]), float(own[2]))
 	match tileset:
 		"interior":
 			return Color(0.9, 0.84, 0.8)
@@ -2172,8 +2187,19 @@ class WeatherLayer extends Node2D:
 	var room := Rect2()
 	var clip := Rect2()
 
+	const TINTS := {
+		"petals": ["leaves", ["#ffdce4", "#f6b4c4", "#e890a8", "#fff2f4"]],
+		"greens": ["leaves", ["#a4d078", "#72ac58", "#d8e890", "#4c8848"]],
+		"spores": ["fireflies", ["#a0fff0", "#ffb8ec", "#c4d0ff", "#ffeab0"]],
+	}
+	var tints: Array = []
+
 	func setup(k: String) -> void:
 		kind = k
+		tints = []
+		if TINTS.has(k):
+			kind = TINTS[k][0]
+			tints = TINTS[k][1]
 		parts.clear()
 		has_cam = false
 		var counts := {"leaves": 22, "snow": 90, "embers": 40, "rain": 110, "fireflies": 30, "dust": 36, "ash": 60}
@@ -2216,10 +2242,13 @@ class WeatherLayer extends Node2D:
 				p["ox"] = p["x"]
 				p["oy"] = p["y"] if initial else randf() * 360.0
 				p["ph"] = randf() * TAU
+				p["c"] = Color(0.95, 1.0, 0.6)
 			_:
 				p["vx"] = randf_range(6, 16)
 				p["vy"] = randf_range(-2, 2)
 				p["c"] = Color(0.85, 0.8, 0.7, 0.5)
+		if not tints.is_empty():
+			p["c"] = Color(tints[randi() % tints.size()])
 		return p
 
 	func advance(delta: float, cam_origin: Vector2) -> void:
@@ -2279,9 +2308,9 @@ class WeatherLayer extends Node2D:
 					draw_line(pos, pos + Vector2(-2, p["s"]), p["c"], 0.5)
 				"fireflies":
 					var a := 0.5 + 0.5 * sin(p["t"] * 3.0 + p["ph"])
-					draw_rect(Rect2(pos - Vector2(1.5, 1.5), Vector2(4, 4)), Color(0.9, 1.0, 0.5, 0.16 * a))
-					draw_rect(Rect2(pos - Vector2(0.5, 0.5), Vector2(2, 2)), Color(0.95, 1.0, 0.55, 0.45 * a))
-					draw_rect(Rect2(pos, Vector2(1, 1)), Color(1.0, 1.0, 0.75, 0.95 * a))
+					draw_rect(Rect2(pos - Vector2(1.5, 1.5), Vector2(4, 4)), Color(p["c"], 0.16 * a))
+					draw_rect(Rect2(pos - Vector2(0.5, 0.5), Vector2(2, 2)), Color(p["c"], 0.45 * a))
+					draw_rect(Rect2(pos, Vector2(1, 1)), Color((p["c"] as Color).lightened(0.4), 0.95 * a))
 				"snow":
 					var sz := float(p["s"])
 					draw_rect(Rect2(pos - Vector2(0.5, 0.5), Vector2(sz + 1.0, sz + 1.0)), Color(0.85, 0.9, 1.0, 0.3))

@@ -100,7 +100,8 @@ func run(t: SceneTree) -> void:
 	Game.set_flag("oswin_talked", true)
 	Game.set_flag("edda_bencao", true)
 	Game.set_flag("enter_porto_lumen", true)
-	Game.set_flag("enter_sete_pontes", true)
+	for id in ["sete_pontes", "campos_dourados", "brejo_lanternas", "copa_alta", "vale_florada", "serra_fuligem", "gruta_micelia", "valdouro"]:
+		Game.set_flag("enter_" + id, true)
 	Game.set_flag("griffin_obtained", true)
 	Game.set_flag("mira_joined", true)
 	set_done("mq01_cinzas_vila")

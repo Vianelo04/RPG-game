@@ -1,0 +1,86 @@
+[
+ {
+  "map": "campos_dourados",
+  "x": 0.54,
+  "y": 0.62,
+  "name": {
+   "pt": "Campos Dourados",
+   "en": "Golden Fields",
+   "it": "Campi Dorati",
+   "es": "Campos Dorados",
+   "ja": "黄金の野"
+  }
+ },
+ {
+  "map": "brejo_lanternas",
+  "x": 0.56,
+  "y": 0.77,
+  "name": {
+   "pt": "Brejo das Lanternas",
+   "en": "Lantern Marsh",
+   "it": "Palude delle Lanterne",
+   "es": "Pantano de los Faroles",
+   "ja": "灯籠の沼"
+  }
+ },
+ {
+  "map": "copa_alta",
+  "x": 0.52,
+  "y": 0.4,
+  "name": {
+   "pt": "Copa Alta",
+   "en": "High Canopy",
+   "it": "Chioma Alta",
+   "es": "Copa Alta",
+   "ja": "高い梢"
+  }
+ },
+ {
+  "map": "vale_florada",
+  "x": 0.63,
+  "y": 0.47,
+  "name": {
+   "pt": "Vale da Florada",
+   "en": "Blossom Vale",
+   "it": "Valle della Fioritura",
+   "es": "Valle de la Floración",
+   "ja": "花盛りの谷"
+  }
+ },
+ {
+  "map": "serra_fuligem",
+  "x": 0.68,
+  "y": 0.33,
+  "name": {
+   "pt": "Bigorna, a Serra da Fuligem",
+   "en": "Anvil, the Soot Range",
+   "it": "Incudine, la Serra della Fuliggine",
+   "es": "Yunque, la Sierra del Hollín",
+   "ja": "煤の山の街ビゴルナ"
+  }
+ },
+ {
+  "map": "gruta_micelia",
+  "x": 0.62,
+  "y": 0.86,
+  "name": {
+   "pt": "Gruta Micélia",
+   "en": "Mycelia Grotto",
+   "it": "Grotta Micelia",
+   "es": "Gruta Micelia",
+   "ja": "菌糸の洞"
+  }
+ },
+ {
+  "map": "valdouro",
+  "x": 0.7,
+  "y": 0.1,
+  "name": {
+   "pt": "Valdouro, a Cidade Muda",
+   "en": "Valdouro, the Silent City",
+   "it": "Valdouro, la Città Muta",
+   "es": "Valdouro, la Ciudad Muda",
+   "ja": "沈黙の街ヴァルドウロ"
+  }
+ }
+]

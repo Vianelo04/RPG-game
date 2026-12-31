@@ -35,7 +35,7 @@
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const v = y % 13; b.set(x + 14, y, v === 0 ? p[4] : v < 5 ? p[3] : v === 5 ? p[1] : v < 12 ? A.mix(p[1], INK, 0.12) : p[0]); }
     for (const s of [0, w + 2]) for (let y = 0; y < h + 4; y++) for (let x = 0; x < 13; x++) b.set(x + s, y, x < 3 ? p[4] : x > 10 ? p[0] : K.wallPx('stone', p, x, y, 1, 1, null, 3));
     outline(b, 0.6); S.dec(b, cx * T - 14, cy * T - 8);
-    for (let y = 0; y < rows; y++) for (let x = 0; x < cw; x++) S.cell(cx + x, cy + y, '=');
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cw; x++) { S.cell(cx + x, cy + y, '='); S.stair[(cx + x) + '_' + (cy + y)] = 1; }
   };
   K.rail = function (S, x0, x1, y, p) {
     p = p || ST; for (let cx = x0; cx <= x1; cx++) { const b = R.buf(T, 44); for (let x = 0; x < T; x++) for (let v = 6; v < 42; v++) b.set(x, v, v < 9 ? p[4] : v < 13 ? p[3] : v === 13 || v === 41 ? p[0] : v > 34 ? p[2] : null); for (let q = 4; q < T; q += 12) { b.rect(q, 14, 6, 21, p[3]); b.vline(q, 14, 34, p[4]); b.vline(q + 5, 14, 34, p[0]); b.rect(q - 1, 22, 8, 7, p[2]); b.vline(q - 1, 22, 28, p[4]); } if ((cx - x0) % 3 === 0) { b.rect(0, 2, 13, 40, p[2]); b.vline(0, 2, 41, p[4]); b.vline(12, 2, 41, p[0]); b.rect(0, 0, 15, 5, p[4]); b.hline(0, 14, 4, p[1]); } S.put(b, cx * T, y - 40, 40, y + 2); }

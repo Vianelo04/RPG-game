@@ -14,6 +14,96 @@
      }
     }
    ]
+  },
+  "trilha_vagalumes": {
+   "patches": [
+    {
+     "cond": {
+      "flag": "middle_open"
+     },
+     "x": 48,
+     "y": 4,
+     "rows": [
+      "===",
+      "===",
+      "==="
+     ]
+    }
+   ],
+   "warps": [
+    {
+     "x": 50,
+     "y": 4,
+     "to": "campos_dourados",
+     "tx": 1,
+     "ty": 27,
+     "dir": "right",
+     "cond": {
+      "flag": "middle_open"
+     }
+    },
+    {
+     "x": 50,
+     "y": 5,
+     "to": "campos_dourados",
+     "tx": 1,
+     "ty": 28,
+     "dir": "right",
+     "cond": {
+      "flag": "middle_open"
+     }
+    },
+    {
+     "x": 50,
+     "y": 6,
+     "to": "campos_dourados",
+     "tx": 1,
+     "ty": 29,
+     "dir": "right",
+     "cond": {
+      "flag": "middle_open"
+     }
+    }
+   ]
+  },
+  "bosque_sussurrante": {
+   "patches": [
+    {
+     "cond": {
+      "flag": "middle_open"
+     },
+     "x": 46,
+     "y": 21,
+     "rows": [
+      "===",
+      "==="
+     ]
+    }
+   ],
+   "warps": [
+    {
+     "x": 48,
+     "y": 21,
+     "to": "copa_alta",
+     "tx": 30,
+     "ty": 50,
+     "dir": "up",
+     "cond": {
+      "flag": "middle_open"
+     }
+    },
+    {
+     "x": 48,
+     "y": 22,
+     "to": "copa_alta",
+     "tx": 31,
+     "ty": 50,
+     "dir": "up",
+     "cond": {
+      "flag": "middle_open"
+     }
+    }
+   ]
   }
  }
 }

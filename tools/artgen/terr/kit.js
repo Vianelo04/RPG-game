@@ -49,10 +49,11 @@
       const big = b1(x, y) * 0.65 + b2(x, y) * 0.35;
       if (!m.liquid) c = big > 0.6 ? A.mix(c, m.hi || '#fff0c0', Math.min(0.1, (big - 0.6) * 0.8)) : big < 0.42 ? A.mix(c, '#22151e', Math.min(m.dark || 0.07, (0.42 - big) * 0.5)) : c;
       const up = last[lv + 1] ? last[lv + 1][x] : -9999, d = y - up, um = up >= 0 ? mats[keys[M[up * W + x]]] : null;
-      const dl = um ? (um.lev || 0) - (m.lev || 0) : 0, bh = um ? (m.liquid ? (m.bankH || 24) + Math.max(0, um.lev || 0) * 60 : dl * 60) : 0;
+      const dl = um ? (um.lev || 0) - (m.lev || 0) : 0, bh = um ? (m.liquid ? (m.bankH || 24) + (m.raso ? 0 : Math.max(0, um.lev || 0) * 60) : dl * 60) : 0;
       if (um && d <= bh) {
         BLK[y * W + x] = 2; const p = um.bank || m.bank, t = d / bh;
-        if (um.wall === 'stone' && d > 7) c = A.mix(wallPx('stone', p, x, d, 1, 1, null, 6), '#22151e', 0.1 + t * 0.3);
+        if (typeof um.wall === 'function') c = um.wall(x, d, bh, p);
+        else if (um.wall === 'stone' && d > 7) c = A.mix(wallPx('stone', p, x, d, 1, 1, null, 6), '#22151e', 0.1 + t * 0.3);
         else if (um.wall === 'stone') c = d === 1 ? p[4] : d < 5 ? p[3] : d === 7 ? p[0] : p[2];
         else { const n = N(x, y * 0.4, 31, 5); c = d === 1 ? p[4] : d === 2 ? p[3] : tone(p, 0.5 - t * 1.5 + (n - 0.5) * 1.3); }
         if (um.moss && t > 0.5 && N(x, y, 44, 9) > 0.62) c = N(x, y, 45, 3) > 0.5 ? '#4e6a3c' : '#3a5234';
@@ -75,16 +76,21 @@
     mc.ctx.putImageData(img, 0, 0);
     const share = (cx, cy, v) => { let n = 0; for (let y = 4; y < T; y += 8) for (let x = 4; x < T; x += 8) if (BLK[(cy * T + y) * W + cx * T + x] === v) n++; return n / 64; };
     const cells = []; for (let y = 0; y < ch; y++) { const r = []; for (let x = 0; x < cw; x++) { const a = share(x, y, 1), b = share(x, y, 2), k = mats[keys[ix(x * T + 32, y * T + 40)]]; r.push(a + b > 0.42 ? (a >= b ? 'W' : 'w') : k.ch || '.'); } cells.push(r); }
-    return { canvas: mc.canvas, cells };
+    const lvl = cells.map((r, y) => r.map((c, x) => L[ix(x * T + 32, y * T + 32)]));
+    return { canvas: mc.canvas, cells, lvl };
   };
 
   K.map = function (cw, ch, mats, fn) {
     const g = K.terrain(mats, fn, cw, ch), items = [], lights = [], C = g.cells, T = 64;
     const S = {
-      cells: C, items, lights, cw, ch, warps: [],
+      cells: C, items, lights, cw, ch, warps: [], spins: [], fx: [], stair: {}, lvl: g.lvl,
+      seal() { const ok = (x, y) => y >= 0 && x >= 0 && y < ch && x < cw && '.,='.includes(C[y][x]), hit = []; for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) if (ok(x, y) && !S.stair[x + '_' + y]) for (const d of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = x + d[0], b = y + d[1]; if (ok(a, b) && !S.stair[a + '_' + b] && g.lvl[b][a] < g.lvl[y][x]) hit.push([x, y]); } hit.forEach((q) => { C[q[1]][q[0]] = 'x'; }); },
+      wood(fn, trees, fill) { for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) { if (!'.,'.includes(C[y][x]) || !fn(x, y)) continue; const h = A.hash(x, y, 191); if ((x + y) % 2 === 0) { const t = trees[Math.floor(h * trees.length)]; if (typeof t === 'function') { t(S, x, y); S.cell(x, y, '#'); } else S.tall(t[0], 'tree', x, y, t[1]); } else { if (h < 0.5 && fill) S.obj(fill, 'bush', x, y, 0, null); S.cell(x, y, '#'); } } },
+      spin(b, x, y, z, v) { fin(b); S.spins.push({ c: toCanvas(b), x: Math.round(x), y: Math.round(y), z: Math.round(z), v }); },
+      plume(x, y, k, z) { S.fx.push([Math.round(x), Math.round(y), k || 'smoke', Math.round(z || y + 200)]); },
       cell(x, y, c) { if (y >= 0 && y < ch && x >= 0 && x < cw) C[y][x] = c; },
       block(x0, y0, x1, y1, c) { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) S.cell(x, y, c || 'w'); },
-      put(b, x, y, foot, z) { fin(b); items.push({ c: toCanvas(b), x: Math.round(x), y: Math.round(y), z: Math.round(z === undefined ? y + (foot === undefined ? b.h : foot) : z) }); },
+      put(b, x, y, foot, z) { if (S.filt) S.filt(b); fin(b); items.push({ c: toCanvas(b), x: Math.round(x), y: Math.round(y), z: Math.round(z === undefined ? y + (foot === undefined ? b.h : foot) : z) }); },
       tall(ts, n, x, y, v, c) { S.put(A.tall64Buf(ts, n, v | 0, 0), x * T + 32 - 64, y * T + 58 - 154, 154); S.cell(x, y, c || (n === 'tree' ? '#' : 'p')); if (n === 'lamp') S.light(x * T + 32, y * T - 58, 'lamp'); },
       obj(ts, n, x, y, f, c) { S.put(A.tile64Buf(ts, n, f | 0, 0), x * T, y * T, 58); if (c !== null) S.cell(x, y, c || 'x'); },
       light(x, y, k) { lights.push([Math.round(x), Math.round(y), k || 'lamp']); },
@@ -171,7 +177,7 @@
     b.footY = yB + st; b.ax = x0 + w / 2;
     return b;
   };
-  K.putHouse = (S, o, x, y) => { const b = K.house(o); S.put(b, x - 26, y - b.footY, b.footY); const dx = o.door === undefined || !o.to ? -1 : Math.floor((x + o.door + 16) / 64), dy = Math.floor((y - 4) / 64); K.solidUnder(S, x, x + o.w + (o.side || 30) * 0.6, y - o.h - o.rh, y); if (dx >= 0) { S.cell(dx, dy, 'D'); S.warps.push({ x: dx, y: dy, to: o.to }); } return b; };
+  K.putHouse = (S, o, x, y) => { const b = K.house(o); S.put(b, x - 26, y - b.footY, b.footY); const yb = y - (o.stilts || 0), dx = o.door === undefined || !o.to ? -1 : Math.floor((x + o.door + (o.dw || 32) / 2) / 64), dy = Math.floor((yb - 4) / 64); K.solidUnder(S, x, x + o.w + (o.side || 30) * 0.6, yb - o.h - o.rh, yb); if (dx >= 0) { S.cell(dx, dy, 'D'); S.warps.push({ x: dx, y: dy, to: o.to }); } return b; };
   K.lantern = function (b, x, y, col, s) { s = s || 1; const p = col || ['#8a2a20', '#c8442c', '#f0803c', '#ffd070']; b.vline(x, y - 7, y, '#2a1c1a'); b.rect(x - 4, y, 9, 2, '#3a2a24'); b.ellipse(x + 0.5, y + 10, 8 * s, 9 * s, null, (nx, ny, d) => d < 0.25 ? '#fff4c8' : d < 0.6 ? p[3] : nx > 0.4 ? p[1] : p[2]); for (let q = -5; q < 7; q += 4) b.hline(x - 5, x + 6, y + 10 + q, p[2]); b.rect(x - 3, y + 18, 8, 2, '#3a2a24'); b.vline(x, y + 20, y + 25, p[1]); };
   K.string = function (S, x0, y0, x1, y1, sag, n, cols, kind) {
     const mnx = Math.min(x0, x1) - 14, mny = Math.min(y0, y1) - 6, b = R.buf(Math.ceil(Math.abs(x1 - x0)) + 28, Math.ceil(Math.abs(y1 - y0)) + sag + 50);
