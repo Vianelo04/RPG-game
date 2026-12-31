@@ -240,8 +240,14 @@ func load_map(id: String, x: int = -1, y: int = -1, facing: String = "down", fro
 	followers.clear()
 	light_points.clear()
 	fx.parts.clear()
-	_bake_ground()
-	_build_tall()
+	for c in ground_sprite.get_children():
+		ground_sprite.remove_child(c)
+		c.queue_free()
+	if PaintedMap.active(def):
+		PaintedMap.build(self)
+	else:
+		_bake_ground()
+		_build_tall()
 	_build_waystone()
 	_build_chests()
 	_build_npcs()

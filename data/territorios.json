@@ -1,0 +1,19 @@
+{
+ "inject": {
+  "porto_lumen": {
+   "npcs": [
+    {
+     "id": "gondoleiro_porto",
+     "char": "marinheiro",
+     "x": 38,
+     "y": 27,
+     "dir": "right",
+     "script": "tp_gondoleiro_porto",
+     "cond": {
+      "flag": "middle_open"
+     }
+    }
+   ]
+  }
+ }
+}
