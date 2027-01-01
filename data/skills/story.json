@@ -30,7 +30,7 @@
   "priority": 0
  },
  "e_mergulho": {
-  "id": "e_mergulho",
+  "id": "e_mergulho", "shape": "line",
   "name": {
    "pt": "Mergulho Rasante",
    "en": "Diving Swoop",
@@ -550,7 +550,7 @@
   "charged": true
  },
  "e_lanca_aldren": {
-  "id": "e_lanca_aldren",
+  "id": "e_lanca_aldren", "shape": "line",
   "name": {
    "pt": "Lança dos Aldren",
    "en": "Aldren Lance",

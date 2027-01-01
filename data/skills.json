@@ -639,7 +639,7 @@
   "priority": 0
  },
  "brann_martelo_sagrado": {
-  "id": "brann_martelo_sagrado",
+  "id": "brann_martelo_sagrado", "shape": "blast",
   "name": {
    "pt": "Martelo Sagrado",
    "en": "Holy Hammer",
@@ -1010,7 +1010,7 @@
   "priority": 0
  },
  "sef_lamina_sombria": {
-  "id": "sef_lamina_sombria",
+  "id": "sef_lamina_sombria", "shape": "line",
   "name": {
    "pt": "Lâmina Sombria",
    "en": "Shadow Edge",
@@ -1411,7 +1411,7 @@
   "priority": 0
  },
  "mira_julgamento": {
-  "id": "mira_julgamento",
+  "id": "mira_julgamento", "shape": "blast",
   "name": {
    "pt": "Julgamento",
    "en": "Judgement",
@@ -1615,7 +1615,7 @@
   "priority": 0
  },
  "kael_flecha_vento": {
-  "id": "kael_flecha_vento",
+  "id": "kael_flecha_vento", "shape": "line",
   "name": {
    "pt": "Flecha do Vento",
    "en": "Gale Arrow",
@@ -1730,7 +1730,7 @@
   "priority": 0
  },
  "kael_flecha_trovao": {
-  "id": "kael_flecha_trovao",
+  "id": "kael_flecha_trovao", "shape": "blast",
   "name": {
    "pt": "Flecha Trovão",
    "en": "Thunder Arrow",
@@ -1765,7 +1765,7 @@
   "priority": 0
  },
  "kael_tiro_nobre": {
-  "id": "kael_tiro_nobre",
+  "id": "kael_tiro_nobre", "shape": "line",
   "name": {
    "pt": "Tiro do Herdeiro",
    "en": "Heir's Shot",
@@ -2065,7 +2065,7 @@
   "priority": 0
  },
  "tova_forja_ardente": {
-  "id": "tova_forja_ardente",
+  "id": "tova_forja_ardente", "shape": "blast",
   "name": {
    "pt": "Forja Ardente",
    "en": "Blazing Forge",
@@ -2101,7 +2101,7 @@
   "priority": 0
  },
  "tova_golpe_titanico": {
-  "id": "tova_golpe_titanico",
+  "id": "tova_golpe_titanico", "shape": "blast",
   "name": {
    "pt": "Golpe Titânico",
    "en": "Titan Blow",
@@ -2638,7 +2638,7 @@
   "priority": 0
  },
  "e_raio": {
-  "id": "e_raio",
+  "id": "e_raio", "shape": "blast",
   "name": {
    "pt": "Relâmpago",
    "en": "Lightning",
@@ -2998,7 +2998,7 @@
   "priority": 4
  },
  "e_flecha_sombria": {
-  "id": "e_flecha_sombria",
+  "id": "e_flecha_sombria", "shape": "line",
   "name": {
    "pt": "Flecha Sombria",
    "en": "Shadow Arrow",
