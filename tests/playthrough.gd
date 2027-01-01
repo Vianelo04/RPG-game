@@ -1336,7 +1336,7 @@ func flow_bosque() -> void:
 	step("brann event (travels as guest)", Game.has_flag("brann_guest") and Party.is_guest("brann"), r)
 	step("guest brann in party, not yet in roster", (Game.state.get("party", []) as Array).has("brann") and (Game.state.get("party", []) as Array).size() > party0 and not (Game.state.get("roster", []) as Array).has("brann"))
 	w = world()
-	step("follower spawned", w.followers.size() >= 1, str(w.followers.size()))
+	step("one character on the map", w.followers.size() == 0, str(w.followers.size()))
 	var lv_nat := int(Party.member("aren").get("level", 1))
 	r = await walk_to(Vector2i(13, 3), false, true, 120.0)
 	await until(func() -> bool: return battle() == null and idle(), 180.0)
