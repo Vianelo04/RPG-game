@@ -5,6 +5,32 @@ signal loaded(slot: int)
 
 const SLOTS := [1, 2, 3]
 const VERSION := 1
+const TEST_SAVE := "res://data/teste/save_meio.json"
+const TEST_MARK := "user://teste_meio.txt"
+
+
+func _ready() -> void:
+	if OS.has_feature("teste"):
+		install_test_save()
+
+
+func install_test_save() -> int:
+	if FileAccess.file_exists(TEST_MARK) or not FileAccess.file_exists(TEST_SAVE):
+		return -1
+	for slot in [3, 2, 1]:
+		if FileAccess.file_exists(path_for(slot)):
+			continue
+		var f := FileAccess.open(path_for(slot), FileAccess.WRITE)
+		if f == null:
+			return -1
+		f.store_string(FileAccess.get_file_as_string(TEST_SAVE))
+		f.close()
+		var mark := FileAccess.open(TEST_MARK, FileAccess.WRITE)
+		if mark != null:
+			mark.store_string("1")
+			mark.close()
+		return slot
+	return -1
 
 
 func path_for(slot: int) -> String:

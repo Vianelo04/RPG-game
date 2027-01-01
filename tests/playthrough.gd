@@ -89,6 +89,11 @@ func run(t: SceneTree) -> void:
 	await flow_costa()
 	await flow_vale()
 	await flow_ermo()
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--dump="):
+			_dump_middle(a.substr(7))
+			get_tree().quit(0)
+			return
 	await flow_selo_picos()
 	await flow_varrick()
 	await flow_lyra()
@@ -99,6 +104,46 @@ func run(t: SceneTree) -> void:
 	await flow_back_to_title()
 	await flow_gameover()
 	finish()
+
+
+func _dump_middle(path: String) -> void:
+	var st: Dictionary = Game.state
+	st["hero_name"] = "Aren"
+	Progression.set_difficulty("normal")
+	level_party(15)
+	st["gold"] = maxi(Game.gold(), 6000)
+	for id in ["pocao_menor", "pocao", "eter", "pena_fenix", "antidoto"]:
+		if Db.items.has(id):
+			Inventory.add(id, 12)
+	var shop := []
+	for k in ["ferraria_oswin", "ferraria_durval"]:
+		shop.append_array(Db.shops[k]["items"])
+	for m in Party.all_members():
+		for id in shop:
+			var slot := Stats.slot_of(Db.items.get(str(id), {}))
+			var old := str((m["equip"] as Dictionary).get(slot, ""))
+			if slot == "" or Legend.is_legend(old) or (old != "" and old != "<null>" and Legend.score(old) >= Legend.score(str(id))):
+				continue
+			if Stats.can_equip(m, str(id))["ok"]:
+				Inventory.add(str(id), 1)
+				Inventory.equip(str(m["id"]), str(id))
+		for pass_n in 6:
+			for sid in Db.skills:
+				Stats.learn(m, str(sid))
+		Progression.auto_fill(m)
+	for p in Db.fast_travel_points:
+		if not str(p["map"]) in ["picos_gelidos", "ruinas_celestes"]:
+			WorldInfo.mark_visited(str(p["map"]))
+	Party.set_active(["aren", "brann", "sef", "mira"])
+	Party.heal_all()
+	st["lead"] = "aren"
+	st["map"] = "valdouro"
+	st["x"] = 37
+	st["y"] = 21
+	st["dir"] = "down"
+	Save.save(3)
+	DirAccess.copy_absolute(ProjectSettings.globalize_path(Save.path_for(3)), path)
+	print("DUMP ", path, " roster=", st["roster"], " nivel=", Party.all_members().map(func(m): return [m["id"], m["level"], m["equip"], (m.get("skills", []) as Variant)]))
 
 
 func _quick_start(from: String) -> void:
