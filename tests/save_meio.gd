@@ -7,31 +7,36 @@ func run(t: SceneTree) -> void:
 	Touch.enable()
 	for i in Save.SLOTS:
 		Save.remove(i)
-	DirAccess.remove_absolute(ProjectSettings.globalize_path(Save.TEST_MARK))
-	Game.new_game("Meu")
+	var original := FileAccess.get_file_as_string(Save.TEST_SAVE)
+	var f := FileAccess.open(Save.path_for(3), FileAccess.WRITE)
+	f.store_string(original)
+	f.close()
+	Save.drop_test_copies()
+	check(not Save.has_any(), "copia intocada da 0.3 sai de Continuar")
+	check(Save.load_test(), "atalho carrega")
+	Game.state["gold"] = 4321
 	Save.save(3)
-	check(Save.install_test_save() == 2, "save vai para a primeira vaga livre")
-	check(str(Save.list()[2]["hero_name"]) == "Meu", "save do jogador continua igual")
-	check(Save.latest() == 3, "Continuar segue no save do jogador")
-	check(Save.install_test_save() == -1, "save so entra uma vez")
-	Save.remove(3)
-	Save.remove(2)
-	DirAccess.remove_absolute(ProjectSettings.globalize_path(Save.TEST_MARK))
-	Save.install_test_save()
+	Game.new_game("Meu")
+	Save.save(1)
+	var antes: Array = [FileAccess.get_file_as_string(Save.path_for(1)), FileAccess.get_file_as_string(Save.path_for(3))]
+	Save.drop_test_copies()
+	check(antes == [FileAccess.get_file_as_string(Save.path_for(1)), FileAccess.get_file_as_string(Save.path_for(3))], "saves do jogador continuam iguais")
 	Game.goto("res://scenes/title/Title.tscn", {}, 0.1)
 	await sleep(2.5)
 	await tap(Vector2(320, 180))
 	await sleep(1.6)
 	await foto("menu")
 	var s: Node = tree.current_scene
-	await tap(s._rows[1].get_global_rect().get_center())
+	check(s.ITEMS[3] == "meio", "atalho separado no menu")
+	await tap(s._rows[3].get_global_rect().get_center())
 	var w: Node = null
 	for i in 60:
 		await sleep(0.1)
 		w = tree.current_scene
 		if w != null and w.has_method("can_control") and w.can_control():
 			break
-	check(w != null and w.has_method("can_control") and w.map_id == "valdouro", "Continuar abre em Valdouro")
+	check(w != null and w.has_method("can_control") and w.map_id == "valdouro", "atalho abre em Valdouro")
+	check(antes == [FileAccess.get_file_as_string(Save.path_for(1)), FileAccess.get_file_as_string(Save.path_for(3))], "atalho nao mexe nos saves")
 	await sleep(1.5)
 	await foto("valdouro")
 	check(WorldInfo.ft_unlocked(), "viagem rapida liberada")

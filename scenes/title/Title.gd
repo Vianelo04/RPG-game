@@ -6,8 +6,7 @@ const ART_SHADER := preload("res://scenes/title/title_art.gdshader")
 const K := preload("res://scenes/title/cin/CinKit.gd")
 const W := 640.0
 const H := 360.0
-const ITEMS := ["new", "continue", "load", "settings", "quit"]
-const LABELS := {"new": "title_new", "continue": "title_continue", "load": "title_load", "settings": "title_settings", "quit": "title_quit"}
+const LABELS := {"new": "title_new", "continue": "title_continue", "load": "title_load", "meio": "title_meio", "settings": "title_settings", "quit": "title_quit"}
 const MENU_RECT := Rect2(462, 168, 160, 124)
 const ROW_H := 22.0
 
@@ -31,6 +30,8 @@ var _hl: ColorRect
 var _lang: Label
 var _hint: Label
 var _footer: Label
+var _about: Label
+var ITEMS: Array[String] = ["new", "continue", "load", "settings", "quit"]
 var _load_panel: PanelContainer
 var _load_rows: VBoxContainer
 var _intro_t := 0.0
@@ -156,14 +157,17 @@ func _build_menu() -> void:
 	var st := UiKit.panel_style(0.82, UiKit.GOLD_DIM, UiKit.NAVY_DARK)
 	st.set_content_margin_all(0)
 	_menu.add_theme_stylebox_override("panel", st)
+	if Save.test_build():
+		ITEMS.insert(3, "meio")
+	var box := Vector2(MENU_RECT.size.x, 14 + ITEMS.size() * ROW_H)
 	_menu.position = MENU_RECT.position
-	_menu.size = MENU_RECT.size
-	_menu.custom_minimum_size = MENU_RECT.size
+	_menu.size = box
+	_menu.custom_minimum_size = box
 	_menu.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_menu)
 	var area := Control.new()
 	area.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	area.custom_minimum_size = MENU_RECT.size
+	area.custom_minimum_size = box
 	_menu.add_child(area)
 	_hl = ColorRect.new()
 	_hl.color = Color(UiKit.SELECT.r, UiKit.SELECT.g, UiKit.SELECT.b, 0.85)
@@ -188,6 +192,12 @@ func _build_menu() -> void:
 	_cursor = UiKit.label("▶", UiKit.FONT_SIZE, UiKit.GOLD, true)
 	_cursor.size = Vector2(16, ROW_H)
 	area.add_child(_cursor)
+	_about = UiKit.label("", UiKit.FONT_SIZE, UiKit.TEXT, true)
+	_about.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_about.position = Vector2(MENU_RECT.end.x - 340, MENU_RECT.position.y + box.y + 4)
+	_about.size = Vector2(340, 18)
+	_about.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_about)
 
 
 func _build_load() -> void:
@@ -229,6 +239,20 @@ func _update_rows() -> void:
 		if i == sel and _enabled(i):
 			c = Color("#fff4d0")
 		_rows[i].add_theme_color_override("font_color", c)
+	_about.text = _about_text() if mode != "intro" else ""
+
+
+func _about_text() -> String:
+	match ITEMS[sel]:
+		"new":
+			return I18n.t("title_about_new")
+		"meio":
+			return I18n.t("title_about_meio")
+		"continue":
+			for e in Save.list():
+				if e["exists"] and int(e["slot"]) == Save.latest():
+					return I18n.t("save_info", {"place": e["place"], "level": e["level"], "time": Save.format_playtime(float(e["playtime"]))})
+	return ""
 
 
 func _process(delta: float) -> void:
@@ -373,6 +397,13 @@ func _activate(i: int) -> void:
 		"load":
 			Sfx.play("open")
 			_open_load()
+		"meio":
+			if Save.load_test():
+				busy = true
+				Sfx.play("confirm")
+				Game.goto(Game.WORLD_SCENE, {}, 0.45)
+			else:
+				Sfx.play("error")
 		"settings":
 			Sfx.play("confirm")
 			Game.push_overlay(SETTINGS, {})

@@ -6,31 +6,28 @@ signal loaded(slot: int)
 const SLOTS := [1, 2, 3]
 const VERSION := 1
 const TEST_SAVE := "res://data/teste/save_meio.json"
-const TEST_MARK := "user://teste_meio.txt"
 
 
 func _ready() -> void:
-	if OS.has_feature("teste"):
-		install_test_save()
+	if test_build():
+		drop_test_copies()
 
 
-func install_test_save() -> int:
-	if FileAccess.file_exists(TEST_MARK) or not FileAccess.file_exists(TEST_SAVE):
-		return -1
-	for slot in [3, 2, 1]:
-		if FileAccess.file_exists(path_for(slot)):
-			continue
-		var f := FileAccess.open(path_for(slot), FileAccess.WRITE)
-		if f == null:
-			return -1
-		f.store_string(FileAccess.get_file_as_string(TEST_SAVE))
-		f.close()
-		var mark := FileAccess.open(TEST_MARK, FileAccess.WRITE)
-		if mark != null:
-			mark.store_string("1")
-			mark.close()
-		return slot
-	return -1
+func test_build() -> bool:
+	return OS.has_feature("teste") or OS.get_cmdline_user_args().has("--teste")
+
+
+func drop_test_copies() -> void:
+	var original := FileAccess.get_file_as_string(TEST_SAVE)
+	if original == "":
+		return
+	for slot in SLOTS:
+		if FileAccess.file_exists(path_for(slot)) and FileAccess.get_file_as_string(path_for(slot)) == original:
+			remove(slot)
+
+
+func load_test() -> bool:
+	return _apply(Db.normalize(JSON.parse_string(FileAccess.get_file_as_string(TEST_SAVE))), 0)
 
 
 func path_for(slot: int) -> String:
@@ -106,7 +103,10 @@ func normalize_state(st: Dictionary) -> Dictionary:
 
 
 func load(slot: int) -> bool:
-	var d := _read(slot)
+	return _apply(_read(slot), slot)
+
+
+func _apply(d: Dictionary, slot: int) -> bool:
 	if d.is_empty() or not d.get("state") is Dictionary:
 		return false
 	Game.state = normalize_state(d["state"])
