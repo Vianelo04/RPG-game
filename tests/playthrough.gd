@@ -3,7 +3,7 @@ extends Node
 const SHOTS := "/home/user/spec/godot_shots"
 const HERO := "Lucas"
 const LANGS := ["pt", "en", "it", "es", "ja"]
-const KEYS := {
+const KEYS := {"swap_lead": KEY_E, 
 	"confirm": KEY_ENTER,
 	"cancel": KEY_X,
 	"menu": KEY_ESCAPE,
@@ -750,6 +750,7 @@ func field_use(id: String) -> bool:
 	if r != "reached":
 		print("PLAYTEST INFO | field walk ", id, " -> ", r)
 		return false
+	print("PLAYTEST INFO | field ", id, " lead=", Story.lead(), " need=", who, " party=", Game.state.get("party"))
 	await press("confirm")
 	await until(func() -> bool: return Game.has_flag(key), 10.0)
 	await run_until_idle(30.0)
