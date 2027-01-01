@@ -2,12 +2,30 @@
  "vp_chegada": [
   {
    "narrate": {
-    "pt": "Papoulas. Até onde a vista alcança, papoulas, e no meio delas espadas de pé, como se alguém as tivesse plantado. Atrás, uma muralha aberta a pedradas e uma cidade sem telhado nenhum.",
-    "en": "Poppies. Poppies as far as the eye can see, and among them swords standing upright, as if someone had planted them. Beyond, a wall broken open by stones and a city without a single roof.",
-    "it": "Papaveri. Papaveri a perdita d'occhio, e in mezzo spade in piedi, come se qualcuno le avesse piantate. Dietro, mura aperte a sassate e una città senza un solo tetto.",
-    "es": "Amapolas. Hasta donde alcanza la vista, amapolas, y entre ellas espadas de pie, como si alguien las hubiera plantado. Detrás, una muralla abierta a pedradas y una ciudad sin un solo techo.",
-    "ja": "ひなげし。見渡すかぎりのひなげし。そのあいだに、誰かが植えたように剣が立っている。奥には石で崩された城壁と、屋根が一つもない街。"
+    "pt": "O som some primeiro. Nenhum pássaro, nenhum inseto, nem o vento. Só cinza caindo devagar sobre espadas que ninguém veio buscar. Atrás delas, uma cidade inteira partida ao meio.",
+    "en": "Sound goes first. No birds, no insects, not even wind. Only ash falling slowly on swords no one came back for. Beyond them, an entire city split in half.",
+    "it": "Il suono sparisce per primo. Nessun uccello, nessun insetto, nemmeno il vento. Solo cenere che cade piano su spade che nessuno è venuto a riprendere. Dietro, un'intera città spaccata in due.",
+    "es": "Lo primero que se va es el sonido. Ni pájaros, ni insectos, ni viento. Solo ceniza que cae despacio sobre espadas que nadie vino a buscar. Detrás, una ciudad entera partida en dos.",
+    "ja": "まず音が消えた。鳥も、虫も、風さえもない。誰も取りに来なかった剣の上に、灰だけがゆっくり降る。その奥に、真っ二つに割れた街があった。"
    }
+  },
+  {
+   "if": {
+    "party": "sef"
+   },
+   "then": [
+    {
+     "say": "sef",
+     "expr": "sad",
+     "text": {
+      "pt": "Nem ladrão vem aqui. Olhem: espada, escudo, moeda no chão. Tudo no lugar. Sabem o que é preciso para ladrão ter medo de moeda?",
+      "en": "Not even thieves come here. Look: swords, shields, coins on the ground. All untouched. Do you know what it takes for a thief to fear a coin?",
+      "it": "Qui non vengono neanche i ladri. Guardate: spade, scudi, monete a terra. Tutto al suo posto. Sapete cosa ci vuole perché un ladro tema una moneta?",
+      "es": "Aquí no vienen ni los ladrones. Miren: espadas, escudos, monedas en el suelo. Todo intacto. ¿Saben qué hace falta para que un ladrón le tema a una moneda?",
+      "ja": "ここには泥棒さえ来ない。見て、剣も盾も、落ちた硬貨も、全部そのまま。泥棒が硬貨を怖がるって、よっぽどのことだよ。"
+     }
+    }
+   ]
   },
   {
    "if": {
@@ -236,7 +254,7 @@
      "then": [
       {
        "say": "brann",
-       "expr": "serious",
+       "expr": "determined",
        "text": {
         "pt": "Sentinela. Turno encerrado. Você está dispensado.",
         "en": "Sentinel. Your watch is over. You are dismissed.",
@@ -309,36 +327,30 @@
  ],
  "vp_cronista": [
   {
-   "say": "estudante",
-   "expr": "surprised",
-   "text": {
-    "pt": "Gente! Gente viva! Desculpe, eu estou aqui há três semanas conversando com uma mesa.",
-    "en": "People! Living people! Sorry, I've spent three weeks talking to a table.",
-    "it": "Gente! Gente viva! Scusate, sono tre settimane che parlo con un tavolo.",
-    "es": "¡Gente! ¡Gente viva! Perdón, llevo tres semanas hablando con una mesa.",
-    "ja": "人だ！生きてる人だ！すみません、三週間ずっと机と話してたもので。"
+   "narrate": {
+    "pt": "Uma mochila de estudante, coberta de pó. Dentro, um diário. A tinta tem alguns anos, não trezentos.",
+    "en": "A scholar's pack, covered in dust. Inside, a journal. The ink is a few years old, not three hundred.",
+    "it": "Lo zaino di uno studioso, coperto di polvere. Dentro, un diario. L'inchiostro ha qualche anno, non trecento.",
+    "es": "La mochila de un estudiante, cubierta de polvo. Dentro, un diario. La tinta tiene unos años, no trescientos.",
+    "ja": "埃をかぶった学者の鞄。中に日記がある。インクは数年前のもので、三百年前のものではない。"
    }
   },
   {
-   "say": "estudante",
-   "expr": "neutral",
-   "text": {
-    "pt": "Esta era uma cidade só. Um dia ela se partiu em duas, Sol e Lua, e lutou contra si mesma por sete dias. Isso foi há trezentos anos.",
-    "en": "This was one city. One day it split in two, Sun and Moon, and fought itself for seven days. That was three hundred years ago.",
-    "it": "Era una sola città. Un giorno si divise in due, Sole e Luna, e combatté contro se stessa per sette giorni. Trecento anni fa.",
-    "es": "Esta era una sola ciudad. Un día se partió en dos, Sol y Luna, y luchó contra sí misma siete días. Eso fue hace trescientos años.",
-    "ja": "ここは一つの街でした。ある日、太陽と月の二つに割れて、七日間、自分自身と戦ったんです。三百年前のことです。"
+   "narrate": {
+    "pt": "\"Era uma cidade só. Um dia ela se partiu em duas, Sol e Lua, e lutou contra si mesma por sete dias. Achei onze paredes que contavam o motivo. As onze foram raspadas.\"",
+    "en": "\"It was one city. One day it split in two, Sun and Moon, and fought itself for seven days. I found eleven walls that told the reason. All eleven were scraped clean.\"",
+    "it": "\"Era una sola città. Un giorno si divise in due, Sole e Luna, e combatté contro se stessa per sette giorni. Ho trovato undici muri che ne dicevano il motivo. Tutti e undici raschiati.\"",
+    "es": "\"Era una sola ciudad. Un día se partió en dos, Sol y Luna, y luchó contra sí misma siete días. Encontré once paredes que contaban el motivo. Las once fueron raspadas.\"",
+    "ja": "「ここは一つの街だった。ある日、太陽と月の二つに割れ、七日間、自らと戦った。理由を記した壁を十一見つけた。十一とも削られていた」"
    }
   },
   {
-   "say": "estudante",
-   "expr": "sad",
-   "text": {
-    "pt": "O motivo? É a parte estranha. Eu achei onze paredes que contavam o motivo. As onze foram raspadas. Seja lá o que for, está atrás da porta azul.",
-    "en": "The reason? That's the strange part. I've found eleven walls that told the reason. All eleven were scraped clean. Whatever it is, it's behind the blue door.",
-    "it": "Il motivo? È la parte strana. Ho trovato undici muri che lo raccontavano. Tutti e undici raschiati. Qualunque cosa sia, è dietro la porta blu.",
-    "es": "¿El motivo? Es lo raro. Encontré once paredes que contaban el motivo. Las once fueron raspadas. Sea lo que sea, está detrás de la puerta azul.",
-    "ja": "理由ですか？そこが妙なんです。理由を記した壁を十一見つけました。十一とも削られていました。何であれ、答えは青い扉の向こうです。"
+   "narrate": {
+    "pt": "A última página tem uma linha só: \"Três noites ouvindo alguém cantar atrás da porta azul. Não vou esperar a quarta.\"",
+    "en": "The last page holds a single line: \"Three nights hearing someone sing behind the blue door. I won't wait for the fourth.\"",
+    "it": "L'ultima pagina ha una sola riga: \"Tre notti a sentire qualcuno cantare dietro la porta blu. Non aspetterò la quarta.\"",
+    "es": "La última página tiene una sola línea: \"Tres noches oyendo a alguien cantar tras la puerta azul. No esperaré la cuarta.\"",
+    "ja": "最後の頁には一行だけ。「青い扉の向こうで誰かが歌うのを三晩聞いた。四晩目は待たない」"
    }
   }
  ]
