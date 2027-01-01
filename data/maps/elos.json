@@ -1,0 +1,193 @@
+{
+ "gruta_elos": {
+  "id": "gruta_elos",
+  "name": {
+   "pt": "Gruta dos Elos",
+   "en": "Cave of Bonds",
+   "it": "Grotta dei Legami",
+   "es": "Gruta de los Lazos",
+   "ja": "絆の洞窟"
+  },
+  "type": "dungeon",
+  "music": "dungeon",
+  "bg": "#14101c",
+  "tileset": "cave",
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwpooooooopwwwwwwwwwww",
+   "wwwwwwwwwwwooNoooNoowwwwwwwwwww",
+   "wwwwwwwwwwwooooooooowwwwwwwwwww",
+   "wwwwwwwwwwwooooooooowwwwwwwwwww",
+   "wwwwwwwwwwwooooooooowwwwwwwwwww",
+   "wwwwwwwwwwwwwwwowwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwowwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwowwwwwwwwwwwwwww",
+   "wwwwwwwwwCoooooooooooowwwwwwwww",
+   "wwwwwwwwwooooNoooCoooowwwwwwwww",
+   "wwwwwwwwwooooooooooooowwwwwwwww",
+   "wwwwwwwwwooooooooooooowwwwwwwww",
+   "wwwwwwwwwooooooooooooCwwwwwwwww",
+   "wwwwwwwwwwwwwwwowwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwowwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwowwwwwwwwwwwwwww",
+   "wwwwwwwwpooooooooooooWWoooowwww",
+   "wwwwwwwwoooooNoooCoooWWoooowwww",
+   "wwwwwwwwoooooooooooooWWoooowwww",
+   "wwwwwwwwoooooooooooooWWoooowwww",
+   "wwwwwwwwooooooooooCooWWoooowwww",
+   "wwwwwwwwoooooooooooooWWoooCwwww",
+   "wwwwwwwwwwwwwwwowwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwoowwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwowwwwwwwwwwwwwww",
+   "wwwwwwwwwooooooooooooCwwwwwwwww",
+   "wwooCowwwooooooooCoooowwwwwwwww",
+   "wwoooooooooooooooooooowwwwwwwww",
+   "wwoooowwwooooNoooooooowwwwwwwww",
+   "wwwwwwwwwpoooooooooooowwwwwwwww",
+   "wwwwwwwwwwwwwwwowwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwowwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwowwwwwwwwwwwwwww",
+   "wwwwwwwwwwpooooooooopwwwwwwwwww",
+   "wwwwwwwwwwoooNoooCooowwwwwwwwww",
+   "wwwwwwwwwwooooooooSoowwwwwwwwww",
+   "wwwwwwwwwwooooooooooowwwwwwwwww",
+   "wwwwwwwwwwooooooooooowwwwwwwwww",
+   "wwwwwwwwwwwwwwooowwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 15,
+   "y": 39
+  },
+  "worldPos": [
+   0.2,
+   0.52
+  ],
+  "warps": [
+   {
+    "x": 14,
+    "y": 41,
+    "to": "vale_fundo",
+    "tx": 9,
+    "ty": 24,
+    "dir": "right"
+   },
+   {
+    "x": 15,
+    "y": 41,
+    "to": "vale_fundo",
+    "tx": 9,
+    "ty": 24,
+    "dir": "right"
+   },
+   {
+    "x": 16,
+    "y": 41,
+    "to": "vale_fundo",
+    "tx": 9,
+    "ty": 24,
+    "dir": "right"
+   }
+  ],
+  "signs": [
+   {
+    "x": 18,
+    "y": 38,
+    "text": {
+     "pt": "Cada porta quer uma mão diferente.",
+     "en": "Every door wants a different hand.",
+     "it": "Ogni porta vuole una mano diversa.",
+     "es": "Cada puerta quiere una mano distinta.",
+     "ja": "扉ごとに、求める手は違う。"
+    }
+   }
+  ],
+  "chests": [
+   {
+    "x": 15,
+    "y": 4,
+    "id": "elos_fim",
+    "item": "amuleto_peregrino",
+    "count": 1
+   },
+   {
+    "x": 3,
+    "y": 30,
+    "id": "elos_tova",
+    "item": "extrato_ferro",
+    "count": 2
+   },
+   {
+    "x": 25,
+    "y": 23,
+    "id": "elos_kael",
+    "item": "extrato_vento",
+    "count": 2
+   }
+  ],
+  "field": [
+   {
+    "id": "espinhos",
+    "x": 15,
+    "y": 34,
+    "kind": "cut"
+   },
+   {
+    "id": "pedra",
+    "x": 15,
+    "y": 26,
+    "kind": "push",
+    "to": [
+     16,
+     26
+    ]
+   },
+   {
+    "id": "fresta",
+    "x": 15,
+    "y": 17,
+    "kind": "gap"
+   },
+   {
+    "id": "selo",
+    "x": 15,
+    "y": 9,
+    "kind": "seal"
+   },
+   {
+    "id": "rocha",
+    "x": 7,
+    "y": 30,
+    "kind": "crack"
+   },
+   {
+    "id": "alvo",
+    "x": 25,
+    "y": 20,
+    "kind": "switch",
+    "from": [
+     20,
+     22
+    ]
+   }
+  ],
+  "patches": [
+   {
+    "cond": {
+     "flag": "fo_gruta_elos_alvo"
+    },
+    "x": 21,
+    "y": 22,
+    "rows": [
+     "bb"
+    ]
+   }
+  ],
+  "ambient": [
+   0.77,
+   0.745,
+   0.87
+  ]
+ }
+}

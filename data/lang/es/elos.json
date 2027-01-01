@@ -1,0 +1,7 @@
+{
+ "field_need_lead": "{name} está contigo. Pulsa E para cambiar.",
+ "field_cut_hint": "Un espino cerrado tapa el paso. Solo una buena espada abre camino.",
+ "field_cut_do": "Cuidado con las espinas. ¡Yo abro camino!",
+ "field_gap_hint": "Una grieta estrecha en la piedra. Solo alguien delgado y ágil pasaría de lado.",
+ "world_swap_gap": "No puedes cambiar dentro de la grieta."
+}

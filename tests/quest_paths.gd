@@ -508,7 +508,7 @@ func entries(maps: Dictionary) -> Array:
 			if not Game.has_flag(ck) and ch.get("item") != null and _adj_reachable(seen, Vector2i(int(ch.get("x", 0)), int(ch.get("y", 0)))):
 				out.append({"map": mid, "kind": "chest", "script": [{"give": {"item": str(ch["item"]), "count": int(ch.get("count", 1))}}], "key": ck})
 		for fo in Story.field_objects(m):
-			if Story.field_done(mid, fo) or not ScriptRunner.eval_cond(fo.get("cond")) or not (Story.can(str(fo.get("kind", ""))) or (Game.has_flag("aurora_rekindled") and (Game.state.get("roster", []) as Array).has(Story.ability_member(str(fo.get("kind", "")))))):
+			if str(fo.get("kind", "")) == "gap" or Story.field_done(mid, fo) or not ScriptRunner.eval_cond(fo.get("cond")) or not (Story.in_party(Story.ability_member(str(fo.get("kind", "")))) or (Game.has_flag("aurora_rekindled") and (Game.state.get("roster", []) as Array).has(Story.ability_member(str(fo.get("kind", "")))))):
 				continue
 			var fc := Vector2i(int(fo.get("x", 0)), int(fo.get("y", 0)))
 			var fr = fo.get("from")
@@ -518,6 +518,7 @@ func entries(maps: Dictionary) -> Array:
 				if not Story.in_party(fw):
 					var pa: Array = Game.state["party"]
 					pa[pa.size() - 1] = fw
+				Game.state["lead"] = fw
 				out.append({"map": mid, "kind": "field", "id": str(fo.get("id", "")), "script": Story.field_script(mid, fo), "key": ""})
 		var tl: Array = m.get("triggers", [])
 		for i in tl.size():

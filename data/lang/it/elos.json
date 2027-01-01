@@ -1,0 +1,7 @@
+{
+ "field_need_lead": "{name} è con te. Premi E per cambiare.",
+ "field_cut_hint": "Un roveto fitto chiude il passaggio. Solo una buona spada può aprirlo.",
+ "field_cut_do": "Attenti alle spine. Apro io la strada!",
+ "field_gap_hint": "Una fessura stretta nella pietra. Solo qualcuno magro e agile passerebbe di lato.",
+ "world_swap_gap": "Non puoi cambiare dentro la fessura."
+}

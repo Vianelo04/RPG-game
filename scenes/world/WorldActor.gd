@@ -20,6 +20,7 @@ var dir := "down"
 var base_dir := "down"
 var cloaked := false
 var alpha := 1.0
+var swap_t := 0.0
 var emote_icon := ""
 var emote_t := 0.0
 var emote_dur := 1.3
@@ -54,6 +55,12 @@ func setup(actor_id: String, character: String, at: Vector2i, facing: String) ->
 	place(at, facing)
 	breath = randf() * 6.0
 	wander_t = randf_range(1.0, 4.0)
+
+
+func set_character(character: String) -> void:
+	char_id = character
+	frames = Art.walk(character)
+	info = Art.walk_info(character)
 
 
 func place(at: Vector2i, facing: String = "") -> void:
@@ -142,6 +149,7 @@ func emote(icon: String, dur: float = 1.3) -> void:
 
 func _process(delta: float) -> void:
 	breath += delta
+	swap_t = maxf(0.0, swap_t - delta * 5.0)
 	if emote_icon != "":
 		emote_t += delta
 		if emote_t >= emote_dur:
@@ -202,7 +210,8 @@ func _draw() -> void:
 		var k := float(info.get("scale", 1.0))
 		var foot := float(info.get("foot", sz.y - 1.0)) if hd else sz.y - 1.0
 		var oy := -foot - 1.0
-		draw_set_transform(Vector2(0, bob), 0.0, Vector2(k, k))
+		var sq := sin(swap_t * PI) * 0.18
+		draw_set_transform(Vector2(0, bob), 0.0, Vector2(k * (1.0 - sq), k * (1.0 + sq)))
 		draw_texture(tex, Vector2(-sz.x * 0.5, oy).round(), mod)
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	if on_grass and grass_tex != null:

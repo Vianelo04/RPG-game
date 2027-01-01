@@ -152,7 +152,9 @@ func test_guests() -> void:
 	check((Game.state["party"] as Array).has("brann"), "guest in active party")
 	check(not (Game.state["roster"] as Array).has("brann"), "guest not in roster")
 	check(Party.all_members().any(func(m): return str(m.get("id", "")) == "brann"), "guest counted for xp and healing")
-	check(Story.in_party("brann") and Story.can("push"), "guest grants push ability")
+	check(Story.in_party("brann") and not Story.can("push"), "guest must walk ahead to push")
+	Game.state["lead"] = "brann"
+	check(Story.can("push"), "guest grants push ability")
 	check(Party.set_active(["aren"]) and (Game.state["party"] as Array).has("brann"), "set_active keeps guest")
 	check(Party.remove_guest("brann"), "remove_guest ok")
 	check(not Party.is_guest("brann") and not (Game.state["party"] as Array).has("brann"), "guest left party")
@@ -265,6 +267,8 @@ func test_field_world() -> void:
 	check(no_brann.size() == 1 and no_brann[0].has("narrate"), "without brann the log only shows a hint")
 	check(str(no_brann[0]["narrate"]) == I18n.t("field_push_hint"), "push hint shown")
 	Party.add_guest("brann")
+	check(str(Story.field_script("vale_fundo", tr)[0]["narrate"]).find("\n") >= 0, "brann in the group but not ahead gets a switch note")
+	Game.state["lead"] = "brann"
 	var with_b := Story.field_script("vale_fundo", tr)
 	check(with_b.any(func(x): return x is Dictionary and str(x.get("flag", "")) == Story.field_flag("vale_fundo", tr)), "with brann the script sets the field flag")
 	Game.set_flag(Story.field_flag("vale_fundo", tr), true)
@@ -274,6 +278,8 @@ func test_field_world() -> void:
 	check(w.passable(c), "log cell open after push")
 	check(not w.passable(Vector2i(int(tr["to"][0]), int(tr["to"][1]))), "log moved to target cell")
 	var sl: Dictionary = log["selo"]
+	check(not Story.can("seal"), "seal needs mira ahead")
+	Game.state["lead"] = "mira"
 	check(Story.can("seal"), "mira can read seals")
 	var seal := Story.field_script("vale_fundo", sl)
 	check(seal.any(func(x): return x is Dictionary and x.has("narrate")), "seal reveals lore")
