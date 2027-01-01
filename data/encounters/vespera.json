@@ -1,0 +1,31 @@
+{
+ "vespera": [
+  {
+   "enemies": [
+    "soldado_esquecido",
+    "soldado_esquecido"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "soldado_esquecido",
+    "lamento_cinzento"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "lamento_cinzento",
+    "lamento_cinzento"
+   ],
+   "weight": 3
+  },
+  {
+   "enemies": [
+    "soldado_esquecido"
+   ],
+   "weight": 2
+  }
+ ]
+}

@@ -1387,6 +1387,24 @@
     ],
     "facing": "right",
     "hd": true
+   },
+   "soldado_esquecido": {
+    "file": "res://assets/battlers/enemy_soldado_esquecido.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "lamento_cinzento": {
+    "file": "res://assets/battlers/enemy_lamento_cinzento.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": true
    }
   }
  },

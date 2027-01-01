@@ -1,0 +1,357 @@
+{
+ "vp_chegada": [
+  {
+   "narrate": {
+    "pt": "O som some primeiro. Nenhum pássaro, nenhum inseto, nem o vento. Só cinza caindo devagar sobre espadas que ninguém veio buscar. Atrás delas, uma cidade inteira partida ao meio.",
+    "en": "Sound goes first. No birds, no insects, not even wind. Only ash falling slowly on swords no one came back for. Beyond them, an entire city split in half.",
+    "it": "Il suono sparisce per primo. Nessun uccello, nessun insetto, nemmeno il vento. Solo cenere che cade piano su spade che nessuno è venuto a riprendere. Dietro, un'intera città spaccata in due.",
+    "es": "Lo primero que se va es el sonido. Ni pájaros, ni insectos, ni viento. Solo ceniza que cae despacio sobre espadas que nadie vino a buscar. Detrás, una ciudad entera partida en dos.",
+    "ja": "まず音が消えた。鳥も、虫も、風さえもない。誰も取りに来なかった剣の上に、灰だけがゆっくり降る。その奥に、真っ二つに割れた街があった。"
+   }
+  },
+  {
+   "if": {
+    "party": "sef"
+   },
+   "then": [
+    {
+     "say": "sef",
+     "expr": "sad",
+     "text": {
+      "pt": "Nem ladrão vem aqui. Olhem: espada, escudo, moeda no chão. Tudo no lugar. Sabem o que é preciso para ladrão ter medo de moeda?",
+      "en": "Not even thieves come here. Look: swords, shields, coins on the ground. All untouched. Do you know what it takes for a thief to fear a coin?",
+      "it": "Qui non vengono neanche i ladri. Guardate: spade, scudi, monete a terra. Tutto al suo posto. Sapete cosa ci vuole perché un ladro tema una moneta?",
+      "es": "Aquí no vienen ni los ladrones. Miren: espadas, escudos, monedas en el suelo. Todo intacto. ¿Saben qué hace falta para que un ladrón le tema a una moneda?",
+      "ja": "ここには泥棒さえ来ない。見て、剣も盾も、落ちた硬貨も、全部そのまま。泥棒が硬貨を怖がるって、よっぽどのことだよ。"
+     }
+    }
+   ]
+  },
+  {
+   "if": {
+    "party": "brann"
+   },
+   "then": [
+    {
+     "say": "brann",
+     "expr": "sad",
+     "text": {
+      "pt": "Eu conheço este silêncio. É o de depois. Tirem o capacete quem tiver.",
+      "en": "I know this silence. It's the one that comes after. Helmets off, whoever has one.",
+      "it": "Conosco questo silenzio. È quello di dopo. Chi ha un elmo, se lo tolga.",
+      "es": "Conozco este silencio. Es el de después. Quien tenga casco, que se lo quite.",
+      "ja": "この静けさは知ってる。終わったあとの静けさだ。兜のあるやつは脱げ。"
+     }
+    }
+   ]
+  },
+  {
+   "if": {
+    "party": "mira"
+   },
+   "then": [
+    {
+     "say": "mira",
+     "expr": "sad",
+     "text": {
+      "pt": "Não está em nenhum mapa. Uma cidade deste tamanho, e não está em nenhum livro. Isso não é esquecimento. Alguém apagou.",
+      "en": "It's on no map. A city this size, and it's in no book. That isn't forgetting. Someone erased it.",
+      "it": "Non è su nessuna mappa. Una città così grande, e in nessun libro. Non è dimenticanza. Qualcuno l'ha cancellata.",
+      "es": "No está en ningún mapa. Una ciudad de este tamaño, y no está en ningún libro. Eso no es olvido. Alguien la borró.",
+      "ja": "どの地図にもない。こんなに大きな街が、どの本にも。忘れられたんじゃない。誰かが消したのよ。"
+     }
+    }
+   ]
+  }
+ ],
+ "vp_porta": [
+  {
+   "narrate": {
+    "pt": "A porta é azul como noite funda, e o sol de metal no centro está morno. Não há fechadura. Não há marca de machado, aríete ou fogo: a guerra inteira passou por esta cidade e ninguém tocou nesta porta.",
+    "en": "The door is blue as deep night, and the metal sun at its center is warm. There is no lock. No mark of axe, ram or fire: an entire war passed through this city and no one touched this door.",
+    "it": "La porta è blu come notte fonda, e il sole di metallo al centro è tiepido. Non c'è serratura. Nessun segno di ascia, ariete o fuoco: un'intera guerra è passata di qui e nessuno ha toccato questa porta.",
+    "es": "La puerta es azul como noche profunda, y el sol de metal del centro está tibio. No hay cerradura. Ni marcas de hacha, ariete o fuego: una guerra entera pasó por esta ciudad y nadie tocó esta puerta.",
+    "ja": "扉は深い夜の青。中央の金属の太陽は、ほのかに温かい。鍵穴はない。斧の跡も、破城槌の跡も、焦げ跡もない。戦がまるごとこの街を通り過ぎたのに、誰もこの扉に触れなかった。"
+   }
+  },
+  {
+   "narrate": {
+    "pt": "Ela não abre. Ainda não.",
+    "en": "It does not open. Not yet.",
+    "it": "Non si apre. Non ancora.",
+    "es": "No se abre. Todavía no.",
+    "ja": "開かない。まだ。"
+   }
+  }
+ ],
+ "vp_c1": [
+  {
+   "if": {
+    "flag": "vp_c1"
+   },
+   "then": [
+    {
+     "narrate": {
+      "pt": "Só ficou a marca da carta na terra.",
+      "en": "Only the letter's mark remains in the dirt.",
+      "it": "Resta solo l'impronta della lettera nella terra.",
+      "es": "Solo queda la marca de la carta en la tierra.",
+      "ja": "土に手紙の跡だけが残っている。"
+     }
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "narrate": {
+    "pt": "Uma carta dobrada em quatro, com um sol no lacre: \"Mãe, a comida é ruim e o sargento ronca. Não se preocupe. Volto antes do amanhecer.\"",
+    "en": "A letter folded in four, a sun on its seal: \"Mother, the food is bad and the sergeant snores. Don't worry. I'll be home before dawn.\"",
+    "it": "Una lettera piegata in quattro, con un sole sul sigillo: \"Mamma, il cibo è pessimo e il sergente russa. Non preoccuparti. Torno prima dell'alba.\"",
+    "es": "Una carta doblada en cuatro, con un sol en el sello: \"Madre, la comida es mala y el sargento ronca. No te preocupes. Vuelvo antes del amanecer.\"",
+    "ja": "四つ折りの手紙。封蝋は太陽。「母さん、飯はまずいし軍曹はいびきをかく。心配しないで。夜明け前には帰るよ」"
+   }
+  },
+  {
+   "flag": "vp_c1"
+  }
+ ],
+ "vp_c2": [
+  {
+   "if": {
+    "flag": "vp_c2"
+   },
+   "then": [
+    {
+     "narrate": {
+      "pt": "Só ficou a marca da carta na terra.",
+      "en": "Only the letter's mark remains in the dirt.",
+      "it": "Resta solo l'impronta della lettera nella terra.",
+      "es": "Solo queda la marca de la carta en la tierra.",
+      "ja": "土に手紙の跡だけが残っている。"
+     }
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "narrate": {
+    "pt": "Uma carta presa sob um tijolo, com uma lua no lacre: \"Guarde um pedaço de bolo para mim. E não deixe o gato dormir no meu lugar. Volto antes do amanhecer.\"",
+    "en": "A letter pinned under a brick, a moon on its seal: \"Save me a slice of cake. And don't let the cat sleep in my spot. I'll be home before dawn.\"",
+    "it": "Una lettera sotto un mattone, con una luna sul sigillo: \"Tienimi una fetta di torta. E non far dormire il gatto al mio posto. Torno prima dell'alba.\"",
+    "es": "Una carta bajo un ladrillo, con una luna en el sello: \"Guárdame un trozo de pastel. Y no dejes que el gato duerma en mi lugar. Vuelvo antes del amanecer.\"",
+    "ja": "煉瓦の下の手紙。封蝋は月。「ケーキを一切れ残しておいて。猫をぼくの場所で寝かせないで。夜明け前には帰るよ」"
+   }
+  },
+  {
+   "flag": "vp_c2"
+  }
+ ],
+ "vp_c3": [
+  {
+   "if": {
+    "flag": "vp_c3"
+   },
+   "then": [
+    {
+     "narrate": {
+      "pt": "Só ficou a marca da carta na terra.",
+      "en": "Only the letter's mark remains in the dirt.",
+      "it": "Resta solo l'impronta della lettera nella terra.",
+      "es": "Solo queda la marca de la carta en la tierra.",
+      "ja": "土に手紙の跡だけが残っている。"
+     }
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "narrate": {
+    "pt": "Uma carta sem lacre, ao pé de uma espada sem nome: \"Não sei mais de que lado estou. Hoje dividi meu pão com um deles. Ele também volta antes do amanhecer.\"",
+    "en": "A letter with no seal, at the foot of a nameless sword: \"I no longer know which side I'm on. Today I shared my bread with one of them. He'll be home before dawn, too.\"",
+    "it": "Una lettera senza sigillo, ai piedi di una spada senza nome: \"Non so più da che parte sto. Oggi ho diviso il pane con uno di loro. Anche lui torna prima dell'alba.\"",
+    "es": "Una carta sin sello, al pie de una espada sin nombre: \"Ya no sé de qué lado estoy. Hoy compartí mi pan con uno de ellos. Él también vuelve antes del amanecer.\"",
+    "ja": "封のない手紙が、名もない剣の根元に。「もう自分がどちら側かわからない。今日、向こうの一人とパンを分けた。あいつも夜明け前には帰るそうだ」"
+   }
+  },
+  {
+   "flag": "vp_c3"
+  }
+ ],
+ "vp_sentinela": [
+  {
+   "if": {
+    "flag": "vp_premio"
+   },
+   "then": [
+    {
+     "narrate": {
+      "pt": "O posto está vazio.",
+      "en": "The post is empty.",
+      "it": "Il posto è vuoto.",
+      "es": "El puesto está vacío.",
+      "ja": "持ち場には誰もいない。"
+     }
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "if": [
+    {
+     "flag": "vp_c1"
+    },
+    {
+     "flag": "vp_c2"
+    },
+    {
+     "flag": "vp_c3"
+    }
+   ],
+   "then": [
+    {
+     "say": "guarda",
+     "expr": "surprised",
+     "text": {
+      "pt": "Cartas? Do nosso lado e do lado deles? Leia para mim. Meus olhos estão... ando cansado.",
+      "en": "Letters? From our side and theirs? Read them to me. My eyes are... I've been tired.",
+      "it": "Lettere? Nostre e loro? Leggimele. I miei occhi... sono stanco.",
+      "es": "¿Cartas? ¿De nuestro lado y del de ellos? Léemelas. Mis ojos... ando cansado.",
+      "ja": "手紙？こちらのも、あちらのも？読んでくれないか。目が……少し、疲れていてね。"
+     }
+    },
+    {
+     "narrate": {
+      "pt": "Você lê as três. Quando termina, o guarda está olhando para o leste, onde o céu sempre parece prestes a clarear.",
+      "en": "You read all three. When you finish, the guard is looking east, where the sky always seems about to brighten.",
+      "it": "Leggi tutte e tre. Quando finisci, la guardia guarda a est, dove il cielo sembra sempre sul punto di schiarire.",
+      "es": "Lees las tres. Al terminar, el guardia mira al este, donde el cielo siempre parece a punto de aclarar.",
+      "ja": "三通を読み終えると、衛兵は東を見ていた。いつも明けかけて見える、あの空を。"
+     }
+    },
+    {
+     "say": "guarda",
+     "expr": "sad",
+     "text": {
+      "pt": "\"Antes do amanhecer.\" Todos eles. Foi o que eu disse para a minha filha também. Então é isso. Ninguém vem me render, porque todo mundo estava indo para casa.",
+      "en": "\"Before dawn.\" All of them. That's what I told my daughter, too. So that's it. No one's coming to relieve me, because everyone was on their way home.",
+      "it": "\"Prima dell'alba.\" Tutti. È quello che dissi anche a mia figlia. Ecco, allora. Nessuno viene a darmi il cambio, perché tutti stavano tornando a casa.",
+      "es": "\"Antes del amanecer.\" Todos. Eso le dije también a mi hija. Entonces es eso. Nadie viene a relevarme, porque todos iban camino a casa.",
+      "ja": "「夜明け前には」。みんな、そうか。私も娘にそう言ったんだ。そういうことか。交代が来ないのは、みんな家に帰る途中だったからだ。"
+     }
+    },
+    {
+     "if": {
+      "party": "brann"
+     },
+     "then": [
+      {
+       "say": "brann",
+       "expr": "determined",
+       "text": {
+        "pt": "Sentinela. Turno encerrado. Você está dispensado.",
+        "en": "Sentinel. Your watch is over. You are dismissed.",
+        "it": "Sentinella. Turno finito. Sei congedato.",
+        "es": "Centinela. Turno terminado. Puede retirarse.",
+        "ja": "歩哨。見張りは終わりだ。下がってよし。"
+       }
+      }
+     ]
+    },
+    {
+     "say": "guarda",
+     "expr": "happy",
+     "text": {
+      "pt": "Obrigado, senhor. Fique com isto. Onde eu vou, acho que não precisa.",
+      "en": "Thank you, sir. Keep this. Where I'm going, I don't think I'll need it.",
+      "it": "Grazie, signore. Tenga questo. Dove vado, credo non serva.",
+      "es": "Gracias, señor. Quédese con esto. Adonde voy, creo que no hace falta.",
+      "ja": "ありがとうございます。これを。私の行くところでは、もう要らないでしょう。"
+     }
+    },
+    {
+     "fade": 0.8
+    },
+    {
+     "narrate": {
+      "pt": "Quando a luz volta, só resta um par de pegadas na terra, apontando para casa.",
+      "en": "When the light returns, only a pair of footprints is left in the dirt, pointing home.",
+      "it": "Quando torna la luce, restano solo due impronte nella terra, rivolte verso casa.",
+      "es": "Cuando vuelve la luz, solo queda un par de huellas en la tierra, apuntando a casa.",
+      "ja": "光が戻ると、土の上に足跡が一組だけ残っていた。家のほうを向いて。"
+     }
+    },
+    {
+     "give": {
+      "item": "gema_talento",
+      "count": 1
+     }
+    },
+    {
+     "flag": "vp_premio"
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "say": "guarda",
+   "expr": "neutral",
+   "text": {
+    "pt": "Alto. Senha? ...Tudo bem, eu também esqueci. Faz tempo que ninguém vem trocar o turno.",
+    "en": "Halt. Password? ...That's all right, I forgot it too. It's been a while since anyone came to relieve me.",
+    "it": "Alt. Parola d'ordine? ...Va bene, l'ho scordata anch'io. È da un po' che nessuno viene a darmi il cambio.",
+    "es": "Alto. ¿Contraseña? ...Está bien, yo también la olvidé. Hace tiempo que nadie viene a relevarme.",
+    "ja": "止まれ。合言葉は？……いや、いいんだ、私も忘れた。もう長いこと、誰も交代に来なくてね。"
+   }
+  },
+  {
+   "say": "guarda",
+   "expr": "sad",
+   "text": {
+    "pt": "Os rapazes escreviam cartas na última noite. Dos dois lados do muro. Nenhuma foi entregue. Se achar alguma, me traga. Uma ficou no acampamento do Sol, uma nas casas depois da espada e uma no Jardim das Espadas.",
+    "en": "The lads were writing letters on the last night. On both sides of the wall. None was delivered. If you find any, bring them to me. One was left in the Camp of the Sun, one by the houses past the sword and one in the Garden of Swords.",
+    "it": "I ragazzi scrivevano lettere, l'ultima notte. Da entrambi i lati del muro. Nessuna fu consegnata. Se ne trovi, portamele. Una è nell'accampamento del Sole, una tra le case oltre la spada e una nel Giardino delle Spade.",
+    "es": "Los muchachos escribían cartas la última noche. A ambos lados del muro. Ninguna se entregó. Si encuentras alguna, tráemela. Una quedó en el campamento del Sol, otra en las casas pasada la espada y otra en el Jardín de las Espadas.",
+    "ja": "最後の夜、若い連中は手紙を書いていた。壁のどちら側でもだ。一通も届かなかった。見つけたら持ってきてくれ。太陽の陣に一通、剣の橋の先の家並みに一通、剣の庭に一通ある。"
+   }
+  }
+ ],
+ "vp_cronista": [
+  {
+   "narrate": {
+    "pt": "Uma mochila de estudante, coberta de pó. Dentro, um diário. A tinta tem alguns anos, não trezentos.",
+    "en": "A scholar's pack, covered in dust. Inside, a journal. The ink is a few years old, not three hundred.",
+    "it": "Lo zaino di uno studioso, coperto di polvere. Dentro, un diario. L'inchiostro ha qualche anno, non trecento.",
+    "es": "La mochila de un estudiante, cubierta de polvo. Dentro, un diario. La tinta tiene unos años, no trescientos.",
+    "ja": "埃をかぶった学者の鞄。中に日記がある。インクは数年前のもので、三百年前のものではない。"
+   }
+  },
+  {
+   "narrate": {
+    "pt": "\"Era uma cidade só. Um dia ela se partiu em duas, Sol e Lua, e lutou contra si mesma por sete dias. Achei onze paredes que contavam o motivo. As onze foram raspadas.\"",
+    "en": "\"It was one city. One day it split in two, Sun and Moon, and fought itself for seven days. I found eleven walls that told the reason. All eleven were scraped clean.\"",
+    "it": "\"Era una sola città. Un giorno si divise in due, Sole e Luna, e combatté contro se stessa per sette giorni. Ho trovato undici muri che ne dicevano il motivo. Tutti e undici raschiati.\"",
+    "es": "\"Era una sola ciudad. Un día se partió en dos, Sol y Luna, y luchó contra sí misma siete días. Encontré once paredes que contaban el motivo. Las once fueron raspadas.\"",
+    "ja": "「ここは一つの街だった。ある日、太陽と月の二つに割れ、七日間、自らと戦った。理由を記した壁を十一見つけた。十一とも削られていた」"
+   }
+  },
+  {
+   "narrate": {
+    "pt": "A última página tem uma linha só: \"Três noites ouvindo alguém cantar atrás da porta azul. Não vou esperar a quarta.\"",
+    "en": "The last page holds a single line: \"Three nights hearing someone sing behind the blue door. I won't wait for the fourth.\"",
+    "it": "L'ultima pagina ha una sola riga: \"Tre notti a sentire qualcuno cantare dietro la porta blu. Non aspetterò la quarta.\"",
+    "es": "La última página tiene una sola línea: \"Tres noches oyendo a alguien cantar tras la puerta azul. No esperaré la cuarta.\"",
+    "ja": "最後の頁には一行だけ。「青い扉の向こうで誰かが歌うのを三晩聞いた。四晩目は待たない」"
+   }
+  }
+ ]
+}

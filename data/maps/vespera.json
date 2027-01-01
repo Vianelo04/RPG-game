@@ -1,0 +1,601 @@
+{
+ "vespera": {
+  "id": "vespera",
+  "name": {
+   "pt": "Véspera, a Cidade Caída",
+   "en": "Vespera, the Fallen City",
+   "it": "Vespera, la Città Caduta",
+   "es": "Víspera, la Ciudad Caída",
+   "ja": "落日の都ヴェスペラ"
+  },
+  "type": "town",
+  "music": "ruins",
+  "bg": "#1a1a1e",
+  "tileset": "town",
+  "painted": true,
+  "legend": {
+   ".": "path",
+   ",": "grass"
+  },
+  "ground": "path",
+  "rows": [
+   "####################x#######,,,,,,,,,,,,,,,,,x###########################w",
+   "####################x#######,,,,,,,,,,,,,,,,,x##########################ww",
+   "####################x#######,,,,,,,,,,,,,,,,,x#########################www",
+   "####################x#######,,,,,,,,,,,,,,,,,x#######################wwwWW",
+   "#,,,,,,,,,,,,,,,,,,,x,,,,,,,,,,,,,,,,,,,,,,,,x,,,,,,,,,,,,,,,,,,,,,,wwwWWw",
+   "#,,,,xx,x,x,,,,,,,,,x,,,,,,,,,,,,,,,,,,,,,,,,x,,,,,,,,,,,,,,,,,,,,wwwWWw,x",
+   "#,,x,x,,,,x,,,,,,,,,x,,,,,,,,,,,,,,,,,,,,,,,,x,,,,,,,,,,,,,,,,,,,wwwWWw,x,",
+   "#,,x,x,,,xx,,,,,,,,,x,,,,,,,,,,,,,,,,,,,,,,,,x,,,,,,,,,,,,,,,,,wwwWWW,x,##",
+   "#,,,,x,,,x,,.,,,,,,,x,,,,,,,,,,,,,,,,,,,,,,,,x,,,,,,,,,,,,,,,wwwwWWW,x,###",
+   "#,,,,,x,,xx,.,,,,,,,x,,,,.,,....RRRRRRRRR..#,x,,,,,,,,,,,,,,wwwWWWW,,#####",
+   "#,,xx,,x,,,..,,,,,,,x#,,,.,..,,,RRRRRRRRR....x,,,,,,,,,,,,wwwwwww,,,######",
+   "#,#,,,xx,,x,.,,,,,,,x,,,,.......RRRRRRRRR,..,x,,,,,,,,,,,wwwwww,,,########",
+   "#,,,x,,,,x,..,,,,,,,x,,,,...,...RRRRRRRRR...px,,,,,,,,,wwww.w,x,,#########",
+   "#,,,xx,x,x,..,,,,,S,x,,,,,.,,,,.....S...,....x,,,,,,,,wwwwww,x,###########",
+   "#,,,xxx,,,,..,,,,,,,x,,,RRRR...,,,..........,x,,,,,,wwwWWww,,,############",
+   "#,,,xx,,xxx,RRRRR,,,x,,,RRRxx,,,p,.S...,,.p,,x,,,,,wwwWWw,,,,,,,,,,,,,,,,,",
+   "#,,,xx,,x,,.RRRRR,,,x,,,,,,,,p,,,,.....,,,,,px,,,wwwWWww,,,,,,,,,,,,,,,,,,",
+   "#,,,x,x,x,,..,,,,,,,wwwwwwwwwwwwww=====wwwwwww,,wwwWWw,,,,,,,,,,,,,,,,,,,,",
+   "#,,,,,,,,,,,.,,,,,,,,,,,,,,,,,,,,,.....,,,,,,,wwwWWW,x,,,,,,,,,,,,,,,,,,,,",
+   "#,,,,,,,,#,..,,,,,,,,,,,,,,,,,,,.....,..,,,,,wwwWWW,x,RRRRRRRRRRRRRRRRRRRR",
+   "#,,#,.,..,..S,..,#........,,,,.......,....,wwwWWWw,,,,,,,,,,,xx,,,,,,,,,,,",
+   "#,,,,....,.,..,,..,.....,,.,,.....,...,...wwwWww,,,,,,,,,,,,,,,,,,,,,,,,,,",
+   "#,,,,.,....,.....x,.,.,.,..#..,,........wwwWWww,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+   "#,,,,,,.,,,,,,,,,,,,,,,,,,,,RRRR,p.bbbwwwwWww,,,,,,,,,,,,RRRR,RRRRRR,RRRRR",
+   "#,,,,,#.,,,,,,,,,,xx,,,,,,,,RRRR,,.bbbwwWWW,x,,,,,,,,,,,,RRRR,RRRDRR,RRRRR",
+   "#RRRR,,,.,,,,,,x,,,,,,,,,x,x,,,,,,,bbbwWWW,x,,,,,,,,,,,,...,...,,...,....,",
+   "#RRRR,,..,,,,RRRRRRRRR,RRRR,,,,,,SwbbbWWw,,,,,,,,,,,,,,,.,....,,,..,,...,,",
+   "#,,,,,,.,x,,,RRDRRRRRR,RRRR,,,,,,wwbbbw,,,,,,,,x,,,,,,,,,,,,..,,,,,,,,,,,,",
+   "#,,,,,,..,,,,,,,,,,,,,,,,,,,,,,wwwWbbb.,,,,,,,,,,,,,,,,,,,,,..,,,x,,,,,#,,",
+   "#x,,,x,..,,,,,,,,,,,,,,,S,,xxwwwwWwbbb.,,#,,x,,,,,,,,,,x,xx#..,,,,,,,,,,,,",
+   "#,,,,,,..,,,,,,,,,,#,,,,,,x,wwwwww.bbb,,,,,,,,,,,,,,,,,,,,,,..,,,,,,,,,x,,",
+   "#RRRR,,,.,RRRR,,,,x,,,,,,,wwwwwww,x....,,,RRRRRRRRRRRRRRRRR,..,,RRRRRRRR,,",
+   "#RRRR,,..,RRRR,,,,,,,,,,,wwwWWw,x,,,...,,,RRRRRRRRRRDRRRRRR,,.,,RRRRRRRR,,",
+   "#,,,,,,,.,,,,,,,,,,,,,xwwwWWww,x,....,.,p...,.,........,,..,..........,..,",
+   "#,,,,,,..,,,,,,,,,,,,,wwwWWW,,,,,......,....x.,.....,.........S..,.,...,.,",
+   "#,,,,,,.,,,,,,,,,,,,wwwWWWW,,,,,,,.....,,,,,,,,,,,,,,,,,,,,,..,,,,,,,,,#,,",
+   ",,,,,,,..,,,,,,,,,,wwwWWW,wwwwwwww=====wwwwwwwwwwwwwwwwwwwww===wwwwwwwwwww",
+   ",,,,,,,,,,,,,,,,,wwwWWWw,,,,,,,,,,.,,,,,,,,,,,,,,,,,,,,,,,,,,.,,,,,,,,,,,,",
+   ",,,,,,,,,,,,,,,,wwwWWw,,,,,,,,,...........,#,#,,,,,,,,,,,,,,,.x,,,,,,,,,,,",
+   ",,,,,,,,,,,,,,wwwWWW,,,,,,,,,,.,.x.....,.,,.,,RRRRRRRRRRRRR,..,,RRRRRRRRR,",
+   ",,,,,,,,,,,,wwwwWWW,,,,,RRRR,..,x.wwWww.......RRRRRRRRRRRRR.....RRRRRRRRR,",
+   ",,,,,,,,,,,wwwWWWW,,,,,,RRRR,....WWWWWWWw.......,,.......,.,..,...,......,",
+   ",,,,,,,,,,wwWWWW,,,,,,,,,,,,.,.#WWWW,#WWW.,...,,.#,.x.,,,,#,,,,,,,,,,,,,,,",
+   ",,,,,,,,wwwwww,x,,,,,,,,,,,,,.,..WWWWWWW..,.,x,,,,,,,,,,,,,,..#,,,,,,,xx,,",
+   ",,,,,,,wwwwww,x,,,RRRR,,,,,,,....,WWWWW,....,,,,,,,,,,,,,,,,,.,,,,x,,,,,,,",
+   ",,,,,,wwwww,x,,,,,RRRRRRRRRRRRRx,....,..S,.xxRRRRRRRRRRRRR,,.,,,RRRRRRRRR,",
+   ",,,,,wwwww,x...,,.....RRRRRRRRR.,,..,.,.,....RRRRRRRRRRRRR.....,RRRRRRRRR,",
+   ",,,wwwww,,,...,,,............,,.,.,..,..,.,,......,.....,...,..,...,,.,,.,",
+   ",,wwww,,,,,,..#.,....,,.,....,....,.....,..,......,....,,................,",
+   "RRRw,,,RRRRRRRRRRRxxRRRRRRRRRRRRRR.....RRRRRRRRRRRRRRRR,,,RRRRRRRRRRRRRRRR",
+   "RRR,,,,RRRRRRRRRRRRRRRRRRRRRRRRRRRR...RRRRRRRRRRRRRRRRR,,,RRRRRRRRRRRRRRRR",
+   "RRR,,,,RRRRRRRRRRRRRRRRRRRRRRRRRRRR...RRRRRRRRRRRRRRRRR,,,RRRRRRRRRRRRRRRR",
+   ",,,,,,,,,,,,,,,,RRR,,,,,,,,,,,,,RRR...RRR,,,,,,,,,,,,,xx,,xxx,,,,RRR,,,,,,",
+   ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,x.....,,,,,,,,,,,xxx,,,,,,,,,,,,,,,,,,,,#",
+   ",,,,,,,,,,,,,,,,,,,,,,,,p,,,,xx,,,....S,xx,,x,,,#,,,,,,,,,x,,,,,,,,x,,,,,#",
+   ",,,x,,,x,,,,,,,,,,,,,,x,,,,,,,,,,,.....,,,,p,,,,,,,,x,,x,,,,,xxx,,,,,,x,x#",
+   ",,,,,,,,,xxxx,,,,,,,,xxx,,,x,,,,,,.....,,,,,,xxx,,,,x,,,,,x,,,,,,,,,x,,,,#",
+   ",,,xxS,x,x,x,,,,,,...,.........,,.......xxx......,..,,,,,,,,,p,,,,,,,,,,x#",
+   "......................#......................................,,,,,,,,x,,,#",
+   "......................................x,x,,,,,,,,,,...........xxxx,,,,x,,#",
+   "....xx.x........x.x.,,.,.,,,,,,,.,x,.,,,,,,,,,,,,x,,,,,,,,,,,.S...,,xx,,,#",
+   ",,,x,,,,,,,,,,,,,,,,,,,,,,,,,x,,,,,,,,,,,,x,,x,,,x,,,,,,,x,S,,,....,,,,,x#",
+   ",,#,,x,,,,,,,xxx,,,,,,,,,,,,,x,xxx,,,,,,,,,,,,,,,,,,,,xxx,,,,,,,,..,x,,,,#",
+   ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,x,,,,,x,x,,x,,,,,,,,x,,,,,,x,#",
+   ",,x,,,,,,,,,,,,,,,,,,,,,xxxxx,,,,,,xx,,,,,,,,xxxxx,,,,,x,,xxx,,,,xxx,,,,,#",
+   ",,,,,,,,,,x,,,,,,,,,,,,x,,,,,,,,,#,,,,,,,,,,,,,,,,,,,,,,#,,,,,,,,,,,,,,,,#",
+   ",,,,,,,xx,,,,,x,,,,,x,,x,,,,,,,,,,,,,,,,,,,,,,,x,,,,,,,,,,,,x,,,,,,,,,,,,#",
+   "##########################################################################"
+  ],
+  "spawn": {
+   "x": 1,
+   "y": 58
+  },
+  "encounters": {
+   "region": "vespera",
+   "rate": 0.03
+  },
+  "onEnter": "vp_chegada",
+  "fastTravel": true,
+  "waystone": {
+   "x": 33,
+   "y": 54
+  },
+  "worldPos": [
+   0.82,
+   0.17
+  ],
+  "weather": "ash",
+  "ambient": [
+   0.94,
+   0.96,
+   1.0
+  ],
+  "battleBg": "ruins",
+  "triggers": [],
+  "npcs": [
+   {
+    "id": "sentinela_vespera",
+    "char": "guarda",
+    "x": 38,
+    "y": 53,
+    "dir": "left",
+    "script": "vp_sentinela",
+    "grey": {
+     "flag": "vp_premio",
+     "is": false
+    },
+    "cond": {
+     "flag": "vp_premio",
+     "is": false
+    }
+   }
+  ],
+  "chests": [
+   {
+    "x": 70,
+    "y": 63,
+    "id": "a1",
+    "item": "pocao_maior",
+    "count": 2
+   },
+   {
+    "x": 2,
+    "y": 35,
+    "id": "a2",
+    "item": "gema_talento",
+    "count": 1
+   },
+   {
+    "x": 72,
+    "y": 28,
+    "id": "a3",
+    "item": "eter",
+    "count": 3
+   },
+   {
+    "x": 41,
+    "y": 6,
+    "id": "a4",
+    "item": "tomo_ancestral",
+    "count": 1
+   }
+  ],
+  "warps": [
+   {
+    "x": 0,
+    "y": 58,
+    "to": "valdouro",
+    "tx": 70,
+    "ty": 35,
+    "dir": "left"
+   },
+   {
+    "x": 0,
+    "y": 59,
+    "to": "valdouro",
+    "tx": 70,
+    "ty": 35,
+    "dir": "left"
+   },
+   {
+    "x": 15,
+    "y": 27,
+    "to": "sala_mapas",
+    "tx": 11,
+    "ty": 11,
+    "dir": "up"
+   },
+   {
+    "x": 65,
+    "y": 24,
+    "to": "quartel_velho",
+    "tx": 12,
+    "ty": 11,
+    "dir": "up"
+   },
+   {
+    "x": 52,
+    "y": 32,
+    "to": "casa_porao",
+    "tx": 10,
+    "ty": 11,
+    "dir": "up"
+   }
+  ],
+  "signs": [
+   {
+    "x": 62,
+    "y": 60,
+    "script": "vp_c1"
+   },
+   {
+    "x": 24,
+    "y": 29,
+    "script": "vp_c2"
+   },
+   {
+    "x": 18,
+    "y": 13,
+    "script": "vp_c3"
+   },
+   {
+    "x": 36,
+    "y": 13,
+    "script": "vp_porta"
+   },
+   {
+    "x": 38,
+    "y": 54,
+    "text": {
+     "pt": "Véspera. Portão Sul. \"Quem chega em paz, entra sem bater.\" A palavra \"paz\" levou três flechas.",
+     "en": "Vespera. South Gate. \"Those who come in peace need not knock.\" The word \"peace\" took three arrows.",
+     "it": "Vespera. Porta Sud. \"Chi viene in pace entra senza bussare.\" La parola \"pace\" ha preso tre frecce.",
+     "es": "Víspera. Puerta Sur. \"Quien llega en paz, entra sin llamar.\" La palabra \"paz\" recibió tres flechas.",
+     "ja": "ヴェスペラ南門。「平和のうちに来る者は、叩かずに入れ」。「平和」の字に矢が三本刺さっている。"
+    }
+   },
+   {
+    "x": 59,
+    "y": 61,
+    "text": {
+     "pt": "Acampamento do Sol. Na tábua, riscos contam os dias até voltar para casa. Param no sétimo.",
+     "en": "Camp of the Sun. Notches on the board count the days until going home. They stop at seven.",
+     "it": "Accampamento del Sole. Sulla tavola, tacche contano i giorni al ritorno. Si fermano alla settima.",
+     "es": "Campamento del Sol. En la tabla, rayas cuentan los días para volver a casa. Se detienen en la séptima.",
+     "ja": "太陽の陣。板の刻みは帰郷までの日数。七つ目で止まっている。"
+    }
+   },
+   {
+    "x": 40,
+    "y": 45,
+    "text": {
+     "pt": "Aqui caiu a primeira pedra. Antes havia um lago, e uma árvore que o povo dizia ser mais velha que a cidade. A água foi embora. Ela nunca voltou.",
+     "en": "The first stone fell here. There used to be a pond, and a tree people said was older than the city. The water left. It never came back.",
+     "it": "Qui cadde la prima pietra. C'era un laghetto, e un albero che si diceva più vecchio della città. L'acqua se ne andò. Non è mai tornata.",
+     "es": "Aquí cayó la primera piedra. Había un estanque, y un árbol que decían más viejo que la ciudad. El agua se fue. Nunca volvió.",
+     "ja": "最初の石はここに落ちた。かつては池があり、街より古いと言われた木があった。水は去り、二度と戻らなかった。"
+    }
+   },
+   {
+    "x": 5,
+    "y": 57,
+    "text": {
+     "pt": "VOLTE. Quem entrou atrás de ouro não voltou. Quem entrou atrás de quem entrou também não. Ninguém mais vem buscar ninguém.",
+     "en": "TURN BACK. Those who went in for gold never returned. Nor did those who went in after them. No one comes looking for anyone anymore.",
+     "it": "TORNA INDIETRO. Chi entrò per l'oro non è tornato. Nemmeno chi entrò a cercarlo. Nessuno viene più a cercare nessuno.",
+     "es": "VUELVE. Quien entró por oro no regresó. Quien entró a buscarlo, tampoco. Ya nadie viene a buscar a nadie.",
+     "ja": "引き返せ。金を求めて入った者は戻らなかった。その者を捜しに入った者も。もう誰も、誰かを捜しには来ない。"
+    }
+   },
+   {
+    "x": 62,
+    "y": 34,
+    "text": {
+     "pt": "Rua dos Padeiros. Dos dois lados da rua há bandeiras diferentes. O pão era o mesmo.",
+     "en": "Bakers' Street. Different flags on each side of the road. The bread was the same.",
+     "it": "Via dei Fornai. Bandiere diverse sui due lati. Il pane era lo stesso.",
+     "es": "Calle de los Panaderos. Banderas distintas a cada lado. El pan era el mismo.",
+     "ja": "パン屋通り。道の両側で旗が違う。パンは同じだった。"
+    }
+   },
+   {
+    "x": 33,
+    "y": 26,
+    "text": {
+     "pt": "Rio Mudo. O golpe que abriu este leito foi um só, e a água que entrou nunca mais clareou. Sobre a espada caída da estátua, alguém pregou tábuas para passar.",
+     "en": "The Mute River. A single blow opened this bed, and the water that came in never ran clear again. Across the statue's fallen sword, someone nailed planks to get by.",
+     "it": "Fiume Muto. Un solo colpo aprì questo letto, e l'acqua che vi entrò non tornò mai limpida. Sulla spada caduta della statua, qualcuno ha inchiodato delle assi per passare.",
+     "es": "Río Mudo. Un solo golpe abrió este cauce, y el agua que entró nunca volvió a aclararse. Sobre la espada caída de la estatua, alguien clavó tablas para pasar.",
+     "ja": "無言の川。たった一撃がこの川床を開き、流れ込んだ水は二度と澄まなかった。倒れた像の剣に、誰かが渡るための板を打ちつけた。"
+    }
+   },
+   {
+    "x": 12,
+    "y": 20,
+    "text": {
+     "pt": "Jardim das Espadas. Enterraram juntos os dois exércitos, porque no fim ninguém soube mais separar.",
+     "en": "Garden of Swords. Both armies were buried together, because in the end no one could tell them apart.",
+     "it": "Giardino delle Spade. Seppellirono insieme i due eserciti, perché alla fine nessuno sapeva più distinguerli.",
+     "es": "Jardín de las Espadas. Enterraron juntos a los dos ejércitos, porque al final nadie supo separarlos.",
+     "ja": "剣の庭。二つの軍は共に葬られた。最後には、誰にも見分けがつかなかったから。"
+    }
+   },
+   {
+    "x": 35,
+    "y": 15,
+    "text": {
+     "pt": "Catedral da Última Luz. Alguém raspou o resto da placa com uma faca, com muita pressa.",
+     "en": "Cathedral of the Last Light. Someone scraped off the rest of the plaque with a knife, in a great hurry.",
+     "it": "Cattedrale dell'Ultima Luce. Qualcuno ha raschiato il resto della targa con un coltello, in gran fretta.",
+     "es": "Catedral de la Última Luz. Alguien raspó el resto de la placa con un cuchillo, con mucha prisa.",
+     "ja": "最後の光の大聖堂。残りの文字は、ひどく急いで、刃物で削り取られている。"
+    }
+   },
+   {
+    "x": 25,
+    "y": 15,
+    "text": {
+     "pt": "O pedestal tinha um nome. Só sobrou: \"...que segurou a luz\".",
+     "en": "The pedestal once bore a name. All that's left: \"...who held the light\".",
+     "it": "Il piedistallo aveva un nome. Resta solo: \"...che resse la luce\".",
+     "es": "El pedestal tenía un nombre. Solo queda: \"...que sostuvo la luz\".",
+     "ja": "台座には名前があった。残っているのは「……光を支えし者」だけ。"
+    }
+   },
+   {
+    "x": 14,
+    "y": 16,
+    "text": {
+     "pt": "O rosto de pedra chora quando chove, e continua chorando um pouco depois.",
+     "en": "The stone face weeps when it rains, and keeps weeping a little after.",
+     "it": "Il volto di pietra piange quando piove, e continua a piangere un po' dopo.",
+     "es": "El rostro de piedra llora cuando llueve, y sigue llorando un rato después.",
+     "ja": "石の顔は雨が降ると泣く。雨がやんでも、しばらく泣いている。"
+    }
+   }
+  ]
+ },
+ "sala_mapas": {
+  "type": "town",
+  "music": "ruins",
+  "bg": "#2a2018",
+  "tileset": "interior",
+  "encounters": null,
+  "triggers": [],
+  "chests": [
+   {
+    "x": 18,
+    "y": 9,
+    "id": "b1",
+    "item": "tomo_ancestral",
+    "count": 1
+   }
+  ],
+  "id": "sala_mapas",
+  "name": {
+   "pt": "Sala dos Mapas",
+   "en": "Map Room",
+   "it": "Sala delle Mappe",
+   "es": "Sala de los Mapas",
+   "ja": "地図の間"
+  },
+  "painted": true,
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwxxx.x.......xxwwwww",
+   "wwwww..............wwwww",
+   "wwwww.....tttt.....wwwww",
+   "wwwww.....tttt.....wwwww",
+   "wwwww..............wwwww",
+   "wwwww..............wwwww",
+   "wwwwwxx.........xxxwwwww",
+   "wwwwwwwwwwwDwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 11,
+   "y": 11
+  },
+  "npcs": [],
+  "signs": [
+   {
+    "x": 9,
+    "y": 5,
+    "script": "vp_cronista"
+   },
+   {
+    "x": 6,
+    "y": 5,
+    "text": {
+     "pt": "Registro de provisões. A última página é uma lista de nomes de crianças, com um visto ao lado de cada um. Todos saíram a tempo.",
+     "en": "Supply ledger. The last page is a list of children's names, each with a check mark. They all got out in time.",
+     "it": "Registro delle provviste. L'ultima pagina è un elenco di nomi di bambini, ognuno spuntato. Sono usciti tutti in tempo.",
+     "es": "Registro de provisiones. La última página es una lista de nombres de niños, cada uno con una marca. Todos salieron a tiempo.",
+     "ja": "物資の帳簿。最後のページは子どもの名前の一覧で、どれにも印がある。全員、間に合ったのだ。"
+    }
+   },
+   {
+    "x": 11,
+    "y": 8,
+    "text": {
+     "pt": "Um mapa da cidade sem linha nenhuma no meio. Alguém riscou a linha depois, a lápis, e a ponta quebrou.",
+     "en": "A map of the city with no line down the middle. Someone drew the line later, in pencil, and the tip broke.",
+     "it": "Una mappa della città senza alcuna linea in mezzo. Qualcuno la tracciò dopo, a matita, e la punta si ruppe.",
+     "es": "Un mapa de la ciudad sin ninguna línea en medio. Alguien trazó la línea después, a lápiz, y la punta se rompió.",
+     "ja": "真ん中に線のない街の地図。線はあとから鉛筆で引かれ、芯が折れている。"
+    }
+   }
+  ],
+  "warps": [
+   {
+    "x": 11,
+    "y": 12,
+    "to": "vespera",
+    "tx": 15,
+    "ty": 28,
+    "dir": "down"
+   }
+  ]
+ },
+ "quartel_velho": {
+  "type": "town",
+  "music": "ruins",
+  "bg": "#2a2018",
+  "tileset": "interior",
+  "encounters": null,
+  "triggers": [],
+  "chests": [
+   {
+    "x": 20,
+    "y": 9,
+    "id": "b1",
+    "item": "minerio_bruto",
+    "count": 2
+   },
+   {
+    "x": 5,
+    "y": 10,
+    "id": "b2",
+    "item": "tenda",
+    "count": 1
+   }
+  ],
+  "id": "quartel_velho",
+  "name": {
+   "pt": "Quartel Velho",
+   "en": "Old Barracks",
+   "it": "Vecchia Caserma",
+   "es": "Cuartel Viejo",
+   "ja": "古い兵舎"
+  },
+  "painted": true,
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwww.......pp.xxxx..wwwww",
+   "wwwww.x.x.x...x....xxwwwww",
+   "wwwww................wwwww",
+   "wwwwwx...............wwwww",
+   "wwwww...tt....tt.....wwwww",
+   "wwwww................wwwww",
+   "wwwww.............xxxwwwww",
+   "wwwwwwwwwwwwDwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 12,
+   "y": 11
+  },
+  "npcs": [],
+  "signs": [
+   {
+    "x": 8,
+    "y": 6,
+    "text": {
+     "pt": "Cama arrumada com capricho. Debaixo do travesseiro, um dente de leite num saquinho.",
+     "en": "A carefully made bed. Under the pillow, a baby tooth in a little pouch.",
+     "it": "Un letto rifatto con cura. Sotto il cuscino, un dentino da latte in un sacchetto.",
+     "es": "Una cama hecha con esmero. Bajo la almohada, un diente de leche en una bolsita.",
+     "ja": "きれいに整えられた寝台。枕の下に、小袋に入った乳歯が一つ。"
+    }
+   },
+   {
+    "x": 12,
+    "y": 5,
+    "text": {
+     "pt": "Na parede, um placar de cartas: Sol 41, Lua 40. Jogavam juntos até a véspera.",
+     "en": "On the wall, a card-game tally: Sun 41, Moon 40. They played together until the day before.",
+     "it": "Sul muro, un punteggio a carte: Sole 41, Luna 40. Giocarono insieme fino alla vigilia.",
+     "es": "En la pared, un marcador de cartas: Sol 41, Luna 40. Jugaron juntos hasta la víspera.",
+     "ja": "壁にカード遊びの得点。太陽41、月40。前の日まで一緒に遊んでいたらしい。"
+    }
+   }
+  ],
+  "warps": [
+   {
+    "x": 12,
+    "y": 12,
+    "to": "vespera",
+    "tx": 65,
+    "ty": 25,
+    "dir": "down"
+   }
+  ]
+ },
+ "casa_porao": {
+  "type": "town",
+  "music": "ruins",
+  "bg": "#2a2018",
+  "tileset": "interior",
+  "encounters": null,
+  "triggers": [],
+  "chests": [
+   {
+    "x": 17,
+    "y": 7,
+    "id": "b1",
+    "item": "elixir",
+    "count": 1
+   }
+  ],
+  "id": "casa_porao",
+  "name": {
+   "pt": "Casa do Porão",
+   "en": "The Cellar House",
+   "it": "Casa della Cantina",
+   "es": "Casa del Sótano",
+   "ja": "地下室の家"
+  },
+  "painted": true,
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwww..hhh....x.xxwwwwww",
+   "wwwwwx............wwwwww",
+   "wwwww.............wwwwww",
+   "wwwww.............wwwwww",
+   "wwwww..tt......#..wwwwww",
+   "wwwww.............wwwwww",
+   "wwwww..........xxxwwwwww",
+   "wwwwwwwwwwDwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 10,
+   "y": 11
+  },
+  "npcs": [],
+  "signs": [
+   {
+    "x": 8,
+    "y": 5,
+    "text": {
+     "pt": "A lareira está fria há trezentos anos, mas a pilha de lenha está pronta. Alguém esperava voltar.",
+     "en": "The hearth has been cold for three hundred years, but the firewood is stacked and ready. Someone expected to return.",
+     "it": "Il camino è freddo da trecento anni, ma la legna è pronta. Qualcuno contava di tornare.",
+     "es": "La chimenea lleva trescientos años fría, pero la leña está lista. Alguien esperaba volver.",
+     "ja": "暖炉は三百年冷えたままだが、薪は積んである。帰るつもりだったのだ。"
+    }
+   },
+   {
+    "x": 12,
+    "y": 4,
+    "text": {
+     "pt": "Desenhos a carvão, na altura de uma criança: um sol e uma lua de mãos dadas. Embaixo, \"eu e a vizinha\".",
+     "en": "Charcoal drawings at a child's height: a sun and a moon holding hands. Below, \"me and the girl next door\".",
+     "it": "Disegni a carboncino, ad altezza di bambino: un sole e una luna per mano. Sotto, \"io e la vicina\".",
+     "es": "Dibujos a carbón, a la altura de un niño: un sol y una luna tomados de la mano. Debajo, \"yo y la vecina\".",
+     "ja": "子どもの背の高さに木炭の絵。手をつなぐ太陽と月。下に「わたしと、となりの子」。"
+    }
+   }
+  ],
+  "warps": [
+   {
+    "x": 10,
+    "y": 12,
+    "to": "vespera",
+    "tx": 52,
+    "ty": 33,
+    "dir": "down"
+   }
+  ]
+ }
+}
