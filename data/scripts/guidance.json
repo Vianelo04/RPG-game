@@ -1,0 +1,117 @@
+{
+ "npc_bartolomeu_guia": [
+  {
+   "if": {
+    "quest": "sq_sardinhas",
+    "status": "none"
+   },
+   "then": [
+    {
+     "script": "npc_bartolomeu"
+    }
+   ],
+   "else": [
+    {
+     "say": "bartolomeu",
+     "expr": "neutral",
+     "text": {
+      "pt": "Miau. Uma sardinha prateada, e eu leio nas estrelas onde está o seu próximo passo.",
+      "en": "Meow. One silvery sardine, and I shall read in the stars where your next step lies.",
+      "it": "Miao. Una sardina argentata, e leggerò nelle stelle dove porta il tuo prossimo passo.",
+      "es": "Miau. Una sardina plateada, y leeré en las estrellas dónde está tu próximo paso.",
+      "ja": "ニャア。銀色のイワシ一匹で、お前の次の一歩がどこにあるか星に読んでやろう。"
+     }
+    },
+    {
+     "choice": [
+      {
+       "text": {
+        "pt": "Conversar",
+        "en": "Chat",
+        "it": "Chiacchierare",
+        "es": "Charlar",
+        "ja": "話す"
+       },
+       "then": [
+        {
+         "script": "npc_bartolomeu"
+        }
+       ]
+      },
+      {
+       "text": {
+        "pt": "Pedir uma profecia (1 Sardinha)",
+        "en": "Ask for a prophecy (1 Sardine)",
+        "it": "Chiedi una profezia (1 Sardina)",
+        "es": "Pedir una profecía (1 Sardina)",
+        "ja": "予言を頼む（イワシ1匹）"
+       },
+       "then": [
+        {
+         "script": "guide_bartolomeu_hint"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "guide_bartolomeu_hint": [
+  {
+   "if": {
+    "item": "sardinha",
+    "count": 1
+   },
+   "then": [
+    {
+     "take": {
+      "item": "sardinha",
+      "count": 1
+     }
+    },
+    {
+     "sfx": "coin"
+    },
+    {
+     "say": "bartolomeu",
+     "expr": "happy",
+     "text": {
+      "pt": "*nhac* ...Hmm. Prateada, como deve ser. Fechem as cortinas. As patas do destino se movem...",
+      "en": "*munch* ...Mmm. Silvery, as it should be. Draw the curtains. The paws of fate are stirring...",
+      "it": "*gnam* ...Mmm. Argentata, come si deve. Chiudete le tende. Le zampe del destino si muovono...",
+      "es": "*ñam* ...Mmm. Plateada, como debe ser. Corred las cortinas. Las patas del destino se mueven...",
+      "ja": "＊もぐもぐ＊……うむ。銀色、こうでなくては。幕を引け。運命の肉球が動き出す……"
+     }
+    },
+    {
+     "guideHint": "bartolomeu"
+    },
+    {
+     "say": "bartolomeu",
+     "expr": "neutral",
+     "text": {
+      "pt": "Marquei o lugar no seu mapa. Não me agradeça. Traga outra sardinha.",
+      "en": "I have marked the place on your map. Do not thank me. Bring another sardine.",
+      "it": "Ho segnato il luogo sulla tua mappa. Non ringraziarmi. Porta un'altra sardina.",
+      "es": "He marcado el lugar en tu mapa. No me des las gracias. Trae otra sardina.",
+      "ja": "地図に印をつけておいた。礼はいらん。次のイワシを持ってこい。"
+     }
+    }
+   ],
+   "else": [
+    {
+     "say": "bartolomeu",
+     "expr": "neutral",
+     "text": {
+      "pt": "Sem sardinha, sem profecia. A mercearia da Dona Ivone e o Empório do Pino vendem as prateadas.",
+      "en": "No sardine, no prophecy. Mrs. Ivone's grocery and Pino's Emporium sell the silvery ones.",
+      "it": "Niente sardina, niente profezia. La drogheria della Signora Ivone e l'Emporio di Pino vendono quelle argentate.",
+      "es": "Sin sardina no hay profecía. La tienda de Doña Ivone y el Emporio de Pino venden las plateadas.",
+      "ja": "イワシなくして予言なし。イヴォーネさんの雑貨屋とピーノの雑貨店で銀色のやつが買えるぞ。"
+     }
+    }
+   ]
+  }
+ ]
+}

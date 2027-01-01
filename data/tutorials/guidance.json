@@ -1,0 +1,62 @@
+{
+ "minimap": {
+  "id": "minimap",
+  "portrait": "edda",
+  "order": 34,
+  "story": false,
+  "title": {
+   "pt": "Minimapa",
+   "en": "Minimap",
+   "it": "Minimappa",
+   "es": "Minimapa",
+   "ja": "ミニマップ"
+  },
+  "text": {
+   "pt": "No canto inferior direito fica o minimapa da área. O ponto vermelho é você. A área dourada pulsante marca onde está o objetivo acompanhado; se ele estiver em outro lugar, uma seta dourada aponta a saída que leva até lá. Toque M para esconder ou mostrar.",
+   "en": "The area minimap sits in the bottom-right corner. The red dot is you. The pulsing golden area marks where the tracked objective is; if it is somewhere else, a golden arrow points to the exit that leads there. Tap M to hide or show it.",
+   "it": "In basso a destra c'è la minimappa della zona. Il punto rosso sei tu. L'area dorata pulsante indica dove si trova l'obiettivo seguito; se è altrove, una freccia dorata punta all'uscita che porta lì. Tocca M per nasconderla o mostrarla.",
+   "es": "En la esquina inferior derecha está el minimapa de la zona. El punto rojo eres tú. La zona dorada que late marca dónde está el objetivo seguido; si está en otro lugar, una flecha dorada señala la salida que lleva hasta allí. Pulsa M para ocultarlo o mostrarlo.",
+   "ja": "右下にエリアのミニマップがある。赤い点があなた。点滅する金色のエリアが追跡中の目的地。別の場所にあるときは、金色の矢印がそこへ続く出口を指す。Mを軽く押すと表示を切り替えられる。"
+  }
+ },
+ "worldmap": {
+  "id": "worldmap",
+  "portrait": "edda",
+  "order": 35,
+  "story": false,
+  "title": {
+   "pt": "Mapa do mundo",
+   "en": "World map",
+   "it": "Mappa del mondo",
+   "es": "Mapa del mundo",
+   "ja": "ワールドマップ"
+  },
+  "text": {
+   "pt": "Segure M para abrir o mapa do mundo. Ele mostra onde você está, a área do objetivo acompanhado com um círculo dourado, as pedras-guia e as regiões inexploradas (???). Use as setas para ver cada lugar, Q para trocar a missão acompanhada e X ou M para fechar.",
+   "en": "Hold M to open the world map. It shows where you are, the tracked objective's area as a golden circle, the waystones and unexplored regions (???). Use the arrows to browse places, Q to switch the tracked quest and X or M to close.",
+   "it": "Tieni premuto M per aprire la mappa del mondo. Mostra dove sei, l'area dell'obiettivo seguito con un cerchio dorato, le pietre guida e le regioni inesplorate (???). Usa le frecce per vedere i luoghi, Q per cambiare missione seguita e X o M per chiudere.",
+   "es": "Mantén M para abrir el mapa del mundo. Muestra dónde estás, la zona del objetivo seguido con un círculo dorado, las piedras guía y las regiones inexploradas (???). Usa las flechas para ver cada lugar, Q para cambiar la misión seguida y X o M para cerrar.",
+   "ja": "Mを長押しするとワールドマップが開く。現在地、金色の円で示す追跡中の目的地エリア、導きの石、未踏の地（???）が見られる。矢印で場所を見て、Qで追跡クエストを切替、XかMで閉じる。"
+  }
+ },
+ "quest_track": {
+  "id": "quest_track",
+  "portrait": "edda",
+  "order": 36,
+  "story": false,
+  "title": {
+   "pt": "Missão acompanhada",
+   "en": "Tracked quest",
+   "it": "Missione seguita",
+   "es": "Misión seguida",
+   "ja": "追跡クエスト"
+  },
+  "text": {
+   "pt": "Aperte Q para escolher qual missão acompanhar, principal ou secundária. O objetivo no canto, o minimapa e o mapa do mundo passam a seguir essa missão. No menu de Missões, Z também escolhe a missão.",
+   "en": "Press Q to choose which quest to track, main or side. The objective in the corner, the minimap and the world map then follow that quest. In the Quests menu, Z also picks the quest.",
+   "it": "Premi Q per scegliere quale missione seguire, principale o secondaria. L'obiettivo nell'angolo, la minimappa e la mappa del mondo seguiranno quella missione. Nel menu Missioni, anche Z sceglie la missione.",
+   "es": "Pulsa Q para elegir qué misión seguir, principal o secundaria. El objetivo de la esquina, el minimapa y el mapa del mundo pasan a seguir esa misión. En el menú de Misiones, Z también elige la misión.",
+   "ja": "Qで追跡するクエスト（メインでもサブでも）を選べる。隅の目的、ミニマップ、ワールドマップがそのクエストを示すようになる。クエストメニューではZでも選べる。"
+  }
+ }
+}

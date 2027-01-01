@@ -1,0 +1,142 @@
+{
+ "nilo": {
+  "id": "nilo",
+  "playable": false,
+  "voice": "low",
+  "name": {
+   "pt": "Nilo",
+   "en": "Nilo",
+   "it": "Nilo",
+   "es": "Nilo",
+   "ja": "ニーロ"
+  },
+  "title": {
+   "pt": "Guardião do Poço",
+   "en": "Keeper of the Well",
+   "it": "Custode del Pozzo",
+   "es": "Guardián del Pozo",
+   "ja": "井戸の番人"
+  },
+  "bio": {
+   "pt": "Acendia os lampiões de Vila Aurora antes da Noite Cinzenta. Hoje purifica cinzas no poço da praça.",
+   "en": "Lit Aurora Village's lamps before the Grey Night. Now he purifies ash in the square's well.",
+   "it": "Accendeva i lampioni di Villa Aurora prima della Notte Grigia. Ora purifica la cenere nel pozzo della piazza.",
+   "es": "Encendía los faroles de Villa Aurora antes de la Noche Gris. Hoy purifica ceniza en el pozo de la plaza.",
+   "ja": "灰色の夜の前はオーロラ村の街灯をともしていた。今は広場の井戸で灰を浄化している。"
+  },
+  "look": {
+   "skin": "#d8a880",
+   "hair": "#e8e8e8",
+   "hairStyle": "short",
+   "eyes": "#3a2a1a",
+   "outfit": "#4a5a6a",
+   "outfit2": "#8a6a3a",
+   "accent": "#ffd27a",
+   "build": "old",
+   "extra": [
+    "beard"
+   ]
+  },
+  "personality": {
+   "pt": "Paciente, gentil",
+   "en": "Patient, kind",
+   "it": "Paziente, gentile",
+   "es": "Paciente, amable",
+   "ja": "辛抱強く優しい"
+  }
+ },
+ "anselmo": {
+  "id": "anselmo",
+  "playable": false,
+  "voice": "mid",
+  "name": {
+   "pt": "Mestre Anselmo",
+   "en": "Master Anselmo",
+   "it": "Maestro Anselmo",
+   "es": "Maestro Anselmo",
+   "ja": "アンセルモ師"
+  },
+  "title": {
+   "pt": "Guardião dos Livros",
+   "en": "Keeper of Books",
+   "it": "Custode dei Libri",
+   "es": "Guardián de los Libros",
+   "ja": "書物の番人"
+  },
+  "bio": {
+   "pt": "Bibliotecário da Academia de Lumen. Sabe onde está cada livro e quem dobrou cada página.",
+   "en": "Librarian of the Lumen Academy. Knows where every book is and who folded every page.",
+   "it": "Bibliotecario dell'Accademia di Lumen. Sa dov'è ogni libro e chi ha piegato ogni pagina.",
+   "es": "Bibliotecario de la Academia de Lumen. Sabe dónde está cada libro y quién dobló cada página.",
+   "ja": "ルーメン学院の司書。どの本がどこにあり、誰がどのページを折ったか知っている。"
+  },
+  "look": {
+   "skin": "#c89878",
+   "hair": "#8a8a9a",
+   "hairStyle": "bald",
+   "eyes": "#2a3a5a",
+   "outfit": "#2a3a6a",
+   "outfit2": "#c8b890",
+   "accent": "#7fd4ff",
+   "build": "slim",
+   "extra": [
+    "glasses",
+    "beard"
+   ]
+  },
+  "personality": {
+   "pt": "Meticuloso, seco",
+   "en": "Meticulous, dry",
+   "it": "Meticoloso, asciutto",
+   "es": "Meticuloso, seco",
+   "ja": "几帳面で辛口"
+  }
+ },
+ "lia": {
+  "id": "lia",
+  "playable": false,
+  "voice": "high",
+  "name": {
+   "pt": "Lia",
+   "en": "Lia",
+   "it": "Lia",
+   "es": "Lia",
+   "ja": "リア"
+  },
+  "title": {
+   "pt": "Mascate",
+   "en": "Peddler",
+   "it": "Venditrice Ambulante",
+   "es": "Buhonera",
+   "ja": "行商人"
+  },
+  "bio": {
+   "pt": "Mascate de estrada que decidiu ficar em Vila Aurora quando viu o poço limpo. Vende material para ferreiros.",
+   "en": "A road peddler who decided to stay in Aurora Village when she saw the clean well. Sells material for blacksmiths.",
+   "it": "Venditrice di strada che ha deciso di restare a Villa Aurora vedendo il pozzo pulito. Vende materiali per fabbri.",
+   "es": "Buhonera de camino que decidió quedarse en Villa Aurora al ver el pozo limpio. Vende material para herreros.",
+   "ja": "澄んだ井戸を見てオーロラ村に居着いた旅の行商人。鍛冶屋向けの素材を売る。"
+  },
+  "look": {
+   "skin": "#b07850",
+   "hair": "#d84a3a",
+   "hairStyle": "braid",
+   "eyes": "#3a6a2a",
+   "outfit": "#e0a040",
+   "outfit2": "#3a6a5a",
+   "accent": "#ff6a8a",
+   "build": "medium",
+   "extra": [
+    "earring",
+    "freckles"
+   ]
+  },
+  "personality": {
+   "pt": "Animada, esperta",
+   "en": "Cheerful, savvy",
+   "it": "Allegra, scaltra",
+   "es": "Alegre, lista",
+   "ja": "陽気で抜け目ない"
+  }
+ }
+}

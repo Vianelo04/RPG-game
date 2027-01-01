@@ -1,0 +1,164 @@
+{
+ "new_game_difficulty": [
+  {
+   "narrate": {
+    "pt": "Antes de começar, escolha a dificuldade. Ela pode ser trocada depois em Opções.",
+    "en": "Before you begin, choose the difficulty. You can change it later in Options.",
+    "it": "Prima di iniziare, scegli la difficoltà. Potrai cambiarla dopo in Opzioni.",
+    "es": "Antes de empezar, elige la dificultad. Podrás cambiarla después en Opciones.",
+    "ja": "始める前に難易度を選ぼう。あとで「オプション」から変更できる。"
+   }
+  },
+  {
+   "choice": [
+    {
+     "text": {
+      "pt": "Normal: o desafio pensado para a aventura",
+      "en": "Normal: the challenge the adventure was built for",
+      "it": "Normale: la sfida pensata per l'avventura",
+      "es": "Normal: el desafío pensado para la aventura",
+      "ja": "ノーマル：この冒険本来の手応え"
+     },
+     "then": [
+      {
+       "difficulty": "normal"
+      }
+     ]
+    },
+    {
+     "text": {
+      "pt": "Fácil: para curtir a história",
+      "en": "Easy: to enjoy the story",
+      "it": "Facile: per godersi la storia",
+      "es": "Fácil: para disfrutar la historia",
+      "ja": "イージー：物語を楽しみたい人に"
+     },
+     "then": [
+      {
+       "difficulty": "easy"
+      }
+     ]
+    },
+    {
+     "text": {
+      "pt": "Herói: inimigos fortes e espertos",
+      "en": "Hero: strong, clever enemies",
+      "it": "Eroe: nemici forti e astuti",
+      "es": "Héroe: enemigos fuertes y listos",
+      "ja": "ヒーロー：手強く賢い敵"
+     },
+     "then": [
+      {
+       "difficulty": "hero"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "script": "intro"
+  }
+ ],
+ "npc_instrutor_vila": [
+  {
+   "say": "aldeao",
+   "text": {
+    "pt": "Fui instrutor da milícia. Se o treino de vocês saiu torto, eu desfaço tudo: cada um recupera os pontos de atributo para distribuir de novo. Cobro 25 de ouro por nível de cada um que já treinou.",
+    "en": "I used to train the militia. If your training went crooked, I can undo it all: everyone gets their stat points back to spend again. I charge 25 gold per level for each one who has trained.",
+    "it": "Ero istruttore della milizia. Se il vostro addestramento è venuto storto, lo disfo: ognuno riprende i punti attributo da ridistribuire. Chiedo 25 monete d'oro per livello di chi si è già allenato.",
+    "es": "Fui instructor de la milicia. Si vuestro entrenamiento salió torcido, lo deshago todo: cada uno recupera sus puntos de atributo para repartirlos otra vez. Cobro 25 de oro por nivel de cada uno que ya entrenó.",
+    "ja": "昔は民兵の教官だった。鍛え方を間違えたなら全部やり直させてやる。全員の能力ポイントを戻して振り直せるぞ。鍛えた者1人につきレベル×25ゴールドだ。"
+   }
+  },
+  {
+   "choice": [
+    {
+     "text": {
+      "pt": "Redistribuir atributos",
+      "en": "Reset stats",
+      "it": "Ridistribuisci attributi",
+      "es": "Redistribuir atributos",
+      "ja": "能力を振り直す"
+     },
+     "then": [
+      {
+       "respec": true
+      }
+     ]
+    },
+    {
+     "text": {
+      "pt": "Agora não",
+      "en": "Not now",
+      "it": "Non ora",
+      "es": "Ahora no",
+      "ja": "今はいい"
+     },
+     "then": [
+      {
+       "say": "aldeao",
+       "text": {
+        "pt": "Músculo sem rumo é só peso. Volte quando quiser.",
+        "en": "Muscle without direction is just weight. Come back any time.",
+        "it": "Muscoli senza meta sono solo peso. Torna quando vuoi.",
+        "es": "Músculo sin rumbo es solo peso. Vuelve cuando quieras.",
+        "ja": "方向のない筋肉はただの重りだ。いつでも来い。"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "npc_instrutor_porto": [
+  {
+   "say": "marinheiro",
+   "text": {
+    "pt": "Fui instrutor da milícia. Se o treino de vocês saiu torto, eu desfaço tudo: cada um recupera os pontos de atributo para distribuir de novo. Cobro 25 de ouro por nível de cada um que já treinou.",
+    "en": "I used to train the militia. If your training went crooked, I can undo it all: everyone gets their stat points back to spend again. I charge 25 gold per level for each one who has trained.",
+    "it": "Ero istruttore della milizia. Se il vostro addestramento è venuto storto, lo disfo: ognuno riprende i punti attributo da ridistribuire. Chiedo 25 monete d'oro per livello di chi si è già allenato.",
+    "es": "Fui instructor de la milicia. Si vuestro entrenamiento salió torcido, lo deshago todo: cada uno recupera sus puntos de atributo para repartirlos otra vez. Cobro 25 de oro por nivel de cada uno que ya entrenó.",
+    "ja": "昔は民兵の教官だった。鍛え方を間違えたなら全部やり直させてやる。全員の能力ポイントを戻して振り直せるぞ。鍛えた者1人につきレベル×25ゴールドだ。"
+   }
+  },
+  {
+   "choice": [
+    {
+     "text": {
+      "pt": "Redistribuir atributos",
+      "en": "Reset stats",
+      "it": "Ridistribuisci attributi",
+      "es": "Redistribuir atributos",
+      "ja": "能力を振り直す"
+     },
+     "then": [
+      {
+       "respec": true
+      }
+     ]
+    },
+    {
+     "text": {
+      "pt": "Agora não",
+      "en": "Not now",
+      "it": "Non ora",
+      "es": "Ahora no",
+      "ja": "今はいい"
+     },
+     "then": [
+      {
+       "say": "marinheiro",
+       "text": {
+        "pt": "Músculo sem rumo é só peso. Volte quando quiser.",
+        "en": "Muscle without direction is just weight. Come back any time.",
+        "it": "Muscoli senza meta sono solo peso. Torna quando vuoi.",
+        "es": "Músculo sin rumbo es solo peso. Vuelve cuando quieras.",
+        "ja": "方向のない筋肉はただの重りだ。いつでも来い。"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

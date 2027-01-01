@@ -1,0 +1,36 @@
+{
+ "loja_boreal": {
+  "name": {
+   "pt": "Provisões de Oriana",
+   "en": "Oriana's Provisions",
+   "it": "Provviste di Oriana",
+   "es": "Provisiones de Oriana",
+   "ja": "オリアナの備え"
+  },
+  "keeper": "oriana",
+  "greeting": {
+   "pt": "Ervas do norte e aço antigo. Escolha com calma; a fome não tem pressa.",
+   "en": "Northern herbs and old steel. Choose calmly; hunger is in no hurry.",
+   "it": "Erbe del nord e acciaio antico. Scegli con calma; la fame non ha fretta.",
+   "es": "Hierbas del norte y acero antiguo. Elige con calma; el hambre no tiene prisa.",
+   "ja": "北の薬草と古い鋼。落ち着いて選びなさい。飢えは急がない。"
+  },
+  "items": [
+   "pocao_suprema",
+   "elixir",
+   "pena_fenix",
+   "eter",
+   "lamina_aurora",
+   "arco_tempestade",
+   "cajado_sabio",
+   "presa_noturna",
+   "machado_tita",
+   "egide_sagrada",
+   "armadura_draconica",
+   "manto_estelar",
+   "anel_fenix"
+  ],
+  "buyRate": 1,
+  "sellRate": 0.5
+ }
+}

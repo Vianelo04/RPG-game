@@ -1,0 +1,58 @@
+{
+ "common": {
+  "name": {
+   "pt": "Comum",
+   "en": "Common",
+   "it": "Comune",
+   "es": "Común",
+   "ja": "コモン"
+  },
+  "color": "#c8c8c8",
+  "rank": 1
+ },
+ "rare": {
+  "name": {
+   "pt": "Raro",
+   "en": "Rare",
+   "it": "Raro",
+   "es": "Raro",
+   "ja": "レア"
+  },
+  "color": "#4aa3ff",
+  "rank": 2
+ },
+ "superrare": {
+  "name": {
+   "pt": "Super Raro",
+   "en": "Super Rare",
+   "it": "Super Raro",
+   "es": "Súper Raro",
+   "ja": "スーパーレア"
+  },
+  "color": "#b45cff",
+  "rank": 3
+ },
+ "legendary": {
+  "name": {
+   "pt": "Lendário",
+   "en": "Legendary",
+   "it": "Leggendario",
+   "es": "Legendario",
+   "ja": "レジェンド"
+  },
+  "color": "#ffb02e",
+  "rank": 4
+ },
+ "divine": {
+  "name": {
+   "pt": "Divino",
+   "en": "Divine",
+   "it": "Divino",
+   "es": "Divino",
+   "ja": "ディバイン"
+  },
+  "color": "#fff36a",
+  "rank": 5,
+  "glow": true
+ }
+}

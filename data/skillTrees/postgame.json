@@ -1,0 +1,87 @@
+{
+ "lyra": [
+  {
+   "skill": "lyra_luz_boreal",
+   "req": {
+    "level": 1,
+    "skills": []
+   },
+   "cost": 0,
+   "starter": true
+  },
+  {
+   "skill": "lyra_cancao_ninar",
+   "req": {
+    "level": 1,
+    "skills": []
+   },
+   "cost": 0,
+   "starter": true
+  },
+  {
+   "skill": "lyra_lanca_aurora",
+   "req": {
+    "level": 8,
+    "skills": [
+     "lyra_luz_boreal"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "lyra_selo_cinza",
+   "req": {
+    "level": 12,
+    "skills": []
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "lyra_veu_guardia",
+   "req": {
+    "level": 16,
+    "skills": [
+     "lyra_cancao_ninar"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "lyra_coro_aurora",
+   "req": {
+    "level": 20,
+    "skills": [
+     "lyra_cancao_ninar"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "lyra_chuva_estelar",
+   "req": {
+    "level": 26,
+    "skills": [
+     "lyra_lanca_aurora"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "lyra_despertar",
+   "req": {
+    "level": 32,
+    "skills": [
+     "lyra_chuva_estelar",
+     "lyra_coro_aurora"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  }
+ ]
+}

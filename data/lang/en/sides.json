@@ -1,0 +1,7 @@
+{
+ "sd_tag_favor": "Favor",
+ "sd_tag_historia": "♥ Story",
+ "sd_with": "with {name}",
+ "sd_reward_skill": "{name} learns {skill}",
+ "sd_reward_combo": "Combo: {name}"
+}

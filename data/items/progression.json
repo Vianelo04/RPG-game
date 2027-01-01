@@ -1,0 +1,210 @@
+{
+ "reliquia_pena_sabia": {
+  "id": "reliquia_pena_sabia",
+  "kind": "relic",
+  "category": "bonus",
+  "tier": "rare",
+  "price": 0,
+  "sell": 0,
+  "icon": "feather",
+  "relic": {
+   "xp": 0.15
+  },
+  "name": {
+   "pt": "Pena do Sábio",
+   "en": "Sage's Feather",
+   "it": "Piuma del Saggio",
+   "es": "Pluma del Sabio",
+   "ja": "賢者の羽根"
+  },
+  "desc": {
+   "pt": "Relíquia. Uma pena que escreve sozinha o que o grupo aprende. Mais experiência após as batalhas.",
+   "en": "Relic. A quill that writes down by itself what the party learns. More experience after battles.",
+   "it": "Reliquia. Una piuma che scrive da sola ciò che il gruppo impara. Più esperienza dopo le battaglie.",
+   "es": "Reliquia. Una pluma que anota sola lo que aprende el grupo. Más experiencia tras los combates.",
+   "ja": "遺物。一行が学んだことをひとりでに書き留める羽根ペン。戦闘後の経験値が増える。"
+  }
+ },
+ "reliquia_talisma_ervas": {
+  "id": "reliquia_talisma_ervas",
+  "kind": "relic",
+  "category": "bonus",
+  "tier": "rare",
+  "price": 0,
+  "sell": 0,
+  "icon": "cross",
+  "relic": {
+   "immune_poison": true
+  },
+  "name": {
+   "pt": "Talismã de Ervas",
+   "en": "Herb Talisman",
+   "it": "Talismano d'Erbe",
+   "es": "Talismán de Hierbas",
+   "ja": "薬草のお守り"
+  },
+  "desc": {
+   "pt": "Relíquia. Um saquinho de ervas amargas que repele venenos e queimaduras inimigas.",
+   "en": "Relic. A pouch of bitter herbs that wards off enemy poison and burns.",
+   "it": "Reliquia. Un sacchetto di erbe amare che respinge veleni e ustioni nemiche.",
+   "es": "Reliquia. Una bolsita de hierbas amargas que repele venenos y quemaduras enemigas.",
+   "ja": "遺物。苦い薬草の小袋。敵の毒や火傷を防ぐ。"
+  }
+ },
+ "reliquia_trevo_dourado": {
+  "id": "reliquia_trevo_dourado",
+  "kind": "relic",
+  "category": "bonus",
+  "tier": "rare",
+  "price": 0,
+  "sell": 0,
+  "icon": "coin",
+  "relic": {
+   "gold": 0.2
+  },
+  "name": {
+   "pt": "Trevo Dourado",
+   "en": "Golden Clover",
+   "it": "Trifoglio d'Oro",
+   "es": "Trébol Dorado",
+   "ja": "金のクローバー"
+  },
+  "desc": {
+   "pt": "Relíquia. Um trevo de quatro folhas banhado em ouro. Mais moedas após as batalhas.",
+   "en": "Relic. A gold-dipped four-leaf clover. More coins after battles.",
+   "it": "Reliquia. Un quadrifoglio immerso nell'oro. Più monete dopo le battaglie.",
+   "es": "Reliquia. Un trébol de cuatro hojas bañado en oro. Más monedas tras los combates.",
+   "ja": "遺物。金に浸した四つ葉のクローバー。戦闘後のゴールドが増える。"
+  }
+ },
+ "reliquia_espelho_turvo": {
+  "id": "reliquia_espelho_turvo",
+  "kind": "relic",
+  "category": "bonus",
+  "tier": "superrare",
+  "price": 0,
+  "sell": 0,
+  "icon": "orb",
+  "relic": {
+   "blind_rounds": 2
+  },
+  "name": {
+   "pt": "Espelho Turvo",
+   "en": "Clouded Mirror",
+   "it": "Specchio Torbido",
+   "es": "Espejo Turbio",
+   "ja": "曇り鏡"
+  },
+  "desc": {
+   "pt": "Relíquia. Seu reflexo cega os inimigos no início da batalha, reduzindo ataque e crítico.",
+   "en": "Relic. Its glare blinds enemies at the start of battle, lowering their attack and critical rate.",
+   "it": "Reliquia. Il suo riflesso acceca i nemici all'inizio della battaglia, riducendo attacco e critico.",
+   "es": "Reliquia. Su reflejo ciega a los enemigos al empezar el combate y reduce su ataque y crítico.",
+   "ja": "遺物。戦闘開始時にその光で敵の目をくらませ、攻撃と会心を下げる。"
+  }
+ },
+ "reliquia_brasa_eterna": {
+  "id": "reliquia_brasa_eterna",
+  "kind": "relic",
+  "category": "bonus",
+  "tier": "superrare",
+  "price": 0,
+  "sell": 0,
+  "icon": "fire",
+  "relic": {
+   "fulgor_start": 30
+  },
+  "name": {
+   "pt": "Brasa Eterna",
+   "en": "Undying Ember",
+   "it": "Brace Eterna",
+   "es": "Brasa Eterna",
+   "ja": "不滅の残り火"
+  },
+  "desc": {
+   "pt": "Relíquia. Uma brasa da forja de Oswin que nunca apaga. O grupo começa a batalha com Fulgor.",
+   "en": "Relic. An ember from Oswin's forge that never dies. The party starts battles with Fulgor.",
+   "it": "Reliquia. Una brace della forgia di Oswin che non si spegne mai. Il gruppo inizia le battaglie con Fulgore.",
+   "es": "Reliquia. Una brasa de la forja de Oswin que nunca se apaga. El grupo empieza los combates con Fulgor.",
+   "ja": "遺物。決して消えないオズウィンの炉の残り火。戦闘開始時にフルゴールを得る。"
+  }
+ },
+ "reliquia_coracao_carvalho": {
+  "id": "reliquia_coracao_carvalho",
+  "kind": "relic",
+  "category": "bonus",
+  "tier": "superrare",
+  "price": 0,
+  "sell": 0,
+  "icon": "heart",
+  "relic": {
+   "regen": 0.04
+  },
+  "name": {
+   "pt": "Coração de Carvalho",
+   "en": "Oak Heart",
+   "it": "Cuore di Quercia",
+   "es": "Corazón de Roble",
+   "ja": "樫の心"
+  },
+  "desc": {
+   "pt": "Relíquia. Um nó de madeira que ainda pulsa. O grupo recupera um pouco de PV a cada rodada.",
+   "en": "Relic. A wooden knot that still beats. The party recovers a little HP every round.",
+   "it": "Reliquia. Un nodo di legno che pulsa ancora. Il gruppo recupera un po' di PV ogni turno.",
+   "es": "Reliquia. Un nudo de madera que aún late. El grupo recupera algo de PV cada ronda.",
+   "ja": "遺物。今も脈打つ木の節。毎ラウンド一行のHPが少し回復する。"
+  }
+ },
+ "reliquia_sino_alvorada": {
+  "id": "reliquia_sino_alvorada",
+  "kind": "relic",
+  "category": "bonus",
+  "tier": "superrare",
+  "price": 0,
+  "sell": 0,
+  "icon": "star",
+  "relic": {
+   "speed_rounds": 2
+  },
+  "name": {
+   "pt": "Sino da Alvorada",
+   "en": "Dawn Bell",
+   "it": "Campana dell'Alba",
+   "es": "Campana del Alba",
+   "ja": "夜明けの鐘"
+  },
+  "desc": {
+   "pt": "Relíquia. Seu toque desperta o grupo: mais velocidade nas primeiras rodadas.",
+   "en": "Relic. Its chime wakes the party: more speed in the first rounds.",
+   "it": "Reliquia. Il suo rintocco risveglia il gruppo: più velocità nei primi turni.",
+   "es": "Reliquia. Su tañido despierta al grupo: más velocidad en las primeras rondas.",
+   "ja": "遺物。その音色が一行を目覚めさせ、序盤のラウンドで素早さが上がる。"
+  }
+ },
+ "reliquia_selo_mestre": {
+  "id": "reliquia_selo_mestre",
+  "kind": "relic",
+  "category": "bonus",
+  "tier": "legendary",
+  "price": 0,
+  "sell": 0,
+  "icon": "gem",
+  "relic": {
+   "ap": 0.25
+  },
+  "name": {
+   "pt": "Selo do Mestre",
+   "en": "Master's Seal",
+   "it": "Sigillo del Maestro",
+   "es": "Sello del Maestro",
+   "ja": "師の印"
+  },
+  "desc": {
+   "pt": "Relíquia. O selo dos dois mestres ferreiros, enfim lado a lado. Mais AP após as batalhas.",
+   "en": "Relic. The seal of the two master smiths, side by side at last. More AP after battles.",
+   "it": "Reliquia. Il sigillo dei due maestri fabbri, finalmente fianco a fianco. Più PA dopo le battaglie.",
+   "es": "Reliquia. El sello de los dos maestros herreros, por fin juntos. Más PA tras los combates.",
+   "ja": "遺物。ついに並んだ二人の鍛冶師の印。戦闘後のAPが増える。"
+  }
+ }
+}

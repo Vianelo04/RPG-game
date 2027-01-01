@@ -1,0 +1,62 @@
+{
+ "towns_periods": {
+  "id": "towns_periods",
+  "portrait": "edda",
+  "order": 60,
+  "story": false,
+  "title": {
+   "pt": "Dia, entardecer e noite",
+   "en": "Day, dusk and night",
+   "it": "Giorno, tramonto e notte",
+   "es": "Día, atardecer y noche",
+   "ja": "昼・夕暮れ・夜"
+  },
+  "text": {
+   "pt": "Caminhar pelas cidades e estradas faz o tempo passar: dia, entardecer e noite. Os moradores mudam de lugar, alguns só aparecem em certos períodos e algumas conversas acontecem só à noite. Dormir na pousada ou na casa do grupo deixa você escolher o período.",
+   "en": "Walking through towns and roads makes time pass: day, dusk and night. Residents move around, some only appear at certain times, and some conversations only happen at night. Sleeping at the inn or the party house lets you choose the time of day.",
+   "it": "Camminare per città e strade fa passare il tempo: giorno, tramonto e notte. Gli abitanti cambiano posto, alcuni appaiono solo in certi momenti e alcune conversazioni avvengono solo di notte. Dormire alla locanda o nella casa del gruppo ti fa scegliere il momento.",
+   "es": "Caminar por ciudades y caminos hace pasar el tiempo: día, atardecer y noche. Los vecinos cambian de sitio, algunos solo aparecen en ciertos momentos y algunas charlas solo ocurren de noche. Dormir en la posada o en la casa del grupo te deja elegir el momento.",
+   "ja": "町や街道を歩くと時間が進む。昼、夕暮れ、夜。住人は居場所を変え、特定の時間にしか現れない人や、夜にしか聞けない話もある。宿屋や仲間の家で眠れば時間帯を選べる。"
+  }
+ },
+ "towns_ash": {
+  "id": "towns_ash",
+  "portrait": "nilo",
+  "order": 61,
+  "story": false,
+  "title": {
+   "pt": "Cinzas purificadas",
+   "en": "Purified ash",
+   "it": "Ceneri purificate",
+   "es": "Cenizas purificadas",
+   "ja": "浄化の灰"
+  },
+  "text": {
+   "pt": "Cada criatura derrotada deixa cinza purificada (chefes deixam mais). Entregue no poço de Vila Aurora ao Nilo. Em 20, 60, 120, 200 e 300 punhados a vila muda: a casa do grupo, um baú, uma nova barraca, um atalho e uma relíquia rara.",
+   "en": "Every defeated creature leaves purified ash (bosses leave more). Deliver it to Nilo at the Aurora Village well. At 20, 60, 120, 200 and 300 handfuls the village changes: the party house, a chest, a new stall, a shortcut and a rare relic.",
+   "it": "Ogni creatura sconfitta lascia cenere purificata (i boss di più). Consegnala a Nilo al pozzo di Villa Aurora. A 20, 60, 120, 200 e 300 manciate il villaggio cambia: la casa del gruppo, un baule, una nuova bancarella, una scorciatoia e una reliquia rara.",
+   "es": "Cada criatura derrotada deja ceniza purificada (los jefes, más). Entrégala a Nilo en el pozo de Villa Aurora. A los 20, 60, 120, 200 y 300 puñados el pueblo cambia: la casa del grupo, un baúl, un nuevo puesto, un atajo y una reliquia rara.",
+   "ja": "倒した魔物は浄化の灰を残す（ボスは多め）。オーロラ村の井戸でニーロに渡そう。20、60、120、200、300握りで村が変わる。仲間の家、収納箱、新しい屋台、近道、珍しい遺物。"
+  }
+ },
+ "towns_smith": {
+  "id": "towns_smith",
+  "portrait": "durval",
+  "order": 62,
+  "story": false,
+  "title": {
+   "pt": "Melhoria de equipamento",
+   "en": "Equipment upgrades",
+   "it": "Miglioramento dell'equipaggiamento",
+   "es": "Mejora de equipo",
+   "ja": "装備の強化"
+  },
+  "text": {
+   "pt": "Durval melhora armas, armaduras, roupas e acessórios equipados de +1 até +3. Cada nível custa ouro e material: Minério Bruto e Aço de Lumen caem das criaturas, e o Núcleo Estelar vem de chefes fortes. Ele atende na banca do mercado de dia e na forja ao entardecer e à noite.",
+   "en": "Durval upgrades equipped weapons, armour, clothes and accessories from +1 up to +3. Each level costs gold and material: Raw Ore and Lumen Steel drop from creatures, and Star Cores come from strong bosses. He works the market stall by day and the forge at dusk and night.",
+   "it": "Durval migliora armi, armature, vestiti e accessori equipaggiati da +1 fino a +3. Ogni livello costa oro e materiale: Minerale Grezzo e Acciaio di Lumen cadono dalle creature, e il Nucleo Stellare viene dai boss forti. Sta alla bancarella del mercato di giorno e alla fucina al tramonto e di notte.",
+   "es": "Durval mejora armas, armaduras, ropas y accesorios equipados de +1 a +3. Cada nivel cuesta oro y material: el Mineral en Bruto y el Acero de Lumen caen de las criaturas, y el Núcleo Estelar viene de jefes fuertes. Atiende en el puesto del mercado de día y en la forja al atardecer y de noche.",
+   "ja": "ドゥルヴァルは装備中の武器・鎧・服・装飾品を+1から+3まで強化する。強化には金と素材が必要。粗鉱石とルーメン鋼は魔物から、星の核は強いボスから手に入る。昼は市場の屋台、夕暮れと夜は鍛冶場にいる。"
+  }
+ }
+}

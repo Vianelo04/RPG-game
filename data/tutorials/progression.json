@@ -1,0 +1,38 @@
+{
+ "prog_ap": {
+  "id": "prog_ap",
+  "portrait": "edda",
+  "order": 300,
+  "story": false
+ },
+ "prog_equip": {
+  "id": "prog_equip",
+  "portrait": "edda",
+  "order": 301,
+  "story": false
+ },
+ "prog_branches": {
+  "id": "prog_branches",
+  "portrait": "edda",
+  "order": 302,
+  "story": false
+ },
+ "prog_relics": {
+  "id": "prog_relics",
+  "portrait": "oswin",
+  "order": 303,
+  "story": false
+ },
+ "prog_difficulty": {
+  "id": "prog_difficulty",
+  "portrait": "edda",
+  "order": 304,
+  "story": false
+ },
+ "prog_attributes": {
+  "id": "prog_attributes",
+  "portrait": "edda",
+  "order": 305,
+  "story": false
+ }
+}

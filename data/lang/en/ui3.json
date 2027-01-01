@@ -1,0 +1,20 @@
+{
+ "u3_cmd_attack": "Attack",
+ "u3_cmd_skills": "Skill",
+ "u3_cmd_items": "Item",
+ "u3_cmd_guard": "Guard",
+ "u3_cmd_swap": "Swap",
+ "u3_cmd_flee": "Flee",
+ "u3_cmd_fulgor": "Supreme",
+ "u3_priority": "Priority",
+ "u3_power": "Power",
+ "u3_fulgor_cost": "Full Fulgor",
+ "u3_skills_title": "Skills",
+ "u3_items_title": "Items",
+ "u3_swap_title": "Reserve",
+ "u3_fulgor_title": "Supreme & Combos",
+ "u3_hits": "{n} hits",
+ "u3_owned": "x{n} in bag",
+ "u3_lv_turn": "Lv.{n}",
+ "u3_info": "Details"
+}

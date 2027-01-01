@@ -1,0 +1,21 @@
+{
+ "guide_dest": "目的地：{map}",
+ "guide_tracking": "追跡中：{quest}",
+ "guide_no_other": "他に追跡できるクエストはない。",
+ "guide_cycle_hint": "Q：追跡クエストを切替",
+ "guide_area": "目的地エリア",
+ "guide_hint": "{quest}：{place}の{side}を探せ。",
+ "guide_hint_map": "{quest}：お前の道は{place}に通じている。",
+ "guide_hint_none": "{quest}：星さえ知らぬ。手元の手がかりを辿れ。",
+ "guide_hint_nothing": "追っているクエストはないな。ならば安心して眠れ。",
+ "guide_dir_n": "北側",
+ "guide_dir_s": "南側",
+ "guide_dir_e": "東側",
+ "guide_dir_w": "西側",
+ "guide_dir_ne": "北東",
+ "guide_dir_nw": "北西",
+ "guide_dir_se": "南東",
+ "guide_dir_sw": "南西",
+ "guide_dir_c": "中央",
+ "quest_track": "追跡する"
+}

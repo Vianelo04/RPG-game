@@ -1,0 +1,582 @@
+{
+ "e_pinca": {
+  "id": "e_pinca",
+  "name": {
+   "pt": "Pinça Cortante",
+   "en": "Cutting Claw",
+   "it": "Chela Tagliente",
+   "es": "Pinza Cortante",
+   "ja": "切り裂く鋏"
+  },
+  "desc": {
+   "pt": "Uma pinça de casco afiado fecha sobre o alvo.",
+   "en": "A sharp shell claw snaps shut on the target.",
+   "it": "Una chela affilata si chiude sul bersaglio.",
+   "es": "Una pinza afilada se cierra sobre el blanco.",
+   "ja": "鋭い殻の鋏が標的を挟む。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 8
+  },
+  "power": 1.3,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [],
+  "anim": "slash",
+  "element": "none",
+  "maxLevel": 5,
+  "enemy": true,
+  "priority": 0
+ },
+ "e_mergulho": {
+  "id": "e_mergulho",
+  "name": {
+   "pt": "Mergulho Rasante",
+   "en": "Diving Swoop",
+   "it": "Picchiata Radente",
+   "es": "Picado Rasante",
+   "ja": "急降下"
+  },
+  "desc": {
+   "pt": "Desce do céu de bico aberto.",
+   "en": "Dives from the sky, beak open.",
+   "it": "Scende dal cielo a becco aperto.",
+   "es": "Baja del cielo con el pico abierto.",
+   "ja": "くちばしを開いて急降下する。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 8
+  },
+  "power": 1.2,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [],
+  "anim": "thrust",
+  "element": "none",
+  "maxLevel": 5,
+  "enemy": true,
+  "priority": 1
+ },
+ "e_onda_sal": {
+  "id": "e_onda_sal",
+  "name": {
+   "pt": "Onda de Sal",
+   "en": "Salt Wave",
+   "it": "Onda di Sale",
+   "es": "Ola de Sal",
+   "ja": "塩の波"
+  },
+  "desc": {
+   "pt": "Água salgada e cinza varrem todos.",
+   "en": "Salt water and ash sweep everyone.",
+   "it": "Acqua salata e cenere travolgono tutti.",
+   "es": "Agua salada y ceniza barren a todos.",
+   "ja": "塩水と灰が全員を押し流す。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 10
+  },
+  "power": 1.0,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [],
+  "anim": "rain",
+  "element": "ice",
+  "maxLevel": 5,
+  "enemy": true,
+  "priority": 0
+ },
+ "e_ancora": {
+  "id": "e_ancora",
+  "name": {
+   "pt": "Âncora Afogada",
+   "en": "Drowned Anchor",
+   "it": "Ancora Annegata",
+   "es": "Ancla Ahogada",
+   "ja": "溺れた錨"
+  },
+  "desc": {
+   "pt": "Gira uma âncora enferrujada com força de morto.",
+   "en": "Swings a rusted anchor with a dead man's strength.",
+   "it": "Fa roteare un'ancora arrugginita con forza di morto.",
+   "es": "Hace girar un ancla oxidada con fuerza de muerto.",
+   "ja": "死者の力で錆びた錨を振り回す。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 8
+  },
+  "power": 1.6,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "spd",
+    "pct": 20,
+    "turns": 2,
+    "chance": 40
+   }
+  ],
+  "anim": "heavy",
+  "element": "none",
+  "maxLevel": 5,
+  "enemy": true,
+  "priority": -1
+ },
+ "e_gancho": {
+  "id": "e_gancho",
+  "name": {
+   "pt": "Gancho do Contrabandista",
+   "en": "Smuggler's Hook",
+   "it": "Uncino del Contrabbandiere",
+   "es": "Gancho del Contrabandista",
+   "ja": "密輸人の鉤"
+  },
+  "desc": {
+   "pt": "Um gancho de carga puxa o alvo para perto da lâmina.",
+   "en": "A cargo hook drags the target toward the blade.",
+   "it": "Un uncino da carico trascina il bersaglio verso la lama.",
+   "es": "Un gancho de carga arrastra al blanco hacia la hoja.",
+   "ja": "荷鉤が標的を刃元へ引き寄せる。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 8
+  },
+  "power": 1.4,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "def",
+    "pct": 20,
+    "turns": 2,
+    "chance": 60
+   }
+  ],
+  "anim": "thrust",
+  "element": "none",
+  "maxLevel": 5,
+  "enemy": true,
+  "priority": 0
+ },
+ "e_rede_ancoras": {
+  "id": "e_rede_ancoras",
+  "name": {
+   "pt": "Rede de Âncoras",
+   "en": "Net of Anchors",
+   "it": "Rete di Ancore",
+   "es": "Red de Anclas",
+   "ja": "錨の網"
+  },
+  "desc": {
+   "pt": "Mão-Torta carrega uma rede cheia de âncoras e a joga sobre todos.",
+   "en": "Crookhand winds up a net full of anchors and hurls it over everyone.",
+   "it": "Manostorta carica una rete piena di ancore e la lancia su tutti.",
+   "es": "Manotuerta prepara una red llena de anclas y la lanza sobre todos.",
+   "ja": "マン・トルタが錨だらけの網を振りかぶり、全員に投げつける。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 16
+  },
+  "power": 1.5,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "stun",
+    "turns": 1,
+    "chance": 25
+   }
+  ],
+  "anim": "rain",
+  "element": "none",
+  "maxLevel": 5,
+  "enemy": true,
+  "priority": -3,
+  "charged": true
+ },
+ "e_canhao_cinza": {
+  "id": "e_canhao_cinza",
+  "name": {
+   "pt": "Disparo de Cinza",
+   "en": "Ash Shot",
+   "it": "Colpo di Cenere",
+   "es": "Disparo de Ceniza",
+   "ja": "灰の砲撃"
+  },
+  "desc": {
+   "pt": "O canhão do farol dispara uma bala de cinza acesa.",
+   "en": "The lighthouse cannon fires a burning ash ball.",
+   "it": "Il cannone del faro spara una palla di cenere ardente.",
+   "es": "El cañón del faro dispara una bala de ceniza ardiente.",
+   "ja": "灯台の大砲が燃える灰の弾を放つ。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 12
+  },
+  "power": 2.0,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [],
+  "anim": "fire",
+  "element": "fire",
+  "maxLevel": 5,
+  "enemy": true,
+  "priority": -3,
+  "charged": true
+ },
+ "e_brasa": {
+  "id": "e_brasa",
+  "name": {
+   "pt": "Toque de Brasa",
+   "en": "Ember Touch",
+   "it": "Tocco di Brace",
+   "es": "Toque de Brasa",
+   "ja": "燠火の手"
+  },
+  "desc": {
+   "pt": "Um toque que deixa queimadura.",
+   "en": "A touch that leaves a burn.",
+   "it": "Un tocco che lascia ustioni.",
+   "es": "Un toque que deja quemadura.",
+   "ja": "火傷を残す一撃。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 10
+  },
+  "power": 1.2,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "dot",
+    "pct": 5,
+    "turns": 3,
+    "chance": 40
+   }
+  ],
+  "anim": "fire",
+  "element": "fire",
+  "maxLevel": 5,
+  "enemy": true,
+  "priority": 0
+ },
+ "e_fumaca": {
+  "id": "e_fumaca",
+  "name": {
+   "pt": "Fumaça Sufocante",
+   "en": "Choking Smoke",
+   "it": "Fumo Soffocante",
+   "es": "Humo Asfixiante",
+   "ja": "窒息の煙"
+  },
+  "desc": {
+   "pt": "Fumaça grossa baixa a precisão de todos.",
+   "en": "Thick smoke lowers everyone's aim.",
+   "it": "Fumo denso abbassa la mira di tutti.",
+   "es": "Humo denso baja la puntería de todos.",
+   "ja": "濃い煙が全員の狙いを鈍らせる。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 10
+  },
+  "power": 0.7,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "atk",
+    "pct": 15,
+    "turns": 2,
+    "chance": 50
+   }
+  ],
+  "anim": "dark",
+  "element": "fire",
+  "maxLevel": 5,
+  "enemy": true,
+  "priority": 0
+ },
+ "e_desabar": {
+  "id": "e_desabar",
+  "name": {
+   "pt": "Desabamento",
+   "en": "Cave-in",
+   "it": "Crollo",
+   "es": "Derrumbe",
+   "ja": "崩落"
+  },
+  "desc": {
+   "pt": "O colosso derruba o teto da pedreira sobre o grupo.",
+   "en": "The colossus brings the quarry roof down on the party.",
+   "it": "Il colosso fa crollare il soffitto della cava sul gruppo.",
+   "es": "El coloso derriba el techo de la cantera sobre el grupo.",
+   "ja": "巨像が石切場の天井を一行に崩し落とす。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 16
+  },
+  "power": 1.6,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "stun",
+    "turns": 1,
+    "chance": 20
+   }
+  ],
+  "anim": "rain",
+  "element": "none",
+  "maxLevel": 5,
+  "enemy": true,
+  "priority": -3,
+  "charged": true
+ },
+ "e_punho_brasa": {
+  "id": "e_punho_brasa",
+  "name": {
+   "pt": "Punho de Brasa",
+   "en": "Ember Fist",
+   "it": "Pugno di Brace",
+   "es": "Puño de Brasa",
+   "ja": "燠の拳"
+  },
+  "desc": {
+   "pt": "Um punho de madeira queimada que ainda arde.",
+   "en": "A fist of burned timber that still glows.",
+   "it": "Un pugno di legno bruciato ancora ardente.",
+   "es": "Un puño de madera quemada que aún arde.",
+   "ja": "まだ燃える焦げ木の拳。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 8
+  },
+  "power": 1.6,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "dot",
+    "pct": 4,
+    "turns": 2,
+    "chance": 40
+   }
+  ],
+  "anim": "heavy",
+  "element": "fire",
+  "maxLevel": 5,
+  "enemy": true,
+  "priority": -1
+ },
+ "e_ferrao": {
+  "id": "e_ferrao",
+  "name": {
+   "pt": "Ferrão de Âmbar",
+   "en": "Amber Sting",
+   "it": "Pungiglione d'Ambra",
+   "es": "Aguijón de Ámbar",
+   "ja": "琥珀の毒針"
+  },
+  "desc": {
+   "pt": "Um ferrão que deixa veneno no sangue.",
+   "en": "A sting that leaves poison in the blood.",
+   "it": "Un pungiglione che lascia veleno nel sangue.",
+   "es": "Un aguijón que deja veneno en la sangre.",
+   "ja": "血に毒を残す針。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 8
+  },
+  "power": 1.2,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "dot",
+    "pct": 6,
+    "turns": 3,
+    "chance": 50
+   }
+  ],
+  "anim": "thrust",
+  "element": "none",
+  "maxLevel": 5,
+  "enemy": true,
+  "priority": 0
+ },
+ "e_areia": {
+  "id": "e_areia",
+  "name": {
+   "pt": "Rajada de Areia",
+   "en": "Sand Blast",
+   "it": "Raffica di Sabbia",
+   "es": "Ráfaga de Arena",
+   "ja": "砂嵐"
+  },
+  "desc": {
+   "pt": "Areia quente cega o grupo inteiro.",
+   "en": "Hot sand blinds the whole party.",
+   "it": "Sabbia calda acceca tutto il gruppo.",
+   "es": "Arena caliente ciega a todo el grupo.",
+   "ja": "熱砂が一行の目を潰す。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 10
+  },
+  "power": 0.9,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "spd",
+    "pct": 15,
+    "turns": 2,
+    "chance": 40
+   }
+  ],
+  "anim": "wind",
+  "element": "wind",
+  "maxLevel": 5,
+  "enemy": true,
+  "priority": 0
+ },
+ "e_tufao": {
+  "id": "e_tufao",
+  "name": {
+   "pt": "Tufão de Âmbar",
+   "en": "Amber Typhoon",
+   "it": "Tifone d'Ambra",
+   "es": "Tifón de Ámbar",
+   "ja": "琥珀の大嵐"
+  },
+  "desc": {
+   "pt": "A rainha bate as asas até o topo da torre virar um redemoinho.",
+   "en": "The queen beats her wings until the tower top becomes a whirlwind.",
+   "it": "La regina batte le ali finché la cima della torre diventa un vortice.",
+   "es": "La reina bate las alas hasta que la cima de la torre se vuelve un remolino.",
+   "ja": "女王が羽ばたき、塔の頂が渦と化す。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 18
+  },
+  "power": 1.6,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [],
+  "anim": "wind",
+  "element": "wind",
+  "maxLevel": 5,
+  "enemy": true,
+  "priority": -3,
+  "charged": true
+ },
+ "e_garras_rainha": {
+  "id": "e_garras_rainha",
+  "name": {
+   "pt": "Garras da Rainha",
+   "en": "Queen's Talons",
+   "it": "Artigli della Regina",
+   "es": "Garras de la Reina",
+   "ja": "女王の鉤爪"
+  },
+  "desc": {
+   "pt": "Duas garras douradas rasgam o alvo.",
+   "en": "Two golden talons tear the target.",
+   "it": "Due artigli dorati squarciano il bersaglio.",
+   "es": "Dos garras doradas desgarran al blanco.",
+   "ja": "黄金の鉤爪が二度引き裂く。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 8
+  },
+  "power": 0.8,
+  "target": "enemy",
+  "hits": 2,
+  "effects": [],
+  "anim": "multi",
+  "element": "none",
+  "maxLevel": 5,
+  "enemy": true,
+  "priority": 0
+ },
+ "e_chuva_flechas": {
+  "id": "e_chuva_flechas",
+  "name": {
+   "pt": "Chuva de Flechas",
+   "en": "Arrow Rain",
+   "it": "Pioggia di Frecce",
+   "es": "Lluvia de Flechas",
+   "ja": "矢の雨"
+  },
+  "desc": {
+   "pt": "Kael dispara para o alto e espera o céu fazer o resto.",
+   "en": "Kael shoots skyward and lets the sky do the rest.",
+   "it": "Kael tira verso l'alto e lascia che il cielo faccia il resto.",
+   "es": "Kael dispara hacia arriba y deja que el cielo haga el resto.",
+   "ja": "カエルが天へ矢を放ち、残りは空に任せる。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 14
+  },
+  "power": 1.1,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [],
+  "anim": "rain",
+  "element": "none",
+  "maxLevel": 5,
+  "enemy": true,
+  "priority": -3,
+  "charged": true
+ },
+ "e_lanca_aldren": {
+  "id": "e_lanca_aldren",
+  "name": {
+   "pt": "Lança dos Aldren",
+   "en": "Aldren Lance",
+   "it": "Lancia degli Aldren",
+   "es": "Lanza de los Aldren",
+   "ja": "アルドレンの槍"
+  },
+  "desc": {
+   "pt": "Uma investida de lança com o brasão da casa.",
+   "en": "A lance charge bearing the house crest.",
+   "it": "Una carica di lancia con lo stemma della casata.",
+   "es": "Una carga de lanza con el blasón de la casa.",
+   "ja": "家紋を掲げた槍の突撃。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 8
+  },
+  "power": 1.5,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [],
+  "anim": "thrust",
+  "element": "none",
+  "maxLevel": 5,
+  "enemy": true,
+  "priority": 0
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "sardinha": {
+  "id": "sardinha",
+  "kind": "consumable",
+  "category": "exploracao",
+  "tier": "common",
+  "price": 8,
+  "sell": 2,
+  "icon": "bag",
+  "use": "field",
+  "target": "party",
+  "effect": {},
+  "name": {
+   "pt": "Sardinha",
+   "en": "Sardine",
+   "it": "Sardina",
+   "es": "Sardina",
+   "ja": "イワシ"
+  },
+  "desc": {
+   "pt": "Uma sardinha prateada e fresca. Bartolomeu, o gato oráculo da taverna de Porto Lumen, troca uma profecia por ela.",
+   "en": "A fresh, silvery sardine. Bartholomew, the oracle cat at the Port Lumen tavern, trades a prophecy for one.",
+   "it": "Una sardina fresca e argentata. Bartolomeo, il gatto oracolo della taverna di Porto Lumen, ne scambia una con una profezia.",
+   "es": "Una sardina fresca y plateada. Bartolomé, el gato oráculo de la taberna de Puerto Lumen, da una profecía a cambio.",
+   "ja": "新鮮な銀色のイワシ。ルーメン港の酒場の予言猫バルトロメウが、予言と引き換えに受け取る。"
+  }
+ }
+}

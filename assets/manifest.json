@@ -1,0 +1,3172 @@
+{
+ "version": 2,
+ "walk": {
+  "frame": [
+   24,
+   32
+  ],
+  "cols": 5,
+  "rows": 4,
+  "dirs": [
+   "down",
+   "left",
+   "right",
+   "up"
+  ],
+  "idle_col": 0,
+  "walk_cols": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "fps": 8,
+  "files": {
+   "aren": "res://assets/walk/aren.png",
+   "brann": "res://assets/walk/brann.png",
+   "sef": "res://assets/walk/sef.png",
+   "mira": "res://assets/walk/mira.png",
+   "kael": "res://assets/walk/kael.png",
+   "tova": "res://assets/walk/tova.png",
+   "lyra": "res://assets/walk/lyra.png",
+   "lyra_ash": "res://assets/walk/lyra_ash.png",
+   "caelum": "res://assets/walk/caelum.png",
+   "caelum_herald": "res://assets/walk/caelum_herald.png",
+   "edda": "res://assets/walk/edda.png",
+   "oswin": "res://assets/walk/oswin.png",
+   "tito": "res://assets/walk/tito.png",
+   "ivone": "res://assets/walk/ivone.png",
+   "dario": "res://assets/walk/dario.png",
+   "pino": "res://assets/walk/pino.png",
+   "durval": "res://assets/walk/durval.png",
+   "zeferina": "res://assets/walk/zeferina.png",
+   "ilsa": "res://assets/walk/ilsa.png",
+   "bento": "res://assets/walk/bento.png",
+   "marisa": "res://assets/walk/marisa.png",
+   "gaspar": "res://assets/walk/gaspar.png",
+   "rosa": "res://assets/walk/rosa.png",
+   "bartolomeu": "res://assets/walk/bartolomeu.png",
+   "varrick": "res://assets/walk/varrick.png",
+   "hakon": "res://assets/walk/hakon.png",
+   "vulto": "res://assets/walk/vulto.png",
+   "guarda": "res://assets/walk/guarda.png",
+   "aldea": "res://assets/walk/aldea.png",
+   "aldeao": "res://assets/walk/aldeao.png",
+   "marinheiro": "res://assets/walk/marinheiro.png",
+   "estudante": "res://assets/walk/estudante.png",
+   "eco": "res://assets/walk/eco.png",
+   "oriana": "res://assets/walk/oriana.png",
+   "nara": "res://assets/walk/nara.png",
+   "caco": "res://assets/walk/caco.png",
+   "mao_torta": "res://assets/walk/mao_torta.png",
+   "dalva": "res://assets/walk/dalva.png",
+   "jonas": "res://assets/walk/jonas.png",
+   "orlo": "res://assets/walk/orlo.png",
+   "ordo": "res://assets/walk/ordo.png",
+   "yara": "res://assets/walk/yara.png",
+   "ruy": "res://assets/walk/ruy.png",
+   "ilda": "res://assets/walk/ilda.png",
+   "pescador": "res://assets/walk/pescador.png",
+   "cavaleiro_aldren": "res://assets/walk/cavaleiro_aldren.png",
+   "nilo": "res://assets/walk/nilo.png",
+   "anselmo": "res://assets/walk/anselmo.png",
+   "lia": "res://assets/walk/lia.png"
+  }
+ },
+ "battler": {
+  "poses": {
+   "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 4,
+    "loop": true
+   },
+   "attack": {
+    "row": 1,
+    "frames": 5,
+    "fps": 12,
+    "loop": false
+   },
+   "cast": {
+    "row": 2,
+    "frames": 2,
+    "fps": 4,
+    "loop": true
+   },
+   "hurt": {
+    "row": 3,
+    "frames": 1,
+    "fps": 1,
+    "loop": false
+   },
+   "dead": {
+    "row": 4,
+    "frames": 1,
+    "fps": 1,
+    "loop": false
+   },
+   "guard": {
+    "row": 5,
+    "frames": 1,
+    "fps": 1,
+    "loop": false
+   },
+   "victory": {
+    "row": 6,
+    "frames": 2,
+    "fps": 3,
+    "loop": true
+   }
+  },
+  "files": {
+   "aren": {
+    "file": "res://assets/battlers/aren.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "brann": {
+    "file": "res://assets/battlers/brann.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "sef": {
+    "file": "res://assets/battlers/sef.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "mira": {
+    "file": "res://assets/battlers/mira.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "kael": {
+    "file": "res://assets/battlers/kael.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "tova": {
+    "file": "res://assets/battlers/tova.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "lyra": {
+    "file": "res://assets/battlers/lyra.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "lyra_ash": {
+    "file": "res://assets/battlers/lyra_ash.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "caelum": {
+    "file": "res://assets/battlers/enemy_caelum.png",
+    "frame": [
+     205,
+     205
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "caelum_herald": {
+    "file": "res://assets/battlers/caelum_herald.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "edda": {
+    "file": "res://assets/battlers/edda.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "oswin": {
+    "file": "res://assets/battlers/oswin.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "tito": {
+    "file": "res://assets/battlers/tito.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "ivone": {
+    "file": "res://assets/battlers/ivone.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "dario": {
+    "file": "res://assets/battlers/dario.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "pino": {
+    "file": "res://assets/battlers/pino.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "durval": {
+    "file": "res://assets/battlers/durval.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "zeferina": {
+    "file": "res://assets/battlers/zeferina.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "ilsa": {
+    "file": "res://assets/battlers/ilsa.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "bento": {
+    "file": "res://assets/battlers/bento.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "marisa": {
+    "file": "res://assets/battlers/marisa.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "gaspar": {
+    "file": "res://assets/battlers/gaspar.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "rosa": {
+    "file": "res://assets/battlers/rosa.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "bartolomeu": {
+    "file": "res://assets/battlers/bartolomeu.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "varrick": {
+    "file": "res://assets/battlers/varrick.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "hakon": {
+    "file": "res://assets/battlers/hakon.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "vulto": {
+    "file": "res://assets/battlers/vulto.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "guarda": {
+    "file": "res://assets/battlers/guarda.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "aldea": {
+    "file": "res://assets/battlers/aldea.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "aldeao": {
+    "file": "res://assets/battlers/aldeao.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "marinheiro": {
+    "file": "res://assets/battlers/marinheiro.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "estudante": {
+    "file": "res://assets/battlers/estudante.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "eco": {
+    "file": "res://assets/battlers/eco.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "oriana": {
+    "file": "res://assets/battlers/oriana.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "nara": {
+    "file": "res://assets/battlers/nara.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "caco": {
+    "file": "res://assets/battlers/caco.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "mao_torta": {
+    "file": "res://assets/battlers/enemy_mao_torta.png",
+    "frame": [
+     205,
+     205
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "dalva": {
+    "file": "res://assets/battlers/dalva.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "jonas": {
+    "file": "res://assets/battlers/jonas.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "orlo": {
+    "file": "res://assets/battlers/orlo.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "ordo": {
+    "file": "res://assets/battlers/ordo.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "yara": {
+    "file": "res://assets/battlers/yara.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "ruy": {
+    "file": "res://assets/battlers/ruy.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "ilda": {
+    "file": "res://assets/battlers/ilda.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "pescador": {
+    "file": "res://assets/battlers/pescador.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "cavaleiro_aldren": {
+    "file": "res://assets/battlers/enemy_cavaleiro_aldren.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "nilo": {
+    "file": "res://assets/battlers/nilo.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "anselmo": {
+    "file": "res://assets/battlers/anselmo.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "lia": {
+    "file": "res://assets/battlers/lia.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "left",
+    "hd": true
+   },
+   "limo_tutorial": {
+    "file": "res://assets/battlers/enemy_limo_tutorial.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": false,
+    "px": true
+   },
+   "limo_orvalho": {
+    "file": "res://assets/battlers/enemy_limo_orvalho.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": false,
+    "px": true
+   },
+   "morcego_vaga": {
+    "file": "res://assets/battlers/enemy_morcego_vaga.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "broto_espinho": {
+    "file": "res://assets/battlers/enemy_broto_espinho.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": false,
+    "px": true
+   },
+   "lobinho_cinza": {
+    "file": "res://assets/battlers/enemy_lobinho_cinza.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": false,
+    "px": true
+   },
+   "vagalume_cinza": {
+    "file": "res://assets/battlers/enemy_vagalume_cinza.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "lobo_cinzento": {
+    "file": "res://assets/battlers/enemy_lobo_cinzento.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": false,
+    "px": true
+   },
+   "cogumelo_sussurro": {
+    "file": "res://assets/battlers/enemy_cogumelo_sussurro.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": false,
+    "px": true
+   },
+   "bandido_trilha": {
+    "file": "res://assets/battlers/enemy_bandido_trilha.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "espirito_folha": {
+    "file": "res://assets/battlers/enemy_espirito_folha.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "javali_cinza": {
+    "file": "res://assets/battlers/enemy_javali_cinza.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "morcego_cristal": {
+    "file": "res://assets/battlers/enemy_morcego_cristal.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "limo_cristal": {
+    "file": "res://assets/battlers/enemy_limo_cristal.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": false,
+    "px": true
+   },
+   "golem_seixo": {
+    "file": "res://assets/battlers/enemy_golem_seixo.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "esqueleto_mineiro": {
+    "file": "res://assets/battlers/enemy_esqueleto_mineiro.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "escaravelho_cristal": {
+    "file": "res://assets/battlers/enemy_escaravelho_cristal.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "contrabandista": {
+    "file": "res://assets/battlers/enemy_contrabandista.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "lobo_neve": {
+    "file": "res://assets/battlers/enemy_lobo_neve.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": false,
+    "px": true
+   },
+   "espirito_geada": {
+    "file": "res://assets/battlers/enemy_espirito_geada.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "urso_gelido": {
+    "file": "res://assets/battlers/enemy_urso_gelido.png",
+    "frame": [
+     192,
+     192
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "serpe_gelo": {
+    "file": "res://assets/battlers/enemy_serpe_gelo.png",
+    "frame": [
+     192,
+     192
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "cacador_cinza": {
+    "file": "res://assets/battlers/enemy_cacador_cinza.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "soldado_rubro": {
+    "file": "res://assets/battlers/enemy_soldado_rubro.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "besteiro_rubro": {
+    "file": "res://assets/battlers/enemy_besteiro_rubro.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "mago_rubro": {
+    "file": "res://assets/battlers/enemy_mago_rubro.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "cao_guerra": {
+    "file": "res://assets/battlers/enemy_cao_guerra.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": false,
+    "px": true
+   },
+   "sacerdote_rubro": {
+    "file": "res://assets/battlers/enemy_sacerdote_rubro.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "sentinela_celeste": {
+    "file": "res://assets/battlers/enemy_sentinela_celeste.png",
+    "frame": [
+     192,
+     192
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "espectro_ruina": {
+    "file": "res://assets/battlers/enemy_espectro_ruina.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "draco_cinza": {
+    "file": "res://assets/battlers/enemy_draco_cinza.png",
+    "frame": [
+     192,
+     192
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "cavaleiro_ossos": {
+    "file": "res://assets/battlers/enemy_cavaleiro_ossos.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "harpia_cinza": {
+    "file": "res://assets/battlers/enemy_harpia_cinza.png",
+    "frame": [
+     192,
+     192
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "acolito_veu": {
+    "file": "res://assets/battlers/enemy_acolito_veu.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "cavaleiro_veu": {
+    "file": "res://assets/battlers/enemy_cavaleiro_veu.png",
+    "frame": [
+     205,
+     205
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "devorador_cinzas": {
+    "file": "res://assets/battlers/enemy_devorador_cinzas.png",
+    "frame": [
+     192,
+     192
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "eco_sombrio": {
+    "file": "res://assets/battlers/enemy_eco_sombrio.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "serpe_cinzas": {
+    "file": "res://assets/battlers/enemy_serpe_cinzas.png",
+    "frame": [
+     192,
+     192
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "lobo_alfa": {
+    "file": "res://assets/battlers/enemy_lobo_alfa.png",
+    "frame": [
+     256,
+     256
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "golem_cristal": {
+    "file": "res://assets/battlers/enemy_golem_cristal.png",
+    "frame": [
+     256,
+     256
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "capitao_varrick": {
+    "file": "res://assets/battlers/enemy_capitao_varrick.png",
+    "frame": [
+     205,
+     205
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "lyra_corrompida": {
+    "file": "res://assets/battlers/enemy_lyra_corrompida.png",
+    "frame": [
+     205,
+     205
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "caelum_arauto": {
+    "file": "res://assets/battlers/enemy_caelum_arauto.png",
+    "frame": [
+     205,
+     205
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "rainha_cogumelo": {
+    "file": "res://assets/battlers/enemy_rainha_cogumelo.png",
+    "frame": [
+     256,
+     256
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "chefe_contrabando": {
+    "file": "res://assets/battlers/enemy_chefe_contrabando.png",
+    "frame": [
+     205,
+     205
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "fera_branca": {
+    "file": "res://assets/battlers/enemy_fera_branca.png",
+    "frame": [
+     256,
+     256
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "grifo_negro": {
+    "file": "res://assets/battlers/enemy_grifo_negro.png",
+    "frame": [
+     256,
+     256
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "devorador_auroras": {
+    "file": "res://assets/battlers/enemy_devorador_auroras.png",
+    "frame": [
+     256,
+     256
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "lobo_aurora": {
+    "file": "res://assets/battlers/enemy_lobo_aurora.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": false,
+    "px": true
+   },
+   "cervo_boreal": {
+    "file": "res://assets/battlers/enemy_cervo_boreal.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "coruja_estelar": {
+    "file": "res://assets/battlers/enemy_coruja_estelar.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "golem_musgo": {
+    "file": "res://assets/battlers/enemy_golem_musgo.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "fada_boreal": {
+    "file": "res://assets/battlers/enemy_fada_boreal.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "centelha_errante": {
+    "file": "res://assets/battlers/enemy_centelha_errante.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": false,
+    "px": true
+   },
+   "cinza_primeva": {
+    "file": "res://assets/battlers/enemy_cinza_primeva.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": false,
+    "px": true
+   },
+   "espectro_faminto": {
+    "file": "res://assets/battlers/enemy_espectro_faminto.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "cavaleiro_primevo": {
+    "file": "res://assets/battlers/enemy_cavaleiro_primevo.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "serpe_abissal": {
+    "file": "res://assets/battlers/enemy_serpe_abissal.png",
+    "frame": [
+     192,
+     192
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "fome_alada": {
+    "file": "res://assets/battlers/enemy_fome_alada.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "boca_abissal": {
+    "file": "res://assets/battlers/enemy_boca_abissal.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": false,
+    "px": true
+   },
+   "arauto_faminto": {
+    "file": "res://assets/battlers/enemy_arauto_faminto.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "sentinela_vazio": {
+    "file": "res://assets/battlers/enemy_sentinela_vazio.png",
+    "frame": [
+     192,
+     192
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "armadura_viva": {
+    "file": "res://assets/battlers/enemy_armadura_viva.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "espelho_aurora": {
+    "file": "res://assets/battlers/enemy_espelho_aurora.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "quimera_torre": {
+    "file": "res://assets/battlers/enemy_quimera_torre.png",
+    "frame": [
+     192,
+     192
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "cervo_dourado": {
+    "file": "res://assets/battlers/enemy_cervo_dourado.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "sentinela_primeva": {
+    "file": "res://assets/battlers/enemy_sentinela_primeva.png",
+    "frame": [
+     256,
+     256
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "eco_lobo_alfa": {
+    "file": "res://assets/battlers/enemy_eco_lobo_alfa.png",
+    "frame": [
+     256,
+     256
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "eco_golem": {
+    "file": "res://assets/battlers/enemy_eco_golem.png",
+    "frame": [
+     256,
+     256
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "eco_varrick": {
+    "file": "res://assets/battlers/enemy_eco_varrick.png",
+    "frame": [
+     205,
+     205
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "eco_lyra": {
+    "file": "res://assets/battlers/enemy_eco_lyra.png",
+    "frame": [
+     205,
+     205
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "eco_caelum": {
+    "file": "res://assets/battlers/enemy_eco_caelum.png",
+    "frame": [
+     205,
+     205
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "mestre_forja": {
+    "file": "res://assets/battlers/enemy_mestre_forja.png",
+    "frame": [
+     205,
+     205
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "guardiao_corredor": {
+    "file": "res://assets/battlers/enemy_guardiao_corredor.png",
+    "frame": [
+     205,
+     205
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "vigia_cume": {
+    "file": "res://assets/battlers/enemy_vigia_cume.png",
+    "frame": [
+     256,
+     256
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "campeao_aurora": {
+    "file": "res://assets/battlers/enemy_campeao_aurora.png",
+    "frame": [
+     205,
+     205
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "sombra_devorador": {
+    "file": "res://assets/battlers/enemy_sombra_devorador.png",
+    "frame": [
+     256,
+     256
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "caranguejo_cinza": {
+    "file": "res://assets/battlers/enemy_caranguejo_cinza.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": false,
+    "px": true
+   },
+   "gaivota_cinza": {
+    "file": "res://assets/battlers/enemy_gaivota_cinza.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "afogado": {
+    "file": "res://assets/battlers/enemy_afogado.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "capanga_mao": {
+    "file": "res://assets/battlers/enemy_capanga_mao.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "canhao_cinza": {
+    "file": "res://assets/battlers/enemy_canhao_cinza.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "brasa_viva": {
+    "file": "res://assets/battlers/enemy_brasa_viva.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": false,
+    "px": true
+   },
+   "lobo_carvao": {
+    "file": "res://assets/battlers/enemy_lobo_carvao.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": false,
+    "px": true
+   },
+   "toupeira_cinza": {
+    "file": "res://assets/battlers/enemy_toupeira_cinza.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "desertor_rubro": {
+    "file": "res://assets/battlers/enemy_desertor_rubro.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "colosso_brasa": {
+    "file": "res://assets/battlers/enemy_colosso_brasa.png",
+    "frame": [
+     256,
+     256
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "escorpiao_ambar": {
+    "file": "res://assets/battlers/enemy_escorpiao_ambar.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "serpe_areia": {
+    "file": "res://assets/battlers/enemy_serpe_areia.png",
+    "frame": [
+     192,
+     192
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "saqueador_ambar": {
+    "file": "res://assets/battlers/enemy_saqueador_ambar.png",
+    "frame": [
+     154,
+     154
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "harpia_menor": {
+    "file": "res://assets/battlers/enemy_harpia_menor.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "harpia_ambar": {
+    "file": "res://assets/battlers/enemy_harpia_ambar.png",
+    "frame": [
+     256,
+     256
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "kael_rival": {
+    "file": "res://assets/battlers/enemy_kael_rival.png",
+    "frame": [
+     205,
+     205
+    ],
+    "facing": "right",
+    "hd": true
+   }
+  }
+ },
+ "portrait": {
+  "size": [
+   96,
+   96
+  ],
+  "expressions": [
+   "neutral",
+   "happy",
+   "sad",
+   "angry",
+   "surprised",
+   "determined",
+   "smirk",
+   "hurt",
+   "fear"
+  ],
+  "blink_row": 1,
+  "files": {
+   "aren": "res://assets/portraits/aren.png",
+   "brann": "res://assets/portraits/brann.png",
+   "sef": "res://assets/portraits/sef.png",
+   "mira": "res://assets/portraits/mira.png",
+   "kael": "res://assets/portraits/kael.png",
+   "tova": "res://assets/portraits/tova.png",
+   "lyra": "res://assets/portraits/lyra.png",
+   "lyra_ash": "res://assets/portraits/lyra_ash.png",
+   "caelum": "res://assets/portraits/caelum.png",
+   "caelum_herald": "res://assets/portraits/caelum_herald.png",
+   "edda": "res://assets/portraits/edda.png",
+   "oswin": "res://assets/portraits/oswin.png",
+   "tito": "res://assets/portraits/tito.png",
+   "ivone": "res://assets/portraits/ivone.png",
+   "dario": "res://assets/portraits/dario.png",
+   "pino": "res://assets/portraits/pino.png",
+   "durval": "res://assets/portraits/durval.png",
+   "zeferina": "res://assets/portraits/zeferina.png",
+   "ilsa": "res://assets/portraits/ilsa.png",
+   "bento": "res://assets/portraits/bento.png",
+   "marisa": "res://assets/portraits/marisa.png",
+   "gaspar": "res://assets/portraits/gaspar.png",
+   "rosa": "res://assets/portraits/rosa.png",
+   "bartolomeu": "res://assets/portraits/bartolomeu.png",
+   "varrick": "res://assets/portraits/varrick.png",
+   "hakon": "res://assets/portraits/hakon.png",
+   "vulto": "res://assets/portraits/vulto.png",
+   "guarda": "res://assets/portraits/guarda.png",
+   "aldea": "res://assets/portraits/aldea.png",
+   "aldeao": "res://assets/portraits/aldeao.png",
+   "marinheiro": "res://assets/portraits/marinheiro.png",
+   "estudante": "res://assets/portraits/estudante.png",
+   "eco": "res://assets/portraits/eco.png",
+   "oriana": "res://assets/portraits/oriana.png",
+   "nara": "res://assets/portraits/nara.png",
+   "caco": "res://assets/portraits/caco.png",
+   "mao_torta": "res://assets/portraits/mao_torta.png",
+   "dalva": "res://assets/portraits/dalva.png",
+   "jonas": "res://assets/portraits/jonas.png",
+   "orlo": "res://assets/portraits/orlo.png",
+   "ordo": "res://assets/portraits/ordo.png",
+   "yara": "res://assets/portraits/yara.png",
+   "ruy": "res://assets/portraits/ruy.png",
+   "ilda": "res://assets/portraits/ilda.png",
+   "pescador": "res://assets/portraits/pescador.png",
+   "cavaleiro_aldren": "res://assets/portraits/cavaleiro_aldren.png",
+   "nilo": "res://assets/portraits/nilo.png",
+   "anselmo": "res://assets/portraits/anselmo.png",
+   "lia": "res://assets/portraits/lia.png"
+  },
+  "hd_dir": "res://assets/portraits_hd"
+ },
+ "tiles": {
+  "size": 16,
+  "sets": {
+   "grass": "res://assets/tiles/grass.png",
+   "town": "res://assets/tiles/town.png",
+   "interior": "res://assets/tiles/interior.png",
+   "forest": "res://assets/tiles/forest.png",
+   "cave": "res://assets/tiles/cave.png",
+   "snow": "res://assets/tiles/snow.png",
+   "desert": "res://assets/tiles/desert.png",
+   "castle": "res://assets/tiles/castle.png",
+   "ruins": "res://assets/tiles/ruins.png",
+   "void": "res://assets/tiles/void.png"
+  },
+  "names": {
+   "grass": {
+    "row": 0,
+    "frames": 1
+   },
+   "tree": {
+    "row": 1,
+    "frames": 1
+   },
+   "water": {
+    "row": 2,
+    "frames": 4
+   },
+   "path": {
+    "row": 3,
+    "frames": 1
+   },
+   "house": {
+    "row": 4,
+    "frames": 1
+   },
+   "door": {
+    "row": 5,
+    "frames": 1
+   },
+   "rock": {
+    "row": 6,
+    "frames": 1
+   },
+   "flowers": {
+    "row": 7,
+    "frames": 4
+   },
+   "fence": {
+    "row": 8,
+    "frames": 1
+   },
+   "bridge": {
+    "row": 9,
+    "frames": 1
+   },
+   "sand": {
+    "row": 10,
+    "frames": 1
+   },
+   "wall": {
+    "row": 11,
+    "frames": 1
+   },
+   "floor": {
+    "row": 12,
+    "frames": 1
+   },
+   "chest": {
+    "row": 13,
+    "frames": 1
+   },
+   "chest_open": {
+    "row": 14,
+    "frames": 1
+   },
+   "sign": {
+    "row": 15,
+    "frames": 1
+   },
+   "tallgrass": {
+    "row": 16,
+    "frames": 4
+   },
+   "lava": {
+    "row": 17,
+    "frames": 4
+   },
+   "ice": {
+    "row": 18,
+    "frames": 1
+   },
+   "pillar": {
+    "row": 19,
+    "frames": 1
+   },
+   "roof": {
+    "row": 20,
+    "frames": 1
+   },
+   "lamp": {
+    "row": 21,
+    "frames": 1
+   },
+   "table": {
+    "row": 22,
+    "frames": 1
+   },
+   "bookshelf": {
+    "row": 23,
+    "frames": 1
+   },
+   "stall": {
+    "row": 24,
+    "frames": 1
+   },
+   "gravestone": {
+    "row": 25,
+    "frames": 1
+   },
+   "mushroom": {
+    "row": 26,
+    "frames": 1
+   },
+   "crystal": {
+    "row": 27,
+    "frames": 4
+   },
+   "snow": {
+    "row": 28,
+    "frames": 1
+   },
+   "stairs": {
+    "row": 29,
+    "frames": 1
+   },
+   "void": {
+    "row": 30,
+    "frames": 4
+   },
+   "cliff": {
+    "row": 31,
+    "frames": 1
+   },
+   "statue": {
+    "row": 32,
+    "frames": 1
+   },
+   "counter": {
+    "row": 33,
+    "frames": 1
+   },
+   "barrel": {
+    "row": 34,
+    "frames": 1
+   },
+   "crate": {
+    "row": 35,
+    "frames": 1
+   },
+   "waystone": {
+    "row": 36,
+    "frames": 4
+   },
+   "bush": {
+    "row": 37,
+    "frames": 1
+   },
+   "window": {
+    "row": 38,
+    "frames": 1
+   },
+   "bed": {
+    "row": 39,
+    "frames": 1
+   },
+   "anvil": {
+    "row": 40,
+    "frames": 1
+   },
+   "well": {
+    "row": 41,
+    "frames": 1
+   },
+   "hearth": {
+    "row": 42,
+    "frames": 1
+   },
+   "lockgate": {
+    "row": 43,
+    "frames": 1
+   },
+   "seal": {
+    "row": 44,
+    "frames": 4
+   },
+   "target": {
+    "row": 45,
+    "frames": 1
+   },
+   "crackrock": {
+    "row": 46,
+    "frames": 1
+   },
+   "bars": {
+    "row": 47,
+    "frames": 1
+   },
+   "campfire": {
+    "row": 48,
+    "frames": 4
+   },
+   "log": {
+    "row": 49,
+    "frames": 1
+   },
+   "boat": {
+    "row": 50,
+    "frames": 1
+   },
+   "net": {
+    "row": 51,
+    "frames": 1
+   }
+  },
+  "legend": {
+   ".": "grass",
+   "#": "tree",
+   "W": "water",
+   "=": "path",
+   "H": "house",
+   "D": "door",
+   "r": "rock",
+   "f": "flowers",
+   "F": "fence",
+   "b": "bridge",
+   "s": "sand",
+   "w": "wall",
+   "o": "floor",
+   "c": "chest",
+   "S": "sign",
+   "T": "tallgrass",
+   "X": "lava",
+   "i": "ice",
+   "p": "pillar",
+   "R": "roof",
+   "L": "lamp",
+   "t": "table",
+   "B": "bookshelf",
+   "k": "stall",
+   "g": "gravestone",
+   "M": "mushroom",
+   "C": "crystal",
+   "n": "snow",
+   "u": "stairs",
+   "V": "void",
+   "Y": "bed",
+   "A": "anvil",
+   "O": "well",
+   "h": "hearth",
+   "e": "barrel",
+   "x": "crate",
+   "q": "counter",
+   "Z": "statue",
+   "K": "lockgate",
+   "Q": "seal",
+   "E": "target",
+   "J": "crackrock",
+   "I": "bars",
+   "N": "campfire",
+   "l": "log",
+   "P": "boat",
+   "U": "net",
+   "m": "rug",
+   "G": "forge"
+  },
+  "solid": [
+   "tree",
+   "water",
+   "house",
+   "rock",
+   "fence",
+   "wall",
+   "sign",
+   "lava",
+   "pillar",
+   "roof",
+   "lamp",
+   "table",
+   "bookshelf",
+   "stall",
+   "gravestone",
+   "crystal",
+   "cliff",
+   "statue",
+   "counter",
+   "barrel",
+   "crate",
+   "chest",
+   "chest_open",
+   "void",
+   "waystone",
+   "mushroom",
+   "bush",
+   "window",
+   "bed",
+   "anvil",
+   "well",
+   "hearth",
+   "lockgate",
+   "seal",
+   "target",
+   "crackrock",
+   "bars",
+   "campfire",
+   "log",
+   "boat",
+   "net",
+   "forge"
+  ],
+  "objects": [
+   "rock",
+   "flowers",
+   "tallgrass",
+   "chest",
+   "chest_open",
+   "sign",
+   "fence",
+   "gravestone",
+   "mushroom",
+   "stall",
+   "lamp",
+   "pillar",
+   "crystal",
+   "table",
+   "counter",
+   "barrel",
+   "crate",
+   "statue",
+   "waystone",
+   "bush",
+   "bed",
+   "anvil",
+   "well",
+   "hearth",
+   "lockgate",
+   "seal",
+   "target",
+   "crackrock",
+   "bars",
+   "campfire",
+   "log",
+   "boat",
+   "net",
+   "forge"
+  ],
+  "anim_fps": 4
+ },
+ "tall": {
+  "size": [
+   16,
+   32
+  ],
+  "names": [
+   "tree",
+   "lamp",
+   "pillar",
+   "crystal",
+   "statue",
+   "waystone",
+   "house_front"
+  ],
+  "files": {
+   "grass": "res://assets/tiles/grass_tall.png",
+   "town": "res://assets/tiles/town_tall.png",
+   "interior": "res://assets/tiles/interior_tall.png",
+   "forest": "res://assets/tiles/forest_tall.png",
+   "cave": "res://assets/tiles/cave_tall.png",
+   "snow": "res://assets/tiles/snow_tall.png",
+   "desert": "res://assets/tiles/desert_tall.png",
+   "castle": "res://assets/tiles/castle_tall.png",
+   "ruins": "res://assets/tiles/ruins_tall.png",
+   "void": "res://assets/tiles/void_tall.png"
+  }
+ },
+ "icons": {
+  "file": "res://assets/icons.png",
+  "size": 16,
+  "cols": 16,
+  "rows": 4,
+  "names": {
+   "potion": [
+    0,
+    0
+   ],
+   "ether": [
+    1,
+    0
+   ],
+   "tonic": [
+    2,
+    0
+   ],
+   "elixir": [
+    3,
+    0
+   ],
+   "scroll": [
+    4,
+    0
+   ],
+   "bomb": [
+    5,
+    0
+   ],
+   "coin": [
+    6,
+    0
+   ],
+   "tome": [
+    7,
+    0
+   ],
+   "gem": [
+    8,
+    0
+   ],
+   "sword": [
+    9,
+    0
+   ],
+   "dagger": [
+    10,
+    0
+   ],
+   "axe": [
+    11,
+    0
+   ],
+   "bow": [
+    12,
+    0
+   ],
+   "staff": [
+    13,
+    0
+   ],
+   "shield": [
+    14,
+    0
+   ],
+   "armor": [
+    15,
+    0
+   ],
+   "robe": [
+    0,
+    1
+   ],
+   "griffin": [
+    1,
+    1
+   ],
+   "ring": [
+    2,
+    1
+   ],
+   "key": [
+    3,
+    1
+   ],
+   "feather": [
+    4,
+    1
+   ],
+   "cross": [
+    5,
+    1
+   ],
+   "orb": [
+    6,
+    1
+   ],
+   "eye": [
+    7,
+    1
+   ],
+   "heart": [
+    8,
+    1
+   ],
+   "star": [
+    9,
+    1
+   ],
+   "bag": [
+    10,
+    1
+   ],
+   "equip": [
+    11,
+    1
+   ],
+   "skills": [
+    12,
+    1
+   ],
+   "status": [
+    13,
+    1
+   ],
+   "quests": [
+    14,
+    1
+   ],
+   "party": [
+    15,
+    1
+   ],
+   "journal": [
+    0,
+    2
+   ],
+   "settings": [
+    1,
+    2
+   ],
+   "save": [
+    2,
+    2
+   ],
+   "gold": [
+    3,
+    2
+   ],
+   "hp": [
+    4,
+    2
+   ],
+   "mp": [
+    5,
+    2
+   ],
+   "sp": [
+    6,
+    2
+   ],
+   "fire": [
+    7,
+    2
+   ],
+   "ice": [
+    8,
+    2
+   ],
+   "thunder": [
+    9,
+    2
+   ],
+   "wind": [
+    10,
+    2
+   ],
+   "holy": [
+    11,
+    2
+   ],
+   "dark": [
+    12,
+    2
+   ],
+   "poison": [
+    13,
+    2
+   ],
+   "buff": [
+    14,
+    2
+   ],
+   "debuff": [
+    15,
+    2
+   ],
+   "guard": [
+    0,
+    3
+   ],
+   "flee": [
+    1,
+    3
+   ],
+   "swap": [
+    2,
+    3
+   ],
+   "chest": [
+    3,
+    3
+   ],
+   "map": [
+    4,
+    3
+   ],
+   "lock": [
+    5,
+    3
+   ],
+   "check": [
+    6,
+    3
+   ],
+   "attack": [
+    7,
+    3
+   ],
+   "waystone": [
+    8,
+    3
+   ],
+   "speed": [
+    9,
+    3
+   ]
+  }
+ },
+ "bg": {
+  "size": [
+   640,
+   360
+  ],
+  "layers": {
+   "coast": [
+    "res://assets/bg/coast_0.png",
+    "res://assets/bg/coast_1.png",
+    "res://assets/bg/coast_2.png",
+    "res://assets/bg/coast_3.png"
+   ],
+   "vale": [
+    "res://assets/bg/vale_0.png",
+    "res://assets/bg/vale_1.png",
+    "res://assets/bg/vale_2.png",
+    "res://assets/bg/vale_3.png"
+   ],
+   "amber": [
+    "res://assets/bg/amber_0.png",
+    "res://assets/bg/amber_1.png",
+    "res://assets/bg/amber_2.png",
+    "res://assets/bg/amber_3.png"
+   ],
+   "grotto": [
+    "res://assets/bg/grotto_0.png",
+    "res://assets/bg/grotto_1.png",
+    "res://assets/bg/grotto_2.png",
+    "res://assets/bg/grotto_3.png"
+   ],
+   "quarry": [
+    "res://assets/bg/quarry_0.png",
+    "res://assets/bg/quarry_1.png",
+    "res://assets/bg/quarry_2.png",
+    "res://assets/bg/quarry_3.png"
+   ],
+   "windtower": [
+    "res://assets/bg/windtower_0.png",
+    "res://assets/bg/windtower_1.png",
+    "res://assets/bg/windtower_2.png",
+    "res://assets/bg/windtower_3.png"
+   ],
+   "north": [
+    "res://assets/bg/north_0.png",
+    "res://assets/bg/north_1.png",
+    "res://assets/bg/north_2.png",
+    "res://assets/bg/north_3.png"
+   ],
+   "ashwell": [
+    "res://assets/bg/ashwell_0.png",
+    "res://assets/bg/ashwell_1.png",
+    "res://assets/bg/ashwell_2.png",
+    "res://assets/bg/ashwell_3.png"
+   ],
+   "abyss": [
+    "res://assets/bg/abyss_0.png",
+    "res://assets/bg/abyss_1.png",
+    "res://assets/bg/abyss_2.png",
+    "res://assets/bg/abyss_3.png"
+   ],
+   "auratower": [
+    "res://assets/bg/auratower_0.png",
+    "res://assets/bg/auratower_1.png",
+    "res://assets/bg/auratower_2.png",
+    "res://assets/bg/auratower_3.png"
+   ],
+   "field": [
+    "res://assets/bg/field_0.png",
+    "res://assets/bg/field_1.png",
+    "res://assets/bg/field_2.png",
+    "res://assets/bg/field_3.png"
+   ],
+   "forest": [
+    "res://assets/bg/forest_0.png",
+    "res://assets/bg/forest_1.png",
+    "res://assets/bg/forest_2.png",
+    "res://assets/bg/forest_3.png"
+   ],
+   "cave": [
+    "res://assets/bg/cave_0.png",
+    "res://assets/bg/cave_1.png",
+    "res://assets/bg/cave_2.png",
+    "res://assets/bg/cave_3.png"
+   ],
+   "town": [
+    "res://assets/bg/town_0.png",
+    "res://assets/bg/town_1.png",
+    "res://assets/bg/town_2.png",
+    "res://assets/bg/town_3.png"
+   ],
+   "snow": [
+    "res://assets/bg/snow_0.png",
+    "res://assets/bg/snow_1.png",
+    "res://assets/bg/snow_2.png",
+    "res://assets/bg/snow_3.png"
+   ],
+   "desert": [
+    "res://assets/bg/desert_0.png",
+    "res://assets/bg/desert_1.png",
+    "res://assets/bg/desert_2.png",
+    "res://assets/bg/desert_3.png"
+   ],
+   "castle": [
+    "res://assets/bg/castle_0.png",
+    "res://assets/bg/castle_1.png",
+    "res://assets/bg/castle_2.png",
+    "res://assets/bg/castle_3.png"
+   ],
+   "ruins": [
+    "res://assets/bg/ruins_0.png",
+    "res://assets/bg/ruins_1.png",
+    "res://assets/bg/ruins_2.png",
+    "res://assets/bg/ruins_3.png"
+   ],
+   "void": [
+    "res://assets/bg/void_0.png",
+    "res://assets/bg/void_1.png",
+    "res://assets/bg/void_2.png",
+    "res://assets/bg/void_3.png"
+   ]
+  },
+  "parallax": [
+   0,
+   0.15,
+   0.4,
+   1
+  ]
+ },
+ "logo": "res://assets/logo.png",
+ "cg_dir": "res://assets/cg",
+ "tiles16": {
+  "size": 16,
+  "sets": {
+   "grass": "res://assets/tiles/grass.png",
+   "town": "res://assets/tiles/town.png",
+   "interior": "res://assets/tiles/interior.png",
+   "forest": "res://assets/tiles/forest.png",
+   "cave": "res://assets/tiles/cave.png",
+   "snow": "res://assets/tiles/snow.png",
+   "desert": "res://assets/tiles/desert.png",
+   "castle": "res://assets/tiles/castle.png",
+   "ruins": "res://assets/tiles/ruins.png",
+   "void": "res://assets/tiles/void.png"
+  },
+  "names": {
+   "grass": {
+    "row": 0,
+    "frames": 1
+   },
+   "tree": {
+    "row": 1,
+    "frames": 1
+   },
+   "water": {
+    "row": 2,
+    "frames": 4
+   },
+   "path": {
+    "row": 3,
+    "frames": 1
+   },
+   "house": {
+    "row": 4,
+    "frames": 1
+   },
+   "door": {
+    "row": 5,
+    "frames": 1
+   },
+   "rock": {
+    "row": 6,
+    "frames": 1
+   },
+   "flowers": {
+    "row": 7,
+    "frames": 4
+   },
+   "fence": {
+    "row": 8,
+    "frames": 1
+   },
+   "bridge": {
+    "row": 9,
+    "frames": 1
+   },
+   "sand": {
+    "row": 10,
+    "frames": 1
+   },
+   "wall": {
+    "row": 11,
+    "frames": 1
+   },
+   "floor": {
+    "row": 12,
+    "frames": 1
+   },
+   "chest": {
+    "row": 13,
+    "frames": 1
+   },
+   "chest_open": {
+    "row": 14,
+    "frames": 1
+   },
+   "sign": {
+    "row": 15,
+    "frames": 1
+   },
+   "tallgrass": {
+    "row": 16,
+    "frames": 4
+   },
+   "lava": {
+    "row": 17,
+    "frames": 4
+   },
+   "ice": {
+    "row": 18,
+    "frames": 1
+   },
+   "pillar": {
+    "row": 19,
+    "frames": 1
+   },
+   "roof": {
+    "row": 20,
+    "frames": 1
+   },
+   "lamp": {
+    "row": 21,
+    "frames": 1
+   },
+   "table": {
+    "row": 22,
+    "frames": 1
+   },
+   "bookshelf": {
+    "row": 23,
+    "frames": 1
+   },
+   "stall": {
+    "row": 24,
+    "frames": 1
+   },
+   "gravestone": {
+    "row": 25,
+    "frames": 1
+   },
+   "mushroom": {
+    "row": 26,
+    "frames": 1
+   },
+   "crystal": {
+    "row": 27,
+    "frames": 4
+   },
+   "snow": {
+    "row": 28,
+    "frames": 1
+   },
+   "stairs": {
+    "row": 29,
+    "frames": 1
+   },
+   "void": {
+    "row": 30,
+    "frames": 4
+   },
+   "cliff": {
+    "row": 31,
+    "frames": 1
+   },
+   "statue": {
+    "row": 32,
+    "frames": 1
+   },
+   "counter": {
+    "row": 33,
+    "frames": 1
+   },
+   "barrel": {
+    "row": 34,
+    "frames": 1
+   },
+   "crate": {
+    "row": 35,
+    "frames": 1
+   },
+   "waystone": {
+    "row": 36,
+    "frames": 4
+   },
+   "bush": {
+    "row": 37,
+    "frames": 1
+   },
+   "window": {
+    "row": 38,
+    "frames": 1
+   },
+   "bed": {
+    "row": 39,
+    "frames": 1
+   },
+   "anvil": {
+    "row": 40,
+    "frames": 1
+   },
+   "well": {
+    "row": 41,
+    "frames": 1
+   },
+   "hearth": {
+    "row": 42,
+    "frames": 1
+   },
+   "lockgate": {
+    "row": 43,
+    "frames": 1
+   },
+   "seal": {
+    "row": 44,
+    "frames": 4
+   },
+   "target": {
+    "row": 45,
+    "frames": 1
+   },
+   "crackrock": {
+    "row": 46,
+    "frames": 1
+   },
+   "bars": {
+    "row": 47,
+    "frames": 1
+   },
+   "campfire": {
+    "row": 48,
+    "frames": 4
+   },
+   "log": {
+    "row": 49,
+    "frames": 1
+   },
+   "boat": {
+    "row": 50,
+    "frames": 1
+   },
+   "net": {
+    "row": 51,
+    "frames": 1
+   }
+  },
+  "legend": {
+   ".": "grass",
+   "#": "tree",
+   "W": "water",
+   "=": "path",
+   "H": "house",
+   "D": "door",
+   "r": "rock",
+   "f": "flowers",
+   "F": "fence",
+   "b": "bridge",
+   "s": "sand",
+   "w": "wall",
+   "o": "floor",
+   "c": "chest",
+   "S": "sign",
+   "T": "tallgrass",
+   "X": "lava",
+   "i": "ice",
+   "p": "pillar",
+   "R": "roof",
+   "L": "lamp",
+   "t": "table",
+   "B": "bookshelf",
+   "k": "stall",
+   "g": "gravestone",
+   "M": "mushroom",
+   "C": "crystal",
+   "n": "snow",
+   "u": "stairs",
+   "V": "void",
+   "Y": "bed",
+   "A": "anvil",
+   "O": "well",
+   "h": "hearth",
+   "e": "barrel",
+   "x": "crate",
+   "q": "counter",
+   "Z": "statue",
+   "K": "lockgate",
+   "Q": "seal",
+   "E": "target",
+   "J": "crackrock",
+   "I": "bars",
+   "N": "campfire",
+   "l": "log",
+   "P": "boat",
+   "U": "net",
+   "m": "rug",
+   "G": "forge"
+  },
+  "solid": [
+   "tree",
+   "water",
+   "house",
+   "rock",
+   "fence",
+   "wall",
+   "sign",
+   "lava",
+   "pillar",
+   "roof",
+   "lamp",
+   "table",
+   "bookshelf",
+   "stall",
+   "gravestone",
+   "crystal",
+   "cliff",
+   "statue",
+   "counter",
+   "barrel",
+   "crate",
+   "chest",
+   "chest_open",
+   "void",
+   "waystone",
+   "mushroom",
+   "bush",
+   "window",
+   "bed",
+   "anvil",
+   "well",
+   "hearth",
+   "lockgate",
+   "seal",
+   "target",
+   "crackrock",
+   "bars",
+   "campfire",
+   "log",
+   "boat",
+   "net",
+   "forge"
+  ],
+  "objects": [
+   "rock",
+   "flowers",
+   "tallgrass",
+   "chest",
+   "chest_open",
+   "sign",
+   "fence",
+   "gravestone",
+   "mushroom",
+   "stall",
+   "lamp",
+   "pillar",
+   "crystal",
+   "table",
+   "counter",
+   "barrel",
+   "crate",
+   "statue",
+   "waystone",
+   "bush",
+   "bed",
+   "anvil",
+   "well",
+   "hearth",
+   "lockgate",
+   "seal",
+   "target",
+   "crackrock",
+   "bars",
+   "campfire",
+   "log",
+   "boat",
+   "net",
+   "forge"
+  ],
+  "anim_fps": 4
+ },
+ "tall16": {
+  "size": [
+   16,
+   32
+  ],
+  "names": [
+   "tree",
+   "lamp",
+   "pillar",
+   "crystal",
+   "statue",
+   "waystone",
+   "house_front"
+  ],
+  "files": {
+   "grass": "res://assets/tiles/grass_tall.png",
+   "town": "res://assets/tiles/town_tall.png",
+   "interior": "res://assets/tiles/interior_tall.png",
+   "forest": "res://assets/tiles/forest_tall.png",
+   "cave": "res://assets/tiles/cave_tall.png",
+   "snow": "res://assets/tiles/snow_tall.png",
+   "desert": "res://assets/tiles/desert_tall.png",
+   "castle": "res://assets/tiles/castle_tall.png",
+   "ruins": "res://assets/tiles/ruins_tall.png",
+   "void": "res://assets/tiles/void_tall.png"
+  }
+ },
+ "walk64": {
+  "frame": [
+   64,
+   64
+  ],
+  "walk_frames": 8,
+  "idle_col": 0,
+  "rows": [
+   "down",
+   "left",
+   "right",
+   "up"
+  ],
+  "fps": 10,
+  "files": {
+   "aren": "res://assets/walk64/aren.png",
+   "brann": "res://assets/walk64/brann.png",
+   "sef": "res://assets/walk64/sef.png",
+   "mira": "res://assets/walk64/mira.png",
+   "kael": "res://assets/walk64/kael.png",
+   "tova": "res://assets/walk64/tova.png",
+   "lyra": "res://assets/walk64/lyra.png",
+   "lyra_ash": "res://assets/walk64/lyra_ash.png",
+   "caelum": "res://assets/walk64/caelum.png",
+   "caelum_herald": "res://assets/walk64/caelum_herald.png",
+   "edda": "res://assets/walk64/edda.png",
+   "oswin": "res://assets/walk64/oswin.png",
+   "tito": "res://assets/walk64/tito.png",
+   "ivone": "res://assets/walk64/ivone.png",
+   "dario": "res://assets/walk64/dario.png",
+   "pino": "res://assets/walk64/pino.png",
+   "durval": "res://assets/walk64/durval.png",
+   "zeferina": "res://assets/walk64/zeferina.png",
+   "ilsa": "res://assets/walk64/ilsa.png",
+   "bento": "res://assets/walk64/bento.png",
+   "marisa": "res://assets/walk64/marisa.png",
+   "gaspar": "res://assets/walk64/gaspar.png",
+   "rosa": "res://assets/walk64/rosa.png",
+   "bartolomeu": "res://assets/walk64/bartolomeu.png",
+   "varrick": "res://assets/walk64/varrick.png",
+   "hakon": "res://assets/walk64/hakon.png",
+   "vulto": "res://assets/walk64/vulto.png",
+   "guarda": "res://assets/walk64/guarda.png",
+   "aldea": "res://assets/walk64/aldea.png",
+   "aldeao": "res://assets/walk64/aldeao.png",
+   "marinheiro": "res://assets/walk64/marinheiro.png",
+   "estudante": "res://assets/walk64/estudante.png",
+   "eco": "res://assets/walk64/eco.png",
+   "oriana": "res://assets/walk64/oriana.png",
+   "nara": "res://assets/walk64/nara.png",
+   "caco": "res://assets/walk64/caco.png",
+   "mao_torta": "res://assets/walk64/mao_torta.png",
+   "dalva": "res://assets/walk64/dalva.png",
+   "jonas": "res://assets/walk64/jonas.png",
+   "orlo": "res://assets/walk64/orlo.png",
+   "ordo": "res://assets/walk64/ordo.png",
+   "yara": "res://assets/walk64/yara.png",
+   "ruy": "res://assets/walk64/ruy.png",
+   "ilda": "res://assets/walk64/ilda.png",
+   "pescador": "res://assets/walk64/pescador.png",
+   "cavaleiro_aldren": "res://assets/walk64/cavaleiro_aldren.png",
+   "nilo": "res://assets/walk64/nilo.png",
+   "anselmo": "res://assets/walk64/anselmo.png",
+   "lia": "res://assets/walk64/lia.png"
+  }
+ },
+ "tiles64": {
+  "size": 64,
+  "sets": {
+   "town": "res://assets/tiles64/town.png",
+   "grass": "res://assets/tiles64/grass.png",
+   "valley": "res://assets/tiles64/valley.png",
+   "coast": "res://assets/tiles64/coast.png",
+   "north": "res://assets/tiles64/north.png",
+   "garden": "res://assets/tiles64/garden.png",
+   "forest": "res://assets/tiles64/forest.png",
+   "snow": "res://assets/tiles64/snow.png",
+   "cave": "res://assets/tiles64/cave.png",
+   "grotto": "res://assets/tiles64/grotto.png",
+   "quarry": "res://assets/tiles64/quarry.png",
+   "desert": "res://assets/tiles64/desert.png",
+   "castle": "res://assets/tiles64/castle.png",
+   "ruins": "res://assets/tiles64/ruins.png",
+   "sanctuary": "res://assets/tiles64/sanctuary.png",
+   "windtower": "res://assets/tiles64/windtower.png",
+   "aurora": "res://assets/tiles64/aurora.png",
+   "void": "res://assets/tiles64/void.png",
+   "abyss": "res://assets/tiles64/abyss.png",
+   "interior": "res://assets/tiles64/interior.png",
+   "tavern": "res://assets/tiles64/tavern.png",
+   "forge": "res://assets/tiles64/forge.png",
+   "academy": "res://assets/tiles64/academy.png"
+  },
+  "names": {
+   "grass": {
+    "row": 0,
+    "frames": 1,
+    "variants": 4
+   },
+   "tree": {
+    "row": 1,
+    "frames": 1
+   },
+   "water": {
+    "row": 2,
+    "frames": 4
+   },
+   "path": {
+    "row": 3,
+    "frames": 1,
+    "variants": 3
+   },
+   "house": {
+    "row": 4,
+    "frames": 1,
+    "variants": 2
+   },
+   "door": {
+    "row": 5,
+    "frames": 1
+   },
+   "rock": {
+    "row": 6,
+    "frames": 1
+   },
+   "flowers": {
+    "row": 7,
+    "frames": 4
+   },
+   "fence": {
+    "row": 8,
+    "frames": 1
+   },
+   "bridge": {
+    "row": 9,
+    "frames": 1
+   },
+   "sand": {
+    "row": 10,
+    "frames": 1,
+    "variants": 4
+   },
+   "wall": {
+    "row": 11,
+    "frames": 1,
+    "variants": 2
+   },
+   "floor": {
+    "row": 12,
+    "frames": 1,
+    "variants": 3
+   },
+   "chest": {
+    "row": 13,
+    "frames": 1
+   },
+   "chest_open": {
+    "row": 14,
+    "frames": 1
+   },
+   "sign": {
+    "row": 15,
+    "frames": 1
+   },
+   "tallgrass": {
+    "row": 16,
+    "frames": 4
+   },
+   "lava": {
+    "row": 17,
+    "frames": 4
+   },
+   "ice": {
+    "row": 18,
+    "frames": 1
+   },
+   "pillar": {
+    "row": 19,
+    "frames": 1
+   },
+   "roof": {
+    "row": 20,
+    "frames": 1
+   },
+   "lamp": {
+    "row": 21,
+    "frames": 1
+   },
+   "table": {
+    "row": 22,
+    "frames": 1
+   },
+   "bookshelf": {
+    "row": 23,
+    "frames": 1
+   },
+   "stall": {
+    "row": 24,
+    "frames": 1
+   },
+   "gravestone": {
+    "row": 25,
+    "frames": 1
+   },
+   "mushroom": {
+    "row": 26,
+    "frames": 1
+   },
+   "crystal": {
+    "row": 27,
+    "frames": 4
+   },
+   "snow": {
+    "row": 28,
+    "frames": 1,
+    "variants": 4
+   },
+   "stairs": {
+    "row": 29,
+    "frames": 1
+   },
+   "void": {
+    "row": 30,
+    "frames": 4
+   },
+   "cliff": {
+    "row": 31,
+    "frames": 1
+   },
+   "statue": {
+    "row": 32,
+    "frames": 1
+   },
+   "counter": {
+    "row": 33,
+    "frames": 1
+   },
+   "barrel": {
+    "row": 34,
+    "frames": 1
+   },
+   "crate": {
+    "row": 35,
+    "frames": 1
+   },
+   "waystone": {
+    "row": 36,
+    "frames": 4
+   },
+   "bush": {
+    "row": 37,
+    "frames": 1
+   },
+   "window": {
+    "row": 38,
+    "frames": 1
+   },
+   "bed": {
+    "row": 39,
+    "frames": 1
+   },
+   "anvil": {
+    "row": 40,
+    "frames": 1
+   },
+   "well": {
+    "row": 41,
+    "frames": 1
+   },
+   "hearth": {
+    "row": 42,
+    "frames": 1
+   },
+   "lockgate": {
+    "row": 43,
+    "frames": 1
+   },
+   "seal": {
+    "row": 44,
+    "frames": 4
+   },
+   "target": {
+    "row": 45,
+    "frames": 1
+   },
+   "crackrock": {
+    "row": 46,
+    "frames": 1
+   },
+   "bars": {
+    "row": 47,
+    "frames": 1
+   },
+   "campfire": {
+    "row": 48,
+    "frames": 4
+   },
+   "log": {
+    "row": 49,
+    "frames": 1
+   },
+   "boat": {
+    "row": 50,
+    "frames": 1
+   },
+   "net": {
+    "row": 51,
+    "frames": 1
+   },
+   "wall_top": {
+    "row": 52,
+    "frames": 1,
+    "variants": 3
+   },
+   "wall_hi": {
+    "row": 53,
+    "frames": 1,
+    "variants": 3
+   },
+   "roof_t": {
+    "row": 54,
+    "frames": 1
+   },
+   "roof_m": {
+    "row": 55,
+    "frames": 1
+   },
+   "roof_b": {
+    "row": 56,
+    "frames": 1
+   },
+   "roof_lt": {
+    "row": 57,
+    "frames": 1
+   },
+   "roof_lm": {
+    "row": 58,
+    "frames": 1
+   },
+   "roof_lb": {
+    "row": 59,
+    "frames": 1
+   },
+   "roof_rt": {
+    "row": 60,
+    "frames": 1
+   },
+   "roof_rm": {
+    "row": 61,
+    "frames": 1
+   },
+   "roof_rb": {
+    "row": 62,
+    "frames": 1
+   },
+   "roof_chimney": {
+    "row": 63,
+    "frames": 1
+   },
+   "house_plain": {
+    "row": 64,
+    "frames": 1
+   },
+   "house_el": {
+    "row": 65,
+    "frames": 1
+   },
+   "house_er": {
+    "row": 66,
+    "frames": 1
+   },
+   "bridge_v": {
+    "row": 67,
+    "frames": 1
+   },
+   "door_house": {
+    "row": 68,
+    "frames": 1
+   },
+   "fence_v": {
+    "row": 69,
+    "frames": 1
+   },
+   "door_top": {
+    "row": 70,
+    "frames": 1
+   },
+   "win_top": {
+    "row": 71,
+    "frames": 1
+   },
+   "forge": {
+    "row": 72,
+    "frames": 1
+   },
+   "rug": {
+    "row": 73,
+    "frames": 1
+   },
+   "rug_n": {
+    "row": 74,
+    "frames": 1
+   },
+   "rug_s": {
+    "row": 75,
+    "frames": 1
+   },
+   "rug_w": {
+    "row": 76,
+    "frames": 1
+   },
+   "rug_e": {
+    "row": 77,
+    "frames": 1
+   }
+  },
+  "anim_fps": 4,
+  "variants": {
+   "grass": 4,
+   "snow": 4,
+   "sand": 4,
+   "path": 3,
+   "floor": 3,
+   "wall_top": 3,
+   "house": 2,
+   "wall": 2,
+   "wall_hi": 3
+  }
+ },
+ "tall64": {
+  "size": [
+   128,
+   160
+  ],
+  "names": [
+   "tree",
+   "lamp",
+   "pillar",
+   "crystal",
+   "statue",
+   "waystone",
+   "house_front",
+   "well",
+   "bookshelf",
+   "hearth",
+   "forge",
+   "bed",
+   "table"
+  ],
+  "variants": {
+   "tree": 3,
+   "pillar": 2,
+   "crystal": 2
+  },
+  "frames": {
+   "lamp": 4,
+   "crystal": 4,
+   "hearth": 4,
+   "forge": 4
+  },
+  "fps": 5,
+  "files": {
+   "town": "res://assets/tiles64/town_tall.png",
+   "grass": "res://assets/tiles64/grass_tall.png",
+   "valley": "res://assets/tiles64/valley_tall.png",
+   "coast": "res://assets/tiles64/coast_tall.png",
+   "north": "res://assets/tiles64/north_tall.png",
+   "garden": "res://assets/tiles64/garden_tall.png",
+   "forest": "res://assets/tiles64/forest_tall.png",
+   "snow": "res://assets/tiles64/snow_tall.png",
+   "cave": "res://assets/tiles64/cave_tall.png",
+   "grotto": "res://assets/tiles64/grotto_tall.png",
+   "quarry": "res://assets/tiles64/quarry_tall.png",
+   "desert": "res://assets/tiles64/desert_tall.png",
+   "castle": "res://assets/tiles64/castle_tall.png",
+   "ruins": "res://assets/tiles64/ruins_tall.png",
+   "sanctuary": "res://assets/tiles64/sanctuary_tall.png",
+   "windtower": "res://assets/tiles64/windtower_tall.png",
+   "aurora": "res://assets/tiles64/aurora_tall.png",
+   "void": "res://assets/tiles64/void_tall.png",
+   "abyss": "res://assets/tiles64/abyss_tall.png",
+   "interior": "res://assets/tiles64/interior_tall.png",
+   "tavern": "res://assets/tiles64/tavern_tall.png",
+   "forge": "res://assets/tiles64/forge_tall.png",
+   "academy": "res://assets/tiles64/academy_tall.png"
+  }
+ },
+ "walk128": {
+  "frame": [
+   128,
+   128
+  ],
+  "walk_frames": 8,
+  "idle_col": 0,
+  "walk_col": 1,
+  "rows": [
+   "down",
+   "left",
+   "right",
+   "up"
+  ],
+  "fps": 10,
+  "foot_y": 123,
+  "files": {
+   "aren": "res://assets/walk128/aren.png",
+   "brann": "res://assets/walk128/brann.png",
+   "sef": "res://assets/walk128/sef.png",
+   "mira": "res://assets/walk128/mira.png",
+   "kael": "res://assets/walk128/kael.png",
+   "tova": "res://assets/walk128/tova.png",
+   "lyra": "res://assets/walk128/lyra.png",
+   "lyra_ash": "res://assets/walk128/lyra_ash.png",
+   "caelum": "res://assets/walk128/caelum.png",
+   "caelum_herald": "res://assets/walk128/caelum_herald.png",
+   "edda": "res://assets/walk128/edda.png",
+   "oswin": "res://assets/walk128/oswin.png",
+   "tito": "res://assets/walk128/tito.png",
+   "ivone": "res://assets/walk128/ivone.png",
+   "dario": "res://assets/walk128/dario.png",
+   "pino": "res://assets/walk128/pino.png",
+   "durval": "res://assets/walk128/durval.png",
+   "zeferina": "res://assets/walk128/zeferina.png",
+   "ilsa": "res://assets/walk128/ilsa.png",
+   "bento": "res://assets/walk128/bento.png",
+   "marisa": "res://assets/walk128/marisa.png",
+   "gaspar": "res://assets/walk128/gaspar.png",
+   "rosa": "res://assets/walk128/rosa.png",
+   "bartolomeu": "res://assets/walk128/bartolomeu.png",
+   "varrick": "res://assets/walk128/varrick.png",
+   "hakon": "res://assets/walk128/hakon.png",
+   "vulto": "res://assets/walk128/vulto.png",
+   "guarda": "res://assets/walk128/guarda.png",
+   "aldea": "res://assets/walk128/aldea.png",
+   "aldeao": "res://assets/walk128/aldeao.png",
+   "marinheiro": "res://assets/walk128/marinheiro.png",
+   "estudante": "res://assets/walk128/estudante.png",
+   "eco": "res://assets/walk128/eco.png",
+   "oriana": "res://assets/walk128/oriana.png",
+   "nara": "res://assets/walk128/nara.png",
+   "caco": "res://assets/walk128/caco.png",
+   "mao_torta": "res://assets/walk128/mao_torta.png",
+   "dalva": "res://assets/walk128/dalva.png",
+   "jonas": "res://assets/walk128/jonas.png",
+   "orlo": "res://assets/walk128/orlo.png",
+   "ordo": "res://assets/walk128/ordo.png",
+   "yara": "res://assets/walk128/yara.png",
+   "ruy": "res://assets/walk128/ruy.png",
+   "ilda": "res://assets/walk128/ilda.png",
+   "pescador": "res://assets/walk128/pescador.png",
+   "cavaleiro_aldren": "res://assets/walk128/cavaleiro_aldren.png",
+   "nilo": "res://assets/walk128/nilo.png",
+   "anselmo": "res://assets/walk128/anselmo.png",
+   "lia": "res://assets/walk128/lia.png"
+  }
+ }
+}

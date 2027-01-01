@@ -1,0 +1,611 @@
+{
+ "fragmento_salina": {
+  "id": "fragmento_salina",
+  "kind": "key",
+  "category": "chave",
+  "tier": "rare",
+  "price": 0,
+  "icon": "gem",
+  "name": {
+   "pt": "Fragmento do Farol",
+   "en": "Lighthouse Shard",
+   "it": "Frammento del Faro",
+   "es": "Fragmento del Faro",
+   "ja": "灯台の欠片"
+  },
+  "desc": {
+   "pt": "Fragmento da Aurora tirado do farol afogado de Salina. Cheira a sal e coragem.",
+   "en": "Aurora Shard taken from Salina's drowned lighthouse. Smells of salt and courage.",
+   "it": "Frammento dell'Aurora preso dal faro sommerso di Salina. Sa di sale e coraggio.",
+   "es": "Fragmento de la Aurora sacado del faro ahogado de Salina. Huele a sal y valor.",
+   "ja": "サリーナの沈んだ灯台から得たオーロラの欠片。潮と勇気の匂いがする。"
+  },
+  "sell": 0
+ },
+ "fragmento_vale": {
+  "id": "fragmento_vale",
+  "kind": "key",
+  "category": "chave",
+  "tier": "rare",
+  "price": 0,
+  "icon": "gem",
+  "name": {
+   "pt": "Fragmento do Vale",
+   "en": "Vale Shard",
+   "it": "Frammento della Valle",
+   "es": "Fragmento del Valle",
+   "ja": "谷の欠片"
+  },
+  "desc": {
+   "pt": "Fragmento da Aurora arrancado do peito do Colosso de Brasa. Ainda morno.",
+   "en": "Aurora Shard torn from the Ember Colossus's chest. Still warm.",
+   "it": "Frammento dell'Aurora strappato dal petto del Colosso di Brace. Ancora tiepido.",
+   "es": "Fragmento de la Aurora arrancado del pecho del Coloso de Brasa. Aún tibio.",
+   "ja": "燠の巨像の胸から取り出したオーロラの欠片。まだ温かい。"
+  },
+  "sell": 0
+ },
+ "fragmento_ambar": {
+  "id": "fragmento_ambar",
+  "kind": "key",
+  "category": "chave",
+  "tier": "rare",
+  "price": 0,
+  "icon": "gem",
+  "name": {
+   "pt": "Fragmento de Âmbar",
+   "en": "Amber Shard",
+   "it": "Frammento d'Ambra",
+   "es": "Fragmento de Ámbar",
+   "ja": "琥珀の欠片"
+  },
+  "desc": {
+   "pt": "Fragmento da Aurora do ninho da Rainha-Harpia. Kael o entregou sem olhar para trás.",
+   "en": "Aurora Shard from the Harpy Queen's nest. Kael handed it over without looking back.",
+   "it": "Frammento dell'Aurora dal nido della Regina Arpia. Kael lo ha consegnato senza voltarsi.",
+   "es": "Fragmento de la Aurora del nido de la Reina Arpía. Kael lo entregó sin mirar atrás.",
+   "ja": "女王ハーピーの巣にあったオーロラの欠片。カエルは振り返らずに手渡した。"
+  },
+  "sell": 0
+ },
+ "pagina_lyra": {
+  "id": "pagina_lyra",
+  "kind": "key",
+  "category": "chave",
+  "tier": "rare",
+  "price": 0,
+  "icon": "scroll",
+  "name": {
+   "pt": "Página do Diário de Lyra",
+   "en": "Page of Lyra's Diary",
+   "it": "Pagina del Diario di Lyra",
+   "es": "Página del Diario de Lyra",
+   "ja": "リラの日記の頁"
+  },
+  "desc": {
+   "pt": "Páginas arrancadas do diário de aprendiz de Lyra, espalhadas pelo vento da Noite Cinzenta. Leia no Diário.",
+   "en": "Pages torn from Lyra's apprentice diary, scattered by the Grey Night wind. Read them in the Journal.",
+   "it": "Pagine strappate dal diario da apprendista di Lyra, sparse dal vento della Notte Grigia. Leggile nel Diario.",
+   "es": "Páginas arrancadas del diario de aprendiz de Lyra, esparcidas por el viento de la Noche Gris. Léelas en el Diario.",
+   "ja": "灰色の夜の風に散ったリラの見習い日記の頁。日誌で読める。"
+  },
+  "sell": 0
+ },
+ "apito_queimado": {
+  "id": "apito_queimado",
+  "kind": "key",
+  "category": "chave",
+  "tier": "rare",
+  "price": 0,
+  "icon": "key",
+  "name": {
+   "pt": "Apito Queimado",
+   "en": "Burned Whistle",
+   "it": "Fischietto Bruciato",
+   "es": "Silbato Quemado",
+   "ja": "焦げた笛"
+  },
+  "desc": {
+   "pt": "Apito de sargento da Guarda Rubra. Brann nunca mais o soprou.",
+   "en": "A Crimson Guard sergeant's whistle. Brann never blew it again.",
+   "it": "Fischietto da sergente della Guardia Cremisi. Brann non l'ha più suonato.",
+   "es": "Silbato de sargento de la Guardia Carmesí. Brann nunca volvió a soplarlo.",
+   "ja": "紅の衛兵の軍曹笛。ブランは二度と吹かなかった。"
+  },
+  "sell": 0
+ },
+ "lista_vale": {
+  "id": "lista_vale",
+  "kind": "key",
+  "category": "chave",
+  "tier": "rare",
+  "price": 0,
+  "icon": "scroll",
+  "name": {
+   "pt": "Lista de Vale Fundo",
+   "en": "Deepvale List",
+   "it": "Lista di Valfondo",
+   "es": "Lista de Valle Hondo",
+   "ja": "ディープヴェイルの名簿"
+  },
+  "desc": {
+   "pt": "Trinta nomes de famílias, escritos por Ruy numa noite sem sono.",
+   "en": "Thirty family names, written by Ruy on a sleepless night.",
+   "it": "Trenta nomi di famiglie, scritti da Ruy in una notte insonne.",
+   "es": "Treinta nombres de familias, escritos por Ruy en una noche sin sueño.",
+   "ja": "眠れぬ夜にルイが記した三十の家族の名。"
+  },
+  "sell": 0
+ },
+ "tese_mira": {
+  "id": "tese_mira",
+  "kind": "key",
+  "category": "chave",
+  "tier": "rare",
+  "price": 0,
+  "icon": "scroll",
+  "name": {
+   "pt": "Tese de Mira",
+   "en": "Mira's Thesis",
+   "it": "Tesi di Mira",
+   "es": "Tesis de Mira",
+   "ja": "ミラの論文"
+  },
+  "desc": {
+   "pt": "\"Sobre os Sete Guardiões da Aurora\". Carimbo vermelho: REPROVADA. Nas margens, a letra de outra pessoa: \"e se ela estiver certa?\"",
+   "en": "\"On the Seven Aurora Guardians\". Red stamp: FAILED. In the margins, someone else's hand: \"what if she is right?\"",
+   "it": "\"Sui Sette Guardiani dell'Aurora\". Timbro rosso: BOCCIATA. A margine, un'altra grafia: \"e se avesse ragione?\"",
+   "es": "\"Sobre los Siete Guardianes de la Aurora\". Sello rojo: SUSPENDIDA. En los márgenes, otra letra: \"¿y si tiene razón?\"",
+   "ja": "『オーロラ七守護者について』赤い印：不可。余白に別人の筆跡で「もし彼女が正しかったら？」"
+  },
+  "sell": 0
+ },
+ "brasao_aldren": {
+  "id": "brasao_aldren",
+  "kind": "key",
+  "category": "chave",
+  "tier": "rare",
+  "price": 0,
+  "icon": "key",
+  "name": {
+   "pt": "Brasão dos Aldren",
+   "en": "Aldren Crest",
+   "it": "Stemma degli Aldren",
+   "es": "Blasón de los Aldren",
+   "ja": "アルドレンの紋章"
+  },
+  "desc": {
+   "pt": "O broche da casa de Kael. Ele o arrancou do casaco e não sabe onde guardar.",
+   "en": "Kael's house brooch. He tore it from his coat and does not know where to keep it.",
+   "it": "La spilla della casata di Kael. Se l'è strappata dal cappotto e non sa dove tenerla.",
+   "es": "El broche de la casa de Kael. Se lo arrancó del abrigo y no sabe dónde guardarlo.",
+   "ja": "カエルの家の紋章ブローチ。上着から引きちぎったが、置き場所に困っている。"
+  },
+  "sell": 0
+ },
+ "martelo_oswin": {
+  "id": "martelo_oswin",
+  "kind": "key",
+  "category": "chave",
+  "tier": "rare",
+  "price": 0,
+  "icon": "key",
+  "name": {
+   "pt": "Martelo do Primeiro Prego",
+   "en": "Hammer of the First Nail",
+   "it": "Martello del Primo Chiodo",
+   "es": "Martillo del Primer Clavo",
+   "ja": "最初の釘の槌"
+  },
+  "desc": {
+   "pt": "O primeiro martelo que Oswin deu a Tova. Cabo gasto pelas mãos de uma menina teimosa.",
+   "en": "The first hammer Oswin gave Tova. Handle worn by a stubborn girl's hands.",
+   "it": "Il primo martello che Oswin diede a Tova. Manico consumato dalle mani di una ragazza testarda.",
+   "es": "El primer martillo que Oswin dio a Tova. Mango gastado por las manos de una niña terca.",
+   "ja": "オズウィンがトーヴァに初めて与えた槌。頑固な少女の手で柄がすり減っている。"
+  },
+  "sell": 0
+ },
+ "fita_roxa": {
+  "id": "fita_roxa",
+  "kind": "key",
+  "category": "chave",
+  "tier": "rare",
+  "price": 0,
+  "icon": "key",
+  "name": {
+   "pt": "Fita Roxa",
+   "en": "Purple Ribbon",
+   "it": "Nastro Viola",
+   "es": "Cinta Morada",
+   "ja": "紫のリボン"
+  },
+  "desc": {
+   "pt": "Sef deixa uma dessas onde passa. Diz que é para saber o caminho de volta.",
+   "en": "Sef leaves one of these wherever she goes. Says it is to know the way back.",
+   "it": "Sef ne lascia uno ovunque passi. Dice che serve a ritrovare la strada.",
+   "es": "Sef deja una de estas donde pasa. Dice que es para saber el camino de vuelta.",
+   "ja": "セフは通った場所にこれを残す。帰り道が分かるように、と言う。"
+  },
+  "sell": 0
+ },
+ "luvas_mao_leve": {
+  "id": "luvas_mao_leve",
+  "kind": "accessory",
+  "category": "equipamento",
+  "tier": "superrare",
+  "price": 900,
+  "icon": "ring",
+  "name": {
+   "pt": "Luvas de Mão Leve",
+   "en": "Light-Hand Gloves",
+   "it": "Guanti di Mano Lesta",
+   "es": "Guantes de Mano Ligera",
+   "ja": "軽業の手袋"
+  },
+  "desc": {
+   "pt": "Luvas que Mão-Torta tirou de uma menina de doze anos. Voltaram para a dona.",
+   "en": "Gloves Crookhand took from a twelve-year-old girl. They went back to their owner.",
+   "it": "Guanti che Manostorta prese a una bambina di dodici anni. Sono tornati alla padrona.",
+   "es": "Guantes que Manotuerta quitó a una niña de doce años. Volvieron a su dueña.",
+   "ja": "マン・トルタが十二歳の少女から奪った手袋。持ち主の元へ戻った。"
+  },
+  "sell": 450,
+  "stats": {
+   "spd": 5,
+   "crit": 6,
+   "atk": 4
+  },
+  "req": {
+   "level": 10
+  }
+ },
+ "adaga_mare": {
+  "id": "adaga_mare",
+  "kind": "weapon",
+  "category": "equipamento",
+  "tier": "superrare",
+  "price": 1100,
+  "icon": "dagger",
+  "name": {
+   "pt": "Adaga da Maré",
+   "en": "Tide Dagger",
+   "it": "Pugnale della Marea",
+   "es": "Daga de la Marea",
+   "ja": "潮の短剣"
+  },
+  "desc": {
+   "pt": "Forjada com o aço de uma âncora do farol. Corta como a maré volta: sem avisar.",
+   "en": "Forged from a lighthouse anchor. Cuts the way the tide returns: without warning.",
+   "it": "Forgiato dall'ancora del faro. Taglia come torna la marea: senza avvisare.",
+   "es": "Forjada con un ancla del faro. Corta como vuelve la marea: sin avisar.",
+   "ja": "灯台の錨から鍛えた短剣。潮が戻るように、予告なく斬る。"
+  },
+  "sell": 550,
+  "stats": {
+   "atk": 21,
+   "spd": 5,
+   "crit": 6
+  },
+  "req": {
+   "level": 12,
+   "classes": [
+    "assassin",
+    "ranger"
+   ]
+  },
+  "wtype": "dagger"
+ },
+ "amuleto_farol": {
+  "id": "amuleto_farol",
+  "kind": "accessory",
+  "category": "equipamento",
+  "tier": "rare",
+  "price": 700,
+  "icon": "ring",
+  "name": {
+   "pt": "Amuleto do Farol",
+   "en": "Lighthouse Amulet",
+   "it": "Amuleto del Faro",
+   "es": "Amuleto del Faro",
+   "ja": "灯台のお守り"
+  },
+  "desc": {
+   "pt": "Um caco da lente velha do farol, preso num cordão. Brilha quando alguém tem medo.",
+   "en": "A shard of the old lighthouse lens on a cord. Glows when someone is afraid.",
+   "it": "Un frammento della vecchia lente del faro su un cordino. Brilla quando qualcuno ha paura.",
+   "es": "Un trozo de la vieja lente del faro en un cordón. Brilla cuando alguien tiene miedo.",
+   "ja": "古いレンズの欠片を紐に通したお守り。誰かが怖がると光る。"
+  },
+  "sell": 350,
+  "stats": {
+   "res": 7,
+   "mp": 25,
+   "mag": 3
+  },
+  "req": {
+   "level": 10
+  }
+ },
+ "escudo_vale": {
+  "id": "escudo_vale",
+  "kind": "weapon",
+  "category": "equipamento",
+  "tier": "superrare",
+  "price": 1100,
+  "icon": "shield",
+  "name": {
+   "pt": "Escudo de Vale Fundo",
+   "en": "Deepvale Shield",
+   "it": "Scudo di Valfondo",
+   "es": "Escudo de Valle Hondo",
+   "ja": "ディープヴェイルの盾"
+  },
+  "desc": {
+   "pt": "Feito das portas do celeiro que não queimou. Trinta famílias assinaram por dentro.",
+   "en": "Made from the barn doors that did not burn. Thirty families signed the inside.",
+   "it": "Fatto dalle porte del fienile che non bruciò. Trenta famiglie l'hanno firmato dentro.",
+   "es": "Hecho con las puertas del granero que no ardió. Treinta familias firmaron por dentro.",
+   "ja": "燃えなかった納屋の扉で作った盾。内側に三十家族の署名がある。"
+  },
+  "sell": 550,
+  "stats": {
+   "atk": 12,
+   "def": 14,
+   "hp": 60
+  },
+  "req": {
+   "level": 12,
+   "classes": [
+    "tank",
+    "knight"
+   ]
+  },
+  "wtype": "shield"
+ },
+ "couraca_vale": {
+  "id": "couraca_vale",
+  "kind": "armor",
+  "category": "equipamento",
+  "tier": "rare",
+  "price": 800,
+  "icon": "armor",
+  "name": {
+   "pt": "Couraça de Lavrador",
+   "en": "Farmer's Cuirass",
+   "it": "Corazza del Contadino",
+   "es": "Coraza de Labrador",
+   "ja": "農夫の胸当て"
+  },
+  "desc": {
+   "pt": "Couro de arreio reforçado com placas de arado. Feio e honesto.",
+   "en": "Harness leather reinforced with plow plates. Ugly and honest.",
+   "it": "Cuoio da finimenti rinforzato con piastre d'aratro. Brutto e onesto.",
+   "es": "Cuero de arreo reforzado con placas de arado. Feo y honrado.",
+   "ja": "馬具の革を鋤の板で補強。不格好だが誠実。"
+  },
+  "sell": 400,
+  "stats": {
+   "def": 16,
+   "res": 6,
+   "hp": 50
+  },
+  "req": {
+   "level": 11
+  }
+ },
+ "arco_ambar": {
+  "id": "arco_ambar",
+  "kind": "weapon",
+  "category": "equipamento",
+  "tier": "superrare",
+  "price": 1150,
+  "icon": "bow",
+  "name": {
+   "pt": "Arco de Âmbar",
+   "en": "Amber Bow",
+   "it": "Arco d'Ambra",
+   "es": "Arco de Ámbar",
+   "ja": "琥珀の弓"
+  },
+  "desc": {
+   "pt": "Esculpido do galho em que a rainha fez o ninho. A corda canta com o vento.",
+   "en": "Carved from the branch the queen nested on. The string sings with the wind.",
+   "it": "Intagliato dal ramo su cui la regina fece il nido. La corda canta col vento.",
+   "es": "Tallado de la rama donde anidó la reina. La cuerda canta con el viento.",
+   "ja": "女王が巣を作った枝から削り出した弓。弦が風と歌う。"
+  },
+  "sell": 575,
+  "stats": {
+   "atk": 22,
+   "crit": 5,
+   "spd": 3
+  },
+  "req": {
+   "level": 12
+  },
+  "wtype": "bow"
+ },
+ "manto_areia": {
+  "id": "manto_areia",
+  "kind": "clothes",
+  "category": "equipamento",
+  "tier": "rare",
+  "price": 760,
+  "icon": "robe",
+  "name": {
+   "pt": "Manto de Areia",
+   "en": "Sand Mantle",
+   "it": "Manto di Sabbia",
+   "es": "Manto de Arena",
+   "ja": "砂のマント"
+  },
+  "desc": {
+   "pt": "Manto de caravaneiro, fresco de dia e quente de noite. Yara jura que é mágico; é só bem costurado.",
+   "en": "A caravaneer's mantle, cool by day, warm by night. Yara swears it is magic; it is just well sewn.",
+   "it": "Manto da carovaniere, fresco di giorno e caldo di notte. Yara giura che è magico; è solo ben cucito.",
+   "es": "Manto de caravanero, fresco de día y cálido de noche. Yara jura que es mágico; solo está bien cosido.",
+   "ja": "隊商のマント。昼は涼しく夜は暖かい。ヤーラは魔法だと言うが、縫製がいいだけだ。"
+  },
+  "sell": 380,
+  "stats": {
+   "def": 7,
+   "res": 7,
+   "spd": 4
+  },
+  "req": {
+   "level": 11
+  }
+ },
+ "manto_salina": {
+  "id": "manto_salina",
+  "kind": "clothes",
+  "category": "equipamento",
+  "tier": "rare",
+  "price": 760,
+  "icon": "robe",
+  "name": {
+   "pt": "Capa de Salina",
+   "en": "Salina Cloak",
+   "it": "Mantello di Salina",
+   "es": "Capa de Salina",
+   "ja": "サリーナの外套"
+  },
+  "desc": {
+   "pt": "Capa encerada de pescador. A chuva escorre; a cinza também.",
+   "en": "Waxed fisher's cloak. Rain runs off; so does ash.",
+   "it": "Mantello cerato da pescatore. La pioggia scivola via; anche la cenere.",
+   "es": "Capa encerada de pescador. La lluvia resbala; la ceniza también.",
+   "ja": "漁師の蝋引き外套。雨も灰も滑り落ちる。"
+  },
+  "sell": 380,
+  "stats": {
+   "def": 6,
+   "res": 9,
+   "hp": 30
+  },
+  "req": {
+   "level": 11
+  }
+ },
+ "perola_negra": {
+  "id": "perola_negra",
+  "kind": "consumable",
+  "category": "bonus",
+  "tier": "superrare",
+  "price": 0,
+  "icon": "gem",
+  "name": {
+   "pt": "Pérola Negra",
+   "en": "Black Pearl",
+   "it": "Perla Nera",
+   "es": "Perla Negra",
+   "ja": "黒真珠"
+  },
+  "desc": {
+   "pt": "Uma pérola que cresceu em volta de um grão de cinza. Aumenta permanentemente os atributos de quem a usar (+2 pontos).",
+   "en": "A pearl grown around a grain of ash. Permanently raises the user's attributes (+2 points).",
+   "it": "Una perla cresciuta attorno a un granello di cenere. Aumenta per sempre gli attributi di chi la usa (+2 punti).",
+   "es": "Una perla crecida alrededor de un grano de ceniza. Aumenta para siempre los atributos de quien la usa (+2 puntos).",
+   "ja": "灰の粒を核に育った真珠。使った者の能力を永久に高める（+2ポイント）。"
+  },
+  "sell": 0,
+  "use": "field",
+  "target": "ally",
+  "effect": {
+   "bonus": {
+    "statPts": 2
+   }
+  }
+ },
+ "seiva_antiga": {
+  "id": "seiva_antiga",
+  "kind": "consumable",
+  "category": "bonus",
+  "tier": "superrare",
+  "price": 0,
+  "icon": "gem",
+  "name": {
+   "pt": "Seiva Antiga",
+   "en": "Ancient Sap",
+   "it": "Linfa Antica",
+   "es": "Savia Antigua",
+   "ja": "古の樹液"
+  },
+  "desc": {
+   "pt": "Seiva do carvalho mais velho do vale. Aumenta permanentemente os atributos (+2 pontos).",
+   "en": "Sap from the oldest oak in the vale. Permanently raises attributes (+2 points).",
+   "it": "Linfa della quercia più vecchia della valle. Aumenta per sempre gli attributi (+2 punti).",
+   "es": "Savia del roble más viejo del valle. Aumenta para siempre los atributos (+2 puntos).",
+   "ja": "谷で最も古い樫の樹液。能力を永久に高める（+2ポイント）。"
+  },
+  "sell": 0,
+  "use": "field",
+  "target": "ally",
+  "effect": {
+   "bonus": {
+    "statPts": 2
+   }
+  }
+ },
+ "ambar_vivo": {
+  "id": "ambar_vivo",
+  "kind": "consumable",
+  "category": "bonus",
+  "tier": "superrare",
+  "price": 0,
+  "icon": "gem",
+  "name": {
+   "pt": "Âmbar Vivo",
+   "en": "Living Amber",
+   "it": "Ambra Viva",
+   "es": "Ámbar Vivo",
+   "ja": "生きた琥珀"
+  },
+  "desc": {
+   "pt": "Âmbar com um vagalume preso dentro, ainda piscando. Ensina uma técnica (+1 ponto de técnica).",
+   "en": "Amber with a firefly trapped inside, still blinking. Teaches a technique (+1 skill point).",
+   "it": "Ambra con una lucciola dentro, ancora lampeggiante. Insegna una tecnica (+1 punto tecnica).",
+   "es": "Ámbar con una luciérnaga dentro, aún parpadeando. Enseña una técnica (+1 punto de técnica).",
+   "ja": "中に蛍が閉じ込められ、まだ瞬いている琥珀。技を授ける（技ポイント+1）。"
+  },
+  "sell": 0,
+  "use": "field",
+  "target": "ally",
+  "effect": {
+   "bonus": {
+    "skillPts": 1
+   }
+  }
+ },
+ "lagrima_farol": {
+  "id": "lagrima_farol",
+  "kind": "consumable",
+  "category": "bonus",
+  "tier": "superrare",
+  "price": 0,
+  "icon": "gem",
+  "name": {
+   "pt": "Lágrima do Farol",
+   "en": "Lighthouse Tear",
+   "it": "Lacrima del Faro",
+   "es": "Lágrima del Faro",
+   "ja": "灯台の涙"
+  },
+  "desc": {
+   "pt": "Gota de vidro que pingou da lente quando o farol apagou. Aumenta permanentemente os atributos (+2 pontos).",
+   "en": "A glass drop that fell from the lens when the light went out. Permanently raises attributes (+2 points).",
+   "it": "Goccia di vetro caduta dalla lente quando il faro si spense. Aumenta per sempre gli attributi (+2 punti).",
+   "es": "Gota de vidrio que cayó de la lente cuando el faro se apagó. Aumenta para siempre los atributos (+2 puntos).",
+   "ja": "灯が消えた時レンズから落ちたガラスの滴。能力を永久に高める（+2ポイント）。"
+  },
+  "sell": 0,
+  "use": "field",
+  "target": "ally",
+  "effect": {
+   "bonus": {
+    "statPts": 2
+   }
+  }
+ }
+}

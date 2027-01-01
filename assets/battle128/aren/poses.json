@@ -1,0 +1,1 @@
+{"frame": 128, "foot_y": 123, "foot_x": 74, "facing": "left", "poses": ["corte1", "corte2", "corte3", "dano", "derrota", "giro", "golpe", "guarda", "magia1", "magia2", "magia3", "salto", "vitoria"], "sequences": {"ataque": ["guarda", "corte1", "corte2", "golpe", "corte3"], "magia": ["guarda", "magia1", "magia2", "magia3"]}}

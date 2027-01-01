@@ -1,0 +1,1748 @@
+{
+ "pg_intro": [
+  {
+   "flag": "pg_started"
+  },
+  {
+   "music": "town"
+  },
+  {
+   "narrate": {
+    "pt": "Algumas semanas depois da Festa da Aurora, Vila Aurora acorda com o som de martelos. Telhados novos, cercas novas, gente voltando para casa.",
+    "en": "A few weeks after the Aurora Festival, Aurora Village wakes to the sound of hammers. New roofs, new fences, people coming home.",
+    "it": "Qualche settimana dopo la Festa dell'Aurora, Villa Aurora si sveglia al suono dei martelli. Tetti nuovi, recinti nuovi, gente che torna a casa.",
+    "es": "Unas semanas después de la Fiesta de la Aurora, Villa Aurora despierta con el sonido de los martillos. Tejados nuevos, cercas nuevas, gente volviendo a casa.",
+    "ja": "オーロラ祭から数週間。村は槌音で目を覚ます。新しい屋根、新しい柵、帰ってくる人々。"
+   }
+  },
+  {
+   "say": "lyra",
+   "expr": "happy",
+   "text": {
+    "pt": "{hero}! Chegou carta da Mira, lá da Academia. Ela pediu que eu lesse com você.",
+    "en": "{hero}! A letter came from Mira at the Academy. She asked me to read it with you.",
+    "it": "{hero}! È arrivata una lettera di Mira dall'Accademia. Ha chiesto di leggerla con te.",
+    "es": "¡{hero}! Llegó carta de Mira, desde la Academia. Pidió que la leyera contigo.",
+    "ja": "{hero}！学院のミラから手紙が来たの。あなたと一緒に読んでって。"
+   }
+  },
+  {
+   "say": "lyra",
+   "expr": "neutral",
+   "text": {
+    "pt": "\"Analisei a cinza que sobrou nos telhados. Não é cinza de fogo. É luz mastigada. E os mapas antigos mostram uma terra além dos Picos Gélidos onde nunca caiu um floco sequer.\"",
+    "en": "\"I studied the ash left on the roofs. It is not fire ash. It is chewed light. And the old maps show a land beyond the Frostbitten Peaks where not a single flake ever fell.\"",
+    "it": "\"Ho analizzato la cenere rimasta sui tetti. Non è cenere di fuoco. È luce masticata. E le mappe antiche mostrano una terra oltre i Picchi Gelidi dove non è mai caduto un fiocco.\"",
+    "es": "\"Analicé la ceniza que quedó en los tejados. No es ceniza de fuego. Es luz masticada. Y los mapas antiguos muestran una tierra más allá de los Picos Gélidos donde nunca cayó ni un copo.\"",
+    "ja": "「屋根に残った灰を調べたわ。火の灰じゃない。噛み砕かれた光よ。古い地図には、凍てつく峰の向こうに一片の灰も降らなかった土地が描かれているの」"
+   }
+  },
+  {
+   "say": "aren",
+   "expr": "surprised",
+   "text": {
+    "pt": "Luz mastigada? Mas a cinza não era do Caelum?",
+    "en": "Chewed light? But wasn't the ash Caelum's?",
+    "it": "Luce masticata? Ma la cenere non era di Caelum?",
+    "es": "¿Luz masticada? ¿Pero la ceniza no era de Caelum?",
+    "ja": "噛み砕かれた光？でも灰はカエルムのものじゃなかったのか？"
+   }
+  },
+  {
+   "say": "lyra",
+   "expr": "sad",
+   "text": {
+    "pt": "Ele usou a cinza. Não a criou. Meu mestre falava de uma Torre no norte, onde as primeiras guardiãs aprenderam a acender o céu. Eu achava que era lenda.",
+    "en": "He used the ash. He didn't create it. My master spoke of a Tower in the north where the first guardians learned to light the sky. I thought it was a legend.",
+    "it": "L'ha usata. Non l'ha creata. Il mio maestro parlava di una Torre al nord, dove le prime guardiane impararono ad accendere il cielo. Credevo fosse una leggenda.",
+    "es": "Él usó la ceniza. No la creó. Mi maestro hablaba de una Torre en el norte, donde las primeras guardianas aprendieron a encender el cielo. Creía que era leyenda.",
+    "ja": "彼は灰を使っただけ。作ったんじゃない。師は北の塔の話をしていた。最初の守護者たちが空を灯すことを学んだ場所。伝説だと思っていたわ。"
+   }
+  },
+  {
+   "say": "lyra",
+   "expr": "determined",
+   "text": {
+    "pt": "Passei cinco anos dormindo num casulo, {hero}. Quero entender o que me prendeu. E quero fazer isso lutando ao seu lado, não esperando por você.",
+    "en": "I spent five years asleep in a cocoon, {hero}. I want to understand what held me. And I want to do it fighting at your side, not waiting for you.",
+    "it": "Ho passato cinque anni a dormire in un bozzolo, {hero}. Voglio capire cosa mi ha imprigionata. E voglio farlo combattendo al tuo fianco, non aspettandoti.",
+    "es": "Pasé cinco años dormida en un capullo, {hero}. Quiero entender qué me atrapó. Y quiero hacerlo luchando a tu lado, no esperándote.",
+    "ja": "五年も繭の中で眠っていたの、{hero}。私を縛ったものの正体を知りたい。今度は待つんじゃなく、あなたの隣で戦って。"
+   }
+  },
+  {
+   "say": "aren",
+   "expr": "happy",
+   "text": {
+    "pt": "Então vamos juntos. Dessa vez ninguém fica escondido.",
+    "en": "Then we go together. This time nobody stays hidden.",
+    "it": "Allora andiamo insieme. Stavolta nessuno resta nascosto.",
+    "es": "Entonces vamos juntos. Esta vez nadie se queda escondido.",
+    "ja": "なら一緒に行こう。今度は誰も隠れていない。"
+   }
+  },
+  {
+   "join": "lyra"
+  },
+  {
+   "postgame": "lyra"
+  },
+  {
+   "npcHide": "lyra_vila"
+  },
+  {
+   "npcHide": "lyra_casa"
+  },
+  {
+   "quest": "pg01_depois_aurora"
+  },
+  {
+   "say": "lyra",
+   "expr": "smirk",
+   "text": {
+    "pt": "A Ilsa está na praça leste com a Brisa. Se alguém consegue voar por cima dos Picos, é aquela grifo teimosa.",
+    "en": "Ilsa is in the east square with Brisa. If anyone can fly over the Peaks, it's that stubborn griffin.",
+    "it": "Ilsa è nella piazza est con Brisa. Se qualcuno può volare oltre i Picchi, è quella grifone testarda.",
+    "es": "Ilsa está en la plaza este con Brisa. Si alguien puede volar sobre los Picos, es esa grifo testaruda.",
+    "ja": "イルサが東の広場にブリーザといるわ。峰を越えて飛べるのは、あの頑固なグリフォンくらいよ。"
+   }
+  },
+  {
+   "title_card": {
+    "text": {
+     "pt": "Pós-jogo: O Mundo Depois da Aurora",
+     "en": "Post-game: The World After the Aurora",
+     "it": "Post-gioco: Il Mondo Dopo l'Aurora",
+     "es": "Posjuego: El Mundo Después de la Aurora",
+     "ja": "エピローグの先：オーロラのあとの世界"
+    }
+   }
+  }
+ ],
+ "pg_npc_ilsa_vila": [
+  {
+   "if": {
+    "flag": "pg_started"
+   },
+   "then": [
+    {
+     "say": "ilsa",
+     "expr": "neutral",
+     "text": {
+      "pt": "A Brisa não para de olhar para o norte desde a festa. Querem voar até o Planalto Boreal?",
+      "en": "Brisa hasn't stopped staring north since the festival. Want to fly to the Boreal Highlands?",
+      "it": "Brisa non smette di guardare a nord dalla festa. Volete volare all'Altopiano Boreale?",
+      "es": "Brisa no deja de mirar al norte desde la fiesta. ¿Queréis volar a la Meseta Boreal?",
+      "ja": "祭からずっとブリーザは北ばかり見てる。ボレアル高原まで飛ぶ？"
+     }
+    },
+    {
+     "choice": [
+      {
+       "text": {
+        "pt": "Voar para o norte",
+        "en": "Fly north",
+        "it": "Vola a nord",
+        "es": "Volar al norte",
+        "ja": "北へ飛ぶ"
+       },
+       "then": [
+        {
+         "narrate": {
+          "pt": "Brisa abre as asas. Os Picos Gélidos passam lá embaixo como dentes brancos, e depois... verde.",
+          "en": "Brisa spreads her wings. The Frostbitten Peaks pass below like white teeth, and then... green.",
+          "it": "Brisa apre le ali. I Picchi Gelidi passano sotto come denti bianchi, e poi... verde.",
+          "es": "Brisa abre las alas. Los Picos Gélidos pasan abajo como dientes blancos, y luego... verde.",
+          "ja": "ブリーザが翼を広げる。凍てつく峰が白い牙のように下を過ぎ、そして……緑。"
+         }
+        },
+        {
+         "flag": "pg_norte_aberto"
+        },
+        {
+         "warp": {
+          "map": "norte_claro",
+          "x": 23,
+          "y": 26,
+          "dir": "up"
+         }
+        }
+       ]
+      },
+      {
+       "text": {
+        "pt": "Agora não",
+        "en": "Not now",
+        "it": "Non ora",
+        "es": "Ahora no",
+        "ja": "今はいい"
+       },
+       "then": [
+        {
+         "say": "ilsa",
+         "expr": "smirk",
+         "text": {
+          "pt": "Ela espera. Grifos são pacientes. Eu não.",
+          "en": "She'll wait. Griffins are patient. I'm not.",
+          "it": "Lei aspetta. I grifoni sono pazienti. Io no.",
+          "es": "Ella espera. Los grifos son pacientes. Yo no.",
+          "ja": "あの子は待つ。グリフォンは辛抱強いの。私は違うけど。"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "else": [
+    {
+     "say": "ilsa",
+     "expr": "neutral",
+     "text": {
+      "pt": "A Brisa está descansando.",
+      "en": "Brisa is resting.",
+      "it": "Brisa sta riposando.",
+      "es": "Brisa está descansando.",
+      "ja": "ブリーザは休んでいる。"
+     }
+    }
+   ]
+  }
+ ],
+ "pg_npc_ilsa_norte": [
+  {
+   "say": "ilsa",
+   "expr": "happy",
+   "text": {
+    "pt": "O ar daqui é doce, não acha? Quer voltar para Vila Aurora? A passagem pelos Picos também está aberta, se preferir andar.",
+    "en": "The air here is sweet, isn't it? Want to go back to Aurora Village? The pass through the Peaks is open too, if you'd rather walk.",
+    "it": "L'aria qui è dolce, vero? Volete tornare a Villa Aurora? Il passo tra i Picchi è aperto, se preferite camminare.",
+    "es": "El aire aquí es dulce, ¿verdad? ¿Queréis volver a Villa Aurora? El paso por los Picos también está abierto, si preferís caminar.",
+    "ja": "ここの空気は甘いわね。村へ戻る？歩きたいなら峰の峠も開いてるわ。"
+   }
+  },
+  {
+   "choice": [
+    {
+     "text": {
+      "pt": "Voar para Vila Aurora",
+      "en": "Fly to Aurora Village",
+      "it": "Vola a Villa Aurora",
+      "es": "Volar a Villa Aurora",
+      "ja": "オーロラ村へ飛ぶ"
+     },
+     "then": [
+      {
+       "warp": {
+        "map": "vila_aurora",
+        "x": 30,
+        "y": 23,
+        "dir": "down"
+       }
+      }
+     ]
+    },
+    {
+     "text": {
+      "pt": "Ficar",
+      "en": "Stay",
+      "it": "Restare",
+      "es": "Quedarse",
+      "ja": "残る"
+     },
+     "then": []
+    }
+   ]
+  }
+ ],
+ "pg_norte_chegada": [
+  {
+   "flag": "pg_norte_aberto"
+  },
+  {
+   "narrate": {
+    "pt": "Não há cinza aqui. A grama é verde-azulada e o céu, mesmo de dia, guarda um fio de aurora.",
+    "en": "There is no ash here. The grass is blue-green, and the sky, even by day, keeps a thread of aurora.",
+    "it": "Qui non c'è cenere. L'erba è verde-azzurra e il cielo, anche di giorno, custodisce un filo d'aurora.",
+    "es": "Aquí no hay ceniza. La hierba es verdiazul y el cielo, incluso de día, guarda un hilo de aurora.",
+    "ja": "ここには灰がない。草は青緑で、昼の空にもオーロラの糸が残っている。"
+   }
+  },
+  {
+   "say": "lyra",
+   "expr": "surprised",
+   "text": {
+    "pt": "É como a Vila antes da Noite Cinzenta... Não. É mais antigo. Como se a cinza tivesse medo deste lugar.",
+    "en": "It's like the Village before the Grey Night... No. Older. As if the ash were afraid of this place.",
+    "it": "È come il Villaggio prima della Notte Grigia... No. Più antico. Come se la cenere avesse paura di questo posto.",
+    "es": "Es como la Villa antes de la Noche Gris... No. Más antiguo. Como si la ceniza le tuviera miedo a este lugar.",
+    "ja": "灰色の夜の前の村みたい……いいえ、もっと古い。灰がこの地を恐れているみたい。"
+   }
+  },
+  {
+   "say": "aren",
+   "expr": "determined",
+   "text": {
+    "pt": "Tem fumaça de lareira perto do lago. Alguém mora aqui.",
+    "en": "There's hearth smoke near the lake. Someone lives here.",
+    "it": "C'è fumo di camino vicino al lago. Qualcuno vive qui.",
+    "es": "Hay humo de chimenea cerca del lago. Alguien vive aquí.",
+    "ja": "湖のそばに炉の煙がある。誰か住んでるんだ。"
+   }
+  },
+  {
+   "unlockFastTravel": true
+  }
+ ],
+ "pg_torre_selada": [
+  {
+   "narrate": {
+    "pt": "A porta da Torre não tem fechadura. Tem seis marcas vazias e uma frase: \"Só quem carregou luz pode subir.\"",
+    "en": "The Tower door has no lock. It has six empty marks and a phrase: \"Only those who carried light may climb.\"",
+    "it": "La porta della Torre non ha serratura. Ha sei segni vuoti e una frase: \"Solo chi ha portato luce può salire.\"",
+    "es": "La puerta de la Torre no tiene cerradura. Tiene seis marcas vacías y una frase: \"Solo quien cargó luz puede subir.\"",
+    "ja": "塔の扉に錠はない。六つの空の刻印と一文。「光を運んだ者のみ登れ」"
+   }
+  }
+ ],
+ "pg_npc_oriana": [
+  {
+   "if": {
+    "flag": "pg_oriana_conheceu",
+    "is": false
+   },
+   "then": [
+    {
+     "say": "oriana",
+     "expr": "neutral",
+     "text": {
+      "pt": "Duas crianças de Vila Aurora... e uma delas carrega o canto de uma guardiã. Eu sou Oriana. Vigio a Torre da Aurora desde antes de a cinza ter nome.",
+      "en": "Two children from Aurora Village... and one carries a guardian's song. I am Oriana. I have watched the Aurora Tower since before ash had a name.",
+      "it": "Due ragazzi di Villa Aurora... e una porta il canto di una guardiana. Sono Oriana. Veglio sulla Torre dell'Aurora da prima che la cenere avesse un nome.",
+      "es": "Dos chicos de Villa Aurora... y una lleva el canto de una guardiana. Soy Oriana. Vigilo la Torre de la Aurora desde antes de que la ceniza tuviera nombre.",
+      "ja": "オーロラ村の子が二人……一人は守護者の歌を宿している。私はオリアナ。灰に名がつく前からオーロラの塔を見守ってきた。"
+     }
+    },
+    {
+     "say": "lyra",
+     "expr": "surprised",
+     "text": {
+      "pt": "A senhora conheceu meu mestre?",
+      "en": "Did you know my master?",
+      "it": "Conoscevate il mio maestro?",
+      "es": "¿Conoció a mi maestro?",
+      "ja": "私の師をご存じなのですか？"
+     }
+    },
+    {
+     "say": "oriana",
+     "expr": "sad",
+     "text": {
+      "pt": "Conheci o Caelum quando ele ainda tinha medo do escuro. Ele queria salvar o céu. Esqueceu que o céu não precisa de um dono.",
+      "en": "I knew Caelum when he was still afraid of the dark. He wanted to save the sky. He forgot the sky needs no owner.",
+      "it": "Ho conosciuto Caelum quando aveva ancora paura del buio. Voleva salvare il cielo. Ha dimenticato che il cielo non ha bisogno di un padrone.",
+      "es": "Conocí a Caelum cuando aún temía a la oscuridad. Quería salvar el cielo. Olvidó que el cielo no necesita dueño.",
+      "ja": "闇を怖がっていた頃のカエルムを知っている。彼は空を救いたかった。空に主はいらないことを忘れてね。"
+     }
+    },
+    {
+     "say": "oriana",
+     "expr": "neutral",
+     "text": {
+      "pt": "A cinza nasce num poço a noroeste daqui, depois das pedras. O Poço da Primeira Cinza. Algo lá embaixo come a luz e cospe o que sobra. A Torre só se abre para quem descer e voltar.",
+      "en": "The ash is born in a well northwest of here, past the rocks. The Well of the First Ash. Something down there eats light and spits out what's left. The Tower opens only for those who go down and come back.",
+      "it": "La cenere nasce in un pozzo a nord-ovest, oltre le rocce. Il Pozzo della Prima Cenere. Qualcosa laggiù mangia la luce e sputa ciò che resta. La Torre si apre solo a chi scende e torna.",
+      "es": "La ceniza nace en un pozo al noroeste, tras las rocas. El Pozo de la Primera Ceniza. Algo allá abajo come la luz y escupe lo que sobra. La Torre solo se abre a quien baja y vuelve.",
+      "ja": "灰はここから北西、岩の向こうの井戸で生まれる。最初の灰の井戸。底で何かが光を喰らい、残りを吐き出す。塔は降りて戻った者にだけ開く。"
+     }
+    },
+    {
+     "flag": "pg_oriana_conheceu"
+    },
+    {
+     "shop": "loja_boreal"
+    }
+   ],
+   "else": [
+    {
+     "if": {
+      "flag": "pg_sentinela_vencida"
+     },
+     "then": [
+      {
+       "script": "pg_capitulo_fim"
+      }
+     ],
+     "else": [
+      {
+       "say": "oriana",
+       "expr": "neutral",
+       "text": {
+        "pt": "O Poço fica a noroeste, dentro do círculo de pedras. Leve elixires. A fome lá embaixo não tem modos.",
+        "en": "The Well is northwest, inside the ring of stones. Bring elixirs. The hunger down there has no manners.",
+        "it": "Il Pozzo è a nord-ovest, dentro il cerchio di pietre. Portate elisir. La fame laggiù non ha buone maniere.",
+        "es": "El Pozo está al noroeste, dentro del círculo de piedras. Llevad elixires. El hambre de allá abajo no tiene modales.",
+        "ja": "井戸は北西、石の輪の中。エリクサーを持っていきなさい。底の飢えは礼儀を知らない。"
+       }
+      },
+      {
+       "shop": "loja_boreal"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "pg_capitulo_fim": [
+  {
+   "say": "lyra",
+   "expr": "sad",
+   "text": {
+    "pt": "Oriana... no fundo do poço havia um mural. Uma boca enorme comendo auroras, uma depois da outra. E a cinza caindo do canto da boca, como migalhas.",
+    "en": "Oriana... at the bottom of the well there was a mural. A huge mouth eating auroras, one after another. And ash falling from the corner of its mouth, like crumbs.",
+    "it": "Oriana... in fondo al pozzo c'era un murale. Una bocca enorme che mangiava aurore, una dopo l'altra. E la cenere cadeva dall'angolo della bocca, come briciole.",
+    "es": "Oriana... en el fondo del pozo había un mural. Una boca enorme comiendo auroras, una tras otra. Y la ceniza cayendo de la comisura, como migajas.",
+    "ja": "オリアナ……井戸の底に壁画があったの。巨大な口がオーロラを次々と喰らって、口の端から灰がこぼれてた。パン屑みたいに。"
+   }
+  },
+  {
+   "say": "oriana",
+   "expr": "sad",
+   "text": {
+    "pt": "O Devorador de Auroras. Então ele acordou de novo. Toda a cinza do mundo é o que ele não conseguiu engolir. Caelum tentou alimentar o céu com corações. O Devorador só aprendeu a querer mais.",
+    "en": "The Aurora Eater. So it woke again. All the world's ash is what it couldn't swallow. Caelum tried to feed the sky with hearts. The Eater only learned to want more.",
+    "it": "Il Divoratore di Aurore. Dunque si è risvegliato. Tutta la cenere del mondo è ciò che non è riuscito a inghiottire. Caelum ha provato a nutrire il cielo con dei cuori. Il Divoratore ha solo imparato a volerne di più.",
+    "es": "El Devorador de Auroras. Así que despertó otra vez. Toda la ceniza del mundo es lo que no pudo tragar. Caelum intentó alimentar el cielo con corazones. El Devorador solo aprendió a querer más.",
+    "ja": "オーロラを喰らうもの。やはり再び目覚めたか。世界の灰は奴が呑み込めなかった残り。カエルムは心で空を養おうとした。喰らうものはさらに欲することを覚えただけだ。"
+   }
+  },
+  {
+   "say": "oriana",
+   "expr": "determined",
+   "text": {
+    "pt": "A Torre da Aurora foi construída em cima dele, com seis selos. Abro a porta para vocês. Lá dentro há três provas. Prata e ouro em cada uma. Quando os seis selos brilharem, a escada até a fome se abre.",
+    "en": "The Aurora Tower was built on top of it, with six seals. I'll open the door for you. Inside are three trials. Silver and gold in each. When all six seals shine, the stairs down to the hunger open.",
+    "it": "La Torre dell'Aurora fu costruita sopra di lui, con sei sigilli. Vi apro la porta. Dentro ci sono tre prove. Argento e oro in ciascuna. Quando i sei sigilli brilleranno, la scala verso la fame si aprirà.",
+    "es": "La Torre de la Aurora fue construida encima de él, con seis sellos. Os abro la puerta. Dentro hay tres pruebas. Plata y oro en cada una. Cuando los seis sellos brillen, se abrirá la escalera hacia el hambre.",
+    "ja": "オーロラの塔は奴の上に六つの印とともに建てられた。扉を開けよう。中には三つの試練。それぞれに銀と金。六つの印が輝けば、飢えへの階段が開く。"
+   }
+  },
+  {
+   "say": "lyra",
+   "expr": "neutral",
+   "text": {
+    "pt": "Tem mais uma coisa. Desde o poço eu sinto ecos. A cinza lembra de quem enfrentamos: o lobo, o golem, o capitão... e eu mesma. Estão nos lugares antigos, esperando.",
+    "en": "There's one more thing. Since the well I feel echoes. The ash remembers those we fought: the wolf, the golem, the captain... and me. They're in the old places, waiting.",
+    "it": "C'è un'altra cosa. Dal pozzo sento degli echi. La cenere ricorda chi abbiamo affrontato: il lupo, il golem, il capitano... e me stessa. Sono nei luoghi antichi, ad aspettare.",
+    "es": "Hay algo más. Desde el pozo siento ecos. La ceniza recuerda a quienes enfrentamos: el lobo, el gólem, el capitán... y a mí misma. Están en los lugares antiguos, esperando.",
+    "ja": "もう一つあるの。井戸から戻って、残響を感じる。灰は私たちが戦った相手を覚えてる。狼、ゴーレム、隊長……そして私自身。昔の場所で待ってるわ。"
+   }
+  },
+  {
+   "say": "aren",
+   "expr": "determined",
+   "text": {
+    "pt": "Então a gente apaga os ecos, sobe a Torre e termina o que a cinza começou.",
+    "en": "Then we silence the echoes, climb the Tower and finish what the ash started.",
+    "it": "Allora spegniamo gli echi, saliamo la Torre e finiamo ciò che la cenere ha cominciato.",
+    "es": "Entonces apagamos los ecos, subimos la Torre y terminamos lo que empezó la ceniza.",
+    "ja": "なら残響を鎮めて、塔を登って、灰が始めたことを終わらせよう。"
+   }
+  },
+  {
+   "give": {
+    "item": "cetro_boreal",
+    "count": 1
+   }
+  },
+  {
+   "say": "oriana",
+   "expr": "happy",
+   "text": {
+    "pt": "Lyra. Este cetro era seu, no fim do treino. Guardei por cinco anos. Acho que agora o treino terminou.",
+    "en": "Lyra. This scepter was yours, at the end of training. I kept it for five years. I think training is over now.",
+    "it": "Lyra. Questo scettro era tuo, alla fine dell'addestramento. L'ho custodito per cinque anni. Credo che ora l'addestramento sia finito.",
+    "es": "Lyra. Este cetro era tuyo, al terminar el entrenamiento. Lo guardé cinco años. Creo que ahora el entrenamiento terminó.",
+    "ja": "リラ。修行の終わりに渡すはずだった杖だ。五年守っていた。もう修行は終わったと思う。"
+   }
+  },
+  {
+   "flag": "pg_torre_aberta"
+  },
+  {
+   "flag": "pg_capitulo_fim"
+  },
+  {
+   "journal": "j_pg_norte"
+  },
+  {
+   "quest": "pg02_torre_aurora"
+  },
+  {
+   "quest": "pg03_ecos"
+  },
+  {
+   "music": "title"
+  },
+  {
+   "narrate": {
+    "pt": "Naquela noite, a aurora do norte se dobra sobre a Torre como uma mão sobre uma vela. Lyra canta baixinho. Pela primeira vez, ninguém pede que ela pare.",
+    "en": "That night, the northern aurora bends over the Tower like a hand over a candle. Lyra sings softly. For the first time, nobody asks her to stop.",
+    "it": "Quella notte, l'aurora del nord si piega sulla Torre come una mano su una candela. Lyra canta piano. Per la prima volta, nessuno le chiede di smettere.",
+    "es": "Esa noche, la aurora del norte se inclina sobre la Torre como una mano sobre una vela. Lyra canta bajito. Por primera vez, nadie le pide que pare.",
+    "ja": "その夜、北のオーロラは蝋燭を囲う手のように塔の上に屈む。リラが静かに歌う。初めて、誰も止めてとは言わない。"
+   }
+  },
+  {
+   "title_card": {
+    "text": {
+     "pt": "Fim do capítulo: O Mundo Depois da Aurora",
+     "en": "End of chapter: The World After the Aurora",
+     "it": "Fine del capitolo: Il Mondo Dopo l'Aurora",
+     "es": "Fin del capítulo: El Mundo Después de la Aurora",
+     "ja": "章の終わり：オーロラのあとの世界"
+    }
+   }
+  },
+  {
+   "music": "field"
+  },
+  {
+   "save": true
+  }
+ ],
+ "pg_npc_oriana_torre": [
+  {
+   "if": {
+    "quest": "pg05_desejo",
+    "status": "none"
+   },
+   "then": [
+    {
+     "say": "oriana",
+     "expr": "neutral",
+     "text": {
+      "pt": "Mais uma coisa. Cada centelha de aurora que vocês trouxerem guarda um pedacinho de céu. Três delas, no altar ao meu lado, realizam um desejo. Eu mesma fiz um, há muito tempo.",
+      "en": "One more thing. Every aurora spark you bring holds a little piece of sky. Three of them, on the altar beside me, grant a wish. I made one myself, long ago.",
+      "it": "Un'ultima cosa. Ogni scintilla d'aurora che portate custodisce un pezzetto di cielo. Tre di esse, sull'altare accanto a me, esaudiscono un desiderio. Ne ho espresso uno anch'io, tanto tempo fa.",
+      "es": "Una cosa más. Cada chispa de aurora que traigáis guarda un trocito de cielo. Tres de ellas, en el altar a mi lado, conceden un deseo. Yo misma pedí uno, hace mucho.",
+      "ja": "もう一つ。持ち帰るオーロラの火花には小さな空のかけらが宿る。三つを私の隣の祭壇に捧げれば願いが叶う。私も昔、一つ願った。"
+     }
+    },
+    {
+     "quest": "pg05_desejo"
+    }
+   ]
+  },
+  {
+   "say": "oriana",
+   "expr": "neutral",
+   "text": {
+    "pt": "Três provas, seis selos. Toque nos cristais para começar. Quer saber algo?",
+    "en": "Three trials, six seals. Touch the crystals to begin. Anything you want to know?",
+    "it": "Tre prove, sei sigilli. Tocca i cristalli per iniziare. Vuoi sapere qualcosa?",
+    "es": "Tres pruebas, seis sellos. Toca los cristales para empezar. ¿Quieres saber algo?",
+    "ja": "三つの試練、六つの印。水晶に触れれば始まる。何か聞きたいか？"
+   }
+  },
+  {
+   "choice": [
+    {
+     "text": {
+      "pt": "Ver os selos",
+      "en": "See the seals",
+      "it": "Vedere i sigilli",
+      "es": "Ver los sellos",
+      "ja": "印を見る"
+     },
+     "then": [
+      {
+       "postgame": "seals"
+      }
+     ]
+    },
+    {
+     "text": {
+      "pt": "Comprar provisões",
+      "en": "Buy provisions",
+      "it": "Comprare provviste",
+      "es": "Comprar provisiones",
+      "ja": "備えを買う"
+     },
+     "then": [
+      {
+       "shop": "loja_boreal"
+      }
+     ]
+    },
+    {
+     "text": {
+      "pt": "Herói+",
+      "en": "Hero+",
+      "it": "Eroe+",
+      "es": "Héroe+",
+      "ja": "ヒーロー＋"
+     },
+     "then": [
+      {
+       "postgame": "ngplus"
+      }
+     ]
+    },
+    {
+     "text": {
+      "pt": "Nada",
+      "en": "Nothing",
+      "it": "Niente",
+      "es": "Nada",
+      "ja": "何も"
+     },
+     "then": []
+    }
+   ]
+  }
+ ],
+ "pg_prova_forja": [
+  {
+   "postgame": "trial",
+   "id": "forja"
+  }
+ ],
+ "pg_prova_corredor": [
+  {
+   "postgame": "trial",
+   "id": "corredor"
+  }
+ ],
+ "pg_prova_escalada": [
+  {
+   "postgame": "trial",
+   "id": "escalada"
+  }
+ ],
+ "pg_quadro_selos": [
+  {
+   "postgame": "seals"
+  }
+ ],
+ "pg_altar": [
+  {
+   "narrate": {
+    "pt": "Um altar de pedra clara, com três concavidades do tamanho de uma centelha.",
+    "en": "An altar of pale stone with three hollows the size of a spark.",
+    "it": "Un altare di pietra chiara con tre incavi grandi come una scintilla.",
+    "es": "Un altar de piedra clara con tres huecos del tamaño de una chispa.",
+    "ja": "火花ほどの窪みが三つある、淡い石の祭壇。"
+   }
+  },
+  {
+   "postgame": "wish"
+  }
+ ],
+ "pg_porta_0": [
+  {
+   "postgame": "door",
+   "i": 0
+  }
+ ],
+ "pg_dica_0": [
+  {
+   "postgame": "hint",
+   "i": 0
+  }
+ ],
+ "pg_porta_1": [
+  {
+   "postgame": "door",
+   "i": 1
+  }
+ ],
+ "pg_dica_1": [
+  {
+   "postgame": "hint",
+   "i": 1
+  }
+ ],
+ "pg_porta_2": [
+  {
+   "postgame": "door",
+   "i": 2
+  }
+ ],
+ "pg_dica_2": [
+  {
+   "postgame": "hint",
+   "i": 2
+  }
+ ],
+ "pg_corredor_saida": [
+  {
+   "postgame": "leave"
+  }
+ ],
+ "pg_torre_recuperar": [
+  {
+   "postgame": "recover"
+  }
+ ],
+ "pg_abismo_selado": [
+  {
+   "narrate": {
+    "pt": "A escada desce para uma escuridão que respira. Seis selos apagados a fecham.",
+    "en": "The stairs descend into a darkness that breathes. Six dim seals hold it shut.",
+    "it": "La scala scende in un buio che respira. Sei sigilli spenti la chiudono.",
+    "es": "La escalera baja a una oscuridad que respira. Seis sellos apagados la cierran.",
+    "ja": "階段は息をする闇へ下っている。消えた六つの印が塞いでいる。"
+   }
+  },
+  {
+   "postgame": "seals"
+  }
+ ],
+ "pg_npc_lenhador": [
+  {
+   "say": "aldeao",
+   "expr": "happy",
+   "text": {
+    "pt": "Madeira boreal não apodrece e não pega cinza. Se alguém lá do sul precisar, a pilha atrás da casa da Oriana é de quem pedir com educação.",
+    "en": "Boreal timber doesn't rot and doesn't catch ash. If someone down south needs it, the pile behind Oriana's house is for whoever asks politely.",
+    "it": "Il legno boreale non marcisce e non prende cenere. Se qualcuno al sud ne ha bisogno, la catasta dietro la casa di Oriana è di chi chiede con garbo.",
+    "es": "La madera boreal no se pudre ni coge ceniza. Si alguien del sur la necesita, la pila tras la casa de Oriana es de quien la pida con educación.",
+    "ja": "ボレアル材は腐らず灰もつかない。南で要る人がいるなら、オリアナの家の裏の薪の山は丁寧に頼めば誰のものでもいい。"
+   }
+  }
+ ],
+ "pg_pilha_madeira": [
+  {
+   "if": [
+    {
+     "quest": "pg06_telhas",
+     "status": "active"
+    },
+    {
+     "flag": "pg_madeira_pega",
+     "is": false
+    }
+   ],
+   "then": [
+    {
+     "narrate": {
+      "pt": "Você separa três tábuas boas da pilha. Ninguém reclama. Uma coruja olha feio.",
+      "en": "You pick three good planks from the pile. Nobody complains. An owl glares.",
+      "it": "Scegli tre assi buone dalla catasta. Nessuno protesta. Un gufo ti guarda storto.",
+      "es": "Separas tres tablas buenas de la pila. Nadie se queja. Un búho te mira mal.",
+      "ja": "山から良い板を三枚選ぶ。誰も文句は言わない。フクロウだけが睨む。"
+     }
+    },
+    {
+     "give": {
+      "item": "madeira_boreal",
+      "count": 3
+     }
+    },
+    {
+     "flag": "pg_madeira_pega"
+    }
+   ],
+   "else": [
+    {
+     "narrate": {
+      "pt": "Uma pilha de madeira boreal, clara e cheirosa.",
+      "en": "A pile of boreal timber, pale and fragrant.",
+      "it": "Una catasta di legno boreale, chiaro e profumato.",
+      "es": "Una pila de madera boreal, clara y fragante.",
+      "ja": "淡く香るボレアル材の山。"
+     }
+    }
+   ]
+  }
+ ],
+ "pg_poco_entrada": [
+  {
+   "narrate": {
+    "pt": "O ar fica grosso. A cinza aqui não cai: ela sobe, devagar, do fundo do poço.",
+    "en": "The air thickens. The ash here doesn't fall: it rises, slowly, from the bottom of the well.",
+    "it": "L'aria si fa densa. Qui la cenere non cade: sale, piano, dal fondo del pozzo.",
+    "es": "El aire se espesa. Aquí la ceniza no cae: sube, despacio, desde el fondo del pozo.",
+    "ja": "空気が重くなる。ここの灰は降らない。井戸の底からゆっくり昇ってくる。"
+   }
+  },
+  {
+   "say": "lyra",
+   "expr": "determined",
+   "text": {
+    "pt": "Fique perto, {hero}. Se eu ouvir a canção ao contrário de novo, me segure.",
+    "en": "Stay close, {hero}. If I hear the song backwards again, hold on to me.",
+    "it": "Restami vicino, {hero}. Se sento di nuovo la canzone al contrario, tienimi.",
+    "es": "Quédate cerca, {hero}. Si vuelvo a oír la canción al revés, sujétame.",
+    "ja": "近くにいて、{hero}。また逆さまの歌が聞こえたら、私をつかまえて。"
+   }
+  }
+ ],
+ "pg_poco_mural": [
+  {
+   "narrate": {
+    "pt": "O mural mostra uma boca do tamanho de um céu. Ela engole auroras como quem bebe água. Embaixo, guardiãs empilham seis selos sobre ela. No canto, um gato malhado conta nos dedos: oito.",
+    "en": "The mural shows a mouth the size of a sky. It swallows auroras like water. Below, guardians stack six seals upon it. In the corner, a tabby cat counts on its paws: eight.",
+    "it": "Il murale mostra una bocca grande come un cielo. Inghiotte aurore come acqua. Sotto, guardiane impilano sei sigilli sopra di essa. In un angolo, un gatto tigrato conta sulle zampe: otto.",
+    "es": "El mural muestra una boca del tamaño de un cielo. Traga auroras como agua. Debajo, guardianas apilan seis sellos sobre ella. En una esquina, un gato atigrado cuenta con las patas: ocho.",
+    "ja": "壁画には空ほどの口が描かれ、水のようにオーロラを呑む。下では守護者たちが六つの印を積み上げる。隅で縞猫が肉球で数える。八。"
+   }
+  }
+ ],
+ "pg_sentinela": [
+  {
+   "shake": 0.5
+  },
+  {
+   "narrate": {
+    "pt": "A estátua abre olhos de luz roubada.",
+    "en": "The statue opens eyes of stolen light.",
+    "it": "La statua apre occhi di luce rubata.",
+    "es": "La estatua abre ojos de luz robada.",
+    "ja": "像が盗んだ光の目を開く。"
+   }
+  },
+  {
+   "battle": {
+    "enemies": [
+     "sentinela_primeva"
+    ],
+    "boss": true,
+    "bg": "void",
+    "canFlee": false
+   },
+   "win": [
+    {
+     "flag": "pg_sentinela_vencida"
+    },
+    {
+     "narrate": {
+      "pt": "A Sentinela se desfaz em pó claro. O mural ao fundo fica visível pela primeira vez em séculos.",
+      "en": "The Sentinel crumbles into pale dust. The mural behind it is visible for the first time in centuries.",
+      "it": "La Sentinella si sbriciola in polvere chiara. Il murale dietro è visibile per la prima volta da secoli.",
+      "es": "El Centinela se deshace en polvo claro. El mural del fondo se ve por primera vez en siglos.",
+      "ja": "番人は淡い塵となって崩れた。奥の壁画が数百年ぶりに姿を見せる。"
+     }
+    },
+    {
+     "say": "lyra",
+     "expr": "sad",
+     "text": {
+      "pt": "Precisamos contar isso à Oriana. E eu preciso ler esse mural com calma.",
+      "en": "We need to tell Oriana. And I need to read that mural carefully.",
+      "it": "Dobbiamo dirlo a Oriana. E devo leggere quel murale con calma.",
+      "es": "Tenemos que contárselo a Oriana. Y necesito leer ese mural con calma.",
+      "ja": "オリアナに伝えなきゃ。それに、あの壁画をちゃんと読みたい。"
+     }
+    }
+   ],
+   "lose": []
+  }
+ ],
+ "pg_eco_lobo": [
+  {
+   "narrate": {
+    "pt": "Uma silhueta de cinza com olhos acesos espera na clareira. Ela rosna com a voz do Lobo Alfa.",
+    "en": "An ash silhouette with glowing eyes waits in the clearing. It growls with the Alpha Wolf's voice.",
+    "it": "Una sagoma di cenere con occhi accesi aspetta nella radura. Ringhia con la voce del Lupo Alfa.",
+    "es": "Una silueta de ceniza con ojos encendidos espera en el claro. Gruñe con la voz del Lobo Alfa.",
+    "ja": "光る目の灰の影が空き地で待つ。アルファウルフの声で唸る。"
+   }
+  },
+  {
+   "say": "lyra",
+   "expr": "determined",
+   "text": {
+    "pt": "É só lembrança, mas lembrança morde. Vamos!",
+    "en": "It's only memory, but memory bites. Let's go!",
+    "it": "È solo ricordo, ma il ricordo morde. Andiamo!",
+    "es": "Es solo recuerdo, pero el recuerdo muerde. ¡Vamos!",
+    "ja": "ただの記憶。でも記憶は噛みつくわ。行くよ！"
+   }
+  },
+  {
+   "battle": {
+    "enemies": [
+     "eco_lobo_alfa"
+    ],
+    "boss": true,
+    "bg": "void",
+    "canFlee": true
+   },
+   "win": [
+    {
+     "flag": "pg_eco_lobo"
+    },
+    {
+     "give": {
+      "item": "centelha_aurora",
+      "count": 1
+     }
+    },
+    {
+     "narrate": {
+      "pt": "O eco se desfaz. O bosque fica em silêncio, um silêncio bom.",
+      "en": "The echo dissolves. The forest falls silent, a good silence.",
+      "it": "L'eco si dissolve. Il bosco tace, un silenzio buono.",
+      "es": "El eco se deshace. El bosque queda en silencio, un buen silencio.",
+      "ja": "残響は消え、森に良い静けさが戻る。"
+     }
+    }
+   ],
+   "lose": []
+  }
+ ],
+ "pg_eco_golem": [
+  {
+   "narrate": {
+    "pt": "Cristais escuros se juntam no centro da caverna e tomam a forma do golem.",
+    "en": "Dark crystals gather in the cave's heart and take the golem's shape.",
+    "it": "Cristalli scuri si radunano al centro della caverna e prendono la forma del golem.",
+    "es": "Cristales oscuros se juntan en el centro de la cueva y toman la forma del gólem.",
+    "ja": "暗い結晶が洞窟の中心に集まり、ゴーレムの形をとる。"
+   }
+  },
+  {
+   "say": "lyra",
+   "expr": "determined",
+   "text": {
+    "pt": "A fraqueza dele vai mudar no meio da luta. Preste atenção na cor dos cristais!",
+    "en": "Its weakness will shift mid-fight. Watch the crystals' colour!",
+    "it": "La sua debolezza cambierà durante lo scontro. Guarda il colore dei cristalli!",
+    "es": "¡Su debilidad cambiará en plena pelea. Fíjate en el color de los cristales!",
+    "ja": "戦いの途中で弱点が変わるわ。結晶の色を見て！"
+   }
+  },
+  {
+   "battle": {
+    "enemies": [
+     "eco_golem"
+    ],
+    "boss": true,
+    "bg": "void",
+    "canFlee": true
+   },
+   "win": [
+    {
+     "flag": "pg_eco_golem"
+    },
+    {
+     "give": {
+      "item": "centelha_aurora",
+      "count": 1
+     }
+    },
+    {
+     "narrate": {
+      "pt": "Os cristais voltam a cantar limpos, como no dia em que a Mira os ouviu pela primeira vez.",
+      "en": "The crystals sing clean again, like the day Mira first heard them.",
+      "it": "I cristalli tornano a cantare puliti, come il giorno in cui Mira li sentì per la prima volta.",
+      "es": "Los cristales vuelven a cantar limpios, como el día en que Mira los oyó por primera vez.",
+      "ja": "結晶は再び澄んだ音で歌う。ミラが初めて聴いた日のように。"
+     }
+    }
+   ],
+   "lose": []
+  }
+ ],
+ "pg_eco_varrick": [
+  {
+   "narrate": {
+    "pt": "No salão do trono, uma armadura vazia ergue a espada. \"Ordens são ordens\", diz ninguém.",
+    "en": "In the throne hall, an empty armor raises its sword. \"Orders are orders,\" says no one.",
+    "it": "Nella sala del trono, un'armatura vuota alza la spada. \"Gli ordini sono ordini\", dice nessuno.",
+    "es": "En el salón del trono, una armadura vacía alza la espada. \"Las órdenes son órdenes\", dice nadie.",
+    "ja": "玉座の間で空の鎧が剣を掲げる。「命令は命令だ」と、誰でもない声が言う。"
+   }
+  },
+  {
+   "say": "lyra",
+   "expr": "determined",
+   "text": {
+    "pt": "O verdadeiro Varrick mudou de ideia no fim. O eco não sabe disso.",
+    "en": "The real Varrick changed his mind in the end. The echo doesn't know that.",
+    "it": "Il vero Varrick alla fine ha cambiato idea. L'eco non lo sa.",
+    "es": "El verdadero Varrick cambió de idea al final. El eco no lo sabe.",
+    "ja": "本物のヴァリックは最後に考えを改めた。残響はそれを知らない。"
+   }
+  },
+  {
+   "battle": {
+    "enemies": [
+     "eco_varrick"
+    ],
+    "boss": true,
+    "bg": "void",
+    "canFlee": true
+   },
+   "win": [
+    {
+     "flag": "pg_eco_varrick"
+    },
+    {
+     "give": {
+      "item": "centelha_aurora",
+      "count": 1
+     }
+    },
+    {
+     "narrate": {
+      "pt": "A armadura cai, oca. Na Fortaleza, alguém finalmente baixa a bandeira rubra.",
+      "en": "The armor falls, hollow. In the Fortress, someone finally lowers the crimson banner.",
+      "it": "L'armatura cade, vuota. Nella Fortezza, qualcuno finalmente ammaina il vessillo cremisi.",
+      "es": "La armadura cae, hueca. En la Fortaleza, alguien por fin arría la bandera carmesí.",
+      "ja": "鎧は空洞のまま崩れる。砦では、ついに誰かが紅の旗を降ろす。"
+     }
+    }
+   ],
+   "lose": []
+  }
+ ],
+ "pg_eco_lyra": [
+  {
+   "narrate": {
+    "pt": "Diante do casulo vazio, uma Lyra de cinza abre os olhos. Ela canta a canção de ninar ao contrário.",
+    "en": "Before the empty cocoon, an ash Lyra opens her eyes. She sings the lullaby backwards.",
+    "it": "Davanti al bozzolo vuoto, una Lyra di cenere apre gli occhi. Canta la ninna nanna al contrario.",
+    "es": "Ante el capullo vacío, una Lyra de ceniza abre los ojos. Canta la canción de cuna al revés.",
+    "ja": "空の繭の前で、灰のリラが目を開く。子守歌を逆さまに歌う。"
+   }
+  },
+  {
+   "say": "lyra",
+   "expr": "determined",
+   "text": {
+    "pt": "Essa sou eu, do jeito que eu tinha medo de ficar. Me ajude a terminar isso, {hero}.",
+    "en": "That's me, the way I feared I'd become. Help me end this, {hero}.",
+    "it": "Quella sono io, come temevo di diventare. Aiutami a finire, {hero}.",
+    "es": "Esa soy yo, como temía llegar a ser. Ayúdame a terminar con esto, {hero}.",
+    "ja": "あれは私。なってしまうのが怖かった私。終わらせるのを手伝って、{hero}。"
+   }
+  },
+  {
+   "battle": {
+    "enemies": [
+     "eco_lyra"
+    ],
+    "boss": true,
+    "bg": "void",
+    "canFlee": true
+   },
+   "win": [
+    {
+     "flag": "pg_eco_lyra"
+    },
+    {
+     "give": {
+      "item": "centelha_aurora",
+      "count": 1
+     }
+    },
+    {
+     "narrate": {
+      "pt": "O eco sorri antes de sumir. Lyra respira fundo e, pela primeira vez, canta a canção inteira do jeito certo.",
+      "en": "The echo smiles before fading. Lyra breathes deep and, for the first time, sings the whole song the right way.",
+      "it": "L'eco sorride prima di svanire. Lyra respira a fondo e, per la prima volta, canta tutta la canzone nel verso giusto.",
+      "es": "El eco sonríe antes de desaparecer. Lyra respira hondo y, por primera vez, canta la canción entera del derecho.",
+      "ja": "残響は微笑んで消える。リラは深く息を吸い、初めて歌を正しく最後まで歌う。"
+     }
+    }
+   ],
+   "lose": []
+  }
+ ],
+ "pg_eco_caelum": [
+  {
+   "narrate": {
+    "pt": "No altar do Santuário, a cinza forma um monge de costas. Quando ele se vira, não tem rosto, só a frase: \"A aurora sempre pede um guardião.\"",
+    "en": "At the Sanctum's altar, the ash forms a monk with his back turned. When he turns, there's no face, only the phrase: \"The aurora always asks for a guardian.\"",
+    "it": "All'altare del Santuario, la cenere forma un monaco di spalle. Quando si volta, non ha volto, solo la frase: \"L'aurora chiede sempre un guardiano.\"",
+    "es": "En el altar del Santuario, la ceniza forma un monje de espaldas. Al girarse no tiene rostro, solo la frase: \"La aurora siempre pide un guardián.\"",
+    "ja": "聖域の祭壇で、灰が背を向けた修道士の形をとる。振り向いても顔はなく、「オーロラは常に守護者を求める」という言葉だけ。"
+   }
+  },
+  {
+   "say": "lyra",
+   "expr": "determined",
+   "text": {
+    "pt": "Não pede mais. Agora o céu tem vários. Vamos mostrar isso ao eco.",
+    "en": "Not anymore. The sky has many now. Let's show the echo.",
+    "it": "Non più. Ora il cielo ne ha tanti. Mostriamolo all'eco.",
+    "es": "Ya no. Ahora el cielo tiene muchos. Enseñémoselo al eco.",
+    "ja": "もう求めない。空には今、たくさんの守護者がいる。残響に教えてあげよう。"
+   }
+  },
+  {
+   "battle": {
+    "enemies": [
+     "eco_caelum"
+    ],
+    "boss": true,
+    "bg": "void",
+    "canFlee": true
+   },
+   "win": [
+    {
+     "flag": "pg_eco_caelum"
+    },
+    {
+     "give": {
+      "item": "centelha_aurora",
+      "count": 1
+     }
+    },
+    {
+     "narrate": {
+      "pt": "O eco do Arauto se curva, quase com gratidão, e vira poeira dourada.",
+      "en": "The Herald's echo bows, almost gratefully, and turns into golden dust.",
+      "it": "L'eco dell'Araldo si inchina, quasi con gratitudine, e diventa polvere dorata.",
+      "es": "El eco del Heraldo se inclina, casi agradecido, y se vuelve polvo dorado.",
+      "ja": "先触れの残響はほとんど感謝するように頭を垂れ、金色の塵になる。"
+     }
+    }
+   ],
+   "lose": []
+  }
+ ],
+ "ev_devorador": [
+  {
+   "shake": 0.6
+  },
+  {
+   "narrate": {
+    "pt": "O chão pulsa. Uma sombra enorme, feita de auroras roubadas, se levanta debaixo do santuário.",
+    "en": "The floor pulses. A huge shadow, made of stolen auroras, rises beneath the sanctum.",
+    "it": "Il pavimento pulsa. Un'ombra enorme, fatta di aurore rubate, si alza sotto il santuario.",
+    "es": "El suelo late. Una sombra enorme, hecha de auroras robadas, se alza bajo el santuario.",
+    "ja": "床が脈打つ。盗まれたオーロラでできた巨大な影が聖域の下から起き上がる。"
+   }
+  },
+  {
+   "say": "aren",
+   "expr": "determined",
+   "text": {
+    "pt": "O Bartolomeu tinha razão. Essa coisa já comeu nove vidas de luz. Não vai comer a décima.",
+    "en": "Bartolomeu was right. This thing has already eaten nine lives of light. It won't eat the tenth.",
+    "it": "Bartolomeo aveva ragione. Questa cosa ha già divorato nove vite di luce. Non divorerà la decima.",
+    "es": "Bartolomé tenía razón. Esa cosa ya devoró nueve vidas de luz. No devorará la décima.",
+    "ja": "バルトロメウの言う通りだ。こいつはもう九つの光の命を喰らった。十個目はやらせない。"
+   }
+  },
+  {
+   "battle": {
+    "enemies": [
+     "sombra_devorador"
+    ],
+    "boss": true,
+    "bg": "void",
+    "canFlee": true
+   },
+   "win": [
+    {
+     "flag": "sombra_devorador_vencida"
+    },
+    {
+     "narrate": {
+      "pt": "A sombra se rasga como pano velho. Nenhuma luz escapa dela. Do fundo, um eco distante ri, muito mais ao norte.",
+      "en": "The shadow tears like old cloth. No light escapes it. From the depths, a distant echo laughs, far to the north.",
+      "it": "L'ombra si strappa come stoffa vecchia. Nessuna luce ne esce. Dal fondo, un'eco lontana ride, molto più a nord.",
+      "es": "La sombra se rasga como tela vieja. Ninguna luz escapa de ella. Desde el fondo, un eco lejano ríe, mucho más al norte.",
+      "ja": "影は古布のように裂ける。光は一つも逃げ出さない。深みから、はるか北の遠い残響が笑う。"
+     }
+    },
+    {
+     "say": "aren",
+     "expr": "surprised",
+     "text": {
+      "pt": "Era só a sombra... O Bartolomeu precisa saber disso.",
+      "en": "It was only the shadow... Bartolomeu needs to hear this.",
+      "it": "Era solo l'ombra... Bartolomeo deve saperlo.",
+      "es": "Era solo la sombra... Bartolomé tiene que saberlo.",
+      "ja": "影にすぎなかった……バルトロメウに知らせないと。"
+     }
+    },
+    {
+     "fame": 5
+    }
+   ],
+   "lose": []
+  }
+ ],
+ "pg_npc_bartolomeu": [
+  {
+   "if": {
+    "quest": "pg08_corpo_verdadeiro",
+    "status": "none"
+   },
+   "then": [
+    {
+     "say": "bartolomeu",
+     "expr": "surprised",
+     "text": {
+      "pt": "Miau. Aquilo que vocês venceram no Santuário era só a sombra. Meu bigode treme desde a festa. O corpo verdadeiro dorme ao norte, debaixo da Torre da Aurora, no Planalto Boreal.",
+      "en": "Meow. What you beat in the Sanctum was only the shadow. My whiskers have trembled since the festival. The true body sleeps in the north, beneath the Aurora Tower, in the Boreal Highlands.",
+      "it": "Miao. Quello che avete battuto nel Santuario era solo l'ombra. I miei baffi tremano dalla festa. Il vero corpo dorme al nord, sotto la Torre dell'Aurora, sull'Altopiano Boreale.",
+      "es": "Miau. Lo que vencisteis en el Santuario era solo la sombra. Mis bigotes tiemblan desde la fiesta. El cuerpo verdadero duerme en el norte, bajo la Torre de la Aurora, en la Meseta Boreal.",
+      "ja": "ニャー。聖域で倒したのは影にすぎん。祭からずっとヒゲが震えておる。本体は北、ボレアル高原のオーロラの塔の下で眠っている。"
+     }
+    },
+    {
+     "say": "bartolomeu",
+     "expr": "neutral",
+     "text": {
+      "pt": "Seis selos o prendem: prata e ouro em três provas. Quem acender os seis abre a escada até a fome. A nona vida é sua, menino. Faça valer.",
+      "en": "Six seals bind it: silver and gold in three trials. Whoever lights all six opens the stairs to the hunger. The ninth life is yours, boy. Make it count.",
+      "it": "Sei sigilli lo legano: argento e oro in tre prove. Chi li accende tutti apre la scala verso la fame. La nona vita è tua, ragazzo. Falla valere.",
+      "es": "Seis sellos lo atan: plata y oro en tres pruebas. Quien encienda los seis abre la escalera al hambre. La novena vida es tuya, muchacho. Haz que valga.",
+      "ja": "六つの印が奴を縛る。三つの試練に銀と金。六つすべて灯せば飢えへの階段が開く。九つ目の命はお前のものだ、坊や。無駄にするな。"
+     }
+    },
+    {
+     "quest": "pg08_corpo_verdadeiro"
+    }
+   ],
+   "else": [
+    {
+     "if": {
+      "flag": "devorador_verdadeiro_derrotado"
+     },
+     "then": [
+      {
+       "if": {
+        "flag": "pg_bart_final",
+        "is": false
+       },
+       "then": [
+        {
+         "say": "bartolomeu",
+         "expr": "happy",
+         "text": {
+          "pt": "Nove luzes passaram por aqui ontem à noite, ronronando. Reconheci cada uma. Obrigado, menino. Esta vida valeu por todas as outras.",
+          "en": "Nine lights passed by last night, purring. I recognised every one. Thank you, boy. This life was worth all the others.",
+          "it": "Nove luci sono passate di qui stanotte, facendo le fusa. Le ho riconosciute tutte. Grazie, ragazzo. Questa vita è valsa tutte le altre.",
+          "es": "Nueve luces pasaron anoche por aquí, ronroneando. Reconocí cada una. Gracias, muchacho. Esta vida valió por todas las demás.",
+          "ja": "昨夜、九つの光が喉を鳴らして通っていった。全部わかったよ。ありがとう、坊や。この命は他のすべてに値した。"
+         }
+        },
+        {
+         "flag": "pg_bart_final"
+        }
+       ],
+       "else": [
+        {
+         "script": "npc_bartolomeu_guia"
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "say": "bartolomeu",
+       "expr": "neutral",
+       "text": {
+        "pt": "Seis selos na Torre da Aurora, no Planalto Boreal. Depois desça ao Abismo. Leve sardinhas para a viagem. Para mim, claro.",
+        "en": "Six seals in the Aurora Tower, in the Boreal Highlands. Then go down into the Abyss. Bring sardines for the trip. For me, of course.",
+        "it": "Sei sigilli nella Torre dell'Aurora, sull'Altopiano Boreale. Poi scendi nell'Abisso. Porta sardine per il viaggio. Per me, ovvio.",
+        "es": "Seis sellos en la Torre de la Aurora, en la Meseta Boreal. Luego baja al Abismo. Lleva sardinas para el viaje. Para mí, claro.",
+        "ja": "ボレアル高原のオーロラの塔で六つの印。それから深淵へ下れ。旅にはイワシを。もちろん私の分だ。"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "pg_npc_construtor": [
+  {
+   "if": {
+    "quest": "pg06_telhas",
+    "status": "none"
+   },
+   "then": [
+    {
+     "say": "aldeao",
+     "expr": "neutral",
+     "text": {
+      "pt": "Herói! Estamos reconstruindo a casa dos Sereno, mas a madeira daqui pega cinza e racha. Dizem que no Planalto Boreal há madeira que nunca viu cinza.",
+      "en": "Hero! We're rebuilding the Sereno house, but the wood here catches ash and cracks. They say the Boreal Highlands have timber that never saw ash.",
+      "it": "Eroe! Stiamo ricostruendo la casa dei Sereno, ma il legno di qui prende cenere e si spacca. Dicono che sull'Altopiano Boreale ci sia legno che non ha mai visto la cenere.",
+      "es": "¡Héroe! Estamos reconstruyendo la casa de los Sereno, pero la madera de aquí coge ceniza y se agrieta. Dicen que en la Meseta Boreal hay madera que nunca vio ceniza.",
+      "ja": "英雄さん！セレーノ家を建て直してるんだが、ここの木は灰を吸って割れちまう。ボレアル高原には灰を知らない木があるって話だ。"
+     }
+    },
+    {
+     "quest": "pg06_telhas"
+    }
+   ],
+   "else": [
+    {
+     "if": [
+      {
+       "flag": "pg_telhas_entregues",
+       "is": false
+      },
+      {
+       "item": "madeira_boreal",
+       "count": 3
+      }
+     ],
+     "then": [
+      {
+       "take": {
+        "item": "madeira_boreal",
+        "count": 3
+       }
+      },
+      {
+       "flag": "pg_telhas_entregues"
+      },
+      {
+       "say": "aldeao",
+       "expr": "happy",
+       "text": {
+        "pt": "Olha só essas tábuas! Leves como pão e duras como a Vó Edda. A casa fica pronta antes do inverno.",
+        "en": "Look at these planks! Light as bread and tough as Granny Edda. The house will be ready before winter.",
+        "it": "Guarda queste assi! Leggere come il pane e dure come Nonna Edda. La casa sarà pronta prima dell'inverno.",
+        "es": "¡Mira estas tablas! Ligeras como el pan y duras como la abuela Edda. La casa estará lista antes del invierno.",
+        "ja": "見ろよこの板！パンみたいに軽くてエッダ婆さんみたいに頑丈だ。冬までに家ができる。"
+       }
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "pg_telhas_entregues"
+       },
+       "then": [
+        {
+         "say": "aldeao",
+         "expr": "happy",
+         "text": {
+          "pt": "A casa dos Sereno vai ter o telhado mais bonito da vila. E nenhum floco de cinza.",
+          "en": "The Sereno house will have the prettiest roof in the village. And not one flake of ash.",
+          "it": "La casa dei Sereno avrà il tetto più bello del villaggio. E neanche un fiocco di cenere.",
+          "es": "La casa de los Sereno tendrá el tejado más bonito del pueblo. Y ni un copo de ceniza.",
+          "ja": "セレーノ家は村一番の屋根になる。灰一片なしでな。"
+         }
+        }
+       ],
+       "else": [
+        {
+         "say": "aldeao",
+         "expr": "neutral",
+         "text": {
+          "pt": "Três tábuas de madeira boreal bastam. No Planalto Boreal deve haver uma pilha atrás da casa da anciã.",
+          "en": "Three planks of boreal timber will do. In the Boreal Highlands there should be a pile behind the elder's house.",
+          "it": "Bastano tre assi di legno boreale. Sull'Altopiano Boreale dovrebbe esserci una catasta dietro la casa dell'anziana.",
+          "es": "Bastan tres tablas de madera boreal. En la Meseta Boreal debería haber una pila detrás de la casa de la anciana.",
+          "ja": "ボレアル材の板が三枚あれば足りる。高原の長老の家の裏に山があるはずだ。"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "pg_npc_estudante": [
+  {
+   "if": {
+    "quest": "pg07_amostra",
+    "status": "none"
+   },
+   "then": [
+    {
+     "say": "estudante",
+     "expr": "neutral",
+     "text": {
+      "pt": "A professora Mira quer comparar a cinza dos telhados com a cinza da origem. Podem trazer uma amostra do fundo do Poço da Primeira Cinza, no Planalto Boreal?",
+      "en": "Professor Mira wants to compare the roof ash with ash from its source. Could you bring a sample from the bottom of the Well of the First Ash, in the Boreal Highlands?",
+      "it": "La professoressa Mira vuole confrontare la cenere dei tetti con quella dell'origine. Potete portare un campione dal fondo del Pozzo della Prima Cenere, sull'Altopiano Boreale?",
+      "es": "La profesora Mira quiere comparar la ceniza de los tejados con la del origen. ¿Podéis traer una muestra del fondo del Pozo de la Primera Ceniza, en la Meseta Boreal?",
+      "ja": "ミラ先生が屋根の灰と源の灰を比べたいそうです。ボレアル高原の最初の灰の井戸の底から標本を持ってきてもらえますか？"
+     }
+    },
+    {
+     "quest": "pg07_amostra"
+    }
+   ],
+   "else": [
+    {
+     "if": [
+      {
+       "flag": "pg_amostra_entregue",
+       "is": false
+      },
+      {
+       "item": "amostra_cinza",
+       "count": 1
+      }
+     ],
+     "then": [
+      {
+       "take": {
+        "item": "amostra_cinza",
+        "count": 1
+       }
+      },
+      {
+       "flag": "pg_amostra_entregue"
+      },
+      {
+       "say": "estudante",
+       "expr": "happy",
+       "text": {
+        "pt": "Ainda está morna! A professora vai escrever três livros sobre isso. E reclamar que precisava de quatro.",
+        "en": "It's still warm! The professor will write three books about this. And complain she needed four.",
+        "it": "È ancora tiepida! La professoressa ci scriverà tre libri. E si lamenterà che ne servivano quattro.",
+        "es": "¡Aún está tibia! La profesora escribirá tres libros sobre esto. Y se quejará de que necesitaba cuatro.",
+        "ja": "まだ温かい！先生はこれで本を三冊書いて、四冊必要だったって文句を言いますよ。"
+       }
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "flag": "pg_amostra_entregue"
+       },
+       "then": [
+        {
+         "say": "estudante",
+         "expr": "happy",
+         "text": {
+          "pt": "A professora Mira diz que a cinza é luz mastigada. Agora não consigo mais olhar para pão torrado do mesmo jeito.",
+          "en": "Professor Mira says ash is chewed light. Now I can't look at toast the same way.",
+          "it": "La professoressa Mira dice che la cenere è luce masticata. Ora non riesco più a guardare il pane tostato allo stesso modo.",
+          "es": "La profesora Mira dice que la ceniza es luz masticada. Ahora no puedo mirar el pan tostado igual.",
+          "ja": "ミラ先生は灰は噛み砕かれた光だって。もうトーストを同じ目で見られません。"
+         }
+        }
+       ],
+       "else": [
+        {
+         "say": "estudante",
+         "expr": "neutral",
+         "text": {
+          "pt": "O frasco deve estar num baú no fundo do Poço da Primeira Cinza, a oeste do caminho principal.",
+          "en": "The vial should be in a chest at the bottom of the Well of the First Ash, west of the main path.",
+          "it": "La fiala dovrebbe essere in un forziere in fondo al Pozzo della Prima Cenere, a ovest del sentiero principale.",
+          "es": "El frasco debería estar en un cofre en el fondo del Pozo de la Primera Ceniza, al oeste del camino principal.",
+          "ja": "小瓶は最初の灰の井戸の底、本道の西の宝箱にあるはずです。"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "pg_abismo1_entrada": [
+  {
+   "title_card": {
+    "text": {
+     "pt": "Primeiro andar: o Salão da Fome",
+     "en": "First floor: the Hall of Hunger",
+     "it": "Primo piano: la Sala della Fame",
+     "es": "Primer piso: el Salón del Hambre",
+     "ja": "第一層：飢えの間"
+    }
+   }
+  },
+  {
+   "narrate": {
+    "pt": "Regra do andar: o portão do norte só se abre depois que o Selo da Fome for alimentado com duas lutas seguidas, sem descanso.",
+    "en": "Floor rule: the north gate opens only after the Hunger Seal is fed with two fights in a row, without rest.",
+    "it": "Regola del piano: il cancello nord si apre solo dopo aver nutrito il Sigillo della Fame con due lotte di fila, senza riposo.",
+    "es": "Regla del piso: la puerta norte solo se abre tras alimentar el Sello del Hambre con dos luchas seguidas, sin descanso.",
+    "ja": "この層の掟：飢えの印に休みなく二連戦を捧げるまで、北の門は開かない。"
+   }
+  }
+ ],
+ "pg_portao_fome": [
+  {
+   "narrate": {
+    "pt": "Uma barreira de dentes fecha o caminho. O cristal ao lado brilha, faminto.",
+    "en": "A barrier of teeth blocks the way. The crystal beside it glows, hungry.",
+    "it": "Una barriera di denti chiude il passaggio. Il cristallo accanto brilla, affamato.",
+    "es": "Una barrera de dientes cierra el paso. El cristal de al lado brilla, hambriento.",
+    "ja": "歯の壁が道を塞ぐ。そばの水晶が飢えたように光る。"
+   }
+  }
+ ],
+ "pg_selo_fome": [
+  {
+   "if": {
+    "flag": "pg_fome_aberta"
+   },
+   "then": [
+    {
+     "narrate": {
+      "pt": "O Selo da Fome está quieto, satisfeito por enquanto.",
+      "en": "The Hunger Seal is quiet, satisfied for now.",
+      "it": "Il Sigillo della Fame è quieto, sazio per ora.",
+      "es": "El Sello del Hambre está quieto, saciado por ahora.",
+      "ja": "飢えの印は静かだ。今は満ちている。"
+     }
+    }
+   ],
+   "else": [
+    {
+     "narrate": {
+      "pt": "Você toca o Selo da Fome. Duas sentinelas saem da parede.",
+      "en": "You touch the Hunger Seal. Two sentinels step out of the wall.",
+      "it": "Tocchi il Sigillo della Fame. Due sentinelle escono dal muro.",
+      "es": "Tocas el Sello del Hambre. Dos centinelas salen de la pared.",
+      "ja": "飢えの印に触れると、壁から二体の番人が現れる。"
+     }
+    },
+    {
+     "battle": {
+      "enemies": [
+       "sentinela_vazio",
+       "fome_alada"
+      ],
+      "bg": "void",
+      "canFlee": false
+     },
+     "win": [
+      {
+       "narrate": {
+        "pt": "Sem pausa, a segunda onda vem.",
+        "en": "Without pause, the second wave comes.",
+        "it": "Senza pausa, arriva la seconda ondata.",
+        "es": "Sin pausa, llega la segunda oleada.",
+        "ja": "息つく間もなく第二波が来る。"
+       }
+      },
+      {
+       "battle": {
+        "enemies": [
+         "sentinela_vazio",
+         "arauto_faminto"
+        ],
+        "bg": "void",
+        "canFlee": false
+       },
+       "win": [
+        {
+         "flag": "pg_fome_aberta"
+        },
+        {
+         "sfx": "open"
+        },
+        {
+         "narrate": {
+          "pt": "A barreira de dentes se recolhe. O caminho para baixo está aberto.",
+          "en": "The barrier of teeth retracts. The way down is open.",
+          "it": "La barriera di denti si ritrae. La via verso il basso è aperta.",
+          "es": "La barrera de dientes se retira. El camino hacia abajo está abierto.",
+          "ja": "歯の壁が引っ込み、下への道が開く。"
+         }
+        }
+       ],
+       "lose": []
+      }
+     ],
+     "lose": []
+    }
+   ]
+  }
+ ],
+ "pg_abismo2_entrada": [
+  {
+   "title_card": {
+    "text": {
+     "pt": "Segundo andar: a Galeria sem Luz",
+     "en": "Second floor: the Lightless Gallery",
+     "it": "Secondo piano: la Galleria senza Luce",
+     "es": "Segundo piso: la Galería sin Luz",
+     "ja": "第二層：光なき回廊"
+    }
+   }
+  },
+  {
+   "postgame": "floor",
+   "rule": "dark"
+  }
+ ],
+ "pg_abismo3_entrada": [
+  {
+   "title_card": {
+    "text": {
+     "pt": "Último andar: o Coração Faminto",
+     "en": "Last floor: the Hungry Heart",
+     "it": "Ultimo piano: il Cuore Affamato",
+     "es": "Último piso: el Corazón Hambriento",
+     "ja": "最下層：飢えた心臓"
+    }
+   }
+  },
+  {
+   "narrate": {
+    "pt": "Regra do andar: aqui não há fuga. A fonte de luz no centro cura o grupo antes do fim.",
+    "en": "Floor rule: there is no escape here. The light fountain in the centre heals the party before the end.",
+    "it": "Regola del piano: qui non c'è fuga. La fonte di luce al centro cura il gruppo prima della fine.",
+    "es": "Regla del piso: aquí no hay huida. La fuente de luz del centro cura al grupo antes del final.",
+    "ja": "この層の掟：逃げ場はない。中央の光の泉が最後の前に仲間を癒やす。"
+   }
+  }
+ ],
+ "pg_fonte_luz": [
+  {
+   "postgame": "font"
+  }
+ ],
+ "pg_devorador_final": [
+  {
+   "shake": 1.0
+  },
+  {
+   "music": "boss"
+  },
+  {
+   "narrate": {
+    "pt": "A escuridão abre uma boca. Dentro dela, auroras de mil anos giram sem conseguir sair.",
+    "en": "The darkness opens a mouth. Inside, thousand-year auroras spin, unable to escape.",
+    "it": "L'oscurità apre una bocca. Dentro, aurore di mille anni girano senza poter uscire.",
+    "es": "La oscuridad abre una boca. Dentro, auroras de mil años giran sin poder salir.",
+    "ja": "闇が口を開ける。中で千年のオーロラが出口なく渦巻く。"
+   }
+  },
+  {
+   "say": "lyra",
+   "expr": "determined",
+   "text": {
+    "pt": "Juntos, {hero}. Dessa vez ninguém segura a luz sozinho.",
+    "en": "Together, {hero}. This time nobody holds the light alone.",
+    "it": "Insieme, {hero}. Stavolta nessuno regge la luce da solo.",
+    "es": "Juntos, {hero}. Esta vez nadie sostiene la luz solo.",
+    "ja": "一緒に、{hero}。今度は誰も一人で光を支えない。"
+   }
+  },
+  {
+   "battle": {
+    "enemies": [
+     "devorador_auroras"
+    ],
+    "boss": true,
+    "bg": "void",
+    "canFlee": false
+   },
+   "win": [
+    {
+     "flag": "devorador_verdadeiro_derrotado"
+    },
+    {
+     "flag": "devorador_derrotado"
+    },
+    {
+     "shake": 0.8
+    },
+    {
+     "narrate": {
+      "pt": "O Devorador se desfaz. Nove pequenas luzes escapam primeiro, girando como gatos que acharam o caminho de casa. Depois, todas as outras.",
+      "en": "The Eater comes apart. Nine small lights escape first, spinning like cats that found their way home. Then all the others.",
+      "it": "Il Divoratore si disfa. Nove piccole luci fuggono per prime, girando come gatti che hanno trovato la strada di casa. Poi tutte le altre.",
+      "es": "El Devorador se deshace. Nueve lucecitas escapan primero, girando como gatos que encontraron el camino a casa. Luego todas las demás.",
+      "ja": "喰らうものは崩れ去る。まず九つの小さな光が、家路を見つけた猫のように回りながら逃げ出す。それから残りすべてが。"
+     }
+    },
+    {
+     "say": "lyra",
+     "expr": "happy",
+     "text": {
+      "pt": "Está ouvindo, {hero}? O céu inteiro está cantando. E não é a minha canção. É a de todo mundo.",
+      "en": "Do you hear it, {hero}? The whole sky is singing. And it's not my song. It's everyone's.",
+      "it": "Lo senti, {hero}? Il cielo intero sta cantando. E non è la mia canzone. È quella di tutti.",
+      "es": "¿Lo oyes, {hero}? El cielo entero está cantando. Y no es mi canción. Es la de todos.",
+      "ja": "聞こえる、{hero}？空じゅうが歌ってる。私の歌じゃない。みんなの歌よ。"
+     }
+    },
+    {
+     "journal": "j_pg_devorador"
+    },
+    {
+     "fame": 30
+    },
+    {
+     "music": "title"
+    },
+    {
+     "title_card": {
+      "text": {
+       "pt": "O céu, enfim, sem fome",
+       "en": "The sky, at last, without hunger",
+       "it": "Il cielo, finalmente, senza fame",
+       "es": "El cielo, por fin, sin hambre",
+       "ja": "ついに、飢えのない空"
+      }
+     }
+    },
+    {
+     "narrate": {
+      "pt": "Oriana espera no salão da Torre. Ela diz que, para quem quiser recomeçar mais forte, existe o caminho do Herói+.",
+      "en": "Oriana waits in the Tower hall. She says that, for those who want to start over stronger, there is the path of Hero+.",
+      "it": "Oriana aspetta nella sala della Torre. Dice che, per chi vuole ricominciare più forte, c'è la via dell'Eroe+.",
+      "es": "Oriana espera en el salón de la Torre. Dice que, para quien quiera empezar de nuevo más fuerte, existe el camino del Héroe+.",
+      "ja": "オリアナが塔の広間で待っている。より強くやり直したい者には、ヒーロー＋の道があるという。"
+     }
+    },
+    {
+     "warp": {
+      "map": "torre_aurora",
+      "x": 14,
+      "y": 14,
+      "dir": "up"
+     }
+    },
+    {
+     "music": "town"
+    },
+    {
+     "save": true
+    }
+   ],
+   "lose": []
+  }
+ ],
+ "pg_jardim_chegada": [
+  {
+   "narrate": {
+    "pt": "O desejo abriu um caminho entre as árvores. O Jardim Boreal cheira a chuva que nunca caiu em lugar nenhum.",
+    "en": "The wish opened a path between the trees. The Boreal Garden smells of rain that never fell anywhere else.",
+    "it": "Il desiderio ha aperto un sentiero tra gli alberi. Il Giardino Boreale profuma di una pioggia mai caduta altrove.",
+    "es": "El deseo abrió un camino entre los árboles. El Jardín Boreal huele a una lluvia que nunca cayó en otro sitio.",
+    "ja": "願いが木々の間に道を開いた。北方の庭園は、どこにも降らなかった雨の匂いがする。"
+   }
+  }
+ ],
+ "pg_ngplus_inicio": [
+  {
+   "title_card": {
+    "text": {
+     "pt": "Herói+",
+     "en": "Hero+",
+     "it": "Eroe+",
+     "es": "Héroe+",
+     "ja": "ヒーロー＋"
+    }
+   }
+  },
+  {
+   "narrate": {
+    "pt": "A história recomeça. Você guarda a força, o equipamento e as cicatrizes. O mundo, porém, também lembra: os inimigos voltaram muito mais fortes.",
+    "en": "The story begins again. You keep your strength, gear and scars. The world remembers too: enemies have returned far stronger.",
+    "it": "La storia ricomincia. Tieni la forza, l'equipaggiamento e le cicatrici. Ma anche il mondo ricorda: i nemici sono tornati molto più forti.",
+    "es": "La historia empieza de nuevo. Conservas la fuerza, el equipo y las cicatrices. Pero el mundo también recuerda: los enemigos volvieron mucho más fuertes.",
+    "ja": "物語は再び始まる。力も装備も傷も残る。だが世界も覚えている。敵ははるかに強くなって戻ってきた。"
+   }
+  },
+  {
+   "script": "intro"
+  }
+ ],
+ "pg_noop": []
+}

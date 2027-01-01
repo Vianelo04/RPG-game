@@ -1,0 +1,21 @@
+{
+ "guide_dest": "Head to: {map}",
+ "guide_tracking": "Tracking: {quest}",
+ "guide_no_other": "No other active quest to track.",
+ "guide_cycle_hint": "Q: switch tracked quest",
+ "guide_area": "Objective area",
+ "guide_hint": "{quest}: search {place}, {side}.",
+ "guide_hint_map": "{quest}: your path leads through {place}.",
+ "guide_hint_none": "{quest}: not even the stars know. Follow the clues you already have.",
+ "guide_hint_nothing": "You are not tracking any quest. Sleep soundly, then.",
+ "guide_dir_n": "in the north",
+ "guide_dir_s": "in the south",
+ "guide_dir_e": "in the east",
+ "guide_dir_w": "in the west",
+ "guide_dir_ne": "in the northeast",
+ "guide_dir_nw": "in the northwest",
+ "guide_dir_se": "in the southeast",
+ "guide_dir_sw": "in the southwest",
+ "guide_dir_c": "in the middle",
+ "quest_track": "Track"
+}

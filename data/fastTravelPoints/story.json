@@ -1,0 +1,38 @@
+[
+ {
+  "map": "costa_leste",
+  "x": 0.9,
+  "y": 0.74,
+  "name": {
+   "pt": "Costa Leste",
+   "en": "East Coast",
+   "it": "Costa Est",
+   "es": "Costa Este",
+   "ja": "東海岸"
+  }
+ },
+ {
+  "map": "vale_fundo",
+  "x": 0.24,
+  "y": 0.46,
+  "name": {
+   "pt": "Vale Fundo",
+   "en": "Deepvale",
+   "it": "Valle Fondo",
+   "es": "Valle Hondo",
+   "ja": "深谷の村"
+  }
+ },
+ {
+  "map": "ermo_ambar",
+  "x": 0.44,
+  "y": 0.9,
+  "name": {
+   "pt": "Ermo de Âmbar",
+   "en": "Amber Waste",
+   "it": "Deserto d'Ambra",
+   "es": "Páramo de Ámbar",
+   "ja": "琥珀の荒野"
+  }
+ }
+]

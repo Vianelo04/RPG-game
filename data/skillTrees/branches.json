@@ -1,0 +1,783 @@
+{
+ "branch_types": {
+  "aoe": {
+   "mods": {
+    "target": "allEnemies",
+    "power": -0.15
+   }
+  },
+  "power": {
+   "mods": {
+    "power": 0.25
+   }
+  },
+  "heal_power": {
+   "mods": {
+    "power": 0.3
+   }
+  },
+  "burn": {
+   "mods": {
+    "add": [
+     {
+      "kind": "dot",
+      "pct": 5,
+      "turns": 3,
+      "chance": 60
+     }
+    ]
+   }
+  },
+  "poison": {
+   "mods": {
+    "add": [
+     {
+      "kind": "dot",
+      "pct": 7,
+      "turns": 3,
+      "chance": 70
+     }
+    ]
+   }
+  },
+  "linger": {
+   "mods": {
+    "turns": 2,
+    "chance": 30
+   }
+  },
+  "multi": {
+   "mods": {
+    "hits": 1,
+    "power": -0.2
+   }
+  },
+  "cheap": {
+   "mods": {
+    "cost": -0.35
+   }
+  },
+  "fast": {
+   "mods": {
+    "priority": 1
+   }
+  },
+  "crit": {
+   "mods": {
+    "crit": 0.2
+   }
+  },
+  "drain": {
+   "mods": {
+    "drain": 0.25
+   }
+  },
+  "stun": {
+   "mods": {
+    "add": [
+     {
+      "kind": "stun",
+      "turns": 1,
+      "chance": 25
+     }
+    ]
+   }
+  },
+  "stun_up": {
+   "mods": {
+    "chance": 25
+   }
+  },
+  "break": {
+   "mods": {
+    "add": [
+     {
+      "kind": "debuff",
+      "stat": "def",
+      "pct": 20,
+      "turns": 3,
+      "chance": 100
+     }
+    ]
+   }
+  },
+  "sunder_res": {
+   "mods": {
+    "add": [
+     {
+      "kind": "debuff",
+      "stat": "res",
+      "pct": 20,
+      "turns": 3,
+      "chance": 100
+     }
+    ]
+   }
+  },
+  "slow": {
+   "mods": {
+    "add": [
+     {
+      "kind": "debuff",
+      "stat": "spd",
+      "pct": 20,
+      "turns": 3,
+      "chance": 100
+     }
+    ]
+   }
+  },
+  "extend": {
+   "mods": {
+    "turns": 2
+   }
+  },
+  "amplify": {
+   "mods": {
+    "pct": 0.5
+   }
+  },
+  "group": {
+   "mods": {
+    "target": "allAllies"
+   }
+  },
+  "regen": {
+   "mods": {
+    "add": [
+     {
+      "kind": "regen",
+      "stat": "hp",
+      "pct": 6,
+      "turns": 3
+     }
+    ]
+   }
+  },
+  "mp_regen": {
+   "mods": {
+    "add": [
+     {
+      "kind": "regen",
+      "stat": "mp",
+      "pct": 8,
+      "turns": 3
+     }
+    ]
+   }
+  },
+  "cleanse": {
+   "mods": {
+    "add": [
+     {
+      "kind": "cleanse"
+     }
+    ]
+   }
+  },
+  "fury": {
+   "mods": {
+    "add": [
+     {
+      "kind": "buff",
+      "stat": "atk",
+      "pct": 20,
+      "turns": 2
+     }
+    ]
+   }
+  },
+  "taunt": {
+   "mods": {
+    "add": [
+     {
+      "kind": "taunt",
+      "turns": 2
+     }
+    ]
+   }
+  }
+ },
+ "branches": {
+  "aren_corte_firme": {
+   "3": [
+    "crit",
+    "fury"
+   ],
+   "5": [
+    "multi",
+    "break"
+   ]
+  },
+  "aren_faisca": {
+   "3": [
+    "burn",
+    "power"
+   ],
+   "5": [
+    "aoe",
+    "linger"
+   ]
+  },
+  "aren_lamina_rubra": {
+   "3": [
+    "linger",
+    "aoe"
+   ],
+   "5": [
+    "drain",
+    "power"
+   ]
+  },
+  "aren_coragem": {
+   "3": [
+    "extend",
+    "cheap"
+   ],
+   "5": [
+    "amplify",
+    "group"
+   ]
+  },
+  "aren_lampejo": {
+   "3": [
+    "power",
+    "sunder_res"
+   ],
+   "5": [
+    "aoe",
+    "fast"
+   ]
+  },
+  "aren_marca_solar": {
+   "3": [
+    "extend",
+    "cheap"
+   ],
+   "5": [
+    "amplify",
+    "aoe"
+   ]
+  },
+  "aren_promessa": {
+   "3": [
+    "extend",
+    "cheap"
+   ],
+   "5": [
+    "amplify",
+    "regen"
+   ]
+  },
+  "aren_clarao": {
+   "3": [
+    "extend",
+    "stun"
+   ],
+   "5": [
+    "amplify",
+    "cheap"
+   ]
+  },
+  "aren_onda_brasas": {
+   "3": [
+    "burn",
+    "cheap"
+   ],
+   "5": [
+    "power",
+    "slow"
+   ]
+  },
+  "aren_chama_aurora": {
+   "3": [
+    "power",
+    "drain"
+   ],
+   "5": [
+    "stun",
+    "crit"
+   ]
+  },
+  "brann_golpe_escudo": {
+   "3": [
+    "stun_up",
+    "taunt"
+   ],
+   "5": [
+    "power",
+    "break"
+   ]
+  },
+  "brann_provocar": {
+   "3": [
+    "extend",
+    "amplify"
+   ],
+   "5": [
+    "regen",
+    "cleanse"
+   ]
+  },
+  "brann_muralha": {
+   "3": [
+    "extend",
+    "cheap"
+   ],
+   "5": [
+    "group",
+    "regen"
+   ]
+  },
+  "brann_baluarte": {
+   "3": [
+    "extend",
+    "cheap"
+   ],
+   "5": [
+    "amplify",
+    "regen"
+   ]
+  },
+  "brann_quebra_armadura": {
+   "3": [
+    "amplify",
+    "cheap"
+   ],
+   "5": [
+    "aoe",
+    "stun"
+   ]
+  },
+  "brann_rugido": {
+   "3": [
+    "extend",
+    "amplify"
+   ],
+   "5": [
+    "cheap",
+    "slow"
+   ]
+  },
+  "brann_segundo_folego": {
+   "3": [
+    "amplify",
+    "extend"
+   ],
+   "5": [
+    "cleanse",
+    "group"
+   ]
+  },
+  "brann_martelo_sagrado": {
+   "3": [
+    "power",
+    "stun"
+   ],
+   "5": [
+    "aoe",
+    "drain"
+   ]
+  },
+  "brann_terremoto": {
+   "3": [
+    "stun_up",
+    "power"
+   ],
+   "5": [
+    "break",
+    "cheap"
+   ]
+  },
+  "brann_juramento": {
+   "3": [
+    "power",
+    "regen"
+   ],
+   "5": [
+    "amplify",
+    "stun"
+   ]
+  },
+  "sef_punhalada": {
+   "3": [
+    "crit",
+    "poison"
+   ],
+   "5": [
+    "multi",
+    "fast"
+   ]
+  },
+  "sef_areia_olhos": {
+   "3": [
+    "extend",
+    "aoe"
+   ],
+   "5": [
+    "amplify",
+    "slow"
+   ]
+  },
+  "sef_lamina_venenosa": {
+   "3": [
+    "linger",
+    "power"
+   ],
+   "5": [
+    "aoe",
+    "drain"
+   ]
+  },
+  "sef_rajada": {
+   "3": [
+    "multi",
+    "crit"
+   ],
+   "5": [
+    "poison",
+    "cheap"
+   ]
+  },
+  "sef_foco_letal": {
+   "3": [
+    "extend",
+    "cheap"
+   ],
+   "5": [
+    "amplify",
+    "fast"
+   ]
+  },
+  "sef_bomba_fumaca": {
+   "3": [
+    "extend",
+    "cheap"
+   ],
+   "5": [
+    "amplify",
+    "regen"
+   ]
+  },
+  "sef_nuvem_toxica": {
+   "3": [
+    "linger",
+    "amplify"
+   ],
+   "5": [
+    "cheap",
+    "slow"
+   ]
+  },
+  "sef_lamina_sombria": {
+   "3": [
+    "power",
+    "sunder_res"
+   ],
+   "5": [
+    "drain",
+    "aoe"
+   ]
+  },
+  "sef_execucao": {
+   "3": [
+    "power",
+    "crit"
+   ],
+   "5": [
+    "drain",
+    "fast"
+   ]
+  },
+  "mira_raio_arcano": {
+   "3": [
+    "power",
+    "stun"
+   ],
+   "5": [
+    "aoe",
+    "multi"
+   ]
+  },
+  "mira_toque_cura": {
+   "3": [
+    "heal_power",
+    "cleanse"
+   ],
+   "5": [
+    "regen",
+    "group"
+   ]
+  },
+  "mira_golpe_cajado": {
+   "3": [
+    "stun_up",
+    "power"
+   ],
+   "5": [
+    "mp_regen",
+    "slow"
+   ]
+  },
+  "mira_cura": {
+   "3": [
+    "heal_power",
+    "cheap"
+   ],
+   "5": [
+    "regen",
+    "fast"
+   ]
+  },
+  "mira_cura_coletiva": {
+   "3": [
+    "heal_power",
+    "cheap"
+   ],
+   "5": [
+    "regen",
+    "cleanse"
+   ]
+  },
+  "mira_escudo_luz": {
+   "3": [
+    "extend",
+    "cheap"
+   ],
+   "5": [
+    "group",
+    "regen"
+   ]
+  },
+  "mira_bencao": {
+   "3": [
+    "extend",
+    "amplify"
+   ],
+   "5": [
+    "cheap",
+    "cleanse"
+   ]
+  },
+  "mira_maldicao": {
+   "3": [
+    "extend",
+    "amplify"
+   ],
+   "5": [
+    "aoe",
+    "cheap"
+   ]
+  },
+  "mira_nevoa_gelida": {
+   "3": [
+    "extend",
+    "amplify"
+   ],
+   "5": [
+    "cheap",
+    "stun"
+   ]
+  },
+  "mira_julgamento": {
+   "3": [
+    "power",
+    "aoe"
+   ],
+   "5": [
+    "sunder_res",
+    "stun"
+   ]
+  },
+  "kael_tiro_rapido": {
+   "3": [
+    "crit",
+    "multi"
+   ],
+   "5": [
+    "fast",
+    "break"
+   ]
+  },
+  "kael_olho_aguia": {
+   "3": [
+    "extend",
+    "amplify"
+   ],
+   "5": [
+    "fast",
+    "group"
+   ]
+  },
+  "kael_marcar_presa": {
+   "3": [
+    "extend",
+    "aoe"
+   ],
+   "5": [
+    "amplify",
+    "cheap"
+   ]
+  },
+  "kael_flecha_perfurante": {
+   "3": [
+    "power",
+    "break"
+   ],
+   "5": [
+    "crit",
+    "cheap"
+   ]
+  },
+  "kael_chuva_flechas": {
+   "3": [
+    "power",
+    "multi"
+   ],
+   "5": [
+    "slow",
+    "cheap"
+   ]
+  },
+  "kael_flecha_vento": {
+   "3": [
+    "power",
+    "fast"
+   ],
+   "5": [
+    "aoe",
+    "crit"
+   ]
+  },
+  "kael_grito_cacada": {
+   "3": [
+    "extend",
+    "cheap"
+   ],
+   "5": [
+    "amplify",
+    "regen"
+   ]
+  },
+  "kael_flechas_enredantes": {
+   "3": [
+    "extend",
+    "amplify"
+   ],
+   "5": [
+    "cheap",
+    "stun"
+   ]
+  },
+  "kael_flecha_trovao": {
+   "3": [
+    "stun_up",
+    "power"
+   ],
+   "5": [
+    "aoe",
+    "sunder_res"
+   ]
+  },
+  "kael_tiro_nobre": {
+   "3": [
+    "power",
+    "crit"
+   ],
+   "5": [
+    "aoe",
+    "stun"
+   ]
+  },
+  "tova_martelada": {
+   "3": [
+    "power",
+    "stun"
+   ],
+   "5": [
+    "fury",
+    "break"
+   ]
+  },
+  "tova_gargalhada": {
+   "3": [
+    "extend",
+    "amplify"
+   ],
+   "5": [
+    "group",
+    "regen"
+   ]
+  },
+  "tova_esmagar": {
+   "3": [
+    "amplify",
+    "power"
+   ],
+   "5": [
+    "stun",
+    "drain"
+   ]
+  },
+  "tova_quebra_ossos": {
+   "3": [
+    "extend",
+    "amplify"
+   ],
+   "5": [
+    "aoe",
+    "cheap"
+   ]
+  },
+  "tova_forja_ardente": {
+   "3": [
+    "linger",
+    "power"
+   ],
+   "5": [
+    "aoe",
+    "fury"
+   ]
+  },
+  "tova_brado_forja": {
+   "3": [
+    "extend",
+    "cheap"
+   ],
+   "5": [
+    "amplify",
+    "regen"
+   ]
+  },
+  "tova_intimidar": {
+   "3": [
+    "extend",
+    "amplify"
+   ],
+   "5": [
+    "cheap",
+    "slow"
+   ]
+  },
+  "tova_redemoinho": {
+   "3": [
+    "power",
+    "cheap"
+   ],
+   "5": [
+    "stun",
+    "drain"
+   ]
+  },
+  "tova_golpe_titanico": {
+   "3": [
+    "power",
+    "drain"
+   ],
+   "5": [
+    "stun_up",
+    "break"
+   ]
+  }
+ }
+}

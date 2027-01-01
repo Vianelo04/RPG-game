@@ -1,0 +1,763 @@
+{
+ "bond_brann_1": {
+  "id": "bond_brann_1",
+  "member": "brann",
+  "index": 1,
+  "title": {
+   "pt": "A raposa de três patas",
+   "en": "The three-legged fox",
+   "it": "La volpe a tre zampe",
+   "es": "La zorra de tres patas",
+   "ja": "三本足の狐"
+  },
+  "script": [
+   {
+    "say": "brann",
+    "expr": "neutral",
+    "text": {
+     "pt": "A Faísca dorme melhor perto do fogo. Eu também. Não conta pra ninguém.",
+     "en": "Spark sleeps better near the fire. So do I. Don't tell anyone.",
+     "it": "Scintilla dorme meglio vicino al fuoco. Anch'io. Non dirlo a nessuno.",
+     "es": "Chispa duerme mejor cerca del fuego. Yo también. No se lo digas a nadie.",
+     "ja": "スパークは火のそばだとよく眠る。俺もだ。誰にも言うなよ。"
+    }
+   },
+   {
+    "say": "hero",
+    "expr": "neutral",
+    "text": {
+     "pt": "Onde você achou ela?",
+     "en": "Where did you find her?",
+     "it": "Dove l'hai trovata?",
+     "es": "¿Dónde la encontraste?",
+     "ja": "どこで見つけたの？"
+    }
+   },
+   {
+    "say": "brann",
+    "expr": "sad",
+    "text": {
+     "pt": "No trigo queimado de Vale Fundo, na manhã seguinte. Uma pata presa debaixo de uma viga. Eu tirei a viga. Ela me mordeu. Justo. Eu ainda estava de vermelho.",
+     "en": "In Deepvale's burned wheat, the morning after. One leg trapped under a beam. I lifted the beam. She bit me. Fair. I was still wearing red.",
+     "it": "Nel grano bruciato di Valle Fondo, il mattino dopo. Una zampa sotto una trave. Ho sollevato la trave. Mi ha morso. Giusto. Indossavo ancora il rosso.",
+     "es": "En el trigo quemado de Valle Hondo, a la mañana siguiente. Una pata atrapada bajo una viga. Levanté la viga. Me mordió. Justo. Todavía iba de rojo.",
+     "ja": "翌朝、深谷の焼けた麦畑で。梁の下に脚を挟まれてた。梁をどけたら噛まれた。当然だ。俺はまだ赤い服だった。"
+    }
+   },
+   {
+    "say": "brann",
+    "expr": "neutral",
+    "text": {
+     "pt": "Ela tinha uma toca perto do campo. Filhotes, talvez. Eu nunca tive coragem de voltar pra ver. ...Se um dia a gente passar pelo vale, me acompanha?",
+     "en": "She had a den near the field. Kits, maybe. I never had the nerve to go back and look. ...If we ever pass through the vale, will you come with me?",
+     "it": "Aveva una tana vicino al campo. Cuccioli, forse. Non ho mai avuto il coraggio di tornare a guardare. ...Se mai passeremo dalla valle, mi accompagni?",
+     "es": "Tenía una madriguera cerca del campo. Cachorros, quizá. Nunca tuve valor para volver a mirar. ...Si alguna vez pasamos por el valle, ¿me acompañas?",
+     "ja": "畑の近くに巣穴があった。子がいたのかもしれん。戻って確かめる度胸はなかった。……いつか谷を通ったら、付き合ってくれるか？"
+    }
+   }
+  ],
+  "starts": "sq_brann_1"
+ },
+ "bond_brann_2": {
+  "id": "bond_brann_2",
+  "member": "brann",
+  "index": 2,
+  "title": {
+   "pt": "O apito",
+   "en": "The whistle",
+   "it": "Il fischietto",
+   "es": "El silbato",
+   "ja": "笛"
+  },
+  "script": [
+   {
+    "say": "brann",
+    "expr": "neutral",
+    "text": {
+     "pt": "O Ruy me devolveu o apito. Sargento sopra, esquadra marcha. Eu soprei uma vez só naquela noite. Pra mandar parar.",
+     "en": "Ruy gave me back the whistle. Sergeant blows, squad marches. I blew it only once that night. To order them to stop.",
+     "it": "Ruy mi ha restituito il fischietto. Il sergente fischia, la squadra marcia. Quella notte l'ho soffiato una volta sola. Per ordinare di fermarsi.",
+     "es": "Ruy me devolvió el silbato. El sargento sopla, la escuadra marcha. Esa noche lo soplé una sola vez. Para ordenar que pararan.",
+     "ja": "ルイが笛を返してくれた。軍曹が吹けば隊は進む。あの夜、俺は一度だけ吹いた。止まれと命じるために。"
+    }
+   },
+   {
+    "say": "hero",
+    "expr": "sad",
+    "text": {
+     "pt": "E eles pararam.",
+     "en": "And they stopped.",
+     "it": "E si sono fermati.",
+     "es": "Y se detuvieron.",
+     "ja": "そして止まった。"
+    }
+   },
+   {
+    "say": "brann",
+    "expr": "sad",
+    "text": {
+     "pt": "Metade parou. A outra metade já não ouvia mais nada. Eu ouço até hoje. ...Na Fortaleza tem um pátio onde a gente jurava. Quando a gente passar lá, eu quero devolver esse apito pra quem ele pertence.",
+     "en": "Half stopped. The other half couldn't hear anything anymore. I still hear it. ...In the Fortress there's a yard where we took our oaths. When we go there, I want to give this whistle back to whom it belongs.",
+     "it": "Metà si è fermata. L'altra metà non sentiva più niente. Io lo sento ancora. ...Nella Fortezza c'è un cortile dove giuravamo. Quando ci andremo, voglio restituire questo fischietto a chi appartiene.",
+     "es": "La mitad paró. La otra mitad ya no oía nada. Yo lo sigo oyendo. ...En la Fortaleza hay un patio donde jurábamos. Cuando pasemos por ahí, quiero devolver este silbato a quien pertenece.",
+     "ja": "半分は止まった。残りはもう何も聞こえてなかった。俺には今も聞こえる。……砦に誓いを立てた中庭がある。そこへ行ったら、この笛を持ち主に返したい。"
+    }
+   }
+  ],
+  "cond": {
+   "flag": "frag_vale"
+  },
+  "requires": "sq_brann_1",
+  "starts": "sq_brann_2"
+ },
+ "bond_brann_3": {
+  "id": "bond_brann_3",
+  "member": "brann",
+  "index": 3,
+  "title": {
+   "pt": "Lado a lado",
+   "en": "Side by side",
+   "it": "Fianco a fianco",
+   "es": "Lado a lado",
+   "ja": "肩を並べて"
+  },
+  "script": [
+   {
+    "say": "brann",
+    "expr": "happy",
+    "text": {
+     "pt": "Sabe o que eu percebi? Eu passei três anos tentando ser um muro. Muro não anda. Muro não tem ninguém do lado.",
+     "en": "You know what I realized? I spent three years trying to be a wall. Walls don't walk. Walls have nobody beside them.",
+     "it": "Sai cosa ho capito? Ho passato tre anni a cercare di essere un muro. I muri non camminano. I muri non hanno nessuno accanto.",
+     "es": "¿Sabes de qué me di cuenta? Pasé tres años intentando ser un muro. Los muros no caminan. Los muros no tienen a nadie al lado.",
+     "ja": "気づいたことがある。三年間、壁になろうとしてた。壁は歩かない。壁の隣には誰もいない。"
+    }
+   },
+   {
+    "say": "hero",
+    "expr": "happy",
+    "text": {
+     "pt": "Você é mais uma porta. Larga, teimosa, e sempre aberta pra quem precisa.",
+     "en": "You're more of a door. Wide, stubborn, and always open to whoever needs it.",
+     "it": "Sei più una porta. Larga, testarda, e sempre aperta per chi ne ha bisogno.",
+     "es": "Eres más bien una puerta. Ancha, terca, y siempre abierta para quien la necesite.",
+     "ja": "あなたは扉だよ。広くて、頑固で、必要な人にはいつも開いてる。"
+    }
+   },
+   {
+    "say": "brann",
+    "expr": "happy",
+    "text": {
+     "pt": "...Uma porta. Hm. Vou aceitar. Garoto, quando chegar a hora, fica do meu lado. Vai ver o que um ferreiro e uma porta fazem juntos.",
+     "en": "...A door. Hm. I'll take it. Lad, when the time comes, stand by me. You'll see what a smith and a door can do together.",
+     "it": "...Una porta. Hm. La accetto. Ragazzo, quando sarà il momento, stammi accanto. Vedrai cosa fanno insieme un fabbro e una porta.",
+     "es": "...Una puerta. Hm. Lo acepto. Muchacho, cuando llegue la hora, quédate a mi lado. Verás lo que hacen juntos un herrero y una puerta.",
+     "ja": "……扉か。ふむ。それでいい。坊主、その時が来たら隣にいろ。鍛冶屋と扉が組むと何ができるか見せてやる。"
+    }
+   }
+  ],
+  "cond": {
+   "flag": "varrick_defeated"
+  },
+  "requires": "sq_brann_2",
+  "starts": "sq_brann_3"
+ },
+ "bond_sef_1": {
+  "id": "bond_sef_1",
+  "member": "sef",
+  "index": 1,
+  "title": {
+   "pt": "A fita roxa",
+   "en": "The purple ribbon",
+   "it": "Il nastro viola",
+   "es": "La cinta morada",
+   "ja": "紫のリボン"
+  },
+  "script": [
+   {
+    "say": "sef",
+    "expr": "neutral",
+    "text": {
+     "pt": "Você ficou com a fita das cavernas. Eu vi. Não precisa devolver.",
+     "en": "You kept the ribbon from the caverns. I saw. No need to give it back.",
+     "it": "Hai tenuto il nastro delle caverne. L'ho visto. Non serve restituirlo.",
+     "es": "Te quedaste con la cinta de las cavernas. Lo vi. No hace falta devolverla.",
+     "ja": "洞窟のリボン、持ってるでしょ。見たよ。返さなくていい。"
+    }
+   },
+   {
+    "say": "sef",
+    "expr": "sad",
+    "text": {
+     "pt": "Eu deixo uma onde passo pra lembrar o caminho de volta. Coisa de criança. No orfanato das docas, a gente era seis. Cada um com uma cor. Eu era a roxa.",
+     "en": "I leave one wherever I go to remember the way back. Kid stuff. At the dock orphanage there were six of us. Each with a color. I was purple.",
+     "it": "Ne lascio uno ovunque passo per ricordare la via del ritorno. Cose da bambini. All'orfanotrofio del porto eravamo in sei. Ognuno con un colore. Io ero il viola.",
+     "es": "Dejo una donde paso para recordar el camino de vuelta. Cosa de niños. En el orfanato del muelle éramos seis. Cada uno con un color. Yo era la morada.",
+     "ja": "通った場所に一本ずつ残して帰り道を覚えるの。子どもっぽいでしょ。港の孤児院には六人いた。一人ひとつの色。あたしは紫。"
+    }
+   },
+   {
+    "say": "hero",
+    "expr": "neutral",
+    "text": {
+     "pt": "E os outros cinco?",
+     "en": "And the other five?",
+     "it": "E gli altri cinque?",
+     "es": "¿Y los otros cinco?",
+     "ja": "他の五人は？"
+    }
+   },
+   {
+    "say": "sef",
+    "expr": "sad",
+    "text": {
+     "pt": "Não sei. O Mão-Torta vendeu a gente pra quem pagasse. Um dia eu voltei pro orfanato e não tinha mais fita nenhuma. ...O Caco, de Salina, sabe de umas histórias. Talvez.",
+     "en": "I don't know. Crookhand sold us to whoever paid. One day I went back to the orphanage and there were no ribbons left. ...Caco, from Salina, knows some stories. Maybe.",
+     "it": "Non lo so. Manostorta ci ha venduti a chi pagava. Un giorno sono tornata all'orfanotrofio e non c'erano più nastri. ...Caco, di Salina, conosce delle storie. Forse.",
+     "es": "No lo sé. Manotuerta nos vendió a quien pagara. Un día volví al orfanato y ya no había ninguna cinta. ...Caco, de Salina, sabe algunas historias. Quizá.",
+     "ja": "わからない。マン・トルタは金を払う奴に売った。ある日孤児院に戻ったら、リボンは一本も残ってなかった。……サリーナのカコが何か知ってるかも。たぶん。"
+    }
+   }
+  ],
+  "starts": "sq_sef_1"
+ },
+ "bond_sef_2": {
+  "id": "bond_sef_2",
+  "member": "sef",
+  "index": 2,
+  "title": {
+   "pt": "Seis cores",
+   "en": "Six colors",
+   "it": "Sei colori",
+   "es": "Seis colores",
+   "ja": "六つの色"
+  },
+  "script": [
+   {
+    "say": "sef",
+    "expr": "happy",
+    "text": {
+     "pt": "Verde está costurando velas em Salina. Amarelo virou aprendiz do Pino, pobre coitado. Azul... azul é o Caco. Eu não reconheci. Ele tinha quatro anos.",
+     "en": "Green is sewing sails in Salina. Yellow became Pino's apprentice, poor thing. Blue... blue is Caco. I didn't recognize him. He was four.",
+     "it": "Verde cuce vele a Salina. Giallo è diventato apprendista di Pino, poveretto. Blu... blu è Caco. Non l'avevo riconosciuto. Aveva quattro anni.",
+     "es": "Verde cose velas en Salina. Amarillo se volvió aprendiz de Pino, pobrecito. Azul... azul es Caco. No lo reconocí. Tenía cuatro años.",
+     "ja": "緑はサリーナで帆を縫ってる。黄色はピーノの弟子、かわいそうに。青は……カコだった。気づかなかった。四歳だったから。"
+    }
+   },
+   {
+    "say": "sef",
+    "expr": "sad",
+    "text": {
+     "pt": "Faltam dois. Laranja e vermelho. O caderno do Mão-Torta, na gruta... ele anotava tudo. Até gente.",
+     "en": "Two left. Orange and red. Crookhand's ledger, in the grotto... he wrote everything down. Even people.",
+     "it": "Ne mancano due. Arancione e rosso. Il registro di Manostorta, nella grotta... annotava tutto. Anche le persone.",
+     "es": "Faltan dos. Naranja y rojo. El libro de Manotuerta, en la gruta... lo anotaba todo. Hasta a la gente.",
+     "ja": "あと二人。橙と赤。洞窟のマン・トルタの帳簿……あいつは何でも書いてた。人間まで。"
+    }
+   },
+   {
+    "say": "hero",
+    "expr": "determined",
+    "text": {
+     "pt": "Então a gente lê o caderno. Junto.",
+     "en": "Then we read the ledger. Together.",
+     "it": "Allora leggiamo il registro. Insieme.",
+     "es": "Entonces leemos el libro. Juntos.",
+     "ja": "なら帳簿を読もう。一緒に。"
+    }
+   }
+  ],
+  "cond": {
+   "flag": "fragmentos_reunidos"
+  },
+  "requires": "sq_sef_1",
+  "starts": "sq_sef_2"
+ },
+ "bond_sef_3": {
+  "id": "bond_sef_3",
+  "member": "sef",
+  "index": 3,
+  "title": {
+   "pt": "O caminho de volta",
+   "en": "The way back",
+   "it": "La via del ritorno",
+   "es": "El camino de vuelta",
+   "ja": "帰り道"
+  },
+  "script": [
+   {
+    "say": "sef",
+    "expr": "neutral",
+    "text": {
+     "pt": "Sabe por que eu roubei seu pingente naquele primeiro dia? Não era pelo valor. Era porque você segurava ele como quem segura a última coisa do mundo.",
+     "en": "You know why I stole your pendant that first day? Not for the value. Because you held it like someone holding the last thing in the world.",
+     "it": "Sai perché ti ho rubato il ciondolo quel primo giorno? Non per il valore. Perché lo tenevi come chi tiene l'ultima cosa al mondo.",
+     "es": "¿Sabes por qué te robé el colgante aquel primer día? No por el valor. Porque lo sostenías como quien sostiene la última cosa del mundo.",
+     "ja": "初日にあんたのペンダントを盗んだ理由、わかる？値打ちじゃない。世界に残った最後の物みたいに握ってたから。"
+    }
+   },
+   {
+    "say": "sef",
+    "expr": "sad",
+    "text": {
+     "pt": "Eu queria saber como é ter uma coisa assim. ...Agora eu sei. É isso aqui. Vocês.",
+     "en": "I wanted to know what it's like to have something like that. ...Now I know. It's this. You lot.",
+     "it": "Volevo sapere com'è avere una cosa così. ...Ora lo so. È questo. Voi.",
+     "es": "Quería saber qué se siente tener algo así. ...Ahora lo sé. Es esto. Ustedes.",
+     "ja": "そういう物を持つってどんな気持ちか知りたかった。……今はわかる。これ。あんたたち。"
+    }
+   },
+   {
+    "say": "sef",
+    "expr": "smirk",
+    "text": {
+     "pt": "Se alguém contar que eu disse isso, eu roubo os sapatos de todo mundo. Durante a noite. Um pé de cada.",
+     "en": "If anyone tells that I said this, I'll steal everyone's shoes. At night. One of each pair.",
+     "it": "Se qualcuno racconta che l'ho detto, rubo le scarpe a tutti. Di notte. Una per paio.",
+     "es": "Si alguien cuenta que dije esto, le robo los zapatos a todo el mundo. De noche. Uno de cada par.",
+     "ja": "あたしがこう言ったって誰かにバラしたら、夜中に全員の靴を盗む。片っぽずつ。"
+    }
+   }
+  ],
+  "cond": {
+   "flag": "varrick_defeated"
+  },
+  "requires": "sq_sef_2",
+  "starts": "sq_sef_3"
+ },
+ "bond_mira_1": {
+  "id": "bond_mira_1",
+  "member": "mira",
+  "index": 1,
+  "title": {
+   "pt": "A tese reprovada",
+   "en": "The failed thesis",
+   "it": "La tesi bocciata",
+   "es": "La tesis reprobada",
+   "ja": "不合格の論文"
+  },
+  "script": [
+   {
+    "say": "mira",
+    "expr": "sad",
+    "text": {
+     "pt": "Minha tese tinha trezentas páginas. Sobre os sete guardiões. A banca leu a primeira e riu. A Mestra Ilda carimbou \"reprovada\" sem olhar pra mim.",
+     "en": "My thesis was three hundred pages. On the seven guardians. The board read the first and laughed. Master Ilda stamped \"failed\" without looking at me.",
+     "it": "La mia tesi era di trecento pagine. Sui sette guardiani. La commissione ha letto la prima e ha riso. La maestra Ilda ha timbrato \"bocciata\" senza guardarmi.",
+     "es": "Mi tesis tenía trescientas páginas. Sobre los siete guardianes. El tribunal leyó la primera y se rió. La maestra Ilda selló \"reprobada\" sin mirarme.",
+     "ja": "私の論文は三百ページ。七人の守護者について。審査団は一ページ目で笑った。イルダ先生は私を見もせずに「不合格」の判を押した。"
+    }
+   },
+   {
+    "say": "hero",
+    "expr": "neutral",
+    "text": {
+     "pt": "E agora a gente está vendo tudo aquilo ser verdade.",
+     "en": "And now we're watching all of it come true.",
+     "it": "E ora stiamo vedendo che è tutto vero.",
+     "es": "Y ahora estamos viendo que todo es verdad.",
+     "ja": "今、それが全部本当だって目の当たりにしてる。"
+    }
+   },
+   {
+    "say": "mira",
+    "expr": "determined",
+    "text": {
+     "pt": "Eu sei! E o pior é que eu ainda quero que ela leia. Não pra provar que ela errou. Pra ela me olhar de verdade uma vez. Ouvi dizer que ela foi estudar os faróis da costa.",
+     "en": "I know! And the worst part is I still want her to read it. Not to prove her wrong. For her to really look at me, once. I heard she went to study the coastal lighthouses.",
+     "it": "Lo so! E la cosa peggiore è che voglio ancora che la legga. Non per dimostrare che ha sbagliato. Perché mi guardi davvero, una volta. Ho sentito che è andata a studiare i fari della costa.",
+     "es": "¡Lo sé! Y lo peor es que todavía quiero que la lea. No para probar que se equivocó. Para que me mire de verdad, una vez. Oí que fue a estudiar los faros de la costa.",
+     "ja": "そうなの！最悪なのは、まだ先生に読んでほしいってこと。間違いを証明したいんじゃない。一度でいいから、ちゃんと私を見てほしいの。海岸の灯台を調べに行ったって聞いた。"
+    }
+   }
+  ],
+  "starts": "sq_mira_1"
+ },
+ "bond_mira_2": {
+  "id": "bond_mira_2",
+  "member": "mira",
+  "index": 2,
+  "title": {
+   "pt": "Selos que respiram",
+   "en": "Breathing seals",
+   "it": "Sigilli che respirano",
+   "es": "Sellos que respiran",
+   "ja": "息づく封印"
+  },
+  "script": [
+   {
+    "say": "mira",
+    "expr": "surprised",
+    "text": {
+     "pt": "Você sentiu? Quando eu leio um selo, ele... respira. Como se estivesse esperando alguém há muito tempo.",
+     "en": "Did you feel it? When I read a seal, it... breathes. As if it had been waiting for someone for a long time.",
+     "it": "L'hai sentito? Quando leggo un sigillo, lui... respira. Come se aspettasse qualcuno da tanto tempo.",
+     "es": "¿Lo sentiste? Cuando leo un sello, él... respira. Como si llevara mucho tiempo esperando a alguien.",
+     "ja": "感じた？封印を読むと……息をするの。ずっと誰かを待ってたみたいに。"
+    }
+   },
+   {
+    "say": "mira",
+    "expr": "neutral",
+    "text": {
+     "pt": "A Ilda disse que os selos do vale e do deserto podem completar a tese. Se eu ler os dois... eu teria o capítulo que faltava. O do sétimo guardião.",
+     "en": "Ilda said the seals in the vale and the desert might complete the thesis. If I read both... I'd have the missing chapter. The one about the seventh guardian.",
+     "it": "Ilda ha detto che i sigilli della valle e del deserto potrebbero completare la tesi. Se li leggo entrambi... avrei il capitolo mancante. Quello sul settimo guardiano.",
+     "es": "Ilda dijo que los sellos del valle y del desierto podrían completar la tesis. Si leo los dos... tendría el capítulo que falta. El del séptimo guardián.",
+     "ja": "イルダ先生が、谷と砂漠の封印で論文が完成するかもって。両方読めば……欠けた章が書ける。七人目の守護者の章。"
+    }
+   },
+   {
+    "say": "hero",
+    "expr": "determined",
+    "text": {
+     "pt": "Então a gente lê os dois. E você escreve o melhor capítulo que aquela banca já viu.",
+     "en": "Then we read both. And you write the best chapter that board has ever seen.",
+     "it": "Allora li leggiamo entrambi. E tu scrivi il miglior capitolo che quella commissione abbia mai visto.",
+     "es": "Entonces leemos los dos. Y tú escribes el mejor capítulo que ese tribunal haya visto.",
+     "ja": "じゃあ両方読もう。それで、あの審査団が見たこともない最高の章を書くんだ。"
+    }
+   }
+  ],
+  "cond": {
+   "flag": "middle_open"
+  },
+  "requires": "sq_mira_1",
+  "starts": "sq_mira_2"
+ },
+ "bond_mira_3": {
+  "id": "bond_mira_3",
+  "member": "mira",
+  "index": 3,
+  "title": {
+   "pt": "A voz alta",
+   "en": "Out loud",
+   "it": "Ad alta voce",
+   "es": "En voz alta",
+   "ja": "声に出して"
+  },
+  "script": [
+   {
+    "say": "mira",
+    "expr": "happy",
+    "text": {
+     "pt": "Eu li o selo das cavernas em voz alta sem gaguejar. Você reparou? Eu reparei. Fiquei a noite toda reparando.",
+     "en": "I read the caverns' seal out loud without stammering. Did you notice? I noticed. I spent all night noticing.",
+     "it": "Ho letto il sigillo delle caverne ad alta voce senza balbettare. L'hai notato? Io sì. Ci ho pensato tutta la notte.",
+     "es": "Leí el sello de las cavernas en voz alta sin tartamudear. ¿Te diste cuenta? Yo sí. Me pasé toda la noche dándome cuenta.",
+     "ja": "洞窟の封印、どもらずに声に出して読めたの。気づいた？私は気づいた。一晩中そのことばかり考えてた。"
+    }
+   },
+   {
+    "say": "mira",
+    "expr": "determined",
+    "text": {
+     "pt": "Eu quero entregar a tese de novo. Pra Ilda. E dessa vez eu vou ler a primeira página em voz alta, na frente dela.",
+     "en": "I want to hand in the thesis again. To Ilda. And this time I'll read the first page out loud, in front of her.",
+     "it": "Voglio consegnare di nuovo la tesi. A Ilda. E stavolta leggerò la prima pagina ad alta voce, davanti a lei.",
+     "es": "Quiero entregar la tesis otra vez. A Ilda. Y esta vez leeré la primera página en voz alta, delante de ella.",
+     "ja": "論文をもう一度出したい。イルダ先生に。今度は一ページ目を、先生の前で声に出して読む。"
+    }
+   }
+  ],
+  "cond": {
+   "flag": "varrick_defeated"
+  },
+  "requires": "sq_mira_2",
+  "starts": "sq_mira_3"
+ },
+ "bond_kael_1": {
+  "id": "bond_kael_1",
+  "member": "kael",
+  "index": 1,
+  "title": {
+   "pt": "Nunca erro",
+   "en": "I never miss",
+   "it": "Non sbaglio mai",
+   "es": "Nunca fallo",
+   "ja": "僕は外さない"
+  },
+  "script": [
+   {
+    "say": "kael",
+    "expr": "smirk",
+    "text": {
+     "pt": "Sabe quantas flechas eu atirei na torre? Cento e doze. Sabe quantas acertaram? Não precisa responder.",
+     "en": "You know how many arrows I shot at the tower? A hundred and twelve. You know how many hit? No need to answer.",
+     "it": "Sai quante frecce ho tirato alla torre? Centododici. Sai quante hanno colpito? Non serve rispondere.",
+     "es": "¿Sabes cuántas flechas disparé a la torre? Ciento doce. ¿Sabes cuántas acertaron? No hace falta responder.",
+     "ja": "塔に何本射ったと思う？百十二本。何本当たったか？答えなくていい。"
+    }
+   },
+   {
+    "say": "kael",
+    "expr": "sad",
+    "text": {
+     "pt": "Em casa, se eu errava, meu pai saía do pátio sem dizer nada. Silêncio é pior que grito. Aí eu comecei a dizer \"eu nunca erro\" antes que alguém pudesse ficar em silêncio.",
+     "en": "At home, if I missed, my father would leave the yard without a word. Silence is worse than shouting. So I started saying \"I never miss\" before anyone could go silent.",
+     "it": "A casa, se sbagliavo, mio padre lasciava il cortile senza dire niente. Il silenzio è peggio delle urla. Così ho cominciato a dire \"non sbaglio mai\" prima che qualcuno potesse tacere.",
+     "es": "En casa, si fallaba, mi padre se iba del patio sin decir nada. El silencio es peor que los gritos. Así que empecé a decir \"nunca fallo\" antes de que nadie pudiera quedarse callado.",
+     "ja": "家では、僕が外すと父上は何も言わずに中庭を去った。沈黙は怒鳴り声より辛い。だから誰かが黙る前に「僕は外さない」って言うようになった。"
+    }
+   },
+   {
+    "say": "hero",
+    "expr": "neutral",
+    "text": {
+     "pt": "A Yara disse que te ensina a atirar com vento. Sem plateia.",
+     "en": "Yara said she'd teach you to shoot with the wind. No audience.",
+     "it": "Yara ha detto che ti insegna a tirare col vento. Senza pubblico.",
+     "es": "Yara dijo que te enseña a disparar con viento. Sin público.",
+     "ja": "ヤラが風の中で射る方法を教えてくれるって。観客なしで。"
+    }
+   },
+   {
+    "say": "kael",
+    "expr": "happy",
+    "text": {
+     "pt": "Sem plateia? Que conceito assustador. ...Tá. Eu vou.",
+     "en": "No audience? What a terrifying concept. ...Fine. I'll go.",
+     "it": "Senza pubblico? Che concetto spaventoso. ...Va bene. Ci vado.",
+     "es": "¿Sin público? Qué concepto aterrador. ...Vale. Iré.",
+     "ja": "観客なし？恐ろしい発想だ。……わかった。行くよ。"
+    }
+   }
+  ],
+  "starts": "sq_kael_1"
+ },
+ "bond_kael_2": {
+  "id": "bond_kael_2",
+  "member": "kael",
+  "index": 2,
+  "title": {
+   "pt": "A carta",
+   "en": "The letter",
+   "it": "La lettera",
+   "es": "La carta",
+   "ja": "手紙"
+  },
+  "script": [
+   {
+    "say": "kael",
+    "expr": "neutral",
+    "text": {
+     "pt": "O Ordo ficou com a caravana. Disse que vai voltar pro norte quando a perna sarar. Ele levaria uma carta minha, se eu escrevesse.",
+     "en": "Ordo stayed with the caravan. Says he'll head north once his leg heals. He'd carry a letter of mine, if I wrote one.",
+     "it": "Ordo è rimasto con la carovana. Dice che tornerà al nord quando la gamba sarà guarita. Porterebbe una mia lettera, se ne scrivessi una.",
+     "es": "Ordo se quedó con la caravana. Dice que volverá al norte cuando sane la pierna. Llevaría una carta mía, si la escribiera.",
+     "ja": "オルドは隊商に残った。脚が治ったら北へ帰るって。僕が書けば、手紙を運んでくれる。"
+    }
+   },
+   {
+    "say": "kael",
+    "expr": "sad",
+    "text": {
+     "pt": "Eu já comecei doze vezes. Todas começam com \"Pai, eu sinto muito\" e eu não sinto. Ou sinto. Não sei qual parte.",
+     "en": "I've started twelve times. They all start with \"Father, I'm sorry\" and I'm not. Or I am. I don't know which part.",
+     "it": "Ho cominciato dodici volte. Cominciano tutte con \"Padre, mi dispiace\" e non mi dispiace. O sì. Non so quale parte.",
+     "es": "Ya empecé doce veces. Todas empiezan con \"Padre, lo siento\" y no lo siento. O sí. No sé qué parte.",
+     "ja": "もう十二回書き始めた。どれも「父上、申し訳ありません」で始まる。でも申し訳なくない。いや、ある。どの部分かわからない。"
+    }
+   },
+   {
+    "say": "hero",
+    "expr": "neutral",
+    "text": {
+     "pt": "Começa pelo que é verdade. O resto vem.",
+     "en": "Start with what's true. The rest will come.",
+     "it": "Comincia da ciò che è vero. Il resto verrà.",
+     "es": "Empieza por lo que es verdad. Lo demás vendrá.",
+     "ja": "本当のことから書けばいい。残りはついてくる。"
+    }
+   }
+  ],
+  "cond": {
+   "flag": "fragmentos_reunidos"
+  },
+  "requires": "sq_kael_1",
+  "starts": "sq_kael_2"
+ },
+ "bond_kael_3": {
+  "id": "bond_kael_3",
+  "member": "kael",
+  "index": 3,
+  "title": {
+   "pt": "Um nome",
+   "en": "A name",
+   "it": "Un nome",
+   "es": "Un nombre",
+   "ja": "名前"
+  },
+  "script": [
+   {
+    "say": "kael",
+    "expr": "happy",
+    "text": {
+     "pt": "O Ordo respondeu. Não, meu pai respondeu. Uma linha só: \"Acerte o que importa.\" Eu li umas cinquenta vezes.",
+     "en": "Ordo wrote back. No, my father wrote back. One line: \"Hit what matters.\" I've read it about fifty times.",
+     "it": "Ordo ha risposto. No, mio padre ha risposto. Una riga sola: \"Colpisci ciò che conta.\" L'avrò letta cinquanta volte.",
+     "es": "Ordo respondió. No, mi padre respondió. Una sola línea: \"Acierta a lo que importa.\" La he leído unas cincuenta veces.",
+     "ja": "オルドから返事が来た。いや、父上からだ。一行だけ。「大事なものを射抜け」。五十回は読んだ。"
+    }
+   },
+   {
+    "say": "kael",
+    "expr": "determined",
+    "text": {
+     "pt": "Eu quero mostrar pra ele. Não o filho perfeito. O arqueiro que erra e mira de novo. Quero subir aquela torre uma última vez e acertar o sino da coroa, com todos vocês olhando.",
+     "en": "I want to show him. Not the perfect son. The archer who misses and aims again. I want to climb that tower one last time and hit the crown-bell, with all of you watching.",
+     "it": "Voglio mostrarglielo. Non il figlio perfetto. L'arciere che sbaglia e mira di nuovo. Voglio salire su quella torre un'ultima volta e colpire la campana della corona, con tutti voi a guardare.",
+     "es": "Quiero mostrárselo. No al hijo perfecto. Al arquero que falla y vuelve a apuntar. Quiero subir esa torre una última vez y acertar a la campana de la corona, con todos ustedes mirando.",
+     "ja": "父上に見せたい。完璧な息子じゃなく、外してはまた狙う射手を。あの塔にもう一度登って、皆が見てる前で冠の鐘を射抜きたい。"
+    }
+   }
+  ],
+  "cond": {
+   "flag": "varrick_defeated"
+  },
+  "requires": "sq_kael_2",
+  "starts": "sq_kael_3"
+ },
+ "bond_tova_1": {
+  "id": "bond_tova_1",
+  "member": "tova",
+  "index": 1,
+  "title": {
+   "pt": "O concurso dos pregos",
+   "en": "The nail contest",
+   "it": "La gara dei chiodi",
+   "es": "El concurso de clavos",
+   "ja": "釘勝負"
+  },
+  "script": [
+   {
+    "say": "tova",
+    "expr": "happy",
+    "text": {
+     "pt": "Lembra do concurso dos pregos? Eu fiz cem retos. Você fez trinta, todos tortos, e chorou. Eu ri tanto que caí da banqueta.",
+     "en": "Remember the nail contest? I made a hundred straight ones. You made thirty, all bent, and cried. I laughed so hard I fell off the stool.",
+     "it": "Ti ricordi la gara dei chiodi? Io ne ho fatti cento dritti. Tu trenta, tutti storti, e hai pianto. Ho riso così tanto che sono caduta dallo sgabello.",
+     "es": "¿Recuerdas el concurso de clavos? Yo hice cien rectos. Tú hiciste treinta, todos torcidos, y lloraste. Me reí tanto que me caí del taburete.",
+     "ja": "釘勝負、覚えてる？あたしは真っすぐなのを百本。あんたは三十本、全部曲がってて泣いた。笑いすぎて腰掛けから落ちたよ。"
+    }
+   },
+   {
+    "say": "tova",
+    "expr": "sad",
+    "text": {
+     "pt": "Naquela noite a Lyra veio falar comigo. Disse: \"Ele vai ter que crescer rápido demais. Seja a amiga que ri com ele, não dele.\" Eu não fui. Eu fui embora.",
+     "en": "That night Lyra came to talk to me. She said: \"He'll have to grow up too fast. Be the friend who laughs with him, not at him.\" I wasn't. I left.",
+     "it": "Quella notte Lyra venne a parlarmi. Disse: \"Dovrà crescere troppo in fretta. Sii l'amica che ride con lui, non di lui.\" Non lo sono stata. Me ne sono andata.",
+     "es": "Esa noche Lyra vino a hablar conmigo. Dijo: \"Va a tener que crecer demasiado rápido. Sé la amiga que se ríe con él, no de él.\" No lo fui. Me fui.",
+     "ja": "その夜リラが来て言った。「あの子は早く大人にならなきゃいけなくなる。あの子を笑う友達じゃなく、一緒に笑う友達でいて」。あたしはそうしなかった。出て行った。"
+    }
+   },
+   {
+    "say": "hero",
+    "expr": "neutral",
+    "text": {
+     "pt": "Você está aqui agora.",
+     "en": "You're here now.",
+     "it": "Ora sei qui.",
+     "es": "Ahora estás aquí.",
+     "ja": "今はここにいる。"
+    }
+   },
+   {
+    "say": "tova",
+    "expr": "determined",
+    "text": {
+     "pt": "Estou. E o velho Oswin guarda uma coisa minha. O primeiro martelo. Quero pegar de volta. Me acompanha até a forja?",
+     "en": "I am. And old Oswin is keeping something of mine. My first hammer. I want it back. Walk me to the forge?",
+     "it": "Sì. E il vecchio Oswin custodisce una cosa mia. Il mio primo martello. Voglio riprendermelo. Mi accompagni alla forgia?",
+     "es": "Lo estoy. Y el viejo Oswin guarda algo mío. Mi primer martillo. Quiero recuperarlo. ¿Me acompañas a la forja?",
+     "ja": "いるよ。それと、オズウィン親方があたしの物を預かってる。最初の槌。取り戻したい。鍛冶場まで付き合ってくれる？"
+    }
+   }
+  ],
+  "starts": "sq_tova_1"
+ },
+ "bond_tova_2": {
+  "id": "bond_tova_2",
+  "member": "tova",
+  "index": 2,
+  "title": {
+   "pt": "Rocha rachada",
+   "en": "Cracked rock",
+   "it": "Roccia incrinata",
+   "es": "Roca agrietada",
+   "ja": "ひび割れた岩"
+  },
+  "script": [
+   {
+    "say": "tova",
+    "expr": "happy",
+    "text": {
+     "pt": "O mestre disse que todo bom ferreiro aprende a ouvir a pedra. A pedra rachada canta antes de quebrar. HAHA, eu achei que era piada!",
+     "en": "Master said every good smith learns to listen to stone. Cracked stone sings before it breaks. HAHA, I thought it was a joke!",
+     "it": "Il maestro diceva che ogni buon fabbro impara ad ascoltare la pietra. La pietra incrinata canta prima di rompersi. HAHA, pensavo fosse uno scherzo!",
+     "es": "El maestro decía que todo buen herrero aprende a escuchar la piedra. La piedra agrietada canta antes de romperse. ¡JAJA, creí que era broma!",
+     "ja": "親方は、いい鍛冶屋は石の声を聞くって言ってた。ひびの入った石は割れる前に歌うって。ハハ、冗談だと思ってた！"
+    }
+   },
+   {
+    "say": "tova",
+    "expr": "neutral",
+    "text": {
+     "pt": "Pelo caminho eu vi três pedras cantando. Na costa, no vale e no deserto. Quero quebrar as três com o martelo do mestre. Uma pra cada vez que eu devia ter voltado e não voltei.",
+     "en": "Along the way I saw three stones singing. On the coast, in the vale and in the desert. I want to break all three with the master's hammer. One for each time I should have come back and didn't.",
+     "it": "Lungo la strada ho visto tre pietre cantare. Sulla costa, nella valle e nel deserto. Voglio romperle tutte e tre col martello del maestro. Una per ogni volta che sarei dovuta tornare e non l'ho fatto.",
+     "es": "Por el camino vi tres piedras cantando. En la costa, en el valle y en el desierto. Quiero romper las tres con el martillo del maestro. Una por cada vez que debí volver y no volví.",
+     "ja": "道中で歌う石を三つ見た。海岸と、谷と、砂漠で。親方の槌で三つとも割りたい。帰るべきだったのに帰らなかった、その回数ぶん。"
+    }
+   }
+  ],
+  "cond": {
+   "quest": "mq09_carta",
+   "status": "done"
+  },
+  "requires": "sq_tova_1",
+  "starts": "sq_tova_2"
+ },
+ "bond_tova_3": {
+  "id": "bond_tova_3",
+  "member": "tova",
+  "index": 3,
+  "title": {
+   "pt": "O martelo da aurora",
+   "en": "The aurora hammer",
+   "it": "Il martello dell'aurora",
+   "es": "El martillo de la aurora",
+   "ja": "オーロラの槌"
+  },
+  "script": [
+   {
+    "say": "tova",
+    "expr": "determined",
+    "text": {
+     "pt": "A Lyra voltou. Eu vi o jeito que você olhou pra ela. Ninguém mais vai ter que crescer rápido demais sozinho, ouviu?",
+     "en": "Lyra came back. I saw the way you looked at her. Nobody's going to have to grow up too fast alone anymore, you hear?",
+     "it": "Lyra è tornata. Ho visto come l'hai guardata. Nessuno dovrà più crescere troppo in fretta da solo, capito?",
+     "es": "Lyra volvió. Vi cómo la miraste. Nadie va a tener que crecer demasiado rápido solo nunca más, ¿oíste?",
+     "ja": "リラが帰ってきた。あんたがあの子を見る目、見たよ。もう誰も一人で早く大人にならなくていい。わかった？"
+    }
+   },
+   {
+    "say": "tova",
+    "expr": "happy",
+    "text": {
+     "pt": "Antes do fim, eu quero forjar uma coisa com você. Na pedreira do vale, onde o colosso esquentou a rocha por um mês. Aquela rocha guarda calor de aurora. Vamos fazer o melhor martelo do mundo. Juntos. Sem concurso.",
+     "en": "Before the end, I want to forge something with you. At the vale quarry, where the colossus heated the rock for a month. That rock holds aurora heat. Let's make the best hammer in the world. Together. No contest.",
+     "it": "Prima della fine, voglio forgiare qualcosa con te. Alla cava della valle, dove il colosso ha scaldato la roccia per un mese. Quella roccia conserva il calore dell'aurora. Facciamo il miglior martello del mondo. Insieme. Senza gara.",
+     "es": "Antes del final, quiero forjar algo contigo. En la cantera del valle, donde el coloso calentó la roca durante un mes. Esa roca guarda calor de aurora. Hagamos el mejor martillo del mundo. Juntos. Sin concurso.",
+     "ja": "最後の前に、あんたと何か打ちたい。巨人がひと月岩を熱した谷の石切場で。あの岩はオーロラの熱を蓄えてる。世界一の槌を作ろう。一緒に。勝負なしで。"
+    }
+   }
+  ],
+  "cond": {
+   "flag": "lyra_freed"
+  },
+  "requires": "sq_tova_2",
+  "starts": "sq_tova_3"
+ }
+}

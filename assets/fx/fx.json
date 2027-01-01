@@ -1,0 +1,893 @@
+{
+ "slash": {
+  "file": "res://assets/fx/slash.png",
+  "frame": [
+   72,
+   72
+  ],
+  "frames": 6,
+  "fps": 18,
+  "loop": false,
+  "add": false
+ },
+ "slash_fire": {
+  "file": "res://assets/fx/slash_fire.png",
+  "frame": [
+   72,
+   72
+  ],
+  "frames": 6,
+  "fps": 18,
+  "loop": false,
+  "add": true
+ },
+ "slash_holy": {
+  "file": "res://assets/fx/slash_holy.png",
+  "frame": [
+   72,
+   72
+  ],
+  "frames": 6,
+  "fps": 18,
+  "loop": false,
+  "add": true
+ },
+ "slash_dark": {
+  "file": "res://assets/fx/slash_dark.png",
+  "frame": [
+   72,
+   72
+  ],
+  "frames": 6,
+  "fps": 18,
+  "loop": false,
+  "add": false
+ },
+ "slash_wind": {
+  "file": "res://assets/fx/slash_wind.png",
+  "frame": [
+   56,
+   56
+  ],
+  "frames": 6,
+  "fps": 18,
+  "loop": false,
+  "add": false
+ },
+ "slash_poison": {
+  "file": "res://assets/fx/slash_poison.png",
+  "frame": [
+   56,
+   56
+  ],
+  "frames": 6,
+  "fps": 18,
+  "loop": false,
+  "add": false
+ },
+ "slash_x": {
+  "file": "res://assets/fx/slash_x.png",
+  "frame": [
+   64,
+   64
+  ],
+  "frames": 6,
+  "fps": 18,
+  "loop": false,
+  "add": false
+ },
+ "claw": {
+  "file": "res://assets/fx/claw.png",
+  "frame": [
+   56,
+   56
+  ],
+  "frames": 6,
+  "fps": 18,
+  "loop": false,
+  "add": false
+ },
+ "bite": {
+  "file": "res://assets/fx/bite.png",
+  "frame": [
+   56,
+   56
+  ],
+  "frames": 6,
+  "fps": 18,
+  "loop": false,
+  "add": false
+ },
+ "pincer": {
+  "file": "res://assets/fx/pincer.png",
+  "frame": [
+   64,
+   48
+  ],
+  "frames": 6,
+  "fps": 18,
+  "loop": false,
+  "add": false
+ },
+ "hit": {
+  "file": "res://assets/fx/hit.png",
+  "frame": [
+   40,
+   40
+  ],
+  "frames": 5,
+  "fps": 18,
+  "loop": false,
+  "add": false
+ },
+ "hit_big": {
+  "file": "res://assets/fx/hit_big.png",
+  "frame": [
+   80,
+   80
+  ],
+  "frames": 7,
+  "fps": 18,
+  "loop": false,
+  "add": true
+ },
+ "explode": {
+  "file": "res://assets/fx/explode.png",
+  "frame": [
+   72,
+   72
+  ],
+  "frames": 8,
+  "fps": 18,
+  "loop": false,
+  "add": false
+ },
+ "explode_dark": {
+  "file": "res://assets/fx/explode_dark.png",
+  "frame": [
+   72,
+   72
+  ],
+  "frames": 8,
+  "fps": 18,
+  "loop": false,
+  "add": false
+ },
+ "explode_holy": {
+  "file": "res://assets/fx/explode_holy.png",
+  "frame": [
+   72,
+   72
+  ],
+  "frames": 8,
+  "fps": 18,
+  "loop": false,
+  "add": true
+ },
+ "fireball": {
+  "file": "res://assets/fx/fireball.png",
+  "frame": [
+   32,
+   20
+  ],
+  "frames": 4,
+  "fps": 12,
+  "loop": true,
+  "add": true
+ },
+ "orb_fire": {
+  "file": "res://assets/fx/orb_fire.png",
+  "frame": [
+   20,
+   20
+  ],
+  "frames": 4,
+  "fps": 10,
+  "loop": true,
+  "add": true
+ },
+ "orb_ice": {
+  "file": "res://assets/fx/orb_ice.png",
+  "frame": [
+   20,
+   20
+  ],
+  "frames": 4,
+  "fps": 10,
+  "loop": true,
+  "add": true
+ },
+ "orb_thunder": {
+  "file": "res://assets/fx/orb_thunder.png",
+  "frame": [
+   20,
+   20
+  ],
+  "frames": 4,
+  "fps": 10,
+  "loop": true,
+  "add": true
+ },
+ "orb_holy": {
+  "file": "res://assets/fx/orb_holy.png",
+  "frame": [
+   20,
+   20
+  ],
+  "frames": 4,
+  "fps": 10,
+  "loop": true,
+  "add": true
+ },
+ "orb_dark": {
+  "file": "res://assets/fx/orb_dark.png",
+  "frame": [
+   20,
+   20
+  ],
+  "frames": 4,
+  "fps": 10,
+  "loop": true,
+  "add": true
+ },
+ "orb_poison": {
+  "file": "res://assets/fx/orb_poison.png",
+  "frame": [
+   20,
+   20
+  ],
+  "frames": 4,
+  "fps": 10,
+  "loop": true,
+  "add": true
+ },
+ "orb_heal": {
+  "file": "res://assets/fx/orb_heal.png",
+  "frame": [
+   20,
+   20
+  ],
+  "frames": 4,
+  "fps": 10,
+  "loop": true,
+  "add": true
+ },
+ "orb_wind": {
+  "file": "res://assets/fx/orb_wind.png",
+  "frame": [
+   20,
+   20
+  ],
+  "frames": 4,
+  "fps": 10,
+  "loop": true,
+  "add": true
+ },
+ "orb_crystal": {
+  "file": "res://assets/fx/orb_crystal.png",
+  "frame": [
+   20,
+   20
+  ],
+  "frames": 4,
+  "fps": 10,
+  "loop": true,
+  "add": true
+ },
+ "orb_red": {
+  "file": "res://assets/fx/orb_red.png",
+  "frame": [
+   20,
+   20
+  ],
+  "frames": 4,
+  "fps": 10,
+  "loop": true,
+  "add": true
+ },
+ "ice_spikes": {
+  "file": "res://assets/fx/ice_spikes.png",
+  "frame": [
+   64,
+   64
+  ],
+  "frames": 7,
+  "fps": 18,
+  "loop": false,
+  "add": false
+ },
+ "rock_spikes": {
+  "file": "res://assets/fx/rock_spikes.png",
+  "frame": [
+   80,
+   56
+  ],
+  "frames": 7,
+  "fps": 18,
+  "loop": false,
+  "add": false
+ },
+ "shards": {
+  "file": "res://assets/fx/shards.png",
+  "frame": [
+   64,
+   64
+  ],
+  "frames": 7,
+  "fps": 18,
+  "loop": false,
+  "add": false
+ },
+ "bolt": {
+  "file": "res://assets/fx/bolt.png",
+  "frame": [
+   40,
+   180
+  ],
+  "frames": 4,
+  "fps": 20,
+  "loop": false,
+  "add": true
+ },
+ "spark": {
+  "file": "res://assets/fx/spark.png",
+  "frame": [
+   32,
+   32
+  ],
+  "frames": 4,
+  "fps": 18,
+  "loop": true,
+  "add": true
+ },
+ "pillar_holy": {
+  "file": "res://assets/fx/pillar_holy.png",
+  "frame": [
+   56,
+   220
+  ],
+  "frames": 8,
+  "fps": 14,
+  "loop": false,
+  "add": true
+ },
+ "pillar_dark": {
+  "file": "res://assets/fx/pillar_dark.png",
+  "frame": [
+   56,
+   220
+  ],
+  "frames": 8,
+  "fps": 14,
+  "loop": false,
+  "add": true
+ },
+ "pillar_heal": {
+  "file": "res://assets/fx/pillar_heal.png",
+  "frame": [
+   48,
+   160
+  ],
+  "frames": 8,
+  "fps": 14,
+  "loop": false,
+  "add": true
+ },
+ "pillar_fire": {
+  "file": "res://assets/fx/pillar_fire.png",
+  "frame": [
+   56,
+   200
+  ],
+  "frames": 8,
+  "fps": 14,
+  "loop": false,
+  "add": true
+ },
+ "circle_arcane": {
+  "file": "res://assets/fx/circle_arcane.png",
+  "frame": [
+   112,
+   44
+  ],
+  "frames": 8,
+  "fps": 10,
+  "loop": true,
+  "add": true
+ },
+ "circle_holy": {
+  "file": "res://assets/fx/circle_holy.png",
+  "frame": [
+   112,
+   44
+  ],
+  "frames": 8,
+  "fps": 10,
+  "loop": true,
+  "add": true
+ },
+ "circle_dark": {
+  "file": "res://assets/fx/circle_dark.png",
+  "frame": [
+   112,
+   44
+  ],
+  "frames": 8,
+  "fps": 10,
+  "loop": true,
+  "add": true
+ },
+ "circle_nature": {
+  "file": "res://assets/fx/circle_nature.png",
+  "frame": [
+   112,
+   44
+  ],
+  "frames": 8,
+  "fps": 10,
+  "loop": true,
+  "add": true
+ },
+ "circle_fire": {
+  "file": "res://assets/fx/circle_fire.png",
+  "frame": [
+   112,
+   44
+  ],
+  "frames": 8,
+  "fps": 10,
+  "loop": true,
+  "add": true
+ },
+ "rune": {
+  "file": "res://assets/fx/rune.png",
+  "frame": [
+   24,
+   24
+  ],
+  "frames": 6,
+  "fps": 18,
+  "loop": false,
+  "add": true
+ },
+ "smoke": {
+  "file": "res://assets/fx/smoke.png",
+  "frame": [
+   48,
+   48
+  ],
+  "frames": 7,
+  "fps": 18,
+  "loop": false,
+  "add": false
+ },
+ "smoke_sand": {
+  "file": "res://assets/fx/smoke_sand.png",
+  "frame": [
+   48,
+   48
+  ],
+  "frames": 7,
+  "fps": 18,
+  "loop": false,
+  "add": false
+ },
+ "bubbles": {
+  "file": "res://assets/fx/bubbles.png",
+  "frame": [
+   48,
+   48
+  ],
+  "frames": 6,
+  "fps": 18,
+  "loop": false,
+  "add": false
+ },
+ "mist": {
+  "file": "res://assets/fx/mist.png",
+  "frame": [
+   64,
+   48
+  ],
+  "frames": 7,
+  "fps": 18,
+  "loop": false,
+  "add": false
+ },
+ "reticle": {
+  "file": "res://assets/fx/reticle.png",
+  "frame": [
+   48,
+   48
+  ],
+  "frames": 8,
+  "fps": 18,
+  "loop": false,
+  "add": false
+ },
+ "splat": {
+  "file": "res://assets/fx/splat.png",
+  "frame": [
+   64,
+   32
+  ],
+  "frames": 6,
+  "fps": 18,
+  "loop": false,
+  "add": false
+ },
+ "shock": {
+  "file": "res://assets/fx/shock.png",
+  "frame": [
+   128,
+   32
+  ],
+  "frames": 7,
+  "fps": 18,
+  "loop": false,
+  "add": false
+ },
+ "crack": {
+  "file": "res://assets/fx/crack.png",
+  "frame": [
+   128,
+   24
+  ],
+  "frames": 6,
+  "fps": 18,
+  "loop": false,
+  "add": false
+ },
+ "aura_gold": {
+  "file": "res://assets/fx/aura_gold.png",
+  "frame": [
+   80,
+   112
+  ],
+  "frames": 4,
+  "fps": 10,
+  "loop": true,
+  "add": true
+ },
+ "aura_red": {
+  "file": "res://assets/fx/aura_red.png",
+  "frame": [
+   80,
+   112
+  ],
+  "frames": 4,
+  "fps": 10,
+  "loop": true,
+  "add": true
+ },
+ "aura_blue": {
+  "file": "res://assets/fx/aura_blue.png",
+  "frame": [
+   80,
+   112
+  ],
+  "frames": 4,
+  "fps": 10,
+  "loop": true,
+  "add": true
+ },
+ "aura_purple": {
+  "file": "res://assets/fx/aura_purple.png",
+  "frame": [
+   80,
+   112
+  ],
+  "frames": 4,
+  "fps": 10,
+  "loop": true,
+  "add": true
+ },
+ "aura_green": {
+  "file": "res://assets/fx/aura_green.png",
+  "frame": [
+   80,
+   112
+  ],
+  "frames": 4,
+  "fps": 10,
+  "loop": true,
+  "add": true
+ },
+ "aura_fire": {
+  "file": "res://assets/fx/aura_fire.png",
+  "frame": [
+   80,
+   112
+  ],
+  "frames": 4,
+  "fps": 10,
+  "loop": true,
+  "add": true
+ },
+ "glint": {
+  "file": "res://assets/fx/glint.png",
+  "frame": [
+   16,
+   16
+  ],
+  "frames": 5,
+  "fps": 18,
+  "loop": false,
+  "add": true
+ },
+ "roar": {
+  "file": "res://assets/fx/roar.png",
+  "frame": [
+   72,
+   72
+  ],
+  "frames": 6,
+  "fps": 18,
+  "loop": false,
+  "add": false
+ },
+ "dome": {
+  "file": "res://assets/fx/dome.png",
+  "frame": [
+   72,
+   72
+  ],
+  "frames": 6,
+  "fps": 18,
+  "loop": false,
+  "add": false
+ },
+ "tornado": {
+  "file": "res://assets/fx/tornado.png",
+  "frame": [
+   56,
+   96
+  ],
+  "frames": 6,
+  "fps": 12,
+  "loop": true,
+  "add": false
+ },
+ "tornado_sand": {
+  "file": "res://assets/fx/tornado_sand.png",
+  "frame": [
+   56,
+   96
+  ],
+  "frames": 6,
+  "fps": 12,
+  "loop": true,
+  "add": false
+ },
+ "tornado_water": {
+  "file": "res://assets/fx/tornado_water.png",
+  "frame": [
+   56,
+   96
+  ],
+  "frames": 6,
+  "fps": 12,
+  "loop": true,
+  "add": false
+ },
+ "sparkle": {
+  "file": "res://assets/fx/sparkle.png",
+  "frame": [
+   20,
+   20
+  ],
+  "frames": 6,
+  "fps": 18,
+  "loop": false,
+  "add": true
+ },
+ "nova": {
+  "file": "res://assets/fx/nova.png",
+  "frame": [
+   128,
+   128
+  ],
+  "frames": 8,
+  "fps": 16,
+  "loop": false,
+  "add": true
+ },
+ "nova_dark": {
+  "file": "res://assets/fx/nova_dark.png",
+  "frame": [
+   128,
+   128
+  ],
+  "frames": 8,
+  "fps": 16,
+  "loop": false,
+  "add": false
+ },
+ "splash": {
+  "file": "res://assets/fx/splash.png",
+  "frame": [
+   56,
+   48
+  ],
+  "frames": 6,
+  "fps": 18,
+  "loop": false,
+  "add": false
+ },
+ "anger": {
+  "file": "res://assets/fx/anger.png",
+  "frame": [
+   18,
+   18
+  ],
+  "frames": 4,
+  "fps": 6,
+  "loop": true,
+  "add": false
+ },
+ "star": {
+  "file": "res://assets/fx/star.png",
+  "frame": [
+   16,
+   16
+  ],
+  "frames": 4,
+  "fps": 10,
+  "loop": true,
+  "add": false
+ },
+ "wave": {
+  "file": "res://assets/fx/wave.png",
+  "frame": [
+   48,
+   64
+  ],
+  "frames": 4,
+  "fps": 12,
+  "loop": true,
+  "add": true
+ },
+ "wave_fire": {
+  "file": "res://assets/fx/wave_fire.png",
+  "frame": [
+   48,
+   64
+  ],
+  "frames": 4,
+  "fps": 12,
+  "loop": true,
+  "add": true
+ },
+ "arrow": {
+  "file": "res://assets/fx/arrow.png",
+  "frame": [
+   30,
+   9
+  ],
+  "frames": 1,
+  "fps": 18,
+  "loop": false,
+  "add": false
+ },
+ "dagger": {
+  "file": "res://assets/fx/dagger.png",
+  "frame": [
+   20,
+   7
+  ],
+  "frames": 1,
+  "fps": 18,
+  "loop": false,
+  "add": false
+ },
+ "dagger_poison": {
+  "file": "res://assets/fx/dagger_poison.png",
+  "frame": [
+   16,
+   5
+  ],
+  "frames": 1,
+  "fps": 18,
+  "loop": false,
+  "add": false
+ },
+ "arrow_light": {
+  "file": "res://assets/fx/arrow_light.png",
+  "frame": [
+   32,
+   9
+  ],
+  "frames": 1,
+  "fps": 18,
+  "loop": false,
+  "add": true
+ },
+ "feather": {
+  "file": "res://assets/fx/feather.png",
+  "frame": [
+   9,
+   5
+  ],
+  "frames": 1,
+  "fps": 18,
+  "loop": false,
+  "add": false
+ },
+ "petal": {
+  "file": "res://assets/fx/petal.png",
+  "frame": [
+   7,
+   6
+  ],
+  "frames": 1,
+  "fps": 18,
+  "loop": false,
+  "add": false
+ },
+ "leaf": {
+  "file": "res://assets/fx/leaf.png",
+  "frame": [
+   7,
+   6
+  ],
+  "frames": 1,
+  "fps": 18,
+  "loop": false,
+  "add": false
+ },
+ "rock": {
+  "file": "res://assets/fx/rock.png",
+  "frame": [
+   8,
+   7
+  ],
+  "frames": 1,
+  "fps": 18,
+  "loop": false,
+  "add": false
+ },
+ "ice_shard": {
+  "file": "res://assets/fx/ice_shard.png",
+  "frame": [
+   14,
+   7
+  ],
+  "frames": 1,
+  "fps": 18,
+  "loop": false,
+  "add": false
+ },
+ "crystal_shard": {
+  "file": "res://assets/fx/crystal_shard.png",
+  "frame": [
+   12,
+   7
+  ],
+  "frames": 1,
+  "fps": 18,
+  "loop": false,
+  "add": false
+ },
+ "bone": {
+  "file": "res://assets/fx/bone.png",
+  "frame": [
+   14,
+   5
+  ],
+  "frames": 1,
+  "fps": 18,
+  "loop": false,
+  "add": false
+ },
+ "anchor": {
+  "file": "res://assets/fx/anchor.png",
+  "frame": [
+   15,
+   16
+  ],
+  "frames": 1,
+  "fps": 18,
+  "loop": false,
+  "add": false
+ }
+}

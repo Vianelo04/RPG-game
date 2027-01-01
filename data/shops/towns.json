@@ -1,0 +1,31 @@
+{
+ "barraca_lia": {
+  "name": {
+   "pt": "Barraca da Lia",
+   "en": "Lia's Stall",
+   "it": "Bancarella di Lia",
+   "es": "Puesto de Lia",
+   "ja": "リアの屋台"
+  },
+  "keeper": "lia",
+  "greeting": {
+   "pt": "Minério, aço e coisas que brilham. Pode tocar, só não pode lamber.",
+   "en": "Ore, steel and shiny things. You can touch, just don't lick.",
+   "it": "Minerale, acciaio e cose che brillano. Puoi toccare, ma non leccare.",
+   "es": "Mineral, acero y cosas que brillan. Puedes tocar, pero no lamer.",
+   "ja": "鉱石に鋼、光る物。触ってもいいけど、なめちゃだめ。"
+  },
+  "items": [
+   "minerio_bruto",
+   "aco_lumen",
+   "nucleo_estelar",
+   "eter",
+   "pocao_maior",
+   "tonico_forte",
+   "repelente_forte",
+   "elixir"
+  ],
+  "buyRate": 1,
+  "sellRate": 0.5
+ }
+}

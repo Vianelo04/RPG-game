@@ -1,0 +1,148 @@
+{
+ "lamina_sombra": {
+  "id": "lamina_sombra",
+  "name": {
+   "pt": "Lâmina de Sombra",
+   "en": "Shadow Blade",
+   "it": "Lama d'Ombra",
+   "es": "Hoja de Sombra",
+   "ja": "影の刃"
+  },
+  "desc": {
+   "pt": "Sef some atrás do inimigo enquanto {hero} ataca de frente. Golpes sombrios que enfraquecem a defesa.",
+   "en": "Sef slips behind the enemy while {hero} strikes from the front. Dark blows that weaken defense.",
+   "it": "Sef scivola dietro il nemico mentre {hero} colpisce di fronte. Colpi oscuri che indeboliscono la difesa.",
+   "es": "Sef se desliza tras el enemigo mientras {hero} ataca de frente. Golpes oscuros que debilitan la defensa.",
+   "ja": "セフが背後に回り、{hero}が正面から斬る。防御を下げる闇の連撃。"
+  },
+  "members": [
+   "aren",
+   "sef"
+  ],
+  "type": "physical",
+  "element": "dark",
+  "target": "enemy",
+  "anim": "thrust",
+  "power": 1.0,
+  "hits": 3,
+  "crit_bonus": 0.25,
+  "priority": 0,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "def",
+    "pct": 0.3,
+    "turns": 3,
+    "chance": 1
+   }
+  ],
+  "unlock_flag": "combo_lamina_sombra"
+ },
+ "luz_guia": {
+  "id": "luz_guia",
+  "name": {
+   "pt": "Luz-Guia",
+   "en": "Guiding Light",
+   "it": "Luce Guida",
+   "es": "Luz Guía",
+   "ja": "導きの光"
+  },
+  "desc": {
+   "pt": "Mira lê a luz em voz alta e {hero} a forja em lâmina. Dano sagrado em todos os inimigos que enfraquece a resistência mágica.",
+   "en": "Mira reads the light aloud and {hero} forges it into a blade. Holy damage to all enemies that weakens magic resistance.",
+   "it": "Mira legge la luce ad alta voce e {hero} la forgia in lama. Danno sacro a tutti i nemici che indebolisce la resistenza magica.",
+   "es": "Mira lee la luz en voz alta y {hero} la forja en hoja. Daño sagrado a todos los enemigos que debilita la resistencia mágica.",
+   "ja": "ミラが光を読み上げ、{hero}が刃に鍛える。敵全体に聖属性ダメージ、魔法耐性を下げる。"
+  },
+  "members": [
+   "aren",
+   "mira"
+  ],
+  "type": "magical",
+  "element": "holy",
+  "target": "allEnemies",
+  "anim": "holy",
+  "power": 1.9,
+  "hits": 1,
+  "crit_bonus": 0.05,
+  "priority": 0,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "res",
+    "pct": 0.25,
+    "turns": 3,
+    "chance": 1
+   }
+  ],
+  "unlock_flag": "combo_luz_guia"
+ },
+ "flecha_forjada": {
+  "id": "flecha_forjada",
+  "name": {
+   "pt": "Flecha Forjada",
+   "en": "Forged Arrow",
+   "it": "Freccia Forgiata",
+   "es": "Flecha Forjada",
+   "ja": "鍛えし矢"
+  },
+  "desc": {
+   "pt": "{hero} aquece a ponta na própria forja e Kael dispara. Um tiro de trovão com grande chance de crítico.",
+   "en": "{hero} heats the arrowhead in his own forge and Kael fires. A thunder shot with a high critical chance.",
+   "it": "{hero} scalda la punta nella sua forgia e Kael scocca. Un tiro di tuono con alta probabilità di critico.",
+   "es": "{hero} calienta la punta en su propia forja y Kael dispara. Un tiro de trueno con gran probabilidad de crítico.",
+   "ja": "{hero}が矢じりを熱し、ケールが放つ。会心率の高い雷の一矢。"
+  },
+  "members": [
+   "aren",
+   "kael"
+  ],
+  "type": "physical",
+  "element": "thunder",
+  "target": "enemy",
+  "anim": "thrust",
+  "power": 2.6,
+  "hits": 1,
+  "crit_bonus": 0.35,
+  "priority": 0,
+  "effects": [],
+  "unlock_flag": "combo_flecha_forjada"
+ },
+ "martelo_aurora": {
+  "id": "martelo_aurora",
+  "name": {
+   "pt": "Martelo da Aurora",
+   "en": "Aurora Hammer",
+   "it": "Martello dell'Aurora",
+   "es": "Martillo de la Aurora",
+   "ja": "オーロラの槌"
+  },
+  "desc": {
+   "pt": "Dois ferreiros, um só ritmo. Golpe de fogo em todos os inimigos que pode atordoar.",
+   "en": "Two smiths, one rhythm. A fire blow on all enemies that may stun.",
+   "it": "Due fabbri, un solo ritmo. Colpo di fuoco su tutti i nemici che può stordire.",
+   "es": "Dos herreros, un solo ritmo. Golpe de fuego a todos los enemigos que puede aturdir.",
+   "ja": "二人の鍛冶師、ひとつの拍子。敵全体への炎の一撃、気絶させることも。"
+  },
+  "members": [
+   "aren",
+   "tova"
+  ],
+  "type": "physical",
+  "element": "fire",
+  "target": "allEnemies",
+  "anim": "fire",
+  "power": 2.2,
+  "hits": 1,
+  "crit_bonus": 0.05,
+  "priority": 0,
+  "effects": [
+   {
+    "kind": "stun",
+    "chance": 0.4,
+    "turns": 1
+   }
+  ],
+  "unlock_flag": "combo_martelo_aurora"
+ }
+}

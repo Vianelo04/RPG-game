@@ -1,0 +1,83 @@
+{
+ "kael_flecha_neve": {
+  "id": "kael_flecha_neve",
+  "type": "physical",
+  "cost": {
+   "sp": 12
+  },
+  "power": 1.7,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "spd",
+    "pct": 25,
+    "turns": 3,
+    "chance": 100
+   }
+  ],
+  "anim": "arrow",
+  "element": "ice",
+  "maxLevel": 5,
+  "priority": 1,
+  "name": {
+   "pt": "Flecha da Neve",
+   "en": "Snow Arrow",
+   "it": "Freccia di Neve",
+   "es": "Flecha de Nieve",
+   "ja": "雪の矢"
+  },
+  "desc": {
+   "pt": "A flecha que o irmão de Hakon usava contra o vento da neve. Dano de gelo e reduz a velocidade do alvo.",
+   "en": "The arrow Hakon's brother used against the snow wind. Ice damage and lowers the target's speed.",
+   "it": "La freccia che il fratello di Hakon usava contro il vento della neve. Danno di ghiaccio e riduce la velocità del bersaglio.",
+   "es": "La flecha que usaba el hermano de Hakon contra el viento de la nieve. Daño de hielo y reduce la velocidad del objetivo.",
+   "ja": "ハコンの弟が雪風に放った矢。氷属性のダメージを与え、対象の素早さを下げる。"
+  }
+ },
+ "sef_recibo_falso": {
+  "id": "sef_recibo_falso",
+  "type": "debuff",
+  "cost": {
+   "sp": 10
+  },
+  "power": 0,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "atk",
+    "pct": 20,
+    "turns": 3,
+    "chance": 100
+   },
+   {
+    "kind": "debuff",
+    "stat": "def",
+    "pct": 15,
+    "turns": 3,
+    "chance": 100
+   }
+  ],
+  "anim": "debuff",
+  "element": "none",
+  "maxLevel": 5,
+  "priority": 2,
+  "name": {
+   "pt": "Recibo Falso",
+   "en": "Fake Receipt",
+   "it": "Ricevuta Falsa",
+   "es": "Recibo Falso",
+   "ja": "偽の領収書"
+  },
+  "desc": {
+   "pt": "Um papel convincente na hora certa. Reduz ataque e defesa do alvo, agindo antes da maioria.",
+   "en": "A convincing paper at the right moment. Lowers the target's attack and defense, acting before most.",
+   "it": "Un foglio convincente al momento giusto. Riduce attacco e difesa del bersaglio, agendo prima dei più.",
+   "es": "Un papel convincente en el momento justo. Reduce ataque y defensa del objetivo, actuando antes que la mayoría.",
+   "ja": "ここぞという時の本物そっくりの紙。対象の攻撃と防御を下げ、多くの者より先に動く。"
+  }
+ }
+}

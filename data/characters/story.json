@@ -1,0 +1,471 @@
+{
+ "nara": {
+  "id": "nara",
+  "playable": false,
+  "voice": "low",
+  "name": {
+   "pt": "Nara",
+   "en": "Nara",
+   "it": "Nara",
+   "es": "Nara",
+   "ja": "ナーラ"
+  },
+  "title": {
+   "pt": "Anciã de Salina",
+   "en": "Elder of Salina",
+   "it": "Anziana di Salina",
+   "es": "Anciana de Salina",
+   "ja": "サリーナの長老"
+  },
+  "bio": {
+   "pt": "Pescadora mais velha de Salina. Remenda redes e segredos.",
+   "en": "The oldest fisherwoman in Salina. Mends nets and secrets.",
+   "it": "La pescatrice più anziana di Salina. Rammenda reti e segreti.",
+   "es": "La pescadora más vieja de Salina. Remienda redes y secretos.",
+   "ja": "サリーナ最年長の漁師。網と秘密を繕う。"
+  },
+  "look": {
+   "skin": "#b57a52",
+   "hair": "#e8e8ee",
+   "hairStyle": "bob",
+   "eyes": "#2a5a6a",
+   "outfit": "#2f5f7a",
+   "outfit2": "#d8c8a8",
+   "accent": "#ffb347",
+   "build": "old",
+   "extra": [
+    "scar"
+   ]
+  }
+ },
+ "caco": {
+  "id": "caco",
+  "playable": false,
+  "voice": "high",
+  "name": {
+   "pt": "Caco",
+   "en": "Caco",
+   "it": "Caco",
+   "es": "Caco",
+   "ja": "カコ"
+  },
+  "title": {
+   "pt": "Menino do Píer",
+   "en": "Pier Boy",
+   "it": "Ragazzo del Molo",
+   "es": "Niño del Muelle",
+   "ja": "桟橋の少年"
+  },
+  "bio": {
+   "pt": "Conta barcos para não contar as horas.",
+   "en": "Counts boats so he won't count the hours.",
+   "it": "Conta le barche per non contare le ore.",
+   "es": "Cuenta barcos para no contar las horas.",
+   "ja": "時間を数えないよう、舟を数える少年。"
+  },
+  "look": {
+   "skin": "#c68e62",
+   "hair": "#2b1f1a",
+   "hairStyle": "spiky",
+   "eyes": "#3a2a1a",
+   "outfit": "#d8603a",
+   "outfit2": "#3a5a8a",
+   "accent": "#ffd66b",
+   "build": "small",
+   "extra": [
+    "freckles"
+   ]
+  }
+ },
+ "mao_torta": {
+  "id": "mao_torta",
+  "playable": false,
+  "voice": "low",
+  "name": {
+   "pt": "Mão-Torta",
+   "en": "Crookhand",
+   "it": "Manostorta",
+   "es": "Manotuerta",
+   "ja": "マン・トルタ"
+  },
+  "title": {
+   "pt": "Rei do Contrabando",
+   "en": "Smuggler King",
+   "it": "Re del Contrabbando",
+   "es": "Rey del Contrabando",
+   "ja": "密輸王"
+  },
+  "bio": {
+   "pt": "Criou meia dúzia de órfãos das docas para roubar por ele. Sef foi a melhor.",
+   "en": "Raised half a dozen dock orphans to steal for him. Sef was the best.",
+   "it": "Ha cresciuto mezza dozzina di orfani del porto per rubare per lui. Sef era la migliore.",
+   "es": "Crió a media docena de huérfanos del puerto para robar para él. Sef fue la mejor.",
+   "ja": "港の孤児たちを育てて盗ませた男。セフは一番の腕利きだった。"
+  },
+  "look": {
+   "skin": "#c49a74",
+   "hair": "#3a2a2a",
+   "hairStyle": "short",
+   "eyes": "#ffd66b",
+   "outfit": "#3a2a4a",
+   "outfit2": "#1a1a2a",
+   "accent": "#ffd700",
+   "build": "broad",
+   "extra": [
+    "eyepatch",
+    "beard"
+   ]
+  }
+ },
+ "dalva": {
+  "id": "dalva",
+  "playable": false,
+  "voice": "low",
+  "name": {
+   "pt": "Dalva",
+   "en": "Dalva",
+   "it": "Dalva",
+   "es": "Dalva",
+   "ja": "ダルヴァ"
+  },
+  "title": {
+   "pt": "Anciã de Vale Fundo",
+   "en": "Elder of Deepvale",
+   "it": "Anziana di Valfondo",
+   "es": "Anciana de Valle Hondo",
+   "ja": "ディープヴェイルの長老"
+  },
+  "bio": {
+   "pt": "Guiou trinta famílias para fora do fogo, numa noite em que um soldado se recusou a obedecer.",
+   "en": "Led thirty families out of the fire, on a night a soldier refused to obey.",
+   "it": "Ha guidato trenta famiglie fuori dal fuoco, la notte in cui un soldato si rifiutò di obbedire.",
+   "es": "Guió a treinta familias fuera del fuego, la noche en que un soldado se negó a obedecer.",
+   "ja": "兵士が命令を拒んだ夜、三十の家族を炎から導き出した。"
+  },
+  "look": {
+   "skin": "#d8a882",
+   "hair": "#c8c8d0",
+   "hairStyle": "braid",
+   "eyes": "#4a6a3a",
+   "outfit": "#6a5a3a",
+   "outfit2": "#d8d0b8",
+   "accent": "#8ab84a",
+   "build": "old",
+   "extra": [
+    "glasses"
+   ]
+  }
+ },
+ "jonas": {
+  "id": "jonas",
+  "playable": false,
+  "voice": "high",
+  "name": {
+   "pt": "Jonas",
+   "en": "Jonas",
+   "it": "Jonas",
+   "es": "Jonas",
+   "ja": "ジョナス"
+  },
+  "title": {
+   "pt": "Filho do Vale",
+   "en": "Child of the Vale",
+   "it": "Figlio della Valle",
+   "es": "Hijo del Valle",
+   "ja": "谷の子"
+  },
+  "bio": {
+   "pt": "Nasceu na estrada, na noite da fuga. A mãe dele diz que o nome do meio é \"Sorte\".",
+   "en": "Born on the road, the night of the escape. His mother says his middle name is \"Luck\".",
+   "it": "Nato sulla strada, la notte della fuga. Sua madre dice che il secondo nome è \"Fortuna\".",
+   "es": "Nació en el camino, la noche de la huida. Su madre dice que su segundo nombre es \"Suerte\".",
+   "ja": "逃亡の夜、道の上で生まれた。母いわく、ミドルネームは「幸運」。"
+  },
+  "look": {
+   "skin": "#e8be98",
+   "hair": "#8a5a2a",
+   "hairStyle": "messy",
+   "eyes": "#3a6a2a",
+   "outfit": "#5a8a3a",
+   "outfit2": "#8b6b3a",
+   "accent": "#ffd166",
+   "build": "small",
+   "extra": []
+  }
+ },
+ "orlo": {
+  "id": "orlo",
+  "playable": false,
+  "voice": "low",
+  "name": {
+   "pt": "Orlo",
+   "en": "Orlo",
+   "it": "Orlo",
+   "es": "Orlo",
+   "ja": "オルロ"
+  },
+  "title": {
+   "pt": "Lavrador Ressentido",
+   "en": "Bitter Farmer",
+   "it": "Contadino Rancoroso",
+   "es": "Labrador Resentido",
+   "ja": "恨みを抱く農夫"
+  },
+  "bio": {
+   "pt": "Perdeu o celeiro na noite das tochas. Não perdoa uniformes, nem os que viraram as costas para a ordem.",
+   "en": "Lost his barn the night of the torches. Forgives no uniform, not even those who turned from the order.",
+   "it": "Ha perso il fienile la notte delle torce. Non perdona le uniformi, nemmeno chi disobbedì.",
+   "es": "Perdió el granero la noche de las antorchas. No perdona uniformes, ni a los que desobedecieron.",
+   "ja": "松明の夜に納屋を失った。制服は許さない。命令に背いた者さえも。"
+  },
+  "look": {
+   "skin": "#c48a5f",
+   "hair": "#5a3a2a",
+   "hairStyle": "short",
+   "eyes": "#3a2a1a",
+   "outfit": "#7a6a4a",
+   "outfit2": "#4a3a2a",
+   "accent": "#a87a3a",
+   "build": "broad",
+   "extra": [
+    "beard",
+    "hat"
+   ]
+  }
+ },
+ "ordo": {
+  "id": "ordo",
+  "playable": false,
+  "voice": "low",
+  "name": {
+   "pt": "Sir Ordo",
+   "en": "Sir Ordo",
+   "it": "Sir Ordo",
+   "es": "Sir Ordo",
+   "ja": "サー・オルド"
+  },
+  "title": {
+   "pt": "Cavaleiro dos Aldren",
+   "en": "Knight of House Aldren",
+   "it": "Cavaliere degli Aldren",
+   "es": "Caballero de los Aldren",
+   "ja": "アルドレン家の騎士"
+  },
+  "bio": {
+   "pt": "Ensinou Kael a montar e a atirar. Veio buscá-lo por ordem do pai, e por saudade própria.",
+   "en": "Taught Kael to ride and to shoot. Came to fetch him on his father's orders, and his own longing.",
+   "it": "Ha insegnato a Kael a cavalcare e tirare. È venuto a prenderlo per ordine del padre, e per nostalgia.",
+   "es": "Enseñó a Kael a montar y a disparar. Vino a buscarlo por orden del padre, y por añoranza propia.",
+   "ja": "カエルに乗馬と弓を教えた。父の命と、自らの想いで彼を迎えに来た。"
+  },
+  "look": {
+   "skin": "#e0c0a0",
+   "hair": "#a0a0a8",
+   "hairStyle": "short",
+   "eyes": "#2e6e9a",
+   "outfit": "#2e5e3a",
+   "outfit2": "#c8c8d0",
+   "accent": "#f1c40f",
+   "build": "broad",
+   "extra": [
+    "beard",
+    "scar"
+   ]
+  }
+ },
+ "yara": {
+  "id": "yara",
+  "playable": false,
+  "voice": "mid",
+  "name": {
+   "pt": "Yara",
+   "en": "Yara",
+   "it": "Yara",
+   "es": "Yara",
+   "ja": "ヤーラ"
+  },
+  "title": {
+   "pt": "Mestra de Caravanas",
+   "en": "Caravan Master",
+   "it": "Maestra di Carovane",
+   "es": "Maestra de Caravanas",
+   "ja": "隊商の長"
+  },
+  "bio": {
+   "pt": "Atravessa o Ermo de Âmbar há vinte anos. Nunca perdeu um camelo, só a paciência.",
+   "en": "Has crossed the Amber Waste for twenty years. Never lost a camel, only her patience.",
+   "it": "Attraversa la Landa d'Ambra da vent'anni. Mai perso un cammello, solo la pazienza.",
+   "es": "Cruza el Páramo de Ámbar desde hace veinte años. Nunca perdió un camello, solo la paciencia.",
+   "ja": "二十年琥珀の荒野を渡る。ラクダを失ったことはない、失うのは堪忍袋だけ。"
+  },
+  "look": {
+   "skin": "#a86f4c",
+   "hair": "#1a1a1a",
+   "hairStyle": "ponytail",
+   "eyes": "#8b4513",
+   "outfit": "#c87a3a",
+   "outfit2": "#f0d8a8",
+   "accent": "#2aa8a8",
+   "build": "medium",
+   "extra": [
+    "earring"
+   ]
+  }
+ },
+ "ruy": {
+  "id": "ruy",
+  "playable": false,
+  "voice": "low",
+  "name": {
+   "pt": "Ruy",
+   "en": "Ruy",
+   "it": "Ruy",
+   "es": "Ruy",
+   "ja": "ルイ"
+  },
+  "title": {
+   "pt": "Ex-Cabo da Guarda",
+   "en": "Former Guard Corporal",
+   "it": "Ex Caporale della Guardia",
+   "es": "Excabo de la Guardia",
+   "ja": "元衛兵伍長"
+  },
+  "bio": {
+   "pt": "Serviu sob Brann. Na noite de Vale Fundo, acendeu a tocha que Brann recusou, e nunca mais dormiu direito.",
+   "en": "Served under Brann. The night of Deepvale he lit the torch Brann refused, and has not slept well since.",
+   "it": "Ha servito sotto Brann. La notte di Valfondo accese la torcia che Brann rifiutò, e da allora non dorme bene.",
+   "es": "Sirvió bajo Brann. La noche de Valle Hondo encendió la antorcha que Brann rechazó, y no ha dormido bien desde entonces.",
+   "ja": "ブランの部下だった。ディープヴェイルの夜、ブランが拒んだ松明に火を点け、それ以来よく眠れない。"
+  },
+  "look": {
+   "skin": "#d2a07a",
+   "hair": "#6a4a2a",
+   "hairStyle": "short",
+   "eyes": "#3a2a1a",
+   "outfit": "#6a2a2a",
+   "outfit2": "#4a4a4a",
+   "accent": "#c0c0c0",
+   "build": "medium",
+   "extra": [
+    "scar"
+   ]
+  }
+ },
+ "ilda": {
+  "id": "ilda",
+  "playable": false,
+  "voice": "mid",
+  "name": {
+   "pt": "Mestra Ilda",
+   "en": "Master Ilda",
+   "it": "Maestra Ilda",
+   "es": "Maestra Ilda",
+   "ja": "イルダ師"
+  },
+  "title": {
+   "pt": "Reitora da Academia",
+   "en": "Academy Rector",
+   "it": "Rettrice dell'Accademia",
+   "es": "Rectora de la Academia",
+   "ja": "学院長"
+  },
+  "bio": {
+   "pt": "Reitora da Academia de Lumen. Reprovou a tese de Mira sobre os guardiões da aurora, e guardou uma cópia.",
+   "en": "Rector of the Lumen Academy. Failed Mira's thesis on the aurora guardians, and kept a copy.",
+   "it": "Rettrice dell'Accademia di Lumen. Bocciò la tesi di Mira sui guardiani dell'aurora, e ne tenne una copia.",
+   "es": "Rectora de la Academia de Lumen. Suspendió la tesis de Mira sobre los guardianes de la aurora, y guardó una copia.",
+   "ja": "ルーメン学院長。オーロラの守護者に関するミラの論文を不可としたが、写しを手元に残した。"
+  },
+  "look": {
+   "skin": "#f0d0b8",
+   "hair": "#4a3a5a",
+   "hairStyle": "bob",
+   "eyes": "#6a4ab8",
+   "outfit": "#3d3a6a",
+   "outfit2": "#e8e2d0",
+   "accent": "#7fd4ff",
+   "build": "old",
+   "extra": [
+    "glasses"
+   ]
+  }
+ },
+ "pescador": {
+  "id": "pescador",
+  "playable": false,
+  "voice": "low",
+  "name": {
+   "pt": "Pescador",
+   "en": "Fisher",
+   "it": "Pescatore",
+   "es": "Pescador",
+   "ja": "漁師"
+  },
+  "title": {
+   "pt": "Pescador de Salina",
+   "en": "Salina Fisher",
+   "it": "Pescatore di Salina",
+   "es": "Pescador de Salina",
+   "ja": "サリーナの漁師"
+  },
+  "bio": {
+   "pt": "Mãos de sal, olhos no horizonte.",
+   "en": "Salt hands, eyes on the horizon.",
+   "it": "Mani di sale, occhi all'orizzonte.",
+   "es": "Manos de sal, ojos en el horizonte.",
+   "ja": "塩の手、水平線を見る目。"
+  },
+  "look": {
+   "skin": "#b57a52",
+   "hair": "#3a2a1a",
+   "hairStyle": "short",
+   "eyes": "#2a3a4a",
+   "outfit": "#3a6a8a",
+   "outfit2": "#d8c8a8",
+   "accent": "#ffd66b",
+   "build": "medium",
+   "extra": [
+    "hat"
+   ]
+  }
+ },
+ "cavaleiro_aldren": {
+  "id": "cavaleiro_aldren",
+  "playable": false,
+  "voice": "low",
+  "name": {
+   "pt": "Cavaleiro Aldren",
+   "en": "Aldren Knight",
+   "it": "Cavaliere Aldren",
+   "es": "Caballero Aldren",
+   "ja": "アルドレン騎士"
+  },
+  "title": {
+   "pt": "Guarda da Casa Aldren",
+   "en": "House Aldren Guard",
+   "it": "Guardia di Casa Aldren",
+   "es": "Guardia de la Casa Aldren",
+   "ja": "アルドレン家の衛兵"
+  },
+  "bio": {
+   "pt": "Armadura verde e dourada, cansada de deserto.",
+   "en": "Green and gold armor, tired of the desert.",
+   "it": "Armatura verde e oro, stanca del deserto.",
+   "es": "Armadura verde y dorada, cansada del desierto.",
+   "ja": "砂漠に疲れた緑と金の鎧。"
+  },
+  "look": {
+   "skin": "#e0c0a0",
+   "hair": "#3a2a1a",
+   "hairStyle": "short",
+   "eyes": "#2e6e3a",
+   "outfit": "#2e5e3a",
+   "outfit2": "#d8c690",
+   "accent": "#f1c40f",
+   "build": "broad",
+   "extra": [
+    "hat"
+   ]
+  }
+ }
+}

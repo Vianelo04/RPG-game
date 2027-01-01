@@ -1,0 +1,18 @@
+{
+ "source": "artgen",
+ "frame": [
+  128,
+  128
+ ],
+ "walk_frames": 8,
+ "idle_col": 0,
+ "walk_col": 1,
+ "rows": [
+  "down",
+  "left",
+  "right",
+  "up"
+ ],
+ "fps": 10,
+ "foot_y": 123
+}

@@ -1,0 +1,19 @@
+{
+ "j_tw_casa": {
+  "id": "j_tw_casa",
+  "title": {
+   "pt": "A Casa do Grupo",
+   "en": "The Party House",
+   "it": "La Casa del Gruppo",
+   "es": "La Casa del Grupo",
+   "ja": "仲間の家"
+  },
+  "text": {
+   "pt": "Com cinza purificada e a ajuda dos vizinhos, a casa vazia dos Sereno ganhou telhado e cama. Em algum lugar entre as tábuas novas, ainda está o desenho da Nina.",
+   "en": "With purified ash and the neighbours' help, the Serenos' empty house got a roof and a bed. Somewhere between the new planks, Nina's drawing is still there.",
+   "it": "Con la cenere purificata e l'aiuto dei vicini, la casa vuota dei Sereno ha avuto un tetto e un letto. Da qualche parte tra le assi nuove c'è ancora il disegno di Nina.",
+   "es": "Con ceniza purificada y la ayuda de los vecinos, la casa vacía de los Sereno recuperó tejado y cama. En algún lugar entre las tablas nuevas sigue el dibujo de Nina.",
+   "ja": "浄化の灰と近所の助けで、空き家だったセレーノ家に屋根とベッドが戻った。新しい板のどこかに、まだニーナの絵がある。"
+  }
+ }
+}
