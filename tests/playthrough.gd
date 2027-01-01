@@ -728,6 +728,12 @@ func field_use(id: String) -> bool:
 	var key := Story.field_flag(w.map_id, o)
 	if Game.has_flag(key):
 		return true
+	var who := Story.ability_member(str(o.get("kind", "")))
+	for i in 4:
+		if who == "" or Story.lead() == who:
+			break
+		await press("swap_lead")
+		await wait(0.3)
 	var c := Vector2i(int(o.get("x", 0)), int(o.get("y", 0)))
 	var r := ""
 	if str(o.get("kind", "")) == "switch":

@@ -99,6 +99,8 @@ func run(t: SceneTree) -> void:
 	Game.goto(Game.WORLD_SCENE, {"map": "vila_aurora", "x": 10, "y": 12, "dir": "down", "no_banner": true})
 	await tree.create_timer(1.4, true, false, true).timeout
 	var w: Node = tree.current_scene
+	while not w.can_control():
+		await tree.process_frame
 	check(not get_viewport().snap_2d_transforms_to_pixel, "mapa sem arredondar posições")
 	for x in [["right", false], ["left", false], ["up", false], ["down", false], ["right", true]]:
 		await medir(w, x[0], x[1])
