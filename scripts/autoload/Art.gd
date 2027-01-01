@@ -86,6 +86,7 @@ func _region(path: String, rect: Rect2i) -> AtlasTexture:
 
 const WALK64_DIR := "res://assets/walk64"
 const WALK128_DIR := "res://assets/walk128"
+const PASSO128_DIR := "res://assets/passo128"
 
 var _walk_info: Dictionary = {}
 
@@ -95,9 +96,10 @@ func has_walk(char_id: String) -> bool:
 
 
 func _walk128_path(char_id: String) -> String:
-	var p := "%s/%s.png" % [WALK128_DIR, char_id]
-	if ResourceLoader.exists(p) or FileAccess.file_exists(p):
-		return p
+	for base in [PASSO128_DIR, WALK128_DIR]:
+		var p := "%s/%s.png" % [base, char_id]
+		if ResourceLoader.exists(p) or FileAccess.file_exists(p):
+			return p
 	var files: Dictionary = _m("walk128").get("files", {})
 	return str(files.get(char_id, ""))
 
