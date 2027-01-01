@@ -89,7 +89,10 @@ var shore_sprite: Sprite2D
 var bank_sprite: Sprite2D
 var entities: Node2D
 var fx: FxLayer
+var gap_cells := {}
 var cam: Camera2D
+var cam_target := Vector2.ZERO
+var cam_slide := Vector2.ZERO
 var canvas_mod: CanvasModulate
 var lights_root: Node2D
 var hero_light: PointLight2D
@@ -176,10 +179,10 @@ func _build_nodes() -> void:
 	add_child(lights_root)
 	canvas_mod = CanvasModulate.new()
 	add_child(canvas_mod)
+	get_viewport().snap_2d_transforms_to_pixel = false
+	get_viewport().snap_2d_vertices_to_pixel = false
 	cam = Camera2D.new()
 	cam.zoom = Vector2(ZOOM, ZOOM)
-	cam.position_smoothing_enabled = true
-	cam.position_smoothing_speed = 9.0
 	add_child(cam)
 	cam.make_current()
 	var wl := CanvasLayer.new()
@@ -244,6 +247,7 @@ func load_map(id: String, x: int = -1, y: int = -1, facing: String = "down", fro
 	_build_tall()
 	_build_waystone()
 	_build_chests()
+	_build_field_props()
 	_build_npcs()
 	GuideMarks.build(self)
 	var sp: Dictionary = def.get("spawn", {"x": w / 2, "y": h / 2})
@@ -251,7 +255,7 @@ func load_map(id: String, x: int = -1, y: int = -1, facing: String = "down", fro
 	var hy := y if y >= 0 else int(sp.get("y", h / 2))
 	hero = WorldActor.new()
 	hero.is_hero = true
-	hero.setup("hero", str(Game.state.get("hero", "aren")), Vector2i(hx, hy), facing if facing != "" else "down")
+	hero.setup("hero", Story.lead(), Vector2i(hx, hy), facing if facing != "" else "down")
 	hero.grass_tex = Art.tile(artset, "tallgrass", 0)
 	entities.add_child(hero)
 	rebuild_followers(false)
@@ -374,6 +378,8 @@ func _parse_rows() -> void:
 	_apply_field()
 
 
+const GROUP_WALKS := false
+const FIELD_ART := {"cut": "res://assets/field/thorns.png"}
 const FIELD_TILE := {"push": "rock", "lock": "lockgate", "seal": "seal", "switch": "target", "crack": "crackrock"}
 
 
@@ -385,12 +391,21 @@ func _set_cell(c: Vector2i, nm: String, is_solid: bool) -> void:
 
 
 func _apply_field() -> void:
+	gap_cells.clear()
 	for o in Story.field_objects(def):
 		var c := Vector2i(int(o.get("x", 0)), int(o.get("y", 0)))
 		var kind := str(o.get("kind", "push"))
 		var tl := str(o.get("tile", FIELD_TILE.get(kind, "rock")))
 		var under := str(o.get("under", ground))
+		if kind == "gap":
+			gap_cells[c] = true
+			_set_cell(c, under, false)
+			continue
 		if not Story.field_done(map_id, o):
+			if FIELD_ART.has(kind) and not o.has("tile"):
+				if ScriptRunner.eval_cond(o.get("cond")):
+					_set_cell(c, under, true)
+				continue
 			if ScriptRunner.eval_cond(o.get("cond")):
 				_set_cell(c, tl, true)
 			continue
@@ -403,9 +418,90 @@ func _apply_field() -> void:
 			_set_cell(Vector2i(int(to[0]), int(to[1])), tl, true)
 
 
+func _build_field_props() -> void:
+	for o in Story.field_objects(def):
+		var kind := str(o.get("kind", "push"))
+		var c := Vector2i(int(o.get("x", 0)), int(o.get("y", 0)))
+		if kind == "gap":
+			_add_prop(_gap_texture(), c, 1.0)
+		elif FIELD_ART.has(kind) and not o.has("tile") and not Story.field_done(map_id, o) and ScriptRunner.eval_cond(o.get("cond")):
+			_add_prop(load(FIELD_ART[kind]), c, 0.0)
+
+
+func _add_prop(tex: Texture2D, c: Vector2i, ahead: float) -> void:
+	var s := Sprite2D.new()
+	s.centered = false
+	s.texture = tex
+	s.scale = Vector2(0.5, 0.5)
+	s.position = Vector2(c.x * TS, c.y * TS + TS + ahead)
+	s.offset = Vector2(0, -tex.get_height() - ahead * 2.0)
+	entities.add_child(s)
+
+
+func _gap_texture() -> Texture2D:
+	var src := Art.tile(artset, "wall", 0).get_image()
+	if src.is_compressed():
+		src.decompress()
+	src.convert(Image.FORMAT_RGBA8)
+	var gw := 64
+	var gh := 92
+	var img := Image.create(gw, gh, false, Image.FORMAT_RGBA8)
+	for y in gh:
+		var jag := int(roundf(sin(y * 0.33) * 2.0 + sin(y * 0.91 + 1.0) * 1.5))
+		var l := 23 + jag - (6 if y < 10 else 0)
+		var r := 41 + jag + (6 if y < 10 else 0)
+		for x in gw:
+			if x >= l and x < r:
+				continue
+			var cap := 3 + absi(int(sin((x + 5) * 0.5) * 3.0))
+			if y < cap:
+				continue
+			var k := src.get_pixel(x, (y + 36) % 64)
+			var near := (l - x) if x < l else (x - r + 1)
+			if near <= 2 or y == cap:
+				k = Color(0.07, 0.05, 0.1)
+			elif near <= 5:
+				k = k.lightened(0.16)
+			elif y < cap + 4:
+				k = k.lightened(0.2)
+			img.set_pixel(x, y, k)
+	return ImageTexture.create_from_image(img)
+
+
+func in_gap() -> bool:
+	return gap_cells.has(hero.cell) or (hero.moving and gap_cells.has(hero.from))
+
+
+func swap_lead() -> void:
+	var id := Story.next_lead()
+	if id == hero.char_id:
+		return
+	if in_gap():
+		Sfx.play("error")
+		Toast.push(I18n.t("world_swap_gap"), UiKit.TEXT_DIM, "party")
+		return
+	Game.state["lead"] = id
+	show_lead(true)
+
+
+func show_lead(animate: bool) -> void:
+	var id := Story.lead()
+	if hero == null or hero.char_id == id:
+		return
+	hero.set_character(id)
+	hero.swap_t = 1.0 if animate else 0.0
+	if animate:
+		Sfx.play("cursor")
+		for k in 10:
+			fx.spawn("sparkle", hero.position + Vector2(randf_range(-7, 7) * U, randf_range(-20, -4) * U))
+	hud.refresh()
+
+
 func field_target() -> Dictionary:
 	var f := facing_cell()
 	var o := Story.field_at(def, map_id, f)
+	if str(o.get("kind", "")) == "gap" and Story.can("gap"):
+		return {}
 	if not o.is_empty():
 		return o
 	for so in Story.field_objects(def):
@@ -1012,10 +1108,11 @@ func _refresh_npc(n: WorldActor) -> void:
 func rebuild_followers(animate: bool) -> void:
 	if hero == null:
 		return
+	show_lead(animate)
 	var hid := str(Game.state.get("hero", "aren"))
 	var ids := []
 	for pid in Game.state.get("party", []):
-		if str(pid) != hid and ids.size() < 3:
+		if GROUP_WALKS and str(pid) != hid and ids.size() < 3:
 			ids.append(str(pid))
 	var old := {}
 	for f in followers:
@@ -1115,6 +1212,9 @@ func ambient() -> Color:
 
 
 func _base_ambient() -> Color:
+	var own = def.get("ambient")
+	if own is Array and (own as Array).size() >= 3:
+		return Color(float(own[0]), float(own[1]), float(own[2]))
 	match tileset:
 		"interior":
 			return Color(0.9, 0.84, 0.8)
@@ -1160,9 +1260,15 @@ func update_camera(snap: bool = false) -> void:
 	if hero == null:
 		return
 	var target := hero.position + Vector2(0, -12 * U)
-	cam.position = target.round()
 	if snap:
-		cam.reset_smoothing()
+		cam_slide = Vector2.ZERO
+	elif target.distance_to(cam_target) > TS * 2.0:
+		cam_slide += cam_target - target
+	cam_target = target
+	cam_slide *= exp(-9.0 * get_process_delta_time())
+	if cam_slide.length() < 0.5:
+		cam_slide = Vector2.ZERO
+	cam.position = WorldActor.snapped_px(target + cam_slide)
 	if shake_t > 0.0:
 		var a := shake_amp * float(U) * clampf(shake_t / 0.4, 0.0, 1.0)
 		cam.offset = Vector2(randf_range(-a, a), randf_range(-a, a)).round()
@@ -1247,6 +1353,8 @@ func _in_trigger(tg: Dictionary, c: Vector2i) -> bool:
 func passable(c: Vector2i, for_npc: bool = false) -> bool:
 	if not in_bounds(c) or solid[c.y][c.x]:
 		return false
+	if gap_cells.has(c) and (for_npc or not Story.can("gap")):
+		return false
 	if not chest_at(c).is_empty() or c == waystone:
 		return false
 	if npc_at(c) != null:
@@ -1267,6 +1375,11 @@ func passable(c: Vector2i, for_npc: bool = false) -> bool:
 	return true
 
 
+func _exit_tree() -> void:
+	get_tree().root.snap_2d_transforms_to_pixel = true
+	get_tree().root.snap_2d_vertices_to_pixel = true
+
+
 func can_control() -> bool:
 	if busy or runner.running or Game.input_blocked() or Game.transitioning or trans.active:
 		return false
@@ -1276,8 +1389,13 @@ func can_control() -> bool:
 func _process(delta: float) -> void:
 	t += delta
 	shake_t = maxf(0.0, shake_t - delta)
+	WorldActor.grid = maxf(1.0, roundf(get_viewport().get_final_transform().get_scale().x))
 	_animate(delta)
+	_control(delta)
 	update_camera()
+
+
+func _control(delta: float) -> void:
 	_handle_map_key(delta)
 	if _flag_dirty:
 		_flag_dirty = false
@@ -1295,6 +1413,8 @@ func _process(delta: float) -> void:
 		started = true
 		if Tutorial.trigger("move"):
 			return
+	if not hero.moving and (Game.state.get("party", []) as Array).size() > 1 and not Tutorial.seen("swap_lead") and Tutorial.trigger("swap_lead"):
+		return
 	if pending_enter:
 		pending_enter = false
 		if _run_enter_scripts():
@@ -1307,7 +1427,7 @@ func _step_hero_only(delta: float) -> void:
 	for f in followers:
 		if f.moving:
 			f.prog = hero.prog if hero.moving else 1.0
-			f.walk += delta * f.speed
+			f.advance_walk(delta)
 			if not hero.moving:
 				f.moving = false
 				f.from = f.cell
@@ -1372,7 +1492,7 @@ func _animate(delta: float) -> void:
 		for f2 in followers:
 			if f2.moving and f2.path.is_empty():
 				f2.prog = hero.prog if hero.moving else 1.0
-				f2.walk += delta * f2.speed
+				f2.advance_walk(delta)
 				if not hero.moving:
 					f2.moving = false
 					f2.from = f2.cell
@@ -1471,8 +1591,9 @@ func _move_followers(o: Vector2i, spd: float) -> void:
 			else:
 				f.dir = "up"
 			f.moving = true
-			f.prog = 0.0
+			f.prog = hero.prog
 			f.speed = spd
+			f.sync_pos()
 		tgt = prev
 
 
@@ -1505,7 +1626,7 @@ func _update_hero(delta: float) -> void:
 		for f in followers:
 			if f.moving:
 				f.prog = hero.prog if hero.moving else 1.0
-				f.walk += delta * f.speed
+				f.advance_walk(delta)
 				if not hero.moving:
 					f.moving = false
 					f.from = f.cell
@@ -1524,6 +1645,8 @@ func _update_hero(delta: float) -> void:
 	if Input.is_action_just_pressed("menu"):
 		open_menu()
 		return
+	if Input.is_action_just_pressed("swap_lead") and (Game.state.get("party", []) as Array).size() > 1:
+		swap_lead()
 	if InputMap.has_action("track_quest") and Input.is_action_just_pressed("track_quest") and not hero.moving:
 		cycle_tracked()
 		return
@@ -1532,7 +1655,7 @@ func _update_hero(delta: float) -> void:
 			return
 	var d := _held_dir()
 	if d == "":
-		hero.walk = 0.0
+		hero.rest()
 		hero.turn_hold = 0.0
 		return
 	if not chain and hero.dir != d:
@@ -1547,7 +1670,7 @@ func _update_hero(delta: float) -> void:
 	var bt := block_trigger_at(nc)
 	if not bt.is_empty():
 		hero.dir = d
-		hero.walk = 0.0
+		hero.rest()
 		if bt.get("once", false):
 			Game.set_flag(_trigger_key(bt, int(bt["_i"])), true)
 		run_script(bt.get("script", ""))
@@ -1556,18 +1679,12 @@ func _update_hero(delta: float) -> void:
 		var o := hero.cell
 		hero.start_move(d, spd)
 		_move_followers(o, spd)
-		if chain and hero.carry > 0.0:
-			hero.prog = hero.carry
-			hero.carry = 0.0
-			for f in followers:
-				if f.moving:
-					f.prog = hero.prog
 		if running and not ran:
 			ran = true
 			Tutorial.trigger("run")
 	else:
 		hero.dir = d
-		hero.walk = 0.0
+		hero.rest()
 		if not in_bounds(nc):
 			var ew := warp_at(hero.cell)
 			if not ew.is_empty():
