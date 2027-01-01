@@ -2337,6 +2337,7 @@ class WeatherLayer extends Node2D:
 
 	const TINTS := {
 		"petals": ["leaves", ["#ffdce4", "#f6b4c4", "#e890a8", "#fff2f4"]],
+		"petals_red": ["leaves", ["#c8302a", "#e85a40", "#f0a078", "#8c1a1c"]],
 		"greens": ["leaves", ["#a4d078", "#72ac58", "#d8e890", "#4c8848"]],
 		"spores": ["fireflies", ["#a0fff0", "#ffb8ec", "#c4d0ff", "#ffeab0"]],
 	}
