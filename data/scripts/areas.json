@@ -1,0 +1,894 @@
+{
+ "vp_chegada": [
+  {
+   "narrate": {
+    "pt": "O poço desce mais do que deveria. Lá embaixo, a pedra é atravessada por veios de cristal, e todos estão apagados. Só uma fogueira insiste.",
+    "en": "The shaft goes deeper than it should. Down below, crystal veins run through the rock, and every one of them is dark. Only a campfire insists.",
+    "it": "Il pozzo scende più del dovuto. Laggiù la pietra è attraversata da vene di cristallo, tutte spente. Solo un falò insiste.",
+    "es": "El pozo baja más de lo que debería. Allá abajo la piedra está cruzada por vetas de cristal, todas apagadas. Solo una fogata insiste.",
+    "ja": "竪穴は思ったより深い。底では岩に水晶の鉱脈が走っているが、どれも光を失っている。焚き火だけが頑張っていた。"
+   }
+  }
+ ],
+ "vp_nestor": [
+  {
+   "if": [
+    {
+     "quest": "sq_turno_noite",
+     "status": "done"
+    },
+    {
+     "quest": "sq_luz_veios",
+     "status": "done"
+    }
+   ],
+   "then": [
+    {
+     "say": "aldeao",
+     "expr": "happy",
+     "text": {
+      "pt": "O Gil está em casa, jantando a minha parte. Trinta anos de irmão e é assim que ele agradece.",
+      "en": "Gil is home, eating my share of dinner. Thirty years as brothers and that is how he thanks me.",
+      "it": "Gil è a casa, a mangiarsi la mia parte di cena. Trent’anni da fratelli e mi ringrazia così.",
+      "es": "Gil está en casa, cenándose mi parte. Treinta años de hermanos y así me lo agradece.",
+      "ja": "ギルは家で俺の分の夕飯を食ってる。三十年兄弟をやって、礼がこれだ。"
+     }
+    }
+   ],
+   "else": [
+    {
+     "if": [
+      {
+       "flag": "vp_lamp1"
+      },
+      {
+       "flag": "vp_lamp2"
+      },
+      {
+       "flag": "vp_lamp3"
+      },
+      {
+       "quest": "sq_turno_noite",
+       "status": "active"
+      }
+     ],
+     "then": [
+      {
+       "say": "aldeao",
+       "expr": "surprised",
+       "text": {
+        "pt": "\"Cabeça-dura.\" É a letra dele. É o insulto dele. O Gil saiu daqui vivo...",
+        "en": "\"Stubborn mule.\" That is his handwriting. That is his insult. Gil got out of here alive...",
+        "it": "\"Testone.\" È la sua calligrafia. È il suo insulto. Gil è uscito vivo da qui...",
+        "es": "\"Cabezota.\" Es su letra. Es su insulto. Gil salió vivo de aquí...",
+        "ja": "「石頭め」。あいつの字だ。あいつの悪口だ。ギルは生きてここを出たんだ……"
+       }
+      },
+      {
+       "say": "aldeao",
+       "expr": "sad",
+       "text": {
+        "pt": "Oito dias dormindo ao lado deste buraco. E ele em casa, achando que eu é que tinha sumido.",
+        "en": "Eight days sleeping next to this hole. And he was home, thinking I was the one who went missing.",
+        "it": "Otto giorni a dormire accanto a questo buco. E lui a casa, a pensare che fossi sparito io.",
+        "es": "Ocho días durmiendo junto a este agujero. Y él en casa, creyendo que el perdido era yo.",
+        "ja": "八日もこの穴の横で寝てたのに。あいつは家で、いなくなったのは俺だと思ってたわけか。"
+       }
+      },
+      {
+       "say": "aldeao",
+       "expr": "happy",
+       "text": {
+        "pt": "Tome. Era para pagar o resgate. Agora é para pagar a vergonha.",
+        "en": "Here. This was to pay for the rescue. Now it pays for the embarrassment.",
+        "it": "Tieni. Era per pagare il salvataggio. Ora paga la vergogna.",
+        "es": "Ten. Era para pagar el rescate. Ahora paga la vergüenza.",
+        "ja": "受け取れ。救助代のつもりだったが、今は恥の代金だ。"
+       }
+      },
+      {
+       "flag": "vp_turno_fim"
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "quest": "sq_luz_veios",
+        "status": "done"
+       },
+       "then": [
+        {
+         "say": "aldeao",
+         "expr": "happy",
+         "text": {
+          "pt": "Olhe só para isso. Meu avô contava que a mina clareava sozinha. Achei que era conversa de avô.",
+          "en": "Just look at that. My grandfather said the mine lit up by itself. I thought it was grandfather talk.",
+          "it": "Guarda che roba. Mio nonno diceva che la miniera si illuminava da sola. Pensavo fossero storie da nonno.",
+          "es": "Mira eso. Mi abuelo contaba que la mina se alumbraba sola. Creí que eran cosas de abuelo.",
+          "ja": "見ろよ、これ。鉱山が自分で光るって祖父さんが言ってた。年寄りの作り話だと思ってたよ。"
+         }
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "quest": "sq_luz_veios",
+          "status": "active"
+         },
+         "then": [
+          {
+           "if": {
+            "flag": "vp_ninho"
+           },
+           "then": [
+            {
+             "say": "aldeao",
+             "expr": "surprised",
+             "text": {
+              "pt": "Filhotes? Ela estava roubando a luz para esquentar FILHOTES?",
+              "en": "Hatchlings? She was stealing the light to keep HATCHLINGS warm?",
+              "it": "Cuccioli? Rubava la luce per scaldare i CUCCIOLI?",
+              "es": "¿Crías? ¿Robaba la luz para calentar a sus CRÍAS?",
+              "ja": "子ども？ 光を盗んでたのは、子どもを温めるため？"
+             }
+            },
+            {
+             "say": "aldeao",
+             "expr": "happy",
+             "text": {
+              "pt": "Vou ter que explicar para a vila que o monstro da mina é uma mãe. E que agora são quarenta e um.",
+              "en": "I will have to explain to the village that the monster in the mine is a mother. And that now there are forty-one of them.",
+              "it": "Dovrò spiegare al villaggio che il mostro della miniera è una madre. E che ora sono quarantuno.",
+              "es": "Tendré que explicar en la aldea que el monstruo de la mina es una madre. Y que ahora son cuarenta y uno.",
+              "ja": "鉱山の化け物は母親でした、って村に説明しなきゃな。しかも今は四十一匹います、って。"
+             }
+            },
+            {
+             "flag": "vp_luz_fim"
+            }
+           ],
+           "else": [
+            {
+             "say": "aldeao",
+             "expr": "neutral",
+             "text": {
+              "pt": "A fonte joga a luz, o prisma dobra a luz. Encoste num prisma e gire. Se travar, siga o feixe com os olhos: ele mostra onde errou.",
+              "en": "The spring throws the light, the prism bends it. Touch a prism to turn it. If you get stuck, follow the beam with your eyes: it shows where it went wrong.",
+              "it": "La fonte lancia la luce, il prisma la piega. Tocca un prisma per girarlo. Se ti blocchi, segui il raggio con gli occhi: ti mostra dov’è l’errore.",
+              "es": "La fuente lanza la luz, el prisma la dobla. Toca un prisma para girarlo. Si te atascas, sigue el rayo con los ojos: te muestra dónde falló.",
+              "ja": "泉が光を放ち、プリズムが曲げる。プリズムに触れば回る。困ったら光を目で追え。どこで間違えたか分かる。"
+             }
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "say": "aldeao",
+           "expr": "sad",
+           "text": {
+            "pt": "Estes veios iluminavam metade da Gruta Micélia. Faz oito dias que apagaram, um por um, de cima para baixo. Alguma coisa está puxando a luz para o fundo.",
+            "en": "These veins used to light half of Mycelia Grotto. Eight days ago they went out, one by one, from top to bottom. Something is pulling the light down below.",
+            "it": "Queste vene illuminavano mezza Grotta Micelia. Otto giorni fa si sono spente, una a una, dall’alto in basso. Qualcosa sta tirando la luce in fondo.",
+            "es": "Estas vetas alumbraban media Gruta Micelia. Hace ocho días se apagaron, una por una, de arriba abajo. Algo está tirando de la luz hacia el fondo.",
+            "ja": "この鉱脈が菌糸の洞の半分を照らしてたんだ。八日前から上から順に消えた。何かが光を奥へ引っ張っている。"
+           }
+          },
+          {
+           "say": "aldeao",
+           "expr": "neutral",
+           "text": {
+            "pt": "Não sou de pedir, mas também não sou de descer. Você traz a luz de volta?",
+            "en": "I am not one to ask, but I am not one to go down there either. Will you bring the light back?",
+            "it": "Non sono uno che chiede, ma nemmeno uno che scende. Riporti tu la luce?",
+            "es": "No soy de pedir, pero tampoco soy de bajar. ¿Traes la luz de vuelta?",
+            "ja": "頼み事は苦手だが、降りるのはもっと苦手だ。光を取り戻してくれるか？"
+           }
+          },
+          {
+           "choice": [
+            {
+             "text": {
+              "pt": "Sim",
+              "en": "Yes",
+              "it": "Sì",
+              "es": "Sí",
+              "ja": "はい"
+             },
+             "then": [
+              {
+               "quest": "sq_luz_veios"
+              }
+             ]
+            },
+            {
+             "text": {
+              "pt": "Agora não",
+              "en": "Not now",
+              "it": "Non ora",
+              "es": "Ahora no",
+              "ja": "今はやめておく"
+             },
+             "then": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "if": [
+      {
+       "not": {
+        "flag": "vp_ja_turno"
+       }
+      },
+      {
+       "quest": "sq_luz_veios",
+       "status": "active"
+      }
+     ],
+     "then": [
+      {
+       "say": "aldeao",
+       "expr": "sad",
+       "text": {
+        "pt": "Mais uma coisa. Meu irmão Gil estava no turno da noite quando tremeu. Cinco pessoas. Eles deixam lampiões por onde passam.",
+        "en": "One more thing. My brother Gil was on the night shift when it shook. Five people. They leave lamps wherever they go.",
+        "it": "Un’altra cosa. Mio fratello Gil era nel turno di notte quando ha tremato. Cinque persone. Lasciano lampade dove passano.",
+        "es": "Una cosa más. Mi hermano Gil estaba en el turno de noche cuando tembló. Cinco personas. Dejan faroles por donde pasan.",
+        "ja": "もう一つ。揺れたとき、弟のギルが夜番だった。五人だ。通った場所にランプを置いていく連中だ。"
+       }
+      },
+      {
+       "flag": "vp_ja_turno"
+      },
+      {
+       "quest": "sq_turno_noite"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "vp_celina": [
+  {
+   "if": {
+    "quest": "sq_bichos_prisma",
+    "status": "done"
+   },
+   "then": [
+    {
+     "say": "estudante",
+     "expr": "happy",
+     "text": {
+      "pt": "Minha tese vai se chamar \"Coisas que Tentaram Comer a Autora, Volume 1\".",
+      "en": "My thesis will be called \"Things That Tried to Eat the Author, Volume 1\".",
+      "it": "La mia tesi si chiamerà \"Cose che hanno cercato di mangiare l’autrice, volume 1\".",
+      "es": "Mi tesis se llamará \"Cosas que intentaron comerse a la autora, volumen 1\".",
+      "ja": "論文の題名は「著者を食べようとしたものたち・第一巻」にするね。"
+     }
+    }
+   ],
+   "else": [
+    {
+     "if": {
+      "quest": "sq_bichos_prisma",
+      "status": "active"
+     },
+     "then": [
+      {
+       "if": {
+        "quest": "sq_bichos_prisma",
+        "step": 1
+       },
+       "then": [
+        {
+         "say": "estudante",
+         "expr": "surprised",
+         "text": {
+          "pt": "Espere, devagar. A medusa solta ESPOROS? O caranguejo mora DENTRO do geodo? Eu desenhei tudo errado!",
+          "en": "Wait, slow down. The jellyfish releases SPORES? The crab lives INSIDE the geode? I drew everything wrong!",
+          "it": "Aspetta, piano. La medusa rilascia SPORE? Il granchio vive DENTRO il geode? Ho disegnato tutto sbagliato!",
+          "es": "Espera, despacio. ¿La medusa suelta ESPORAS? ¿El cangrejo vive DENTRO de la geoda? ¡Lo dibujé todo mal!",
+          "ja": "待って、ゆっくり。クラゲが胞子を出す？ カニは晶洞の中に住んでる？ 絵が全部間違ってる！"
+         }
+        },
+        {
+         "flag": "vp_bichos_fim"
+        }
+       ],
+       "else": [
+        {
+         "say": "estudante",
+         "expr": "neutral",
+         "text": {
+          "pt": "Nove ao todo, entre medusas, caranguejos e mariposas. Eu iria junto, mas alguém precisa vigiar a sopa.",
+          "en": "Nine in all, among jellies, crabs and moths. I would come along, but someone has to watch the soup.",
+          "it": "Nove in tutto, tra meduse, granchi e falene. Verrei anch’io, ma qualcuno deve badare alla zuppa.",
+          "es": "Nueve en total, entre medusas, cangrejos y polillas. Iría contigo, pero alguien tiene que cuidar la sopa.",
+          "ja": "クラゲとカニと蛾、合わせて九匹。私も行きたいけど、誰かがスープを見ていないと。"
+         }
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "say": "estudante",
+       "expr": "happy",
+       "text": {
+        "pt": "Três espécies que nenhum livro descreve! Medusas que flutuam, caranguejos de geodo, mariposas com asas de vidro!",
+        "en": "Three species no book describes! Floating jellyfish, geode crabs, moths with glass wings!",
+        "it": "Tre specie che nessun libro descrive! Meduse che fluttuano, granchi di geode, falene con ali di vetro!",
+        "es": "¡Tres especies que ningún libro describe! ¡Medusas que flotan, cangrejos de geoda, polillas con alas de vidrio!",
+        "ja": "どの本にも載っていない三つの種！ 浮かぶクラゲ、晶洞のカニ、ガラスの羽の蛾！"
+       }
+      },
+      {
+       "say": "estudante",
+       "expr": "sad",
+       "text": {
+        "pt": "Tentei observar de perto. Elas também tentaram me observar de perto. Você pode enfrentá-las e me contar como lutam?",
+        "en": "I tried to observe them up close. They also tried to observe me up close. Could you face them and tell me how they fight?",
+        "it": "Ho provato a osservarle da vicino. Anche loro hanno provato a osservare me. Puoi affrontarle e raccontarmi come combattono?",
+        "es": "Intenté observarlas de cerca. Ellas también intentaron observarme de cerca. ¿Puedes enfrentarlas y contarme cómo pelean?",
+        "ja": "近くで観察しようとしたら、向こうも近くで私を観察しに来たの。戦って、どう動くか教えてくれない？"
+       }
+      },
+      {
+       "choice": [
+        {
+         "text": {
+          "pt": "Sim",
+          "en": "Yes",
+          "it": "Sì",
+          "es": "Sí",
+          "ja": "はい"
+         },
+         "then": [
+          {
+           "quest": "sq_bichos_prisma"
+          }
+         ]
+        },
+        {
+         "text": {
+          "pt": "Agora não",
+          "en": "Not now",
+          "it": "Non ora",
+          "es": "Ahora no",
+          "ja": "今はやめておく"
+         },
+         "then": []
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "vp_lamp1": [
+  {
+   "if": {
+    "flag": "vp_lamp1"
+   },
+   "then": [
+    {
+     "narrate": {
+      "pt": "\"Turno da noite, dia 1. O chão tremeu e a saída de cima fechou. Somos cinco e temos pão. Téo acendeu o lampião antes de chorar, o que eu chamo de coragem.\"",
+      "en": "\"Night shift, day 1. The ground shook and the way up closed. There are five of us and we have bread. Téo lit the lamp before he cried, which I call courage.\"",
+      "it": "\"Turno di notte, giorno 1. La terra ha tremato e l’uscita in alto si è chiusa. Siamo in cinque e abbiamo pane. Téo ha acceso la lampada prima di piangere, e questo io lo chiamo coraggio.\"",
+      "es": "\"Turno de noche, día 1. El suelo tembló y la salida de arriba se cerró. Somos cinco y tenemos pan. Téo encendió el farol antes de llorar, a lo que yo llamo valentía.\"",
+      "ja": "「夜番、一日目。地面が揺れて上の出口がふさがった。五人いて、パンもある。テオは泣く前に灯りをつけた。俺はそれを勇気と呼ぶ。」"
+     }
+    }
+   ],
+   "else": [
+    {
+     "narrate": {
+      "pt": "Um lampião de mina, apagado. Há um bilhete dobrado embaixo dele. Você acende o pavio para ler.",
+      "en": "A miner’s lamp, gone out. A folded note lies beneath it. You light the wick to read.",
+      "it": "Una lampada da miniera, spenta. Sotto c’è un biglietto piegato. Accendi lo stoppino per leggere.",
+      "es": "Un farol de mina, apagado. Debajo hay una nota doblada. Enciendes la mecha para leer.",
+      "ja": "消えた坑夫のランプ。下に折りたたんだ手紙がある。読むために芯に火をつけた。"
+     }
+    },
+    {
+     "sfx": "confirm"
+    },
+    {
+     "flag": "vp_lamp1"
+    },
+    {
+     "narrate": {
+      "pt": "\"Turno da noite, dia 1. O chão tremeu e a saída de cima fechou. Somos cinco e temos pão. Téo acendeu o lampião antes de chorar, o que eu chamo de coragem.\"",
+      "en": "\"Night shift, day 1. The ground shook and the way up closed. There are five of us and we have bread. Téo lit the lamp before he cried, which I call courage.\"",
+      "it": "\"Turno di notte, giorno 1. La terra ha tremato e l’uscita in alto si è chiusa. Siamo in cinque e abbiamo pane. Téo ha acceso la lampada prima di piangere, e questo io lo chiamo coraggio.\"",
+      "es": "\"Turno de noche, día 1. El suelo tembló y la salida de arriba se cerró. Somos cinco y tenemos pan. Téo encendió el farol antes de llorar, a lo que yo llamo valentía.\"",
+      "ja": "「夜番、一日目。地面が揺れて上の出口がふさがった。五人いて、パンもある。テオは泣く前に灯りをつけた。俺はそれを勇気と呼ぶ。」"
+     }
+    }
+   ]
+  }
+ ],
+ "vp_lamp2": [
+  {
+   "if": {
+    "flag": "vp_lamp2"
+   },
+   "then": [
+    {
+     "narrate": {
+      "pt": "\"Dia 3. A aranha grande passou por nós e nem olhou. Ela está levando a luz dos veios para o fundo, fio por fio. Téo acha que ela está com frio. Eu acho que o Téo está com fome.\"",
+      "en": "\"Day 3. The big spider walked past us and did not even look. She is carrying the light of the veins down below, thread by thread. Téo thinks she is cold. I think Téo is hungry.\"",
+      "it": "\"Giorno 3. Il grande ragno ci è passato accanto senza guardarci. Porta la luce delle vene in fondo, filo dopo filo. Téo pensa che abbia freddo. Io penso che Téo abbia fame.\"",
+      "es": "\"Día 3. La araña grande pasó a nuestro lado y ni miró. Está llevando la luz de las vetas al fondo, hilo por hilo. Téo cree que tiene frío. Yo creo que Téo tiene hambre.\"",
+      "ja": "「三日目。大きな蜘蛛がそばを通ったが、見向きもしなかった。鉱脈の光を一筋ずつ奥へ運んでいる。テオは蜘蛛が寒がっていると言う。俺はテオが腹を空かせていると思う。」"
+     }
+    }
+   ],
+   "else": [
+    {
+     "narrate": {
+      "pt": "Um lampião de mina, apagado. Há um bilhete dobrado embaixo dele. Você acende o pavio para ler.",
+      "en": "A miner’s lamp, gone out. A folded note lies beneath it. You light the wick to read.",
+      "it": "Una lampada da miniera, spenta. Sotto c’è un biglietto piegato. Accendi lo stoppino per leggere.",
+      "es": "Un farol de mina, apagado. Debajo hay una nota doblada. Enciendes la mecha para leer.",
+      "ja": "消えた坑夫のランプ。下に折りたたんだ手紙がある。読むために芯に火をつけた。"
+     }
+    },
+    {
+     "sfx": "confirm"
+    },
+    {
+     "flag": "vp_lamp2"
+    },
+    {
+     "narrate": {
+      "pt": "\"Dia 3. A aranha grande passou por nós e nem olhou. Ela está levando a luz dos veios para o fundo, fio por fio. Téo acha que ela está com frio. Eu acho que o Téo está com fome.\"",
+      "en": "\"Day 3. The big spider walked past us and did not even look. She is carrying the light of the veins down below, thread by thread. Téo thinks she is cold. I think Téo is hungry.\"",
+      "it": "\"Giorno 3. Il grande ragno ci è passato accanto senza guardarci. Porta la luce delle vene in fondo, filo dopo filo. Téo pensa che abbia freddo. Io penso che Téo abbia fame.\"",
+      "es": "\"Día 3. La araña grande pasó a nuestro lado y ni miró. Está llevando la luz de las vetas al fondo, hilo por hilo. Téo cree que tiene frío. Yo creo que Téo tiene hambre.\"",
+      "ja": "「三日目。大きな蜘蛛がそばを通ったが、見向きもしなかった。鉱脈の光を一筋ずつ奥へ運んでいる。テオは蜘蛛が寒がっていると言う。俺はテオが腹を空かせていると思う。」"
+     }
+    }
+   ]
+  }
+ ],
+ "vp_lamp3": [
+  {
+   "if": {
+    "flag": "vp_lamp3"
+   },
+   "then": [
+    {
+     "narrate": {
+      "pt": "\"Dia 5. Achamos o elevador velho. Sobe um de cada vez e solta uns estalos que não vou descrever. Se alguém ler isto: saímos todos. Nestor, seu cabeça-dura, para de me procurar e vai jantar. Assinado, Gil.\"",
+      "en": "\"Day 5. We found the old lift. It carries one at a time and makes noises I will not describe. If anyone reads this: we all got out. Nestor, you stubborn mule, stop looking for me and go have dinner. Signed, Gil.\"",
+      "it": "\"Giorno 5. Abbiamo trovato il vecchio montacarichi. Porta una persona alla volta e fa rumori che non descriverò. Se qualcuno legge: siamo usciti tutti. Nestor, testone, smettila di cercarmi e vai a cena. Firmato, Gil.\"",
+      "es": "\"Día 5. Encontramos el elevador viejo. Sube uno a la vez y suelta unos crujidos que no voy a describir. Si alguien lee esto: salimos todos. Nestor, cabezota, deja de buscarme y vete a cenar. Firmado, Gil.\"",
+      "ja": "「五日目。古い昇降機を見つけた。一人ずつしか乗れず、書きたくない音がする。これを読む人へ、全員出られた。ネストル、この石頭め、俺を探すのをやめて夕飯を食え。ギルより。」"
+     }
+    }
+   ],
+   "else": [
+    {
+     "narrate": {
+      "pt": "Um lampião de mina, apagado. Há um bilhete dobrado embaixo dele. Você acende o pavio para ler.",
+      "en": "A miner’s lamp, gone out. A folded note lies beneath it. You light the wick to read.",
+      "it": "Una lampada da miniera, spenta. Sotto c’è un biglietto piegato. Accendi lo stoppino per leggere.",
+      "es": "Un farol de mina, apagado. Debajo hay una nota doblada. Enciendes la mecha para leer.",
+      "ja": "消えた坑夫のランプ。下に折りたたんだ手紙がある。読むために芯に火をつけた。"
+     }
+    },
+    {
+     "sfx": "confirm"
+    },
+    {
+     "flag": "vp_lamp3"
+    },
+    {
+     "narrate": {
+      "pt": "\"Dia 5. Achamos o elevador velho. Sobe um de cada vez e solta uns estalos que não vou descrever. Se alguém ler isto: saímos todos. Nestor, seu cabeça-dura, para de me procurar e vai jantar. Assinado, Gil.\"",
+      "en": "\"Day 5. We found the old lift. It carries one at a time and makes noises I will not describe. If anyone reads this: we all got out. Nestor, you stubborn mule, stop looking for me and go have dinner. Signed, Gil.\"",
+      "it": "\"Giorno 5. Abbiamo trovato il vecchio montacarichi. Porta una persona alla volta e fa rumori che non descriverò. Se qualcuno legge: siamo usciti tutti. Nestor, testone, smettila di cercarmi e vai a cena. Firmato, Gil.\"",
+      "es": "\"Día 5. Encontramos el elevador viejo. Sube uno a la vez y suelta unos crujidos que no voy a describir. Si alguien lee esto: salimos todos. Nestor, cabezota, deja de buscarme y vete a cenar. Firmado, Gil.\"",
+      "ja": "「五日目。古い昇降機を見つけた。一人ずつしか乗れず、書きたくない音がする。これを読む人へ、全員出られた。ネストル、この石頭め、俺を探すのをやめて夕飯を食え。ギルより。」"
+     }
+    }
+   ]
+  }
+ ],
+ "vp_elev_a": [
+  {
+   "if": {
+    "not": {
+     "flag": "vp_elevador"
+    }
+   },
+   "then": [
+    {
+     "narrate": {
+      "pt": "Um elevador de mina parado. A alavanca está enrolada em fio de seda brilhante, do outro lado do poço.",
+      "en": "A mine lift, stuck. Its lever is wrapped in glowing silk, on the other end of the shaft.",
+      "it": "Un montacarichi fermo. La leva è avvolta in seta luminosa, dall’altra parte del pozzo.",
+      "es": "Un elevador de mina detenido. La palanca está envuelta en seda brillante, al otro lado del pozo.",
+      "ja": "止まった坑道の昇降機。レバーは光る糸に巻かれている。反対側の端で。"
+     }
+    }
+   ],
+   "else": [
+    {
+     "choice": [
+      {
+       "text": {
+        "pt": "Descer até o ninho",
+        "en": "Go down to the nest",
+        "it": "Scendere al nido",
+        "es": "Bajar al nido",
+        "ja": "巣へ降りる"
+       },
+       "then": [
+        {
+         "sfx": "open"
+        },
+        {
+         "shake": 0.5
+        },
+        {
+         "warp": {
+          "map": "veios_prisma",
+          "x": 42,
+          "y": 77,
+          "dir": "left"
+         }
+        }
+       ]
+      },
+      {
+       "text": {
+        "pt": "Ficar aqui",
+        "en": "Stay here",
+        "it": "Restare qui",
+        "es": "Quedarse aquí",
+        "ja": "ここに残る"
+       },
+       "then": []
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "vp_elev_b": [
+  {
+   "if": {
+    "not": {
+     "flag": "vp_tecela"
+    }
+   },
+   "then": [
+    {
+     "narrate": {
+      "pt": "O elevador está coberto de teia. Agora não é hora.",
+      "en": "The lift is covered in web. Not now.",
+      "it": "Il montacarichi è coperto di ragnatela. Non è il momento.",
+      "es": "El elevador está cubierto de telaraña. Ahora no.",
+      "ja": "昇降機は糸に覆われている。今はそれどころではない。"
+     }
+    }
+   ],
+   "else": [
+    {
+     "if": {
+      "not": {
+       "flag": "vp_elevador"
+      }
+     },
+     "then": [
+      {
+       "narrate": {
+        "pt": "Você puxa a seda da alavanca. O elevador solta um estalo que não vou descrever, e funciona.",
+        "en": "You pull the silk off the lever. The lift makes a noise I will not describe, and works.",
+        "it": "Togli la seta dalla leva. Il montacarichi fa un rumore che non descriverò, e funziona.",
+        "es": "Quitas la seda de la palanca. El elevador suelta un crujido que no voy a describir, y funciona.",
+        "ja": "レバーの糸をはがす。昇降機は書きたくない音を立てて、動いた。"
+       }
+      },
+      {
+       "flag": "vp_elevador"
+      }
+     ]
+    },
+    {
+     "choice": [
+      {
+       "text": {
+        "pt": "Subir ao acampamento",
+        "en": "Go up to the camp",
+        "it": "Salire al campo",
+        "es": "Subir al campamento",
+        "ja": "野営地へ上がる"
+       },
+       "then": [
+        {
+         "sfx": "open"
+        },
+        {
+         "shake": 0.5
+        },
+        {
+         "warp": {
+          "map": "veios_prisma",
+          "x": 40,
+          "y": 8,
+          "dir": "down"
+         }
+        }
+       ]
+      },
+      {
+       "text": {
+        "pt": "Ficar aqui",
+        "en": "Stay here",
+        "it": "Restare qui",
+        "es": "Quedarse aquí",
+        "ja": "ここに残る"
+       },
+       "then": []
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "vp_mural": [
+  {
+   "narrate": {
+    "pt": "Um mural de mineiros, riscado na pedra: \"O âmbar sai pelos trilhos, a oeste. O carmim desce reto, como o sangue. O anil fica com o lado que sobrou.\"",
+    "en": "A miners’ mural scratched in the stone: \"Amber leaves by the rails, to the west. Crimson goes straight down, like blood. Indigo keeps the side that is left.\"",
+    "it": "Un murale di minatori inciso nella pietra: \"L’ambra esce dai binari, a ovest. Il carminio scende dritto, come il sangue. L’indaco tiene il lato che resta.\"",
+    "es": "Un mural de mineros rayado en la piedra: \"El ámbar sale por los rieles, al oeste. El carmín baja recto, como la sangre. El añil se queda con el lado que sobra.\"",
+    "ja": "岩に刻まれた坑夫の壁画。「琥珀は線路のある西へ。紅は血のようにまっすぐ下へ。藍は残った側へ。」"
+   }
+  }
+ ],
+ "vp_dicas": [
+  {
+   "narrate": {
+    "pt": "Tábua de mineiro: \"FONTE joga a luz. PRISMA dobra a luz: encoste e gire. ALVO quer a luz. Não olhe direto. Estou falando com você, Téo.\"",
+    "en": "Miner’s board: \"SPRING throws the light. PRISM bends the light: touch and turn. TARGET wants the light. Do not look straight at it. I mean you, Téo.\"",
+    "it": "Tavola da minatore: \"La FONTE lancia la luce. Il PRISMA la piega: tocca e gira. Il BERSAGLIO vuole la luce. Non guardare dritto. Dico a te, Téo.\"",
+    "es": "Tabla de minero: \"La FUENTE lanza la luz. El PRISMA la dobla: toca y gira. El BLANCO quiere la luz. No mires directo. Te hablo a ti, Téo.\"",
+    "ja": "坑夫の立て札。「泉が光を放つ。プリズムが曲げる、触って回せ。的は光をほしがる。直接見るな。お前のことだ、テオ。」"
+   }
+  }
+ ],
+ "vp_portao_txt": [
+  {
+   "if": {
+    "all": [
+     {
+      "flag": "vp_lente_carmim"
+     },
+     {
+      "flag": "vp_lente_anil"
+     },
+     {
+      "flag": "vp_lente_ambar"
+     }
+    ]
+   },
+   "then": [],
+   "else": [
+    {
+     "narrate": {
+      "pt": "O portão tem três encaixes redondos, e de cada um sai um veio apagado. Um vai a oeste, outro a leste, outro desce pelos trilhos.",
+      "en": "The gate has three round sockets, and from each runs a dark vein. One goes west, one east, one down along the rails.",
+      "it": "Il cancello ha tre incavi rotondi, e da ognuno parte una vena spenta. Una va a ovest, una a est, una scende lungo i binari.",
+      "es": "El portón tiene tres huecos redondos, y de cada uno sale una veta apagada. Una va al oeste, otra al este, otra baja por los rieles.",
+      "ja": "門には丸いくぼみが三つ。それぞれから光のない鉱脈が伸びている。西へ、東へ、そして線路に沿って下へ。"
+     }
+    }
+   ]
+  }
+ ],
+ "vp_chefe": [
+  {
+   "sfx": "roar"
+  },
+  {
+   "shake": 0.6
+  },
+  {
+   "narrate": {
+    "pt": "Toda a luz da mina está aqui, enrolada em fios, no corpo de uma aranha do tamanho de uma casa. Ela para na sua frente. Não avança. Não sai.",
+    "en": "All the light of the mine is here, wound in threads on the body of a spider the size of a house. She stops in front of you. She does not attack. She does not move aside.",
+    "it": "Tutta la luce della miniera è qui, avvolta in fili sul corpo di un ragno grande come una casa. Si ferma davanti a te. Non attacca. Non si sposta.",
+    "es": "Toda la luz de la mina está aquí, enrollada en hilos, en el cuerpo de una araña del tamaño de una casa. Se detiene frente a ti. No ataca. No se aparta.",
+    "ja": "鉱山の光はすべてここにあった。家ほどもある蜘蛛の体に、糸となって巻かれている。蜘蛛はあなたの前で止まる。襲わない。だが、退かない。"
+   }
+  },
+  {
+   "choice": [
+    {
+     "text": {
+      "pt": "Enfrentar a Tecelã",
+      "en": "Face the Weaver",
+      "it": "Affrontare la Tessitrice",
+      "es": "Enfrentar a la Tejedora",
+      "ja": "紡ぎ手に挑む"
+     },
+     "then": [
+      {
+       "battle": {
+        "enemies": [
+         "tecela_prisma"
+        ],
+        "boss": true,
+        "bg": "cave",
+        "canFlee": false
+       },
+       "win": [
+        {
+         "flag": "vp_tecela"
+        },
+        {
+         "narrate": {
+          "pt": "A Tecelã recua, e os fios se soltam dela. A luz corre de volta para as paredes. Atrás dela havia um ninho, e agora ele está frio.",
+          "en": "The Weaver steps back, and the threads come loose. The light runs back into the walls. Behind her there was a nest, and now it is cold.",
+          "it": "La Tessitrice arretra, e i fili si sciolgono. La luce torna di corsa nelle pareti. Dietro di lei c’era un nido, e ora è freddo.",
+          "es": "La Tejedora retrocede y los hilos se sueltan. La luz corre de vuelta a las paredes. Detrás de ella había un nido, y ahora está frío.",
+          "ja": "紡ぎ手が退き、糸がほどける。光は壁へ駆け戻っていく。その後ろには巣があり、今は冷えきっている。"
+         }
+        },
+        {
+         "narrate": {
+          "pt": "Ela não tenta lutar de novo. Só cobre os ovos com o corpo. Uma fonte acendeu no canto leste do ninho.",
+          "en": "She does not try to fight again. She just covers the eggs with her body. A light spring has lit up on the east side of the nest.",
+          "it": "Non prova a combattere ancora. Copre soltanto le uova con il corpo. Una fonte si è accesa sul lato est del nido.",
+          "es": "No intenta pelear otra vez. Solo cubre los huevos con el cuerpo. Una fuente se encendió en el lado este del nido.",
+          "ja": "蜘蛛はもう戦おうとしない。ただ体で卵を覆っている。巣の東側で、光の泉がひとつ灯った。"
+         }
+        }
+       ],
+       "lose": "defeat"
+      }
+     ]
+    },
+    {
+     "text": {
+      "pt": "Recuar",
+      "en": "Step back",
+      "it": "Arretrare",
+      "es": "Retroceder",
+      "ja": "引き返す"
+     },
+     "then": [
+      {
+       "warp": {
+        "map": "veios_prisma",
+        "x": 33,
+        "y": 71,
+        "dir": "up"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "vp_mae": [
+  {
+   "if": {
+    "flag": "vp_ninho"
+   },
+   "then": [
+    {
+     "narrate": {
+      "pt": "A Tecelã encosta uma pata no seu ombro, com o cuidado de quem segura um ovo. Um filhote já subiu na sua bota.",
+      "en": "The Weaver rests a leg on your shoulder, with the care of someone holding an egg. One hatchling has already climbed onto your boot.",
+      "it": "La Tessitrice ti posa una zampa sulla spalla, con la cura di chi regge un uovo. Un piccolo ti è già salito sullo stivale.",
+      "es": "La Tejedora apoya una pata en tu hombro, con el cuidado de quien sostiene un huevo. Una cría ya se subió a tu bota.",
+      "ja": "紡ぎ手が卵を抱くような優しさで、あなたの肩に脚を置いた。子蜘蛛が一匹、もうブーツに登っている。"
+     }
+    }
+   ],
+   "else": [
+    {
+     "narrate": {
+      "pt": "Ela treme. Os ovos também. Ela não roubava a luz: ela aquecia a casa.",
+      "en": "She is shivering. So are the eggs. She was not stealing the light: she was heating her home.",
+      "it": "Trema. Anche le uova. Non rubava la luce: scaldava la casa.",
+      "es": "Tiembla. Los huevos también. No robaba la luz: calentaba la casa.",
+      "ja": "蜘蛛は震えている。卵もだ。光を盗んでいたのではない。家を温めていたのだ。"
+     }
+    }
+   ]
+  }
+ ],
+ "vp_nascem": [
+  {
+   "sfx": "heal"
+  },
+  {
+   "narrate": {
+    "pt": "O feixe toca os ovos. Um por um, eles ficam dourados por dentro.",
+    "en": "The beam touches the eggs. One by one, they turn golden inside.",
+    "it": "Il raggio tocca le uova. Una a una, diventano dorate all’interno.",
+    "es": "El rayo toca los huevos. Uno por uno, se vuelven dorados por dentro.",
+    "ja": "光が卵に触れる。ひとつずつ、中が金色に染まっていく。"
+   }
+  },
+  {
+   "shake": 0.3
+  },
+  {
+   "narrate": {
+    "pt": "Quarenta filhotes do tamanho de um polegar saem correndo em quarenta direções. A Tecelã conta todos. Depois conta você.",
+    "en": "Forty hatchlings the size of a thumb run off in forty directions. The Weaver counts them all. Then she counts you.",
+    "it": "Quaranta piccoli grandi come un pollice corrono in quaranta direzioni. La Tessitrice li conta tutti. Poi conta te.",
+    "es": "Cuarenta crías del tamaño de un pulgar salen corriendo en cuarenta direcciones. La Tejedora las cuenta a todas. Después te cuenta a ti.",
+    "ja": "親指ほどの子蜘蛛が四十匹、四十の方向へ走り出す。紡ぎ手は全員を数え、それからあなたも数に入れた。"
+   }
+  },
+  {
+   "narrate": {
+    "pt": "Ela tira o último fio de luz do próprio corpo, dá um nó e deixa na sua mão.",
+    "en": "She pulls the last thread of light from her own body, ties a knot, and leaves it in your hand.",
+    "it": "Si toglie dal corpo l’ultimo filo di luce, fa un nodo e te lo lascia in mano.",
+    "es": "Se saca del cuerpo el último hilo de luz, hace un nudo y lo deja en tu mano.",
+    "ja": "蜘蛛は自分の体から最後の光の糸を抜き、結び目を作って、あなたの手に残した。"
+   }
+  },
+  {
+   "give": {
+    "item": "no_de_luz",
+    "count": 1
+   }
+  }
+ ],
+ "vp_boca": [
+  {
+   "choice": [
+    {
+     "text": {
+      "pt": "Descer aos Veios de Prisma",
+      "en": "Go down to the Prism Veins",
+      "it": "Scendere alle Vene di Prisma",
+      "es": "Bajar a las Vetas de Prisma",
+      "ja": "プリズムの鉱脈へ降りる"
+     },
+     "then": [
+      {
+       "sfx": "open"
+      },
+      {
+       "warp": {
+        "map": "veios_prisma",
+        "x": 33,
+        "y": 6,
+        "dir": "down"
+       }
+      }
+     ]
+    },
+    {
+     "text": {
+      "pt": "Ficar na gruta",
+      "en": "Stay in the grotto",
+      "it": "Restare nella grotta",
+      "es": "Quedarse en la gruta",
+      "ja": "洞に残る"
+     },
+     "then": []
+    }
+   ]
+  }
+ ]
+}

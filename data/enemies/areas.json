@@ -1,0 +1,458 @@
+{
+ "medusa_esporo": {
+  "id": "medusa_esporo",
+  "boss": false,
+  "weak": [
+   "thunder"
+  ],
+  "resist": [
+   "ice"
+  ],
+  "drops": [
+   {
+    "item": "eter_menor",
+    "chance": 0.14
+   },
+   {
+    "item": "incenso_mana",
+    "chance": 0.05
+   }
+  ],
+  "xp": 150,
+  "gold": 82,
+  "name": {
+   "pt": "Medusa-de-esporo",
+   "en": "Spore Jelly",
+   "it": "Medusa di Spore",
+   "es": "Medusa de Esporas",
+   "ja": "胞子クラゲ"
+  },
+  "desc": {
+   "pt": "Flutua no ar úmido como se fosse água. Os esporos pesam nas pálpebras.",
+   "en": "It floats in damp air as if it were water. The spores weigh on your eyelids.",
+   "it": "Fluttua nell’aria umida come fosse acqua. Le spore pesano sulle palpebre.",
+   "es": "Flota en el aire húmedo como si fuera agua. Las esporas pesan en los párpados.",
+   "ja": "湿った空気を水のように漂う。胞子はまぶたを重くする。"
+  },
+  "classId": "mage",
+  "level": 12,
+  "ai": "caster",
+  "skills": [
+   "e_ferroada_luz",
+   "e_esporos",
+   "e_nevoa_menta"
+  ],
+  "sprite": {
+   "type": "medusa",
+   "colors": [
+    "#8c58ca",
+    "#8af0d8",
+    "#f2e2ff"
+   ],
+   "size": 1
+  },
+  "stats": {
+   "hp": 255,
+   "mp": 90,
+   "sp": 40,
+   "atk": 18,
+   "mag": 31,
+   "def": 14,
+   "res": 24,
+   "spd": 17,
+   "crit": 4
+  },
+  "region": "veios_prisma",
+  "area": "veios_prisma"
+ },
+ "caranguejo_geodo": {
+  "id": "caranguejo_geodo",
+  "boss": false,
+  "weak": [
+   "ice"
+  ],
+  "resist": [
+   "fire"
+  ],
+  "drops": [
+   {
+    "item": "extrato_ferro",
+    "chance": 0.08
+   },
+   {
+    "item": "pocao_maior",
+    "chance": 0.1
+   }
+  ],
+  "xp": 150,
+  "gold": 82,
+  "name": {
+   "pt": "Caranguejo-geodo",
+   "en": "Geode Crab",
+   "it": "Granchio Geode",
+   "es": "Cangrejo Geoda",
+   "ja": "晶洞ガニ"
+  },
+  "desc": {
+   "pt": "Cresceu dentro de um geodo e levou a casa junto. Por fora é pedra, por dentro é joia.",
+   "en": "It grew up inside a geode and took the house with it. Stone outside, jewel inside.",
+   "it": "È cresciuto dentro un geode e si è portato via la casa. Fuori pietra, dentro gioiello.",
+   "es": "Creció dentro de una geoda y se llevó la casa. Por fuera piedra, por dentro joya.",
+   "ja": "晶洞の中で育ち、家ごと歩くようになった。外は石、中は宝石。"
+  },
+  "classId": "tank",
+  "level": 12,
+  "ai": "tank",
+  "skills": [
+   "e_pinca",
+   "e_endurecer",
+   "e_investida"
+  ],
+  "sprite": {
+   "type": "geodo",
+   "colors": [
+    "#6a50a0",
+    "#a070ff",
+    "#e0d0ff"
+   ],
+   "size": 1
+  },
+  "stats": {
+   "hp": 340,
+   "mp": 40,
+   "sp": 90,
+   "atk": 31,
+   "mag": 12,
+   "def": 28,
+   "res": 15,
+   "spd": 11,
+   "crit": 5
+  },
+  "region": "veios_prisma",
+  "area": "veios_prisma"
+ },
+ "mariposa_prisma": {
+  "id": "mariposa_prisma",
+  "boss": false,
+  "weak": [
+   "fire"
+  ],
+  "resist": [
+   "holy"
+  ],
+  "drops": [
+   {
+    "item": "eter_menor",
+    "chance": 0.12
+   },
+   {
+    "item": "extrato_vento",
+    "chance": 0.06
+   }
+  ],
+  "xp": 150,
+  "gold": 82,
+  "name": {
+   "pt": "Mariposa de Prisma",
+   "en": "Prism Moth",
+   "it": "Falena di Prisma",
+   "es": "Polilla de Prisma",
+   "ja": "プリズム蛾"
+  },
+  "desc": {
+   "pt": "As asas são vitral. Ela bate e a luz corta.",
+   "en": "Her wings are stained glass. When they beat, the light cuts.",
+   "it": "Le ali sono vetrate. Quando le batte, la luce taglia.",
+   "es": "Sus alas son vitral. Cuando aletea, la luz corta.",
+   "ja": "羽はステンドグラス。はばたくと光が刃になる。"
+  },
+  "classId": "mage",
+  "level": 12,
+  "ai": "aggressive",
+  "skills": [
+   "e_lamina_vitral",
+   "e_po_prisma"
+  ],
+  "sprite": {
+   "type": "mariposa",
+   "colors": [
+    "#4a3f78",
+    "#ff5a7c",
+    "#5aa0ff"
+   ],
+   "size": 1
+  },
+  "stats": {
+   "hp": 225,
+   "mp": 80,
+   "sp": 60,
+   "atk": 27,
+   "mag": 29,
+   "def": 13,
+   "res": 20,
+   "spd": 27,
+   "crit": 9
+  },
+  "region": "veios_prisma",
+  "area": "veios_prisma"
+ },
+ "geodo_ancestral": {
+  "id": "geodo_ancestral",
+  "boss": false,
+  "weak": [
+   "ice"
+  ],
+  "resist": [
+   "fire"
+  ],
+  "drops": [
+   {
+    "item": "anel_rubi",
+    "chance": 0.5
+   },
+   {
+    "item": "pocao_maior",
+    "chance": 1
+   }
+  ],
+  "xp": 420,
+  "gold": 240,
+  "name": {
+   "pt": "Geodo Ancestral",
+   "en": "Elder Geode",
+   "it": "Geode Ancestrale",
+   "es": "Geoda Ancestral",
+   "ja": "古の晶洞"
+  },
+  "desc": {
+   "pt": "Dorme ao lado do veio carmim desde antes da mina. Não gosta de despertador.",
+   "en": "It has slept by the crimson vein since before the mine. It dislikes alarm clocks.",
+   "it": "Dorme accanto alla vena carminio da prima della miniera. Non ama le sveglie.",
+   "es": "Duerme junto a la veta carmín desde antes de la mina. No le gustan los despertadores.",
+   "ja": "鉱山ができる前から紅の鉱脈で眠っている。目覚ましは嫌い。"
+  },
+  "classId": "tank",
+  "level": 13,
+  "ai": "tank",
+  "skills": [
+   "e_investida",
+   "e_endurecer",
+   "e_golem_estilhacos",
+   "e_pinca"
+  ],
+  "sprite": {
+   "type": "geodo",
+   "colors": [
+    "#8a2c50",
+    "#ff4a6c",
+    "#ffe0d8"
+   ],
+   "size": 2
+  },
+  "stats": {
+   "hp": 1250,
+   "mp": 80,
+   "sp": 160,
+   "atk": 39,
+   "mag": 20,
+   "def": 31,
+   "res": 20,
+   "spd": 14,
+   "crit": 6
+  },
+  "region": "veios_prisma",
+  "area": "veios_prisma"
+ },
+ "mariposa_vitral": {
+  "id": "mariposa_vitral",
+  "boss": false,
+  "weak": [
+   "fire"
+  ],
+  "resist": [
+   "holy",
+   "ice"
+  ],
+  "drops": [
+   {
+    "item": "anel_safira",
+    "chance": 0.5
+   },
+   {
+    "item": "eter",
+    "chance": 1
+   }
+  ],
+  "xp": 420,
+  "gold": 240,
+  "name": {
+   "pt": "Mariposa-vitral",
+   "en": "Stained-glass Moth",
+   "it": "Falena Vetrata",
+   "es": "Polilla Vitral",
+   "ja": "ステンドグラス蛾"
+  },
+  "desc": {
+   "pt": "Cada pedaço de asa veio de um veio diferente. Ela coleciona.",
+   "en": "Each piece of wing came from a different vein. She collects them.",
+   "it": "Ogni pezzo d’ala viene da una vena diversa. Le colleziona.",
+   "es": "Cada pedazo de ala vino de una veta distinta. Las colecciona.",
+   "ja": "羽のかけらはそれぞれ違う鉱脈から来た。集めているのだ。"
+  },
+  "classId": "mage",
+  "level": 13,
+  "ai": "caster",
+  "skills": [
+   "e_lamina_vitral",
+   "e_po_prisma",
+   "e_chuva_vitral"
+  ],
+  "sprite": {
+   "type": "mariposa",
+   "colors": [
+    "#2e3a78",
+    "#5aa0ff",
+    "#b184ff"
+   ],
+   "size": 2
+  },
+  "stats": {
+   "hp": 980,
+   "mp": 160,
+   "sp": 100,
+   "atk": 33,
+   "mag": 38,
+   "def": 19,
+   "res": 28,
+   "spd": 29,
+   "crit": 10
+  },
+  "region": "veios_prisma",
+  "area": "veios_prisma"
+ },
+ "tecela_prisma": {
+  "id": "tecela_prisma",
+  "boss": true,
+  "weak": [
+   "fire"
+  ],
+  "resist": [
+   "holy"
+  ],
+  "drops": [
+   {
+    "item": "elixir",
+    "chance": 1
+   },
+   {
+    "item": "gema_talento",
+    "chance": 1
+   }
+  ],
+  "xp": 1100,
+  "gold": 620,
+  "name": {
+   "pt": "Tecelã de Prisma",
+   "en": "Prism Weaver",
+   "it": "Tessitrice di Prisma",
+   "es": "Tejedora de Prisma",
+   "ja": "プリズムの紡ぎ手"
+  },
+  "desc": {
+   "pt": "Fiou a luz da mina inteira em volta do próprio corpo. Ela não avança: ela protege.",
+   "en": "She spun the light of the whole mine around her own body. She does not advance: she protects.",
+   "it": "Ha filato la luce dell’intera miniera attorno al proprio corpo. Non avanza: protegge.",
+   "es": "Hiló la luz de toda la mina alrededor de su cuerpo. No avanza: protege.",
+   "ja": "鉱山すべての光を紡いで身にまとった。攻めるのではない。守っているのだ。"
+  },
+  "classId": "mage",
+  "level": 14,
+  "ai": "caster",
+  "skills": [
+   "e_fio_prisma",
+   "e_garras_rainha",
+   "e_teia_luz",
+   "e_refracao"
+  ],
+  "sprite": {
+   "type": "aranha",
+   "colors": [
+    "#4a38a4",
+    "#d8f0ff",
+    "#ff5a7c"
+   ],
+   "size": 2
+  },
+  "stats": {
+   "hp": 4400,
+   "mp": 260,
+   "sp": 200,
+   "atk": 42,
+   "mag": 42,
+   "def": 27,
+   "res": 28,
+   "spd": 23,
+   "crit": 7
+  },
+  "region": "veios_prisma",
+  "area": "veios_prisma",
+  "actions_per_round": 2,
+  "hardHp": 3.0,
+  "phases": [
+   {
+    "hpBelow": 0.66,
+    "say": {
+     "pt": "O corpo da Tecelã fica anil. O frio do lago sobe pelos fios.",
+     "en": "The Weaver’s body turns indigo. The cold of the lake climbs the threads.",
+     "it": "Il corpo della Tessitrice diventa indaco. Il freddo del lago sale lungo i fili.",
+     "es": "El cuerpo de la Tejedora se vuelve añil. El frío del lago sube por los hilos.",
+     "ja": "紡ぎ手の体が藍に染まる。湖の冷気が糸を伝ってくる。"
+    },
+    "addSkills": [
+     "e_lanca_gelo"
+    ],
+    "buff": [
+     {
+      "stat": "res",
+      "pct": 15,
+      "turns": 99
+     }
+    ],
+    "weak": [
+     "thunder"
+    ],
+    "resist": [
+     "ice",
+     "holy"
+    ]
+   },
+   {
+    "hpBelow": 0.33,
+    "say": {
+     "pt": "A luz toda vira carmim. Ela olha para trás, para o ninho, e puxa o último fio.",
+     "en": "All the light turns crimson. She looks back at the nest and pulls the last thread.",
+     "it": "Tutta la luce diventa carminio. Guarda indietro, verso il nido, e tira l’ultimo filo.",
+     "es": "Toda la luz se vuelve carmín. Mira hacia atrás, al nido, y tira del último hilo.",
+     "ja": "光がすべて紅に変わる。紡ぎ手は後ろの巣を振り返り、最後の糸を引いた。"
+    },
+    "addSkills": [
+     "e_chuva_vitral"
+    ],
+    "buff": [
+     {
+      "stat": "mag",
+      "pct": 20,
+      "turns": 99
+     }
+    ],
+    "weak": [
+     "ice"
+    ],
+    "resist": [
+     "fire",
+     "holy"
+    ]
+   }
+  ]
+ }
+}

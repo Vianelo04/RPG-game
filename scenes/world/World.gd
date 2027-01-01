@@ -253,6 +253,7 @@ func load_map(id: String, x: int = -1, y: int = -1, facing: String = "down", fro
 	_build_chests()
 	_build_npcs()
 	GuideMarks.build(self)
+	AreaViva.build(self)
 	var sp: Dictionary = def.get("spawn", {"x": w / 2, "y": h / 2})
 	var hx := x if x >= 0 else int(sp.get("x", w / 2))
 	var hy := y if y >= 0 else int(sp.get("y", h / 2))
@@ -1087,6 +1088,10 @@ func _follower_spawn(from: Vector2i, taken: Array) -> Vector2i:
 func _build_lights() -> void:
 	var amb := ambient()
 	canvas_mod.color = amb
+	if def.has("sombra"):
+		canvas_mod.color = Color(1, 1, 1)
+		hero_light = null
+		return
 	var dark := amb.v < 0.8
 	var dusk := tileset != "interior" and Towns.tint(tileset) != Color(1, 1, 1)
 	if _light_tex == null:
@@ -1272,7 +1277,7 @@ func passable(c: Vector2i, for_npc: bool = false) -> bool:
 		return false
 	if npc_at(c) != null:
 		return false
-	if GuideMarks.creature_at(self, c) != null:
+	if GuideMarks.creature_at(self, c) != null or AreaViva.blocks(self, c):
 		return false
 	if for_npc:
 		if hero.cell == c or (hero.moving and hero.from == c):
@@ -1828,6 +1833,7 @@ func refresh_state() -> void:
 	for n2 in npcs:
 		n2.marker = obj_npc != "" and (n2.id == obj_npc or n2.char_id == obj_npc) and not n2.cloaked
 	GuideMarks.refresh(self)
+	AreaViva.refresh(self)
 	rebuild_followers(false)
 	Towns.check_pages()
 	hud.refresh()
@@ -1847,6 +1853,8 @@ func interact() -> bool:
 	var n := npc_at(f)
 	if n != null:
 		talk_to(n)
+		return true
+	if AreaViva.interact(self, f):
 		return true
 	var cr := GuideMarks.creature_at(self, f)
 	if cr != null:

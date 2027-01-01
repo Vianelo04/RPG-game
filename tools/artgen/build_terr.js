@@ -16,7 +16,7 @@ const EXPOSE = 'A.toCanvas64 = toCanvas; A.int64={tone,tone5,lightV,vnoise,dk,ou
     if (f === 'tileset64') s = s.replace('A.toCanvas64 = toCanvas;', EXPOSE);
     await page.addScriptTag({ content: s });
   }
-  for (const f of ['kit.js', 'torre.js', 'pecas.js', 'natureza.js']) await page.addScriptTag({ path: path.join(TERR, f) });
+  for (const f of ['kit.js', 'torre.js', 'pecas.js', 'natureza.js', 'prisma.js']) await page.addScriptTag({ path: path.join(TERR, f) });
   for (const f of fs.readdirSync(path.join(TERR, 'mapas'))) await page.addScriptTag({ path: path.join(TERR, 'mapas', f) });
   await page.addScriptTag({ path: path.join(TERR, 'pacote.js') });
   const png = (f, u) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, Buffer.from(u.split(',')[1], 'base64')); };
