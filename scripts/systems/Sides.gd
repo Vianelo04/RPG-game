@@ -1,7 +1,7 @@
 class_name Sides
 extends RefCounted
 
-const WORLD_KEYS := ["npcs", "triggers", "signs", "warps", "chests", "patches"]
+const WORLD_KEYS := ["npcs", "triggers", "signs", "warps", "chests", "patches", "pecas"]
 const TYPES := ["favor", "historia"]
 const MASTER_LEVEL := 4
 

@@ -104,6 +104,9 @@
       put(b, x, y, foot, z) { if (S.filt) S.filt(b); fin(b); items.push({ c: toCanvas(b), x: Math.round(x), y: Math.round(y), z: Math.round(z === undefined ? y + (foot === undefined ? b.h : foot) : z), a: S.tag }); },
       tall(ts, n, x, y, v, c) { if (n === 'tree') S.tag = 'copa'; if (n === 'crystal') S.tag = 'cristal'; S.put(A.tall64Buf(ts, n, v | 0, 0), x * T + 32 - 64, y * T + 58 - 154, 154); S.tag = ''; S.cell(x, y, c || (n === 'tree' ? '#' : 'p')); if (n === 'lamp') S.light(x * T + 32, y * T - 58, 'lamp'); },
       obj(ts, n, x, y, f, c) { if (n === 'flowers' || n === 'bush') S.tag = 'planta'; S.put(A.tile64Buf(ts, n, f | 0, 0), x * T, y * T, 58); S.tag = ''; if (c !== null) S.cell(x, y, c || 'x'); },
+      nomes: {},
+      viva(n) { if (S.nomes[n]) return; const b = K.pecaViva(n); fin(b); S.nomes[n] = { c: toCanvas(b), ax: Math.round(b.ax), ay: Math.round(b.ay) }; },
+      brilho(x, y, k, r) { lights.push([Math.round(x), Math.round(y), k, Math.round(r)]); },
       light(x, y, k) { lights.push([Math.round(x), Math.round(y), k || 'lamp']); },
       dec(b, x, y) { fin(b); g.canvas.getContext('2d').drawImage(toCanvas(b), Math.round(x), Math.round(y)); },
       foot(b, x, y, z) { S.put(b, x * T + 32 - b.w / 2, y * T + 60 - b.h, b.h, z); }

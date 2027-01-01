@@ -104,6 +104,28 @@
      }
     }
    ]
+  },
+  "gruta_micelia": {
+   "pecas": [
+    {
+     "n": "boca",
+     "x": 50,
+     "y": 56,
+     "solido": true,
+     "de": "veios_prisma",
+     "luz": [
+      "lamp",
+      200
+     ]
+    }
+   ],
+   "signs": [
+    {
+     "x": 50,
+     "y": 56,
+     "script": "vp_boca"
+    }
+   ]
   }
  }
 }

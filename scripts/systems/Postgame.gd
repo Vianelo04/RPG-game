@@ -8,7 +8,7 @@ const WISH_COST := 3
 const OPEN_FLAG := "aurora_rekindled"
 const SEALS_FLAG := "pg_seis_selos"
 const SEALS_PANEL := "res://scenes/postgame/SealsPanel.gd"
-const WORLD_KEYS := ["npcs", "triggers", "signs", "warps", "chests", "patches"]
+const WORLD_KEYS := ["npcs", "triggers", "signs", "warps", "chests", "patches", "pecas"]
 
 static var _cfg: Dictionary = {}
 static var rng := RandomNumberGenerator.new()

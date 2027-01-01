@@ -1,0 +1,259 @@
+{
+ "e_ferroada_luz": {
+  "id": "e_ferroada_luz",
+  "name": {
+   "pt": "Ferroada de Luz",
+   "en": "Light Sting",
+   "it": "Puntura di Luce",
+   "es": "Picadura de Luz",
+   "ja": "光の刺胞"
+  },
+  "desc": {
+   "pt": "Um tentáculo aceso toca a pele.",
+   "en": "A glowing tentacle touches the skin.",
+   "it": "Un tentacolo acceso tocca la pelle.",
+   "es": "Un tentáculo encendido toca la piel.",
+   "ja": "光る触手が肌に触れる。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 5
+  },
+  "power": 1.25,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [],
+  "anim": "thunder",
+  "element": "thunder",
+  "maxLevel": 5,
+  "enemy": true,
+  "priority": 0
+ },
+ "e_nevoa_menta": {
+  "id": "e_nevoa_menta",
+  "name": {
+   "pt": "Névoa Menta",
+   "en": "Mint Mist",
+   "it": "Nebbia Menta",
+   "es": "Niebla Menta",
+   "ja": "薄荷の霧"
+  },
+  "desc": {
+   "pt": "Uma névoa fresca recompõe uma aliada.",
+   "en": "A cool mist mends an ally.",
+   "it": "Una nebbia fresca ricompone un’alleata.",
+   "es": "Una niebla fresca recompone a una aliada.",
+   "ja": "涼しい霧が仲間を癒やす。"
+  },
+  "type": "heal",
+  "cost": {
+   "mp": 12
+  },
+  "power": 0.9,
+  "target": "ally",
+  "hits": 1,
+  "effects": [],
+  "anim": "heal",
+  "element": "holy",
+  "maxLevel": 5,
+  "enemy": true,
+  "priority": 0
+ },
+ "e_lamina_vitral": {
+  "id": "e_lamina_vitral",
+  "name": {
+   "pt": "Lâmina-vitral",
+   "en": "Stained Blade",
+   "it": "Lama Vetrata",
+   "es": "Hoja Vitral",
+   "ja": "硝子の刃"
+  },
+  "desc": {
+   "pt": "A asa passa e deixa um corte colorido.",
+   "en": "The wing passes and leaves a colored cut.",
+   "it": "L’ala passa e lascia un taglio colorato.",
+   "es": "El ala pasa y deja un corte de colores.",
+   "ja": "羽が通り過ぎ、色のついた傷を残す。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 5
+  },
+  "power": 1.3,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [],
+  "anim": "slash",
+  "element": "holy",
+  "maxLevel": 5,
+  "enemy": true,
+  "priority": 1
+ },
+ "e_po_prisma": {
+  "id": "e_po_prisma",
+  "name": {
+   "pt": "Pó de Prisma",
+   "en": "Prism Dust",
+   "it": "Polvere di Prisma",
+   "es": "Polvo de Prisma",
+   "ja": "プリズムの鱗粉"
+  },
+  "desc": {
+   "pt": "O pó das asas embaralha a vista e baixa a defesa mágica.",
+   "en": "Wing dust scrambles the sight and lowers magic defense.",
+   "it": "La polvere delle ali confonde la vista e abbassa la difesa magica.",
+   "es": "El polvo de las alas revuelve la vista y baja la defensa mágica.",
+   "ja": "鱗粉が目をくらませ、魔法防御を下げる。"
+  },
+  "type": "debuff",
+  "cost": {
+   "mp": 8
+  },
+  "power": 0,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "res",
+    "pct": 20,
+    "turns": 3,
+    "chance": 75
+   }
+  ],
+  "anim": "debuff",
+  "element": "none",
+  "maxLevel": 5,
+  "enemy": true,
+  "priority": 0
+ },
+ "e_chuva_vitral": {
+  "id": "e_chuva_vitral",
+  "name": {
+   "pt": "Chuva de Vitrais",
+   "en": "Rain of Glass",
+   "it": "Pioggia di Vetri",
+   "es": "Lluvia de Vitrales",
+   "ja": "硝子の雨"
+  },
+  "desc": {
+   "pt": "Cacos de luz caem sobre o grupo inteiro.",
+   "en": "Shards of light fall on the whole party.",
+   "it": "Schegge di luce cadono su tutto il gruppo.",
+   "es": "Esquirlas de luz caen sobre todo el grupo.",
+   "ja": "光の破片が一行に降りそそぐ。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 14
+  },
+  "power": 1.05,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [],
+  "anim": "rain",
+  "element": "holy",
+  "maxLevel": 5,
+  "enemy": true,
+  "priority": 0
+ },
+ "e_fio_prisma": {
+  "id": "e_fio_prisma",
+  "name": {
+   "pt": "Fio de Prisma",
+   "en": "Prism Thread",
+   "it": "Filo di Prisma",
+   "es": "Hilo de Prisma",
+   "ja": "プリズムの糸"
+  },
+  "desc": {
+   "pt": "Um fio de luz esticada, fino o bastante para cortar.",
+   "en": "A thread of stretched light, thin enough to cut.",
+   "it": "Un filo di luce tesa, abbastanza sottile da tagliare.",
+   "es": "Un hilo de luz estirada, tan fino que corta.",
+   "ja": "張りつめた光の糸。切れるほど細い。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 6
+  },
+  "power": 1.5,
+  "target": "enemy",
+  "hits": 1,
+  "effects": [],
+  "anim": "holy",
+  "element": "holy",
+  "maxLevel": 5,
+  "enemy": true,
+  "priority": 0
+ },
+ "e_teia_luz": {
+  "id": "e_teia_luz",
+  "name": {
+   "pt": "Teia de Luz",
+   "en": "Web of Light",
+   "it": "Ragnatela di Luce",
+   "es": "Telaraña de Luz",
+   "ja": "光の網"
+  },
+  "desc": {
+   "pt": "A teia prende os pés de todos: velocidade cai.",
+   "en": "The web catches everyone’s feet: speed drops.",
+   "it": "La ragnatela blocca i piedi di tutti: la velocità cala.",
+   "es": "La telaraña atrapa los pies de todos: baja la velocidad.",
+   "ja": "網が全員の足を捕らえ、素早さを下げる。"
+  },
+  "type": "debuff",
+  "cost": {
+   "mp": 10
+  },
+  "power": 0,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "spd",
+    "pct": 30,
+    "turns": 3,
+    "chance": 85
+   }
+  ],
+  "anim": "debuff",
+  "element": "none",
+  "maxLevel": 5,
+  "enemy": true,
+  "priority": 1
+ },
+ "e_refracao": {
+  "id": "e_refracao",
+  "name": {
+   "pt": "Refração",
+   "en": "Refraction",
+   "it": "Rifrazione",
+   "es": "Refracción",
+   "ja": "屈折"
+  },
+  "desc": {
+   "pt": "Ela junta toda a luz da mina num só corpo, e solta.",
+   "en": "She gathers all the light of the mine in one body, and lets it go.",
+   "it": "Raccoglie tutta la luce della miniera in un corpo solo, e la libera.",
+   "es": "Junta toda la luz de la mina en un solo cuerpo, y la suelta.",
+   "ja": "鉱山の光を一つの体に集め、解き放つ。"
+  },
+  "type": "magical",
+  "cost": {
+   "mp": 22
+  },
+  "power": 1.75,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [],
+  "anim": "holy",
+  "element": "holy",
+  "maxLevel": 5,
+  "enemy": true,
+  "priority": -3,
+  "charged": true
+ }
+}

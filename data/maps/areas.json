@@ -1,0 +1,1663 @@
+{
+ "veios_prisma": {
+  "id": "veios_prisma",
+  "name": {
+   "pt": "Veios de Prisma",
+   "en": "Prism Veins",
+   "it": "Vene di Prisma",
+   "es": "Vetas de Prisma",
+   "ja": "プリズムの鉱脈"
+  },
+  "type": "dungeon",
+  "music": "cave",
+  "bg": "#0c0a20",
+  "tileset": "town",
+  "painted": true,
+  "legend": {
+   ".": "path",
+   ",": "grass"
+  },
+  "ground": "path",
+  "rows": [
+   "##################################################################",
+   "##################################################################",
+   "##################################################################",
+   "############################wwwwRRRwwww,##########################",
+   "#########################wwww,,,R.R,,R,www########################",
+   "#######################,w,,,,,.,...,.,,,,ww#######################",
+   "#######################w,,,xx.x.......x,,,xw######################",
+   "#######################,x,,xxx.........,,,,,######################",
+   "#######################,,,,,...........,,,,,######################",
+   "########################,xx,,,,x...,,,,,,,,#######################",
+   "#########################,,,,,,,...,x,,,,x########################",
+   "############################,,,,...,,,,,##########################",
+   "###########################Rwwww===wwww###########################",
+   "########################wwwwwwww...wwwwwww,############,ww########",
+   "#######wwwwwwww########wwwwww,,,...,,,wwwwwww######,wwwwwwww######",
+   "#####wwwwwwwwwwww####www,,,,R,,,...,,,,R,,wwww####wwwwww,,wwww####",
+   "####www,,,,,,,,www##www,,,,,,,,,...,,,,,,,,,,ww##www,,,,,,R,www###",
+   "####wx,,,,,,,,,,,wwww,,,,,,,,,.......,,,,,,,,,wwww,,,,,,,,,,,,w###",
+   "###w,,,,,,,,...x..wwx...,,,,............,,.,...ww.,..,.,.,,,,,,w##",
+   "###w,,,,,,...............................................,,,,,x###",
+   "####,,,,,,,,,,,.,,,,,,,,,,.,,.........,,,,,,R,,,,.,,...,,,,,,,,###",
+   "####,,,,,,,,,,,,,,,,,,R,,,,,,,......,,,,,,,,,,,,,,,,,,,,,,,,,,####",
+   "#####,x,,R,,,,,,x###,,,,,,,,,,,,...,,,,,,,,,,,,####,R,,,,,,,x#####",
+   "######,#,,,,,,,######,,,,,,,,,,,...,,,,,,,,,,,#####,,,,,,,,#######",
+   "###########,###########,,,,,,,,,...,,,,,,,,,############x#########",
+   "#########################,,,x,,,...,,,,,,,########################",
+   "############################,,,,...,,,x###########################",
+   "################################===###############################",
+   "################################===###############################",
+   "#######ww###################wwww===wwww,###############,,#,x######",
+   "#####wwwwwww#############wwwwwww...wwwwwww,###########wwwwwww#####",
+   "####wwwwwwwwww########,wwwwwwwww...wwwwwwwww########wwwwwwwwwww###",
+   "##wwwww,,wwwww######,wwwwwww,,,....,,,.wwwwwww######wwww,wwwwww###",
+   "##www,,x,,,,www#####wwwww.x,,,,,...,,,,,,.wwwww####www,,,,,,,www##",
+   "#www,,,,,,,,,Rww###wwwbbb,,,,,,,bbb,,,,,,x,bbbww,#ww,,R,,x,,,,www#",
+   "#w,,R,,,,,,,,,ww##www.bbb,,wwWWWbbbWWWWW.,Wbbbwww#ww,,,,,,,,,,,ww#",
+   "#w,,,,,,,,,,,,,w#www.,RWWWWWWWWWbbbWWWWWWwWW,,.wwww,,,,,,,,,,,,,w,",
+   "w,,,,,,,,,,,,,,wwww..,,WWWWWWWWWbbbWWWWWWWWW,R,.wwwx,,,,,,,,,,,,w,",
+   "x,x,,,,,,,,,,,,,ww..,,,WWWWWWWWWbbbWWWWWWWWW,,,..w,,,,,wWWw,,,,,xw",
+   "#,,,,,,,,,,,,,x,w,.x,,WWWWWWWWW,,,,,WWWWWWWWW,,..,,,,,wWWWWWW,,,,,",
+   "#,,,,,x,,,,,,,,,wx..,.WWWWWWW,.,....,,WWWWWWW,,...x,,,WWWWWWW,,,,#",
+   "#,x,,,,,,...,,,....,,WWWWWWWW,.......x.WWWWWWW,,.,,,,,WWWWWWW,,,x#",
+   "#,,,,,,,,..........,,WWWWWWW,x.......xWWWWWWWW,,........WWW,,,,,##",
+   "##,x,,,,,..,,,,,,...,,WWWWWWW,,....,,,WWWWWWW,,,..,,......,,,,,x##",
+   "##,,,,,,,.,,,,,,,,..,,WWWWWWWW,,,,,,,WWWWWWWW,,..,,R,,,,..,,,,,,##",
+   "###,,,,,...,,,###,..,,,WWWWWWWWWbbbWWWWWWWWW,,,..R##,,,,,.,,,,,###",
+   "###,,,,,,.,,,####,R.,,,,WWWWWWWWbbbWWWWWWWW,,,..,,###,,,,..,,,####",
+   "#####,,x,.,,######,...,,,WWWWWWWbbbWWWWWWW,,....,#####,,..,,x#####",
+   "#######,...########.......x,WWWWbbbWWWW,........########,.,#######",
+   "########,.,#########,,.....x....bbbx,x.......,,#########,..#######",
+   "########,.,##########x,,,,,.........x..,,,,,,,##########,.,#######",
+   "########,.,############,,,,,,,......,.,,,,,,############,.,#######",
+   "########,.,www###########,,,,,x,...,,x,,,,###########,ww,.,#######",
+   "######ww,.,wwwwww############,,,...,,,#############wwwww..,www,###",
+   "####wwww,.,wwwwwwww,############...##############wwwwwww...wwwww##",
+   "###wwwww...,,,wwwwww###########x...,,###########wwwwwww,,..wwwwww#",
+   "##wwww,R...,,,,,,wwww######wwwww...wwwww#######wwww,,,R,,.,,x,www#",
+   "##ww,,,,..,,,,,,,,,ww###,wwwwwww...wwwwwww#####ww,,,R,,,,..,,,,,ww",
+   "#ww,,,x,......,,,,,,w###wwwwwww,...,wwwwwww####w,x,,,,,,,....,R,,w",
+   "##,,,,,,,........,,x,w#wwww,x,,....,,,,xwwww###w,,,,ww,,,....,,,,w",
+   "##,,,,,,,,,,,,,,.,,,x#www,R..............Rwww##,,.WWWWWW,,,,,,,,,,",
+   "##,,,,,,,,,,,,,,,,,,,#ww,.................,ww###xWWW,WWWW,,,,,,,,#",
+   "###,,,,,,,,,,,,,,,,###w,,.................,,w####,WWwWWW,,,,R,,R##",
+   "####,,,,,,,,,,,,,Rx###,,,,...............,,,,#####,,,,,,,,,,,,,###",
+   "#######,,,,,,,,x,######,,,,,,.......,.,,,,,,#######,,,,R,,x,,,####",
+   "##########,##,##########,,,,,,,,...,,,,,,,,############,####,#####",
+   "#########################,,,x,,,...,,,x,,,##################,#####",
+   "############################,,,,...,,,,####################w,w####",
+   "################################...########################w,w####",
+   "##############################,w...w#######################w,w####",
+   "###########################wwwww...wwwww###################,,,####",
+   "#########################wwwwwww...wwwwwww,################,,,####",
+   "########################wwwwwww,...,,wwwwwww######################",
+   "#######################wwww,,x,,...,,,x,wwwww#####################",
+   "#####################,www,,R..........,,,,www#####################",
+   "#####################www,,,.............R,,,ww####################",
+   "#####################ww,,,..............R,,,,w####################",
+   "#####################,,,,,...............,,,,w####################",
+   "######################x,,,...............,,,,x####################",
+   "######################,,,,,,.........wWw.,,,,#####################",
+   "#######################,,,,R,,......WWWWW,,,######################",
+   "#######################,,,,,,,,,,,,,WWWW.x,,######################",
+   "#########################,,,,,,,,,,,,,,,x,########################",
+   "###########################,,,x,,,,,,x,,##########################",
+   "################################,,################################",
+   "##################################################################"
+  ],
+  "spawn": {
+   "x": 33,
+   "y": 6
+  },
+  "onEnter": "vp_chegada",
+  "fastTravel": true,
+  "waystone": {
+   "x": 36,
+   "y": 6
+  },
+  "worldPos": [
+   0.66,
+   0.9
+  ],
+  "battleBg": "cave",
+  "npcs": [
+   {
+    "id": "vp_nestor",
+    "char": "aldeao",
+    "x": 30,
+    "y": 8,
+    "dir": "down",
+    "script": "vp_nestor"
+   },
+   {
+    "id": "vp_celina",
+    "char": "estudante",
+    "x": 37,
+    "y": 8,
+    "dir": "left",
+    "script": "vp_celina"
+   }
+  ],
+  "chests": [
+   {
+    "x": 6,
+    "y": 20,
+    "id": "b1",
+    "item": "pocao_maior",
+    "count": 2
+   },
+   {
+    "x": 61,
+    "y": 20,
+    "id": "b2",
+    "item": "eter",
+    "count": 2
+   },
+   {
+    "x": 21,
+    "y": 37,
+    "id": "b3",
+    "item": "tonico_forte",
+    "count": 2
+   },
+   {
+    "x": 48,
+    "y": 47,
+    "id": "b4",
+    "item": "incenso_mana",
+    "count": 2
+   },
+   {
+    "x": 18,
+    "y": 61,
+    "id": "b5",
+    "item": "gema_potencial",
+    "count": 1
+   },
+   {
+    "x": 60,
+    "y": 71,
+    "id": "b6",
+    "item": "elixir",
+    "count": 1
+   },
+   {
+    "x": 52,
+    "y": 61,
+    "id": "b7",
+    "item": "gema_talento",
+    "count": 1
+   },
+   {
+    "x": 43,
+    "y": 63,
+    "id": "b8",
+    "item": "orvalho_santo",
+    "count": 1
+   }
+  ],
+  "signs": [
+   {
+    "x": 31,
+    "y": 15,
+    "script": "vp_dicas"
+   },
+   {
+    "x": 36,
+    "y": 59,
+    "script": "vp_mural"
+   },
+   {
+    "x": 33,
+    "y": 54,
+    "script": "vp_portao_txt"
+   },
+   {
+    "x": 40,
+    "y": 7,
+    "script": "vp_elev_a"
+   },
+   {
+    "x": 43,
+    "y": 76,
+    "script": "vp_elev_b"
+   },
+   {
+    "x": 8,
+    "y": 19,
+    "script": "vp_lamp1"
+   },
+   {
+    "x": 5,
+    "y": 59,
+    "script": "vp_lamp2"
+   },
+   {
+    "x": 60,
+    "y": 57,
+    "script": "vp_lamp3"
+   }
+  ],
+  "triggers": [],
+  "warps": [
+   {
+    "x": 33,
+    "y": 4,
+    "to": "gruta_micelia",
+    "tx": 50,
+    "ty": 57,
+    "dir": "down"
+   }
+  ],
+  "patches": [
+   {
+    "cond": {
+     "flag": "vp_chapeus"
+    },
+    "x": 57,
+    "y": 41,
+    "rows": [
+     "b",
+     "b"
+    ]
+   },
+   {
+    "cond": {
+     "flag": "vp_pedras"
+    },
+    "x": 53,
+    "y": 61,
+    "rows": [
+     "bbbb"
+    ]
+   }
+  ],
+  "field": [
+   {
+    "id": "pedra",
+    "x": 8,
+    "y": 36,
+    "to": [
+     8,
+     35
+    ],
+    "kind": "push"
+   },
+   {
+    "id": "cadeado",
+    "x": 9,
+    "y": 51,
+    "kind": "lock"
+   },
+   {
+    "id": "selo",
+    "x": 57,
+    "y": 51,
+    "kind": "seal"
+   },
+   {
+    "id": "rachada",
+    "x": 60,
+    "y": 66,
+    "kind": "crack"
+   },
+   {
+    "id": "alvo",
+    "x": 52,
+    "y": 58,
+    "from": [
+     57,
+     61
+    ],
+    "kind": "switch",
+    "then": [
+     {
+      "flag": "vp_pedras"
+     },
+     {
+      "sfx": "hit"
+     },
+     {
+      "narrate": {
+       "pt": "O alvo gira, uma corrente corre debaixo da água e quatro pedras sobem do lago.",
+       "en": "The target spins, a chain runs under the water, and four stones rise from the pond.",
+       "it": "Il bersaglio gira, una catena scorre sott’acqua e quattro pietre emergono dallo stagno.",
+       "es": "El blanco gira, una cadena corre bajo el agua y cuatro piedras suben del estanque.",
+       "ja": "的が回り、水の下で鎖が走り、四つの石が池から上がってきた。"
+      }
+     }
+    ]
+   }
+  ],
+  "luz": {
+   "lente": "vp_lente",
+   "fontes": [
+    {
+     "id": "f1",
+     "x": 23,
+     "y": 22,
+     "dir": "up"
+    },
+    {
+     "id": "f2",
+     "x": 5,
+     "y": 45,
+     "dir": "up"
+    },
+    {
+     "id": "f3",
+     "x": 61,
+     "y": 45,
+     "dir": "left"
+    },
+    {
+     "id": "f4",
+     "x": 4,
+     "y": 62,
+     "dir": "right"
+    },
+    {
+     "id": "f5",
+     "x": 33,
+     "y": 60,
+     "dir": "down"
+    },
+    {
+     "id": "f6",
+     "x": 41,
+     "y": 78,
+     "dir": "left",
+     "cond": {
+      "flag": "vp_tecela"
+     }
+    }
+   ],
+   "espelhos": [
+    {
+     "id": "a1",
+     "x": 23,
+     "y": 17,
+     "s": 1
+    },
+    {
+     "id": "a2",
+     "x": 43,
+     "y": 17,
+     "s": 0
+    },
+    {
+     "id": "a3",
+     "x": 43,
+     "y": 23,
+     "s": 1
+    },
+    {
+     "id": "b1",
+     "x": 5,
+     "y": 36,
+     "s": 1
+    },
+    {
+     "id": "b2",
+     "x": 12,
+     "y": 36,
+     "s": 0
+    },
+    {
+     "id": "b3",
+     "x": 12,
+     "y": 44,
+     "s": 1
+    },
+    {
+     "id": "b4",
+     "x": 9,
+     "y": 44,
+     "s": 0
+    },
+    {
+     "id": "c1",
+     "x": 57,
+     "y": 45,
+     "s": 0
+    },
+    {
+     "id": "c2",
+     "x": 57,
+     "y": 40,
+     "s": 1
+    },
+    {
+     "id": "c3",
+     "x": 61,
+     "y": 40,
+     "s": 1
+    },
+    {
+     "id": "c4",
+     "x": 53,
+     "y": 40,
+     "s": 0
+    },
+    {
+     "id": "d1",
+     "x": 11,
+     "y": 57,
+     "s": 1
+    },
+    {
+     "id": "e1",
+     "x": 25,
+     "y": 62,
+     "s": 1
+    },
+    {
+     "id": "e2",
+     "x": 41,
+     "y": 62,
+     "s": 0
+    },
+    {
+     "id": "n1",
+     "x": 26,
+     "y": 78,
+     "s": 0
+    }
+   ],
+   "divisores": [
+    {
+     "id": "v1",
+     "x": 33,
+     "y": 62,
+     "saidas": [
+      "left",
+      "right",
+      "down"
+     ]
+    }
+   ],
+   "suportes": [
+    {
+     "id": "s1",
+     "x": 29,
+     "y": 62
+    },
+    {
+     "id": "s2",
+     "x": 37,
+     "y": 62
+    },
+    {
+     "id": "s3",
+     "x": 33,
+     "y": 64
+    }
+   ],
+   "carros": [
+    {
+     "id": "k1",
+     "x": 11,
+     "y": 58,
+     "s": 1,
+     "paradas": [
+      [
+       11,
+       58
+      ],
+      [
+       11,
+       60
+      ],
+      [
+       11,
+       62
+      ]
+     ],
+     "alavanca": [
+      9,
+      60
+     ]
+    }
+   ],
+   "alvos": [
+    {
+     "id": "r1",
+     "x": 37,
+     "y": 23,
+     "peca": "receptor",
+     "flag": "vp_passagem",
+     "ao_acender": [
+      {
+       "shake": 0.5
+      },
+      {
+       "narrate": {
+        "pt": "A parede de cristal ao sul fica quente, fina, e some como gelo na boca.",
+        "en": "The crystal wall to the south grows warm, then thin, and vanishes like ice in the mouth.",
+        "it": "La parete di cristallo a sud si scalda, si assottiglia e svanisce come ghiaccio in bocca.",
+        "es": "La pared de cristal al sur se calienta, se afina y desaparece como hielo en la boca.",
+        "ja": "南の水晶の壁が温まり、薄くなり、口の中の氷のように消えた。"
+       }
+      }
+     ]
+    },
+    {
+     "id": "g1",
+     "x": 9,
+     "y": 40,
+     "peca": "geodo_carmim",
+     "flag": "vp_geodo_carmim",
+     "pego": "vp_lente_carmim",
+     "ao_acender": [
+      {
+       "narrate": {
+        "pt": "O geodo estala de ponta a ponta e se abre. No meio dos cristais há um disco liso demais para ser obra da pedra.",
+        "en": "The geode cracks from end to end and opens. Among the crystals lies a disc too smooth to be the work of stone.",
+        "it": "Il geode si crepa da un capo all’altro e si apre. Tra i cristalli c’è un disco troppo liscio per essere opera della pietra.",
+        "es": "La geoda cruje de punta a punta y se abre. Entre los cristales hay un disco demasiado liso para ser obra de la piedra.",
+        "ja": "晶洞が端から端まで割れて開いた。結晶の中に、石が作ったとは思えないほど滑らかな円盤がある。"
+       }
+      }
+     ],
+     "abrir": [
+      {
+       "sfx": "chest"
+      },
+      {
+       "flag": "vp_lente_carmim"
+      },
+      {
+       "narrate": {
+        "pt": "Você tirou a Lente Carmim do geodo.",
+        "en": "You took the Crimson Lens from the geode.",
+        "it": "Hai preso la Lente Carminio dal geode.",
+        "es": "Sacaste la Lente Carmín de la geoda.",
+        "ja": "晶洞から紅のレンズを取り出した。"
+       }
+      },
+      {
+       "if": [
+        {
+         "flag": "vp_lente_carmim"
+        },
+        {
+         "flag": "vp_lente_anil"
+        },
+        {
+         "flag": "vp_lente_ambar"
+        }
+       ],
+       "then": [
+        {
+         "shake": 0.6
+        },
+        {
+         "narrate": {
+          "pt": "Longe dali, uma coisa pesada sobe rangendo. O portão ao sul do lago se abriu.",
+          "en": "Far away, something heavy rises with a groan. The gate south of the lake has opened.",
+          "it": "Lontano da lì, qualcosa di pesante si alza cigolando. Il cancello a sud del lago si è aperto.",
+          "es": "Lejos de allí, algo pesado sube rechinando. El portón al sur del lago se abrió.",
+          "ja": "遠くで重いものがきしみながら上がっていく。湖の南の門が開いた。"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bt",
+     "x": 57,
+     "y": 43,
+     "peca": "botao",
+     "flag": "vp_chapeus",
+     "passa": true,
+     "ao_acender": [
+      {
+       "narrate": {
+        "pt": "O botão de cogumelo acorda com a luz. Um chapéu se abre na água, depois outro. Dá para pisar.",
+        "en": "The mushroom bud wakes up in the light. A cap opens on the water, then another. They hold your weight.",
+        "it": "Il bocciolo di fungo si sveglia con la luce. Un cappello si apre sull’acqua, poi un altro. Ci si può camminare.",
+        "es": "El botón de hongo despierta con la luz. Un sombrero se abre en el agua, luego otro. Aguantan el peso.",
+        "ja": "きのこの蕾が光で目を覚ました。水の上に傘がひとつ、またひとつ開く。乗れそうだ。"
+       }
+      }
+     ]
+    },
+    {
+     "id": "g2",
+     "x": 61,
+     "y": 35,
+     "peca": "geodo_anil",
+     "flag": "vp_geodo_anil",
+     "pego": "vp_lente_anil",
+     "ao_acender": [
+      {
+       "narrate": {
+        "pt": "O geodo estala de ponta a ponta e se abre. No meio dos cristais há um disco liso demais para ser obra da pedra.",
+        "en": "The geode cracks from end to end and opens. Among the crystals lies a disc too smooth to be the work of stone.",
+        "it": "Il geode si crepa da un capo all’altro e si apre. Tra i cristalli c’è un disco troppo liscio per essere opera della pietra.",
+        "es": "La geoda cruje de punta a punta y se abre. Entre los cristales hay un disco demasiado liso para ser obra de la piedra.",
+        "ja": "晶洞が端から端まで割れて開いた。結晶の中に、石が作ったとは思えないほど滑らかな円盤がある。"
+       }
+      }
+     ],
+     "abrir": [
+      {
+       "sfx": "chest"
+      },
+      {
+       "flag": "vp_lente_anil"
+      },
+      {
+       "narrate": {
+        "pt": "Você tirou a Lente Anil do geodo.",
+        "en": "You took the Indigo Lens from the geode.",
+        "it": "Hai preso la Lente Indaco dal geode.",
+        "es": "Sacaste la Lente Añil de la geoda.",
+        "ja": "晶洞から藍のレンズを取り出した。"
+       }
+      },
+      {
+       "if": [
+        {
+         "flag": "vp_lente_carmim"
+        },
+        {
+         "flag": "vp_lente_anil"
+        },
+        {
+         "flag": "vp_lente_ambar"
+        }
+       ],
+       "then": [
+        {
+         "shake": 0.6
+        },
+        {
+         "narrate": {
+          "pt": "Longe dali, uma coisa pesada sobe rangendo. O portão ao sul do lago se abriu.",
+          "en": "Far away, something heavy rises with a groan. The gate south of the lake has opened.",
+          "it": "Lontano da lì, qualcosa di pesante si alza cigolando. Il cancello a sud del lago si è aperto.",
+          "es": "Lejos de allí, algo pesado sube rechinando. El portón al sur del lago se abrió.",
+          "ja": "遠くで重いものがきしみながら上がっていく。湖の南の門が開いた。"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "g3",
+     "x": 53,
+     "y": 35,
+     "peca": "geodo_violeta",
+     "flag": "vp_geodo_violeta",
+     "pego": "vp_gema_violeta",
+     "ao_acender": [
+      {
+       "narrate": {
+        "pt": "Este geodo não estava no caminho de ninguém. Ele se abre devagar, como quem não esperava visita.",
+        "en": "This geode was on nobody’s way. It opens slowly, as if it was not expecting company.",
+        "it": "Questo geode non era sulla strada di nessuno. Si apre piano, come chi non aspettava visite.",
+        "es": "Esta geoda no estaba en el camino de nadie. Se abre despacio, como quien no esperaba visitas.",
+        "ja": "この晶洞は誰の通り道にもなかった。客を待っていなかったかのように、ゆっくり開く。"
+       }
+      }
+     ],
+     "abrir": [
+      {
+       "sfx": "chest"
+      },
+      {
+       "flag": "vp_gema_violeta"
+      },
+      {
+       "give": {
+        "item": "gema_talento",
+        "count": 1
+       }
+      },
+      {
+       "give": {
+        "item": "eter",
+        "count": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "g4",
+     "x": 17,
+     "y": 57,
+     "peca": "geodo_ambar",
+     "flag": "vp_geodo_ambar",
+     "pego": "vp_lente_ambar",
+     "ao_acender": [
+      {
+       "narrate": {
+        "pt": "O geodo estala de ponta a ponta e se abre. No meio dos cristais há um disco liso demais para ser obra da pedra.",
+        "en": "The geode cracks from end to end and opens. Among the crystals lies a disc too smooth to be the work of stone.",
+        "it": "Il geode si crepa da un capo all’altro e si apre. Tra i cristalli c’è un disco troppo liscio per essere opera della pietra.",
+        "es": "La geoda cruje de punta a punta y se abre. Entre los cristales hay un disco demasiado liso para ser obra de la piedra.",
+        "ja": "晶洞が端から端まで割れて開いた。結晶の中に、石が作ったとは思えないほど滑らかな円盤がある。"
+       }
+      }
+     ],
+     "abrir": [
+      {
+       "sfx": "chest"
+      },
+      {
+       "flag": "vp_lente_ambar"
+      },
+      {
+       "narrate": {
+        "pt": "Você tirou a Lente Âmbar do geodo.",
+        "en": "You took the Amber Lens from the geode.",
+        "it": "Hai preso la Lente Ambra dal geode.",
+        "es": "Sacaste la Lente Ámbar de la geoda.",
+        "ja": "晶洞から琥珀のレンズを取り出した。"
+       }
+      },
+      {
+       "if": [
+        {
+         "flag": "vp_lente_carmim"
+        },
+        {
+         "flag": "vp_lente_anil"
+        },
+        {
+         "flag": "vp_lente_ambar"
+        }
+       ],
+       "then": [
+        {
+         "shake": 0.6
+        },
+        {
+         "narrate": {
+          "pt": "Longe dali, uma coisa pesada sobe rangendo. O portão ao sul do lago se abriu.",
+          "en": "Far away, something heavy rises with a groan. The gate south of the lake has opened.",
+          "it": "Lontano da lì, qualcosa di pesante si alza cigolando. Il cancello a sud del lago si è aperto.",
+          "es": "Lejos de allí, algo pesado sube rechinando. El portón al sur del lago se abrió.",
+          "ja": "遠くで重いものがきしみながら上がっていく。湖の南の門が開いた。"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "q1",
+     "x": 25,
+     "y": 65,
+     "peca": "receptor_ambar",
+     "cor": "ambar",
+     "grupo": "vp_salao"
+    },
+    {
+     "id": "q2",
+     "x": 33,
+     "y": 66,
+     "peca": "receptor_carmim",
+     "cor": "carmim",
+     "grupo": "vp_salao"
+    },
+    {
+     "id": "q3",
+     "x": 41,
+     "y": 65,
+     "peca": "receptor_anil",
+     "cor": "anil",
+     "grupo": "vp_salao"
+    },
+    {
+     "id": "ov",
+     "x": 26,
+     "y": 75,
+     "peca": "ovos",
+     "flag": "vp_ninho",
+     "ao_acender": "vp_nascem"
+    }
+   ],
+   "grupos": {
+    "vp_salao": [
+     {
+      "shake": 0.7
+     },
+     {
+      "narrate": {
+       "pt": "As três cores acertam ao mesmo tempo. O chão inteiro canta uma nota só, e a última parede de cristal se desfaz.",
+       "en": "The three colors strike true at once. The whole floor sings a single note, and the last crystal wall falls apart.",
+       "it": "I tre colori colpiscono insieme. Tutto il pavimento canta una sola nota, e l’ultima parete di cristallo si disfa.",
+       "es": "Los tres colores aciertan a la vez. Todo el suelo canta una sola nota, y la última pared de cristal se deshace.",
+       "ja": "三つの色が同時に届いた。床全体が一つの音を歌い、最後の水晶の壁が崩れる。"
+      }
+     }
+    ]
+   },
+   "veios": [
+    {
+     "pts": [
+      [
+       10,
+       41.2
+      ],
+      [
+       10,
+       42.3
+      ],
+      [
+       20.4,
+       42.3
+      ],
+      [
+       20.4,
+       49.3
+      ],
+      [
+       25,
+       49.3
+      ],
+      [
+       25,
+       51.4
+      ],
+      [
+       32.7,
+       51.4
+      ],
+      [
+       32.7,
+       54
+      ]
+     ],
+     "cor": "carmim",
+     "cond": {
+      "flag": "vp_lente_carmim"
+     }
+    },
+    {
+     "pts": [
+      [
+       61.5,
+       36.2
+      ],
+      [
+       61.5,
+       39.8
+      ],
+      [
+       62.2,
+       39.8
+      ],
+      [
+       62.2,
+       43.6
+      ],
+      [
+       47.2,
+       43.6
+      ],
+      [
+       47.2,
+       49.3
+      ],
+      [
+       41,
+       49.3
+      ],
+      [
+       41,
+       51.4
+      ],
+      [
+       34.3,
+       51.4
+      ],
+      [
+       34.3,
+       54
+      ]
+     ],
+     "cor": "anil",
+     "cond": {
+      "flag": "vp_lente_anil"
+     }
+    },
+    {
+     "pts": [
+      [
+       17.5,
+       58.2
+      ],
+      [
+       9.9,
+       58.2
+      ],
+      [
+       9.9,
+       43.3
+      ],
+      [
+       19.6,
+       43.3
+      ],
+      [
+       19.6,
+       50.1
+      ],
+      [
+       24.2,
+       50.1
+      ],
+      [
+       24.2,
+       52.2
+      ],
+      [
+       33.5,
+       52.2
+      ],
+      [
+       33.5,
+       54
+      ]
+     ],
+     "cor": "ambar",
+     "cond": {
+      "flag": "vp_lente_ambar"
+     }
+    },
+    {
+     "pts": [
+      [
+       33.5,
+       24.2
+      ],
+      [
+       33.5,
+       26
+      ]
+     ],
+     "cor": "branco",
+     "cond": {
+      "flag": "vp_passagem"
+     }
+    },
+    {
+     "pts": [
+      [
+       37.5,
+       23.9
+      ],
+      [
+       37.5,
+       24.6
+      ],
+      [
+       33.5,
+       24.6
+      ]
+     ],
+     "cor": "branco",
+     "cond": {
+      "flag": "vp_passagem"
+     }
+    },
+    {
+     "pts": [
+      [
+       33.5,
+       67.2
+      ],
+      [
+       33.5,
+       69
+      ]
+     ],
+     "cor": "branco",
+     "cond": {
+      "flag": "vp_salao"
+     }
+    }
+   ]
+  },
+  "pecas": [
+   {
+    "n": "barreira",
+    "x": 33,
+    "y": 26,
+    "w": 3,
+    "solido": true,
+    "cond": {
+     "not": {
+      "flag": "vp_passagem"
+     }
+    },
+    "luz": [
+     "menta",
+     190
+    ]
+   },
+   {
+    "n": "portao",
+    "x": 33,
+    "y": 54,
+    "w": 3,
+    "solido": true,
+    "cond": {
+     "not": {
+      "all": [
+       {
+        "flag": "vp_lente_carmim"
+       },
+       {
+        "flag": "vp_lente_anil"
+       },
+       {
+        "flag": "vp_lente_ambar"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "n": "portao_aberto",
+    "x": 33,
+    "y": 54,
+    "cond": {
+     "all": [
+      {
+       "flag": "vp_lente_carmim"
+      },
+      {
+       "flag": "vp_lente_anil"
+      },
+      {
+       "flag": "vp_lente_ambar"
+      }
+     ]
+    }
+   },
+   {
+    "n": "barreira",
+    "x": 33,
+    "y": 69,
+    "w": 3,
+    "solido": true,
+    "cond": {
+     "not": {
+      "flag": "vp_salao"
+     }
+    },
+    "luz": [
+     "violeta",
+     190
+    ]
+   },
+   {
+    "n": "chapeu",
+    "x": 57,
+    "y": 42,
+    "plano": true,
+    "cond": {
+     "flag": "vp_chapeus"
+    },
+    "luz": [
+     "menta",
+     120
+    ]
+   },
+   {
+    "n": "chapeu",
+    "x": 57,
+    "y": 41,
+    "plano": true,
+    "cond": {
+     "flag": "vp_chapeus"
+    },
+    "luz": [
+     "menta",
+     120
+    ]
+   },
+   {
+    "n": "chapeu",
+    "x": 57,
+    "y": 40,
+    "dy": 0.15,
+    "plano": true,
+    "luz": [
+     "menta",
+     120
+    ]
+   },
+   {
+    "n": "grade",
+    "x": 8,
+    "y": 51,
+    "solido": true
+   },
+   {
+    "n": "grade",
+    "x": 10,
+    "y": 51,
+    "solido": true
+   },
+   {
+    "n": "pedra",
+    "x": 56,
+    "y": 51,
+    "solido": true
+   },
+   {
+    "n": "pedra",
+    "x": 58,
+    "y": 51,
+    "solido": true
+   },
+   {
+    "n": "pedra",
+    "x": 53,
+    "y": 61,
+    "plano": true,
+    "dy": 0.25,
+    "cond": {
+     "flag": "vp_pedras"
+    }
+   },
+   {
+    "n": "pedra",
+    "x": 54,
+    "y": 61,
+    "plano": true,
+    "dy": 0.25,
+    "cond": {
+     "flag": "vp_pedras"
+    }
+   },
+   {
+    "n": "pedra",
+    "x": 55,
+    "y": 61,
+    "plano": true,
+    "dy": 0.25,
+    "cond": {
+     "flag": "vp_pedras"
+    }
+   },
+   {
+    "n": "pedra",
+    "x": 56,
+    "y": 61,
+    "plano": true,
+    "dy": 0.25,
+    "cond": {
+     "flag": "vp_pedras"
+    }
+   },
+   {
+    "n": "mural",
+    "x": 36,
+    "y": 59
+   },
+   {
+    "n": "elevador_0",
+    "x": 40,
+    "y": 7,
+    "solido": true,
+    "cond": {
+     "not": {
+      "flag": "vp_elevador"
+     }
+    }
+   },
+   {
+    "n": "elevador_1",
+    "x": 40,
+    "y": 7,
+    "solido": true,
+    "cond": {
+     "flag": "vp_elevador"
+    },
+    "luz": [
+     "lamp",
+     200
+    ]
+   },
+   {
+    "n": "elevador_0",
+    "x": 43,
+    "y": 76,
+    "solido": true,
+    "cond": {
+     "not": {
+      "flag": "vp_elevador"
+     }
+    }
+   },
+   {
+    "n": "elevador_1",
+    "x": 43,
+    "y": 76,
+    "solido": true,
+    "cond": {
+     "flag": "vp_elevador"
+    },
+    "luz": [
+     "lamp",
+     200
+    ]
+   },
+   {
+    "n": "teia",
+    "x": 30,
+    "y": 71,
+    "cond": {
+     "not": {
+      "flag": "vp_tecela"
+     }
+    }
+   },
+   {
+    "n": "teia",
+    "x": 37,
+    "y": 71,
+    "cond": {
+     "not": {
+      "flag": "vp_tecela"
+     }
+    }
+   },
+   {
+    "n": "teia",
+    "x": 24,
+    "y": 77
+   },
+   {
+    "n": "teia",
+    "x": 41,
+    "y": 74
+   },
+   {
+    "n": "lampiao_0",
+    "x": 8,
+    "y": 19,
+    "solido": true,
+    "cond": {
+     "not": {
+      "flag": "vp_lamp1"
+     }
+    }
+   },
+   {
+    "n": "lampiao_1",
+    "x": 8,
+    "y": 19,
+    "solido": true,
+    "cond": {
+     "flag": "vp_lamp1"
+    },
+    "luz": [
+     "lamp",
+     300
+    ]
+   },
+   {
+    "n": "lampiao_0",
+    "x": 5,
+    "y": 59,
+    "solido": true,
+    "cond": {
+     "not": {
+      "flag": "vp_lamp2"
+     }
+    }
+   },
+   {
+    "n": "lampiao_1",
+    "x": 5,
+    "y": 59,
+    "solido": true,
+    "cond": {
+     "flag": "vp_lamp2"
+    },
+    "luz": [
+     "lamp",
+     300
+    ]
+   },
+   {
+    "n": "lampiao_0",
+    "x": 60,
+    "y": 57,
+    "solido": true,
+    "cond": {
+     "not": {
+      "flag": "vp_lamp3"
+     }
+    }
+   },
+   {
+    "n": "lampiao_1",
+    "x": 60,
+    "y": 57,
+    "solido": true,
+    "cond": {
+     "flag": "vp_lamp3"
+    },
+    "luz": [
+     "lamp",
+     300
+    ]
+   }
+  ],
+  "ronda": [
+   {
+    "id": "m1",
+    "battler": "medusa_esporo",
+    "x": 28,
+    "y": 20,
+    "enemies": [
+     "medusa_esporo",
+     "medusa_esporo"
+    ],
+    "voa": true,
+    "luz": "menta"
+   },
+   {
+    "id": "m2",
+    "battler": "medusa_esporo",
+    "x": 50,
+    "y": 20,
+    "enemies": [
+     "medusa_esporo",
+     "limo_cristal"
+    ],
+    "voa": true,
+    "luz": "menta"
+   },
+   {
+    "id": "l1",
+    "battler": "limo_cristal",
+    "x": 10,
+    "y": 18,
+    "enemies": [
+     "limo_cristal",
+     "caranguejo_geodo"
+    ],
+    "luz": "menta"
+   },
+   {
+    "id": "c0",
+    "battler": "caranguejo_geodo",
+    "x": 58,
+    "y": 18,
+    "enemies": [
+     "caranguejo_geodo",
+     "limo_cristal"
+    ],
+    "luz": "violeta",
+    "raio": 2
+   },
+   {
+    "id": "c1",
+    "battler": "caranguejo_geodo",
+    "x": 21,
+    "y": 46,
+    "enemies": [
+     "caranguejo_geodo",
+     "medusa_esporo"
+    ],
+    "luz": "violeta"
+   },
+   {
+    "id": "m3",
+    "battler": "medusa_esporo",
+    "x": 46,
+    "y": 47,
+    "enemies": [
+     "medusa_esporo",
+     "mariposa_prisma"
+    ],
+    "voa": true,
+    "luz": "menta"
+   },
+   {
+    "id": "m4",
+    "battler": "mariposa_prisma",
+    "x": 33,
+    "y": 42,
+    "enemies": [
+     "mariposa_prisma",
+     "mariposa_prisma"
+    ],
+    "voa": true,
+    "luz": "anil",
+    "raio": 2
+   },
+   {
+    "id": "c2",
+    "battler": "caranguejo_geodo",
+    "x": 4,
+    "y": 39,
+    "enemies": [
+     "caranguejo_geodo",
+     "caranguejo_geodo"
+    ],
+    "luz": "carmim"
+   },
+   {
+    "id": "geodao",
+    "battler": "geodo_ancestral",
+    "x": 9,
+    "y": 38,
+    "enemies": [
+     "geodo_ancestral",
+     "caranguejo_geodo"
+    ],
+    "luz": "carmim",
+    "elite": true,
+    "scale": 0.44,
+    "raio": 1,
+    "visao": 3,
+    "alcance": 5,
+    "corre": 2.6
+   },
+   {
+    "id": "a1",
+    "battler": "mariposa_prisma",
+    "x": 54,
+    "y": 44,
+    "enemies": [
+     "mariposa_prisma",
+     "medusa_esporo"
+    ],
+    "voa": true,
+    "luz": "anil"
+   },
+   {
+    "id": "rainha",
+    "battler": "mariposa_vitral",
+    "x": 61,
+    "y": 37,
+    "enemies": [
+     "mariposa_vitral",
+     "mariposa_prisma"
+    ],
+    "luz": "anil",
+    "elite": true,
+    "scale": 0.44,
+    "voa": true,
+    "raio": 1,
+    "visao": 3,
+    "alcance": 5,
+    "corre": 3.0
+   },
+   {
+    "id": "c3",
+    "battler": "caranguejo_geodo",
+    "x": 14,
+    "y": 61,
+    "enemies": [
+     "caranguejo_geodo",
+     "caranguejo_geodo",
+     "limo_cristal"
+    ],
+    "luz": "ambar"
+   },
+   {
+    "id": "c4",
+    "battler": "caranguejo_geodo",
+    "x": 6,
+    "y": 61,
+    "enemies": [
+     "caranguejo_geodo",
+     "mariposa_prisma"
+    ],
+    "luz": "ambar"
+   },
+   {
+    "id": "m5",
+    "battler": "medusa_esporo",
+    "x": 58,
+    "y": 59,
+    "enemies": [
+     "medusa_esporo",
+     "medusa_esporo",
+     "mariposa_prisma"
+    ],
+    "voa": true,
+    "luz": "violeta"
+   },
+   {
+    "id": "m6",
+    "battler": "medusa_esporo",
+    "x": 54,
+    "y": 57,
+    "enemies": [
+     "medusa_esporo",
+     "caranguejo_geodo"
+    ],
+    "voa": true,
+    "luz": "violeta",
+    "raio": 2
+   },
+   {
+    "id": "a2",
+    "battler": "mariposa_prisma",
+    "x": 28,
+    "y": 64,
+    "enemies": [
+     "mariposa_prisma",
+     "caranguejo_geodo"
+    ],
+    "voa": true,
+    "luz": "ambar",
+    "raio": 2
+   },
+   {
+    "id": "a3",
+    "battler": "mariposa_prisma",
+    "x": 39,
+    "y": 64,
+    "enemies": [
+     "mariposa_prisma",
+     "mariposa_prisma",
+     "medusa_esporo"
+    ],
+    "voa": true,
+    "luz": "anil",
+    "raio": 2
+   },
+   {
+    "id": "tecela",
+    "battler": "tecela_prisma",
+    "x": 33,
+    "y": 79,
+    "enemies": [],
+    "luz": "branco",
+    "scale": 0.72,
+    "parado": true,
+    "cena": "vp_chefe",
+    "visao": 4,
+    "perto": 3,
+    "alcance": 99,
+    "cond": {
+     "not": {
+      "flag": "vp_tecela"
+     }
+    }
+   },
+   {
+    "id": "mae",
+    "battler": "tecela_prisma",
+    "x": 29,
+    "y": 75,
+    "enemies": [],
+    "luz": "violeta",
+    "scale": 0.72,
+    "parado": true,
+    "cena": "vp_mae",
+    "visao": 0,
+    "cond": {
+     "flag": "vp_tecela"
+    }
+   }
+  ],
+  "sombra": {
+   "cor": [
+    0.36,
+    0.35,
+    0.58
+   ],
+   "clareia": [
+    {
+     "cond": {
+      "flag": "vp_passagem"
+     },
+     "soma": 0.03
+    },
+    {
+     "cond": {
+      "flag": "vp_lente_carmim"
+     },
+     "soma": 0.05
+    },
+    {
+     "cond": {
+      "flag": "vp_lente_anil"
+     },
+     "soma": 0.05
+    },
+    {
+     "cond": {
+      "flag": "vp_lente_ambar"
+     },
+     "soma": 0.05
+    },
+    {
+     "cond": {
+      "flag": "vp_salao"
+     },
+     "soma": 0.05
+    },
+    {
+     "cond": {
+      "flag": "vp_tecela"
+     },
+     "soma": 0.12
+    },
+    {
+     "cond": {
+      "flag": "vp_ninho"
+     },
+     "soma": 0.1
+    }
+   ]
+  }
+ }
+}

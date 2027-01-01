@@ -1,0 +1,391 @@
+{
+ "sq_luz_veios": {
+  "id": "sq_luz_veios",
+  "kind": "side",
+  "sqType": "mystery",
+  "difficulty": 4,
+  "giver": "aldeao",
+  "chapter": 3,
+  "title": {
+   "pt": "A Luz dos Veios",
+   "en": "The Light of the Veins",
+   "it": "La Luce delle Vene",
+   "es": "La Luz de las Vetas",
+   "ja": "鉱脈の光"
+  },
+  "desc": {
+   "pt": "Os veios de cristal que iluminavam a Gruta Micélia se apagaram de cima para baixo. Nestor quer saber o que está puxando a luz para o fundo.",
+   "en": "The crystal veins that lit Mycelia Grotto went out from top to bottom. Nestor wants to know what is pulling the light below.",
+   "it": "Le vene di cristallo che illuminavano la Grotta Micelia si sono spente dall’alto in basso. Nestor vuole sapere cosa tira la luce in fondo.",
+   "es": "Las vetas de cristal que alumbraban la Gruta Micelia se apagaron de arriba abajo. Nestor quiere saber qué tira de la luz hacia el fondo.",
+   "ja": "菌糸の洞を照らしていた水晶の鉱脈が上から順に消えた。ネストルは何が光を奥へ引いているのか知りたがっている。"
+  },
+  "steps": [
+   {
+    "type": "flag",
+    "target": "vp_passagem",
+    "count": 1,
+    "text": {
+     "pt": "Salão de entrada: gire os prismas até a luz chegar ao receptor e abrir a parede de cristal.",
+     "en": "Entry hall: turn the prisms until the light reaches the receptor and opens the crystal wall.",
+     "it": "Sala d’ingresso: gira i prismi finché la luce raggiunge il ricettore e apre la parete di cristallo.",
+     "es": "Salón de entrada: gira los prismas hasta que la luz llegue al receptor y abra la pared de cristal.",
+     "ja": "入口の広間：光が受け石に届くまでプリズムを回し、水晶の壁を開く。"
+    },
+    "marker": {
+     "map": "veios_prisma",
+     "x": 22,
+     "y": 16,
+     "w": 23,
+     "h": 9
+    }
+   },
+   {
+    "type": "flag",
+    "target": "vp_lente_carmim",
+    "count": 1,
+    "text": {
+     "pt": "Veio a oeste do lago: abra o geodo e pegue a Lente Carmim.",
+     "en": "Vein west of the lake: open the geode and take the Crimson Lens.",
+     "it": "Vena a ovest del lago: apri il geode e prendi la Lente Carminio.",
+     "es": "Veta al oeste del lago: abre la geoda y toma la Lente Carmín.",
+     "ja": "湖の西の鉱脈：晶洞を開けて紅のレンズを取る。"
+    },
+    "marker": {
+     "map": "veios_prisma",
+     "x": 2,
+     "y": 35,
+     "w": 13,
+     "h": 11
+    }
+   },
+   {
+    "type": "flag",
+    "target": "vp_lente_anil",
+    "count": 1,
+    "text": {
+     "pt": "Veio a leste do lago: acorde o cogumelo, chegue à ilhota e pegue a Lente Anil.",
+     "en": "Vein east of the lake: wake the mushroom, reach the islet and take the Indigo Lens.",
+     "it": "Vena a est del lago: sveglia il fungo, raggiungi l’isolotto e prendi la Lente Indaco.",
+     "es": "Veta al este del lago: despierta el hongo, llega al islote y toma la Lente Añil.",
+     "ja": "湖の東の鉱脈：きのこを起こし、小島へ渡って藍のレンズを取る。"
+    },
+    "marker": {
+     "map": "veios_prisma",
+     "x": 51,
+     "y": 35,
+     "w": 13,
+     "h": 11
+    }
+   },
+   {
+    "type": "flag",
+    "target": "vp_lente_ambar",
+    "count": 1,
+    "text": {
+     "pt": "Galeria dos trilhos, a sudoeste: leve o carrinho até a luz e pegue a Lente Âmbar.",
+     "en": "Rail gallery, to the southwest: bring the cart to the light and take the Amber Lens.",
+     "it": "Galleria dei binari, a sud-ovest: porta il carrello alla luce e prendi la Lente Ambra.",
+     "es": "Galería de los rieles, al suroeste: lleva el carro hasta la luz y toma la Lente Ámbar.",
+     "ja": "南西の線路の坑道：トロッコを光まで動かし、琥珀のレンズを取る。"
+    },
+    "marker": {
+     "map": "veios_prisma",
+     "x": 3,
+     "y": 57,
+     "w": 17,
+     "h": 7
+    }
+   },
+   {
+    "type": "flag",
+    "target": "vp_salao",
+    "count": 1,
+    "text": {
+     "pt": "Salão das Três Cores: ponha cada lente no suporte certo. O mural ajuda.",
+     "en": "Hall of Three Colors: set each lens on the right stand. The mural helps.",
+     "it": "Sala dei Tre Colori: metti ogni lente sul supporto giusto. Il murale aiuta.",
+     "es": "Salón de los Tres Colores: pon cada lente en el soporte correcto. El mural ayuda.",
+     "ja": "三色の広間：それぞれのレンズを正しい台座に置く。壁画が手がかり。"
+    },
+    "marker": {
+     "map": "veios_prisma",
+     "x": 24,
+     "y": 59,
+     "w": 19,
+     "h": 8
+    }
+   },
+   {
+    "type": "flag",
+    "target": "vp_tecela",
+    "count": 1,
+    "text": {
+     "pt": "Ninho: descubra quem está levando a luz.",
+     "en": "Nest: find out who is taking the light.",
+     "it": "Nido: scopri chi porta via la luce.",
+     "es": "Nido: descubre quién se lleva la luz.",
+     "ja": "巣：誰が光を運んでいるのか突き止める。"
+    },
+    "marker": {
+     "map": "veios_prisma",
+     "x": 28,
+     "y": 73,
+     "w": 12,
+     "h": 8
+    }
+   },
+   {
+    "type": "flag",
+    "target": "vp_ninho",
+    "count": 1,
+    "text": {
+     "pt": "Ninho: os ovos ficaram frios. Leve a luz da fonte até eles.",
+     "en": "Nest: the eggs went cold. Bring the light of the spring to them.",
+     "it": "Nido: le uova si sono raffreddate. Porta loro la luce della fonte.",
+     "es": "Nido: los huevos se enfriaron. Lleva hasta ellos la luz de la fuente.",
+     "ja": "巣：卵が冷えてしまった。泉の光を届ける。"
+    },
+    "marker": {
+     "map": "veios_prisma",
+     "x": 24,
+     "y": 75,
+     "w": 18,
+     "h": 5
+    }
+   },
+   {
+    "type": "flag",
+    "target": "vp_luz_fim",
+    "count": 1,
+    "text": {
+     "pt": "Acampamento: conte a Nestor o que havia no fundo.",
+     "en": "Camp: tell Nestor what was down there.",
+     "it": "Campo: racconta a Nestor cosa c’era in fondo.",
+     "es": "Campamento: cuéntale a Nestor qué había en el fondo.",
+     "ja": "野営地：奥に何がいたかネストルに話す。"
+    },
+    "marker": {
+     "map": "veios_prisma",
+     "x": 28,
+     "y": 6,
+     "w": 6,
+     "h": 4
+    }
+   }
+  ],
+  "rewards": {
+   "gold": 900,
+   "xp": 900,
+   "items": {
+    "gema_talento": 1,
+    "aco_lumen": 1
+   }
+  },
+  "changes": {
+   "pt": "Os Veios de Prisma voltaram a brilhar. Quarenta filhotes moram no fundo, e ninguém na vila sabe bem o que achar disso.",
+   "en": "The Prism Veins shine again. Forty hatchlings live at the bottom, and nobody in the village knows what to make of it.",
+   "it": "Le Vene di Prisma brillano di nuovo. Quaranta piccoli vivono in fondo, e nessuno al villaggio sa cosa pensarne.",
+   "es": "Las Vetas de Prisma brillan otra vez. Cuarenta crías viven en el fondo, y nadie en la aldea sabe qué pensar.",
+   "ja": "プリズムの鉱脈に光が戻った。奥には四十匹の子蜘蛛が暮らし、村の誰もどう思えばいいか分からない。"
+  }
+ },
+ "sq_turno_noite": {
+  "id": "sq_turno_noite",
+  "kind": "side",
+  "sqType": "search",
+  "difficulty": 3,
+  "giver": "aldeao",
+  "chapter": 3,
+  "title": {
+   "pt": "O Turno da Noite",
+   "en": "The Night Shift",
+   "it": "Il Turno di Notte",
+   "es": "El Turno de Noche",
+   "ja": "夜番"
+  },
+  "desc": {
+   "pt": "Cinco mineiros sumiram quando os veios se apagaram. Eles deixam lampiões por onde passam.",
+   "en": "Five miners vanished when the veins went dark. They leave lamps wherever they go.",
+   "it": "Cinque minatori sono spariti quando le vene si sono spente. Lasciano lampade dove passano.",
+   "es": "Cinco mineros desaparecieron cuando las vetas se apagaron. Dejan faroles por donde pasan.",
+   "ja": "鉱脈が消えたとき、坑夫が五人いなくなった。彼らは通った場所にランプを残していく。"
+  },
+  "steps": [
+   {
+    "type": "flag",
+    "target": "vp_lamp1",
+    "count": 1,
+    "text": {
+     "pt": "Alcova a oeste do salão de entrada: procure o primeiro lampião.",
+     "en": "Alcove west of the entry hall: look for the first lamp.",
+     "it": "Alcova a ovest della sala d’ingresso: cerca la prima lampada.",
+     "es": "Alcoba al oeste del salón de entrada: busca el primer farol.",
+     "ja": "入口の広間の西のくぼみ：一つ目のランプを探す。"
+    },
+    "marker": {
+     "map": "veios_prisma",
+     "x": 5,
+     "y": 17,
+     "w": 11,
+     "h": 6
+    }
+   },
+   {
+    "type": "flag",
+    "target": "vp_lamp2",
+    "count": 1,
+    "text": {
+     "pt": "Galeria dos trilhos: procure o segundo lampião.",
+     "en": "Rail gallery: look for the second lamp.",
+     "it": "Galleria dei binari: cerca la seconda lampada.",
+     "es": "Galería de los rieles: busca el segundo farol.",
+     "ja": "線路の坑道：二つ目のランプを探す。"
+    },
+    "marker": {
+     "map": "veios_prisma",
+     "x": 3,
+     "y": 57,
+     "w": 10,
+     "h": 7
+    }
+   },
+   {
+    "type": "flag",
+    "target": "vp_lamp3",
+    "count": 1,
+    "text": {
+     "pt": "Jardim a sudeste, atrás do selo: procure o último lampião.",
+     "en": "Southeast garden, behind the seal: look for the last lamp.",
+     "it": "Giardino a sud-est, dietro il sigillo: cerca l’ultima lampada.",
+     "es": "Jardín al sureste, detrás del sello: busca el último farol.",
+     "ja": "南東の庭、封印の奥：最後のランプを探す。"
+    },
+    "marker": {
+     "map": "veios_prisma",
+     "x": 54,
+     "y": 56,
+     "w": 10,
+     "h": 7
+    }
+   },
+   {
+    "type": "flag",
+    "target": "vp_turno_fim",
+    "count": 1,
+    "text": {
+     "pt": "Acampamento: leve os bilhetes a Nestor.",
+     "en": "Camp: bring the notes to Nestor.",
+     "it": "Campo: porta i biglietti a Nestor.",
+     "es": "Campamento: lleva las notas a Nestor.",
+     "ja": "野営地：手紙をネストルに届ける。"
+    },
+    "marker": {
+     "map": "veios_prisma",
+     "x": 28,
+     "y": 6,
+     "w": 6,
+     "h": 4
+    }
+   }
+  ],
+  "rewards": {
+   "gold": 400,
+   "xp": 450,
+   "items": {
+    "gema_potencial": 1,
+    "pocao_maior": 2
+   }
+  },
+  "changes": {
+   "pt": "O turno da noite está a salvo. Gil jantou a parte de Nestor.",
+   "en": "The night shift is safe. Gil ate Nestor’s dinner.",
+   "it": "Il turno di notte è salvo. Gil ha mangiato la cena di Nestor.",
+   "es": "El turno de noche está a salvo. Gil se cenó la parte de Nestor.",
+   "ja": "夜番は全員無事だった。ギルはネストルの夕飯を食べた。"
+  }
+ },
+ "sq_bichos_prisma": {
+  "id": "sq_bichos_prisma",
+  "kind": "side",
+  "sqType": "hunt",
+  "difficulty": 3,
+  "giver": "estudante",
+  "chapter": 3,
+  "title": {
+   "pt": "Coisas que Mordem Brilhando",
+   "en": "Things That Bite and Glow",
+   "it": "Cose che Mordono Brillando",
+   "es": "Cosas que Muerden Brillando",
+   "ja": "光りながら噛むもの"
+  },
+  "desc": {
+   "pt": "Celina quer descrever três espécies que só existem nos Veios de Prisma, de preferência sem ser a refeição delas.",
+   "en": "Celina wants to describe three species found only in the Prism Veins, preferably without becoming their meal.",
+   "it": "Celina vuole descrivere tre specie che esistono solo nelle Vene di Prisma, possibilmente senza diventarne il pasto.",
+   "es": "Celina quiere describir tres especies que solo existen en las Vetas de Prisma, de preferencia sin ser su comida.",
+   "ja": "セリナはプリズムの鉱脈にしかいない三つの種を記録したい。できれば食べられずに。"
+  },
+  "steps": [
+   {
+    "type": "kill",
+    "target": [
+     "medusa_esporo",
+     "caranguejo_geodo",
+     "mariposa_prisma",
+     "geodo_ancestral",
+     "mariposa_vitral"
+    ],
+    "count": 9,
+    "text": {
+     "pt": "Veios de Prisma: derrote nove criaturas entre medusas, caranguejos-geodo e mariposas.",
+     "en": "Prism Veins: defeat nine creatures among jellies, geode crabs and moths.",
+     "it": "Vene di Prisma: sconfiggi nove creature tra meduse, granchi geode e falene.",
+     "es": "Vetas de Prisma: derrota nueve criaturas entre medusas, cangrejos geoda y polillas.",
+     "ja": "プリズムの鉱脈：クラゲ、晶洞ガニ、蛾を合わせて九匹倒す。"
+    },
+    "marker": {
+     "map": "veios_prisma",
+     "x": 20,
+     "y": 15,
+     "w": 28,
+     "h": 10
+    }
+   },
+   {
+    "type": "flag",
+    "target": "vp_bichos_fim",
+    "count": 1,
+    "text": {
+     "pt": "Acampamento: conte a Celina como elas lutam.",
+     "en": "Camp: tell Celina how they fight.",
+     "it": "Campo: racconta a Celina come combattono.",
+     "es": "Campamento: cuéntale a Celina cómo pelean.",
+     "ja": "野営地：戦い方をセリナに教える。"
+    },
+    "marker": {
+     "map": "veios_prisma",
+     "x": 35,
+     "y": 6,
+     "w": 6,
+     "h": 4
+    }
+   }
+  ],
+  "rewards": {
+   "gold": 350,
+   "xp": 500,
+   "items": {
+    "tomo_ancestral": 1,
+    "eter": 2
+   }
+  },
+  "changes": {
+   "pt": "Celina terminou o primeiro volume. A sopa queimou.",
+   "en": "Celina finished the first volume. The soup burned.",
+   "it": "Celina ha finito il primo volume. La zuppa si è bruciata.",
+   "es": "Celina terminó el primer volumen. La sopa se quemó.",
+   "ja": "セリナは第一巻を書き終えた。スープは焦げた。"
+  }
+ }
+}

@@ -1860,6 +1860,8 @@
     return A.cached('en|' + enemyKey(def, pose, frame) + '|' + res, function () { return drawEnemy(def, pose, frame, res); });
   };
   A._bossExtras = bossHumanoidExtras;
+  A._criaturas = CREATURES;
+  A._coresPadrao = ENEMY_DEFAULTS;
   A._enemyQ = ePose;
   A._enemyColors = enemyColors;
   A._deadify = deadify;
