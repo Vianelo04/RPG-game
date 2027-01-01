@@ -32,7 +32,7 @@
       if (Math.hypot((x - 3970) / 100, (y - 2690) / 62) < 1) return 'agua';
       return at(x >> 6, y >> 6);
     });
-    S.liquid = ['pontes', 'water'];
+    S.agua = { cores: ['#17506e', '#226d88', '#3590a2', '#74c0c4', '#e4faf2'], brilho: 1, vel: 0.9 };
     const RO = ['#5a2a24', '#7e3c2e', '#a4543c', '#c07050', '#dc9470'], RS = ['#283448', '#38485e', '#4c6076', '#667c90', '#8aa0b0'], RG = ['#2a4038', '#3a5a4c', '#527864', '#74987e', '#a0bca0'];
     const V = { a: ['#1e4a52', '#2a6470', '#3c8088', '#5ea0a4'], v: ['#6a2420', '#8c3830', '#ac5040', '#cc7258'], g: ['#2a4a2c', '#3c643c', '#54804e', '#74a068'], p: ['#3e2a52', '#5a3e70', '#785a90', '#9a80b0'] };
     const C = { mel: '#e8b884', coral: '#d88a7c', creme: '#e6d29c', menta: '#9cc0b8', rosa: '#e0a0a4', areia: '#d8bc94', ceu: '#a8bcd0', lilas: '#c0a8cc' };
@@ -112,6 +112,8 @@
     [[34, 20, '#a83a40'], [36, 20, '#3c8088'], [45, 20, '#54804e'], [47, 20, '#d8a840'], [28, 24, '#3c8088'], [54, 24, '#a83a40'], [57, 24, '#3c8088'], [18, 30, '#d8a840'], [16, 30, '#54804e'], [40, 30, '#a83a40'], [29, 9, '#3c8088'], [31, 9, '#d8a840']].forEach((q) => K.cafe(S, q[0], q[1], q[2]));
     S.tall('town', 'statue', 34, 42);
     K.gato(S, 9.2 * T, 8.6 * T, '#e09a4a'); K.gato(S, 3.3 * T, 16.9 * T, '#5a5462', true); K.gato(S, 15.1 * T, 8.7 * T, '#e8dcc8', true); K.gato(S, 43.6 * T, 44.8 * T, '#3e3a48'); K.gato(S, 65.4 * T, 13.2 * T, '#e09a4a', true);
+    K.soltos(S, 'peixe', 16, 509, (c, x, y) => c === 'W' && y > 26 && y < 30 || c === 'W' && y > 45); K.soltos(S, 'passaro', 4, 511, (c, x, y) => y > 8 && y < 46); K.soltos(S, 'borboleta', 10, 513, (c) => c === ',');
+    S.veus.push(['nuvens', '#24304e', 0.15]); K.barco(S, [[40.2, 27.3], [43.4, 27.4], [47, 27.3], [60, 27.3]], 'marinheiro', { gondola: GA, luz: false, v: 14 }); K.barco(S, [[19, 46.8], [30, 47.2], [43, 46.9]], 'oriana', { gondola: GC, carga: 'flor', luz: false, v: 12 });
     return S;
   };
 })();

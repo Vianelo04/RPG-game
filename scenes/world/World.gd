@@ -38,6 +38,10 @@ const LIGHT_TILES := {
 	"window": [Color(1.0, 0.7, 0.36), 0.55, true],
 	"hearth": [Color(1.0, 0.58, 0.28), 0.9, true],
 	"forge": [Color(1.0, 0.5, 0.2), 1.1, true],
+	"rosa": [Color(1.0, 0.46, 0.84), 0.75, false],
+	"cordao": [Color(1.0, 0.74, 0.42), 0.62, true],
+	"tocha": [Color(1.0, 0.56, 0.22), 1.55, true],
+	"azul": [Color(0.42, 0.62, 1.0), 1.0, false],
 }
 const MENU_SCENE := "res://scenes/menu/Menu.tscn"
 const WORLD_MAP_SCENE := "res://scenes/world/WorldMap.tscn"
@@ -84,6 +88,7 @@ var shake_amp := 0.0
 var walked_steps := 0
 var ran := false
 
+var waystone_glow: PaintedFx.Waystone
 var ground_sprite: Sprite2D
 var anim_layer: AnimLayer
 var shade_sprite: Sprite2D
@@ -985,15 +990,19 @@ func _build_waystone() -> void:
 		return
 	waystone = wp
 	waystone_sprite = Sprite2D.new()
-	var tex := Art.tile_tall(artset, "waystone")
-	if tex == null:
-		tex = Art.tile(artset, "waystone", 0)
+	var tex: Texture2D = load("res://assets/terr/fx/pedra.png")
 	waystone_sprite.texture = tex
 	waystone_sprite.centered = false
 	waystone_sprite.scale = Vector2(ak, ak)
 	waystone_sprite.position = Vector2(wp.x * TS, wp.y * TS + TS)
 	waystone_sprite.offset = Vector2(-(tex.get_width() - px) / 2, -tex.get_size().y)
 	entities.add_child(waystone_sprite)
+	var glow := PaintedFx.Waystone.new()
+	glow.gem = load("res://assets/terr/fx/gema.png")
+	glow.who = hero
+	glow.position = Vector2(wp.x * TS + TS * 0.5, wp.y * TS + TS + 0.5)
+	entities.add_child(glow)
+	waystone_glow = glow
 	light_points.append([Vector2(wp.x * TS + 8 * U, wp.y * TS - 2 * U), "waystone"])
 
 
@@ -1185,11 +1194,7 @@ func _follower_spawn(from: Vector2i, taken: Array) -> Vector2i:
 	return from
 
 
-func _build_lights() -> void:
-	var amb := ambient()
-	canvas_mod.color = amb
-	var dark := amb.v < 0.8
-	var dusk := tileset != "interior" and Towns.tint(tileset) != Color(1, 1, 1)
+static func light_texture() -> Texture2D:
 	if _light_tex == null:
 		var g := Gradient.new()
 		g.set_color(0, Color(1, 1, 1, 1))
@@ -1203,6 +1208,15 @@ func _build_lights() -> void:
 		gt.width = 64
 		gt.height = 64
 		_light_tex = gt
+	return _light_tex
+
+
+func _build_lights() -> void:
+	var amb := ambient()
+	canvas_mod.color = amb
+	var dark := amb.v < 0.8
+	var dusk := tileset != "interior" and Towns.tint(tileset) != Color(1, 1, 1)
+	light_texture()
 	for lp in light_points:
 		var kind: String = lp[1]
 		var info: Array = LIGHT_TILES.get(kind, [Color(0.55, 0.95, 1.0), 1.0, false])
@@ -1532,6 +1546,7 @@ func _animate(delta: float) -> void:
 			var s := float(l.get_meta("seed"))
 			l.energy = float(l.get_meta("base")) * (0.88 + 0.12 * sin(t * 7.0 + s) * sin(t * 3.1 + s * 2.0))
 	if waystone_sprite:
+		waystone_glow.who = hero
 		waystone_sprite.modulate = Color(1, 1, 1).lerp(Color(0.8, 1.0, 1.0), 0.5 + 0.5 * sin(t * 2.5))
 		if randf() < delta * 2.0:
 			fx.spawn("rune", Vector2(waystone.x * TS + randf_range(3, 13) * U, waystone.y * TS + 2 * U))
