@@ -254,7 +254,7 @@
      "then": [
       {
        "say": "brann",
-       "expr": "serious",
+       "expr": "determined",
        "text": {
         "pt": "Sentinela. Turno encerrado. Você está dispensado.",
         "en": "Sentinel. Your watch is over. You are dismissed.",
