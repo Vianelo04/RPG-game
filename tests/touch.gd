@@ -100,6 +100,9 @@ func run(t: SceneTree) -> void:
 			await press("z")
 			await sleep(0.3)
 	await foto("menu")
+	var mn: Node = Game.top_overlay()
+	await tap(Vector2(mn.COL.position.x + 40, mn.COL.position.y + 20 + mn.ENTRY_STEP))
+	check(mn.tab == 1, "toque troca a página do menu")
 	for i in 4:
 		if Game.has_overlay():
 			await press("x")

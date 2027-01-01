@@ -276,6 +276,14 @@ func _open_menu() -> void:
 	Sfx.play("confirm")
 
 
+func _input(ev: InputEvent) -> void:
+	if mode != "intro" or busy or Game.transitioning or Game.has_overlay():
+		return
+	if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
+		_open_menu()
+		get_viewport().set_input_as_handled()
+
+
 func _unhandled_input(ev: InputEvent) -> void:
 	if busy or Game.transitioning or Game.has_overlay():
 		return

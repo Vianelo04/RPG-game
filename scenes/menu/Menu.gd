@@ -321,6 +321,10 @@ func _prompt_open() -> bool:
 func _input(ev: InputEvent) -> void:
 	if closing or not is_inside_tree() or Game.top_overlay() != self:
 		return
+	if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
+		if not Tutorial.is_open() and not _prompt_open():
+			tap_at(ev.position)
+		return
 	if not (ev is InputEventKey or ev is InputEventJoypadButton or ev is InputEventJoypadMotion or ev is InputEventAction):
 		return
 	if not ev.is_pressed():
@@ -329,6 +333,24 @@ func _input(ev: InputEvent) -> void:
 		return
 	get_viewport().set_input_as_handled()
 	handle_input(ev)
+
+
+func tap_at(p: Vector2) -> void:
+	for i in TABS.size():
+		if not Rect2(COL.position.x, COL.position.y + 12 + i * ENTRY_STEP, COL.size.x, ENTRY_STEP).has_point(p):
+			continue
+		if focus == "content":
+			back_to_tabs()
+			_select_tab(i)
+		elif i != tab:
+			_select_tab(i)
+		else:
+			Sfx.play("confirm")
+			_enter_content()
+		return
+	if focus == "tabs" and p.x > COL.end.x:
+		Sfx.play("confirm")
+		_enter_content()
 
 
 func handle_input(ev: InputEvent) -> void:
