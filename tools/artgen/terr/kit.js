@@ -30,6 +30,16 @@
   K.set = (name, base, over) => { SETS[name] = Object.assign({}, SETS[base], over); return name; };
 
 
+  const dist = (ins, w, h) => {
+    const X = new Float32Array(w * h), Y = new Float32Array(w * h), L = (i) => X[i] * X[i] + Y[i] * Y[i];
+    for (let i = 0; i < w * h; i++) X[i] = Y[i] = ins[i] ? 9999 : 0;
+    const t = (i, x, y, a, b) => { const u = x + a, v = y + b; if (u < 0 || v < 0 || u >= w || v >= h) return; const j = v * w + u, p = X[j] + Math.abs(a), q = Y[j] + Math.abs(b); if (p * p + q * q < L(i)) { X[i] = p; Y[i] = q; } };
+    for (let y = 0; y < h; y++) { for (let x = 0; x < w; x++) { const i = y * w + x; t(i, x, y, -1, 0); t(i, x, y, 0, -1); t(i, x, y, -1, -1); t(i, x, y, 1, -1); } for (let x = w - 1; x >= 0; x--) t(y * w + x, x, y, 1, 0); }
+    for (let y = h - 1; y >= 0; y--) { for (let x = w - 1; x >= 0; x--) { const i = y * w + x; t(i, x, y, 1, 0); t(i, x, y, 0, 1); t(i, x, y, 1, 1); t(i, x, y, -1, 1); } for (let x = 0; x < w; x++) t(y * w + x, x, y, -1, 0); }
+    return (i) => Math.sqrt(L(i));
+  };
+  const mask = (B, W, H) => { const w = W / 4, h = H / 4, a = new Uint8Array(w * h), b = new Uint8Array(w * h); let n = 0; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const v = B[(y * 4 + 2) * W + x * 4 + 2] === 1 ? 1 : 0; n += v; a[y * w + x] = v; b[y * w + x] = 1 - v; } return n ? { w, h, a, din: dist(a, w, h), dout: dist(b, w, h) } : null; };
+
   K.terrain = function (mats, fn, cw, ch) {
     const T = 64, W = cw * T, HH = ch * T, keys = Object.keys(mats), M = new Uint8Array(W * HH), BLK = new Uint8Array(W * HH), tex = {}, L = keys.map((k) => mats[k].lev || 0);
     keys.forEach((k) => { const m = mats[k]; tex[k] = []; if (m.px) return; for (let v = 0; v < (m.vars || 1); v++) tex[k].push(A.tile64Buf(m.ts, m.tile, 0, m.anim ? 0 : v)); });
@@ -37,6 +47,7 @@
     const ix = (x, y) => M[Math.max(0, Math.min(HH - 1, y)) * W + Math.max(0, Math.min(W - 1, x))];
     const mc = A.makeCanvas(W, HH), img = mc.ctx.createImageData(W, HH), D = img.data, cache = {};
     const put = (o, c) => { let q = cache[c]; if (!q) q = cache[c] = A.rgb(c); D[o] = q[0]; D[o + 1] = q[1]; D[o + 2] = q[2]; D[o + 3] = 255; };
+    const putA = (o, c, a) => { const q = A.rgb(c); D[o] = q[0]; D[o + 1] = q[1]; D[o + 2] = q[2]; D[o + 3] = Math.round(a * 255); };
     const last = []; for (let l = 0; l < 8; l++) last.push(new Int32Array(W).fill(-9999));
     const noise = (s, cell, q) => { const g = new Float32Array(Math.ceil(W / q) * Math.ceil(HH / q)), gw = Math.ceil(W / q); for (let y = 0; y < Math.ceil(HH / q); y++) for (let x = 0; x < gw; x++) g[y * gw + x] = N(x * q, y * q, s, cell); return (x, y) => g[Math.floor(y / q) * gw + Math.floor(x / q)]; };
     const b1 = noise(900, 150, 8), b2 = noise(901, 60, 4);
@@ -59,9 +70,9 @@
         if (um.moss && t > 0.5 && N(x, y, 44, 9) > 0.62) c = N(x, y, 45, 3) > 0.5 ? '#4e6a3c' : '#3a5234';
         if (d >= bh - 1) c = p[0];
       } else if (m.liquid) {
-        if (um && d <= bh + 1 + (N(x, 0, 32, 7) > 0.5 ? 1 : 0)) c = m.foam || c;
-        else if (um && d < bh + 14) c = A.mix(c, '#101018', 0.34 * (1 - (d - bh) / 16));
-        else { let near = 0; for (let q = 1; q <= 3; q++) if (!near && (!mats[keys[ix(x - q, y)]].liquid || !mats[keys[ix(x + q, y)]].liquid || !mats[keys[ix(x, y + q)]].liquid)) near = q; if (near === 1) c = dk(m.bank[1], 0.3); else if (near === 3 && N(x, y, 33, 8) > 0.35) c = m.foam || c; else keep = !!m.solidpx; }
+        if (um && d <= bh + 1) c = dk(m.bank[0], 0.35);
+        else if (um && d < bh + 16 && !m.solidpx) { keep = false; putA(o, '#08101c', 0.46 * (1 - (d - bh) / 16)); }
+        else { let near = 0; for (let q = 1; q <= 3; q++) if (!near && (!mats[keys[ix(x - q, y)]].liquid || !mats[keys[ix(x + q, y)]].liquid || !mats[keys[ix(x, y + q)]].liquid)) near = q; if (near === 1) c = dk(m.bank[1], 0.3); else keep = !!m.solidpx; }
       } else {
         if (um && d < bh + 12) c = A.mix(c, '#22151e', 0.36 * (1 - (d - bh) / 12));
         const lvl = m.lev || 0, el = (a, b) => L[ix(a, b)];
@@ -77,22 +88,22 @@
     const share = (cx, cy, v) => { let n = 0; for (let y = 4; y < T; y += 8) for (let x = 4; x < T; x += 8) if (BLK[(cy * T + y) * W + cx * T + x] === v) n++; return n / 64; };
     const cells = []; for (let y = 0; y < ch; y++) { const r = []; for (let x = 0; x < cw; x++) { const a = share(x, y, 1), b = share(x, y, 2), k = mats[keys[ix(x * T + 32, y * T + 40)]]; r.push(a + b > 0.42 ? (a >= b ? 'W' : 'w') : k.ch || '.'); } cells.push(r); }
     const lvl = cells.map((r, y) => r.map((c, x) => L[ix(x * T + 32, y * T + 32)]));
-    return { canvas: mc.canvas, cells, lvl };
+    return { canvas: mc.canvas, cells, lvl, mask: mask(BLK, W, HH) };
   };
 
   K.map = function (cw, ch, mats, fn) {
     const g = K.terrain(mats, fn, cw, ch), items = [], lights = [], C = g.cells, T = 64;
     const S = {
-      cells: C, items, lights, cw, ch, warps: [], spins: [], fx: [], stair: {}, lvl: g.lvl,
+      cells: C, items, lights, cw, ch, warps: [], spins: [], fx: [], quedas: [], barcos: [], bichos: [], veus: [], tag: '', mask: g.mask, stair: {}, lvl: g.lvl,
       seal() { const ok = (x, y) => y >= 0 && x >= 0 && y < ch && x < cw && '.,='.includes(C[y][x]), hit = []; for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) if (ok(x, y) && !S.stair[x + '_' + y]) for (const d of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = x + d[0], b = y + d[1]; if (ok(a, b) && !S.stair[a + '_' + b] && g.lvl[b][a] < g.lvl[y][x]) hit.push([x, y]); } hit.forEach((q) => { C[q[1]][q[0]] = 'x'; }); },
       wood(fn, trees, fill) { for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) { if (!'.,'.includes(C[y][x]) || !fn(x, y)) continue; const h = A.hash(x, y, 191); if ((x + y) % 2 === 0) { const t = trees[Math.floor(h * trees.length)]; if (typeof t === 'function') { t(S, x, y); S.cell(x, y, '#'); } else S.tall(t[0], 'tree', x, y, t[1]); } else { if (h < 0.5 && fill) S.obj(fill, 'bush', x, y, 0, null); S.cell(x, y, '#'); } } },
       spin(b, x, y, z, v) { fin(b); S.spins.push({ c: toCanvas(b), x: Math.round(x), y: Math.round(y), z: Math.round(z), v }); },
       plume(x, y, k, z) { S.fx.push([Math.round(x), Math.round(y), k || 'smoke', Math.round(z || y + 200)]); },
       cell(x, y, c) { if (y >= 0 && y < ch && x >= 0 && x < cw) C[y][x] = c; },
       block(x0, y0, x1, y1, c) { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) S.cell(x, y, c || 'w'); },
-      put(b, x, y, foot, z) { if (S.filt) S.filt(b); fin(b); items.push({ c: toCanvas(b), x: Math.round(x), y: Math.round(y), z: Math.round(z === undefined ? y + (foot === undefined ? b.h : foot) : z) }); },
-      tall(ts, n, x, y, v, c) { S.put(A.tall64Buf(ts, n, v | 0, 0), x * T + 32 - 64, y * T + 58 - 154, 154); S.cell(x, y, c || (n === 'tree' ? '#' : 'p')); if (n === 'lamp') S.light(x * T + 32, y * T - 58, 'lamp'); },
-      obj(ts, n, x, y, f, c) { S.put(A.tile64Buf(ts, n, f | 0, 0), x * T, y * T, 58); if (c !== null) S.cell(x, y, c || 'x'); },
+      put(b, x, y, foot, z) { if (S.filt) S.filt(b); fin(b); items.push({ c: toCanvas(b), x: Math.round(x), y: Math.round(y), z: Math.round(z === undefined ? y + (foot === undefined ? b.h : foot) : z), a: S.tag }); },
+      tall(ts, n, x, y, v, c) { if (n === 'tree') S.tag = 'copa'; if (n === 'crystal') S.tag = 'cristal'; S.put(A.tall64Buf(ts, n, v | 0, 0), x * T + 32 - 64, y * T + 58 - 154, 154); S.tag = ''; S.cell(x, y, c || (n === 'tree' ? '#' : 'p')); if (n === 'lamp') S.light(x * T + 32, y * T - 58, 'lamp'); },
+      obj(ts, n, x, y, f, c) { if (n === 'flowers' || n === 'bush') S.tag = 'planta'; S.put(A.tile64Buf(ts, n, f | 0, 0), x * T, y * T, 58); S.tag = ''; if (c !== null) S.cell(x, y, c || 'x'); },
       light(x, y, k) { lights.push([Math.round(x), Math.round(y), k || 'lamp']); },
       dec(b, x, y) { fin(b); g.canvas.getContext('2d').drawImage(toCanvas(b), Math.round(x), Math.round(y)); },
       foot(b, x, y, z) { S.put(b, x * T + 32 - b.w / 2, y * T + 60 - b.h, b.h, z); }
@@ -139,7 +150,7 @@
     return c;
   };
   K.house = function (o) {
-    const mx = 26, D = o.side === undefined ? 30 : o.side, st = o.stilts || 0, top = 24 + (o.chimney ? 14 : 0) + (o.curl ? 10 : 0);
+    const mx = o.curl ? 46 : 26, D = o.curl ? 0 : o.side === undefined ? 30 : o.side, st = o.stilts || 0, top = 24 + (o.chimney ? 14 : 0) + (o.curl ? 20 : 0);
     const w = o.w, h = o.h, rh = o.rh, bw = mx * 2 + w + D + 10, bh = top + rh + h + st + 14, b = R.buf(bw, bh);
     const x0 = mx, x1 = mx + w, yE = top + rh, yB = yE + h, seed = o.seed || 1, P = o.wallP, rp = o.roofP, wd = o.beams || DW, sk = Math.round(D * 0.42);
     if (!st) { shadowEll(b, x0 + w / 2 + D / 2 + 6, yB - 2, w / 2 + D / 2 + 12, 11, '58'); }
@@ -159,32 +170,34 @@
     if (o.extra) o.extra(b, { x0, x1, yE, yB, top });
     for (let y = yE + 6; y < yE + 14; y++) for (let x = x0; x < x1; x++) { const c = b.get(x, y); if (c && c.length === 7) b.set(x, y, A.mix(c, '#22151e', 0.34 - (y - yE - 6) * 0.03)); }
     const ex = x1 + 8, ry = top, ap = [ex + D - 6, yE - sk + 2];
-    b.poly([ex - 4, ry + 4, ex + D - 4, yE - sk + 4, ex - 4, yE + 8], null, (x, y) => A.mix(wallPx(o.wall, P, x, y, w, h, wd, seed + 5), '#22151e', 0.38));
+    if (!o.curl) b.poly([ex - 4, ry + 4, ex + D - 4, yE - sk + 4, ex - 4, yE + 8], null, (x, y) => A.mix(wallPx(o.wall, P, x, y, w, h, wd, seed + 5), '#22151e', 0.38));
     const xl = x0 - 12, xr = x1 + 8, len = yE + 8 - ry;
-    for (let y = ry; y < yE + 8; y++) for (let x = xl - (o.curl ? 12 : 0); x < xr + (o.curl ? 8 : 0); x++) {
+    if (o.curl) K.telhadoCurvo(b, o, x0 - 14, x1 + 14, ry, yE, rp);
+    else {
+    for (let y = ry; y < yE + 8; y++) for (let x = xl; x < xr; x++) {
       const v = y - ry, t = v / len; let yy = y;
-      if (o.curl) { const e = Math.max(0, (Math.abs(x - (xl + xr) / 2) / ((xr - xl) / 2)) - 0.55) / 0.5; yy = y - Math.round(e * e * 15 * t); const lim = (xr - xl) / 2 * (0.78 + 0.3 * t); if (Math.abs(x - (xl + xr) / 2) > lim) continue; }
       let c = K.roofPx(o.roof || 'shingle', rp, x - xl, v, len, seed, 0);
       if (t < 0.25) c = A.mix(c, rp[4], 0.16 * (1 - t * 4)); if (t > 0.8) c = A.mix(c, rp[0], 0.22);
       if (y >= yE + 5) c = o.roof === 'thatch' ? rp[0] : y === yE + 5 ? rp[4] : rp[0];
       b.set(x, yy, c);
     }
     for (let k = 0; k < 6; k++) { b.line(ex - 2 + k, ry + 2, ex + D - 6 + k, yE - sk + 4, k === 0 ? wd[4] : k === 5 ? wd[0] : wd[2]); }
-    for (let k = 0; k < 6; k++) for (let x = xl - 2 + (o.curl ? 12 : 0); x < xr + 4 - (o.curl ? 12 : 0); x++) b.set(x, ry - 3 + k, o.roof === 'thatch' ? (k < 2 ? rp[4] : x % 14 < 2 ? rp[0] : rp[3]) : k === 0 ? rp[4] : k === 5 ? rp[0] : x % 16 === 0 ? rp[1] : rp[3]);
+    for (let k = 0; k < 6; k++) for (let x = xl - 2; x < xr + 4; x++) b.set(x, ry - 3 + k, o.roof === 'thatch' ? (k < 2 ? rp[4] : x % 14 < 2 ? rp[0] : rp[3]) : k === 0 ? rp[4] : k === 5 ? rp[0] : x % 16 === 0 ? rp[1] : rp[3]);
+    }
     if (o.chimney) { const cx = x0 + o.chimney; b.rect(cx, ry - 26, 18, 44, '#6e6a72'); for (let y = 0; y < 44; y++) for (let x = 0; x < 18; x++) b.set(cx + x, ry - 26 + y, wallPx('stone', SETS.town.stone, x, y, 1, 1, wd, 4)); b.rect(cx - 2, ry - 30, 22, 6, '#958f92'); b.hline(cx - 2, cx + 19, ry - 30, '#c1bbbb'); b.hline(cx - 2, cx + 19, ry - 25, '#45424a'); b.rect(cx + 3, ry - 29, 12, 2, '#1c1022'); b.vline(cx + 17, ry - 24, ry + 17, '#45424a'); }
     if (o.after) o.after(b, { x0, x1, yE, yB, top, ry });
     outline(b, 0.6);
-    b.footY = yB + st; b.ax = x0 + w / 2;
+    b.footY = yB + st; b.mx = mx; b.ax = x0 + w / 2;
     return b;
   };
-  K.putHouse = (S, o, x, y) => { const b = K.house(o); S.put(b, x - 26, y - b.footY, b.footY); const yb = y - (o.stilts || 0), dx = o.door === undefined || !o.to ? -1 : Math.floor((x + o.door + (o.dw || 32) / 2) / 64), dy = Math.floor((yb - 4) / 64); K.solidUnder(S, x, x + o.w + (o.side || 30) * 0.6, yb - o.h - o.rh, yb); if (dx >= 0) { S.cell(dx, dy, 'D'); S.warps.push({ x: dx, y: dy, to: o.to }); } return b; };
+  K.putHouse = (S, o, x, y) => { const b = K.house(o); S.put(b, x - b.mx, y - b.footY, b.footY); const yb = y - (o.stilts || 0), dx = o.door === undefined || !o.to ? -1 : Math.floor((x + o.door + (o.dw || 32) / 2) / 64), dy = Math.floor((yb - 4) / 64); K.solidUnder(S, x, x + o.w + (o.side || 30) * 0.6, yb - o.h - o.rh, yb); if (dx >= 0) { S.cell(dx, dy, 'D'); S.warps.push({ x: dx, y: dy, to: o.to }); } return b; };
   K.lantern = function (b, x, y, col, s) { s = s || 1; const p = col || ['#8a2a20', '#c8442c', '#f0803c', '#ffd070']; b.vline(x, y - 7, y, '#2a1c1a'); b.rect(x - 4, y, 9, 2, '#3a2a24'); b.ellipse(x + 0.5, y + 10, 8 * s, 9 * s, null, (nx, ny, d) => d < 0.25 ? '#fff4c8' : d < 0.6 ? p[3] : nx > 0.4 ? p[1] : p[2]); for (let q = -5; q < 7; q += 4) b.hline(x - 5, x + 6, y + 10 + q, p[2]); b.rect(x - 3, y + 18, 8, 2, '#3a2a24'); b.vline(x, y + 20, y + 25, p[1]); };
   K.string = function (S, x0, y0, x1, y1, sag, n, cols, kind) {
     const mnx = Math.min(x0, x1) - 14, mny = Math.min(y0, y1) - 6, b = R.buf(Math.ceil(Math.abs(x1 - x0)) + 28, Math.ceil(Math.abs(y1 - y0)) + sag + 50);
     const P = (t) => [x0 + (x1 - x0) * t - mnx, y0 + (y1 - y0) * t + sag * 4 * t * (1 - t) - mny];
     for (let i = 0; i < 160; i++) { const a = P(i / 160), c = P((i + 1) / 160); b.line(a[0], a[1], c[0], c[1], '#3a2820'); }
     for (let i = 1; i <= n; i++) { const q = P(i / (n + 1)), c = cols[i % cols.length], x = Math.round(q[0]), y = Math.round(q[1]);
-      if (kind === 'lamp') { K.lantern(b, x, y + 5, c); S.light(x + mnx, y + mny + 14, 70, c[2], 0.5); }
+      if (kind === 'lamp') { K.lantern(b, x, y + 5, c); if (i % 2) S.light(x + mnx, y + mny + 14, 'cordao'); }
       else { b.poly([x - 8, y, x + 9, y, x, y + 17], null, (px, py, u) => u < 0.4 ? A.mix(c, '#ffffff', 0.25) : u > 0.7 ? A.mix(c, '#22151e', 0.25) : c); } }
     outline(b, 0.5); S.put(b, mnx, mny, 0, Math.max(y0, y1) + 170);
   };

@@ -22,7 +22,7 @@
       if (Y < 52) { if (V(36.5, 36.5, 35, 39, 5) && r || V(36.5, 36.5, 46, 53, 5) && (r || Y > 49) || E(x, y, 36.6, 42.6, 8.4, 5) < 0 && r || v(12, 72, 47.6, 47.6, 2.6) && r || v(42, 72, 41.4, 41.4, 2.2) && r || v(61, 61, 36, 48, 2.2) && r) return 'rua'; return 'mato'; }
       if (v(36.5, 36.5, 51, 58, 4.4) || v(36.5, -2, 59, 59.4, 3) || v(36.5, 60, 58, 59, 2) || v(60, 66, 59, 62, 2)) return 'terra'; return 'mato';
     });
-    S.liquid = K.agua(['#2c5a62', '#3a727a', '#4c8c90', '#70aaa4', '#f4dca0'], 0.84);
+    S.agua = { cores: ['#1f4e5c', '#2f6c78', '#4a8e92', '#86bcae', '#fff0c0'], brilho: 1, vel: 0.7 }; S.veus.push(['nuvens', '#2a1a1c', 0.2], ['nevoa', '#e8c8a0', 0.12]);
     const at = (x, y) => S.cells[y] && S.cells[y][x], livre = (x, y) => at(x, y) === ',' || at(x, y) === '.';
     for (let i = 3; i < 40; i++) { const t = i / 40, x = C0[0] + (C1[0] - C0[0]) * t, y = C0[1] + (C1[1] - C0[1]) * t; if (x > 1 && x < 73) S.light((x + nx * 0.75) * T, (y + ny * 0.75) * T, 'window'); }
 
@@ -70,6 +70,6 @@
     K.carta(S, 62, 60, 'sol'); K.carta(S, 24, 29, 'lua'); K.carta(S, 18, 13, null);
     S.seal();
     S.wood((x, y) => (y < 4 && !(x > 27 && x < 45) && dist(x, y) < -2) || (y > 66) || (x > 72 && y > 52) || (x < 1 && y < 36) || (y < 15 && dist(x, y) > 2.6), [['vesp', 0], ['vesp', 1], ['vesp', 2]], null);
-    return S;
+    K.soltos(S, 'corvo', 9, 541, (c, x, y) => y > 18 && y < 64); return S;
   };
 })();

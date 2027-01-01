@@ -22,7 +22,7 @@
       if (B(x, y, 2.5, 30.6, 20.4, 46.4, 0.5) < 0 || B(x, y, 37, 40.6, 43.6, 47.4, 0.5) < 0 || B(x, y, 22.4, 30.6, 29.6, 36.4, 0.5) < 0) return 'terra';
       return 'mato';
     });
-    S.liquid = ['coast', 'water'];
+    S.agua = { cores: ['#1f6a86', '#2f8ca4', '#4cadb8', '#8ad6d0', '#effff2'], brilho: 1, vel: 1 }; S.flow = K.rio([[[[59, -1], [57, 8], [55, 18], [54.5, 27], [52, 34], [47, 39], [45, 51]], 3, 0.75]]);
     const PLB = K.SETS.town.plaster.map((c) => A.mix(c, '#fff2d0', 0.35)), RO = ['#6a2e1c', '#944428', '#bc6036', '#d88048', '#f0a868'], RB = ['#4a3626', '#64492f', '#80603c', '#9c7a4e', '#b89664'], RV = ['#33482c', '#4a6438', '#648048', '#849c5c', '#aebc7c'], RED = ['#5a2018', '#7a2e22', '#9c4030', '#b85a42', '#d07c5c'];
     const SH = ['#1e4a4a', '#2c6462', '#3e807a', '#5a9e92'], FL = ['#e07a6a', '#f4d06a', '#ffffff'], W2 = (w, d) => [[22, 26, 28, 30, { shut: SH, box: FL }], [w - 54, 26, 28, 30, { shut: SH, box: FL }]];
     const celeiro = (b, q, d) => { for (let i = 0; i < 2; i++) { b.line(q.x0 + d + 2 + i, q.yB - 62, q.x0 + d + 56 + i, q.yB - 4, '#9c4030'); b.line(q.x0 + d + 56 + i, q.yB - 62, q.x0 + d + 2 + i, q.yB - 4, '#9c4030'); } };
@@ -46,14 +46,14 @@
     const L = K.labirinto(17, 15, 7, 6); L[0][15] = 0;
     L.forEach((r, y) => r.forEach((c, x) => { if (c && !(x === 8 && y === 8)) K.wheat(S, 3 + x, 31 + y); }));
     K.scarecrow(S, 11, 39, false);
-    for (let y = 31; y < 36; y++) for (let x = 23; x < 29; x++) if (y !== 33) K.crop(S, x, y, y < 33 ? 'repolho' : 'abobora');
-    for (let y = 41; y < 47; y++) for (let x = 37; x < 43; x++) if (x !== 39 && y !== 43) K.crop(S, x, y, x < 39 ? 'abobora' : 'repolho');
+    for (let y = 31; y < 36; y++) for (let x = 23; x < 29; x++) if (y !== 33) K.crop(S, x, y, ['alface', 'repolho', '', 'tomate', 'abobora'][y - 31]);
+    for (let y = 41; y < 47; y++) for (let x = 37; x < 43; x++) if (x !== 39 && y !== 43) K.crop(S, x, y, x < 39 ? 'abobora' : y < 43 ? 'milho' : 'cenoura');
     K.scarecrow(S, 26, 33, true); K.crow(S, 26 * T + 50, 32 * T + 14, 34 * T);
     for (const q of [[57, 31], [58, 35], [61, 33], [61, 37], [57, 38]]) K.crow(S, q[0] * T, q[1] * T, q[1] * T + 24);
 
     K.woodBridge(S, 52, 28, 4, 1); K.woodBridge(S, 46, 35, 3, 1); S.cell(53, 28, 'b');
     K.cottage(S, 48.6, 32, 150, { at: 49, wall: 'stone', wallP: ['#5a5048', '#786a5c', '#948472', '#b09e88', '#d0c0a4'], roofP: RB, h: 84, rh: 70, wins: [[88, 24, 28, 28]], seed: 14, winO: { lit: 1 } }); K.wheelHouse(S, 51.9 * T, 31.8 * T);
-    K.canoe(S, 48.2 * T, 43.2 * T); K.reeds(S, 47.6 * T, 45.8 * T, 6, null, 3); K.reeds(S, 53 * T, 45 * T, 7, null, 5); K.lily(S, 51 * T, 44.2 * T, 14, true); K.lily(S, 49 * T, 42.8 * T, 11); S.obj('town', 'net', 47, 42);
+    K.reeds(S, 47.6 * T, 45.8 * T, 6, null, 3); K.reeds(S, 53 * T, 45 * T, 7, null, 5); K.lily(S, 51 * T, 44.2 * T, 14, true); K.lily(S, 49 * T, 42.8 * T, 11); S.obj('town', 'net', 47, 42);
     [[36, 31], [38, 32], [40, 33], [37, 34], [39, 35], [41, 35], [36, 36], [43, 33]].forEach((q, i) => S.tall('moinho', 'tree', q[0], q[1], [0, 2, 0][i % 3]));
     for (let x = 14; x < 50; x++) if ((x < 26 || x > 39) && x !== 18 && x !== 19) if (A.hash(x, 1, 5) > 0.35 && S.cells[5][x] === ',') S.tall(x % 3 ? 'moinho' : 'grass', 'tree', x, 5 + (x % 2), x % 3);
     for (const x of [22, 23, 24, 25, 26, 27, 36, 37, 38, 39, 40, 41, 42, 43]) S.obj('grass', 'fence', x, 25, 0, 'x');
@@ -63,7 +63,7 @@
     for (let y = 29; y < 38; y++) for (let x = 56; x < 59; x++) if (y !== 33) K.wheat(S, x, y);
     for (let y = 4; y < 16; y++) if (y !== 9) K.wheat(S, 62, y);
     for (let y = 9; y < 14; y++) for (let x = 43; x < 47; x++) if (y !== 12) K.wheat(S, x, y);
-    for (let y = 10; y < 13; y++) for (let x = 16; x < 22; x++) K.crop(S, x, y, y === 11 ? 'abobora' : 'repolho');
+    for (let y = 10; y < 13; y++) for (let x = 16; x < 22; x++) K.crop(S, x, y, ['milho', 'repolho', 'cenoura'][y - 10]);
     for (let i = 0; i < 26; i++) K.sunflower(S, 27.2 * T + (i % 13) * 19, 25.4 * T + Math.floor(i / 13) * 24 + (i % 2) * 6); S.block(27, 26, 29, 26, 'x');
     for (let i = 0; i < 26; i++) K.sunflower(S, 36.2 * T + (i % 13) * 19, 25.4 * T + Math.floor(i / 13) * 24 + (i % 2) * 6); S.block(36, 26, 39, 26, 'x');
     for (const q of [[15.5, 15, 90], [18.4, 15, 70], [21.2, 15, 44], [23, 15, 80], [40.2, 15, 44], [42, 15, 70], [21.5, 22, 80], [24, 22, 90], [39, 22, 50], [41, 22, 60], [43.6, 22, 70], [46, 22, 60]]) K.planter(S, q[0] * T, (q[1] + 1) * T + 24, q[2], Math.round(q[0]));
@@ -74,6 +74,9 @@
     K.gato(S, 24.3 * T, 14.2 * T, '#e09a4a'); K.gato(S, 34.2 * T, 21.2 * T, '#3e3a48', true);
     [[27, 5], [28, 9], [37, 9], [38, 6]].forEach((q) => S.tall('moinho', 'tree', q[0], q[1], 0)); 
     S.seal();
+    K.soltos(S, 'borboleta', 22, 501, (c, x, y) => c === ',' && y > 4); K.soltos(S, 'passaro', 5, 503, (c, x, y) => y > 10); K.soltos(S, 'libelula', 6, 505, (c) => c === 'W'); K.soltos(S, 'peixe', 10, 507, (c, x, y) => c === 'W' && S.cells[Math.min(49, Math.floor(y) + 1)][Math.floor(x)] === 'W');
+    K.tufos(S, 150, 601, ['#4a5c28', '#5e7230', '#7c9040', '#a0b452', '#ccd87c'], ['#e87a5a', '#f4d060', '#ffffff', '#8aa8e0']);
+    S.veus.push(['nuvens', '#2a3450', 0.17]); K.barco(S, [[50.2, 43.9], [51.6, 44.1], [49.8, 44.4]], 'pescador', { v: 5, luz: false });
     const TR = [['moinho', 0], ['moinho', 2], ['grass', 1], ['moinho', 0]], j = (x) => Math.floor(A.hash(x, 7, 99) * 2);
     S.wood((x, y) => (x < 2 + j(y) || y < 2 + j(x) || x > 61 - j(y) || y > 47 - j(x)) && !(y > 26 && y < 31 && x < 4) && !(x > 30 && x < 35 && y > 44) && !(x > 57 && x < 63 && y < 4), TR, 'moinho');
     S.wood((x, y) => (x > 12 && x < 14 && y > 4 && y < 25) || (y < 7 && x > 3 && x < 12) || (x > 51 && x < 54 && y > 5 && y < 23), TR, 'moinho');

@@ -16,15 +16,16 @@ const EXPOSE = 'A.toCanvas64 = toCanvas; A.int64={tone,tone5,lightV,vnoise,dk,ou
     if (f === 'tileset64') s = s.replace('A.toCanvas64 = toCanvas;', EXPOSE);
     await page.addScriptTag({ content: s });
   }
-  for (const f of ['kit.js', 'torre.js', 'pecas.js', 'natureza.js', 'guerra.js']) await page.addScriptTag({ path: path.join(TERR, f) });
+  for (const f of ['kit.js', 'torre.js', 'pecas.js', 'natureza.js', 'guerra.js', 'polimento.js']) await page.addScriptTag({ path: path.join(TERR, f) });
   for (const f of fs.readdirSync(path.join(TERR, 'mapas'))) await page.addScriptTag({ path: path.join(TERR, 'mapas', f) });
   await page.addScriptTag({ path: path.join(TERR, 'pacote.js') });
   const png = (f, u) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, Buffer.from(u.split(',')[1], 'base64')); };
+  if (args.includes('--pedra')) { const q = await page.evaluate(() => K.pedra()); png(path.join(OUT, 'fx', 'pedra.png'), q[0]); png(path.join(OUT, 'fx', 'gema.png'), q[1]); return br.close(); }
   for (const id of await page.evaluate(() => Object.keys(MAPAS))) {
     if (pick.length && !pick.includes(id)) continue;
     const t = Date.now(), r = await page.evaluate((id) => PACOTE(id), id);
     if (prev) png(path.join(prev.slice(9), id + '.png'), await page.evaluate(() => PREVIA()));
-    png(path.join(OUT, id + '_chao.png'), r.chao); png(path.join(OUT, id + '_pecas.png'), r.pecas); if (r.agua) png(path.join(OUT, id + '_agua.png'), r.agua);
+    png(path.join(OUT, id + '_chao.png'), r.chao); png(path.join(OUT, id + '_pecas.png'), r.pecas); if (r.agua) png(path.join(OUT, id + '_agua.png'), r.agua); if (r.fundo) png(path.join(OUT, id + '_fundo.png'), r.fundo);
     fs.mkdirSync(DATA, { recursive: true });
     fs.writeFileSync(path.join(DATA, id + '.json'), JSON.stringify(r.info));
     for (const f of fs.readdirSync(path.join(ROOT, 'data', 'maps'))) {
