@@ -1342,6 +1342,100 @@ func _sep(pos: Vector2, w: float) -> Control:
 	return c
 
 
+func tap_at(p: Vector2) -> bool:
+	if victory_open:
+		if _victory_ready:
+			_close_victory()
+			return true
+		return false
+	if _line_wait:
+		_line_wait = false
+		return true
+	if battle.defense_open:
+		return battle.press_defense()
+	if battle.defense_armed:
+		battle.defense_early = true
+		return true
+	if state == "closed" or Tutorial.is_open():
+		return false
+	match state:
+		"command":
+			return _tap_command(p)
+		"skills", "items", "swap", "fulgor":
+			var start := clampi(list_index - LIST_VIS / 2, 0, maxi(0, list_rows.size() - LIST_VIS))
+			for k in range(start, mini(list_rows.size(), start + LIST_VIS)):
+				var y := LIST_RECT.position.y + 12.0 + float(k - start) * LIST_ROW_H
+				if Rect2(LIST_RECT.position.x, y, LIST_RECT.size.x - 18.0, LIST_ROW_H).has_point(p):
+					if k == list_index:
+						choose_row(k)
+					else:
+						list_index = k
+						Sfx.play("cursor")
+						_draw_list()
+					return true
+			return _tap_command(p)
+		"target":
+			return _tap_target(p)
+	return false
+
+
+func _tap_command(p: Vector2) -> bool:
+	if _cmd_enabled("fulgor") and Rect2(CMD_X + 7, HUD_Y - 14, CMD_W - 14, 22).has_point(p):
+		_tap_choose("fulgor")
+		return true
+	if can_back and state == "command" and Rect2(CMD_X + CMD_W - 36, HUD_Y - (38.0 if _cmd_enabled("fulgor") else 14.0), 36, 24).has_point(p):
+		_input_command(false, false, false, false, false, true)
+		return true
+	for k in 6:
+		var pos := Vector2(CMD_X + 7 + (k / 3) * (CHIP.x + 2), HUD_Y + 11 + (k % 3) * (CHIP.y + 2))
+		if Rect2(pos, CHIP + Vector2(2, 2)).has_point(p):
+			_tap_choose(CMDS[k])
+			return true
+	return false
+
+
+func _tap_choose(c: String) -> void:
+	if state != "command":
+		_input_list(false, false, false, true)
+	choose_command(c)
+
+
+func _tap_target(p: Vector2) -> bool:
+	if target_all:
+		_confirm_target()
+		return true
+	var best := -1
+	var near := 1.0e9
+	for i in target_list.size():
+		var v: BattleUnit = battle.view(target_list[i])
+		if v == null:
+			continue
+		var feet: Vector2 = v.feet() + battle.stage.position
+		var top: Vector2 = v.top() + battle.stage.position
+		var w := maxf(30.0, v.width())
+		var r := Rect2(feet.x + v.cx() - w * 0.5, top.y - 6.0, w, feet.y - top.y + 12.0)
+		var d := p.distance_to(r.get_center())
+		if r.grow(8.0).has_point(p) and d < near:
+			near = d
+			best = i
+	if best < 0:
+		return false
+	if best == target_index:
+		_confirm_target()
+		return true
+	target_index = best
+	Sfx.play("cursor")
+	_draw_info(_cur_target())
+	cursor_layer.queue_redraw()
+	return true
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		if not Game.has_overlay() and not get_tree().paused and tap_at(event.position):
+			get_viewport().set_input_as_handled()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if victory_open:
 		if _victory_ready and (event.is_action_pressed("confirm") or event.is_action_pressed("cancel")):

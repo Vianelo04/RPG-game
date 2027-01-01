@@ -83,6 +83,8 @@ func t(key: Variant, params: Dictionary = {}) -> String:
 		return ""
 	var k := str(key)
 	var cur: Dictionary = strings.get(lang, {})
+	if Touch.active and cur.has("touch_" + k):
+		k = "touch_" + k
 	var s: String
 	if cur.get(k) is String:
 		s = cur[k]

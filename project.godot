@@ -22,6 +22,7 @@ Save="*res://scripts/autoload/Save.gd"
 Sfx="*res://scripts/autoload/Sfx.gd"
 Music="*res://scripts/autoload/Music.gd"
 Tutorial="*res://scripts/autoload/Tutorial.gd"
+Touch="*res://scripts/autoload/Touch.gd"
 
 [debug]
 
@@ -47,6 +48,7 @@ window/size/window_height_override=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="keep"
 window/stretch/scale_mode="integer"
+window/handheld/orientation=4
 
 [gui]
 
@@ -134,6 +136,7 @@ Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":""
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/canvas_textures/default_texture_filter=0
+textures/vram_compression/import_etc2_astc=true
 2d/snap/snap_2d_transforms_to_pixel=true
 2d/snap/snap_2d_vertices_to_pixel=true
 environment/defaults/default_clear_color=Color(0.04, 0.05, 0.1, 1)
