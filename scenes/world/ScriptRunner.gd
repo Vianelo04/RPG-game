@@ -48,6 +48,8 @@ static func eval_cond(c: Variant) -> bool:
 		return v == want
 	if c.has("quest"):
 		var st := Quests.status(str(c["quest"]))
+		if c.has("step"):
+			return st == "active" and int((Quests.store().get(str(c["quest"]), {}) as Dictionary).get("step", 0)) >= int(c["step"])
 		var ws := str(c.get("status", "started"))
 		if ws == "started":
 			return st != ""

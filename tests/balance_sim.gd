@@ -857,6 +857,7 @@ func scenarios(diff: String) -> void:
 		["Mão-Torta", ["capanga_mao", "mao_torta"], pc, int(path_levels.get("mao_torta", 12)), SHOPS_CH2, {"pocao": 4, "pocao_menor": 2, "pena_fenix": 1}, "mao_torta"],
 		["Colosso de Brasa", ["colosso_brasa"], pv, int(path_levels.get("colosso_brasa", 13)), SHOPS_CH2, {"pocao": 4, "pocao_menor": 2, "pena_fenix": 1}, "colosso_brasa"],
 		["Rainha-Harpia", ["harpia_ambar"], pe, int(path_levels.get("harpia_ambar", 14)), SHOPS_CH2, {"pocao": 4, "pocao_menor": 2, "pena_fenix": 1}, "harpia_ambar"],
+		["Tecelã de Prisma", ["tecela_prisma"], pv, int(path_levels.get("harpia_ambar", 14)), SHOPS_CH2, {"pocao": 4, "pocao_menor": 2, "pena_fenix": 1}, "harpia_ambar"],
 		["Capitão Varrick", ["soldado_rubro", "capitao_varrick", "besteiro_rubro"], p5, int(path_levels.get("capitao_varrick", 18)), SHOPS_CH3, {"pocao_maior": 4, "pocao": 3, "pena_fenix": 2}, "capitao_varrick"],
 		["Lyra corrompida", ["lyra_corrompida"], p6, int(path_levels.get("lyra_corrompida", 22)), SHOPS_CH4, {"pocao_maior": 6, "pena_fenix": 3, "eter": 2}, "lyra_corrompida"],
 		["Irmão Caelum", ["caelum"], p5, int(path_levels.get("caelum", 26)), SHOPS_CH4, {"pocao_maior": 6, "pena_fenix": 3, "pocao_suprema": 1}, "caelum"],

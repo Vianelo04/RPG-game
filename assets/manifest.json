@@ -1403,6 +1403,60 @@
     ],
     "facing": "right",
     "hd": true
+   },
+   "medusa_esporo": {
+    "file": "res://assets/battlers/enemy_medusa_esporo.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "caranguejo_geodo": {
+    "file": "res://assets/battlers/enemy_caranguejo_geodo.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "mariposa_prisma": {
+    "file": "res://assets/battlers/enemy_mariposa_prisma.png",
+    "frame": [
+     128,
+     128
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "geodo_ancestral": {
+    "file": "res://assets/battlers/enemy_geodo_ancestral.png",
+    "frame": [
+     256,
+     256
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "mariposa_vitral": {
+    "file": "res://assets/battlers/enemy_mariposa_vitral.png",
+    "frame": [
+     256,
+     256
+    ],
+    "facing": "right",
+    "hd": true
+   },
+   "tecela_prisma": {
+    "file": "res://assets/battlers/enemy_tecela_prisma.png",
+    "frame": [
+     256,
+     256
+    ],
+    "facing": "right",
+    "hd": true
    }
   }
  },

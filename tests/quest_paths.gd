@@ -394,6 +394,16 @@ func map_graph(start: String) -> Dictionary:
 			out[to] = true
 			entry[to] = [Vector2i(int(wp.get("tx", -1)), int(wp.get("ty", -1)))]
 			q.append(to)
+		for sg in Db.maps[mid].get("signs", []):
+			if sg.get("script") == null or not _adj_reachable(seen, Vector2i(int(sg.get("x", 0)), int(sg.get("y", 0)))):
+				continue
+			each_cmd(ScriptRunner.resolve(sg["script"]), func(c: Dictionary, _p: String) -> void:
+				if not c.get("warp") is Dictionary or out.has(str(c["warp"].get("map", ""))):
+					return
+				var dest := str(c["warp"]["map"])
+				out[dest] = true
+				entry[dest] = [Vector2i(int(c["warp"].get("x", -1)), int(c["warp"].get("y", -1)))]
+				q.append(dest), mid)
 	reach_cache = entry
 	return out
 
@@ -528,6 +538,14 @@ func entries(maps: Dictionary) -> Array:
 			var ck := "chest_%s_%d_%d" % [mid, int(ch.get("x", 0)), int(ch.get("y", 0))]
 			if not Game.has_flag(ck) and ch.get("item") != null and _adj_reachable(seen, Vector2i(int(ch.get("x", 0)), int(ch.get("y", 0)))):
 				out.append({"map": mid, "kind": "chest", "script": [{"give": {"item": str(ch["item"]), "count": int(ch.get("count", 1))}}], "key": ck})
+		for al in (m.get("luz", {}) as Dictionary).get("alvos", []):
+			var af := str(al.get("grupo", al.get("flag", "")))
+			if af == "" or Game.has_flag(af) or not _adj_reachable(seen, Vector2i(int(al["x"]), int(al["y"]))):
+				continue
+			out.append({"map": mid, "kind": "luz", "id": str(al["id"]), "script": [{"flag": af}] + ScriptRunner.resolve(al.get("ao_acender", [])) + ScriptRunner.resolve(al.get("abrir", [])), "key": ""})
+		for rd in m.get("ronda", []):
+			if rd.has("cena") and ScriptRunner.eval_cond(rd.get("cond")) and _adj_reachable(seen, Vector2i(int(rd["x"]), int(rd["y"]))):
+				out.append({"map": mid, "kind": "ronda", "id": str(rd["id"]), "script": rd["cena"], "key": ""})
 		for fo in Story.field_objects(m):
 			if str(fo.get("kind", "")) == "gap" or Story.field_done(mid, fo) or not ScriptRunner.eval_cond(fo.get("cond")) or not (Story.in_party(Story.ability_member(str(fo.get("kind", "")))) or (Game.has_flag("aurora_rekindled") and (Game.state.get("roster", []) as Array).has(Story.ability_member(str(fo.get("kind", "")))))):
 				continue
@@ -641,6 +659,9 @@ func simulate_main() -> void:
 
 func kill_via_encounter(enemy: String, maps: Dictionary) -> bool:
 	for mid in maps:
+		for rd in Db.maps[mid].get("ronda", []):
+			if (rd.get("enemies", []) as Array).has(enemy):
+				return true
 		var enc = Db.maps[mid].get("encounters")
 		if not enc is Dictionary:
 			continue

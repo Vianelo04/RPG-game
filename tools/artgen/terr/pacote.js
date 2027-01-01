@@ -5,6 +5,7 @@
     const reg = (c) => { const u = c.toDataURL(); let k = seen[u]; if (k === undefined) { k = seen[u] = uniq.length; uniq.push({ c }); } return k; };
     S.items.forEach((q) => props.push([reg(q.c), q.x, q.y, q.z].concat(q.a ? [q.a] : []))); const spins = (S.spins || []).map((q) => [reg(q.c), q.x, q.y, q.z, q.v]);
     const barcos = S.barcos.map((q) => [reg(q.c), q.pts, q.quem || '', q.v || 10, !!q.luz]);
+    const pecas = {}; Object.keys(S.nomes || {}).forEach((n) => { const q = S.nomes[n]; pecas[n] = [reg(q.c), q.ax, q.ay]; });
     const W = 4096, ord = uniq.map((q, i) => i).sort((a, b) => uniq[b].c.height - uniq[a].c.height); let x = 0, y = 0, h = 0;
     ord.forEach((i) => { const c = uniq[i].c; if (x + c.width + 2 > W) { x = 0; y += h + 2; h = 0; } uniq[i].x = x; uniq[i].y = y; x += c.width + 2; h = Math.max(h, c.height); });
     const at = A.makeCanvas(W, y + h + 2); uniq.forEach((q) => at.ctx.drawImage(q.c, q.x, q.y));
@@ -19,7 +20,7 @@
       m.ctx.putImageData(d, 0, 0); agua = m.canvas; const ls = (o) => Object.keys(o).map((k) => k.split('_').map(Number)); ag.blocos = ls(bl); if (ag.clarao) ag.margens = ls(mg);
     }
     last = { S, agua };
-    return { chao: S.ground.toDataURL(), pecas: at.canvas.toDataURL(), agua: agua && agua.toDataURL(), fundo: S.fundo && S.fundo.toDataURL(), rows: S.cells.map((r) => r.join('')), warps: S.warps, info: { w: S.cw, h: S.ch, water: !!agua, regions: uniq.map((q) => [q.x, q.y, q.c.width, q.c.height]), props: props.sort((a, b) => a[3] - b[3]), lights: S.lights, spins, fx: S.fx || [], agua: ag, quedas: S.quedas, barcos, bichos: S.bichos, veus: S.veus, fontes: S.fontes || [], fogos: S.fogos || [], fundo: !!S.fundo } };
+    return { chao: S.ground.toDataURL(), pecas: at.canvas.toDataURL(), agua: agua && agua.toDataURL(), fundo: S.fundo && S.fundo.toDataURL(), rows: S.cells.map((r) => r.join('')), warps: S.warps, info: { w: S.cw, h: S.ch, water: !!agua, regions: uniq.map((q) => [q.x, q.y, q.c.width, q.c.height]), props: props.sort((a, b) => a[3] - b[3]), lights: S.lights, spins, fx: S.fx || [], agua: ag, quedas: S.quedas, barcos, bichos: S.bichos, veus: S.veus, fontes: S.fontes || [], fogos: S.fogos || [], fundo: !!S.fundo, pecas } };
   };
   window.PREVIA = function () {
     const S = last.S, m = A.makeCanvas(S.ground.width, S.ground.height);

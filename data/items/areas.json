@@ -1,0 +1,34 @@
+{
+ "no_de_luz": {
+  "id": "no_de_luz",
+  "kind": "accessory",
+  "category": "equipamento",
+  "tier": "superrare",
+  "price": 0,
+  "icon": "ring",
+  "stats": {
+   "res": 9,
+   "spd": 4,
+   "hp": 60,
+   "mpRegen": 0.01
+  },
+  "req": {
+   "level": 1
+  },
+  "sell": 0,
+  "name": {
+   "pt": "Nó de Luz",
+   "en": "Knot of Light",
+   "it": "Nodo di Luce",
+   "es": "Nudo de Luz",
+   "ja": "光の結び目"
+  },
+  "desc": {
+   "pt": "O último fio da Tecelã, amarrado por ela mesma. Continua morno.",
+   "en": "The Weaver’s last thread, tied by her own legs. It stays warm.",
+   "it": "L’ultimo filo della Tessitrice, annodato da lei stessa. Resta tiepido.",
+   "es": "El último hilo de la Tejedora, atado por ella misma. Sigue tibio.",
+   "ja": "紡ぎ手が自ら結んだ最後の糸。今もほのかに温かい。"
+  }
+ }
+}
