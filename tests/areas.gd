@@ -279,6 +279,10 @@ func filme(nome: String) -> void:
 			Game.set_flag("vp_geodo_" + c, true)
 			Game.set_flag("vp_lente_" + c, true)
 		Game.set_flag("fo_veios_prisma_cadeado", true)
+	if nome == "chefe":
+		for m in Party.all_members():
+			Stats.gain_xp(m, 24000)
+			Stats.heal_full(m)
 	w.load_map(MAPA, q[0][0], q[0][1], q[0][2])
 	w.pending_enter = false
 	w.hud.visible = false
@@ -297,6 +301,9 @@ func filme(nome: String) -> void:
 				await le(p[1])
 			"luta":
 				await le(2.2)
+				for i in 12:
+					await drv.press("confirm")
+					await wait(0.35)
 				await wait(p[1])
 	print("FIM ", nome, " ", tree.current_scene.name)
 	tree.quit(0)

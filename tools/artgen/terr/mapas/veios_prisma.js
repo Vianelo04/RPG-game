@@ -32,8 +32,8 @@
     });
     S.agua = { cores: ['#0a3054', '#0e5078', '#188496', '#48d0cc', '#d0fff4'], brilho: 1.3, vel: 0.85, malha: 1.1, clarao: ['#2cc8d8', 0.24] }; S.flow = K.rio([[[[23.5, 31], [23.2, 35]], 1.2, 0.5], [[[43.5, 31], [44, 35]], 1.2, 0.5]]);
     K.stairs(S, 32, 12, 3, 1, RB); K.stairs(S, 32, 27, 3, 3, RB);
-    K.deck(S, 32, 34, 3, 5, true); K.deck(S, 32, 45, 3, 5, true); K.deck(S, 22, 32, 3, 2, true); K.deck(S, 43, 32, 3, 2, true);
-    { const FA = ['#14507a', '#38a4b8', '#70dcd8', '#b0fff4', '#f0fffc']; K.fall(S, 22.8, 1.8, 29.3 * T, 190, FA); K.fall(S, 42.7, 1.8, 29.3 * T, 190, FA); S.brilho(23.7 * T, 30 * T, 'menta', 200); S.brilho(43.6 * T, 30 * T, 'menta', 200); }
+    K.deck(S, 32, 34, 3, 5, true); K.deck(S, 32, 45, 3, 5, true); K.deck(S, 22, 34, 3, 2, false); K.deck(S, 43, 34, 3, 2, false);
+    { const FA = ['#14507a', '#38a4b8', '#70dcd8', '#b0fff4', '#f0fffc']; K.fall(S, 22.8, 1.5, 31.3 * T, 176, FA); K.fall(S, 43, 1.5, 31.3 * T, 176, FA); S.brilho(23.7 * T, 32.5 * T, 'menta', 200); S.brilho(43.6 * T, 32.5 * T, 'menta', 200); }
     const livre = (x, y) => S.cells[y] && ',.'.includes(S.cells[y][x]), cr = (x, y, w, h, c, s, n) => { if (livre(x, y)) K.cristalao(S, x, y, w, h, c, s, undefined, n); };
     [[15, 18, 130, 200, 'carmim', 70], [2, 41, 150, 230, 'carmim', 71], [64, 41, 150, 230, 'anil', 72], [19, 39, 110, 170, 'menta', 73], [20, 62, 110, 170, 'ambar', 74], [48, 61, 120, 180, 'violeta', 75], [21, 80, 140, 220, 'violeta', 76], [45, 80, 120, 190, 'anil', 77], [24, 7, 90, 120, 'violeta', 1], [42, 6, 70, 90, 'anil', 2], [25, 9, 40, 46, 'menta', 3], [41, 10, 50, 60, 'violeta', 4],
       [20, 18, 70, 96, 'anil', 5], [47, 18, 84, 120, 'violeta', 6], [25, 14, 50, 60, 'menta', 7], [41, 14, 50, 70, 'carmim', 8], [22, 24, 46, 54, 'violeta', 9], [46, 23, 50, 60, 'anil', 10], [28, 25, 36, 40, 'menta', 11], [5, 17, 90, 130, 'carmim', 12], [16, 22, 50, 64, 'violeta', 13], [6, 22, 44, 50, 'anil', 14], [62, 19, 90, 134, 'anil', 15], [51, 16, 50, 64, 'menta', 16], [60, 22, 44, 54, 'violeta', 17],
