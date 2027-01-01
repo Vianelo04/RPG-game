@@ -54,7 +54,7 @@
     for (const q of [[26, 41], [40, 44], [24, 44], [43, 41], [33, 47], [51, 61], [56, 39]]) { if (S.cells[q[1]][q[0]] === 'W') { K.lily(S, q[0] * T + 20, q[1] * T + 20, 14, true); S.brilho(q[0] * T + 20, q[1] * T + 20, 'menta', 120); } }
     for (const q of [[27, 38, 210], [40, 38, 210], [27, 46, 210], [40, 46, 210], [57.5, 40.5, 220], [53, 61.5, 180], [38.6, 80.6, 150]]) S.brilho(q[0] * T, q[1] * T, 'menta', q[2]);
     [[35, 5], [36, 21], [28, 62.9], [11, 41]].forEach(() => 0);
-    K.assenta(S, { p: ['#241e3e', '#3a3260', '#565084', '#7a78ac', '#b0b8e0'], musgo: ['#26585a', '#46887e', '#7cd8b8'], onda: '#a0fff0', corda: ['#3a3260', '#7a68a8', '#c8b0f0'], ponta: ['#2ca4b4', '#5cd8d0', '#d8fff8'] });
+    K.assenta(S, { chao: 'pedra', p: ['#241e3e', '#3a3260', '#565084', '#7a78ac', '#b0b8e0'], musgo: ['#26585a', '#46887e', '#7cd8b8'], onda: '#a0fff0', corda: ['#3a3260', '#7a68a8', '#c8b0f0'], ponta: ['#2ca4b4', '#5cd8d0', '#d8fff8'] });
     Object.keys(K.pecasVivas).forEach((n) => S.viva(n));
     S.seal();
     return S;

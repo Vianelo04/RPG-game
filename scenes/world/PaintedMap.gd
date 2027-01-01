@@ -59,7 +59,7 @@ static func build(w: Node) -> void:
 				w.ground_sprite.add_child(_critter(c, k, 1.0 / k))
 	if d.get("water", false):
 		var mask: Texture2D = load(DIR % [id, "agua"])
-		w.ground_sprite.add_child(PaintedFx.liquid(size, mask, ag))
+		w.ground_sprite.add_child(PaintedFx.liquid(size, mask, ag, load(DIR % [id, "reflexo"]) if ag.has("reflexo") else null))
 	for cy in int(ceilf(size.y / CHUNK)):
 		for cx in int(ceilf(size.x / CHUNK)):
 			var g := Sprite2D.new()
