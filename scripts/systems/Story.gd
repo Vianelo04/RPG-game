@@ -2,7 +2,7 @@ class_name Story
 extends RefCounted
 
 const ABILITY := {"push": "brann", "lock": "sef", "seal": "mira", "switch": "kael", "crack": "tova"}
-const LOCKED_AT_START := ["ult_brann", "ult_sef", "ult_mira", "ult_kael", "ult_tova", "combo_muralha_em_brasa", "combo_emboscada", "combo_aco_sagrado", "combo_forja_da_aurora", "combo_lamina_sombra", "combo_luz_guia", "combo_flecha_forjada", "combo_martelo_aurora"]
+const LOCKED_AT_START := ["ult_brann", "ult_sef", "ult_mira", "ult_kael", "ult_tova", "combo_muralha_em_brasa", "combo_emboscada", "combo_aco_sagrado", "combo_forja_da_aurora", "combo_lamina_sombra", "combo_luz_guia", "combo_flecha_forjada", "combo_martelo_aurora", "ult_varrick", "combo_ordem_recusada"]
 const FRAGMENTS := ["frag_costa", "frag_vale", "frag_ermo"]
 
 

@@ -158,7 +158,15 @@
   "e_tufao": "res://assets/illus/skill_e_tufao.png",
   "e_garras_rainha": "res://assets/illus/skill_e_garras_rainha.png",
   "e_chuva_flechas": "res://assets/illus/skill_e_chuva_flechas.png",
-  "e_lanca_aldren": "res://assets/illus/skill_e_lanca_aldren.png"
+  "e_lanca_aldren": "res://assets/illus/skill_e_lanca_aldren.png",
+  "varrick_corte_rubro": "res://assets/illus/skill_e_varrick_corte_rubro.png",
+  "varrick_voz_comando": "res://assets/illus/skill_e_varrick_ordem.png",
+  "varrick_sentenca": "res://assets/illus/skill_e_varrick_execucao.png",
+  "varrick_na_frente": "res://assets/illus/skill_brann_muralha.png",
+  "varrick_ponto_fraco": "res://assets/illus/skill_brann_quebra_armadura.png",
+  "varrick_nao": "res://assets/illus/skill_brann_juramento.png",
+  "varrick_quebra_linha": "res://assets/illus/skill_tova_redemoinho.png",
+  "varrick_marcha": "res://assets/illus/skill_brann_rugido.png"
  },
  "combos": {
   "muralha_em_brasa": "res://assets/illus/combo_muralha_em_brasa.png",

@@ -3,6 +3,7 @@ extends Control
 
 const BAND_Y := 96.0
 const BAND_H := 132.0
+const BATTLER := "battler:"
 
 var _lines: Array = []
 var _t := 0.0
@@ -54,8 +55,9 @@ func _run(ids: Array, title: String, name_text: String, accent: Color, expr: Str
 	var n := maxi(1, ids.size())
 	for i in ids.size():
 		var id := str(ids[i])
-		var tex := Art.portrait(id, expr)
-		var hd := Art.has_hd_portrait(id)
+		var beast := id.begins_with(BATTLER)
+		var tex := BattleHud.face(id.trim_prefix(BATTLER), true, 128) if beast else Art.portrait(id, expr)
+		var hd := beast or Art.has_hd_portrait(id)
 		var holder := Control.new()
 		holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var tr := TextureRect.new()

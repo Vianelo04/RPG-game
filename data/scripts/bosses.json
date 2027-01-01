@@ -1,0 +1,435 @@
+{
+ "ev_varrick_ruinas": [
+  {
+   "narrate": {
+    "pt": "Passos pesados na escadaria. Varrick aparece sem armadura e sem espada, com as mãos amarradas à frente do corpo.",
+    "en": "Heavy steps on the stairway. Varrick appears without armor or sword, his hands tied in front of him.",
+    "it": "Passi pesanti sulla scalinata. Varrick appare senza armatura e senza spada, le mani legate davanti a sé.",
+    "es": "Pasos pesados en la escalinata. Varrick aparece sin armadura ni espada, con las manos atadas por delante.",
+    "ja": "石段に重い足音。鎧も剣もないヴァリックが、体の前で両手を縛られて現れた。"
+   }
+  },
+  {
+   "say": "brann",
+   "expr": "angry",
+   "text": {
+    "pt": "Mais um passo e eu esqueço que larguei a farda.",
+    "en": "One more step and I forget I quit the uniform.",
+    "it": "Un altro passo e mi scordo di aver lasciato la divisa.",
+    "es": "Un paso más y olvido que dejé el uniforme.",
+    "ja": "もう一歩来てみろ。軍服を捨てたことを忘れるぞ。"
+   }
+  },
+  {
+   "say": "varrick",
+   "expr": "neutral",
+   "text": {
+    "pt": "Vale Fundo me fez perguntas por dois dias. Depois a Dalva disse que cela é descanso, e que descanso eu não ganhei. Mandou eu subir, olhar na cara quem me dava as ordens, e voltar para contar.",
+    "en": "Deepvale asked me questions for two days. Then Dalva said a cell is rest, and I hadn't earned any. She sent me up here to look the one who gave me orders in the face, and come back to tell them.",
+    "it": "Valle Fondo mi ha fatto domande per due giorni. Poi Dalva ha detto che la cella è riposo, e che io il riposo non me lo sono guadagnato. Mi ha mandato quassù a guardare in faccia chi mi dava gli ordini, e a tornare per raccontarlo.",
+    "es": "Valle Hondo me hizo preguntas durante dos días. Luego Dalva dijo que una celda es descanso, y que yo no me lo había ganado. Me mandó subir, mirar a la cara a quien me daba las órdenes y volver para contarlo.",
+    "ja": "深谷村は二日間、私に問い続けた。それからダルヴァが言った。牢は休む場所だ、お前に休む資格はないと。登って、命令していた者の顔を見て、戻って報告しろとな。"
+   }
+  },
+  {
+   "say": "brann",
+   "expr": "angry",
+   "text": {
+    "pt": "Eu não te perdoo.",
+    "en": "I don't forgive you.",
+    "it": "Io non ti perdono.",
+    "es": "Yo no te perdono.",
+    "ja": "俺はお前を許さねえ。"
+   }
+  },
+  {
+   "say": "varrick",
+   "expr": "neutral",
+   "text": {
+    "pt": "Eu não pedi.",
+    "en": "I didn't ask.",
+    "it": "Non l'ho chiesto.",
+    "es": "No lo pedí.",
+    "ja": "頼んでいない。"
+   }
+  },
+  {
+   "choice": [
+    {
+     "text": {
+      "pt": "Soltar as mãos dele",
+      "en": "Untie his hands",
+      "it": "Slegargli le mani",
+      "es": "Soltarle las manos",
+      "ja": "手をほどく"
+     },
+     "then": [
+      {
+       "flag": "varrick_solto"
+      },
+      {
+       "narrate": {
+        "pt": "{hero} corta a corda. Varrick olha para os próprios pulsos como se fossem de outra pessoa.",
+        "en": "{hero} cuts the rope. Varrick looks at his own wrists as if they belonged to someone else.",
+        "it": "{hero} taglia la corda. Varrick si guarda i polsi come se fossero di un altro.",
+        "es": "{hero} corta la cuerda. Varrick se mira las muñecas como si fueran de otra persona.",
+        "ja": "{hero}が縄を切った。ヴァリックは、他人のものを見るように自分の手首を見つめる。"
+       }
+      },
+      {
+       "say": "varrick",
+       "expr": "surprised",
+       "text": {
+        "pt": "Isso é um erro, garoto.",
+        "en": "This is a mistake, boy.",
+        "it": "È un errore, ragazzo.",
+        "es": "Esto es un error, chico.",
+        "ja": "これは間違いだぞ、小僧。"
+       }
+      },
+      {
+       "say": "aren",
+       "expr": "determined",
+       "text": {
+        "pt": "Então me prove que é. Ou me prove que não é.",
+        "en": "Then prove me wrong. Or prove me right.",
+        "it": "Allora dimostrami che lo è. O che non lo è.",
+        "es": "Entonces demuéstrame que lo es. O que no lo es.",
+        "ja": "じゃあ証明してよ。間違いだったって。それか、間違いじゃなかったって。"
+       }
+      }
+     ]
+    },
+    {
+     "text": {
+      "pt": "Deixar as mãos amarradas",
+      "en": "Leave his hands tied",
+      "it": "Lasciargli le mani legate",
+      "es": "Dejarle las manos atadas",
+      "ja": "縛ったままにする"
+     },
+     "then": [
+      {
+       "say": "varrick",
+       "expr": "neutral",
+       "text": {
+        "pt": "Justo. Eu teria amarrado mais forte.",
+        "en": "Fair. I'd have tied it tighter.",
+        "it": "Giusto. Io avrei stretto di più.",
+        "es": "Justo. Yo habría apretado más.",
+        "ja": "妥当だ。私ならもっときつく縛る。"
+       }
+      },
+      {
+       "narrate": {
+        "pt": "Uma laje cede sob os pés do grupo. Varrick segura {hero} pela gola com as duas mãos presas e não larga. Brann olha para aquilo, resmunga um palavrão e corta a corda.",
+        "en": "A slab gives way under the group. Varrick catches {hero} by the collar with both bound hands and does not let go. Brann stares, mutters a curse and cuts the rope.",
+        "it": "Una lastra cede sotto il gruppo. Varrick afferra {hero} per il colletto con le due mani legate e non molla. Brann guarda, borbotta un'imprecazione e taglia la corda.",
+        "es": "Una losa cede bajo el grupo. Varrick agarra a {hero} del cuello con las dos manos atadas y no lo suelta. Brann lo mira, masculla una maldición y corta la cuerda.",
+        "ja": "足元の石板が崩れた。ヴァリックは縛られた両手で{hero}の襟をつかみ、放さない。ブランはそれを見て悪態をつき、縄を切った。"
+       }
+      },
+      {
+       "say": "brann",
+       "expr": "angry",
+       "text": {
+        "pt": "Amarrado ele só serve de peso. Se correr, eu corro mais.",
+        "en": "Tied up he's just dead weight. If he runs, I run faster.",
+        "it": "Legato è solo un peso. Se scappa, io corro di più.",
+        "es": "Atado solo es un peso. Si corre, yo corro más.",
+        "ja": "縛ってちゃただの荷物だ。逃げたら俺の方が速い。"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "if": {
+    "party": "tova"
+   },
+   "then": [
+    {
+     "say": "tova",
+     "expr": "happy",
+     "text": {
+      "pt": "HAHA! O capitão da martelada! Deixa eu ver o queixo... ainda está torto! Que orgulho.",
+      "en": "HAHA! The captain I hammered! Let me see that chin... still crooked! I'm so proud.",
+      "it": "HAHA! Il capitano della martellata! Fammi vedere il mento... ancora storto! Che orgoglio.",
+      "es": "¡JAJA! ¡El capitán del martillazo! Déjame ver la barbilla... ¡sigue torcida! Qué orgullo.",
+      "ja": "ハハッ！あたしが金槌で殴った隊長だ！あごを見せな……まだ曲がってる！誇らしいねえ。"
+     }
+    }
+   ]
+  },
+  {
+   "guest": "varrick"
+  },
+  {
+   "flag": "varrick_guest"
+  }
+ ],
+ "ev_varrick_fica": [
+  {
+   "narrate": {
+    "pt": "Varrick continua olhando para o pedaço de céu por onde a voz foi embora.",
+    "en": "Varrick keeps staring at the patch of sky where the voice went.",
+    "it": "Varrick continua a fissare il pezzo di cielo da cui la voce se n'è andata.",
+    "es": "Varrick sigue mirando el trozo de cielo por donde se fue la voz.",
+    "ja": "ヴァリックは、声が去っていった空の一角を見つめ続けている。"
+   }
+  },
+  {
+   "say": "varrick",
+   "expr": "sad",
+   "text": {
+    "pt": "Cinco anos eu chamei aquilo de ordem. Era só alguém que sabia o nome da minha filha.",
+    "en": "Five years I called that order. It was only someone who knew my daughter's name.",
+    "it": "Per cinque anni l'ho chiamato ordine. Era solo qualcuno che sapeva il nome di mia figlia.",
+    "es": "Cinco años lo llamé orden. Solo era alguien que sabía el nombre de mi hija.",
+    "ja": "五年間、あれを秩序と呼んできた。ただ、娘の名を知っている者がいただけだった。"
+   }
+  },
+  {
+   "say": "lyra",
+   "expr": "sad",
+   "text": {
+    "pt": "Ele sabia o meu também. Ele decora o nome de todo mundo. É isso que assusta.",
+    "en": "He knew mine too. He learns everyone's name. That's what is frightening.",
+    "it": "Sapeva anche il mio. Impara il nome di tutti. È questo che fa paura.",
+    "es": "También sabía el mío. Se aprende el nombre de todos. Eso es lo que asusta.",
+    "ja": "私の名前も知ってた。あの人はみんなの名前を覚えるの。それが怖いのよ。"
+   }
+  },
+  {
+   "say": "varrick",
+   "expr": "determined",
+   "text": {
+    "pt": "Brann disse não com uma tocha na mão e trinta homens olhando. Eu nunca disse. Nem ao rei, nem àquela voz. ...Não. Pronto. Saiu.",
+    "en": "Brann said no with a torch in his hand and thirty men watching. I never said it. Not to the king, not to that voice. ...No. There. It's out.",
+    "it": "Brann ha detto no con una torcia in mano e trenta uomini a guardare. Io non l'ho mai detto. Né al re, né a quella voce. ...No. Ecco. È uscito.",
+    "es": "Brann dijo no con una antorcha en la mano y treinta hombres mirando. Yo nunca lo dije. Ni al rey, ni a esa voz. ...No. Ya está. Salió.",
+    "ja": "ブランは松明を手に、三十人の目の前で「否」と言った。私は一度も言わなかった。王にも、あの声にもだ。……否。よし、言えた。"
+   }
+  },
+  {
+   "say": "brann",
+   "expr": "neutral",
+   "text": {
+    "pt": "Demorou.",
+    "en": "Took you long enough.",
+    "it": "Ce ne hai messo.",
+    "es": "Tardaste.",
+    "ja": "遅えよ。"
+   }
+  },
+  {
+   "say": "varrick",
+   "expr": "neutral",
+   "text": {
+    "pt": "Demorou trinta casas. Quando isto acabar, eu volto e respondo por cada uma. Até lá, alguém tem que ficar na frente.",
+    "en": "It took thirty houses. When this is over, I'll go back and answer for each one. Until then, someone has to stand in front.",
+    "it": "Ci ho messo trenta case. Quando sarà finita, torno e rispondo di ognuna. Fino ad allora, qualcuno deve stare davanti.",
+    "es": "Tardé treinta casas. Cuando esto acabe, vuelvo y respondo por cada una. Hasta entonces, alguien tiene que ponerse delante.",
+    "ja": "三十軒分、遅かった。これが終わったら戻って、一軒ずつ償う。それまでは、誰かが前に立たねばならん。"
+   }
+  },
+  {
+   "say": "brann",
+   "expr": "smirk",
+   "text": {
+    "pt": "Na frente é o meu lugar. Fica do lado. E se der uma ordem, eu te jogo da escada.",
+    "en": "Front is my spot. Stand beside me. And if you give one order, I'll throw you down the stairs.",
+    "it": "Davanti è il mio posto. Stammi di fianco. E se dai un ordine, ti butto giù dalle scale.",
+    "es": "Delante es mi sitio. Ponte al lado. Y si das una orden, te tiro por la escalera.",
+    "ja": "前は俺の場所だ。お前は横にいろ。命令なんかしたら、階段から突き落とすぞ。"
+   }
+  },
+  {
+   "say": "varrick",
+   "expr": "smirk",
+   "text": {
+    "pt": "Entendido. Sargento.",
+    "en": "Understood. Sergeant.",
+    "it": "Ricevuto. Sergente.",
+    "es": "Entendido. Sargento.",
+    "ja": "了解した。軍曹。"
+   }
+  },
+  {
+   "join": "varrick"
+  },
+  {
+   "flag": "varrick_joined"
+  },
+  {
+   "flag": "ult_varrick"
+  },
+  {
+   "flag": "combo_ordem_recusada"
+  },
+  {
+   "journal": "j_varrick"
+  },
+  {
+   "fame": 5
+  }
+ ],
+ "ev_varrick_tardio": [
+  {
+   "narrate": {
+    "pt": "No primeiro degrau, um homem sem armadura espera sentado. É Varrick. Vale Fundo o mandou subir, olhar na cara quem lhe dava as ordens, e voltar para contar.",
+    "en": "On the first step a man without armor sits waiting. It's Varrick. Deepvale sent him up to look the one who gave him orders in the face, and come back to tell them.",
+    "it": "Sul primo gradino un uomo senza armatura aspetta seduto. È Varrick. Valle Fondo lo ha mandato a guardare in faccia chi gli dava gli ordini, e a tornare per raccontarlo.",
+    "es": "En el primer escalón, un hombre sin armadura espera sentado. Es Varrick. Valle Hondo lo mandó subir, mirar a la cara a quien le daba las órdenes y volver para contarlo.",
+    "ja": "最初の段に、鎧のない男が座って待っていた。ヴァリックだ。深谷村が彼を送り出した。命令していた者の顔を見て、戻って報告しろと。"
+   }
+  },
+  {
+   "say": "varrick",
+   "expr": "neutral",
+   "text": {
+    "pt": "Aquela voz deixava chá na porta da minha filha. Eu obedeci por cinco anos. Hoje eu vim dizer não.",
+    "en": "That voice left tea at my daughter's door. I obeyed it for five years. Today I came to say no.",
+    "it": "Quella voce lasciava il tè alla porta di mia figlia. Le ho obbedito per cinque anni. Oggi sono venuto a dire no.",
+    "es": "Esa voz dejaba té en la puerta de mi hija. La obedecí cinco años. Hoy vine a decir que no.",
+    "ja": "あの声は、娘の部屋の前に茶を置いていった。五年間従った。今日は「否」と言いに来た。"
+   }
+  },
+  {
+   "say": "brann",
+   "expr": "neutral",
+   "text": {
+    "pt": "Eu não te perdoo. ...Fica do meu lado, onde eu possa te ver.",
+    "en": "I don't forgive you. ...Stand beside me, where I can see you.",
+    "it": "Non ti perdono. ...Stammi di fianco, dove posso vederti.",
+    "es": "No te perdono. ...Ponte a mi lado, donde pueda verte.",
+    "ja": "許しちゃいねえ。……俺の横にいろ。見えるところにな。"
+   }
+  },
+  {
+   "join": "varrick"
+  },
+  {
+   "flag": "varrick_joined"
+  },
+  {
+   "flag": "ult_varrick"
+  },
+  {
+   "flag": "combo_ordem_recusada"
+  },
+  {
+   "journal": "j_varrick"
+  },
+  {
+   "fame": 5
+  }
+ ],
+ "ev_varrick_caelum": [
+  {
+   "if": {
+    "flag": "varrick_joined"
+   },
+   "then": [
+    {
+     "say": "varrick",
+     "expr": "determined",
+     "text": {
+      "pt": "Eu obedeci a essa voz por cinco anos. Hoje eu respondo.",
+      "en": "I obeyed that voice for five years. Today I answer it.",
+      "it": "Ho obbedito a quella voce per cinque anni. Oggi le rispondo.",
+      "es": "Obedecí a esa voz cinco años. Hoy le respondo.",
+      "ja": "五年間、その声に従ってきた。今日は返事をする。"
+     }
+    },
+    {
+     "say": "caelum_herald",
+     "expr": "sad",
+     "text": {
+      "pt": "Capitão. Eu só queria que o senhor parasse de sofrer.",
+      "en": "Captain. I only wanted you to stop suffering.",
+      "it": "Capitano. Volevo solo che smettesse di soffrire.",
+      "es": "Capitán. Yo solo quería que dejara de sufrir.",
+      "ja": "隊長。私はただ、あなたの苦しみを止めたかった。"
+     }
+    },
+    {
+     "say": "varrick",
+     "expr": "sad",
+     "text": {
+      "pt": "Eu sei. Foi assim que o senhor me convenceu. Mas a dor era minha. Era o que eu tinha dela.",
+      "en": "I know. That's how you convinced me. But the pain was mine. It was what I had left of her.",
+      "it": "Lo so. È così che mi ha convinto. Ma il dolore era mio. Era ciò che mi restava di lei.",
+      "es": "Lo sé. Así me convenció. Pero el dolor era mío. Era lo que me quedaba de ella.",
+      "ja": "わかっている。だから説き伏せられた。だが、あの痛みは私のものだ。娘が残してくれたものだった。"
+     }
+    }
+   ]
+  }
+ ],
+ "ev_varrick_epilogo": [
+  {
+   "if": {
+    "flag": "varrick_joined"
+   },
+   "then": [
+    {
+     "say": "varrick",
+     "expr": "neutral",
+     "text": {
+      "pt": "Vale Fundo está esperando. São trinta portas. Vou bater em uma por dia.",
+      "en": "Deepvale is waiting. Thirty doors. I'll knock on one a day.",
+      "it": "Valle Fondo aspetta. Sono trenta porte. Busserò a una al giorno.",
+      "es": "Valle Hondo espera. Son treinta puertas. Llamaré a una por día.",
+      "ja": "深谷村が待っている。三十の扉だ。一日に一軒ずつ、戸を叩く。"
+     }
+    },
+    {
+     "say": "brann",
+     "expr": "neutral",
+     "text": {
+      "pt": "E depois da trigésima?",
+      "en": "And after the thirtieth?",
+      "it": "E dopo la trentesima?",
+      "es": "¿Y después de la trigésima?",
+      "ja": "三十軒目のあとは？"
+     }
+    },
+    {
+     "say": "varrick",
+     "expr": "neutral",
+     "text": {
+      "pt": "Depois eu conserto telhados. A Dalva já escolheu o primeiro.",
+      "en": "Then I fix roofs. Dalva has already picked the first one.",
+      "it": "Poi riparo tetti. Dalva ha già scelto il primo.",
+      "es": "Después arreglo tejados. Dalva ya eligió el primero.",
+      "ja": "それからは屋根を直す。ダルヴァが最初の一軒をもう決めた。"
+     }
+    },
+    {
+     "say": "brann",
+     "expr": "smirk",
+     "text": {
+      "pt": "Eu levo os pregos. ...Não é perdão.",
+      "en": "I'll bring the nails. ...It's not forgiveness.",
+      "it": "Io porto i chiodi. ...Non è perdono.",
+      "es": "Yo llevo los clavos. ...No es perdón.",
+      "ja": "釘は俺が持っていく。……許したわけじゃねえぞ。"
+     }
+    },
+    {
+     "say": "varrick",
+     "expr": "happy",
+     "text": {
+      "pt": "Eu sei. São pregos.",
+      "en": "I know. It's nails.",
+      "it": "Lo so. Sono chiodi.",
+      "es": "Lo sé. Son clavos.",
+      "ja": "わかっている。釘だ。"
+     }
+    }
+   ]
+  }
+ ]
+}

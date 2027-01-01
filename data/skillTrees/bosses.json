@@ -1,0 +1,84 @@
+{
+ "varrick": [
+  {
+   "skill": "varrick_corte_rubro",
+   "req": {
+    "level": 1,
+    "skills": []
+   },
+   "cost": 0,
+   "starter": true
+  },
+  {
+   "skill": "varrick_na_frente",
+   "req": {
+    "level": 1,
+    "skills": []
+   },
+   "cost": 0,
+   "starter": true
+  },
+  {
+   "skill": "varrick_voz_comando",
+   "req": {
+    "level": 8,
+    "skills": []
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "varrick_quebra_linha",
+   "req": {
+    "level": 12,
+    "skills": [
+     "varrick_corte_rubro"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "varrick_ponto_fraco",
+   "req": {
+    "level": 16,
+    "skills": []
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "varrick_marcha",
+   "req": {
+    "level": 18,
+    "skills": [
+     "varrick_voz_comando"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "varrick_sentenca",
+   "req": {
+    "level": 22,
+    "skills": [
+     "varrick_ponto_fraco"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  },
+  {
+   "skill": "varrick_nao",
+   "req": {
+    "level": 26,
+    "skills": [
+     "varrick_sentenca"
+    ]
+   },
+   "cost": 1,
+   "starter": false
+  }
+ ]
+}

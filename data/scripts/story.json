@@ -659,6 +659,66 @@
    ]
   },
   {
+   "if": {
+    "flag": "alfa_defeated"
+   },
+   "then": [
+    {
+     "narrate": {
+      "pt": "Um uivo sobe do Bosque Sussurrante. O velho Alfa, sem um grão de cinza no pelo, senta no primeiro degrau com três lobos jovens. Ninguém vai subir atrás de vocês.",
+      "en": "A howl rises from the Whispering Woods. The old Alpha, not a speck of ash in his fur, sits on the first step with three young wolves. No one will come up behind you.",
+      "it": "Un ululato sale dal Bosco Sussurrante. Il vecchio Alfa, senza un granello di cenere nel pelo, si siede sul primo gradino con tre giovani lupi. Nessuno salirà alle vostre spalle.",
+      "es": "Un aullido sube del Bosque Susurrante. El viejo Alfa, sin una mota de ceniza en el pelaje, se sienta en el primer escalón con tres lobos jóvenes. Nadie subirá detrás de ustedes.",
+      "ja": "ささやきの森から遠吠えが響く。毛に灰ひとつない老いたアルファが、三匹の若い狼と最初の段に座る。背後から登ってくる者は、もういない。"
+     }
+    },
+    {
+     "give": {
+      "item": "pocao_maior",
+      "count": 1
+     }
+    }
+   ]
+  },
+  {
+   "if": {
+    "flag": "mao_torta_derrotado"
+   },
+   "then": [
+    {
+     "narrate": {
+      "pt": "Um barco de contrabando encosta com treze lanternas acesas na proa. Mão-Torta está no leme, algemado a um guarda do porto. \"Hoje ninguém fica no escuro!\", ele grita. \"E é de graça. Só hoje.\"",
+      "en": "A smuggling boat pulls in with thirteen lanterns lit at the bow. Crookhand is at the helm, handcuffed to a port guard. \"Nobody stays in the dark tonight!\" he shouts. \"And it's free. Just tonight.\"",
+      "it": "Una barca di contrabbando accosta con tredici lanterne accese a prua. Manostorta è al timone, ammanettato a una guardia del porto. \"Oggi nessuno resta al buio!\", grida. \"Ed è gratis. Solo oggi.\"",
+      "es": "Un barco de contrabando atraca con trece faroles encendidos en la proa. Manotuerta va al timón, esposado a un guardia del puerto. \"¡Hoy nadie se queda a oscuras!\", grita. \"Y es gratis. Solo hoy.\"",
+      "ja": "密輸船が舳先に十三の灯りをともして着いた。舵を取るのは、港の衛兵と手錠でつながれたマン・トルタ。「今夜は誰も闇に残さねえ！」と叫ぶ。「しかもタダだ。今日だけな。」"
+     }
+    },
+    {
+     "give": {
+      "item": "eter",
+      "count": 1
+     }
+    }
+   ]
+  },
+  {
+   "if": {
+    "flag": "harpia_derrotada"
+   },
+   "then": [
+    {
+     "narrate": {
+      "pt": "A Rainha-Harpia plana sobre o santuário. Ao lado dela, um filhote desajeitado erra o rumo, bate numa coluna e tenta de novo. Kael ri pela primeira vez naquele dia.",
+      "en": "The Harpy Queen glides over the sanctuary. Beside her a clumsy chick drifts off course, bumps into a column and tries again. Kael laughs for the first time that day.",
+      "it": "La Regina Arpia plana sul santuario. Accanto a lei un pulcino maldestro sbaglia rotta, sbatte contro una colonna e ci riprova. Kael ride per la prima volta quel giorno.",
+      "es": "La Reina Arpía planea sobre el santuario. A su lado, un polluelo torpe pierde el rumbo, choca con una columna y vuelve a intentarlo. Kael ríe por primera vez ese día.",
+      "ja": "ハーピーの女王が聖域の上を滑空する。隣では不器用な雛がそれて柱にぶつかり、また羽ばたく。カエルがその日初めて笑った。"
+     }
+    }
+   ]
+  },
+  {
    "heal": true
   },
   {
@@ -1401,6 +1461,28 @@
    }
   },
   {
+   "say": "mao_torta",
+   "expr": "neutral",
+   "text": {
+    "pt": "Na Noite Cinzenta o farol apagou e treze dos meus ficaram no mar, gritando até não gritar mais. Eu jurei que nunca mais ia ficar no escuro. Esta luz é minha. Quem quiser, que compre.",
+    "en": "On the Grey Night the lighthouse went dark and thirteen of mine were left at sea, screaming until they stopped. I swore I'd never sit in the dark again. This light is mine. Anyone who wants some can pay.",
+    "it": "Nella Notte Grigia il faro si spense e tredici dei miei rimasero in mare, a gridare finché non gridarono più. Giurai che non sarei mai più rimasto al buio. Questa luce è mia. Chi la vuole, paghi.",
+    "es": "En la Noche Gris el faro se apagó y trece de los míos se quedaron en el mar, gritando hasta que dejaron de gritar. Juré que nunca más me quedaría a oscuras. Esta luz es mía. Quien la quiera, que pague.",
+    "ja": "灰色の夜、灯台が消えた。俺の手下が十三人、海に残された。叫んで、叫んで、やがて静かになった。二度と闇の中にはいねえと誓ったんだ。この光は俺のもんだ。欲しけりゃ買え。"
+   }
+  },
+  {
+   "say": "sef",
+   "expr": "sad",
+   "text": {
+    "pt": "Salina inteira está no escuro por causa disso, chefe.",
+    "en": "All of Salina is in the dark because of it, boss.",
+    "it": "Tutta Salina è al buio per colpa di questo, capo.",
+    "es": "Toda Salina está a oscuras por eso, jefe.",
+    "ja": "そのせいでサリーナ中が真っ暗なんだよ、親分。"
+   }
+  },
+  {
    "say": "sef",
    "expr": "determined",
    "text": {
@@ -1554,6 +1636,37 @@
     "it": "La luce... pensavo mi avrebbe reso ricco. Mi ha lasciato solo il freddo. Prendilo. Prendi quel maledetto frammento.",
     "es": "La luz... creí que me haría rico. Solo me dejó frío. Tómalo. Toma el maldito fragmento.",
     "ja": "光が……金持ちにしてくれると思った。寒さしか残らなかった。持ってけ。忌々しい欠片を持ってけ。"
+   }
+  },
+  {
+   "narrate": {
+    "pt": "Na tampa do cofre há catorze nomes riscados a faca. Treze têm um traço por cima. O último é \"Sef\", sem traço. Ao lado, uma xícara de barro com chá ainda morno.",
+    "en": "On the lid of the vault, fourteen names are carved with a knife. Thirteen are crossed out. The last one is \"Sef\", not crossed out. Beside it sits a clay cup, the tea still warm.",
+    "it": "Sul coperchio della cassaforte ci sono quattordici nomi incisi col coltello. Tredici sono barrati. L'ultimo è \"Sef\", non barrato. Accanto, una tazza di terracotta col tè ancora tiepido.",
+    "es": "En la tapa del cofre hay catorce nombres grabados a cuchillo. Trece están tachados. El último es \"Sef\", sin tachar. Al lado, una taza de barro con el té aún tibio.",
+    "ja": "金庫の蓋に、ナイフで刻まれた名前が十四。十三には線が引かれている。最後は「セフ」、線はない。その横に土の茶碗。お茶はまだ温かい。"
+   }
+  },
+  {
+   "say": "mao_torta",
+   "expr": "sad",
+   "text": {
+    "pt": "Um homem de voz mansa trouxe o chá. Disse que luz dividida é luz perdida. Foi o único que não riu quando eu contei dos treze.",
+    "en": "A soft-spoken man brought the tea. Said light shared is light lost. He was the only one who didn't laugh when I told him about the thirteen.",
+    "it": "Un uomo dalla voce mite ha portato il tè. Ha detto che la luce divisa è luce persa. È stato l'unico a non ridere quando gli ho raccontato dei tredici.",
+    "es": "Un hombre de voz mansa trajo el té. Dijo que luz compartida es luz perdida. Fue el único que no se rio cuando le conté lo de los trece.",
+    "ja": "穏やかな声の男が茶を持ってきた。分けた光は失う光だと言ってな。十三人の話をしても笑わなかったのは、あいつだけだ。"
+   }
+  },
+  {
+   "say": "sef",
+   "expr": "sad",
+   "text": {
+    "pt": "Isso explica você. Não desculpa.",
+    "en": "That explains you. It doesn't excuse you.",
+    "it": "Questo ti spiega. Non ti scusa.",
+    "es": "Eso te explica. No te disculpa.",
+    "ja": "あんたのことはわかった。でも、許す理由にはならないよ。"
    }
   },
   {
@@ -2154,6 +2267,26 @@
    }
   },
   {
+   "narrate": {
+    "pt": "As vigas do corpo dele ainda têm batentes de porta. Num deles, riscos de faca marcam a altura de uma criança, ano a ano.",
+    "en": "The beams of its body still have door frames on them. On one, knife marks track a child's height, year by year.",
+    "it": "Le travi del suo corpo hanno ancora gli stipiti delle porte. Su uno, tacche di coltello segnano l'altezza di un bambino, anno dopo anno.",
+    "es": "Las vigas de su cuerpo aún tienen marcos de puerta. En uno, muescas de cuchillo marcan la altura de un niño, año tras año.",
+    "ja": "その体の梁には、まだ戸口の枠が残っている。ひとつには、子どもの背丈を年ごとに刻んだナイフの跡。"
+   }
+  },
+  {
+   "say": "brann",
+   "expr": "hurt",
+   "text": {
+    "pt": "São as casas. As trinta. ...Ele não quer queimar ninguém. Quer que alguém lembre quem morava ali.",
+    "en": "It's the houses. All thirty. ...It doesn't want to burn anyone. It wants someone to remember who lived there.",
+    "it": "Sono le case. Tutte e trenta. ...Non vuole bruciare nessuno. Vuole che qualcuno ricordi chi ci viveva.",
+    "es": "Son las casas. Las treinta. ...No quiere quemar a nadie. Quiere que alguien recuerde quién vivía ahí.",
+    "ja": "家だ。三十軒ぜんぶだ。……誰かを焼きたいんじゃねえ。誰が住んでたか、覚えててほしいんだ。"
+   }
+  },
+  {
    "say": "brann",
    "expr": "determined",
    "text": {
@@ -2293,6 +2426,15 @@
   }
  ],
  "ev_colosso_fim": [
+  {
+   "narrate": {
+    "pt": "O colosso cai de joelhos, ainda em brasa. Brann larga o escudo, abre a lista de Ruy e lê em voz alta. Trinta nomes. A cada nome, uma brasa se apaga devagar, como quem enfim vai dormir.",
+    "en": "The colossus falls to its knees, still glowing. Brann drops his shield, opens Ruy's list and reads aloud. Thirty names. At each name an ember goes out, slowly, like someone finally falling asleep.",
+    "it": "Il colosso cade in ginocchio, ancora ardente. Brann lascia lo scudo, apre la lista di Ruy e legge ad alta voce. Trenta nomi. A ogni nome una brace si spegne piano, come chi finalmente va a dormire.",
+    "es": "El coloso cae de rodillas, aún al rojo. Brann suelta el escudo, abre la lista de Ruy y lee en voz alta. Treinta nombres. Con cada nombre se apaga una brasa, despacio, como quien por fin se duerme.",
+    "ja": "巨人が膝をつく。まだ赤く燃えたままだ。ブランは盾を置き、ルイの名簿を開いて読み上げた。三十の名前。ひとつ読むたびに、熾火がひとつ、ようやく眠りにつくようにゆっくりと消えていく。"
+   }
+  },
   {
    "narrate": {
     "pt": "O colosso se desfaz em pedra comum. O calor vai embora da pedreira como um suspiro. Entre os escombros, o fragmento continua morno.",
@@ -2618,6 +2760,26 @@
    }
   },
   {
+   "narrate": {
+    "pt": "Entre as penas há seis ovos. A cinza os transformou em vidro. As pedras-d'água estão encostadas neles, uma em cada, como quem tenta acordar alguém.",
+    "en": "Among the feathers lie six eggs. The ash has turned them to glass. The water-stones are pressed against them, one each, as if someone were trying to wake them.",
+    "it": "Tra le piume ci sono sei uova. La cenere le ha trasformate in vetro. Le pietre d'acqua sono appoggiate a esse, una per uovo, come per svegliare qualcuno.",
+    "es": "Entre las plumas hay seis huevos. La ceniza los volvió vidrio. Las piedras de agua están apoyadas en ellos, una en cada uno, como quien intenta despertar a alguien.",
+    "ja": "羽の間に卵が六つ。灰でガラスに変わっている。水石がひとつずつ、誰かを起こそうとするように寄せられていた。"
+   }
+  },
+  {
+   "say": "kael",
+   "expr": "surprised",
+   "text": {
+    "pt": "Ela não estava roubando água. Estava tentando acordar os filhos.",
+    "en": "She wasn't stealing water. She was trying to wake her children.",
+    "it": "Non rubava l'acqua. Cercava di svegliare i suoi figli.",
+    "es": "No estaba robando agua. Intentaba despertar a sus hijos.",
+    "ja": "水を盗んでたんじゃない。子どもたちを起こそうとしてたんだ。"
+   }
+  },
+  {
    "say": "kael",
    "expr": "neutral",
    "text": {
@@ -2759,11 +2921,31 @@
  "ev_harpia_fim": [
   {
    "narrate": {
-    "pt": "A rainha se desfaz em penas que o vento leva para o deserto. No ninho sobram as pedras-d'água da caravana e o fragmento, quente como areia ao meio-dia.",
-    "en": "The queen comes apart into feathers the wind carries off to the desert. In the nest remain the caravan's water-stones and the shard, warm as noon sand.",
-    "it": "La regina si disfa in piume che il vento porta nel deserto. Nel nido restano le pietre d'acqua della carovana e il frammento, caldo come la sabbia a mezzogiorno.",
-    "es": "La reina se deshace en plumas que el viento lleva al desierto. En el nido quedan las piedras de agua de la caravana y el fragmento, caliente como arena al mediodía.",
-    "ja": "女王は羽根となって砂漠へ散る。巣には隊商の水石と、真昼の砂のように温かい欠片が残る。"
+    "pt": "A rainha pousa sem forças, e o vento leva a cinza das penas dela para o deserto. Kael encosta uma pedra-d'água no menor dos ovos e espera. O vidro racha. Um bico aparece. A rainha inclina a cabeça e deixa a coroa, com o fragmento, aos pés dele.",
+    "en": "The queen lands, spent, and the wind carries the ash from her feathers out to the desert. Kael presses a water-stone to the smallest egg and waits. The glass cracks. A beak appears. The queen bows her head and leaves her crown, shard and all, at his feet.",
+    "it": "La regina si posa senza forze, e il vento porta via la cenere delle sue piume verso il deserto. Kael appoggia una pietra d'acqua all'uovo più piccolo e aspetta. Il vetro si crepa. Spunta un becco. La regina china la testa e lascia la corona, col frammento, ai suoi piedi.",
+    "es": "La reina se posa sin fuerzas, y el viento se lleva la ceniza de sus plumas hacia el desierto. Kael apoya una piedra de agua en el huevo más pequeño y espera. El vidrio se agrieta. Asoma un pico. La reina inclina la cabeza y deja la corona, con el fragmento, a sus pies.",
+    "ja": "女王は力尽きて降り立ち、風が羽の灰を砂漠へ運んでいく。カエルはいちばん小さな卵に水石を当て、待った。ガラスにひびが入り、くちばしがのぞく。女王は頭を垂れ、欠片のついた冠を彼の足元に置いた。"
+   }
+  },
+  {
+   "narrate": {
+    "pt": "Na beira do ninho há uma xícara de barro com chá ainda morno. Ninguém da caravana sobe até aqui.",
+    "en": "On the edge of the nest sits a clay cup, the tea still warm. No one from the caravan climbs this high.",
+    "it": "Sul bordo del nido c'è una tazza di terracotta col tè ancora tiepido. Nessuno della carovana sale fin quassù.",
+    "es": "En el borde del nido hay una taza de barro con el té aún tibio. Nadie de la caravana sube hasta aquí.",
+    "ja": "巣の縁に土の茶碗がひとつ。お茶はまだ温かい。隊商の者がここまで登ってくることはない。"
+   }
+  },
+  {
+   "say": "kael",
+   "expr": "sad",
+   "text": {
+    "pt": "Alguém disse a ela para não largar os filhos nunca. E ela segurou até virarem vidro. ...Conheço um pai assim.",
+    "en": "Someone told her never to let go of her children. And she held on until they turned to glass. ...I know a father like that.",
+    "it": "Qualcuno le ha detto di non lasciare mai i suoi figli. E lei li ha stretti finché sono diventati vetro. ...Conosco un padre così.",
+    "es": "Alguien le dijo que nunca soltara a sus hijos. Y los apretó hasta volverlos vidrio. ...Conozco a un padre así.",
+    "ja": "誰かが、絶対に子どもを放すなと言ったんだ。それで、ガラスになるまで抱きしめ続けた。……そういう父親を知ってる。"
    }
   },
   {

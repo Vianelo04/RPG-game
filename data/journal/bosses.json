@@ -1,0 +1,36 @@
+{
+ "j_guardioes": {
+  "id": "j_guardioes",
+  "title": {
+   "pt": "O Que Cada Um Guardava",
+   "en": "What Each of Them Guarded",
+   "it": "Ciò Che Ognuno Custodiva",
+   "es": "Lo Que Cada Uno Guardaba",
+   "ja": "それぞれが守っていたもの"
+  },
+  "text": {
+   "pt": "O Alfa guardava os filhotes. O golem, um posto que ninguém veio render. Mão-Torta, uma luz para não ouvir o mar. As casas de Vale Fundo, os nomes de quem morou nelas. A rainha, seis ovos de vidro. Varrick, a porta do quarto da filha. Eu achei que estava vencendo monstros. Caelum passou por cada um antes de mim, com uma xícara de chá, e disse: segure mais forte.",
+   "en": "The Alpha guarded his pups. The golem, a post no one came to relieve. Crookhand, a light so he wouldn't hear the sea. The houses of Deepvale, the names of those who lived in them. The queen, six eggs of glass. Varrick, the door to his daughter's room. I thought I was beating monsters. Caelum reached each of them before me, with a cup of tea, and said: hold on tighter.",
+   "it": "L'Alfa custodiva i cuccioli. Il golem, un posto a cui nessuno venne a dare il cambio. Manostorta, una luce per non sentire il mare. Le case di Valle Fondo, i nomi di chi ci aveva vissuto. La regina, sei uova di vetro. Varrick, la porta della stanza di sua figlia. Credevo di sconfiggere mostri. Caelum era passato da ognuno prima di me, con una tazza di tè, e aveva detto: stringi più forte.",
+   "es": "El Alfa guardaba a sus cachorros. El gólem, un puesto que nadie vino a relevar. Manotuerta, una luz para no oír el mar. Las casas de Valle Hondo, los nombres de quienes vivieron en ellas. La reina, seis huevos de vidrio. Varrick, la puerta del cuarto de su hija. Creí que estaba venciendo monstruos. Caelum pasó por cada uno antes que yo, con una taza de té, y dijo: aprieta más fuerte.",
+   "ja": "アルファは子狼を。ゴーレムは、誰も交代に来ない持ち場を。マン・トルタは、海の声を聞かずにすむ灯りを。深谷村の家々は、そこに住んだ人の名前を。女王はガラスの卵を六つ。ヴァリックは娘の部屋の扉を。僕は怪物を倒しているつもりだった。カエルムは僕より先にみんなを訪れ、お茶を一杯差し出して言ったんだ。もっと強く握りなさい、と。"
+  }
+ },
+ "j_varrick": {
+  "id": "j_varrick",
+  "title": {
+   "pt": "A Palavra Não",
+   "en": "The Word No",
+   "it": "La Parola No",
+   "es": "La Palabra No",
+   "ja": "「否」の一言"
+  },
+  "text": {
+   "pt": "Varrick vem com a gente. Brann não o perdoou, e ele não pediu. Os dois andam lado a lado sem se olhar, no mesmo passo. Acho que marcharam tanto tempo juntos que as pernas ainda lembram. Quando tudo acabar, ele volta para Vale Fundo e bate em trinta portas.",
+   "en": "Varrick is coming with us. Brann hasn't forgiven him, and he didn't ask. They walk side by side without looking at each other, in step. I think they marched together so long their legs still remember. When it's all over, he goes back to Deepvale to knock on thirty doors.",
+   "it": "Varrick viene con noi. Brann non lo ha perdonato, e lui non l'ha chiesto. Camminano fianco a fianco senza guardarsi, con lo stesso passo. Credo che abbiano marciato insieme così a lungo che le gambe se lo ricordano. Quando tutto sarà finito, tornerà a Valle Fondo a bussare a trenta porte.",
+   "es": "Varrick viene con nosotros. Brann no lo perdonó, y él no lo pidió. Caminan lado a lado sin mirarse, al mismo paso. Creo que marcharon tanto tiempo juntos que las piernas aún se acuerdan. Cuando todo acabe, volverá a Valle Hondo a llamar a treinta puertas.",
+   "ja": "ヴァリックが一緒に来る。ブランは許していないし、彼も頼まなかった。二人は目も合わせず、同じ歩調で並んで歩く。長いこと一緒に行進したから、足がまだ覚えているんだと思う。全部終わったら、彼は深谷村に戻って三十の扉を叩く。"
+  }
+ }
+}
