@@ -37,7 +37,7 @@
     for (let i = 0; i < 4; i++) shard(b, x + (H(i, 5, s) - 0.5) * w * 0.8, base, h * (0.16 + H(i, 6, s) * 0.14), 9, (H(i, 7, s) - 0.5) * 10, p, s + 20 + i);
     K.rochedo(b, x, base + 2, w * 0.86, 13, ST, s); outline(b, 0.6); b.ax = x; b.ay = base; return b;
   };
-  K.cristal = function (S, cx, cy, w, h, cor, s, cell, n) { const b = K.druso(w, h, C[cor], s, n), x = cx * T + 32, y = (cy + 1) * T - 8; S.put(b, x - b.ax, y - b.ay, b.ay); S.brilho(x, y - h * 0.5, cor, Math.round(h * 1.9)); if (cell !== null) S.cell(cx, cy, cell || 'x'); };
+  K.cristalao = function (S, cx, cy, w, h, cor, s, cell, n) { const b = K.druso(w, h, C[cor], s, n), x = cx * T + 32, y = (cy + 1) * T - 8; S.put(b, x - b.ax, y - b.ay, b.ay); S.brilho(x, y - h * 0.5, cor, Math.round(h * 1.9)); if (cell !== null) S.cell(cx, cy, cell || 'x'); };
 
   const base = (b, x, y, w) => { const h = 22; shadowEll(b, x + 4, y, w * 0.62, 9, '60'); b.ellipse(x, y - 4, w / 2, 9, null, (nx) => tone5(ST, -nx * 0.9 - 0.2)); for (let q = 0; q < h; q++) { const hw = w / 2 - 5 - (q > 4 && q < h - 5 ? 3 : 0); for (let k = -hw; k <= hw; k++) b.set(x + k, y - 6 - q + Math.sqrt(1 - (k / hw) * (k / hw)) * 5, q > h - 4 ? LAT[k < -hw * 0.2 ? 4 : 2] : tone5(ST, -k / hw * 0.95 + (q % 9 === 0 ? -0.5 : 0.05))); } b.ellipse(x, y - 6 - h, w / 2 - 4, 6, null, (nx, ny, d) => d > 0.78 ? LAT[nx < 0 ? 4 : 2] : ST[1]); };
   const buf = (w, h, ax, ay) => { const b = R.buf(w, h); b.ax = ax; b.ay = ay; return b; };

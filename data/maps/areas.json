@@ -1577,14 +1577,14 @@
     "id": "tecela",
     "battler": "tecela_prisma",
     "x": 33,
-    "y": 76,
+    "y": 79,
     "enemies": [],
     "luz": "branco",
     "scale": 0.72,
     "parado": true,
     "cena": "vp_chefe",
-    "visao": 3,
-    "perto": 2,
+    "visao": 4,
+    "perto": 3,
     "alcance": 99,
     "cond": {
      "not": {

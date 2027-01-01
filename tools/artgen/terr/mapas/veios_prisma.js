@@ -30,11 +30,11 @@
       }
       return 'rocha';
     });
-    S.liquid = K.agua(['#0d3a60', '#14507a', '#1c6a94', '#38a4b8', '#a8fff0'], 0.86);
+    S.agua = { cores: ['#0a3054', '#0e5078', '#188496', '#48d0cc', '#d0fff4'], brilho: 1.3, vel: 0.85, malha: 1.1, clarao: ['#2cc8d8', 0.24] }; S.flow = K.rio([[[[23.5, 31], [23.2, 35]], 1.2, 0.5], [[[43.5, 31], [44, 35]], 1.2, 0.5]]);
     K.stairs(S, 32, 12, 3, 1, RB); K.stairs(S, 32, 27, 3, 3, RB);
     K.deck(S, 32, 34, 3, 5, true); K.deck(S, 32, 45, 3, 5, true); K.deck(S, 22, 32, 3, 2, true); K.deck(S, 43, 32, 3, 2, true);
     { const FA = ['#14507a', '#38a4b8', '#70dcd8', '#b0fff4', '#f0fffc']; K.fall(S, 22.8, 1.8, 29.3 * T, 190, FA); K.fall(S, 42.7, 1.8, 29.3 * T, 190, FA); S.brilho(23.7 * T, 30 * T, 'menta', 200); S.brilho(43.6 * T, 30 * T, 'menta', 200); }
-    const livre = (x, y) => S.cells[y] && ',.'.includes(S.cells[y][x]), cr = (x, y, w, h, c, s, n) => { if (livre(x, y)) K.cristal(S, x, y, w, h, c, s, undefined, n); };
+    const livre = (x, y) => S.cells[y] && ',.'.includes(S.cells[y][x]), cr = (x, y, w, h, c, s, n) => { if (livre(x, y)) K.cristalao(S, x, y, w, h, c, s, undefined, n); };
     [[15, 18, 130, 200, 'carmim', 70], [2, 41, 150, 230, 'carmim', 71], [64, 41, 150, 230, 'anil', 72], [19, 39, 110, 170, 'menta', 73], [20, 62, 110, 170, 'ambar', 74], [48, 61, 120, 180, 'violeta', 75], [21, 80, 140, 220, 'violeta', 76], [45, 80, 120, 190, 'anil', 77], [24, 7, 90, 120, 'violeta', 1], [42, 6, 70, 90, 'anil', 2], [25, 9, 40, 46, 'menta', 3], [41, 10, 50, 60, 'violeta', 4],
       [20, 18, 70, 96, 'anil', 5], [47, 18, 84, 120, 'violeta', 6], [25, 14, 50, 60, 'menta', 7], [41, 14, 50, 70, 'carmim', 8], [22, 24, 46, 54, 'violeta', 9], [46, 23, 50, 60, 'anil', 10], [28, 25, 36, 40, 'menta', 11], [5, 17, 90, 130, 'carmim', 12], [16, 22, 50, 64, 'violeta', 13], [6, 22, 44, 50, 'anil', 14], [62, 19, 90, 134, 'anil', 15], [51, 16, 50, 64, 'menta', 16], [60, 22, 44, 54, 'violeta', 17],
       [17, 40, 64, 90, 'menta', 18], [50, 40, 64, 90, 'menta', 19], [20, 50, 76, 104, 'violeta', 20], [47, 50, 76, 104, 'anil', 21], [26, 33, 40, 46, 'menta', 22], [41, 34, 44, 52, 'violeta', 23], [30, 52, 40, 48, 'menta', 24], [37, 52, 40, 48, 'menta', 25], [29, 42, 40, 50, 'menta', 26], [37, 42, 46, 60, 'anil', 27],
@@ -54,6 +54,7 @@
     for (const q of [[26, 41], [40, 44], [24, 44], [43, 41], [33, 47], [51, 61], [56, 39]]) { if (S.cells[q[1]][q[0]] === 'W') { K.lily(S, q[0] * T + 20, q[1] * T + 20, 14, true); S.brilho(q[0] * T + 20, q[1] * T + 20, 'menta', 120); } }
     for (const q of [[27, 38, 210], [40, 38, 210], [27, 46, 210], [40, 46, 210], [57.5, 40.5, 220], [53, 61.5, 180], [38.6, 80.6, 150]]) S.brilho(q[0] * T, q[1] * T, 'menta', q[2]);
     [[35, 5], [36, 21], [28, 62.9], [11, 41]].forEach(() => 0);
+    K.assenta(S, { p: ['#241e3e', '#3a3260', '#565084', '#7a78ac', '#b0b8e0'], musgo: ['#26585a', '#46887e', '#7cd8b8'], onda: '#a0fff0', corda: ['#3a3260', '#7a68a8', '#c8b0f0'], ponta: ['#2ca4b4', '#5cd8d0', '#d8fff8'] });
     Object.keys(K.pecasVivas).forEach((n) => S.viva(n));
     S.seal();
     return S;

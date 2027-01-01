@@ -35,7 +35,7 @@
     S.tall('vald', 'statue', 35, 21, 0, 'O'); S.filt = null; K.candles(S, 33.9 * T, 21.2 * T, 9, 22.2 * T); K.sunflower(S, 36.7 * T, 21.1 * T);
     S.filt = K.semCor; const DT = ['#2a262a', '#3e383c', '#565054', '#726c70', '#969094']; [[23, 5, 1.2, 5], [48, 5, 1.1, 11], [53, 10, 1.1, 17], [30, 25, 1.1, 5], [42, 25, 1, 11], [28, 39, 1.2, 17], [43, 38, 1.1, 5], [4, 38, 1.1, 11], [56, 38, 1.2, 17], [68, 38, 1.1, 5], [23, 49, 1, 11], [30, 57, 1.1, 17], [41, 56, 1.1, 5], [58, 50, 1.2, 11], [66, 54, 1.1, 17], [2, 56, 1, 5], [70, 48, 1, 11], [27, 23, 0.9, 17]].forEach((q) => { if (',.'.includes(S.cells[q[1]][q[0]])) K.dead(S, q[0], q[1], q[2], q[3], DT); });
     for (let y = 5; y < 12; y += 2) for (let x = 60; x < 71; x += 2) if (A.hash(x, y, 3) > 0.15 && S.cells[y][x] === ',') S.obj('vald', 'gravestone', x, y); for (let x = 59; x < 72; x++) S.obj('vald', 'fence', x, 3, 0, 'x'); S.tall('vald', 'statue', 65, 6, 0, 'O');
-    K.fountain(S, 35.5 * T, 38 * T); S.block(34, 36, 36, 37, 'O');
+    S.filt = null; K.fountain(S, 35.5 * T, 38.6 * T, { r: 138, sino: true, flag: 'vd_premio', p: ['#4a4652', '#68646f', '#8a8690', '#aca8b2', '#d6d4da'] }); S.filt = K.semCor; S.block(34, 36, 36, 38, 'O');
     K.woodBridge(S, 12, 40, 2, 0 + 1, WD); for (let y = 39; y < 45; y++) { S.cell(12, y, 'b'); S.cell(13, y, 'b'); } K.ropeV(S, 12, 40, 2, 5); K.woodBridge(S, 51, 49, 4, 2, WD); K.woodBridge(S, 60, 41, 2, 1, WD); for (let y = 40; y < 44; y++) { S.cell(60, y, 'b'); S.cell(61, y, 'b'); } K.ropeV(S, 60, 40, 2, 5);
     for (const q of [[2, 6, 5, 5], [9, 6, 3, 8], [14, 6, 4, 5], [2, 13, 3, 8], [8, 13, 2, 5], [15, 13, 3, 8], [57, 47, 3, 5], [62, 47, 4, 8], [58, 56, 3, 8], [64, 57, 4, 5], [67, 52, 2, 8]]) K.brokenWall(S, q[0], q[1], q[2], bank, q[3]);
     S.tall('vald', 'statue', 10, 10, 0, 'O'); for (const q of [[5, 10], [15, 10], [8, 8], [12, 12], [19, 4], [19, 8], [19, 12], [2, 10], [17, 8]]) if (',.'.includes(S.cells[q[1]][q[0]])) K.dead(S, q[0], q[1], 1.1, [5, 11, 17][q[0] % 3], DT); for (const q of [[6, 9], [7, 11], [13, 9], [14, 11], [4, 8], [11, 8]]) S.obj('vald', 'flowers', q[0], q[1], q[0] % 3, null);
@@ -45,6 +45,8 @@
     S.filt = null; K.icon(S, 63, 9, 'sino'); K.icon(S, 3, 28, 'sino'); K.icon(S, 45, 52, 'sino');
     S.filt = K.semCor; [[33, 57, 'S'], [33, 24, 'S'], [32, 11 - 1, 'S'], [14, 38, 'S'], [58, 12, 'S'], [31, 33, 'S']].forEach((q) => S.obj('vald', 'sign', q[0], q[1], 0, 'S'));
     S.seal();
+    K.tufos(S, 90, 607, ['#5a565e', '#6e6a72', '#88848c', '#a8a4ac', '#ccc8d0']); S.filt = K.semCor; const TR2 = ['#8a5a58', '#6a7488', '#8a8060', '#7a6a80']; K.string(S, 29 * T, 31.4 * T, 34 * T, 31.8 * T, 46, 9, TR2); K.string(S, 37.6 * T, 31.8 * T, 43 * T, 31.4 * T, 46, 9, TR2); K.string(S, 28 * T, 17.6 * T, 34 * T, 18 * T, 50, 10, TR2); K.string(S, 37.4 * T, 18 * T, 43 * T, 17.6 * T, 50, 10, TR2); S.filt = null;
+    K.soltos(S, 'corvo', 6, 533, (c, x, y) => y > 8 && y < 54); S.veus.push(['nevoa', '#b8b4c4', 0.2], ['nuvens', '#1a1626', 0.2]); for (let i = 0; i < 26; i++) { const x = A.hash(i, 1, 535) * 72 * T, y = A.hash(i, 2, 535) * 60 * T; S.plume(x, y, 'cinza', y + 90); }
     S.wood((x, y) => (y < 3 && x < 59) || (y > 57 && !(x > 32 && x < 39)) || (x > 70 && y > 42) || (x < 1 && y > 43), [(S2, x, y) => K.deadTree(S2, x * T + 32, y * T + 54, 1.05, [5, 11, 17][(x + y) % 3], DT)], null);
     return S;
   };
