@@ -1,0 +1,22 @@
+{
+ "swap_lead": {
+  "id": "swap_lead",
+  "portrait": "edda",
+  "order": 73,
+  "story": false,
+  "title": {
+   "pt": "Quem vai na frente",
+   "en": "Who walks ahead",
+   "it": "Chi va avanti",
+   "es": "Quién va delante",
+   "ja": "先頭に立つ者"
+  },
+  "text": {
+   "pt": "Só um companheiro aparece andando, mas o grupo inteiro está com você. Aperte E para trocar quem vai na frente. Alguns obstáculos só cedem para a pessoa certa: o herói corta espinhos, Brann empurra pedras, Sef passa por frestas e abre cadeados, Mira desfaz selos.",
+   "en": "Only one companion is shown walking, but the whole group is with you. Press E to change who walks ahead. Some obstacles only yield to the right person: the hero cuts thorns, Brann pushes rocks, Sef slips through cracks and picks locks, Mira breaks seals.",
+   "it": "Solo un compagno appare in cammino, ma tutto il gruppo è con te. Premi E per cambiare chi va avanti. Alcuni ostacoli cedono solo alla persona giusta: l'eroe taglia i rovi, Brann spinge le rocce, Sef passa nelle fessure e apre i lucchetti, Mira scioglie i sigilli.",
+   "es": "Solo un compañero aparece caminando, pero todo el grupo está contigo. Pulsa E para cambiar quién va delante. Algunos obstáculos solo ceden ante la persona adecuada: el héroe corta espinas, Brann empuja rocas, Sef pasa por grietas y abre candados, Mira deshace sellos.",
+   "ja": "歩く姿は一人だけだが、仲間は全員そばにいる。Eで先頭を交代しよう。障害物の中には、決まった者にしか越えられないものがある。主人公はいばらを切り、ブランは岩を押し、セフは裂け目を抜けて錠を開け、ミラは封印を解く。"
+  }
+ }
+}

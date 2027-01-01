@@ -1,0 +1,7 @@
+{
+ "field_need_lead": "{name} is with you. Press E to switch.",
+ "field_cut_hint": "A dense bramble fills the passage. Only a good sword will clear it.",
+ "field_cut_do": "Watch the thorns. I'll clear the way!",
+ "field_gap_hint": "A narrow crack in the stone. Only someone slim and quick could slip through.",
+ "world_swap_gap": "You can't switch inside the crack."
+}

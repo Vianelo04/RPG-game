@@ -6,6 +6,7 @@ const BANNER_Y := 270.0
 
 var world: Node
 var gold_panel: PanelContainer
+var party_strip: PartyStrip
 var gold_label: Label
 var obj_panel: PanelContainer
 var obj_head: Label
@@ -82,6 +83,8 @@ func _ready() -> void:
 	guide_arrow = GuideArrow.new()
 	guide_arrow.hud = self
 	add_child(guide_arrow)
+	party_strip = PartyStrip.new()
+	add_child(party_strip)
 	minimap = Minimap.new()
 	minimap.world = world
 	minimap.position = Vector2(640 - 8 - minimap.size.x, 360 - 8 - minimap.size.y)
@@ -156,6 +159,7 @@ func refresh() -> void:
 		_fit_obj()
 		obj_panel.size.x = OBJ_W
 	minimap.refresh()
+	party_strip.queue_redraw()
 	_layout()
 
 
@@ -242,6 +246,7 @@ func _process(delta: float) -> void:
 		cover = 1.0
 	obj_panel.modulate.a = alpha * (1.0 - cover)
 	guide_arrow.modulate.a = alpha
+	party_strip.modulate.a = alpha
 	guide_arrow.visible = alpha > 0.01
 	minimap.visible = minimap_on and alpha > 0.01
 	minimap.modulate.a = alpha

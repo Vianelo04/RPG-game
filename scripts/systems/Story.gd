@@ -6,6 +6,9 @@ const LOCKED_AT_START := ["ult_brann", "ult_sef", "ult_mira", "ult_kael", "ult_t
 const FRAGMENTS := ["frag_costa", "frag_vale", "frag_ermo"]
 
 
+const ABILITY_MAP := {"cut": "aren", "gap": "sef"}
+
+
 static func in_party(id: String) -> bool:
 	if Game.state.is_empty():
 		return false
@@ -13,12 +16,25 @@ static func in_party(id: String) -> bool:
 
 
 static func ability_member(kind: String) -> String:
-	return str(ABILITY.get(kind, ""))
+	return str(ABILITY.get(kind, ABILITY_MAP.get(kind, "")))
 
 
 static func can(kind: String) -> bool:
 	var m := ability_member(kind)
-	return m != "" and in_party(m)
+	return m != "" and lead() == m
+
+
+static func lead() -> String:
+	var hero := str(Game.state.get("hero", "aren"))
+	var id := str(Game.state.get("lead", hero))
+	return id if in_party(id) else hero
+
+
+static func next_lead() -> String:
+	var ids: Array = Game.state.get("party", [])
+	if ids.size() < 2:
+		return lead()
+	return str(ids[(ids.find(lead()) + 1) % ids.size()])
 
 
 static func lock_story_flags() -> void:
@@ -66,13 +82,15 @@ static func field_script(map_id: String, o: Dictionary) -> Array:
 		var hint = o.get("hint")
 		var txt := I18n.tr_obj(hint) if hint != null else I18n.t("field_%s_hint" % kind, {"name": Db.char_name(who)})
 		var known := (Game.state.get("roster", []) as Array).has(who) or Party.is_guest(who)
-		if known and not in_party(who):
+		if in_party(who):
+			txt += "\n" + I18n.t("field_need_lead", {"name": Db.char_name(who)})
+		elif known:
 			txt += "\n" + I18n.t("field_need_active", {"name": Db.char_name(who)})
 		return [{"narrate": txt}]
 	var out: Array = []
 	var line = o.get("line")
 	out.append({"say": who, "expr": "determined", "text": line if line != null else "field_%s_do" % kind})
-	out.append({"sfx": str(o.get("sfx", {"push": "hit", "lock": "open", "seal": "magic", "switch": "crit", "crack": "crit"}.get(kind, "confirm")))})
+	out.append({"sfx": str(o.get("sfx", {"push": "hit", "lock": "open", "seal": "magic", "switch": "crit", "crack": "crit", "cut": "hit"}.get(kind, "confirm")))})
 	if kind != "lock":
 		out.append({"shake": 0.3})
 	out.append({"flag": field_flag(map_id, o)})
