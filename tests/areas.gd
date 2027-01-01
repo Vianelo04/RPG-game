@@ -79,10 +79,18 @@ func foto(n: String) -> void:
 	RenderingServer.render_loop_enabled = false
 
 
+func na_frente() -> void:
+	var fo: Dictionary = w.field_target()
+	if not fo.is_empty() and Story.in_party(Story.ability_member(str(fo.get("kind", "")))):
+		Game.state["lead"] = Story.ability_member(str(fo["kind"]))
+		w.show_lead(false)
+
+
 func usa(a: Vector2i, picks: Array = []) -> void:
 	if not encosta(a):
 		return
 	await drv.drive(w, [], picks)
+	na_frente()
 	w.interact()
 	await wait(0.1)
 	await drv.drive(w, [], picks)
@@ -145,6 +153,7 @@ func passo(p: Array) -> void:
 			if not alcance().has(c):
 				falha("sem acesso a %s" % c)
 			w.hero.place(c, p[3])
+			na_frente()
 			w.interact()
 			await wait(0.2)
 		"bau":
