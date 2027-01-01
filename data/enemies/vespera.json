@@ -1,0 +1,127 @@
+{
+ "soldado_esquecido": {
+  "id": "soldado_esquecido",
+  "boss": false,
+  "weak": [
+   "thunder"
+  ],
+  "resist": [
+   "dark"
+  ],
+  "drops": [
+   {
+    "item": "pocao_maior",
+    "chance": 0.08
+   }
+  ],
+  "xp": 70,
+  "gold": 72,
+  "name": {
+   "pt": "Soldado Esquecido",
+   "en": "Forgotten Soldier",
+   "it": "Soldato Dimenticato",
+   "es": "Soldado Olvidado",
+   "ja": "忘れられた兵士"
+  },
+  "desc": {
+   "pt": "Já não lembra de que lado lutava. Luta mesmo assim.",
+   "en": "No longer remembers which side he fought for. Fights anyway.",
+   "it": "Non ricorda più da che parte combatteva. Combatte lo stesso.",
+   "es": "Ya no recuerda de qué lado luchaba. Lucha igual.",
+   "ja": "どちらの側で戦っていたのか、もう覚えていない。それでも戦う。"
+  },
+  "classId": "bruiser",
+  "level": 13,
+  "ai": "aggressive",
+  "skills": [
+   "e_corte_bandido",
+   "e_osso_lancado",
+   "e_lamento_morto"
+  ],
+  "sprite": {
+   "type": "skeleton",
+   "colors": [
+    "#b8b2a8",
+    "#4a3438",
+    "#9fb4d8"
+   ],
+   "size": 1,
+   "weapon": "sword"
+  },
+  "stats": {
+   "hp": 290,
+   "mp": 50,
+   "sp": 60,
+   "atk": 33,
+   "mag": 14,
+   "def": 22,
+   "res": 17,
+   "spd": 17,
+   "crit": 7
+  },
+  "region": "vespera",
+  "area": "vespera"
+ },
+ "lamento_cinzento": {
+  "id": "lamento_cinzento",
+  "boss": false,
+  "weak": [
+   "holy"
+  ],
+  "resist": [
+   "dark"
+  ],
+  "drops": [
+   {
+    "item": "pocao_maior",
+    "chance": 0.08
+   }
+  ],
+  "xp": 70,
+  "gold": 72,
+  "name": {
+   "pt": "Lamento Cinzento",
+   "en": "Grey Lament",
+   "it": "Lamento Grigio",
+   "es": "Lamento Gris",
+   "ja": "灰色の嘆き"
+  },
+  "desc": {
+   "pt": "O que sobra de uma promessa quando ninguém volta para cumprir.",
+   "en": "What is left of a promise when no one returns to keep it.",
+   "it": "Ciò che resta di una promessa quando nessuno torna a mantenerla.",
+   "es": "Lo que queda de una promesa cuando nadie vuelve a cumplirla.",
+   "ja": "果たしに戻る者のいない約束の、なれの果て。"
+  },
+  "classId": "mage",
+  "level": 13,
+  "ai": "caster",
+  "skills": [
+   "e_toque_espectral",
+   "e_lamento_morto",
+   "e_drenar"
+  ],
+  "sprite": {
+   "type": "spirit",
+   "colors": [
+    "#a8acb8",
+    "#e8ecf4",
+    "#2a2a34"
+   ],
+   "size": 1
+  },
+  "stats": {
+   "hp": 205,
+   "mp": 90,
+   "sp": 40,
+   "atk": 17,
+   "mag": 33,
+   "def": 15,
+   "res": 27,
+   "spd": 21,
+   "crit": 4
+  },
+  "region": "vespera",
+  "area": "vespera"
+ }
+}

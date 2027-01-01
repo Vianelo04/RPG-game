@@ -2,28 +2,28 @@
  "vespera": [
   {
    "enemies": [
-    "desertor_rubro",
-    "desertor_rubro"
+    "soldado_esquecido",
+    "soldado_esquecido"
    ],
    "weight": 4
   },
   {
    "enemies": [
-    "harpia_menor",
-    "harpia_menor"
+    "soldado_esquecido",
+    "lamento_cinzento"
    ],
    "weight": 4
   },
   {
    "enemies": [
-    "desertor_rubro",
-    "harpia_menor"
+    "lamento_cinzento",
+    "lamento_cinzento"
    ],
    "weight": 3
   },
   {
    "enemies": [
-    "cao_guerra"
+    "soldado_esquecido"
    ],
    "weight": 2
   }
