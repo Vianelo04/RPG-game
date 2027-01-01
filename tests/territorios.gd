@@ -24,6 +24,10 @@ func run(t: SceneTree) -> void:
 		Party.recruit(pid)
 	Game.goto(Game.WORLD_SCENE, {"map": "vila_aurora", "x": 10, "y": 12, "dir": "down", "no_banner": true})
 	await wait(1.4)
+	var g := 0
+	while g < 400 and (tree.current_scene == null or not tree.current_scene.has_method("run_script")):
+		g += 1
+		await wait(0.1)
 	var w: Node = tree.current_scene
 	DirAccess.make_dir_recursive_absolute(out)
 	for s in spots:
@@ -83,6 +87,7 @@ const MISSOES := {
 	"sf_capataz": [["sf_t1", "sf_t2", "sf_t3"], "tomo_ancestral"],
 	"gm_menina": [["gm_c1", "gm_c2", "gm_c3"], "incenso_mana"],
 	"vd_sineira": [["vd_b1", "vd_b2", "vd_b3"], "elixir"],
+	"vp_sentinela": [["vp_c1", "vp_c2", "vp_c3"], "gema_talento"],
 }
 
 

@@ -104,6 +104,43 @@
      }
     }
    ]
+  },
+  "valdouro": {
+   "warps": [
+    {
+     "x": 71,
+     "y": 34,
+     "to": "vespera",
+     "tx": 1,
+     "ty": 58,
+     "dir": "right",
+     "cond": {
+      "flag": "middle_open"
+     }
+    },
+    {
+     "x": 71,
+     "y": 35,
+     "to": "vespera",
+     "tx": 1,
+     "ty": 58,
+     "dir": "right",
+     "cond": {
+      "flag": "middle_open"
+     }
+    },
+    {
+     "x": 71,
+     "y": 36,
+     "to": "vespera",
+     "tx": 1,
+     "ty": 59,
+     "dir": "right",
+     "cond": {
+      "flag": "middle_open"
+     }
+    }
+   ]
   }
  }
 }

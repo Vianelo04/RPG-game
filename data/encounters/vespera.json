@@ -1,0 +1,31 @@
+{
+ "vespera": [
+  {
+   "enemies": [
+    "desertor_rubro",
+    "desertor_rubro"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "harpia_menor",
+    "harpia_menor"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "desertor_rubro",
+    "harpia_menor"
+   ],
+   "weight": 3
+  },
+  {
+   "enemies": [
+    "cao_guerra"
+   ],
+   "weight": 2
+  }
+ ]
+}
