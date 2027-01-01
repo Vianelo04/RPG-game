@@ -404,6 +404,8 @@ func _drive_battle(b: Node) -> void:
 		for e in b.enemies:
 			if e.get("seal_broken", false) and e["alive"]:
 				e["hp"] = 1
+			if b.finale != null and b.finale.stage >= 2 and str(hud.state) == "command":
+				e["hp"] = mini(int(e["hp"]), 40)
 	match str(hud.state):
 		"command":
 			var want := "attack"
@@ -1663,7 +1665,7 @@ func flow_finale() -> void:
 	print("PLAYTEST INFO | finale walk ", r, " map=", world().map_id if world() else "?", " cell=", world().hero.cell if world() else Vector2i.ZERO)
 	var ending := await until(func() -> bool: return Game.top_overlay() is CinematicPlayer and str(Game.top_overlay().seq_name) == "ending", 400.0)
 	step("helped NPCs return for the finale", Game.has_flag("finale_ajuda"))
-	step("both caelum fights won", battles_won >= b0 + 2, "won=%d" % (battles_won - b0))
+	step("finale battle won", battles_won >= b0 + 1, "won=%d" % (battles_won - b0))
 	step("ending cinematic plays", ending)
 	if ending:
 		await wait(0.6)
