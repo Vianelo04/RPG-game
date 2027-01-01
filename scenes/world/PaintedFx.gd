@@ -60,7 +60,7 @@ static func _col(c: Variant) -> Color:
 	return Color(str(c))
 
 
-static func liquid(size: Vector2, mask: Texture2D, d: Dictionary) -> Node:
+static func liquid(size: Vector2, mask: Texture2D, d: Dictionary, mirror: Texture2D = null) -> Node:
 	var lava := str(d.get("modo", "agua")) == "lava"
 	var m := _mat("lava" if lava else "liquido")
 	m.set_shader_parameter("mascara", mask)
@@ -74,6 +74,9 @@ static func liquid(size: Vector2, mask: Texture2D, d: Dictionary) -> Node:
 		for k in ["brilho", "raso", "malha"]:
 			if d.has(k):
 				m.set_shader_parameter(k, float(d[k]))
+		if mirror != null:
+			m.set_shader_parameter("espelho", mirror)
+			m.set_shader_parameter("reflexo", float(d.get("reflexo", 0.6)))
 	return _tiles(d.get("blocos", []), size, m)
 
 
