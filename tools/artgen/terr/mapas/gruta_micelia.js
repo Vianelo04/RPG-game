@@ -43,7 +43,7 @@
     K.string(S, 28.4 * T, 33 * T, 35 * T, 33 * T, 40, 6, [['#14466a', '#2ca4b4', '#5cd8d0', '#c4fff0'], ['#5a1e6a', '#bc50b0', '#e884cc', '#ffd4f0']], 'lamp');
     [[33, 8, 'S'], [28, 40, 'S'], [34, 20, 'S'], [50, 36, 'S'], [33, 53, 'S']].forEach((q) => S.obj('town', 'sign', q[0], q[1], 0, 'S'));
     K.caveMouth(S, 31, 4, RB, null, '#1a5a60'); S.cell(31, 4, '.');
-    K.assenta(S, { p: ['#241e3e', '#3a3260', '#565084', '#7a78ac', '#b0b8e0'], musgo: ['#26585a', '#46887e', '#7cd8b8'], onda: '#a0fff0', corda: ['#3a3260', '#7a68a8', '#c8b0f0'], ponta: ['#2ca4b4', '#5cd8d0', '#d8fff8'] });
+    K.assenta(S, { p: ['#241e3e', '#3a3260', '#565084', '#7a78ac', '#b0b8e0'], musgo: ['#26585a', '#46887e', '#7cd8b8'], mato: ['#1c4a58', '#2c7078', '#3c9c94', '#64d0b8', '#c0fff0'], terra: ['#1c2440', '#2c4a5c', '#3c7470'], onda: '#a0fff0', corda: ['#3a3260', '#7a68a8', '#c8b0f0'], ponta: ['#2ca4b4', '#5cd8d0', '#d8fff8'] });
     S.seal();
     for (let i = 0; i < 46; i++) { const x = Math.floor(A.hash(i, 1, 707) * 64), y = 4 + Math.floor(A.hash(i, 2, 707) * 56); if (',.'.includes(S.cells[y][x]) && S.cells[y - 1] && S.cells[y - 1][x] !== 'b') { const c = CRS[i % 4]; if (S.cells[y][x] === ',') K.cristal(S, x, y, 0.3 + (i % 3) * 0.06, c[0], c[1], { v: i % 5 }); } }
     K.soltos(S, 'peixeluz', 34, 529, (c) => c === 'W'); K.soltos(S, 'libelula', 14, 531, (c) => c === ',' || c === '.'); S.veus.push(['raios', '#7ae8ff', 0.1], ['nevoa', '#4a8ac8', 0.13]);

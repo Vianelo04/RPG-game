@@ -22,9 +22,9 @@
     const PD = ['#33302c', '#4a4640', '#625e54', '#7c786a', '#a09c88'];
     K.stairs(S, 13, 12, 2, 1, PD); K.stairs(S, 52, 14, 2, 1, PD); K.stairs(S, 47, 41, 2, 1, PD); K.stairs(S, 56, 7, 2, 1, PD);
 
-    K.deck(S, 31, 6, 3, 8); K.deck(S, 24, 14, 7, 2); K.deck(S, 31, 14, 2, 2);
-    K.deck(S, 22, 23, 24, 2); K.deck(S, 33, 19, 2, 4); K.deck(S, 8, 23, 14, 2); K.deck(S, 27, 20, 2, 3, true, 40); K.deck(S, 40, 20, 2, 3, true, 40); K.deck(S, 46, 18, 2, 7);
-    K.deck(S, 45, 27, 12, 2); K.deck(S, 55, 44, 6, 2); K.deck(S, 60, 46, 1, 1); K.deck(S, 44, 23, 2, 6); K.deck(S, 22, 25, 2, 7); K.deck(S, 14, 36, 8, 2); K.deck(S, 30, 25, 2, 12); K.deck(S, 26, 37, 14, 2); K.deck(S, 26, 39, 2, 7); K.deck(S, 38, 39, 2, 6); K.deck(S, 36, 28, 7, 2); K.deck(S, 32, 28, 4, 2);
+    K.deck(S, 31, 6, 3, 8); K.deck(S, 24, 14, 10, 2);
+    K.deck(S, 22, 23, 26, 2); K.deck(S, 33, 19, 2, 4); K.deck(S, 8, 23, 14, 2); K.deck(S, 27, 20, 2, 3, true, 40); K.deck(S, 40, 20, 2, 3, true, 40); K.deck(S, 46, 18, 2, 7);
+    K.deck(S, 46, 27, 11, 2); K.deck(S, 56, 44, 5, 2); K.deck(S, 59, 46, 2, 2); K.deck(S, 46, 25, 2, 4); K.deck(S, 22, 25, 2, 7); K.deck(S, 14, 36, 8, 2); K.deck(S, 30, 25, 2, 12); K.deck(S, 26, 37, 14, 2); K.deck(S, 26, 39, 2, 7); K.deck(S, 38, 39, 2, 6); K.deck(S, 38, 43, 3, 2); K.deck(S, 36, 28, 7, 2); K.deck(S, 32, 28, 4, 2);
     const casa = (x, row, w, o) => K.cottage(S, x, row, w, Object.assign({ wallP: PL, wall: 'vplank', roof: 'thatch', roofP: TH, stilts: 34, found: false, winO: { lit: 1 }, h: 80, rh: 76 }, o));
     casa(25.6, 19, 178, { at: 27, wins: [[14, 20, 28, 26], [136, 20, 28, 26]], seed: 3, to: 'casa_cera' });
     casa(38.8, 19, 164, { at: 40, wall: 'plank', roofP: TV, wins: [[16, 18, 26, 24], [122, 18, 26, 24]], seed: 6 });
@@ -41,13 +41,13 @@
     for (const q of [[35, 32], [36, 32], [37, 32], [35, 33], [36, 33], [37, 33]]) S.cell(q[0], q[1], 'W');
     K.hut(S, 57, 4, 60, 72, TV, { leaf: MO, to: 'cabana_bruxa', wall: ['#3e3026', '#564232', '#725840', '#907252', '#b09068'] }); S.obj('town', 'barrel', 60, 4); S.obj('brejo', 'mushroom', 54, 4); S.obj('brejo', 'mushroom', 60, 6); K.lampPost(S, 54, 6, VE, 'crystal');
     K.brokenWall(S, 5, 4, 2, ['#3a423e', '#525e56', '#6c786c', '#88947f', '#aab49c'], 5); K.brokenWall(S, 10, 4, 3, ['#3a423e', '#525e56', '#6c786c', '#88947f', '#aab49c'], 8); S.tall('ruins', 'statue', 8, 3);
-    K.canoe(S, 28.4 * T, 25.6 * T, true); K.canoe(S, 18 * T, 26.6 * T, false); K.canoe(S, 47 * T, 22 * T, true); 
-    [[4, 10, 1.3, 4], [17, 5, 1.1, 9], [1, 27, 1.2, 15], [3, 37, 1.25, 21], [14, 43, 1.1, 4], [59, 18, 1.2, 9], [46, 17, 1.05, 15], [42, 45, 1.1, 21], [55, 38, 1.1, 4], [65, 31, 1.2, 9], [33, 50, 1.2, 15], [21, 51, 1.05, 21], [36, 16, 0.8, 9], [24, 33, 0.9, 15], [47, 8, 1.1, 21], [63, 50, 1.2, 4], [27, 3, 1.1, 9]].forEach((q) => K.dead(S, q[0], q[1], q[2], q[3], null, MO));
+    K.canoe(S, 28.4 * T, 25.6 * T, true); K.canoe(S, 18 * T, 26.6 * T, false); K.canoe(S, 49 * T, 21 * T, true); 
+    [[4, 10, 1.3, 4], [17, 5, 1.1, 9], [1, 27, 1.2, 15], [3, 37, 1.25, 21], [14, 43, 1.1, 4], [59, 18, 1.2, 9], [45, 16, 1.05, 15], [44, 46, 1.1, 21], [55, 38, 1.1, 4], [65, 31, 1.2, 9], [33, 50, 1.2, 15], [21, 51, 1.05, 21], [36, 16, 0.8, 9], [25, 34, 0.9, 15], [47, 8, 1.1, 21], [63, 50, 1.2, 4], [27, 3, 1.1, 9]].forEach((q) => K.dead(S, q[0], q[1], q[2], q[3], null, MO));
     for (let i = 0; i < 90; i++) { const x = Math.floor(A.hash(i, 1, 77) * 64), y = Math.floor(A.hash(i, 2, 77) * 52); if (S.cells[y][x] === 'W' && S.cells[y + 1][x] === 'W') { if (i % 3) K.lily(S, x * T + 32, y * T + 40, 10 + (i % 4) * 3, i % 4 === 0); else K.reeds(S, x * T, y * T + 60, 4 + i % 3, null, 30 + i % 5); } }
     [[29, 2], [36, 4], [6, 24], [10, 38], [4, 43], [56, 18], [61, 29], [44, 44], [52, 44], [25, 50], [30, 49], [50, 12], [47, 11], [61, 10], [6, 8], [11, 10], [18, 9], [44, 38], [53, 35], [62, 47]].forEach((q, i) => S.obj('brejo', i % 3 ? 'mushroom' : 'bush', q[0], q[1], i % 2, 'x'));
     [[29, 5, 'S'], [6, 26, 'S'], [50, 45, 'S'], [51, 17, 'S'], [12, 17, 'S'], [34, 24, 'S']].forEach((q) => S.obj('forest', 'sign', q[0], q[1], 0, 'S'));
     S.obj('forest', 'net', 42, 28, 0, 'x'); S.obj('town', 'barrel', 45, 23); S.obj('town', 'crate', 21, 24); S.obj('town', 'barrel', 35, 28); S.obj('town', 'crate', 38, 38);
-    K.assenta(S, { p: ['#3a2a20', '#58402c', '#7a5a3a', '#9c784c', '#c8a468'], musgo: MO });
+    K.assenta(S, { p: ['#3a2a20', '#58402c', '#7a5a3a', '#9c784c', '#c8a468'], musgo: MO, mato: ['#28382c', '#3a5234', '#52703c', '#78924c', '#a8bc6a'], terra: ['#33261e', '#58452f', '#786040'] });
     S.seal();
     K.tufos(S, 110, 603, ['#28382c', '#3a5234', '#52703c', '#78924c', '#a8bc6a'], ['#b89ae0', '#f4f0d0']);
     K.soltos(S, 'libelula', 20, 515, (c) => c === 'W'); K.soltos(S, 'peixe', 18, 517, (c) => c === 'W'); S.veus.push(['nevoa', '#a8d4c0', 0.17]);
