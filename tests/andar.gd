@@ -70,6 +70,8 @@ func medir(w: Node, dir: String, correr: bool) -> void:
 	for i in 30:
 		await tree.process_frame
 	var nome := "%s %s" % ["correr" if correr else "andar", dir]
+	while not passos.is_empty() and passos[0] == 0.0:
+		passos.pop_front()
 	telas.sort()
 	var tremor: float = telas[-2]
 	print("%s: passo %.2f a %.2f, balanço na tela %.2f, quadros %d" % [nome, passos.min(), passos.max(), tremor, quadros.size()])
