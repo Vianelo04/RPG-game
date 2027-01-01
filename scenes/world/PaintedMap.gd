@@ -1,6 +1,7 @@
 class_name PaintedMap
 extends RefCounted
 
+const CHUNK := 512.0
 const DIR := "res://assets/terr/%s_%s.png"
 
 const PLUMES := {
@@ -8,6 +9,10 @@ const PLUMES := {
 	"soot": [12, 4.6, 9.0, -4.0, 15.0, 1.5, 3.0, Color(0.3, 0.26, 0.3, 0.55)],
 	"steam": [10, 3.4, 16.0, -2.0, 9.0, 1.6, 26.0, Color(1.0, 1.0, 1.0, 0.2)],
 	"spark": [12, 1.5, 30.0, 26.0, 30.0, 0.22, 5.0, Color(1.0, 0.72, 0.3, 1.0)],
+	"brilho": [5, 2.6, 30.0, -3.0, 8.0, 0.16, 16.0, Color(0.85, 1.0, 1.0, 0.95)],
+	"esporo": [7, 5.0, 60.0, -1.2, 7.0, 0.16, 22.0, Color(0.75, 1.0, 0.9, 0.8)],
+	"cinza": [8, 5.5, 50.0, 3.0, 7.0, 0.2, 26.0, Color(0.75, 0.73, 0.78, 0.7)],
+	"brasa": [12, 3.0, 24.0, -8.0, 22.0, 0.2, 18.0, Color(1.0, 0.62, 0.2, 1.0)],
 	"fall": [16, 0.9, 40.0, 60.0, 20.0, 0.35, 16.0, Color(0.9, 1.0, 1.0, 0.7)],
 }
 
@@ -30,18 +35,46 @@ static func build(w: Node) -> void:
 	var id := str(w.map_id)
 	var d := info(id)
 	var k := float(WorldInfo.TS) / 64.0
-	w.ground_sprite.texture = load(DIR % [id, "chao"])
+	var floor_tex: Texture2D = load(DIR % [id, "chao"])
+	w.ground_sprite.texture = null
 	w.ground_sprite.scale = Vector2(k, k)
 	w.shade_sprite.texture = null
 	w.shore_sprite.texture = null
 	w.bank_sprite.texture = null
 	w.anim_cells.clear()
 	w.anim_layer.queue_redraw()
+	var size := Vector2(w.w, w.h) * 64.0
+	var ag: Dictionary = d.get("agua", {})
+	var upper := []
+	for v in d.get("veus", []):
+		if (v as Array).size() <= 3:
+			upper.append(v)
+	if d.get("fundo", false):
+		w.ground_sprite.add_child(PaintedFx.canopy(size, load(DIR % [id, "fundo"])))
+		for v in d.get("veus", []):
+			if (v as Array).size() > 3:
+				w.ground_sprite.add_child(PaintedFx.veil(size, v))
+		for c in d.get("bichos", []):
+			if str(c[0]) == "passaro":
+				w.ground_sprite.add_child(_critter(c, k, 1.0 / k))
 	if d.get("water", false):
-		var s := WaterSheet.new()
-		s.sheet = load(DIR % [id, "agua"])
-		s.area = Vector2(w.w, w.h) * 64.0
-		w.ground_sprite.add_child(s)
+		var mask: Texture2D = load(DIR % [id, "agua"])
+		w.ground_sprite.add_child(PaintedFx.liquid(size, mask, ag))
+	for cy in int(ceilf(size.y / CHUNK)):
+		for cx in int(ceilf(size.x / CHUNK)):
+			var g := Sprite2D.new()
+			g.texture = floor_tex
+			g.centered = false
+			g.region_enabled = true
+			var at := Vector2(cx, cy) * CHUNK
+			g.region_rect = Rect2(at, (size - at).min(Vector2(CHUNK, CHUNK)))
+			g.position = at
+			w.ground_sprite.add_child(g)
+	if d.get("water", false):
+		if ag.has("clarao"):
+			w.ground_sprite.add_child(PaintedFx.glow(size, load(DIR % [id, "agua"]), ag))
+	for f in d.get("quedas", []):
+		w.ground_sprite.add_child(PaintedFx.fall(f))
 	var atlas: Texture2D = load(DIR % [id, "pecas"])
 	var regs: Array = d.get("regions", [])
 	var texs := []
@@ -57,6 +90,8 @@ static func build(w: Node) -> void:
 		sp.scale = Vector2(k, k)
 		sp.position = Vector2(float(p[1]), float(p[3])) * k
 		sp.offset = Vector2(0.0, float(p[2]) - float(p[3]))
+		if (p as Array).size() > 4 and str(p[4]) != "":
+			sp.material = PaintedFx.sway(str(p[4]))
 		w.entities.add_child(sp)
 	for q in d.get("spins", []):
 		var s2 := Spinner.new()
@@ -67,10 +102,66 @@ static func build(w: Node) -> void:
 		s2.lift = float(q[2]) - float(q[3])
 		s2.speed = float(q[4])
 		w.entities.add_child(s2)
+	for b in d.get("barcos", []):
+		var bt := PaintedFx.Boat.new()
+		bt.tex = texs[int(b[0])]
+		for q in b[1]:
+			bt.pts.append(Vector2(float(q[0]), float(q[1])) * k)
+		bt.speed = float(b[3])
+		if str(b[2]) != "":
+			bt.rider = _rider(str(b[2]))
+		if bool(b[4]):
+			bt.lamp = PointLight2D.new()
+			bt.lamp.texture = w.light_texture()
+			bt.lamp.color = Color(1.0, 0.76, 0.42)
+			bt.lamp.texture_scale = 2.4
+			bt.add_child(bt.lamp)
+		w.entities.add_child(bt)
+	for c in d.get("bichos", []):
+		if str(c[0]).begins_with("peixe"):
+			w.ground_sprite.add_child(_critter(c, k, 1.0 / k))
+		elif not (d.get("fundo", false) and str(c[0]) == "passaro"):
+			var cr := _critter(c, k, 1.0)
+			cr.z_index = 40
+			w.entities.add_child(cr)
+	for f in d.get("fogos", []):
+		w.entities.add_child(PaintedFx.fire(f, k))
+	for f in d.get("fontes", []):
+		var ft := PaintedFx.Fountain.new()
+		ft.position = Vector2(float(f[0]) * k, float(f[1]) * k + 0.5)
+		for q in f[2]:
+			ft.pools.append([(float(q[0]) - float(f[1])) * k, float(q[1]) * k, float(q[2]) * k])
+		ft.top = (float(f[3]) - float(f[1])) * k
+		for q in f[4]:
+			ft.cols.append(Color(str(q)))
+		ft.flag = str(f[5])
+		w.entities.add_child(ft)
+	for v in upper:
+		var ve := PaintedFx.veil(size, v)
+		ve.scale = Vector2(k, k)
+		ve.z_index = 45
+		w.entities.add_child(ve)
 	for e in d.get("fx", []):
 		w.entities.add_child(_plume(str(e[2]), Vector2(float(e[0]), float(e[1])) * k, float(e[3]) * k))
 	for l in d.get("lights", []):
 		w.light_points.append([Vector2(float(l[0]), float(l[1])) * k, str(l[2])])
+
+
+static func _critter(c: Array, k: float, sc: float) -> Node2D:
+	var cr := PaintedFx.Critters.new()
+	cr.kind = str(c[0])
+	for q in c[1]:
+		cr.homes.append(Vector2(float(q[0]), float(q[1])) * k)
+	cr.scale = Vector2(sc, sc)
+	return cr
+
+
+static func _rider(id: String) -> Texture2D:
+	var fr: SpriteFrames = Art.walk(id)
+	for a in ["idle_right", "right", "walk_right"]:
+		if fr != null and fr.has_animation(a):
+			return fr.get_frame_texture(a, 0)
+	return null
 
 
 static func _dot() -> Texture2D:
@@ -128,29 +219,3 @@ class Spinner extends Sprite2D:
 		rotation = fposmod(rotation + speed * delta, TAU)
 		offset = Vector2(0.0, lift).rotated(-rotation)
 
-
-class WaterSheet extends Node2D:
-	var sheet: Texture2D
-	var area := Vector2.ZERO
-	var frames: Array = []
-	var t := 0.0
-	var f := 0
-
-	func _ready() -> void:
-		show_behind_parent = true
-		texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
-		var img := sheet.get_image()
-		if img.is_compressed():
-			img.decompress()
-		var n := img.get_height()
-		for i in 4:
-			frames.append(ImageTexture.create_from_image(img.get_region(Rect2i(i * n, 0, n, n))))
-
-	func _process(delta: float) -> void:
-		t += delta * 4.0
-		if int(t) % 4 != f:
-			f = int(t) % 4
-			queue_redraw()
-
-	func _draw() -> void:
-		draw_texture_rect(frames[f], Rect2(Vector2.ZERO, area), true)

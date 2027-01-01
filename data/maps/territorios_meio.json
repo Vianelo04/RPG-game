@@ -705,9 +705,9 @@
    "WWw.RRRpWWWWWWbbWWWWWWW......,,,,......WWWWWWWWbbWWWWWWWWWWWWW",
    "WWWwwwwWWWWWWWbbWWWWWWW.....t,,#,.t....WWWWWWWWbbWWWWWWWWWWWWW",
    "WWWWWWWWW,x......WWWWWWwRRR.........RRRWWWWW........WWWWWWWWWW",
-   "WWWWWWW,RRRx.......bbbbbw...p...S.p..bbbbbRRR.........WWWWWWWW",
-   "WWWWWW,,RRR,xRRR..RRRbbbWww........wwbbbbbRRR..RRR.....WWWWWWW",
-   "WWWWWWw,,,,,wRDR..RRRWWWWWWWwwbbwwWWWWWWW......RDR.RRR.WWWWWWW",
+   "WWWWWWW,RRRx.......bbbbbw...p...S.p..bbbbb............WWWWWWWW",
+   "WWWWWW,,RRR,xRRR...bbbbbWww........wwbbbbb.....RRR.....WWWWWWW",
+   "WWWWWWw,,,,,wRDR....WWWWWWWWwwbbwwWWWWWWW......RDR.RRR.WWWWWWW",
    "WWWWW..ww==w.........WWWWWWWWWbbWWWWWWWW....x......RRR..WWWWWW",
    "WWWWWW..............WWWWWWWWWWbbWWWWWWWWW....t...,,,.p.WWWWWWW",
    "WWWWWW..p.......RRp.WWWWWWWWWWbbWWWWWWWWW...p...,,,,,..WWWWWWW",
@@ -1943,7 +1943,7 @@
    "...,,...,.....,,........,,,.,.x...,,,....x.........,..,,,........,,.....",
    "......p..,,.....,...p..,.,,p...,..OOO,......p,,...p.,.........,,,.p.....",
    ",,,,,,,,,,,,..,,,,,,,,x,,x,...,.,.OOO,......,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
-   ",,,,#,,,,,,,..S,,,,,,,,,,,,,..x,.......,.x.#,,,x,,,,,,,,#,,,,,,,,,,,#,,,",
+   ",,,,#,,,,,,,..S,,,,,,,,,,,,,..x,..OOO..,.x.#,,,x,,,,,,,,#,,,,,,,,,,,#,,,",
    ",,,,,,,,www,bb,RRRRRR,,,RR,,#,,...........,,,,,,,RR,,,,,,,,,,,,,,,.wwwww",
    "wwwwwwwwwwwwbb,RRRRRRRRRRR,,,,,,,,..,,,,,,,,,,RRRRR,,,,,,,,,bbwwwwwwWWWW",
    "WWWWWWWWWWWWbbwRRRRRRRRRRR,,,,,,,,,..,,,,,,,RRRRRRR,,,,,,,,wbbWWWWWWWWWW",
@@ -2148,11 +2148,11 @@
     "x": 31,
     "y": 33,
     "text": {
-     "pt": "A fonte secou no meio de um respingo. As gotas viraram pedra no ar.",
-     "en": "The fountain dried up mid-splash. The drops turned to stone in the air.",
-     "it": "La fontana si è seccata a metà schizzo. Le gocce sono diventate pietra in aria.",
-     "es": "La fuente se secó en mitad de una salpicadura. Las gotas se hicieron piedra en el aire.",
-     "ja": "噴水はしぶきの途中で枯れた。しずくは空中で石になっている。"
+     "pt": "A água da fonte escureceu e quase não corre. Dizem que ela volta quando os sinos voltarem a falar.",
+     "en": "The fountain's water turned dark and barely runs. They say it will return when the bells speak again.",
+     "it": "L'acqua della fontana si è scurita e scorre appena. Dicono che tornerà quando le campane parleranno di nuovo.",
+     "es": "El agua de la fuente se oscureció y apenas corre. Dicen que volverá cuando las campanas hablen otra vez.",
+     "ja": "噴水の水は黒ずみ、ほとんど流れない。鐘がまた語りだせば、水も戻るという。"
     }
    }
   ],

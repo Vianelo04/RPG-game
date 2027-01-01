@@ -3,20 +3,28 @@
   window.PACOTE = function (id) {
     const S = MAPAS[id](), seen = {}, uniq = [], props = [];
     const reg = (c) => { const u = c.toDataURL(); let k = seen[u]; if (k === undefined) { k = seen[u] = uniq.length; uniq.push({ c }); } return k; };
-    S.items.forEach((q) => props.push([reg(q.c), q.x, q.y, q.z])); const spins = (S.spins || []).map((q) => [reg(q.c), q.x, q.y, q.z, q.v]);
+    S.items.forEach((q) => props.push([reg(q.c), q.x, q.y, q.z].concat(q.a ? [q.a] : []))); const spins = (S.spins || []).map((q) => [reg(q.c), q.x, q.y, q.z, q.v]);
+    const barcos = S.barcos.map((q) => [reg(q.c), q.pts, q.quem || '', q.v || 10, !!q.luz]);
     const W = 4096, ord = uniq.map((q, i) => i).sort((a, b) => uniq[b].c.height - uniq[a].c.height); let x = 0, y = 0, h = 0;
     ord.forEach((i) => { const c = uniq[i].c; if (x + c.width + 2 > W) { x = 0; y += h + 2; h = 0; } uniq[i].x = x; uniq[i].y = y; x += c.width + 2; h = Math.max(h, c.height); });
     const at = A.makeCanvas(W, y + h + 2); uniq.forEach((q) => at.ctx.drawImage(q.c, q.x, q.y));
-    let agua = null;
-    if (typeof S.liquid === 'function') { const n = 256, m = A.makeCanvas(n * 4, n), d = m.ctx.createImageData(n * 4, n); for (let f = 0; f < 4; f++) for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const c = A.rgb(S.liquid(x, y, f)), o = (y * n * 4 + f * n + x) * 4; d.data[o] = c[0]; d.data[o + 1] = c[1]; d.data[o + 2] = c[2]; d.data[o + 3] = 255; } m.ctx.putImageData(d, 0, 0); agua = m.canvas; }
-    else if (S.liquid) { const m = A.makeCanvas(256, 64); for (let f = 0; f < 4; f++) m.ctx.drawImage(A.toCanvas64(A.tile64Buf(S.liquid[0], S.liquid[1], f, 0)), f * 64, 0); agua = m.canvas; }
+    let agua = null; const ag = S.agua ? Object.assign({}, S.agua) : {};
+    if (S.agua && S.mask) {
+      const { w, h, a, din, dout } = S.mask, m = A.makeCanvas(w * 2, h), d = m.ctx.createImageData(w * 2, h), bl = {}, mg = {};
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const i = y * w + x, o = (y * w * 2 + x) * 4, f = (y * w * 2 + w + x) * 4, g = Math.max(0, 1 - dout(i) * 4 / 170), k = (x >> 8) + '_' + (y >> 8), fl = S.flow ? S.flow(x * 4 / 64, y * 4 / 64) : null;
+        d.data[o] = Math.min(255, Math.max(0, din(i) * 4 - 2) / 160 * 255); d.data[o + 1] = g * 255; d.data[o + 3] = 255; if (dout(i) < 3) bl[k] = 1; if (g > 0) mg[k] = 1;
+        d.data[f] = 128 + (fl ? Math.max(-1.9, Math.min(1.9, fl[0])) * 64 : 0); d.data[f + 1] = 128 + (fl ? Math.max(-1.9, Math.min(1.9, fl[1])) * 64 : 0); d.data[f + 3] = 255;
+      }
+      m.ctx.putImageData(d, 0, 0); agua = m.canvas; const ls = (o) => Object.keys(o).map((k) => k.split('_').map(Number)); ag.blocos = ls(bl); if (ag.clarao) ag.margens = ls(mg);
+    }
     last = { S, agua };
-    return { chao: S.ground.toDataURL(), pecas: at.canvas.toDataURL(), agua: agua && agua.toDataURL(), rows: S.cells.map((r) => r.join('')), warps: S.warps, info: { w: S.cw, h: S.ch, water: !!agua, regions: uniq.map((q) => [q.x, q.y, q.c.width, q.c.height]), props: props.sort((a, b) => a[3] - b[3]), lights: S.lights, spins, fx: S.fx || [] } };
+    return { chao: S.ground.toDataURL(), pecas: at.canvas.toDataURL(), agua: agua && agua.toDataURL(), fundo: S.fundo && S.fundo.toDataURL(), rows: S.cells.map((r) => r.join('')), warps: S.warps, info: { w: S.cw, h: S.ch, water: !!agua, regions: uniq.map((q) => [q.x, q.y, q.c.width, q.c.height]), props: props.sort((a, b) => a[3] - b[3]), lights: S.lights, spins, fx: S.fx || [], agua: ag, quedas: S.quedas, barcos, bichos: S.bichos, veus: S.veus, fontes: S.fontes || [], fogos: S.fogos || [], fundo: !!S.fundo } };
   };
   window.PREVIA = function () {
     const S = last.S, m = A.makeCanvas(S.ground.width, S.ground.height);
-    if (last.agua) { const n = last.agua.height; for (let y = 0; y < m.canvas.height; y += n) for (let x = 0; x < m.canvas.width; x += n) m.ctx.drawImage(last.agua, 0, 0, n, n, x, y, n, n); }
-    m.ctx.drawImage(S.ground, 0, 0); S.items.slice().sort((a, b) => a.z - b.z).forEach((q) => m.ctx.drawImage(q.c, q.x, q.y)); (S.spins || []).forEach((q) => m.ctx.drawImage(q.c, q.x - q.c.width / 2, q.y - q.c.height / 2));
+    m.ctx.fillStyle = S.agua ? (S.agua.cores || ['', '', '#e4601c'])[2] : '#202020'; m.ctx.fillRect(0, 0, m.canvas.width, m.canvas.height);
+    if (S.fundo) for (let y = 0; y < m.canvas.height; y += 2048) for (let x = 0; x < m.canvas.width; x += 2048) m.ctx.drawImage(S.fundo, x, y); m.ctx.drawImage(S.ground, 0, 0); S.quedas.forEach((q) => { m.ctx.fillStyle = q[4][1]; m.ctx.fillRect(q[0], q[1], q[2], q[3]); }); S.barcos.forEach((q) => m.ctx.drawImage(q.c, q.pts[0][0] - q.c.width / 2, q.pts[0][1] - q.c.height / 2)); S.items.slice().sort((a, b) => a.z - b.z).forEach((q) => m.ctx.drawImage(q.c, q.x, q.y)); (S.spins || []).forEach((q) => m.ctx.drawImage(q.c, q.x - q.c.width / 2, q.y - q.c.height / 2));
     return m.canvas.toDataURL();
   };
 })();
