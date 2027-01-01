@@ -319,7 +319,7 @@
   "enemy": true
  },
  "e_pg_chifrada": {
-  "id": "e_pg_chifrada",
+  "id": "e_pg_chifrada", "shape": "line",
   "name": {
    "pt": "Chifrada",
    "en": "Antler Charge",

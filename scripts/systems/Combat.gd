@@ -417,7 +417,7 @@ static func skill_info(u: Dictionary, sid: String, level: int = 1) -> Dictionary
 		"desc": I18n.tr_obj(sk.get("desc", "")),
 		"type": typ,
 		"target": str(sk.get("target", "enemy")),
-		"shape": str(sk.get("shape", "")),
+		"shape": "" if bool(u.get("boss", false)) else str(sk.get("shape", "")),
 		"power": power,
 		"hits": maxi(1, int(num(sk.get("hits"), 1.0))),
 		"anim": str(sk.get("anim", "fire" if typ == "magical" else "slash")),

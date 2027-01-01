@@ -1065,6 +1065,8 @@ func op_proj(st: Dictionary) -> void:
 	if pierce:
 		tl = tl.slice(0, 1)
 		path = "line"
+	elif str(info.get("shape", "")) == "blast" and to_s == "target":
+		tl = tl.slice(0, 1)
 	var total := 0.0
 	for k in count:
 		for tv in tl:

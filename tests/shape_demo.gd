@@ -55,6 +55,7 @@ func aim(id: String, skill: String, keys: Array, tag: String) -> void:
 
 
 var busy := false
+var extra := false
 
 
 func go(a: Dictionary, act: Dictionary) -> void:
@@ -69,12 +70,14 @@ func run(t: SceneTree) -> void:
 		if str(a).begins_with("--shots="):
 			shots = str(a).substr(8)
 			DirAccess.make_dir_recursive_absolute(shots)
+		if str(a) == "--set=2":
+			extra = true
 	await tree.process_frame
 	Tutorial.enabled = false
 	Game.new_game("Aren")
 	I18n.set_lang("pt")
 	Game.state["members"]["aren"] = Party.make_member("aren", 20)
-	for id in ["kael", "tova", "mira"]:
+	for id in ["kael", "tova", "mira", "sef", "brann"]:
 		Party.recruit(id, 20)
 	Party.set_active(["aren", "tova", "kael", "mira"])
 	Party.place("aren", "front", 0)
@@ -101,6 +104,9 @@ func run(t: SceneTree) -> void:
 	b.layout()
 	while b.hud.state != "command":
 		await sleep(0.05)
+	if extra:
+		await sweep()
+		return
 	print("SHAPE_DEMO start @%d" % Engine.get_frames_drawn())
 	await shot("0_campo")
 	await aim("kael", "kael_flecha_perfurante", ["up"], "1_reta")
@@ -134,3 +140,38 @@ func run(t: SceneTree) -> void:
 	await shot("5_fim")
 	print("SHAPE_DEMO end @%d" % Engine.get_frames_drawn())
 	tree.quit(0)
+
+
+func sweep() -> void:
+	b.hud.close_menu()
+	for u in b.enemies + b.allies:
+		u["stats"]["hp"] = 90000
+		u["hp"] = 90000
+		u["mp"] = 999
+		u["sp"] = 999
+	for id in ["sef_lamina_sombria", "kael_flecha_vento", "kael_tiro_nobre", "brann_martelo_sagrado", "mira_julgamento", "kael_flecha_trovao", "tova_forja_ardente", "tova_golpe_titanico"]:
+		var who_id := str(id).get_slice("_", 0)
+		var a := who(b.allies, who_id)
+		if a.is_empty():
+			var spare := who(b.allies, "aren")
+			if spare.is_empty():
+				spare = who(b.allies, "sef")
+			await b._do_swap(spare, {"member_id": who_id})
+			a = who(b.allies, who_id)
+			a["mp"] = 999
+			a["sp"] = 999
+		await cast(a, str(id), b.enemies[1])
+	for row in [["desertor_rubro", "e_flecha_sombria"], ["desertor_rubro", "e_lanca_aldren"], ["lobo_cinzento", "e_mergulho"], ["javali_cinza", "e_pg_chifrada"], ["mago_rubro", "e_raio"]]:
+		await cast(who(b.enemies, row[0]), row[1], b.allies[0])
+	tree.quit(0)
+
+
+func cast(a: Dictionary, id: String, t: Dictionary) -> void:
+	print("SHAPE_DEMO cast %s @%d" % [id, Engine.get_frames_drawn()])
+	for u in b.enemies + b.allies:
+		u["hp"] = 90000
+	go(a, {"info": Combat.skill_info(a, id, 1), "targets": [t]})
+	while busy:
+		await sleep(0.05)
+	print("SHAPE_DEMO hit %s %s" % [id, str((b.enemies + b.allies).filter(func(u): return u["hp"] < 90000).map(func(u): return "%s%d:%d" % [str(u["row"])[0], u["lane"], 90000 - u["hp"]]))])
+	await sleep(0.3)
