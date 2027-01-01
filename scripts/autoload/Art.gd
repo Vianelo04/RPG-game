@@ -388,8 +388,12 @@ func has_hd_portrait(char_id: String) -> bool:
 	return _hd_portrait(char_id, "neutral") != null
 
 
-const HD_ALIAS := {"happy": "joy", "smirk": "joy", "angry": "anger", "hurt": "pain", "determined": "neutral", "scared": "fear", "worried": "fear", "shock": "surprised"}
-const PX_ALIAS := {"joy": "happy", "anger": "angry", "pain": "hurt", "scared": "fear", "worried": "fear", "shock": "surprised"}
+func has_hd_expression(char_id: String, expr: String) -> bool:
+	return has_hd_portrait(char_id) and (_hd_portrait(char_id, expr) != null or _hd_portrait(char_id, str(HD_ALIAS.get(expr, expr))) != null)
+
+
+const HD_ALIAS := {"happy": "joy", "smirk": "joy", "angry": "anger", "hurt": "pain", "determined": "neutral", "scared": "fear", "worried": "fear", "shock": "surprised", "laugh": "joy", "disgust": "anger", "crying": "sad", "embarrassed": "joy"}
+const PX_ALIAS := {"joy": "happy", "anger": "angry", "pain": "hurt", "scared": "fear", "worried": "fear", "shock": "surprised", "laugh": "happy", "disgust": "angry", "crying": "sad", "embarrassed": "smirk"}
 
 
 func portrait(char_id: String, expr: String = "neutral", blink: bool = false) -> Texture2D:
