@@ -193,7 +193,7 @@ func test_doors(w: Node) -> void:
 	for mid in towns:
 		for wp in Db.maps[mid].get("warps", []):
 			var to := str(wp.get("to", ""))
-			if not WorldInfo.is_interior(to):
+			if not WorldInfo.is_interior(to) or Db.map(to).get("secret", false):
 				continue
 			w.load_map(mid, int(wp["x"]), int(wp["y"]) + 1, "up")
 			await wait(0.4)
