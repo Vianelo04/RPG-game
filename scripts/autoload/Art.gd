@@ -532,6 +532,8 @@ func tile_tall(tileset: String, name: String, variant: int = 0, frame: int = 0) 
 
 
 func icon(name: String) -> Texture2D:
+	if name == "waystone":
+		return load("res://assets/terr/fx/pedra_icone.png")
 	var ic := _m("icons")
 	var names: Dictionary = ic.get("names", {})
 	var n := name if names.has(name) else ("gem" if names.has("gem") else "")

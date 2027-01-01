@@ -15,7 +15,7 @@
     const BK = ['#3a2a22', '#543c2e', '#70523c', '#8e6c4e', '#b08c68'], TA = ['#4a3a1e', '#6e562a', '#94763a', '#b89a52', '#d8bc78'], TG = ['#2c4a34', '#3c6440', '#54824c', '#74a25c', '#9cc478'], TR = ['#4a2a1e', '#6e402a', '#965a3a', '#b87c50', '#d8a878'], MO = ['#33502e', '#4c6e3a', '#6a8a48'], LV = ['#244a30', '#34683c', '#4c8848', '#72ac58', '#a4d078'];
     const PW = [bank[0], bank[1], bank[2], bank[3], bank[4]];
     K.stairs(S, 30, 13, 2, 1, PW); K.stairs(S, 9, 30, 2, 1, PW);
-    K.ropeH(S, 20, 14, 5, 2); K.ropeH(S, 38, 13, 4, 2); K.ropeV(S, 30, 16, 2, 4); K.ropeV(S, 14, 19, 2, 7); K.ropeV(S, 47, 19, 2, 7); K.ropeH(S, 19, 27, 5, 2); K.ropeH(S, 37, 27, 5, 2); K.ropeV(S, 30, 29, 2, 7); K.ropeV(S, 6, 17, 2, 4); K.ropeV(S, 52, 34, 2, 6); K.ropeH(S, 56, 15, 6, 2); K.ropeV(S, 30, 44, 2, 8); K.ropeH(S, 21, 41, 4, 2);
+    K.ponteH(S, 20, 14, 5, 2); K.ponteH(S, 38, 13, 4, 2); K.ponteV(S, 30, 16, 2, 4); K.ponteV(S, 14, 19, 2, 7); K.ponteV(S, 47, 19, 2, 7); K.ponteH(S, 19, 27, 5, 2); K.ponteH(S, 37, 27, 5, 2); K.ponteV(S, 30, 29, 2, 7); K.ponteV(S, 6, 17, 2, 4); K.ponteV(S, 52, 34, 2, 6); K.ponteH(S, 56, 15, 6, 2); K.ponteV(S, 30, 44, 2, 8); K.ponteH(S, 21, 41, 4, 2);
     const gt = (x, y, w, h, cr, sd, z) => K.greatTree(S, x, y, { w, h, bark: BK, moss: MO, leaf: LV, cr: Math.round(cr * 1.3), seed: sd, roots: [-1, 1], zc: z });
     gt(13, 11, 54, 330, 230, 3); gt(24, 23, 40, 300, 150, 5); gt(38, 22, 40, 300, 150, 8); gt(53, 11, 50, 330, 210, 9); gt(26, 39, 46, 320, 170, 7); gt(35, 38, 38, 260, 140, 11);
     const h = (x, y, w, hh, rp, o) => K.hut(S, x, y, w, hh, rp, Object.assign({ leaf: LV }, o));

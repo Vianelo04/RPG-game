@@ -99,7 +99,7 @@
       wood(fn, trees, fill) { for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) { if (!'.,'.includes(C[y][x]) || !fn(x, y)) continue; const h = A.hash(x, y, 191); if ((x + y) % 2 === 0) { const t = trees[Math.floor(h * trees.length)]; if (typeof t === 'function') { t(S, x, y); S.cell(x, y, '#'); } else S.tall(t[0], 'tree', x, y, t[1]); } else { if (h < 0.5 && fill) S.obj(fill, 'bush', x, y, 0, null); S.cell(x, y, '#'); } } },
       spin(b, x, y, z, v) { fin(b); S.spins.push({ c: toCanvas(b), x: Math.round(x), y: Math.round(y), z: Math.round(z), v }); },
       plume(x, y, k, z) { S.fx.push([Math.round(x), Math.round(y), k || 'smoke', Math.round(z || y + 200)]); },
-      cell(x, y, c) { if (y >= 0 && y < ch && x >= 0 && x < cw) C[y][x] = c; },
+      cell(x, y, c) { if (x % 1 || y % 1) return; if (y >= 0 && y < ch && x >= 0 && x < cw) C[y][x] = c; },
       block(x0, y0, x1, y1, c) { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) S.cell(x, y, c || 'w'); },
       put(b, x, y, foot, z) { if (S.filt) S.filt(b); fin(b); items.push({ c: toCanvas(b), x: Math.round(x), y: Math.round(y), z: Math.round(z === undefined ? y + (foot === undefined ? b.h : foot) : z), a: S.tag }); },
       tall(ts, n, x, y, v, c) { if (n === 'tree') S.tag = 'copa'; if (n === 'crystal') S.tag = 'cristal'; S.put(A.tall64Buf(ts, n, v | 0, 0), x * T + 32 - 64, y * T + 58 - 154, 154); S.tag = ''; S.cell(x, y, c || (n === 'tree' ? '#' : 'p')); if (n === 'lamp') S.light(x * T + 32, y * T - 58, 'lamp'); },
