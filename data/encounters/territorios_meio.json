@@ -1,0 +1,130 @@
+{
+ "campos_dourados": [
+  {
+   "enemies": [
+    "harpia_menor",
+    "harpia_menor"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "toupeira_cinza",
+    "toupeira_cinza"
+   ],
+   "weight": 5
+  },
+  {
+   "enemies": [
+    "toupeira_cinza",
+    "harpia_menor"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "desertor_rubro"
+   ],
+   "weight": 2
+  }
+ ],
+ "brejo_lanternas": [
+  {
+   "enemies": [
+    "afogado"
+   ],
+   "weight": 3
+  },
+  {
+   "enemies": [
+    "afogado",
+    "afogado"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "cogumelo_sussurro",
+    "cogumelo_sussurro",
+    "cogumelo_sussurro"
+   ],
+   "weight": 3
+  },
+  {
+   "enemies": [
+    "espirito_folha",
+    "afogado"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "gaivota_cinza",
+    "gaivota_cinza"
+   ],
+   "weight": 2
+  }
+ ],
+ "gruta_micelia": [
+  {
+   "enemies": [
+    "cogumelo_sussurro",
+    "cogumelo_sussurro",
+    "cogumelo_sussurro"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "limo_cristal",
+    "limo_cristal",
+    "escaravelho_cristal"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "escaravelho_cristal",
+    "escaravelho_cristal"
+   ],
+   "weight": 4
+  },
+  {
+   "enemies": [
+    "golem_seixo",
+    "limo_cristal"
+   ],
+   "weight": 2
+  }
+ ],
+ "galeria_bigorna": [
+  {
+   "enemies": [
+    "brasa_viva",
+    "brasa_viva"
+   ],
+   "weight": 5
+  },
+  {
+   "enemies": [
+    "toupeira_cinza",
+    "brasa_viva"
+   ],
+   "weight": 5
+  },
+  {
+   "enemies": [
+    "golem_seixo",
+    "toupeira_cinza"
+   ],
+   "weight": 3
+  },
+  {
+   "enemies": [
+    "lobo_carvao",
+    "lobo_carvao"
+   ],
+   "weight": 3
+  }
+ ]
+}

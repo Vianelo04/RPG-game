@@ -56,6 +56,11 @@ func load_all() -> void:
 	Postgame.register(maps, skill_trees, fast_travel_points)
 	Sides.register(maps, quests, items, scripts)
 	Secrets.register(maps)
+	var terr = read_json("res://data/territorios.json")
+	if terr is Dictionary:
+		for mid in terr.get("inject", {}):
+			if maps.has(mid):
+				Sides._inject_map(maps[mid], terr["inject"][mid])
 	loaded = true
 
 

@@ -1,0 +1,654 @@
+{
+ "sete_pontes": {
+  "id": "sete_pontes",
+  "name": {
+   "pt": "Sete Pontes",
+   "en": "Seven Bridges",
+   "it": "Sette Ponti",
+   "es": "Siete Puentes",
+   "ja": "七つ橋の街"
+  },
+  "type": "town",
+  "music": "town",
+  "bg": "#1c4a62",
+  "tileset": "town",
+  "painted": true,
+  "legend": {
+   ".": "path",
+   ",": "grass"
+  },
+  "ground": "path",
+  "rows": [
+   "WWRRRRRRRRRRRRRRRRRRWWW.RRRRRRRRRRRRRRRRRRRRRRRRRRRR................",
+   "WWRRRRRRRRRRRRRRRRRRWWW.RRRRRRRRRRRRRRRRRRRRRRRRRRRR#####....######.",
+   "WW..................WWW...........RR..RR.RRR.RRRRR..,,,,,,,,,,,,,,,.",
+   "WW..RRR.......RRRRRRWWW.RRRRRRRRRRRRRRRR.RRR.RRRRRRR,#,,,,,p,,,#,,,.",
+   "WWRRRRRRR.RRRRRRRRRRWWW.RRRRRRRRRRRRRRRR.RRR.RRRRRRR,,,,,,,,,,,,,,#.",
+   "WWRRRRRRR.RRRRRRRRRRWWW.RRRRRRRRRRRRRRRR=====RRRRRRR,,,,,p==p,,,,,,.",
+   "WWRRRRRRR.RRRRRRRRRRWWW....RRDRRRR....========......#,,,,====,,,,,,.",
+   "WW..................WWW...............========......,,,,,p==p,,,,#,.",
+   "WW..xx.p....p.....x.WWW...==========================,,,#,,,,,,#,,,,.",
+   "WW..............x...WWW...==pt=t=p=============p====,,,,,,,,,,,,,,,.",
+   "WW........RR.....RRRWWW...............=p====p=......................",
+   "WWRRRRRRR.RRRRRRRRRRWWW.wwwwwwwwwwwwwwww====wwwwwwwwwwwwwwwwwwww==ww",
+   "WWRRRRRRR.RRRRRRRRRRWWW.............................................",
+   "WWRDRRRRR.RRRRRRRRRRWWW..x..........................................",
+   "WW==================bbb...RRRRRR=p===============pRRR.......RRRRR...",
+   "WW===p===========p==bbb.RRRRRRRR===k=k======k=kx==RRRRRRRRR.RRRRRRRR",
+   "WW...,,,,..........SWWW.RRRDRRRR==================RRRRRRRRR.RRRRRRRR",
+   "WW...,,#,O...#...#..WWW.........==================..................",
+   "WW...,,,,...........WWW.==========#====OOOO=====#======x============",
+   "WWRRR..RRR.RRRRRRRRRWWW.===============OOOO=======================x=",
+   "WWRRRRRRRR.RRRRRRRRRWWW.RRRRRRRR==t=t========t=t==RRRRRR......RRRRRR",
+   "WWRRRRRRRR.RRRRRRRRRWWW.RRRRRRRR==================RRRRRRRRR.RRRRRRRR",
+   "WWRRRRRRRR.RRRRRRRRRWWW.RRRRRRRR=pxkx========xk==pRRRRRRRRR.RRRRRRRR",
+   "WW..........x......SWWW.......x.==================..................",
+   "WW=p========p=====p=bbb.====t=========================t==t=======xx=",
+   "WW======S===========bbb.==p====pS====p======================pS======",
+   "WWWWWWWWWbbWWWWWWWWWWWWWWWWWWWWWWbbbWWWWWWWWWWWWWWWWWWWWWWWWWWbbWWWW",
+   "WWWWWWWWWbbWWWWWWWWWWWWWWWWWWWWWWbbbWWWWWWWWWWWWWWWWWWWWWWWWWWbbWWWW",
+   "WWWWWWWWWbbWWWWWWWWWWWWWWWWWWWWWWbbbWWWWWWWWWWWWWWWWWWWWWWWWWWbbWWWW",
+   "WWWWWWWWWbbWWWWWWWWWWWWWWWWWWWWWWbbbWWWWWWWWWWWWWWWWWWWWWWWWWWbbWWWW",
+   "WW==============t=t=====================t====WWW====================",
+   "WW======p=====p================p=====p======pWWW====p=======p=====p=",
+   "WW..............................=====........WWW....................",
+   "WWRRRR....RR...RR..RRR.RRRRRRRRR==#==RRRRRRRRWWWRRRRRRRRRRR...RRR...",
+   "WWRRRRRRR.RRRRRRRRRRRR.RRRRRRRRR=====RRRRRRRRWWWRRRRRRRRRRR.RRRRRRRR",
+   "WWRRRRRRR.RRRRRRRRRRRR.RRRRRRRRR=====RRRRRRRRWWWRRRRRRRRRRR.RRRRRRRR",
+   "WW..........xx..................p===p........bbb=========...........",
+   "WW..............................=====........bbb=========###########",
+   "WWxxxxWWbbWWWW...RR.........RR..==#==RRR....SWWWRR....RRR#,,,#,,,,,,",
+   "WWxxxxWWbbWWWWRRRRRRRR.RRRRRRRRR=====RRRRRRRRWWWRRRRRRRRR#,#,,,,#,#,",
+   "WWWWWWWWbbWWWWRDRRRRRR.RRRRRRRRR=====RRRRRRRRWWWRRRRRRRRR#,,,,,,,,,,",
+   "WWWWWWWWbbWWWW.................xp===p........WWWRRRRRRRRR#,,,bb,,,,,",
+   "WWWWWWWWWWWWWW====================p==========bbb.........#,,,WW,,,#,",
+   "WWWWWWWWWWWWWW======p=======p=============p==bbbS.p....p.#,#,,,,,,,,",
+   "WWWWWWWWWWWWWWbbb...............=====........WWW.........########,##",
+   "WWWWWWWWWWWWWWbbb............................WWW....................",
+   "WWWWWWWWWWWWWWbbbWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+   "WWWWWWWWWWWWWWbbbWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+   "WWWWWWWWWWWWWWbbbWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+   "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+  ],
+  "spawn": {
+   "x": 15,
+   "y": 46
+  },
+  "encounters": null,
+  "onEnter": "tp_chegada",
+  "fastTravel": true,
+  "waystone": {
+   "x": 36,
+   "y": 18
+  },
+  "worldPos": [
+   0.8,
+   0.9
+  ],
+  "npcs": [
+   {
+    "id": "gondoleiro_pontes",
+    "char": "marinheiro",
+    "x": 16,
+    "y": 47,
+    "dir": "up",
+    "script": "tp_gondoleiro_volta"
+   },
+   {
+    "id": "velho_ponte",
+    "char": "aldeao",
+    "x": 34,
+    "y": 36,
+    "dir": "down",
+    "script": "tp_velho"
+   },
+   {
+    "id": "feirante_pontes",
+    "char": "aldea",
+    "x": 44,
+    "y": 16,
+    "dir": "down",
+    "script": "tp_n_feirante"
+   },
+   {
+    "id": "estudante_pontes",
+    "char": "estudante",
+    "x": 30,
+    "y": 8,
+    "dir": "down",
+    "script": "tp_n_estudante",
+    "wander": true
+   },
+   {
+    "id": "crianca_pontes",
+    "char": "aldea",
+    "x": 10,
+    "y": 8,
+    "dir": "right",
+    "script": "tp_n_crianca",
+    "wander": true
+   },
+   {
+    "id": "noivo_pontes",
+    "char": "aldeao",
+    "x": 42,
+    "y": 6,
+    "dir": "down",
+    "script": "tp_n_casal"
+   },
+   {
+    "id": "noiva_pontes",
+    "char": "aldea",
+    "x": 59,
+    "y": 4,
+    "dir": "down",
+    "script": "tp_n_casal2"
+   },
+   {
+    "id": "marujo_pontes",
+    "char": "marinheiro",
+    "x": 26,
+    "y": 30,
+    "dir": "up",
+    "script": "tp_n_marujo",
+    "wander": true
+   },
+   {
+    "id": "jardineiro_pontes",
+    "char": "aldeao",
+    "x": 61,
+    "y": 7,
+    "dir": "right",
+    "script": "tp_n_jardim"
+   }
+  ],
+  "chests": [
+   {
+    "x": 66,
+    "y": 41,
+    "id": "p1",
+    "item": "gema_talento",
+    "count": 1
+   },
+   {
+    "x": 19,
+    "y": 9,
+    "id": "p2",
+    "item": "eter",
+    "count": 2
+   },
+   {
+    "x": 9,
+    "y": 41,
+    "id": "p3",
+    "item": "bolsa_mercador",
+    "count": 1
+   },
+   {
+    "x": 67,
+    "y": 18,
+    "id": "p4",
+    "item": "pocao_maior",
+    "count": 2
+   }
+  ],
+  "signs": [
+   {
+    "x": 19,
+    "y": 16,
+    "script": "tp_placa1"
+   },
+   {
+    "x": 19,
+    "y": 23,
+    "script": "tp_placa2"
+   },
+   {
+    "x": 32,
+    "y": 25,
+    "script": "tp_placa3"
+   },
+   {
+    "x": 8,
+    "y": 25,
+    "script": "tp_placa4"
+   },
+   {
+    "x": 61,
+    "y": 25,
+    "script": "tp_placa5"
+   },
+   {
+    "x": 44,
+    "y": 38,
+    "script": "tp_placa6"
+   },
+   {
+    "x": 48,
+    "y": 43,
+    "script": "tp_placa7"
+   },
+   {
+    "x": 34,
+    "y": 42,
+    "text": {
+     "pt": "Estátua do primeiro gondoleiro. O remo é novo: o antigo foi emprestado e a cidade ainda espera a devolução.",
+     "en": "Statue of the first gondolier. The oar is new: the old one was borrowed and the city still awaits its return.",
+     "it": "Statua del primo gondoliere. Il remo è nuovo: quello vecchio fu prestato e la città aspetta ancora.",
+     "es": "Estatua del primer gondolero. El remo es nuevo: el viejo fue prestado y la ciudad aún espera.",
+     "ja": "最初のゴンドラ漕ぎの像。櫂は新品。古いのは貸し出され、街はまだ返却を待っている。"
+    }
+   },
+   {
+    "x": 41,
+    "y": 19,
+    "text": {
+     "pt": "No fundo da fonte brilham centenas de moedas. Uma delas tem um bilhete amarrado: \"Vale um desejo. Já usei metade.\"",
+     "en": "Hundreds of coins glint at the bottom of the fountain. One has a note tied to it: \"Good for one wish. I already used half.\"",
+     "it": "Sul fondo della fontana brillano centinaia di monete. Una ha un biglietto: \"Vale un desiderio. Metà già usata.\"",
+     "es": "En el fondo de la fuente brillan cientos de monedas. Una lleva una nota: \"Vale un deseo. Ya usé la mitad.\"",
+     "ja": "噴水の底に何百枚もの硬貨。一枚に紙切れが結ばれている。「願いごと一つ分。半分は使用済み」"
+    }
+   },
+   {
+    "x": 3,
+    "y": 38,
+    "text": {
+     "pt": "Um casco de barco pela metade. No papel preso à proa: \"Pronto na próxima semana.\" A data é de onze anos atrás.",
+     "en": "Half a hull. The note pinned to the bow reads: \"Ready next week.\" It is dated eleven years ago.",
+     "it": "Mezzo scafo. Il foglio sulla prua dice: \"Pronta la prossima settimana.\" La data è di undici anni fa.",
+     "es": "Medio casco de barco. En el papel de la proa: \"Listo la próxima semana.\" La fecha es de hace once años.",
+     "ja": "作りかけの船体。船首の紙には「来週完成」。日付は十一年前。"
+    }
+   },
+   {
+    "x": 41,
+    "y": 4,
+    "text": {
+     "pt": "Torre da Maré. O relógio marca as horas, e o sino toca só quando a água vai subir.",
+     "en": "Tide Tower. The clock tells the hours, and the bell rings only when the water is about to rise.",
+     "it": "Torre della Marea. L'orologio segna le ore, e la campana suona solo quando l'acqua sta per salire.",
+     "es": "Torre de la Marea. El reloj da las horas, y la campana solo suena cuando el agua va a subir.",
+     "ja": "潮の塔。時計は時を刻み、鐘は水が上がるときにだけ鳴る。"
+    }
+   }
+  ],
+  "triggers": [
+   {
+    "x": 61,
+    "y": 41,
+    "w": 2,
+    "h": 1,
+    "script": "tp_setima",
+    "once": true
+   }
+  ],
+  "warps": [
+   {
+    "x": 3,
+    "y": 13,
+    "to": "casa_mascaras",
+    "tx": 12,
+    "ty": 9,
+    "dir": "up"
+   },
+   {
+    "x": 29,
+    "y": 6,
+    "to": "arquivo_alagado",
+    "tx": 13,
+    "ty": 12,
+    "dir": "up"
+   },
+   {
+    "x": 27,
+    "y": 16,
+    "to": "estalagem_ponte",
+    "tx": 13,
+    "ty": 10,
+    "dir": "up"
+   },
+   {
+    "x": 15,
+    "y": 40,
+    "to": "casa_gondoleiros",
+    "tx": 13,
+    "ty": 10,
+    "dir": "up"
+   }
+  ]
+ },
+ "casa_mascaras": {
+  "type": "town",
+  "music": "town",
+  "bg": "#2a2418",
+  "tileset": "interior",
+  "encounters": null,
+  "triggers": [],
+  "chests": [],
+  "id": "casa_mascaras",
+  "name": {
+   "pt": "Casa das Máscaras",
+   "en": "House of Masks",
+   "it": "Casa delle Maschere",
+   "es": "Casa de las Máscaras",
+   "ja": "仮面の家"
+  },
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwBBoooZooZoooBBBwwwwwwwwww",
+   "wwwwwooooooooooooooowwwwwwwwww",
+   "wwwwwoqqqqoooooottoowwwwwwwwww",
+   "wwwwwooooooooooottoowwwwwwwwww",
+   "wwwwwooommmmmmmooooowwwwwwwwww",
+   "wwwwwooommmmmmmooZoowwwwwwwwww",
+   "wwwwwxoooooooooooooewwwwwwwwww",
+   "wwwwwwwwwwwwDwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 12,
+   "y": 9
+  },
+  "npcs": [
+   {
+    "id": "mascareira",
+    "char": "aldea",
+    "x": 7,
+    "y": 4,
+    "dir": "down",
+    "script": "tp_mascareira"
+   }
+  ],
+  "signs": [
+   {
+    "x": 10,
+    "y": 3,
+    "text": {
+     "pt": "Uma máscara de raposa. Atrás, escrito a lápis: \"para quando eu não souber o que dizer\".",
+     "en": "A fox mask. On the back, in pencil: \"for when I don't know what to say\".",
+     "it": "Una maschera di volpe. Dietro, a matita: \"per quando non saprò cosa dire\".",
+     "es": "Una máscara de zorro. Detrás, a lápiz: \"para cuando no sepa qué decir\".",
+     "ja": "狐の仮面。裏に鉛筆で「何と言えばいいか分からないとき用」。"
+    }
+   },
+   {
+    "x": 13,
+    "y": 3,
+    "text": {
+     "pt": "Uma máscara lisa, sem rosto. Ela parece esperar.",
+     "en": "A blank mask with no face. It seems to be waiting.",
+     "it": "Una maschera liscia, senza volto. Sembra in attesa.",
+     "es": "Una máscara lisa, sin rostro. Parece esperar.",
+     "ja": "顔のないのっぺりした仮面。何かを待っているようだ。"
+    }
+   }
+  ],
+  "warps": [
+   {
+    "x": 12,
+    "y": 10,
+    "to": "sete_pontes",
+    "tx": 3,
+    "ty": 14,
+    "dir": "down"
+   }
+  ]
+ },
+ "arquivo_alagado": {
+  "type": "town",
+  "music": "town",
+  "bg": "#2a2418",
+  "tileset": "interior",
+  "encounters": null,
+  "triggers": [],
+  "chests": [
+   {
+    "x": 15,
+    "y": 7,
+    "id": "q1",
+    "item": "tomo_ancestral",
+    "count": 1
+   }
+  ],
+  "id": "arquivo_alagado",
+  "name": {
+   "pt": "Arquivo Alagado",
+   "en": "Flooded Archive",
+   "it": "Archivio Sommerso",
+   "es": "Archivo Inundado",
+   "ja": "水没した書庫"
+  },
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwBBBBooZooBBBBBBBBBwwwwwww",
+   "wwwwwoooooooooooooooooowwwwwww",
+   "wwwwwobbbbWWWWWWbbbbooowwwwwww",
+   "wwwwwobWWWWBBWWWWWWbooBwwwwwww",
+   "wwwwwobWWWWWWWWoWWWbooBwwwwwww",
+   "wwwwwobBBWWWbbbbbbbbooBwwwwwww",
+   "wwwwwobWWWWWbWWWWWWWooowwwwwww",
+   "wwwwwobbbbbbbWWBBWWWoqqwwwwwww",
+   "wwwwwooWWWWWWWWWWWWWooowwwwwww",
+   "wwwwwoooooooooooooooooowwwwwww",
+   "wwwwwwwwwwwwwDwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 13,
+   "y": 12
+  },
+  "npcs": [
+   {
+    "id": "bibliotecario",
+    "char": "estudante",
+    "x": 20,
+    "y": 11,
+    "dir": "down",
+    "script": "tp_bibliotecario"
+   }
+  ],
+  "signs": [
+   {
+    "x": 11,
+    "y": 3,
+    "text": {
+     "pt": "Busto da fundadora: \"Quem salva um livro da água salva a voz de alguém.\" Há um espaço vazio na estante ao lado, do tamanho exato de um diário.",
+     "en": "Bust of the founder: \"Whoever saves a book from the water saves someone's voice.\" On the shelf beside it there is an empty space, exactly the size of a diary.",
+     "it": "Busto della fondatrice: \"Chi salva un libro dall'acqua salva la voce di qualcuno.\" Nello scaffale accanto c'è uno spazio vuoto, grande quanto un diario.",
+     "es": "Busto de la fundadora: \"Quien salva un libro del agua salva la voz de alguien.\" En el estante hay un hueco del tamaño exacto de un diario.",
+     "ja": "創設者の胸像。「水から本を救う者は、誰かの声を救う」。隣の棚に、日記一冊分の空きがある。"
+    }
+   }
+  ],
+  "warps": [
+   {
+    "x": 13,
+    "y": 13,
+    "to": "sete_pontes",
+    "tx": 29,
+    "ty": 7,
+    "dir": "down"
+   }
+  ],
+  "art": "academy"
+ },
+ "estalagem_ponte": {
+  "type": "town",
+  "music": "town",
+  "bg": "#2a2418",
+  "tileset": "interior",
+  "encounters": null,
+  "triggers": [],
+  "chests": [],
+  "id": "estalagem_ponte",
+  "name": {
+   "pt": "Estalagem da Sétima Ponte",
+   "en": "Seventh Bridge Inn",
+   "it": "Locanda del Settimo Ponte",
+   "es": "Posada del Séptimo Puente",
+   "ja": "「七番目の橋」亭"
+  },
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwBBooohoooooYYoYYowwwwwwww",
+   "wwwwwooooooooooooooooowwwwwwww",
+   "wwwwwqqqqooooooooooooowwwwwwww",
+   "wwwwwoooooottoooottooowwwwwwww",
+   "wwwwwoooooottoooottooowwwwwwww",
+   "wwwwwommmmmooooooooooowwwwwwww",
+   "wwwwwommmmmoooottoooeewwwwwwww",
+   "wwwwwooooooooooooooooowwwwwwww",
+   "wwwwwwwwwwwwwDwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 13,
+   "y": 10
+  },
+  "npcs": [
+   {
+    "id": "estalajadeira",
+    "char": "aldea",
+    "x": 7,
+    "y": 4,
+    "dir": "down",
+    "script": "tp_estalajadeira"
+   },
+   {
+    "id": "hospede_pontes",
+    "char": "marinheiro",
+    "x": 12,
+    "y": 8,
+    "dir": "right",
+    "script": "tp_n_marujo"
+   }
+  ],
+  "signs": [
+   {
+    "x": 10,
+    "y": 3,
+    "text": {
+     "pt": "Sobre a lareira, um mapa antigo da cidade com sete pontes desenhadas. A sétima está em lápis de cor.",
+     "en": "Above the hearth, an old map of the city with seven bridges drawn. The seventh is in colored pencil.",
+     "it": "Sopra il camino, una vecchia mappa con sette ponti disegnati. Il settimo è a matita colorata.",
+     "es": "Sobre la chimenea, un mapa antiguo con siete puentes dibujados. El séptimo está hecho con lápiz de color.",
+     "ja": "暖炉の上に古い街の地図。七つの橋が描かれ、七番目だけ色鉛筆で描かれている。"
+    }
+   }
+  ],
+  "warps": [
+   {
+    "x": 13,
+    "y": 11,
+    "to": "sete_pontes",
+    "tx": 27,
+    "ty": 17,
+    "dir": "down"
+   }
+  ],
+  "art": "tavern"
+ },
+ "casa_gondoleiros": {
+  "type": "town",
+  "music": "town",
+  "bg": "#2a2418",
+  "tileset": "interior",
+  "encounters": null,
+  "triggers": [],
+  "chests": [],
+  "id": "casa_gondoleiros",
+  "name": {
+   "pt": "Casa dos Gondoleiros",
+   "en": "Gondoliers' Hall",
+   "it": "Casa dei Gondolieri",
+   "es": "Casa de los Gondoleros",
+   "ja": "ゴンドラ漕ぎの家"
+  },
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwxxooooWWWWWWooBBwwwwwwwww",
+   "wwwwwooooooWWPPWWoooowwwwwwwww",
+   "wwwwwottoooWWWWWWooeewwwwwwwww",
+   "wwwwwottoooWWWWWWoooowwwwwwwww",
+   "wwwwwooooooWWPPWWooAowwwwwwwww",
+   "wwwwwoooooobbbbbboooowwwwwwwww",
+   "wwwwwoUoooooooooooolowwwwwwwww",
+   "wwwwwoooooooooooooooowwwwwwwww",
+   "wwwwwwwwwwwwwDwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 13,
+   "y": 10
+  },
+  "npcs": [
+   {
+    "id": "mestre_gondola",
+    "char": "marinheiro",
+    "x": 16,
+    "y": 9,
+    "dir": "left",
+    "script": "tp_n_marujo"
+   }
+  ],
+  "signs": [
+   {
+    "x": 11,
+    "y": 8,
+    "text": {
+     "pt": "A água entra por uma comporta e as gôndolas dormem do lado de dentro. Uma se chama \"Teimosa\", outra \"Teimosa Dois\".",
+     "en": "Water comes in through a gate and the gondolas sleep indoors. One is called \"Stubborn\", the other \"Stubborn Two\".",
+     "it": "L'acqua entra da una chiusa e le gondole dormono dentro. Una si chiama \"Testarda\", l'altra \"Testarda Due\".",
+     "es": "El agua entra por una compuerta y las góndolas duermen dentro. Una se llama \"Terca\" y la otra \"Terca Dos\".",
+     "ja": "水門から水が入り、ゴンドラは屋内で眠る。名前は「頑固号」と「頑固二号」。"
+    }
+   }
+  ],
+  "warps": [
+   {
+    "x": 13,
+    "y": 11,
+    "to": "sete_pontes",
+    "tx": 15,
+    "ty": 41,
+    "dir": "down"
+   }
+  ]
+ }
+}
