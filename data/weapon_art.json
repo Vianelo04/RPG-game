@@ -1,0 +1,442 @@
+{
+ "textures": {
+  "vigilia_1": {
+   "file": "res://assets/weapons/vigilia_1.png",
+   "guard": [
+    77.0,
+    201.833
+   ],
+   "ppu": 4,
+   "ink": [
+    38,
+    18,
+    40
+   ]
+  },
+  "vigilia_2": {
+   "file": "res://assets/weapons/vigilia_2.png",
+   "guard": [
+    77.0,
+    201.833
+   ],
+   "ppu": 4,
+   "ink": [
+    38,
+    18,
+    40
+   ]
+  },
+  "vigilia_3": {
+   "file": "res://assets/weapons/vigilia_3.png",
+   "guard": [
+    77.0,
+    201.833
+   ],
+   "ppu": 4,
+   "ink": [
+    38,
+    18,
+    40
+   ]
+  },
+  "vigilia_4": {
+   "file": "res://assets/weapons/vigilia_4.png",
+   "guard": [
+    77.0,
+    201.833
+   ],
+   "ppu": 4,
+   "ink": [
+    38,
+    18,
+    40
+   ]
+  },
+  "vigilia_5": {
+   "file": "res://assets/weapons/vigilia_5.png",
+   "guard": [
+    77.0,
+    201.833
+   ],
+   "ppu": 4,
+   "ink": [
+    38,
+    18,
+    40
+   ]
+  },
+  "vigilia_6": {
+   "file": "res://assets/weapons/vigilia_6.png",
+   "guard": [
+    77.0,
+    201.833
+   ],
+   "ppu": 4,
+   "ink": [
+    38,
+    18,
+    40
+   ]
+  },
+  "espada_treino": {
+   "file": "res://assets/weapons/espada_treino.png",
+   "guard": [
+    77.0,
+    201.833
+   ],
+   "ppu": 4,
+   "ink": [
+    38,
+    18,
+    40
+   ]
+  },
+  "espada_ferro": {
+   "file": "res://assets/weapons/espada_ferro.png",
+   "guard": [
+    77.0,
+    201.833
+   ],
+   "ppu": 4,
+   "ink": [
+    38,
+    18,
+    40
+   ]
+  },
+  "espada_aco": {
+   "file": "res://assets/weapons/espada_aco.png",
+   "guard": [
+    77.0,
+    201.833
+   ],
+   "ppu": 4,
+   "ink": [
+    38,
+    18,
+    40
+   ]
+  },
+  "espada_cristal": {
+   "file": "res://assets/weapons/espada_cristal.png",
+   "guard": [
+    77.0,
+    201.833
+   ],
+   "ppu": 4,
+   "ink": [
+    38,
+    18,
+    40
+   ]
+  },
+  "espada_alvorada": {
+   "file": "res://assets/weapons/espada_alvorada.png",
+   "guard": [
+    85.556,
+    273.667
+   ],
+   "ppu": 4,
+   "ink": [
+    104,
+    48,
+    22
+   ]
+  },
+  "asas_abertas": {
+   "file": "res://assets/weapons/asas_abertas.png",
+   "guard": [
+    85.556,
+    273.667
+   ],
+   "ppu": 4,
+   "ink": [
+    120,
+    62,
+    22
+   ]
+  },
+  "asas_meio": {
+   "file": "res://assets/weapons/asas_meio.png",
+   "guard": [
+    85.556,
+    273.667
+   ],
+   "ppu": 4,
+   "ink": [
+    120,
+    62,
+    22
+   ]
+  }
+ },
+ "items": {
+  "vigilia_1": {
+   "tex": "vigilia_1",
+   "length": 31,
+   "trail": [
+    [
+     150,
+     128,
+     112
+    ],
+    [
+     190,
+     170,
+     150
+    ],
+    [
+     226,
+     212,
+     196
+    ]
+   ],
+   "heroes": [
+    "aren"
+   ]
+  },
+  "vigilia_2": {
+   "tex": "vigilia_2",
+   "length": 35,
+   "trail": [
+    [
+     200,
+     176,
+     120
+    ],
+    [
+     232,
+     214,
+     170
+    ],
+    [
+     255,
+     246,
+     222
+    ]
+   ],
+   "heroes": [
+    "aren"
+   ]
+  },
+  "vigilia_3": {
+   "tex": "vigilia_3",
+   "length": 39,
+   "trail": [
+    [
+     120,
+     196,
+     220
+    ],
+    [
+     186,
+     232,
+     242
+    ],
+    [
+     255,
+     255,
+     255
+    ]
+   ],
+   "heroes": [
+    "aren"
+   ]
+  },
+  "vigilia_4": {
+   "tex": "vigilia_4",
+   "length": 38,
+   "trail": [
+    [
+     255,
+     206,
+     84
+    ],
+    [
+     255,
+     238,
+     170
+    ],
+    [
+     255,
+     255,
+     255
+    ]
+   ],
+   "heroes": [
+    "aren"
+   ]
+  },
+  "vigilia_5": {
+   "tex": "vigilia_5",
+   "length": 41,
+   "trail": [
+    [
+     255,
+     206,
+     84
+    ],
+    [
+     255,
+     238,
+     170
+    ],
+    [
+     255,
+     255,
+     255
+    ]
+   ],
+   "heroes": [
+    "aren"
+   ]
+  },
+  "vigilia_6": {
+   "tex": "vigilia_6",
+   "length": 44,
+   "trail": [
+    [
+     255,
+     206,
+     84
+    ],
+    [
+     255,
+     238,
+     170
+    ],
+    [
+     255,
+     255,
+     255
+    ]
+   ],
+   "heroes": [
+    "aren"
+   ]
+  },
+  "espada_treino": {
+   "tex": "espada_treino",
+   "length": 28,
+   "trail": [
+    [
+     190,
+     146,
+     96
+    ],
+    [
+     222,
+     186,
+     140
+    ],
+    [
+     246,
+     224,
+     190
+    ]
+   ],
+   "heroes": [
+    "aren"
+   ]
+  },
+  "espada_ferro": {
+   "tex": "espada_ferro",
+   "length": 32,
+   "trail": [
+    [
+     170,
+     186,
+     214
+    ],
+    [
+     214,
+     226,
+     242
+    ],
+    [
+     255,
+     255,
+     255
+    ]
+   ],
+   "heroes": [
+    "aren"
+   ]
+  },
+  "espada_aco": {
+   "tex": "espada_aco",
+   "length": 38,
+   "trail": [
+    [
+     170,
+     186,
+     214
+    ],
+    [
+     214,
+     226,
+     242
+    ],
+    [
+     255,
+     255,
+     255
+    ]
+   ],
+   "heroes": [
+    "aren"
+   ]
+  },
+  "espada_cristal": {
+   "tex": "espada_cristal",
+   "length": 42,
+   "trail": [
+    [
+     110,
+     180,
+     240
+    ],
+    [
+     170,
+     226,
+     255
+    ],
+    [
+     255,
+     255,
+     255
+    ]
+   ],
+   "heroes": [
+    "aren"
+   ]
+  },
+  "espada_alvorada": {
+   "tex": "espada_alvorada",
+   "length": 51,
+   "trail": [
+    [
+     255,
+     206,
+     84
+    ],
+    [
+     255,
+     238,
+     170
+    ],
+    [
+     255,
+     255,
+     255
+    ]
+   ],
+   "heroes": [
+    "aren"
+   ],
+   "wings": "asas_abertas",
+   "glow": true,
+   "strong": true
+  }
+ }
+}
