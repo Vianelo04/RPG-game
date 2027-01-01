@@ -1,0 +1,4195 @@
+{
+ "campos_dourados": {
+  "id": "campos_dourados",
+  "name": {
+   "pt": "Campos Dourados",
+   "en": "Golden Fields",
+   "it": "Campi Dorati",
+   "es": "Campos Dorados",
+   "ja": "黄金の野"
+  },
+  "type": "town",
+  "music": "field",
+  "bg": "#6a5a28",
+  "tileset": "town",
+  "painted": true,
+  "legend": {
+   ".": "path",
+   ",": "grass"
+  },
+  "ground": "path",
+  "rows": [
+   "#########################################################WWW.,,#",
+   "#########################################################WWW.,,#",
+   "#############,,##,#,#,##,#,,,,,####,,,,#,,,,,##,#,,,,,,#,WWW.,,#",
+   "###,########,,,,,,,,,,,,,,xxxxxxxxxxxxx,,,,,,,,,,,,,,,,,WWWW.,S#",
+   "##,,########,,,xx,x,x,,,xxx,,,,,,,,,,,x,,,,x,,,,,,,,,,,,WWW..,##",
+   "###,########,##,#x,x,x#x,,x#x,,RRR,,,,xx#x#,#xxx#xxx,,,,WWW..###",
+   "##,,########,#x#,,,,,#,,,#,,,,,RRR,,,,#,,,,#,x,#,#,x##,,WWW..,##",
+   "###,,,,,,,,,,#x,,..,,,,,,,x,,,.RRR.,,,x,,,,...,,,,x,##,WWWW..###",
+   "##,,xxxxxxxx,#x,,......,,,x,,,.RDR.,,,x,,,,,...x.,,x##,WWW,..,##",
+   "##,x,,,,,,,x,#x,,,,,,,..,,x,#x.S...,,#x,,,,####,..x,##,WWW,..,##",
+   "###x,,,RRR,x,x,,xxxxxx,.,,x,,,.....,,,x,,,,####,,.,x##,WWW,..###",
+   "##,x,,,RRR,x,x,,xxxxxx,.,,wwwww===wwwww,,,,####,,.x,##,WWW,...##",
+   "###x,,,RRR,x,#x,xxxxxxx.,,,,,,,...,,,,,,,,,,,,,,x.x,##WWWW,..###",
+   "##,x,,,RRR,x,x,,,,,,,RRR,,,,,,,...,,,,,,,,,####Rx.x,##WWWW,...##",
+   "##,x,,,..,,x,#xRRRRRxRRR,x###,p...,p###,RRx,RRRR,.x,##WWW,,...##",
+   "###x,,,..,,x,#xRRDRR,RRR.,,...........,,RRR,RRDR.xx,##WWW,,..###",
+   "###x,,,..,,x,#x............k.k.....k.k.x,.........x,##WWW,,..###",
+   "##,x,,,..,,x,x...............S.....................x#WWWW,,..,##",
+   "###w,,,..,,x,#x..,...,,....t.t..O..t.t.,.,,,...,,,,x#WWWW,,..###",
+   "##,wwww==www,x,,p,..,,,,x,p............p,,,x,,,p,,,x#WWWW,,..,##",
+   "###,,,,..,,,,x,,,,..,,,,,,,.k.......k.RRRR,,,,,,,,,x#WWW,,,..###",
+   "##,,,,,..,,,,xRRRx..,RRRR,x,,,,...,,,,RRRR,RRRR,,,,x#WWW,,,..,##",
+   "###,,,,..,,,,#RRRR..,RRDR,,,,,,...,,,,RRRR,RRRR,,,x,#WWW#,...###",
+   "###,,,,..,,,,#x,,,..,,,,,,,x,,,...,,,,,,,,,,,,,x,,x,,WWW,,..,###",
+   "##,,,,,..,,,,#wwww==wwwwwwwwwww===wwwwwwwwwwwwwwwww,,WWW,,..,,##",
+   "###,,,,..,,,,,,,,,..,,xxxxxx,,,...,,xxxxxxxx,,,,,,,,,WWW,,..,###",
+   "##,,,,,..,,,,,,,,,..,p,,,x,xxxp...,pxxxx,,,,,p,,,,,,,WWW,...,,##",
+   "....S.p......................,.......................WWW....,,##",
+   "....................................................bbbb....,,##",
+   "..,.......,..........,.,..............,.......,.....WWW.###.,,##",
+   ",,,.,..,.,.......,,.S,,....,.,,...,,,,,,,,x,,,,,,,,,WWW,###.,,##",
+   "##################.#,,,xxxxxx.,...,,#,,,,,,,x,,,RRRWWWp,###.,###",
+   "####.#.............#,,.xxxxxx.,...,,,,#,,,,,,,,,RRRWWW,,###.,###",
+   "####.###.###.#.#.#.#,,....S..,,...,,,,,,#,,#,,,S,,WWWW,,,,x.,###",
+   "####.#...#.....#.#.#,,.xxxxxx.,...,,,#,,,,,,....,WWWW,,,###.,###",
+   "##.#.#.###.###.#.#.#,,.xxxxxx.,...,,,,,#.#....bbbWWWW,,,###.,,##",
+   "##.#.#...........#.#,,,,,,,,,,,...,,#.....,,,,,WWWWW,,,,###.,,##",
+   "##.#.#.#.#.#.#####.#,,,,,,,,,,,........,,,,,,,WWWWW,,,,,###.,,##",
+   "##.#.#.#.#...#.....#,,,#,,,,,,,....,,,,,,,,,,,WWWW,,,,,,,,,.,,##",
+   "####.###.#.S##.#####,,,,,,,,,#,...,,,,,,,,,,,WWWW,,,,,,,,,,.,###",
+   "##.#.....#.#.......#.,####,####...,,,,,..,.,,WWW,,,,,,,,,#,.,,##",
+   "##.#######.#.#####.#,,####,####...,,,xx.xxx.,WWW,www,,,,,,,.,,##",
+   "##,#.#.....#.#...#.#,,####,####...,,,xx.xxx.,WWxWWWWWW,,,,,RRR##",
+   "##,#.#.#######.#.#.#,,,,,,,#,,,...,#,.......,WWWWWWWWW,,,,,RRR##",
+   "##,#...........#...#,,####,####...,,,xx.xxx.WWWWWWWWWW,,,,,RRR##",
+   "####################,,####,####...,,,xx.xxx.WWW,,WWW,,,,,,,RRR##",
+   "###,,,,,,,,,,,,,,,,,,,####,####...,,,xx.xxx.WWW,,,,,,,,,,,,,,###",
+   "####,#,#,,#,#,,##,#,#,##,#,,,,,...,#,,,#,,,,WWW,#,,,,,,#,,,#####",
+   "##############################S...,#########WWW#################",
+   "###############################...,#########WWW#################"
+  ],
+  "spawn": {
+   "x": 2,
+   "y": 28
+  },
+  "encounters": {
+   "region": "campos_dourados",
+   "rate": 0.035
+  },
+  "onEnter": "cd_chegada",
+  "fastTravel": true,
+  "waystone": {
+   "x": 35,
+   "y": 27
+  },
+  "worldPos": [
+   0.54,
+   0.62
+  ],
+  "npcs": [
+   {
+    "id": "lavrador_campos",
+    "char": "aldeao",
+    "x": 22,
+    "y": 31,
+    "dir": "left",
+    "script": "cd_lavrador"
+   },
+   {
+    "id": "menina_campos",
+    "char": "aldea",
+    "x": 20,
+    "y": 28,
+    "dir": "left",
+    "script": "cd_menina",
+    "wander": true
+   },
+   {
+    "id": "avo_mesa",
+    "char": "aldea",
+    "x": 34,
+    "y": 17,
+    "dir": "down",
+    "script": "cd_avo"
+   }
+  ],
+  "chests": [
+   {
+    "x": 12,
+    "y": 42,
+    "id": "a1",
+    "item": "eter",
+    "count": 2
+   },
+   {
+    "x": 7,
+    "y": 7,
+    "id": "a2",
+    "item": "bolsa_mercador",
+    "count": 1
+   },
+   {
+    "x": 48,
+    "y": 46,
+    "id": "a3",
+    "item": "pocao_maior",
+    "count": 2
+   }
+  ],
+  "signs": [
+   {
+    "x": 26,
+    "y": 33,
+    "script": "cd_horta"
+   },
+   {
+    "x": 11,
+    "y": 39,
+    "script": "cd_careca"
+   },
+   {
+    "x": 4,
+    "y": 27,
+    "text": {
+     "pt": "Campos Dourados. Respeite o trigo. Ele respeita você.",
+     "en": "Golden Fields. Respect the wheat. It respects you.",
+     "it": "Campi Dorati. Rispetta il grano. Lui rispetta te.",
+     "es": "Campos Dorados. Respeta el trigo. Él te respeta.",
+     "ja": "黄金の野。麦を敬うこと。麦もあなたを敬う。"
+    }
+   },
+   {
+    "x": 30,
+    "y": 48,
+    "text": {
+     "pt": "Ao sul, Brejo das Lanternas. Leve botas e uma boa razão.",
+     "en": "South: Lantern Marsh. Bring boots and a good reason.",
+     "it": "A sud, Palude delle Lanterne. Porta stivali e una buona ragione.",
+     "es": "Al sur, Pantano de los Faroles. Lleva botas y una buena razón.",
+     "ja": "南は灯籠の沼。長靴と、行く理由を忘れずに。"
+    }
+   },
+   {
+    "x": 62,
+    "y": 3,
+    "text": {
+     "pt": "Ao norte, Vale da Florada. Se espirrar, já chegou.",
+     "en": "North: Blossom Vale. If you sneeze, you've arrived.",
+     "it": "A nord, Valle della Fioritura. Se starnutisci, sei arrivato.",
+     "es": "Al norte, Valle de la Floración. Si estornudas, ya llegaste.",
+     "ja": "北は花盛りの谷。くしゃみが出たら、着いた証拠。"
+    }
+   },
+   {
+    "x": 31,
+    "y": 9,
+    "text": {
+     "pt": "Moinho da Teimosa. Girando desde antes do vento.",
+     "en": "Old Stubborn Mill. Turning since before the wind.",
+     "it": "Mulino della Testarda. Gira da prima del vento.",
+     "es": "Molino de la Terca. Girando desde antes del viento.",
+     "ja": "頑固者の風車。風より前から回っている。"
+    }
+   },
+   {
+    "x": 20,
+    "y": 30,
+    "text": {
+     "pt": "Labirinto de Trigo. Proibido comer as paredes.",
+     "en": "Wheat Maze. Do not eat the walls.",
+     "it": "Labirinto di Grano. Vietato mangiare i muri.",
+     "es": "Laberinto de Trigo. Prohibido comerse las paredes.",
+     "ja": "麦の迷路。壁を食べないこと。"
+    }
+   },
+   {
+    "x": 47,
+    "y": 33,
+    "text": {
+     "pt": "Cabana de pesca. \"Volto já.\" O bilhete está desbotado, mas o anzol é novo.",
+     "en": "Fishing hut. \"Back soon.\" The note is faded, but the hook is new.",
+     "it": "Capanno da pesca. \"Torno subito.\" Il biglietto è sbiadito, ma l'amo è nuovo.",
+     "es": "Cabaña de pesca. \"Ya vuelvo.\" La nota está descolorida, pero el anzuelo es nuevo.",
+     "ja": "釣り小屋。「すぐ戻る」。紙は色あせているのに、釣り針は新しい。"
+    }
+   },
+   {
+    "x": 29,
+    "y": 17,
+    "text": {
+     "pt": "Mesa da Colheita: doze lugares, sempre postos.",
+     "en": "Harvest Table: twelve places, always set.",
+     "it": "Tavola del Raccolto: dodici posti, sempre apparecchiati.",
+     "es": "Mesa de la Cosecha: doce lugares, siempre puestos.",
+     "ja": "収穫の食卓。十二の席、いつでも用意あり。"
+    }
+   }
+  ],
+  "triggers": [],
+  "warps": [
+   {
+    "x": 0,
+    "y": 27,
+    "to": "trilha_vagalumes",
+    "tx": 49,
+    "ty": 4,
+    "dir": "left"
+   },
+   {
+    "x": 0,
+    "y": 28,
+    "to": "trilha_vagalumes",
+    "tx": 49,
+    "ty": 5,
+    "dir": "left"
+   },
+   {
+    "x": 0,
+    "y": 29,
+    "to": "trilha_vagalumes",
+    "tx": 49,
+    "ty": 6,
+    "dir": "left"
+   },
+   {
+    "x": 0,
+    "y": 30,
+    "to": "trilha_vagalumes",
+    "tx": 49,
+    "ty": 6,
+    "dir": "left"
+   },
+   {
+    "x": 31,
+    "y": 49,
+    "to": "brejo_lanternas",
+    "tx": 31,
+    "ty": 1,
+    "dir": "down"
+   },
+   {
+    "x": 32,
+    "y": 49,
+    "to": "brejo_lanternas",
+    "tx": 32,
+    "ty": 1,
+    "dir": "down"
+   },
+   {
+    "x": 33,
+    "y": 49,
+    "to": "brejo_lanternas",
+    "tx": 33,
+    "ty": 1,
+    "dir": "down"
+   },
+   {
+    "x": 34,
+    "y": 49,
+    "to": "brejo_lanternas",
+    "tx": 33,
+    "ty": 1,
+    "dir": "down"
+   },
+   {
+    "x": 60,
+    "y": 0,
+    "to": "vale_florada",
+    "tx": 31,
+    "ty": 54,
+    "dir": "up"
+   },
+   {
+    "x": 61,
+    "y": 0,
+    "to": "vale_florada",
+    "tx": 32,
+    "ty": 54,
+    "dir": "up"
+   },
+   {
+    "x": 62,
+    "y": 0,
+    "to": "vale_florada",
+    "tx": 32,
+    "ty": 54,
+    "dir": "up"
+   },
+   {
+    "x": 32,
+    "y": 8,
+    "to": "moinho_vento",
+    "tx": 10,
+    "ty": 8,
+    "dir": "up"
+   },
+   {
+    "x": 17,
+    "y": 15,
+    "to": "padaria_campos",
+    "tx": 10,
+    "ty": 8,
+    "dir": "up"
+   },
+   {
+    "x": 46,
+    "y": 15,
+    "to": "celeiro_campos",
+    "tx": 10,
+    "ty": 8,
+    "dir": "up"
+   },
+   {
+    "x": 23,
+    "y": 22,
+    "to": "casa_colheita",
+    "tx": 10,
+    "ty": 8,
+    "dir": "up"
+   }
+  ],
+  "weather": "leaves",
+  "battleBg": "field"
+ },
+ "brejo_lanternas": {
+  "id": "brejo_lanternas",
+  "name": {
+   "pt": "Brejo das Lanternas",
+   "en": "Lantern Marsh",
+   "it": "Palude delle Lanterne",
+   "es": "Pantano de los Faroles",
+   "ja": "灯籠の沼"
+  },
+  "type": "route",
+  "music": "forest",
+  "bg": "#1c3a38",
+  "tileset": "town",
+  "painted": true,
+  "legend": {
+   ".": "path",
+   ",": "grass"
+  },
+  "ground": "path",
+  "rows": [
+   "#####################WWWW######,..,####WWWWW#####x#############x##",
+   "#####################WWW#######...,#####WWWW#####x#############x##",
+   "#,,,,,,,,,,,,,,,,,,,,WW,#,,,,x,,..,,,,#,,WWW,####x#############x##",
+   "#,,,,,..p.,,,,,,,,,,,WW,,,,#,,,..,,,,,,,,WWW,,,,,x,,,,..RRR.,,,x,#",
+   "#,,,,RR...RRR,,,,,,,,WWW,,,,,,,,.,,,x,,,WWWW,,,,,x,,,,x.RDR.x,,x,#",
+   "#,,#,........,,,,#,,,WWWW,,,,S,,.,,,,,.WWWWW,,,,,x,#,,,....,,,,x,#",
+   "#,,,,,,..,.....,,,,,,WWWWWWw,.,bbb,,WWWWWWWW,,,,,w,,,,p...,,x,,w,#",
+   "#,,,,,,,,,,,,..,,,,,,WWWWWWWWWWbbbWWWWWWWWWW,,,,,,wwwwww==wwwwww,#",
+   "#,,,,,x,,,,,,..,,,,,,WWWWWWWWWWbbbWWWWWWWWWW,,,#,,,,,,,...,,,,,,,#",
+   "#,,,,,,,,,,,,..,#,x,,WWWWWWWWWWbbbWWWWWWWWWW,,,,,,,,......,,,,,,,#",
+   "#,,,#,,,,,,x,..,,,,,,WWWWWWWWWWbbbWWWWWWWWWW,#,,,,,,...,,,,,,x,,,#",
+   "#,,,,,,,,,,,,..,,,,,wWWWWWWWWWWbbbWWWWWWWWWW,,,x,,,,..,,,,,,,,,,,#",
+   "wwwwwwwwwwwww==wwwwwwWWWWWWWWWWbbpWWWWWWWWWW,,,,,,x,..,,,,,,,,#,,#",
+   "WWWW,,,,,,,,,..,,,,,,,WWWWWWWWWbbbWWWWWWWWWWw,#,,,,,..,,,,,,,,,,,#",
+   "WW,,,,#,,,,,,..,,,,,,#,Wbpbbbpbbbb,,,WWWWWWWwwwwwwww==wwwwwwwwwwww",
+   "WW,,,,,,,,,,,.....,..,..bbbbbbbbbb,,,,WWWWWW,,,,,,,,..,,,,#,,,WWWW",
+   "WWW,,,,,,,,,,..........WWWWWWW,,,,,,#,,WWWWW,#,,,,,,..,,,,,,,,WWWW",
+   "WWWW,,,,,#,,S,,,,,,,,,WWWRRRRWW,,,,,,,,RRRWW,,,,,,,S..,,,,,,,,WWWW",
+   "WWWWWWWw,,,,,,,,,,wWWWWWWRRRRWWW,,,,,wWRRRWWw,bb,,,,..,,x,,#,.WWWW",
+   "WWWWWWWWWWWWWWWWWRRRWWWWWRRDRWWWWbbWWWWRRRWWWWbb,#,,..x,,,,wWWWWWW",
+   "WW,,,,,WWWWWWWWWWRRRWWWWWWWbbWWWWbbWWWWWbbWWWWbbWWWw.w,xWWWWWWWWWW",
+   "#,,,,,,,WWWWWWWWWRRDWWWWWWWbbWWWWbbWWWWWbbWWWWbbWWWWWWWWWWWW,,,,WW",
+   "#,#,,S,,,WWWWWWWWWxbWWWWWWWbbWWWWbbWWWWWbbWWWWbbWWWWWWWWWW,,,,,,,#",
+   ",.......bbpbbbpbbbbbbbbpbbbbbbpbbbbbbbbbbbpbbxbbWWWWWWWWW,,,,,,,,#",
+   ",.....x.bbbbbbbbbbbbbxbbbbbbbbbbbbSbbRRRbbbbbbbbWWWWWWWWW,,,,,,,##",
+   ",,,,,,,,,WWWWWWWWWWWWWbbWWWWWWbbWWWWWRRRWWWWWWbbWWWWWWWW,,,,S,,,,#",
+   "#,,,,,S,WWWWWWWWWWWWWWbbWWWWWWbbWWWWWRRRWWWWWWbbWWWWWWWW.....,.,,#",
+   "W#,,,,,WWWWWWWWWWWWWWWbbWWWWWWbbWWWWWWWbWWWWWWbpbbbbpbbbb.......,#",
+   "WWWWWWWWWWWWWWWWWWWWWWbbWWWWWWbbbbbxbbbbbbxWWWbbbbbbbbbbb,,,,,,,,#",
+   "WWWWWWWWWWWWWWWWWWWWWWbbWWWWWWbbbbbbbbbbbbbWWWWWWWWWWWWWW,,,,x,,,#",
+   "WWWWWWWWWWWWWWWWWWWWWWbbWWWWWWbbWWWWWWWWWWWWWWWWWWWWWWWWW,,,,,,,,#",
+   "WWWWWWWWWWWWWWWWWWWWWWbbWWWWWWbbWWWWWWWWWWWWWWWWWWWWWWWWWW,,#,,,,#",
+   "WWWWWWWWWWWWWWWWWWWWW,,,,,WWWWbbWWWWWWWWWWWWWWWWWWWWWWWWWWWW,,,,wW",
+   "WWWWWWW,WWWWWWWWWWWW,,,,,,,WWWbbWWWWWWWWWW,,,,,,,,,,,,,WWWWWWWWWWW",
+   "WWWW,,,,,,,,WWWWWWWW,,,,,#,WWWbbWWWWWWWWW,,,,,,,,,,,,,,,WWWWWWWWWW",
+   "WW,,,,,,,,,,,,WWWWWWW,,,,,WWWWbbWWWWWWWWW,,#,,RRRRR,,x,,WWWWWWWWWW",
+   "W,,,,,,,,,,,,.bpbbbpbbWwWWWWWWbbWWWWWWWWW,,,,.RRDRR.,,,,WWWWWWWWWW",
+   "#,,#,,,,,,,...bbbbbbbbWWWWbbbbbbbpbbbbbbW,,,,.......,,,,WWWWWWWWWW",
+   "#,,,,,,,,,x..,,,WWWWWWWWWWbbbbbbbbbbbbxbW,,,x,....,,,,,#WWWWWWWWWW",
+   "#,,,,,,,....,,,,,WWWWWWWWWbbWWWWWWWWWWbbW,,,,,,..,,,,,,,WWWWWWWWWW",
+   "#,#,,,,,..,,,,,,,WWWWWWWWWbbWWWWWWWWWWbbWw,,,,,..,,,,,#wWWWWWWWWWW",
+   "#,,,,,,..,,,,,,,,WWWWWWWWWbbWWWWWWWWWWbbWwwwwww==wwwwwwwWWWWWWWWWW",
+   "#,,,,,,..S,,,,,,,WWWWWWWWWbbWWWWWWWWWWbb,,,,,,,..,,,,,,,,SWWWWWWWW",
+   "#,,,x,..,,,,,,#,WWWWWWWWWWbbWWWWWWWWWWbbb,,,,,,..,,,..,...WWWWWWWW",
+   "#,,,,,.,,,,,,,,,WWWWWWWWWWbbWWWWWWWWWWbbb...x.......x...bbbbbWWWWW",
+   "W,,,,,,,,,,,,,,WWWWWWWWWWWbbWWWWWWWWWWWWW,........S,,,,,bbbbbWWWWW",
+   "WW,,,,,,,,,,#,WWWWWWWW,,,,..,,,,,WWWWWWWWWWw#,,,,,,,.wWWWWWbb,,,,W",
+   "WWWw,,#,,,,,wWWWWWWW,,,,,,..,,,,,,WWWWWWWWWWWWWWWWWWWWWWWWWbb#x,,#",
+   "WWWWWWWwWWWWWWWWWWW,,,,#,,..,,,,,,,WWWWWWWWWWWWWWWWWWWWWWW,,,,,,,#",
+   "WWWWWWWWWWWWWWWWWW,,,,,,,,..,,x,,,,,WWWWWWWWWWWWWWWWWWWWW,,,,,,,,#",
+   "WWWWWWWWWWWWWWWWWW,,,,,,,x,.,,,,,#,,WWWWWWWWWWWWWWWWWWWWW,,,,,,#,#",
+   "WWWWWWWWWWWWWWWWWWW,,#,,,,,,,,,,,,,WWWWWWWWWWWWWWWWWWWWWWW,,,,,,,#",
+   "WWWWWWWWWWWWWWWWWWWw##############WWWWWWWWWWWWWWWWWWWWWWWWw#######",
+   "WWWWWWWWWWWWWWWWWWWWWW##########wWWWWWWWWWWWWWWWWWWWWWWWWWWWW#####"
+  ],
+  "spawn": {
+   "x": 33,
+   "y": 2
+  },
+  "encounters": {
+   "region": "brejo_lanternas",
+   "rate": 0.06
+  },
+  "onEnter": "br_chegada",
+  "fastTravel": true,
+  "waystone": {
+   "x": 25,
+   "y": 47
+  },
+  "worldPos": [
+   0.56,
+   0.77
+  ],
+  "npcs": [
+   {
+    "id": "pescador_brejo",
+    "char": "aldeao",
+    "x": 34,
+    "y": 29,
+    "dir": "down",
+    "script": "br_pescador"
+   },
+   {
+    "id": "menino_brejo",
+    "char": "aldea",
+    "x": 46,
+    "y": 39,
+    "dir": "up",
+    "script": "br_menino",
+    "wander": true
+   }
+  ],
+  "chests": [
+   {
+    "x": 63,
+    "y": 48,
+    "id": "a1",
+    "item": "gema_talento",
+    "count": 1
+   },
+   {
+    "x": 20,
+    "y": 50,
+    "id": "a2",
+    "item": "panaceia",
+    "count": 1
+   },
+   {
+    "x": 3,
+    "y": 15,
+    "id": "a3",
+    "item": "extrato_forca",
+    "count": 1
+   },
+   {
+    "x": 62,
+    "y": 4,
+    "id": "a4",
+    "item": "orvalho_santo",
+    "count": 1
+   }
+  ],
+  "signs": [
+   {
+    "x": 5,
+    "y": 22,
+    "script": "br_l1"
+   },
+   {
+    "x": 9,
+    "y": 42,
+    "script": "br_l2"
+   },
+   {
+    "x": 60,
+    "y": 25,
+    "script": "br_l3"
+   },
+   {
+    "x": 57,
+    "y": 42,
+    "script": "br_l4"
+   },
+   {
+    "x": 29,
+    "y": 5,
+    "text": {
+     "pt": "Brejo das Lanternas. Se as luzes piscarem, pisque de volta.",
+     "en": "Lantern Marsh. If the lights wink, wink back.",
+     "it": "Palude delle Lanterne. Se le luci ammiccano, ammicca anche tu.",
+     "es": "Pantano de los Faroles. Si las luces guiñan, guíñales también.",
+     "ja": "灯籠の沼。灯りがまばたきしたら、まばたきを返すこと。"
+    }
+   },
+   {
+    "x": 6,
+    "y": 26,
+    "text": {
+     "pt": "Uma canoa sem remo. Dentro dela, um cobertor dobrado e seco.",
+     "en": "A canoe with no paddle. Inside, a blanket, folded and dry.",
+     "it": "Una canoa senza remo. Dentro, una coperta piegata e asciutta.",
+     "es": "Una canoa sin remo. Dentro, una manta doblada y seca.",
+     "ja": "櫂のない舟。中に、たたまれて乾いた毛布がある。"
+    }
+   },
+   {
+    "x": 50,
+    "y": 45,
+    "text": {
+     "pt": "Clareira dos Vaga-lumes. Silêncio: eles estão conversando.",
+     "en": "Firefly Clearing. Quiet: they're talking.",
+     "it": "Radura delle Lucciole. Silenzio: stanno parlando.",
+     "es": "Claro de las Luciérnagas. Silencio: están conversando.",
+     "ja": "蛍の空き地。お静かに。彼らは会話中です。"
+    }
+   },
+   {
+    "x": 51,
+    "y": 17,
+    "text": {
+     "pt": "Botica acima do morro. NÃO é casa de bruxa. (Alguém riscou o \"não\".)",
+     "en": "Apothecary up the hill. NOT a witch's house. (Someone crossed out \"not\".)",
+     "it": "Farmacia sulla collina. NON è una casa di strega. (Qualcuno ha cancellato il \"non\".)",
+     "es": "Botica en la colina. NO es casa de bruja. (Alguien tachó el \"no\".)",
+     "ja": "丘の上に薬屋。魔女の家では「ない」。(「ない」が線で消されている。)"
+    }
+   },
+   {
+    "x": 12,
+    "y": 17,
+    "text": {
+     "pt": "Torre afundada. As janelas de baixo dão para outro céu.",
+     "en": "Sunken tower. Its lower windows open onto another sky.",
+     "it": "Torre sommersa. Le finestre basse danno su un altro cielo.",
+     "es": "Torre hundida. Las ventanas de abajo dan a otro cielo.",
+     "ja": "沈んだ塔。下の窓は別の空に面している。"
+    }
+   },
+   {
+    "x": 34,
+    "y": 24,
+    "text": {
+     "pt": "Velas à esquerda, cama à esquerda, dúvidas à direita.",
+     "en": "Candles to the left, beds to the left, doubts to the right.",
+     "it": "Candele a sinistra, letti a sinistra, dubbi a destra.",
+     "es": "Velas a la izquierda, cama a la izquierda, dudas a la derecha.",
+     "ja": "ろうそくは左、寝床も左、迷いは右。"
+    }
+   }
+  ],
+  "triggers": [],
+  "warps": [
+   {
+    "x": 31,
+    "y": 0,
+    "to": "campos_dourados",
+    "tx": 31,
+    "ty": 48,
+    "dir": "up"
+   },
+   {
+    "x": 32,
+    "y": 0,
+    "to": "campos_dourados",
+    "tx": 32,
+    "ty": 48,
+    "dir": "up"
+   },
+   {
+    "x": 33,
+    "y": 0,
+    "to": "campos_dourados",
+    "tx": 33,
+    "ty": 48,
+    "dir": "up"
+   },
+   {
+    "x": 34,
+    "y": 0,
+    "to": "campos_dourados",
+    "tx": 33,
+    "ty": 48,
+    "dir": "up"
+   },
+   {
+    "x": 48,
+    "y": 36,
+    "to": "gruta_micelia",
+    "tx": 31,
+    "ty": 5,
+    "dir": "down"
+   },
+   {
+    "x": 27,
+    "y": 19,
+    "to": "casa_cera",
+    "tx": 10,
+    "ty": 8,
+    "dir": "up"
+   },
+   {
+    "x": 19,
+    "y": 21,
+    "to": "pouso_brejo",
+    "tx": 10,
+    "ty": 8,
+    "dir": "up"
+   },
+   {
+    "x": 57,
+    "y": 4,
+    "to": "cabana_bruxa",
+    "tx": 10,
+    "ty": 8,
+    "dir": "up"
+   }
+  ],
+  "weather": "fireflies",
+  "ambient": [
+   0.72,
+   0.8,
+   0.92
+  ],
+  "battleBg": "forest"
+ },
+ "copa_alta": {
+  "id": "copa_alta",
+  "name": {
+   "pt": "Copa Alta",
+   "en": "High Canopy",
+   "it": "Chioma Alta",
+   "es": "Copa Alta",
+   "ja": "高い梢"
+  },
+  "type": "town",
+  "music": "forest",
+  "bg": "#1c3a28",
+  "tileset": "town",
+  "painted": true,
+  "legend": {
+   ".": "path",
+   ",": "grass"
+  },
+  "ground": "path",
+  "rows": [
+   "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+   "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+   "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+   "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+   "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+   "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+   "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+   "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+   "WWWWWWWWWWWWWWWWWWWWWWWWWWWW......WWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+   "WWWWWWWWWWWWWWWWWWWWWWWWWW....RRR...WWWWWWWWWWWWWWWWWWWWWWWWWW",
+   "WWWWWWWWWW..RRR.WWWWWWWWW.x...RDR..x.WWWWWWWWW......RRRWWWWWWW",
+   "WWWWWWWW....RRR...WWWWWW..x........x..WWWWWW........RRRWWWWWWW",
+   "WWWWWW.........x....WWWW..ww......ww..WWWWW...RRR.x....WWWWWWW",
+   "WWWWWW..RRR.....RRR.WWWW....ww==ww....bbbb....RRR.......WWWWWW",
+   "WWWWWW..RRR.....RDR.bbbbb..p.x.....p.wbbbb.............SWWWWWW",
+   "WWWWWW..............bbbbbw..........wWWWWW..............bbbbbb",
+   "WWWWWW..p...........WWWWWWWw..bb..wWWWWWWWw..p....RRR.pwbbbbbb",
+   "WWWWWWbb..RRR.....pWWWWWWWWWWWbbWWWWWWWWWWWw..........wWWWWWWW",
+   "WWWWWWbbww......wwWWWWWWWWWWWWbbWWWWWWWWWWWWww......wwWWWWWWWW",
+   "WWWWWWbbWWWwwwbbWWWWWWWWWWWWWWbbWWWWWWWWWWWWWWWbbwwWWWWWWWWWWW",
+   "WWWWWWbbWWWWWWbbWWWWWWWWWWW........WWWWWWWWWWWWbbWWWWWWWWWWWWW",
+   "WWW....WWWWWWWbbWWWWWWWWW............RRRWWWWWWWbbWWWWWWWWWWWWW",
+   "WW..S...WWWWWWbbWWWWWWWRRR..p.....p..RRRWWWWWWWbbWWWWWWWWWWWWW",
+   "WW......WWWWWWbbWWWWWWWRRR...k...k.....WWWWWWWWbbWWWWWWWWWWWWW",
+   "WWw.RRRpWWWWWWbbWWWWWWW......,,,,......WWWWWWWWbbWWWWWWWWWWWWW",
+   "WWWwwwwWWWWWWWbbWWWWWWW.....t,,#,.t....WWWWWWWWbbWWWWWWWWWWWWW",
+   "WWWWWWWWW,x......WWWWWWwRRR.........RRRWWWWW........WWWWWWWWWW",
+   "WWWWWWW,RRRx.......bbbbbw...p...S.p..bbbbb............WWWWWWWW",
+   "WWWWWW,,RRR,xRRR...bbbbbWww........wwbbbbb.....RRR.....WWWWWWW",
+   "WWWWWWw,,,,,wRDR....WWWWWWWWwwbbwwWWWWWWW......RDR.RRR.WWWWWWW",
+   "WWWWW..ww==w.........WWWWWWWWWbbWWWWWWWW....x......RRR..WWWWWW",
+   "WWWWWW..............WWWWWWWWWWbbWWWWWWWWW....t...,,,.p.WWWWWWW",
+   "WWWWWW..p.......RRp.WWWWWWWWWWbbWWWWWWWWW...p...,,,,,..WWWWWWW",
+   "WWWWWWw.....x.x....wWWWWWWWWWWbbWWWWWWWWWw............wWWWWWWW",
+   "WWWWWWWWw........wWWWWWWWWWWWWbbWWWWWWWWWWWw.......SbbWWWWWWWW",
+   "WWWWWWWWWWwwwwwwWWWWWWWWWWWWWWbbWWWWWWWWWWWWWwwwwwwWbbWWWWWWWW",
+   "WWWWWWWWWWWWWWWWWWWWWWWWWWWW......WWWWWWWWWWWWWWWWWWbbWWWWWWWW",
+   "WWWWWWWWWWWWWWWWWWWWWWWWWW........RRRWWWWWWWWWWWWWWWbbWWWWWWWW",
+   "WWWWWWWWWWWWWWWWWWWWWWWWWRRR..RRR.RRRWWWWWWWWWWWWWWWbbWWWWWWWW",
+   "WWWWWWWWWWWWWWWWWWWWWWWW.RRR..RRR.....WWWWWWWWWWWWWWbb..WWWWWW",
+   "WWWWWWWWWWWWW......WWWWW..........x...WWWWWWWWWWWWW......WWWWW",
+   "WWWWWWWWWWW..,,..,,..bbbb..RRR........WWWWWWWWWWWW....x.S.WWWW",
+   "WWWWWWWWWWW.,,,..,S,.bbbb..p.S.....p.wWWWWWWWWWWWW........WWWW",
+   "WWWWWWWWWWW.,S,..,,,pWWWWw...x......wWWWWWWWWWWWWWw.p....pWWWW",
+   "WWWWWWWWWWW..,,..,,..WWWWWWw..bb..wWWWWWWWWWWWWWWWWw....wWWWWW",
+   "WWWWWWWWWWWWw......wWWWWWWWWWWbbWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+   "WWWWWWWWWWWWWwwwwwwWWWWWWWWWWWbbWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+   "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWbbWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+   "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWbbWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+   "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWbbWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+   "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWbbWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+   "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWbbWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+  ],
+  "spawn": {
+   "x": 59,
+   "y": 15
+  },
+  "encounters": null,
+  "onEnter": "ca_chegada",
+  "fastTravel": true,
+  "waystone": {
+   "x": 31,
+   "y": 23
+  },
+  "worldPos": [
+   0.52,
+   0.4
+  ],
+  "npcs": [
+   {
+    "id": "menina_copa",
+    "char": "aldea",
+    "x": 29,
+    "y": 21,
+    "dir": "down",
+    "script": "ca_menina",
+    "wander": true
+   },
+   {
+    "id": "vigia_copa",
+    "char": "guarda",
+    "x": 55,
+    "y": 13,
+    "dir": "right",
+    "script": "ca_vigia"
+   }
+  ],
+  "chests": [
+   {
+    "x": 53,
+    "y": 43,
+    "id": "a1",
+    "item": "seiva_antiga",
+    "count": 1
+   },
+   {
+    "x": 3,
+    "y": 23,
+    "id": "a2",
+    "item": "eter",
+    "count": 2
+   },
+   {
+    "x": 27,
+    "y": 43,
+    "id": "a3",
+    "item": "pocao_maior",
+    "count": 2
+   }
+  ],
+  "signs": [
+   {
+    "x": 4,
+    "y": 22,
+    "script": "ca_n1"
+   },
+   {
+    "x": 13,
+    "y": 43,
+    "script": "ca_n2"
+   },
+   {
+    "x": 56,
+    "y": 41,
+    "script": "ca_n3"
+   },
+   {
+    "x": 29,
+    "y": 42,
+    "text": {
+     "pt": "Copa Alta. O chão fica a noventa metros. Não confira.",
+     "en": "High Canopy. The ground is ninety meters down. Don't check.",
+     "it": "Chioma Alta. Il suolo è novanta metri più giù. Non controllare.",
+     "es": "Copa Alta. El suelo está a noventa metros. No lo compruebes.",
+     "ja": "高い梢。地面まで九十メートル。確かめないこと。"
+    }
+   },
+   {
+    "x": 55,
+    "y": 14,
+    "text": {
+     "pt": "Mirante. Traga um casaco e alguém para apontar as coisas.",
+     "en": "Lookout. Bring a coat and someone to point things out to.",
+     "it": "Belvedere. Porta un cappotto e qualcuno a cui indicare le cose.",
+     "es": "Mirador. Trae un abrigo y a alguien a quien señalarle cosas.",
+     "ja": "見張り台。上着と、一緒に指さす人を連れてくること。"
+    }
+   },
+   {
+    "x": 32,
+    "y": 27,
+    "text": {
+     "pt": "Praça do Tronco. Os anéis contam: cheias, secas e um ano em que a árvore cresceu para o lado, de tanto rir.",
+     "en": "Trunk Square. The rings tell of floods, droughts and one year the tree grew sideways from laughing.",
+     "it": "Piazza del Tronco. Gli anelli raccontano piene, siccità e un anno in cui l'albero crebbe di lato dal ridere.",
+     "es": "Plaza del Tronco. Los anillos cuentan crecidas, sequías y un año en que el árbol creció de lado de tanto reír.",
+     "ja": "幹の広場。年輪が語る。洪水、日照り、そして笑いすぎて横に伸びた年。"
+    }
+   },
+   {
+    "x": 51,
+    "y": 34,
+    "text": {
+     "pt": "Ponte recém-consertada. Mais ou menos.",
+     "en": "Bridge recently repaired. More or less.",
+     "it": "Ponte appena riparato. Più o meno.",
+     "es": "Puente recién reparado. Más o menos.",
+     "ja": "最近直した橋。だいたいは。"
+    }
+   },
+   {
+    "x": 18,
+    "y": 42,
+    "text": {
+     "pt": "Jardim suspenso. A terra subiu até aqui em baldes, durante onze anos.",
+     "en": "Hanging garden. The soil came up in buckets, over eleven years.",
+     "it": "Giardino pensile. La terra è salita a secchi, per undici anni.",
+     "es": "Jardín colgante. La tierra subió en cubos, durante once años.",
+     "ja": "空中庭園。土は十一年かけて、バケツで運び上げた。"
+    }
+   }
+  ],
+  "triggers": [],
+  "warps": [
+   {
+    "x": 61,
+    "y": 15,
+    "to": "vale_florada",
+    "tx": 1,
+    "ty": 40,
+    "dir": "right"
+   },
+   {
+    "x": 61,
+    "y": 16,
+    "to": "vale_florada",
+    "tx": 1,
+    "ty": 41,
+    "dir": "right"
+   },
+   {
+    "x": 30,
+    "y": 51,
+    "to": "bosque_sussurrante",
+    "tx": 47,
+    "ty": 21,
+    "dir": "left"
+   },
+   {
+    "x": 31,
+    "y": 51,
+    "to": "bosque_sussurrante",
+    "tx": 47,
+    "ty": 21,
+    "dir": "left"
+   },
+   {
+    "x": 17,
+    "y": 14,
+    "to": "correio_corujas",
+    "tx": 10,
+    "ty": 8,
+    "dir": "up"
+   },
+   {
+    "x": 31,
+    "y": 10,
+    "to": "casa_anciao",
+    "tx": 10,
+    "ty": 8,
+    "dir": "up"
+   },
+   {
+    "x": 48,
+    "y": 29,
+    "to": "pouso_copa",
+    "tx": 10,
+    "ty": 8,
+    "dir": "up"
+   },
+   {
+    "x": 14,
+    "y": 29,
+    "to": "oficina_asas",
+    "tx": 10,
+    "ty": 8,
+    "dir": "up"
+   }
+  ],
+  "weather": "greens",
+  "battleBg": "forest"
+ },
+ "vale_florada": {
+  "id": "vale_florada",
+  "name": {
+   "pt": "Vale da Florada",
+   "en": "Blossom Vale",
+   "it": "Valle della Fioritura",
+   "es": "Valle de la Floración",
+   "ja": "花盛りの谷"
+  },
+  "type": "town",
+  "music": "town",
+  "bg": "#5a7a50",
+  "tileset": "town",
+  "painted": true,
+  "legend": {
+   ".": "path",
+   ",": "grass"
+  },
+  "ground": "path",
+  "rows": [
+   "########################################################x#,.,,##",
+   "########################################################x#,.,,##",
+   "#,,,,,,,,,,,,,,,,,,,,,xxxxxxxxxxxxxxxxxxxx,,,,,,,,,,,,,,x,,.,,,#",
+   "#,xxxxxxxxxxxxxxxxxxxxx,,,,,,,,,,,,,,,,,,xxxxxxxxxxxxxxx,,,.,,,#",
+   "#,x,,x,,,,,,,,,,,,,,,,x,,,,,,,,,,,,,,,,,,x,,,,,,,,,,,,x,,,,.,p,#",
+   "#,x,,x,,,,,,,,,,,,,,,,x,,#,,RRRRR,,#....,x,,,,,,,,,,,,x,,,,.,,,#",
+   "#,x,,x,,,,,,,,#,,,,,,,x,,,,.RRRRR.,.WWWW.x,,,,,,,,,,,,x,,,S.,,,#",
+   "#,x,,x,,,,#,,,,,,,#,,,x,,,.........WWWWWWx,,,,,,#,,,,,x,,,,.,,,#",
+   "#,x#,x#,,,,,,,,,,,,,,,x,,,,,.....,S.SWWWxx,,#,,,,,,,,,x,,,,.,,,#",
+   "#,#,#,,,,,,,,,,,,,,,,,x,#,,p,,...,,p,W.,,x,,,,,,,,,,#,x,,,,.,,,#",
+   "#,x#,x,,,,,,,,,,,,,,,,x,,,,,,,...,,,,WW,#wxWWWWW..,,,,x,,,p.,,,#",
+   "#,#,#,,,,,,,,,,,,,,,,,wwwwwwww===wwwwWWwwwWWWWWWWWx,,,x,,,,.,,,#",
+   "#,x#,x,,,,,,,,,,,,,,,,,,,,,,,,...,,,,WW,,WWWWWWWWWW,,,x,,,,.,,,#",
+   "#,#,#,#,,,,,,,,,,,,,,,,#,,,,,,...,,,,WW,,.WWWWWWWW.,,,x,,,,.,,,#",
+   "#,x#,x,,,,,,,,,,,,,,,,,,,,,,,,p.p,,,,,W...xWWWWWW.,p,,x,,,,.,,,#",
+   "#,#,#,,,,,,,,,,,,,,,,,,,,,,,,,...,,,,,.WWWW.p,,,...,,,x,,,,.,,,#",
+   "#,x#,x,RRRR,,RRRRRRRR,,RRRR,,,...,,,,,xWWWW.,,.WWWWW.#x,,,,.,,,#",
+   "#,#,#,,RRRR,,RRRRDRRR,,RRRR,,,...,,,,,,.WWW,,,.WWWWW.,x,,,,.,,,#",
+   "#,x#,x,,..............x...............p,,,WW,,,.WWW.x,x,,,,.,p,#",
+   "#,#,#,,,..................................bbb..p.....,x,,,,.,,,#",
+   "#,x#,x#,,,,,,,,,,,,,,,,,,,,,S,...,,,#.....bbb........,x,,,,.,,,#",
+   "#,x,,x,,,,,,p,,,,,,,p,,,,,p,,p...p,,,,,,,,,W,,,,,,,..,w,,,,.,,,#",
+   "#,x,,,wwwwwwwwwwwwwwwwwwwwwwww===wwwwwwwwwwWwwwwwww==w,,,,,.,,,#",
+   "#,x,,,,,,,,,,,,,,,,,,,,,,,,,,,...,,,,,,,,,,W,,,,,,,..,,,,,,.,,,#",
+   "#,x,,,,,,,,,,,#,,,,,#,,,,#,,,,...,,,,,,,,.WWW..,,,,..,,,,,p.,,,#",
+   "#,x,,,,,,#,,,,,,,,,,,,,,,,,,,,p.p,,,,,#,.WWWWWW.,#,..,#,,,,.,,,#",
+   "#,x,#,,,,,,,,,,,,,,,,,,,,,,,,,...,,,,,,.SWWWWWWWx,,..,,,,,,.,,,#",
+   "#,x,,,,,,,,,,,,,,,,,,,,,,,,,,p...p,,,,,.WWWWWWWW.,,..,,,,,,.,,,#",
+   "#,x,,,,,,,,,,,,,,,,,,,,,,,,,,,...,,,#,,,xWWWWWWW,,,..,,,,,..,,,#",
+   "#,x,,RRRR,RRRR,RRRRR,RRRRRRRR,...,RRRR,,,,WWW..W,,,..RRRR,..,,,#",
+   "#,x,,RRDR,RRRR,RRDRR,RRRRRRRR,...,RRRR,,#,,,,,,WW,,..RRRR...,,,#",
+   "#,x,,,.........................................bb..........,,,,#",
+   "#,x,,,......................S..................bb..........,,,,#",
+   "#,x,,,t,pt..,,,,,,,,p,,,k,,,,p...px,,k,,p,,,,,,WW,p,,,,,p,,,,,,#",
+   "#,x,,,,,,,..,,,#,,,,,,,#,,,#,,...,,#,,,,,,,,#,,WW,,,,,,,,,,,,,,#",
+   "#,w,,,,,,,..,,,,,,,,,,,,,,,,,,...,,,,,,,,,,,,,,WW,,,,,,#,,,,,,,#",
+   "#,,wwwwwww==wwwwwwwwwwwwwwwwww===wwwwwwwwwwwwwwWWwwwwwwwwwwwwwww",
+   "##,,##,,,,..,,,,,,,,,,,,,,,,,,...,,,,,,,,,,,,,,WWW,,,,,,,,,,,,,#",
+   "###,,#,,......................p.p,,,,,,,#,,,,,,WWW,,,,,,,,,,,,,#",
+   "#,,,,....WW..p...............p...p,,,,,,,,,,,,.WWW.,,,,,,#######",
+   "...S...WWWWW.,,,,,,,,,p,,,,#,,...,,#,,,,,,,,#.WWWW.,,,,,,,,,,,,#",
+   ".......WWWWW.,,,RRRR,,,,,,,,,,p.p,,,,,,,,,,.WWWWW.,,,,,#,,,,,,,#",
+   ",,,,,,,p.W..,,,,RRRR,,,,#.,,,,...,,,,...WWWWWWWW,,,,,,,,,#######",
+   ",,,,,,,,x,,,,,,,,,,,..WWWWWWWWbbbWWWWWWWWWWWWW.,,,,,,,,,,,,,,,,#",
+   "#,,##,,,,,,,,,,,..WWWWWWWWWWWWbbbWWWWWWWWWWWW,,,,,,,..,,,,,#,,,#",
+   "##,,##,,,,.....WWWWWWWWWWWWWWWbbbWWWWWW..,,,,,,,,.SWWWWW.#######",
+   "###....WWWWWWWWWWWWWW.,,,,,,,,bbb,,,,,,,,,,,,,,,.WWWWWWWWx,,,,,#",
+   "WWWWWWWWWWWWWWWWW..,,,,,,,,,,,...,,,,,,,#,,,,,,,WWWWWWWWWW,,,,,#",
+   "WWWWWWWWWWWWW..,,,,,,,,,,,,#,,...,,#,,,,,,,,,,,,.WWWWWWWW.,,,,,#",
+   "WWWWW.,.,,,,,,,,,,,,,,,,,,,,,p...p...,,,,,,,,,,,,xWWWWWW.,,,,,,#",
+   "#,,,,,,,,,,,,,,,,,,,,,#,,,,,,,p.p.............S.p,,,..,,,,,,,,,#",
+   "#,,,,,,,,,,#,,,,,#,,,,,,,,,,,,...,,,,,,,,,.........,,,,,,,,,,,,#",
+   "#,,,,,,,,,,,,,,,,,,,,,,,,,,#,,...,,,,,,,,,,,,,,,,,,,,,,,,,#,,,,#",
+   "#,,,,,#,,,,,,,,,,,,,,,,,,,,,,,p.pS,,#,,,,,,,,,,,,,,,,,,,,,,,,,,#",
+   "#############################,...,,#############################",
+   "#############################,...,,#############################"
+  ],
+  "spawn": {
+   "x": 31,
+   "y": 53
+  },
+  "encounters": null,
+  "onEnter": "vf_chegada",
+  "fastTravel": true,
+  "waystone": {
+   "x": 32,
+   "y": 18
+  },
+  "worldPos": [
+   0.63,
+   0.47
+  ],
+  "npcs": [
+   {
+    "id": "poeta_florada",
+    "char": "estudante",
+    "x": 27,
+    "y": 24,
+    "dir": "left",
+    "script": "vf_poeta"
+   },
+   {
+    "id": "jardineiro_florada",
+    "char": "aldeao",
+    "x": 9,
+    "y": 20,
+    "dir": "left",
+    "script": "vf_jardineiro",
+    "wander": true
+   },
+   {
+    "id": "senhora_florada",
+    "char": "aldea",
+    "x": 39,
+    "y": 31,
+    "dir": "up",
+    "script": "vf_senhora"
+   }
+  ],
+  "chests": [
+   {
+    "x": 8,
+    "y": 8,
+    "id": "a1",
+    "item": "gema_talento",
+    "count": 1
+   },
+   {
+    "x": 61,
+    "y": 48,
+    "id": "a2",
+    "item": "eter",
+    "count": 2
+   },
+   {
+    "x": 3,
+    "y": 51,
+    "id": "a3",
+    "item": "incenso_mana",
+    "count": 1
+   },
+   {
+    "x": 46,
+    "y": 5,
+    "id": "a4",
+    "item": "pocao_maior",
+    "count": 2
+   }
+  ],
+  "signs": [
+   {
+    "x": 36,
+    "y": 8,
+    "script": "vf_v1"
+   },
+   {
+    "x": 40,
+    "y": 26,
+    "script": "vf_v2"
+   },
+   {
+    "x": 50,
+    "y": 45,
+    "script": "vf_v3"
+   },
+   {
+    "x": 33,
+    "y": 53,
+    "text": {
+     "pt": "Vale da Florada, terra das águas quentes. (Quentes, em teoria.)",
+     "en": "Blossom Vale, land of hot waters. (Hot, in theory.)",
+     "it": "Valle della Fioritura, terra di acque calde. (Calde, in teoria.)",
+     "es": "Valle de la Floración, tierra de aguas calientes. (Calientes, en teoría.)",
+     "ja": "花盛りの谷、湯の里。(理論上は、湯。)"
+    }
+   },
+   {
+    "x": 3,
+    "y": 40,
+    "text": {
+     "pt": "A oeste, Copa Alta. Não olhe para baixo depois da placa.",
+     "en": "West: High Canopy. Don't look down past this sign.",
+     "it": "A ovest, Chioma Alta. Non guardare giù dopo il cartello.",
+     "es": "Al oeste, Copa Alta. No mires abajo después del cartel.",
+     "ja": "西は高い梢。この看板より先では下を見ないこと。"
+    }
+   },
+   {
+    "x": 58,
+    "y": 6,
+    "text": {
+     "pt": "Ao norte, Bigorna. As flores param onde a fuligem começa.",
+     "en": "North: Anvil. The flowers stop where the soot begins.",
+     "it": "A nord, Incudine. I fiori finiscono dove inizia la fuliggine.",
+     "es": "Al norte, Yunque. Las flores terminan donde empieza el hollín.",
+     "ja": "北はビゴルナ。煤が始まるところで花は終わる。"
+    }
+   },
+   {
+    "x": 28,
+    "y": 32,
+    "text": {
+     "pt": "Rua dos Aromas: chá, pão doce e arrependimento por não ter trazido mais moedas.",
+     "en": "Scent Street: tea, sweet bread and regret for not bringing more coins.",
+     "it": "Via degli Aromi: tè, pan dolce e il rimpianto di non aver portato più monete.",
+     "es": "Calle de los Aromas: té, pan dulce y arrepentimiento por no traer más monedas.",
+     "ja": "香り通り。お茶、甘いパン、そして小銭を持ってこなかった後悔。"
+    }
+   },
+   {
+    "x": 28,
+    "y": 20,
+    "text": {
+     "pt": "Casa de Banhos. Deixe na porta os sapatos e as preocupações. Os sapatos nós devolvemos.",
+     "en": "Bathhouse. Leave shoes and worries at the door. We return the shoes.",
+     "it": "Casa dei Bagni. Lascia scarpe e preoccupazioni alla porta. Le scarpe le restituiamo.",
+     "es": "Casa de Baños. Deja en la puerta zapatos y preocupaciones. Los zapatos los devolvemos.",
+     "ja": "湯屋。靴と心配ごとは入口へ。靴はお返しします。"
+    }
+   },
+   {
+    "x": 34,
+    "y": 8,
+    "text": {
+     "pt": "Santuário do Primeiro Vapor. Aqui alguém chorou, e a pedra esquentou.",
+     "en": "Shrine of the First Steam. Someone wept here, and the stone grew warm.",
+     "it": "Santuario del Primo Vapore. Qui qualcuno pianse, e la pietra si scaldò.",
+     "es": "Santuario del Primer Vapor. Aquí alguien lloró, y la piedra se calentó.",
+     "ja": "最初の湯気の祠。ここで誰かが泣き、石が温まった。"
+    }
+   },
+   {
+    "x": 46,
+    "y": 50,
+    "text": {
+     "pt": "Lago dos Patos. Eles sabem que são bonitos.",
+     "en": "Duck Lake. They know they're pretty.",
+     "it": "Lago delle Anatre. Sanno di essere belle.",
+     "es": "Lago de los Patos. Saben que son bonitos.",
+     "ja": "あひるの湖。自分たちが美しいと知っている。"
+    }
+   }
+  ],
+  "triggers": [],
+  "warps": [
+   {
+    "x": 29,
+    "y": 55,
+    "to": "campos_dourados",
+    "tx": 60,
+    "ty": 1,
+    "dir": "down"
+   },
+   {
+    "x": 30,
+    "y": 55,
+    "to": "campos_dourados",
+    "tx": 60,
+    "ty": 1,
+    "dir": "down"
+   },
+   {
+    "x": 31,
+    "y": 55,
+    "to": "campos_dourados",
+    "tx": 60,
+    "ty": 1,
+    "dir": "down"
+   },
+   {
+    "x": 32,
+    "y": 55,
+    "to": "campos_dourados",
+    "tx": 61,
+    "ty": 1,
+    "dir": "down"
+   },
+   {
+    "x": 33,
+    "y": 55,
+    "to": "campos_dourados",
+    "tx": 61,
+    "ty": 1,
+    "dir": "down"
+   },
+   {
+    "x": 34,
+    "y": 55,
+    "to": "campos_dourados",
+    "tx": 61,
+    "ty": 1,
+    "dir": "down"
+   },
+   {
+    "x": 0,
+    "y": 40,
+    "to": "copa_alta",
+    "tx": 60,
+    "ty": 15,
+    "dir": "left"
+   },
+   {
+    "x": 0,
+    "y": 41,
+    "to": "copa_alta",
+    "tx": 60,
+    "ty": 16,
+    "dir": "left"
+   },
+   {
+    "x": 0,
+    "y": 42,
+    "to": "copa_alta",
+    "tx": 60,
+    "ty": 16,
+    "dir": "left"
+   },
+   {
+    "x": 58,
+    "y": 0,
+    "to": "serra_fuligem",
+    "tx": 35,
+    "ty": 56,
+    "dir": "up"
+   },
+   {
+    "x": 59,
+    "y": 0,
+    "to": "serra_fuligem",
+    "tx": 36,
+    "ty": 56,
+    "dir": "up"
+   },
+   {
+    "x": 60,
+    "y": 0,
+    "to": "serra_fuligem",
+    "tx": 37,
+    "ty": 56,
+    "dir": "up"
+   },
+   {
+    "x": 61,
+    "y": 0,
+    "to": "serra_fuligem",
+    "tx": 37,
+    "ty": 56,
+    "dir": "up"
+   },
+   {
+    "x": 17,
+    "y": 17,
+    "to": "casa_banhos",
+    "tx": 10,
+    "ty": 10,
+    "dir": "up"
+   },
+   {
+    "x": 7,
+    "y": 30,
+    "to": "casa_cha",
+    "tx": 10,
+    "ty": 8,
+    "dir": "up"
+   },
+   {
+    "x": 17,
+    "y": 30,
+    "to": "pouso_florada",
+    "tx": 10,
+    "ty": 8,
+    "dir": "up"
+   }
+  ],
+  "weather": "petals",
+  "battleBg": "field"
+ },
+ "serra_fuligem": {
+  "id": "serra_fuligem",
+  "name": {
+   "pt": "Bigorna, a Serra da Fuligem",
+   "en": "Anvil, the Soot Range",
+   "it": "Incudine, la Serra della Fuliggine",
+   "es": "Yunque, la Sierra del Hollín",
+   "ja": "煤の山の街ビゴルナ"
+  },
+  "type": "town",
+  "music": "fortress",
+  "bg": "#241a20",
+  "tileset": "town",
+  "painted": true,
+  "legend": {
+   ".": "path",
+   ",": "grass"
+  },
+  "ground": "path",
+  "rows": [
+   ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+   ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+   ",,,wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww,,,",
+   ",,x,w,,w,,,,,,,RRR,,,w,,,,,,,,ww,w,,,,,,,,,,,,,RRRw,,,,,,,,,,,,,,,,,,x,,",
+   ",,x,,,,,,,,,,,,RRR,,,,,,,,,,,,,,,,,,,,,,xxx,,,,RDR,,xx,,,,,,,,,,,,xxx,,,",
+   "wwwxx,,,,,,xx,,,,,,,xxx,,,,,,,RR,,,,,,x,,,,,,,,,,,,,,,,,RR,,,,,,x,,,,www",
+   ",,..........x.............x...........................x.....x..........,",
+   ",,.....................................................................,",
+   ",,,,,,p,..,,S,,,.,,,,,,,,,,,,,,,,p,...,,,,,,p,,,,,S.,,,,,,,p,,..,.,,,,,,",
+   ",,,,,,,,..,,,,,,,,,,,,,,,,,,,,,,,,,...,,,,,,,,,,,,,,,,,,,,,,,,..,,,,,,,,",
+   "wwwwwwww==wwwwwwwwwwwwwwwwwwwwwwwww===wwwwwwwwwwwwwwwwwwwwwwww==wwwwwwww",
+   "....................wwwww...............................................",
+   "....................WWWW,x..............................................",
+   "RRR.......RRRRRRRRRRWWWW,RRR..RRR.....RRR..RRR.....RRRRRRRRRRR..........",
+   "RRRRRRRR..RRRRRRRRRRWWWW,RRRRRRRRRR...RRRRRRRRRRRRRRRRRRRRRRRR..RRRRRRRR",
+   "....................bbbbbRRRRRRRRRR...RRRRRRRRRRRRRRRRRRRRRRRR..RRRRRRRR",
+   "...p..........p...p.bbbbb...............................................",
+   "..x.........x.......WWWW,x.xp.....S.........p...x.......p...x.......p...",
+   "wwwwwwww==wwwwwwwwwwWWWW,x...R....R....R....R...........................",
+   "....................WWWW,x....................RRRR...RR..RRR.......RRR..",
+   "....................WWWW,RRRRRRRRRR...RRRRRR..RRRRRRRRRRRRRRRR..RRRRRRRR",
+   "............RRRRRRRRWWWW,RRRRRRDRRR...RRRRRR..RRRRRRRDRRRRRRRR..RRRRRRRR",
+   "RRRRRRRR..RRRRRRRRRRWWWW,x..............................................",
+   "RRRRRRRR..RRRDRRRRRRWWWW,xp.....p.......p.........p.......p.......p...x.",
+   "......S.............bbbbbwwwwwwwwww===wwwwwwwwwwwwwwwwwwwwwwww==wwwwwwww",
+   "....p.x......p....x.bbbbb..x................t...........................",
+   "....................WWWW.......p.p.....p.p..............................",
+   "....................WWWW...t.x.............x..RRR........RR.....RRRRR...",
+   "RRRRRRRR..RRRRRRR...WWWW.......O...OOO...O....RRRRRRRRRRRRRRRR..RRRRRRRR",
+   "RRRRRRRR..RRRRRRRRRRWWWW...t..k....OOO....k...RRRRRRRRRRRRRRRR..RRRRRRRR",
+   "RRRRRRRR..RRRRRRRRRRWWWW....................x...........................",
+   "....................bbbbb.....k...........k.....p....x....p........p....",
+   "..x...p.........p...bbbbb......p..S.........................x...........",
+   "..................x.WWWW...t.x.O.........O.p............................",
+   "....................WWWW......x..x.........RRRRRRR.RRRRRRRR.............",
+   "RR........RRRRR..RRRWWWW.RRRRRRRRRR...RRRRRRRRRRRR.RRRRRRRRRRR..RRRRRRRR",
+   "RRRRRRRR..RRRRRRRRRRWWWW.RRRRRRRRRR...RRRRRRRRRRRR.RRRRRRRRRRR..RRRRRRRR",
+   "RRRRRRRR..RRRRRRRRRRWWWW................................................",
+   "....................WWWW....p...............p...x.....p............p....",
+   "....p.........p.....,WWWW,,,,,,,,,,bbb,,,,,,,,,,,,,,,,,,,,...wbbwwwWwwww",
+   "...x................,,WWWWWWWWWWWWWbbbWWWWWWWWWWWWWWWWWWWWWWWWbbWWWWWWWW",
+   "................x...,,WWWWWWWWWWWWWbbbWWWWWWWWWWWWWWWWWWWWWWWWbbWWWWWWWW",
+   "............x.......,,,WWWWWWWWWWWWbbbWWWWWWWWWWWWWWWWWWWWWWWWbbWWWWWWWW",
+   "....................,,,,,,,,,,,,,,,...,,,,,,,,,,,,,,,,,,,,,,,,..,,,,,,,,",
+   "RRRRRRRR..RRRRRRRR..,,,,,,,,,,,,,,,...,,,,,,,,,,,,,,,,,,,,,,,,..,,,,,,,,",
+   "RRRRRRRR..RRRRRRRR..,xxx,,,,,,,,,,p...,pxxx,,,,,,,,,,,,,xxx,,,..,,,,,,,,",
+   ",,,,,,,,..,,,,,,,,,,,,,,,,xxx,,,,,,...,,,,,,,,,,,,,,,,,,,,,,,,..,,,,,,,,",
+   ",,,,,,,,..,,,,,,,,,,,,,,,,,,,,,,,,,...,,,,,,,,RR,,,,,,,,,,,,,,..,,R,,R,,",
+   ",,,,,R,,..,,,,,,,,,,,,,,,,,,,,x,,,,...,,,,,,x,,,,,x,,,,,,,,,,,..,,,,,,,,",
+   ",,,,,,,,..,,p,,,,,,,..p..x............S.........p.........p.........p...",
+   ",,,,,,,,..,,,,,,,,,,....................................................",
+   ",,,,,,,,,,,,,,,,,,,,....................................................",
+   ",,xxx,,,,,,,,,,x,x,,,,,,,,,,,,,,,,,...,,,,,,,,,,,,,,x,x,,,,,,,,,,,S,,,,,",
+   ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p...,p,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+   ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,...,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+   ",,,,,,,,,,,,,,,,,,,,,,xxxx,,,,xxx,,...,,,xxxx,,,,,,,,,,,,,xxxx,,,,,,xxxx",
+   ",,xxxx,,,,,,xxx,,,,,,,,,,,,,,,,,,,,...,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+   ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,...,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"
+  ],
+  "spawn": {
+   "x": 36,
+   "y": 55
+  },
+  "encounters": null,
+  "onEnter": "sf_chegada",
+  "fastTravel": true,
+  "waystone": {
+   "x": 38,
+   "y": 26
+  },
+  "worldPos": [
+   0.68,
+   0.33
+  ],
+  "npcs": [
+   {
+    "id": "capataz_bigorna",
+    "char": "guarda",
+    "x": 36,
+    "y": 31,
+    "dir": "down",
+    "script": "sf_capataz"
+   },
+   {
+    "id": "vendedora_bigorna",
+    "char": "aldea",
+    "x": 30,
+    "y": 28,
+    "dir": "down",
+    "script": "sf_vendedora"
+   },
+   {
+    "id": "menino_bigorna",
+    "char": "aldea",
+    "x": 15,
+    "y": 25,
+    "dir": "down",
+    "script": "sf_menino",
+    "wander": true
+   },
+   {
+    "id": "velho_bigorna",
+    "char": "aldeao",
+    "x": 58,
+    "y": 25,
+    "dir": "down",
+    "script": "sf_velho"
+   }
+  ],
+  "chests": [
+   {
+    "x": 68,
+    "y": 7,
+    "id": "a1",
+    "item": "minerio_bruto",
+    "count": 2
+   },
+   {
+    "x": 3,
+    "y": 41,
+    "id": "a2",
+    "item": "bomba_fogo",
+    "count": 3
+   },
+   {
+    "x": 5,
+    "y": 54,
+    "id": "a3",
+    "item": "eter",
+    "count": 2
+   },
+   {
+    "x": 45,
+    "y": 33,
+    "id": "a4",
+    "item": "moeda_sorte",
+    "count": 1
+   }
+  ],
+  "signs": [
+   {
+    "x": 34,
+    "y": 32,
+    "text": {
+     "pt": "O Grande Martelo. Bate para acordar, bate para comer, bate para dormir. Hoje não bateu.",
+     "en": "The Great Hammer. It strikes to wake, strikes to eat, strikes to sleep. Today it did not strike.",
+     "it": "Il Grande Martello. Batte per svegliare, per mangiare, per dormire. Oggi non ha battuto.",
+     "es": "El Gran Martillo. Golpea para despertar, para comer, para dormir. Hoy no golpeó.",
+     "ja": "大槌。目覚めに鳴り、食事に鳴り、眠りに鳴る。今日は鳴らなかった。"
+    }
+   },
+   {
+    "x": 38,
+    "y": 49,
+    "text": {
+     "pt": "Bigorna. Cuidado com o rio. Não é de água.",
+     "en": "Anvil. Mind the river. It isn't water.",
+     "it": "Incudine. Attenti al fiume. Non è acqua.",
+     "es": "Yunque. Cuidado con el río. No es de agua.",
+     "ja": "ビゴルナ。川に注意。水ではない。"
+    }
+   },
+   {
+    "x": 66,
+    "y": 52,
+    "text": {
+     "pt": "A leste, Valdouro. A estrada está vazia há muito tempo. Ninguém apagou a placa.",
+     "en": "East: Valdouro. The road has long been empty. No one took down the sign.",
+     "it": "A est, Valdouro. La strada è vuota da tempo. Nessuno ha tolto il cartello.",
+     "es": "Al este, Valdouro. El camino lleva mucho tiempo vacío. Nadie quitó el cartel.",
+     "ja": "東はヴァルドウロ。道は長いこと空っぽだ。看板だけが残っている。"
+    }
+   },
+   {
+    "x": 50,
+    "y": 8,
+    "text": {
+     "pt": "Galeria Funda. Capacete obrigatório. Coragem opcional.",
+     "en": "Deep Gallery. Helmet required. Courage optional.",
+     "it": "Galleria Profonda. Casco obbligatorio. Coraggio facoltativo.",
+     "es": "Galería Honda. Casco obligatorio. Valor opcional.",
+     "ja": "深い坑道。ヘルメット必須。勇気は任意。"
+    }
+   },
+   {
+    "x": 34,
+    "y": 17,
+    "text": {
+     "pt": "Forja da Mestra. Se a porta queimar a mão, estamos abertos.",
+     "en": "The Master's Forge. If the door burns your hand, we're open.",
+     "it": "Forgia della Maestra. Se la porta ti scotta la mano, siamo aperti.",
+     "es": "Forja de la Maestra. Si la puerta te quema la mano, está abierto.",
+     "ja": "親方の鍛冶場。扉で手をやけどしたら、営業中。"
+    }
+   },
+   {
+    "x": 6,
+    "y": 24,
+    "text": {
+     "pt": "Bairro Baixo. Roupas no varal: brancas de manhã, cinza à tarde.",
+     "en": "Low Quarter. Laundry on the line: white by morning, gray by afternoon.",
+     "it": "Quartiere Basso. Panni stesi: bianchi al mattino, grigi al pomeriggio.",
+     "es": "Barrio Bajo. Ropa tendida: blanca por la mañana, gris por la tarde.",
+     "ja": "下町。洗濯物は朝は白、午後には灰色。"
+    }
+   },
+   {
+    "x": 12,
+    "y": 8,
+    "text": {
+     "pt": "Mina velha, fechada. Alguém deixou flores na entrada, e elas são frescas.",
+     "en": "Old mine, closed. Someone left flowers at the entrance, and they're fresh.",
+     "it": "Vecchia miniera, chiusa. Qualcuno ha lasciato fiori all'ingresso, e sono freschi.",
+     "es": "Mina vieja, cerrada. Alguien dejó flores en la entrada, y están frescas.",
+     "ja": "古い坑道、閉鎖中。入口に花が供えてある。まだ新しい。"
+    }
+   }
+  ],
+  "triggers": [],
+  "warps": [
+   {
+    "x": 35,
+    "y": 57,
+    "to": "vale_florada",
+    "tx": 58,
+    "ty": 1,
+    "dir": "down"
+   },
+   {
+    "x": 36,
+    "y": 57,
+    "to": "vale_florada",
+    "tx": 59,
+    "ty": 1,
+    "dir": "down"
+   },
+   {
+    "x": 37,
+    "y": 57,
+    "to": "vale_florada",
+    "tx": 60,
+    "ty": 1,
+    "dir": "down"
+   },
+   {
+    "x": 71,
+    "y": 49,
+    "to": "valdouro",
+    "tx": 34,
+    "ty": 58,
+    "dir": "right"
+   },
+   {
+    "x": 71,
+    "y": 50,
+    "to": "valdouro",
+    "tx": 34,
+    "ty": 58,
+    "dir": "right"
+   },
+   {
+    "x": 71,
+    "y": 51,
+    "to": "valdouro",
+    "tx": 34,
+    "ty": 58,
+    "dir": "right"
+   },
+   {
+    "x": 13,
+    "y": 23,
+    "to": "taverna_mineiros",
+    "tx": 12,
+    "ty": 9,
+    "dir": "up"
+   },
+   {
+    "x": 53,
+    "y": 21,
+    "to": "casa_mineradores",
+    "tx": 10,
+    "ty": 8,
+    "dir": "up"
+   },
+   {
+    "x": 31,
+    "y": 21,
+    "to": "forja_mestra",
+    "tx": 10,
+    "ty": 8,
+    "dir": "up"
+   },
+   {
+    "x": 48,
+    "y": 4,
+    "to": "galeria_bigorna",
+    "tx": 17,
+    "ty": 22,
+    "dir": "up"
+   }
+  ],
+  "weather": "embers",
+  "ambient": [
+   0.86,
+   0.76,
+   0.78
+  ],
+  "battleBg": "cave"
+ },
+ "gruta_micelia": {
+  "id": "gruta_micelia",
+  "name": {
+   "pt": "Gruta Micélia",
+   "en": "Mycelia Grotto",
+   "it": "Grotta Micelia",
+   "es": "Gruta Micelia",
+   "ja": "菌糸の洞"
+  },
+  "type": "dungeon",
+  "music": "cave",
+  "bg": "#0c1024",
+  "tileset": "town",
+  "painted": true,
+  "legend": {
+   ".": "path",
+   ",": "grass"
+  },
+  "ground": "path",
+  "rows": [
+   "################################################################",
+   "################################################################",
+   "################################################################",
+   "###########################wwwRRRwww,###########################",
+   "#########################ww,,,R.R,,www##########################",
+   "########################w,,,,.....,,,,w#########################",
+   "########################,,R,.......,,R,,########################",
+   "########################,,,,.,....,,,,,#########################",
+   "#########################,,,,,,.,S,,,,##########################",
+   "###########################,,,,.,,,#############################",
+   "##############################===###############################",
+   "###########################www..,www##############wwwwww########",
+   "######wwwwwww############wwwww...wwwww#########,wwwwwwwwww######",
+   "####,wwwwwwwwww########wwwww,,...,,,wwww,######www,,wwwwwww#####",
+   "###www,,,,,,,wwww####,www,,,,,..,,,,,,www#####ww,,.wwWWWWwww####",
+   "##,wwR,,,,,,,,,ww####ww,R,,,,,...,,,,,,,ww###ww,,,wWWWWWWWWww###",
+   "##ww,,,,,,,,,,,,,wwwww,,,,,,,......,,,,,,wwwww,,,,,WWWWWWWW,w###",
+   "##w,,,,S,...,.,,,wwww,.,..,,.......,,,,,,,www,,,,,,,WWWWW,,,w###",
+   "##p,,,,,,...........p......................p..........,,,,,,,###",
+   "##,,,,,,,..,,,,,,,,,,,,,,,..........,,.,...,..........,S,,,,,###",
+   "###,,,,,,..,,,,,,,,,,,,,,,,,,,....S,,,,,,,,,,,,,,,,,..,,,,,,,###",
+   "###,R,,,,..,,,,,######R,,,,,,,..,,,,,,,,,#####,,R,,,..,,,,R,####",
+   "#####,,,,..,p,,########,,,,,,,...,,,,,,,#######,,,,,..,,,,,#####",
+   "######,,,..,,#############,R,,..,,,,R,##########,,,,..,,,,######",
+   "#########..##################,...,################,,..,,########",
+   "#########==###################===###################..##########",
+   "#########.,###################..,###################==##########",
+   "#########.,###################,.,###################..##########",
+   "######,ww..w##################,..,##################..##########",
+   "#####wwww.,www###########,wwww...wwww#,#############..ww########",
+   "####wwwww.,wwww########wwwwwww..,wwwwwww##########ww..wwww######",
+   "###wwww,..,,wwww####,wwwwwwwww,.,,wwwwwwww#######www..wwwww#####",
+   "##www,,,...,,,ww####wwwwwwwwWW...WWwwwwwwww#####wwww.wWWwwww####",
+   "##wwR,,,...,,,,ww##wwwwwWWWWW,...WWWWWWwwwww,###ww,,.WWWWWww####",
+   "##w,,,,,,.,,,,,,w#wwwwWWWW,,,,,..,,,,WWWWwwww##ww,,,WWWWWWWww###",
+   "##w,,,,S,.,,,,,,wwwwwWWW,,RRR,..,,,,R,,WWWWwww#w,,,,WWWWWWW,w###",
+   "##p,,,,,,..,,,,,,wwwWWW,,,RDR,,.,,x,D,,,WWWWwwww,,S,.WWWWWWpw###",
+   "##,,,,,,,.,,,p,,,w,WWWW,,,,,,.....,,,,,,WWWWRwww,,,,..WWW,,,w###",
+   "##,,,,,..........bbbbbb......k..........bbbbbbb..........,,,,###",
+   "###,,,,..........bbbbbb.R...............bbbbbbb....,.....,,,,###",
+   "####R,,,,.,,,,,,,,WWWWW,R,x.S....x..,,RWWWWWW,,,p,,,..,,,,R,####",
+   "####,,,,,.,,,,,,#,WWWWWWw,,,,......,,,RWWWWWW,##,,,,..,,,,,#####",
+   "#####,,,,.,,,,####,WWWWWWW,,,,..,,,,.WWWWWWW,,###,,,..,,,,,#####",
+   "#######,,.,,######,WWWWWWWWWWWWbbWWWWWWWWWWW,#####,,..,,,,######",
+   "#######,,..########,WWWWWWWWWWWbbWWWWWWWWWW,########..,,########",
+   "#######,,..x########,,WWWWWWWWWbbWWWWWWWWR,#########..,#########",
+   "########,..x#########,,WWWWWWWWbbWWWWWWW,###########..,#########",
+   "########,..x##########,#,,,WWWWbbWWWW,,,###########,..,#########",
+   "########,..www############,,,,..,,,,,#############ww..,#########",
+   "#####www,..wwwwww############,...,#############wwwww..,ww#######",
+   "####wwww,..wwwwwww###########,...,###########,wwwwww..,wwww#####",
+   "###wwww,,..,,,wwwww######wwww,...wwwww######wwwwww,,..,wwww#####",
+   "##,wwR,,,..,,,,,,www,##wwwwww,...wwwwww#####www,,,,,..,,,www####",
+   "##,w,,,,,...,,,,,,wwwwwwwwwww,,..Swwwwww####ww,,,,,,..,,,,Rw,###",
+   "###,,,,,,.....,,,,,wwwwwwR,,,,...,,,,www####w,,,,,,,..,,,,,ww###",
+   "####,,,,,,,.....,,,,wwww,,......,,,,,,,w####,,,,,,,,,,,,,,,,####",
+   "#####,,,,,,,,.p...,............,,,,,,,,,#####,,,,,,,,,,,,,,#####",
+   "#######,R,,,,,,,.........,,,,,,,,,p,,,########,,R,,,,,,,,,######",
+   "############,,,,,,,,,,,,,,,,R,,,,,,R,###########,,,,,,,,########",
+   "########################,#,,,x#x###################,############",
+   "################################################################",
+   "################################################################"
+  ],
+  "spawn": {
+   "x": 31,
+   "y": 5
+  },
+  "encounters": {
+   "region": "gruta_micelia",
+   "rate": 0.06
+  },
+  "onEnter": "gm_chegada",
+  "fastTravel": true,
+  "waystone": {
+   "x": 33,
+   "y": 17
+  },
+  "worldPos": [
+   0.62,
+   0.86
+  ],
+  "npcs": [
+   {
+    "id": "catador_cogumelos",
+    "char": "aldeao",
+    "x": 30,
+    "y": 41,
+    "dir": "right",
+    "script": "gm_catador",
+    "wander": true
+   }
+  ],
+  "chests": [
+   {
+    "x": 57,
+    "y": 55,
+    "id": "a1",
+    "item": "gema_talento",
+    "count": 1
+   },
+   {
+    "x": 5,
+    "y": 54,
+    "id": "a2",
+    "item": "elixir",
+    "count": 1
+   },
+   {
+    "x": 49,
+    "y": 37,
+    "id": "a3",
+    "item": "orvalho_santo",
+    "count": 2
+   },
+   {
+    "x": 4,
+    "y": 20,
+    "id": "a4",
+    "item": "eter",
+    "count": 2
+   }
+  ],
+  "signs": [
+   {
+    "x": 7,
+    "y": 17,
+    "script": "gm_c1"
+   },
+   {
+    "x": 55,
+    "y": 19,
+    "script": "gm_c2"
+   },
+   {
+    "x": 7,
+    "y": 35,
+    "script": "gm_c3"
+   },
+   {
+    "x": 33,
+    "y": 8,
+    "text": {
+     "pt": "Gruta Micélia. Fale baixo ou fale bonito: as pedras guardam.",
+     "en": "Mycelia Grotto. Speak softly or speak sweetly: the stones remember.",
+     "it": "Grotta Micelia. Parla piano o parla bene: le pietre ricordano.",
+     "es": "Gruta Micelia. Habla bajo o habla bonito: las piedras guardan.",
+     "ja": "菌糸の洞。小さな声か、きれいな言葉で。石が覚えている。"
+    }
+   },
+   {
+    "x": 28,
+    "y": 40,
+    "text": {
+     "pt": "Vila dos Chapéus. População: nove pessoas e um cogumelo que insiste.",
+     "en": "Cap Village. Population: nine people and one insistent mushroom.",
+     "it": "Villaggio dei Cappelli. Popolazione: nove persone e un fungo insistente.",
+     "es": "Aldea de los Sombreros. Población: nueve personas y un hongo insistente.",
+     "ja": "傘の村。人口九名と、住民だと言い張るキノコ一本。"
+    }
+   },
+   {
+    "x": 34,
+    "y": 20,
+    "text": {
+     "pt": "Os fungos ligam uma árvore à outra. Dizem que é assim que a mata conta fofoca.",
+     "en": "The fungi link one tree to another. They say that's how the forest gossips.",
+     "it": "I funghi collegano un albero all'altro. Dicono che così il bosco spettegoli.",
+     "es": "Los hongos unen un árbol con otro. Dicen que así chismea el bosque.",
+     "ja": "菌は木と木をつなぐ。森はこうして噂話をするらしい。"
+    }
+   },
+   {
+    "x": 50,
+    "y": 36,
+    "text": {
+     "pt": "Poço Turquesa. A água é morna e não reflete ninguém. Só as luzes.",
+     "en": "Turquoise Well. The water is warm and reflects no one. Only the lights.",
+     "it": "Pozzo Turchese. L'acqua è tiepida e non riflette nessuno. Solo le luci.",
+     "es": "Pozo Turquesa. El agua es tibia y no refleja a nadie. Solo las luces.",
+     "ja": "青緑の泉。水はぬるく、誰の姿も映さない。映るのは光だけ。"
+    }
+   },
+   {
+    "x": 33,
+    "y": 53,
+    "text": {
+     "pt": "Jardim de baixo. Os menores foram plantados ontem. Os maiores, também.",
+     "en": "Lower garden. The small ones were planted yesterday. So were the big ones.",
+     "it": "Giardino di sotto. I più piccoli sono stati piantati ieri. Anche i più grandi.",
+     "es": "Jardín de abajo. Los pequeños se plantaron ayer. Los grandes, también.",
+     "ja": "下の庭。小さいのは昨日植えた。大きいのも、昨日。"
+    }
+   }
+  ],
+  "triggers": [],
+  "warps": [
+   {
+    "x": 31,
+    "y": 4,
+    "to": "brejo_lanternas",
+    "tx": 48,
+    "ty": 37,
+    "dir": "down"
+   },
+   {
+    "x": 27,
+    "y": 36,
+    "to": "casa_cogumelo",
+    "tx": 9,
+    "ty": 7,
+    "dir": "up"
+   },
+   {
+    "x": 36,
+    "y": 36,
+    "to": "pouso_micelia",
+    "tx": 9,
+    "ty": 7,
+    "dir": "up"
+   }
+  ],
+  "weather": "spores",
+  "ambient": [
+   0.62,
+   0.66,
+   0.9
+  ],
+  "battleBg": "cave"
+ },
+ "valdouro": {
+  "id": "valdouro",
+  "name": {
+   "pt": "Valdouro, a Cidade Muda",
+   "en": "Valdouro, the Silent City",
+   "it": "Valdouro, la Città Muta",
+   "es": "Valdouro, la Ciudad Muda",
+   "ja": "沈黙の街ヴァルドウロ"
+  },
+  "type": "town",
+  "music": "ruins",
+  "bg": "#4a484e",
+  "tileset": "town",
+  "painted": true,
+  "legend": {
+   ".": "path",
+   ",": "grass"
+  },
+  "ground": "path",
+  "rows": [
+   "#####################x#####################################,,,,,,,,,,,,,",
+   "#####################x#####################################,,,,,,,,,,,,,",
+   "#####################x#####################################,,,,,,,,,,,,,",
+   ",,,,,,,,,,,,,,,,,,,,,x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,xxxxxxxxxxxxx",
+   ",,,,,,,,,,,,,,,,,,,#,x,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+   ",,,,,,,,,,,,,,,,,,,,,x,#,,,,,,,,,,,,,,,,,,,,,,,,#,,,,,,,,,,,x,x,x,x,x,x,",
+   ",,RRRRR,,RRR,,RRRR,,,x,,,,..................,,,,,,,,,,,,,,,,,,...O,,,,,,",
+   ",,,,,,,,,,,,,,,,,,,,,x,,,,.,..,..,....,....,,,,,,,,,,,,,,,...,x,.,x,x,,,",
+   ",,,,,,,,#,,,,,,,,#,#,x,,,,........RRRR,..RRRRRR,,,,,,,,,,...,.,,,,,,,,,,",
+   ",,,,,,,,,,,,,,,,,,,,,x,RRRRRR.....RRRR...RRRRRR,,,,,,,,,.,.,x,xSx,x,x,x,",
+   ",,#,,#,,,,O,,,,#,,,,,x,RRRRRR...S.RDRR,.,RRDRRR,,,,,,#,,..,,,,,,,,,,,,,,",
+   ",,,,,,,,,,,,,,,,,,,,,x,,,,,......,...,..,..,.,,,,,,,,,,,..,,x,x,x,x,x,x,",
+   ",,,,,,,,,,,,#,,,,,,#,x,,,,.p,...p......p....p,,,,,,,,,,,..S,,,,,,,,,,,,,",
+   ",,RRR,,,RR,,,,,RRR,,,x,,x,,,,,,,,,...,,,,,,,,,,,,,,,,,,,,.,,,,,,,,,,,,,,",
+   ",,,,,,,,,,,,,,,,,,,,wwwwwwwwwwwwww====wwwwwwwwwwwwwwwwww==wwwwwwwwwwwwww",
+   ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..,,,,,,,,,,,,,,,,,,,,..,,,,,,,,,,,,,,",
+   ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,...,,,,,,,,,,,,,,,,,,,..,,,,,,,,,,,,,,",
+   "RRRRRR,,,RRR,,,,,,,,,,,RRR,,,,,,,,...,,,,,,RRR,,,,,,RRRR..RRRR,,,RRR,,,,",
+   "RRRRRRRRRRRR,,RRRRRR,,,RRRRRR,,....,....,,,RRRRRRRRRRRRR..RRRRRRRRRRRRRR",
+   "RRRRRRRRRRRR..RRRRRR,RRRRRRRR........,..,.,RRRRRRRRRRRRR..RRRRRRRRRRRRRR",
+   ".,.....,.,,...,,,.,....,...,p.....,..,..,..p.,.........,......,,....,,..",
+   ",..........,..........,,.....x.....O,...,,,....,..,...,............,...,",
+   "...p,..,,.,...,,....p.,,,,.,.,.,,.,,,.,......,,.,,p...,,..........p,,,.,",
+   ",,,,,,,,x,,,..,,x,x,,,,,,,,#,,,,..,.,..,,x,,,,,,,,,,xx,,,,..,,x,,,,,,,,,",
+   ",,,RRRRRR,,,..RRRRRRR,,,,,,,,,,,,S..,,,,,,,,,,RRRRRRR,,RRR..,,,,,,,,,,RR",
+   "RRRRRRRRRRR,..RRRRRRRRRR,,,,,,#,,,...,,,,,#,,,RRRRRRRRRRRR..RRRRRRR,,,RR",
+   "RRRRRRRRRRR,..RRRRRDRRRR,,,,,,,,,,.,.,,,,,,,,,RRRRRRRRRRRR..RRRRRRRRRRRR",
+   ",,,,,,,,,,,,..,,,,,,,,,,,,,,,,,,,,...,,,,,,,,,,,,,,,,,,,,,..,,,,,,,,,,,,",
+   ",,,S,,,,,,,,..,,,,,,,,,,,,,,,,,,,,...,,,,,,,,,,,,,,,,,,,,,..,,,,,,,,,,,,",
+   "wwwwwwwwwwww==wwwwwwwwwwwwwwwwwwww====wwwwwwwwwwwwwwwwwwww==wwwwwwwwwwww",
+   ",,,,,,,,,,,,..,,,,,,,,,,,,,,,,,,,,,..,,,,,,,,,,,,,,,,,,,,,..,,,,,,,,,,,,",
+   ",,,RRR,,,,,,..RRRRRRR,,RRR,,,,,,,,.,..,,,,,,,,,,,,,,RRRRRR..,,,,RRR,,,,,",
+   "RRRRRRRRRRRR..RRRRRRRRRRRR,,,x............x,,RRRRRRRRRRRRR..,,,,RRR,,RRR",
+   "RRRRRRRRRRRR..RRRRRRRRRRRR,,..,S.....,.,.,.,,RRRRRRRRRRRRR..,RRRRRRRRRRR",
+   ".......,.............,,..,...,.,....,....,...,....,.,.......,.,.........",
+   "...,,...,.....,,........,,,.,.x...,,,....x.........,..,,,........,,.....",
+   "......p..,,.....,...p..,.,,p...,..OOO,......p,,...p.,.........,,,.p.....",
+   ",,,,,,,,,,,,..,,,,,,,,x,,x,...,.,.OOO,......,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+   ",,,,#,,,,,,,..S,,,,,,,,,,,,,..x,..OOO..,.x.#,,,x,,,,,,,,#,,,,,,,,,,,#,,,",
+   ",,,,,,,,www,bb,RRRRRR,,,RR,,#,,...........,,,,,,,RR,,,,,,,,,,,,,,,.wwwww",
+   "wwwwwwwwwwwwbb,RRRRRRRRRRR,,,,,,,,..,,,,,,,,,,RRRRR,,,,,,,,,bbwwwwwwWWWW",
+   "WWWWWWWWWWWWbbwRRRRRRRRRRR,,,,,,,,,..,,,,,,,RRRRRRR,,,,,,,,wbbWWWWWWWWWW",
+   "WWWWWWWWWWWWbbWww,,,,,,,,,,,,,,,,p...,p,,,,,,,,,,,,,,,,,,wwwbbWWWWWWW,,,",
+   ",,,,,,,,,,,WbbWWWwwww,w,,,,,,,,,,,...,,,,,,,,,,,,,,,,,,wwwWWbbW,,,,,,,,#",
+   "#,,,,,,,,,,,bbWWWWWWwwwwww,,,,,,,,...,,,,,,,,,,,,,,,,wwwWWWWbb,,,,,,,,,#",
+   "#,,,,,,,,,,,..,,WWWWWWWWWW,,,,,,,,,,.,,,x,RRRR,,,,,,wwWWWWW,,,,,,,,,,,,#",
+   "#,,,,,,,,,,,,.,,,,,,,WWWWW,,,,,x,,...,,RRRRRRR,,,,,,wWWWW,,,,,,,,,,,,,,#",
+   "#,,,,x,,RRRR,,,,,,,,,,,,,,,,,,,,,,..,,,RRRRRRR,,,,,,WWW,,RRR,xRRRR,,,,,#",
+   "#,,,,,,,RRDR,,,,,,,,,,,,,,,,,,,,,p..,.p,,.,..,..,,,,WWW,,,,,,,,,,,,,,,##",
+   "#,,,,,,,,,,,..,,,,,,,,,#,,,,,,,,,,.........,.,...,,bbbb,,,,,,,,,,,,,,,,#",
+   "#,,,,,#,,,,,p.,,#,RRRR,,RRRR,,,,,,..,,....,,.,,,,,,bbbb,,,#,,,,,,,,,,,,#",
+   "#,,,,,,,,,,,..,,,,RRRRRRRRRRRRR,,,..,,,,,,,,,,,,x,,WWW,,,,,,,,,,,,,,,,,#",
+   "#,,,,,,xxxx,..,,,,RRRRRRRRRRRRR,,,...,,,,,,,,S,,,,,WWW,,,,,,,,,,,,,RR,,#",
+   "#,,,,,,,,,,,.,,,,,,,,,.,,,..........,,,,,,,,,,,,,,WWWW,,,,,,,,,,,,,,,,,#",
+   "#,,,,,,,,,,,.................,....,,.,,,,,,,,,,,,,WWW,,,,,,,,,,,,,#,,,,#",
+   "#,,,,,,,,,,,,...........,,.,,,,,,p,,.,p,,,,,,,,,,,WWW,,,,,,,,,,,,,,,,,,#",
+   "#,#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..,,,,,#,,,,,,,WWWW,,,,,RRR,,,,,,,,,,#",
+   "#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,#,,S...,,,,,,,,,,,,WWWW,,,,,,,,,,,RRRR,,,#",
+   "#################################,...,,##########WWW####################",
+   "#################################,...,,##########WWW####################"
+  ],
+  "spawn": {
+   "x": 34,
+   "y": 56
+  },
+  "encounters": null,
+  "onEnter": "vd_chegada",
+  "fastTravel": true,
+  "waystone": {
+   "x": 37,
+   "y": 20
+  },
+  "worldPos": [
+   0.7,
+   0.1
+  ],
+  "npcs": [
+   {
+    "id": "mudo_1",
+    "char": "aldeao",
+    "x": 31,
+    "y": 21,
+    "dir": "right",
+    "script": "vd_c1",
+    "grey": {
+     "flag": "vd_premio",
+     "is": false
+    }
+   },
+   {
+    "id": "mudo_2",
+    "char": "aldea",
+    "x": 38,
+    "y": 36,
+    "dir": "left",
+    "script": "vd_c2",
+    "grey": {
+     "flag": "vd_premio",
+     "is": false
+    }
+   },
+   {
+    "id": "mudo_3",
+    "char": "guarda",
+    "x": 31,
+    "y": 57,
+    "dir": "right",
+    "script": "vd_c3",
+    "grey": {
+     "flag": "vd_premio",
+     "is": false
+    }
+   },
+   {
+    "id": "mudo_6",
+    "char": "aldea",
+    "x": 18,
+    "y": 34,
+    "dir": "down",
+    "script": "vd_c2",
+    "grey": {
+     "flag": "vd_premio",
+     "is": false
+    }
+   },
+   {
+    "id": "mudo_7",
+    "char": "aldeao",
+    "x": 52,
+    "y": 20,
+    "dir": "left",
+    "script": "vd_c1",
+    "grey": {
+     "flag": "vd_premio",
+     "is": false
+    }
+   }
+  ],
+  "chests": [
+   {
+    "x": 66,
+    "y": 53,
+    "id": "a1",
+    "item": "pena_fenix",
+    "count": 2
+   },
+   {
+    "x": 10,
+    "y": 8,
+    "id": "a2",
+    "item": "tomo_ancestral",
+    "count": 1
+   },
+   {
+    "x": 68,
+    "y": 46,
+    "id": "a3",
+    "item": "gema_talento",
+    "count": 1
+   },
+   {
+    "x": 4,
+    "y": 45,
+    "id": "a4",
+    "item": "pocao_maior",
+    "count": 2
+   }
+  ],
+  "signs": [
+   {
+    "x": 63,
+    "y": 9,
+    "script": "vd_b1"
+   },
+   {
+    "x": 3,
+    "y": 28,
+    "script": "vd_b2"
+   },
+   {
+    "x": 45,
+    "y": 52,
+    "script": "vd_b3"
+   },
+   {
+    "x": 33,
+    "y": 57,
+    "text": {
+     "pt": "Valdouro, a Cidade das Vozes. Alguém cobriu a última palavra com cinza.",
+     "en": "Valdouro, City of Voices. Someone has covered the last word with ash.",
+     "it": "Valdouro, la Città delle Voci. Qualcuno ha coperto l'ultima parola di cenere.",
+     "es": "Valdouro, la Ciudad de las Voces. Alguien cubrió la última palabra con ceniza.",
+     "ja": "声の街ヴァルドウロ。最後の文字が灰で塗りつぶされている。"
+    }
+   },
+   {
+    "x": 33,
+    "y": 24,
+    "text": {
+     "pt": "Um círculo de velas. Alguém as troca todos os dias. A cera ainda está mole.",
+     "en": "A ring of candles. Someone replaces them daily. The wax is still soft.",
+     "it": "Un cerchio di candele. Qualcuno le cambia ogni giorno. La cera è ancora morbida.",
+     "es": "Un círculo de velas. Alguien las cambia cada día. La cera aún está blanda.",
+     "ja": "ろうそくの輪。毎日誰かが取り替えている。ろうはまだ柔らかい。"
+    }
+   },
+   {
+    "x": 32,
+    "y": 10,
+    "text": {
+     "pt": "Torre do Silêncio. Antes se chamava só Torre.",
+     "en": "Tower of Silence. It used to be called just the Tower.",
+     "it": "Torre del Silenzio. Prima si chiamava solo Torre.",
+     "es": "Torre del Silencio. Antes se llamaba solo Torre.",
+     "ja": "沈黙の塔。昔はただ「塔」と呼ばれていた。"
+    }
+   },
+   {
+    "x": 14,
+    "y": 38,
+    "text": {
+     "pt": "Depois da ponte há uma luz acesa. É a única.",
+     "en": "Past the bridge there is a light on. It is the only one.",
+     "it": "Oltre il ponte c'è una luce accesa. È l'unica.",
+     "es": "Tras el puente hay una luz encendida. Es la única.",
+     "ja": "橋の先に灯りがともっている。ただ一つの灯りだ。"
+    }
+   },
+   {
+    "x": 58,
+    "y": 12,
+    "text": {
+     "pt": "Cemitério de Valdouro. Aqui, pelo menos, o silêncio é de propósito.",
+     "en": "Valdouro Cemetery. Here, at least, the silence is intentional.",
+     "it": "Cimitero di Valdouro. Qui, almeno, il silenzio è voluto.",
+     "es": "Cementerio de Valdouro. Aquí, al menos, el silencio es a propósito.",
+     "ja": "ヴァルドウロ墓地。ここの静けさだけは、わざとだ。"
+    }
+   },
+   {
+    "x": 31,
+    "y": 33,
+    "text": {
+     "pt": "A água da fonte escureceu e quase não corre. Dizem que ela volta quando os sinos voltarem a falar.",
+     "en": "The fountain's water turned dark and barely runs. They say it will return when the bells speak again.",
+     "it": "L'acqua della fontana si è scurita e scorre appena. Dicono che tornerà quando le campane parleranno di nuovo.",
+     "es": "El agua de la fuente se oscureció y apenas corre. Dicen que volverá cuando las campanas hablen otra vez.",
+     "ja": "噴水の水は黒ずみ、ほとんど流れない。鐘がまた語りだせば、水も戻るという。"
+    }
+   }
+  ],
+  "triggers": [],
+  "warps": [
+   {
+    "x": 33,
+    "y": 59,
+    "to": "serra_fuligem",
+    "tx": 70,
+    "ty": 50,
+    "dir": "down"
+   },
+   {
+    "x": 34,
+    "y": 59,
+    "to": "serra_fuligem",
+    "tx": 70,
+    "ty": 50,
+    "dir": "down"
+   },
+   {
+    "x": 35,
+    "y": 59,
+    "to": "serra_fuligem",
+    "tx": 70,
+    "ty": 50,
+    "dir": "down"
+   },
+   {
+    "x": 36,
+    "y": 59,
+    "to": "serra_fuligem",
+    "tx": 70,
+    "ty": 50,
+    "dir": "down"
+   },
+   {
+    "x": 37,
+    "y": 59,
+    "to": "serra_fuligem",
+    "tx": 70,
+    "ty": 50,
+    "dir": "down"
+   },
+   {
+    "x": 38,
+    "y": 59,
+    "to": "serra_fuligem",
+    "tx": 70,
+    "ty": 50,
+    "dir": "down"
+   },
+   {
+    "x": 35,
+    "y": 10,
+    "to": "torre_silencio",
+    "tx": 10,
+    "ty": 8,
+    "dir": "up"
+   },
+   {
+    "x": 43,
+    "y": 10,
+    "to": "biblioteca_cinza",
+    "tx": 10,
+    "ty": 8,
+    "dir": "up"
+   },
+   {
+    "x": 19,
+    "y": 26,
+    "to": "teatro_mudo",
+    "tx": 11,
+    "ty": 9,
+    "dir": "up"
+   },
+   {
+    "x": 10,
+    "y": 48,
+    "to": "casa_acesa",
+    "tx": 10,
+    "ty": 8,
+    "dir": "up"
+   }
+  ],
+  "weather": "ash",
+  "ambient": [
+   0.84,
+   0.84,
+   0.88
+  ],
+  "battleBg": "ruins"
+ },
+ "moinho_vento": {
+  "type": "town",
+  "music": "town",
+  "bg": "#2a2418",
+  "tileset": "interior",
+  "encounters": null,
+  "triggers": [],
+  "chests": [
+   {
+    "x": 5,
+    "y": 7,
+    "id": "b1",
+    "item": "bolsa_mercador",
+    "count": 1
+   }
+  ],
+  "id": "moinho_vento",
+  "name": {
+   "pt": "Moinho da Teimosa",
+   "en": "Old Stubborn Mill",
+   "it": "Mulino della Testarda",
+   "es": "Molino de la Terca",
+   "ja": "頑固者の風車"
+  },
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwxxoooZoooccwwwwwwwwwwwwww",
+   "wwwwwooooooooooowwwwwwwwwwwwww",
+   "wwwwwoottooooooxwwwwwwwwwwwwww",
+   "wwwwwoottooAooxxwwwwwwwwwwwwww",
+   "wwwwwooooooooooowwwwwwwwwwwwww",
+   "wwwwwkooommmoooowwwwwwwwwwwwww",
+   "wwwwwwwwwwDwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 10,
+   "y": 8
+  },
+  "npcs": [
+   {
+    "id": "moleiro",
+    "char": "aldeao",
+    "x": 13,
+    "y": 5,
+    "dir": "down",
+    "script": "cd_moleiro"
+   }
+  ],
+  "signs": [
+   {
+    "x": 10,
+    "y": 3,
+    "text": {
+     "pt": "Marcas na parede contam os sacos de farinha. Entre elas, a altura de uma criança, ano após ano.",
+     "en": "Marks on the wall count flour sacks. Among them, a child's height, year after year.",
+     "it": "Tacche sul muro contano i sacchi di farina. Tra loro, l'altezza di un bambino, anno dopo anno.",
+     "es": "Marcas en la pared cuentan sacos de harina. Entre ellas, la altura de un niño, año tras año.",
+     "ja": "壁の印は粉袋の数。そのあいだに、年ごとの子どもの背丈が刻まれている。"
+    }
+   }
+  ],
+  "warps": [
+   {
+    "x": 10,
+    "y": 9,
+    "to": "campos_dourados",
+    "tx": 32,
+    "ty": 9,
+    "dir": "down"
+   }
+  ]
+ },
+ "padaria_campos": {
+  "type": "town",
+  "music": "town",
+  "bg": "#2a2418",
+  "tileset": "interior",
+  "encounters": null,
+  "triggers": [],
+  "chests": [],
+  "id": "padaria_campos",
+  "name": {
+   "pt": "Padaria da Espiga",
+   "en": "The Wheat Ear Bakery",
+   "it": "Panetteria della Spiga",
+   "es": "Panadería de la Espiga",
+   "ja": "麦穂のパン屋"
+  },
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwBBohhooooBBwwwwwwwwwwwwww",
+   "wwwwwooooooooooowwwwwwwwwwwwww",
+   "wwwwwqqqqqooootowwwwwwwwwwwwww",
+   "wwwwwoooooooootowwwwwwwwwwwwww",
+   "wwwwwooommmmoooowwwwwwwwwwwwww",
+   "wwwwwkkommmmoooowwwwwwwwwwwwww",
+   "wwwwwwwwwwDwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 10,
+   "y": 8
+  },
+  "npcs": [
+   {
+    "id": "padeira",
+    "char": "aldea",
+    "x": 8,
+    "y": 4,
+    "dir": "down",
+    "script": "cd_padeira"
+   }
+  ],
+  "signs": [
+   {
+    "x": 14,
+    "y": 3,
+    "text": {
+     "pt": "Receita na parede: farinha, água, sal, e \"pare de olhar o forno\".",
+     "en": "Recipe on the wall: flour, water, salt, and \"stop staring at the oven\".",
+     "it": "Ricetta al muro: farina, acqua, sale e \"smetti di fissare il forno\".",
+     "es": "Receta en la pared: harina, agua, sal y \"deja de mirar el horno\".",
+     "ja": "壁のレシピ。小麦粉、水、塩、そして「窯をじっと見ないこと」。"
+    }
+   }
+  ],
+  "warps": [
+   {
+    "x": 10,
+    "y": 9,
+    "to": "campos_dourados",
+    "tx": 17,
+    "ty": 16,
+    "dir": "down"
+   }
+  ]
+ },
+ "celeiro_campos": {
+  "type": "town",
+  "music": "town",
+  "bg": "#2a2418",
+  "tileset": "interior",
+  "encounters": null,
+  "triggers": [],
+  "chests": [
+   {
+    "x": 13,
+    "y": 5,
+    "id": "b1",
+    "item": "tenda",
+    "count": 2
+   }
+  ],
+  "id": "celeiro_campos",
+  "name": {
+   "pt": "Celeiro",
+   "en": "Barn",
+   "it": "Fienile",
+   "es": "Granero",
+   "ja": "納屋"
+  },
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwxxxooooooxxwwwwwwwwwwwwww",
+   "wwwwwxoooooooooowwwwwwwwwwwwww",
+   "wwwwwooookkooooowwwwwwwwwwwwww",
+   "wwwwwooooooooookwwwwwwwwwwwwww",
+   "wwwwwxoooooooookwwwwwwwwwwwwww",
+   "wwwwwxxooooooooowwwwwwwwwwwwww",
+   "wwwwwwwwwwDwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 10,
+   "y": 8
+  },
+  "npcs": [
+   {
+    "id": "vaqueiro",
+    "char": "aldeao",
+    "x": 10,
+    "y": 4,
+    "dir": "down",
+    "script": "cd_vaqueiro"
+   }
+  ],
+  "signs": [
+   {
+    "x": 7,
+    "y": 3,
+    "text": {
+     "pt": "Sete nomes no portão das vacas. Seis estão riscados, com carinho.",
+     "en": "Seven names on the cow gate. Six are crossed out, tenderly.",
+     "it": "Sette nomi sul cancello delle mucche. Sei sono cancellati, con affetto.",
+     "es": "Siete nombres en la puerta de las vacas. Seis están tachados, con cariño.",
+     "ja": "牛の柵に七つの名前。六つは、やさしく線が引かれている。"
+    }
+   }
+  ],
+  "warps": [
+   {
+    "x": 10,
+    "y": 9,
+    "to": "campos_dourados",
+    "tx": 46,
+    "ty": 16,
+    "dir": "down"
+   }
+  ]
+ },
+ "casa_colheita": {
+  "type": "town",
+  "music": "town",
+  "bg": "#2a2418",
+  "tileset": "interior",
+  "encounters": null,
+  "triggers": [],
+  "chests": [],
+  "id": "casa_colheita",
+  "name": {
+   "pt": "Casa da Colheita",
+   "en": "Harvest House",
+   "it": "Casa del Raccolto",
+   "es": "Casa de la Cosecha",
+   "ja": "収穫の家"
+  },
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwBBoohooYoYowwwwwwwwwwwwww",
+   "wwwwwooooooooooowwwwwwwwwwwwww",
+   "wwwwwottoooooooowwwwwwwwwwwwww",
+   "wwwwwottoommmooowwwwwwwwwwwwww",
+   "wwwwwooooommmooxwwwwwwwwwwwwww",
+   "wwwwwfoooooooooxwwwwwwwwwwwwww",
+   "wwwwwwwwwwDwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 10,
+   "y": 8
+  },
+  "npcs": [
+   {
+    "id": "moradora_colheita",
+    "char": "aldea",
+    "x": 13,
+    "y": 6,
+    "dir": "left",
+    "script": "cd_menina"
+   }
+  ],
+  "signs": [
+   {
+    "x": 9,
+    "y": 3,
+    "text": {
+     "pt": "Doze canecas penduradas. Uma tem o nome raspado, mas continua sem pó.",
+     "en": "Twelve mugs hang here. One has its name scraped off, yet it is free of dust.",
+     "it": "Dodici tazze appese. Una ha il nome raschiato, ma è senza polvere.",
+     "es": "Doce tazas colgadas. Una tiene el nombre raspado, pero no tiene polvo.",
+     "ja": "十二のマグ。一つだけ名前が削られているのに、ほこりはない。"
+    }
+   }
+  ],
+  "warps": [
+   {
+    "x": 10,
+    "y": 9,
+    "to": "campos_dourados",
+    "tx": 23,
+    "ty": 23,
+    "dir": "down"
+   }
+  ]
+ },
+ "casa_cera": {
+  "type": "town",
+  "music": "town",
+  "bg": "#2a2418",
+  "tileset": "interior",
+  "encounters": null,
+  "triggers": [],
+  "chests": [],
+  "id": "casa_cera",
+  "name": {
+   "pt": "Casa da Cera",
+   "en": "House of Wax",
+   "it": "Casa della Cera",
+   "es": "Casa de la Cera",
+   "ja": "ろうの家"
+  },
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwBBoohoooZBBwwwwwwwwwwwwww",
+   "wwwwwooooooooooowwwwwwwwwwwwww",
+   "wwwwwqqqooootoLowwwwwwwwwwwwww",
+   "wwwwwooooooootoowwwwwwwwwwwwww",
+   "wwwwwLoommmooooowwwwwwwwwwwwww",
+   "wwwwwooommmoooxxwwwwwwwwwwwwww",
+   "wwwwwwwwwwDwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 10,
+   "y": 8
+  },
+  "npcs": [
+   {
+    "id": "cerieira",
+    "char": "aldea",
+    "x": 9,
+    "y": 5,
+    "dir": "down",
+    "script": "br_cerieira"
+   }
+  ],
+  "signs": [
+   {
+    "x": 13,
+    "y": 3,
+    "text": {
+     "pt": "Velas em forma de tudo: pera, sapo, bota. Uma tem a forma de uma canoa. Está inteira.",
+     "en": "Candles in every shape: pear, frog, boot. One is shaped like a canoe. It has never been lit.",
+     "it": "Candele di ogni forma: pera, rana, stivale. Una ha la forma di una canoa. È intatta.",
+     "es": "Velas de todas las formas: pera, sapo, bota. Una tiene forma de canoa. Está entera.",
+     "ja": "あらゆる形のろうそく。梨、カエル、長靴。舟の形の一本だけ、手つかずだ。"
+    }
+   }
+  ],
+  "warps": [
+   {
+    "x": 10,
+    "y": 9,
+    "to": "brejo_lanternas",
+    "tx": 27,
+    "ty": 20,
+    "dir": "down"
+   }
+  ]
+ },
+ "pouso_brejo": {
+  "type": "town",
+  "music": "town",
+  "bg": "#2a2418",
+  "tileset": "interior",
+  "encounters": null,
+  "triggers": [],
+  "chests": [],
+  "id": "pouso_brejo",
+  "name": {
+   "pt": "Pouso do Brejo",
+   "en": "Marsh Lodge",
+   "it": "Rifugio della Palude",
+   "es": "Posada del Pantano",
+   "ja": "沼の宿"
+  },
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwBBoohooYoYoYwwwwwwwwwwwww",
+   "wwwwwoooooooooooowwwwwwwwwwwww",
+   "wwwwwqqqooooooooowwwwwwwwwwwww",
+   "wwwwwoooottoottoowwwwwwwwwwwww",
+   "wwwwwoooottoottoowwwwwwwwwwwww",
+   "wwwwwfooooooooooLwwwwwwwwwwwww",
+   "wwwwwwwwwwDwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 10,
+   "y": 8
+  },
+  "npcs": [
+   {
+    "id": "dona_pouso_brejo",
+    "char": "aldea",
+    "x": 6,
+    "y": 4,
+    "dir": "down",
+    "script": "br_pouso"
+   }
+  ],
+  "signs": [
+   {
+    "x": 9,
+    "y": 3,
+    "text": {
+     "pt": "Livro de hóspedes. Última linha: \"Choveu dentro e fora. Voltarei.\"",
+     "en": "Guest book. Last line: \"It rained inside and out. I'll be back.\"",
+     "it": "Libro degli ospiti. Ultima riga: \"Ha piovuto dentro e fuori. Tornerò.\"",
+     "es": "Libro de huéspedes. Última línea: \"Llovió dentro y fuera. Volveré.\"",
+     "ja": "宿帳の最後の行。「中も外も雨だった。また来る」"
+    }
+   }
+  ],
+  "warps": [
+   {
+    "x": 10,
+    "y": 9,
+    "to": "brejo_lanternas",
+    "tx": 19,
+    "ty": 22,
+    "dir": "down"
+   }
+  ]
+ },
+ "cabana_bruxa": {
+  "type": "town",
+  "music": "town",
+  "bg": "#2a2418",
+  "tileset": "interior",
+  "encounters": null,
+  "triggers": [],
+  "chests": [],
+  "id": "cabana_bruxa",
+  "name": {
+   "pt": "Botica do Morro",
+   "en": "Hilltop Apothecary",
+   "it": "Farmacia della Collina",
+   "es": "Botica de la Colina",
+   "ja": "丘の薬屋"
+  },
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwBZBohoBBZBBwwwwwwwwwwwwww",
+   "wwwwwooooooooooowwwwwwwwwwwwww",
+   "wwwwwoqqqooooAoowwwwwwwwwwwwww",
+   "wwwwwooooooooooxwwwwwwwwwwwwww",
+   "wwwwwommmmoottoowwwwwwwwwwwwww",
+   "wwwwwcmmmmoottofwwwwwwwwwwwwww",
+   "wwwwwwwwwwDwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 10,
+   "y": 8
+  },
+  "npcs": [
+   {
+    "id": "boticaria",
+    "char": "aldea",
+    "x": 7,
+    "y": 4,
+    "dir": "down",
+    "script": "br_bruxa"
+   }
+  ],
+  "signs": [
+   {
+    "x": 12,
+    "y": 3,
+    "text": {
+     "pt": "Frascos rotulados: \"dor de cabeça\", \"dor de cotovelo\", \"dor de segunda-feira\".",
+     "en": "Labeled jars: \"headache\", \"heartache\", \"Monday ache\".",
+     "it": "Barattoli etichettati: \"mal di testa\", \"mal d'amore\", \"mal di lunedì\".",
+     "es": "Frascos rotulados: \"dolor de cabeza\", \"mal de amores\", \"dolor de lunes\".",
+     "ja": "ラベルつきの瓶。「頭痛」「失恋」「月曜日」。"
+    }
+   }
+  ],
+  "warps": [
+   {
+    "x": 10,
+    "y": 9,
+    "to": "brejo_lanternas",
+    "tx": 57,
+    "ty": 5,
+    "dir": "down"
+   }
+  ]
+ },
+ "correio_corujas": {
+  "type": "town",
+  "music": "town",
+  "bg": "#2a2418",
+  "tileset": "interior",
+  "encounters": null,
+  "triggers": [],
+  "chests": [],
+  "id": "correio_corujas",
+  "name": {
+   "pt": "Correio das Corujas",
+   "en": "Owl Post",
+   "it": "Posta dei Gufi",
+   "es": "Correo de las Lechuzas",
+   "ja": "フクロウ郵便局"
+  },
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwBBBooZooBBBwwwwwwwwwwwwww",
+   "wwwwwooooooooooowwwwwwwwwwwwww",
+   "wwwwwqqqqqooookkwwwwwwwwwwwwww",
+   "wwwwwooooooooooowwwwwwwwwwwwww",
+   "wwwwwooommmooooxwwwwwwwwwwwwww",
+   "wwwwwkkommmoooxxwwwwwwwwwwwwww",
+   "wwwwwwwwwwDwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 10,
+   "y": 8
+  },
+  "npcs": [
+   {
+    "id": "carteiro",
+    "char": "estudante",
+    "x": 8,
+    "y": 4,
+    "dir": "down",
+    "script": "ca_carteiro"
+   }
+  ],
+  "signs": [
+   {
+    "x": 10,
+    "y": 3,
+    "text": {
+     "pt": "Funcionário do mês: uma coruja. Há quarenta e um meses seguidos.",
+     "en": "Employee of the month: an owl. For forty-one months in a row.",
+     "it": "Impiegato del mese: un gufo. Da quarantuno mesi di fila.",
+     "es": "Empleado del mes: una lechuza. Cuarenta y un meses seguidos.",
+     "ja": "今月の優秀職員、フクロウ。四十一か月連続。"
+    }
+   }
+  ],
+  "warps": [
+   {
+    "x": 10,
+    "y": 9,
+    "to": "copa_alta",
+    "tx": 17,
+    "ty": 15,
+    "dir": "down"
+   }
+  ]
+ },
+ "casa_anciao": {
+  "type": "town",
+  "music": "town",
+  "bg": "#2a2418",
+  "tileset": "interior",
+  "encounters": null,
+  "triggers": [],
+  "chests": [],
+  "id": "casa_anciao",
+  "name": {
+   "pt": "Casa do Tronco",
+   "en": "Trunk House",
+   "it": "Casa del Tronco",
+   "es": "Casa del Tronco",
+   "ja": "幹の家"
+  },
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwfBBoohooBBfwwwwwwwwwwwwww",
+   "wwwwwooooooooooowwwwwwwwwwwwww",
+   "wwwwwooommmmmooowwwwwwwwwwwwww",
+   "wwwwwottmmmmmooowwwwwwwwwwwwww",
+   "wwwwwoooooooooYowwwwwwwwwwwwww",
+   "wwwwwcoooooooooowwwwwwwwwwwwww",
+   "wwwwwwwwwwDwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 10,
+   "y": 8
+  },
+  "npcs": [
+   {
+    "id": "anciao_copa",
+    "char": "aldeao",
+    "x": 10,
+    "y": 5,
+    "dir": "down",
+    "script": "ca_anciao"
+   }
+  ],
+  "signs": [
+   {
+    "x": 10,
+    "y": 3,
+    "text": {
+     "pt": "Um galho vivo atravessa a sala. Alguém pendurou nele uma meia e um sino.",
+     "en": "A living branch crosses the room. Someone hung a sock and a bell on it.",
+     "it": "Un ramo vivo attraversa la stanza. Qualcuno ci ha appeso un calzino e un campanello.",
+     "es": "Una rama viva cruza la sala. Alguien colgó de ella un calcetín y una campanilla.",
+     "ja": "生きた枝が部屋を貫いている。靴下と鈴がつるしてある。"
+    }
+   }
+  ],
+  "warps": [
+   {
+    "x": 10,
+    "y": 9,
+    "to": "copa_alta",
+    "tx": 31,
+    "ty": 11,
+    "dir": "down"
+   }
+  ]
+ },
+ "pouso_copa": {
+  "type": "town",
+  "music": "town",
+  "bg": "#2a2418",
+  "tileset": "interior",
+  "encounters": null,
+  "triggers": [],
+  "chests": [],
+  "id": "pouso_copa",
+  "name": {
+   "pt": "Pouso da Copa",
+   "en": "Canopy Lodge",
+   "it": "Rifugio della Chioma",
+   "es": "Posada de la Copa",
+   "ja": "梢の宿"
+  },
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwBBoohooYoYoYwwwwwwwwwwwww",
+   "wwwwwoooooooooooowwwwwwwwwwwww",
+   "wwwwwqqqooooooooowwwwwwwwwwwww",
+   "wwwwwoooottoottoowwwwwwwwwwwww",
+   "wwwwwoooottoottoowwwwwwwwwwwww",
+   "wwwwwfooooooooooLwwwwwwwwwwwww",
+   "wwwwwwwwwwDwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 10,
+   "y": 8
+  },
+  "npcs": [
+   {
+    "id": "dona_pouso_copa",
+    "char": "aldea",
+    "x": 6,
+    "y": 4,
+    "dir": "down",
+    "script": "ca_pouso"
+   }
+  ],
+  "signs": [
+   {
+    "x": 9,
+    "y": 3,
+    "text": {
+     "pt": "Regras: não pular na cama. Não pular da cama. Não pular, em geral.",
+     "en": "Rules: no jumping on the bed. No jumping off the bed. No jumping, generally.",
+     "it": "Regole: non saltare sul letto. Non saltare dal letto. Non saltare, in generale.",
+     "es": "Reglas: no saltar en la cama. No saltar de la cama. No saltar, en general.",
+     "ja": "決まり。ベッドで跳ねない。ベッドから跳ばない。とにかく、跳ばない。"
+    }
+   }
+  ],
+  "warps": [
+   {
+    "x": 10,
+    "y": 9,
+    "to": "copa_alta",
+    "tx": 48,
+    "ty": 30,
+    "dir": "down"
+   }
+  ]
+ },
+ "oficina_asas": {
+  "type": "town",
+  "music": "town",
+  "bg": "#2a2418",
+  "tileset": "interior",
+  "encounters": null,
+  "triggers": [],
+  "chests": [
+   {
+    "x": 14,
+    "y": 6,
+    "id": "b1",
+    "item": "pena_fenix",
+    "count": 1
+   }
+  ],
+  "id": "oficina_asas",
+  "name": {
+   "pt": "Oficina de Asas",
+   "en": "Wing Workshop",
+   "it": "Officina delle Ali",
+   "es": "Taller de Alas",
+   "ja": "翼の工房"
+  },
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwxxoZoooBBkkwwwwwwwwwwwwww",
+   "wwwwwooooooooooowwwwwwwwwwwwww",
+   "wwwwwoottttooooowwwwwwwwwwwwww",
+   "wwwwwoottttooUoowwwwwwwwwwwwww",
+   "wwwwwooooooooooowwwwwwwwwwwwww",
+   "wwwwwxkooooooooxwwwwwwwwwwwwww",
+   "wwwwwwwwwwDwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 10,
+   "y": 8
+  },
+  "npcs": [
+   {
+    "id": "inventora",
+    "char": "aldea",
+    "x": 11,
+    "y": 4,
+    "dir": "down",
+    "script": "ca_inventora"
+   }
+  ],
+  "signs": [
+   {
+    "x": 8,
+    "y": 3,
+    "text": {
+     "pt": "Projeto de asas, versão onze. Na margem: \"lembrar do pouso\", sublinhado três vezes.",
+     "en": "Wing blueprint, version eleven. In the margin: \"remember the landing\", underlined three times.",
+     "it": "Progetto di ali, versione undici. A margine: \"ricordarsi l'atterraggio\", sottolineato tre volte.",
+     "es": "Plano de alas, versión once. Al margen: \"acordarse del aterrizaje\", subrayado tres veces.",
+     "ja": "翼の設計図、第十一号。余白に「着地を忘れずに」と三重の下線。"
+    }
+   }
+  ],
+  "warps": [
+   {
+    "x": 10,
+    "y": 9,
+    "to": "copa_alta",
+    "tx": 14,
+    "ty": 30,
+    "dir": "down"
+   }
+  ]
+ },
+ "casa_banhos": {
+  "type": "town",
+  "music": "town",
+  "bg": "#2a2418",
+  "tileset": "interior",
+  "encounters": null,
+  "triggers": [],
+  "chests": [],
+  "id": "casa_banhos",
+  "name": {
+   "pt": "Casa de Banhos",
+   "en": "Bathhouse",
+   "it": "Casa dei Bagni",
+   "es": "Casa de Baños",
+   "ja": "湯屋"
+  },
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwBBoooooooooooBBwwwwwwwwww",
+   "wwwwwooooooooooooooowwwwwwwwww",
+   "wwwwwqqqoobbbbbbbooowwwwwwwwww",
+   "wwwwwoooobWWWWWWWboowwwwwwwwww",
+   "wwwwwoooobWWWWWWWbofwwwwwwwwww",
+   "wwwwwooooobbbbbbbooowwwwwwwwww",
+   "wwwwwooommmmmooooooowwwwwwwwww",
+   "wwwwwfoommmmmoooooofwwwwwwwwww",
+   "wwwwwwwwwwDwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 10,
+   "y": 10
+  },
+  "npcs": [
+   {
+    "id": "dona_banhos",
+    "char": "aldea",
+    "x": 6,
+    "y": 4,
+    "dir": "down",
+    "script": "vf_dona"
+   }
+  ],
+  "signs": [
+   {
+    "x": 18,
+    "y": 3,
+    "text": {
+     "pt": "Placar de fôlego debaixo d'água. O recorde é de um pato.",
+     "en": "Underwater breath scoreboard. The record belongs to a duck.",
+     "it": "Classifica di apnea. Il record è di un'anatra.",
+     "es": "Marcador de aguantar la respiración. El récord es de un pato.",
+     "ja": "息止めの記録表。一位はあひる。"
+    }
+   }
+  ],
+  "warps": [
+   {
+    "x": 10,
+    "y": 11,
+    "to": "vale_florada",
+    "tx": 17,
+    "ty": 18,
+    "dir": "down"
+   }
+  ]
+ },
+ "casa_cha": {
+  "type": "town",
+  "music": "town",
+  "bg": "#2a2418",
+  "tileset": "interior",
+  "encounters": null,
+  "triggers": [],
+  "chests": [
+   {
+    "x": 5,
+    "y": 6,
+    "id": "b1",
+    "item": "incenso_mana",
+    "count": 1
+   }
+  ],
+  "id": "casa_cha",
+  "name": {
+   "pt": "Casa de Chá",
+   "en": "Teahouse",
+   "it": "Casa del Tè",
+   "es": "Casa de Té",
+   "ja": "茶屋"
+  },
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwBBfoohoofBBwwwwwwwwwwwwww",
+   "wwwwwooooooooooowwwwwwwwwwwwww",
+   "wwwwwomttmommttowwwwwwwwwwwwww",
+   "wwwwwommmmommmmowwwwwwwwwwwwww",
+   "wwwwwooooooooooowwwwwwwwwwwwww",
+   "wwwwwfooommmooofwwwwwwwwwwwwww",
+   "wwwwwwwwwwDwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 10,
+   "y": 8
+  },
+  "npcs": [
+   {
+    "id": "dona_cha",
+    "char": "aldea",
+    "x": 10,
+    "y": 4,
+    "dir": "down",
+    "script": "vf_cha"
+   }
+  ],
+  "signs": [
+   {
+    "x": 14,
+    "y": 3,
+    "text": {
+     "pt": "Trinta latas de chá. A última está vazia e se chama \"paciência\".",
+     "en": "Thirty tins of tea. The last is empty and labeled \"patience\".",
+     "it": "Trenta latte di tè. L'ultima è vuota e si chiama \"pazienza\".",
+     "es": "Treinta latas de té. La última está vacía y se llama \"paciencia\".",
+     "ja": "茶缶が三十。最後の一つは空で「忍耐」と書いてある。"
+    }
+   }
+  ],
+  "warps": [
+   {
+    "x": 10,
+    "y": 9,
+    "to": "vale_florada",
+    "tx": 7,
+    "ty": 31,
+    "dir": "down"
+   }
+  ]
+ },
+ "pouso_florada": {
+  "type": "town",
+  "music": "town",
+  "bg": "#2a2418",
+  "tileset": "interior",
+  "encounters": null,
+  "triggers": [],
+  "chests": [],
+  "id": "pouso_florada",
+  "name": {
+   "pt": "Pouso da Florada",
+   "en": "Blossom Lodge",
+   "it": "Rifugio della Fioritura",
+   "es": "Posada de la Floración",
+   "ja": "花盛りの宿"
+  },
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwBBoohooYoYoYwwwwwwwwwwwww",
+   "wwwwwoooooooooooowwwwwwwwwwwww",
+   "wwwwwqqqooooooooowwwwwwwwwwwww",
+   "wwwwwoooottoottoowwwwwwwwwwwww",
+   "wwwwwofoottoottofwwwwwwwwwwwww",
+   "wwwwwfooooooooooLwwwwwwwwwwwww",
+   "wwwwwwwwwwDwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 10,
+   "y": 8
+  },
+  "npcs": [
+   {
+    "id": "dona_pouso_florada",
+    "char": "aldea",
+    "x": 6,
+    "y": 4,
+    "dir": "down",
+    "script": "vf_pouso"
+   }
+  ],
+  "signs": [
+   {
+    "x": 9,
+    "y": 3,
+    "text": {
+     "pt": "Um vaso com uma única flor de plástico. Etiqueta: \"a única que não espirra na gente\".",
+     "en": "A vase with a single fake flower. The tag: \"the only one that doesn't make us sneeze\".",
+     "it": "Un vaso con un solo fiore finto. Etichetta: \"l'unico che non ci fa starnutire\".",
+     "es": "Un florero con una sola flor falsa. Etiqueta: \"la única que no nos hace estornudar\".",
+     "ja": "造花が一輪だけの花瓶。札に「くしゃみが出ない唯一の花」。"
+    }
+   }
+  ],
+  "warps": [
+   {
+    "x": 10,
+    "y": 9,
+    "to": "vale_florada",
+    "tx": 17,
+    "ty": 31,
+    "dir": "down"
+   }
+  ]
+ },
+ "taverna_mineiros": {
+  "type": "town",
+  "music": "town",
+  "bg": "#2a2418",
+  "tileset": "interior",
+  "encounters": null,
+  "triggers": [],
+  "chests": [],
+  "id": "taverna_mineiros",
+  "name": {
+   "pt": "Taverna do Pino Solto",
+   "en": "The Loose Pin Tavern",
+   "it": "Taverna del Perno Allentato",
+   "es": "Taberna del Perno Suelto",
+   "ja": "「ゆるんだピン」亭"
+  },
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwBBBooohoooYoYoYwwwwwwwwww",
+   "wwwwwooooooooooooooowwwwwwwwww",
+   "wwwwwqqqqqoooooooooowwwwwwwwww",
+   "wwwwwoooooottooottoowwwwwwwwww",
+   "wwwwwooottottooottoowwwwwwwwww",
+   "wwwwwooottoooooooooowwwwwwwwww",
+   "wwwwwkkottoooooooooLwwwwwwwwww",
+   "wwwwwwwwwwwwDwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 12,
+   "y": 9
+  },
+  "npcs": [
+   {
+    "id": "taverneira",
+    "char": "aldea",
+    "x": 7,
+    "y": 4,
+    "dir": "down",
+    "script": "sf_taverneira"
+   },
+   {
+    "id": "mineiro_pai",
+    "char": "aldeao",
+    "x": 13,
+    "y": 6,
+    "dir": "left",
+    "script": "sf_t1"
+   }
+  ],
+  "signs": [
+   {
+    "x": 11,
+    "y": 3,
+    "text": {
+     "pt": "Quadro de apostas: \"Quem fala com o capataz primeiro?\" Ninguém apostou em si mesmo.",
+     "en": "Betting board: \"Who will talk to the foreman first?\" No one bet on themselves.",
+     "it": "Tabellone delle scommesse: \"Chi parla per primo al caposquadra?\" Nessuno ha puntato su se stesso.",
+     "es": "Tablero de apuestas: \"¿Quién habla primero con el capataz?\" Nadie apostó por sí mismo.",
+     "ja": "賭けの板。「誰が最初に監督と話す？」自分に賭けた者はいない。"
+    }
+   }
+  ],
+  "warps": [
+   {
+    "x": 12,
+    "y": 10,
+    "to": "serra_fuligem",
+    "tx": 13,
+    "ty": 24,
+    "dir": "down"
+   }
+  ]
+ },
+ "casa_mineradores": {
+  "type": "town",
+  "music": "town",
+  "bg": "#2a2418",
+  "tileset": "interior",
+  "encounters": null,
+  "triggers": [],
+  "chests": [],
+  "id": "casa_mineradores",
+  "name": {
+   "pt": "Casa dos Mineradores",
+   "en": "Miners' House",
+   "it": "Casa dei Minatori",
+   "es": "Casa de los Mineros",
+   "ja": "鉱夫の家"
+  },
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwBBoohooYoYowwwwwwwwwwwwww",
+   "wwwwwooooooooooowwwwwwwwwwwwww",
+   "wwwwwottoooooooowwwwwwwwwwwwww",
+   "wwwwwottoommmooowwwwwwwwwwwwww",
+   "wwwwwooooommmooxwwwwwwwwwwwwww",
+   "wwwwwkooooooooofwwwwwwwwwwwwww",
+   "wwwwwwwwwwDwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 10,
+   "y": 8
+  },
+  "npcs": [
+   {
+    "id": "cozinheira",
+    "char": "aldea",
+    "x": 9,
+    "y": 4,
+    "dir": "down",
+    "script": "sf_t2"
+   }
+  ],
+  "signs": [
+   {
+    "x": 7,
+    "y": 3,
+    "text": {
+     "pt": "Dezesseis pares de botas em fila. Um deles é de criança, com um bilhete: \"quando eu crescer, não\".",
+     "en": "Sixteen pairs of boots in a row. One is a child's, with a note: \"when I grow up, no\".",
+     "it": "Sedici paia di stivali in fila. Uno è da bambino, con un biglietto: \"da grande, no\".",
+     "es": "Dieciséis pares de botas en fila. Uno es de niño, con una nota: \"cuando crezca, no\".",
+     "ja": "長靴が十六足。子ども用に紙が一枚。「大きくなっても、いや」"
+    }
+   }
+  ],
+  "warps": [
+   {
+    "x": 10,
+    "y": 9,
+    "to": "serra_fuligem",
+    "tx": 53,
+    "ty": 22,
+    "dir": "down"
+   }
+  ]
+ },
+ "forja_mestra": {
+  "type": "town",
+  "music": "town",
+  "bg": "#2a2418",
+  "tileset": "interior",
+  "encounters": null,
+  "triggers": [],
+  "chests": [
+   {
+    "x": 16,
+    "y": 6,
+    "id": "b1",
+    "item": "minerio_bruto",
+    "count": 2
+   }
+  ],
+  "id": "forja_mestra",
+  "name": {
+   "pt": "Forja da Mestra",
+   "en": "The Master's Forge",
+   "it": "Forgia della Maestra",
+   "es": "Forja de la Maestra",
+   "ja": "親方の鍛冶場"
+  },
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwxxohhhhoxxkkwwwwwwwwwwwww",
+   "wwwwwoooooooooooowwwwwwwwwwwww",
+   "wwwwwooAooooAooUowwwwwwwwwwwww",
+   "wwwwwoooooooooooowwwwwwwwwwwww",
+   "wwwwwoottoooottoowwwwwwwwwwwww",
+   "wwwwwxooooooooxxxwwwwwwwwwwwww",
+   "wwwwwwwwwwDwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 10,
+   "y": 8
+  },
+  "npcs": [
+   {
+    "id": "mestra_forja",
+    "char": "aldea",
+    "x": 10,
+    "y": 5,
+    "dir": "down",
+    "script": "sf_t3"
+   }
+  ],
+  "signs": [
+   {
+    "x": 8,
+    "y": 3,
+    "text": {
+     "pt": "O fogo desta forja foi aceso pela avó da mestra. Ninguém jamais disse \"boa noite\" para ele.",
+     "en": "This forge fire was lit by the master's grandmother. No one has ever told it \"good night\".",
+     "it": "Il fuoco di questa forgia fu acceso dalla nonna della maestra. Nessuno gli ha mai detto \"buonanotte\".",
+     "es": "El fuego de esta forja lo encendió la abuela de la maestra. Nadie le ha dicho jamás \"buenas noches\".",
+     "ja": "この火は親方の祖母が灯した。誰もこの火に「おやすみ」と言ったことがない。"
+    }
+   }
+  ],
+  "warps": [
+   {
+    "x": 10,
+    "y": 9,
+    "to": "serra_fuligem",
+    "tx": 31,
+    "ty": 22,
+    "dir": "down"
+   }
+  ]
+ },
+ "casa_cogumelo": {
+  "type": "town",
+  "music": "town",
+  "bg": "#2a2418",
+  "tileset": "interior",
+  "encounters": null,
+  "triggers": [],
+  "chests": [],
+  "id": "casa_cogumelo",
+  "name": {
+   "pt": "Casa do Cogumelo",
+   "en": "Mushroom House",
+   "it": "Casa del Fungo",
+   "es": "Casa del Hongo",
+   "ja": "キノコの家"
+  },
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwBfoohoofBwwwwwwwwwwwwwwww",
+   "wwwwwooooooooowwwwwwwwwwwwwwww",
+   "wwwwwotttoooYowwwwwwwwwwwwwwww",
+   "wwwwwooommmooowwwwwwwwwwwwwwww",
+   "wwwwwfcommmoofwwwwwwwwwwwwwwww",
+   "wwwwwwwwwDwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 9,
+   "y": 7
+  },
+  "npcs": [
+   {
+    "id": "menina_cristais",
+    "char": "aldea",
+    "x": 9,
+    "y": 5,
+    "dir": "down",
+    "script": "gm_menina"
+   }
+  ],
+  "signs": [
+   {
+    "x": 9,
+    "y": 3,
+    "text": {
+     "pt": "Desenhos na parede: uma mulher, uma menina, muitas pedras com bocas abertas, cantando.",
+     "en": "Drawings on the wall: a woman, a girl, many stones with open mouths, singing.",
+     "it": "Disegni sul muro: una donna, una bambina, tante pietre con la bocca aperta, che cantano.",
+     "es": "Dibujos en la pared: una mujer, una niña, muchas piedras con la boca abierta, cantando.",
+     "ja": "壁の絵。女の人と女の子、そして口を開けて歌うたくさんの石。"
+    }
+   }
+  ],
+  "warps": [
+   {
+    "x": 9,
+    "y": 8,
+    "to": "gruta_micelia",
+    "tx": 27,
+    "ty": 37,
+    "dir": "down"
+   }
+  ]
+ },
+ "pouso_micelia": {
+  "type": "town",
+  "music": "town",
+  "bg": "#2a2418",
+  "tileset": "interior",
+  "encounters": null,
+  "triggers": [],
+  "chests": [],
+  "id": "pouso_micelia",
+  "name": {
+   "pt": "Pouso Micélia",
+   "en": "Mycelia Lodge",
+   "it": "Rifugio Micelia",
+   "es": "Posada Micelia",
+   "ja": "菌糸の宿"
+  },
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwBBohooYoYwwwwwwwwwwwwwwww",
+   "wwwwwooooooooowwwwwwwwwwwwwwww",
+   "wwwwwqqqoooooowwwwwwwwwwwwwwww",
+   "wwwwwoooottootwwwwwwwwwwwwwwww",
+   "wwwwwfoommmoofwwwwwwwwwwwwwwww",
+   "wwwwwwwwwDwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 9,
+   "y": 7
+  },
+  "npcs": [
+   {
+    "id": "dono_pouso_micelia",
+    "char": "aldeao",
+    "x": 6,
+    "y": 4,
+    "dir": "down",
+    "script": "gm_pouso"
+   }
+  ],
+  "signs": [
+   {
+    "x": 8,
+    "y": 3,
+    "text": {
+     "pt": "Um relógio parado. Ao lado: \"hora do cogumelo: sempre\".",
+     "en": "A stopped clock. Beside it: \"mushroom time: always\".",
+     "it": "Un orologio fermo. Accanto: \"ora del fungo: sempre\".",
+     "es": "Un reloj parado. Al lado: \"hora del hongo: siempre\".",
+     "ja": "止まった時計。横に「キノコの時間。いつでも」。"
+    }
+   }
+  ],
+  "warps": [
+   {
+    "x": 9,
+    "y": 8,
+    "to": "gruta_micelia",
+    "tx": 36,
+    "ty": 37,
+    "dir": "down"
+   }
+  ]
+ },
+ "torre_silencio": {
+  "type": "town",
+  "music": "town",
+  "bg": "#2a2418",
+  "tileset": "interior",
+  "encounters": null,
+  "triggers": [],
+  "chests": [],
+  "id": "torre_silencio",
+  "name": {
+   "pt": "Torre do Silêncio",
+   "en": "Tower of Silence",
+   "it": "Torre del Silenzio",
+   "es": "Torre del Silencio",
+   "ja": "沈黙の塔"
+  },
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwBBooooooZBBwwwwwwwwwwwwww",
+   "wwwwwooooooooooowwwwwwwwwwwwww",
+   "wwwwwooommmmmooowwwwwwwwwwwwww",
+   "wwwwwoLommmmmoLowwwwwwwwwwwwww",
+   "wwwwwooommmmmooowwwwwwwwwwwwww",
+   "wwwwwxxooooooooxwwwwwwwwwwwwww",
+   "wwwwwwwwwwDwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 10,
+   "y": 8
+  },
+  "npcs": [
+   {
+    "id": "sineira",
+    "char": "aldea",
+    "x": 10,
+    "y": 5,
+    "dir": "down",
+    "script": "vd_sineira"
+   }
+  ],
+  "signs": [
+   {
+    "x": 13,
+    "y": 3,
+    "text": {
+     "pt": "Três ganchos vazios e uma corda. O chão embaixo está gasto por muitos pés.",
+     "en": "Three empty hooks and a rope. The floor beneath is worn by many feet.",
+     "it": "Tre ganci vuoti e una corda. Il pavimento sotto è consumato da molti piedi.",
+     "es": "Tres ganchos vacíos y una cuerda. El suelo debajo está gastado por muchos pies.",
+     "ja": "空の鉤が三つと綱が一本。下の床は多くの足ですり減っている。"
+    }
+   }
+  ],
+  "warps": [
+   {
+    "x": 10,
+    "y": 9,
+    "to": "valdouro",
+    "tx": 35,
+    "ty": 11,
+    "dir": "down"
+   }
+  ],
+  "art": "academy"
+ },
+ "biblioteca_cinza": {
+  "type": "town",
+  "music": "town",
+  "bg": "#2a2418",
+  "tileset": "interior",
+  "encounters": null,
+  "triggers": [],
+  "chests": [
+   {
+    "x": 15,
+    "y": 6,
+    "id": "b1",
+    "item": "tomo_ancestral",
+    "count": 1
+   }
+  ],
+  "id": "biblioteca_cinza",
+  "name": {
+   "pt": "Biblioteca de Cinza",
+   "en": "Library of Ash",
+   "it": "Biblioteca di Cenere",
+   "es": "Biblioteca de Ceniza",
+   "ja": "灰の図書館"
+  },
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwBBBBBoBBBBBwwwwwwwwwwwwww",
+   "wwwwwooooooooooowwwwwwwwwwwwww",
+   "wwwwwBBBooooBBBowwwwwwwwwwwwww",
+   "wwwwwooooooooooowwwwwwwwwwwwww",
+   "wwwwwotttoootttowwwwwwwwwwwwww",
+   "wwwwwoooommmoooowwwwwwwwwwwwww",
+   "wwwwwwwwwwDwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 10,
+   "y": 8
+  },
+  "npcs": [
+   {
+    "id": "leitora_muda",
+    "char": "estudante",
+    "x": 10,
+    "y": 4,
+    "dir": "down",
+    "script": "vd_c4",
+    "grey": {
+     "flag": "vd_premio",
+     "is": false
+    }
+   }
+  ],
+  "signs": [
+   {
+    "x": 14,
+    "y": 3,
+    "text": {
+     "pt": "As páginas estão todas em branco, menos uma: \"alguém ainda lê?\" Ao lado, uma lacuna do tamanho de um caderno pequeno.",
+     "en": "All the pages are blank but one: \"does anyone still read?\" Beside it, a gap the size of a small notebook.",
+     "it": "Tutte le pagine sono bianche tranne una: \"qualcuno legge ancora?\" Accanto, un vuoto grande come un quadernetto.",
+     "es": "Todas las páginas están en blanco menos una: \"¿alguien lee todavía?\" Al lado, un hueco del tamaño de un cuaderno pequeño.",
+     "ja": "ページはどれも真っ白。一枚だけ「まだ誰か読んでいますか」。隣に、小さなノートほどのすき間がある。"
+    }
+   }
+  ],
+  "warps": [
+   {
+    "x": 10,
+    "y": 9,
+    "to": "valdouro",
+    "tx": 43,
+    "ty": 11,
+    "dir": "down"
+   }
+  ],
+  "art": "academy"
+ },
+ "teatro_mudo": {
+  "type": "town",
+  "music": "town",
+  "bg": "#2a2418",
+  "tileset": "interior",
+  "encounters": null,
+  "triggers": [],
+  "chests": [],
+  "id": "teatro_mudo",
+  "name": {
+   "pt": "Teatro Mudo",
+   "en": "Silent Theater",
+   "it": "Teatro Muto",
+   "es": "Teatro Mudo",
+   "ja": "沈黙の劇場"
+  },
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwooommmmmmmooowwwwwwwwwwww",
+   "wwwwwooommmmmmmooowwwwwwwwwwww",
+   "wwwwwooooooooooooowwwwwwwwwwww",
+   "wwwwwotttoootttooowwwwwwwwwwww",
+   "wwwwwooooooooooooowwwwwwwwwwww",
+   "wwwwwotttoootttooowwwwwwwwwwww",
+   "wwwwwooooooooooooowwwwwwwwwwww",
+   "wwwwwwwwwwwDwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 11,
+   "y": 9
+  },
+  "npcs": [
+   {
+    "id": "ator_mudo",
+    "char": "aldeao",
+    "x": 11,
+    "y": 4,
+    "dir": "down",
+    "script": "vd_c5",
+    "grey": {
+     "flag": "vd_premio",
+     "is": false
+    }
+   }
+  ],
+  "signs": [
+   {
+    "x": 5,
+    "y": 3,
+    "text": {
+     "pt": "Cartaz: \"Hoje: O Rei que Perdeu a Voz. Sessão única.\" A sessão ainda não acabou.",
+     "en": "Poster: \"Tonight: The King Who Lost His Voice. One show only.\" The show isn't over yet.",
+     "it": "Locandina: \"Stasera: Il Re che perse la voce. Unica replica.\" Lo spettacolo non è ancora finito.",
+     "es": "Cartel: \"Hoy: El Rey que Perdió la Voz. Función única.\" La función aún no termina.",
+     "ja": "ポスター。「本日『声をなくした王』一回限り」。公演はまだ終わっていない。"
+    }
+   }
+  ],
+  "warps": [
+   {
+    "x": 11,
+    "y": 10,
+    "to": "valdouro",
+    "tx": 19,
+    "ty": 27,
+    "dir": "down"
+   }
+  ]
+ },
+ "casa_acesa": {
+  "type": "town",
+  "music": "town",
+  "bg": "#2a2418",
+  "tileset": "interior",
+  "encounters": null,
+  "triggers": [],
+  "chests": [],
+  "id": "casa_acesa",
+  "name": {
+   "pt": "Casa Acesa",
+   "en": "The Lit House",
+   "it": "La Casa Accesa",
+   "es": "La Casa Encendida",
+   "ja": "灯りの家"
+  },
+  "rows": [
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwBfoohoofoYowwwwwwwwwwwwww",
+   "wwwwwooooooooooowwwwwwwwwwwwww",
+   "wwwwwottoooooooowwwwwwwwwwwwww",
+   "wwwwwottoommmooowwwwwwwwwwwwww",
+   "wwwwwfooommmmoofwwwwwwwwwwwwww",
+   "wwwwwcoooooooooowwwwwwwwwwwwww",
+   "wwwwwwwwwwDwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawn": {
+   "x": 10,
+   "y": 8
+  },
+  "npcs": [
+   {
+    "id": "avo_sopa",
+    "char": "aldea",
+    "x": 9,
+    "y": 4,
+    "dir": "down",
+    "script": "vd_acesa"
+   }
+  ],
+  "signs": [
+   {
+    "x": 9,
+    "y": 3,
+    "text": {
+     "pt": "A panela tem fundo de tanto uso. Na parede, um risco para cada noite em que ela não apagou o fogo. São muitos.",
+     "en": "The pot is worn from use. On the wall, a mark for each night she kept the fire lit. There are many.",
+     "it": "La pentola è consumata dall'uso. Sul muro, un segno per ogni notte in cui il fuoco è rimasto acceso. Sono tanti.",
+     "es": "La olla está gastada de tanto uso. En la pared, una raya por cada noche en que no apagó el fuego. Son muchas.",
+     "ja": "使いこまれた鍋。壁には火を絶やさなかった夜の数だけ線がある。とても多い。"
+    }
+   }
+  ],
+  "warps": [
+   {
+    "x": 10,
+    "y": 9,
+    "to": "valdouro",
+    "tx": 10,
+    "ty": 49,
+    "dir": "down"
+   }
+  ]
+ },
+ "galeria_bigorna": {
+  "id": "galeria_bigorna",
+  "name": {
+   "pt": "Galeria Funda",
+   "en": "Deep Gallery",
+   "it": "Galleria Profonda",
+   "es": "Galería Honda",
+   "ja": "深い坑道"
+  },
+  "type": "dungeon",
+  "music": "cave",
+  "bg": "#1a1216",
+  "tileset": "cave",
+  "rows": [
+   "##################################",
+   "##################################",
+   "############..........############",
+   "############..........############",
+   "############..........############",
+   "############..........############",
+   "###############....######......###",
+   "###......######....######......###",
+   "###......######....######......###",
+   "###......###..........###......###",
+   "###............................###",
+   "###............................###",
+   "###......###..........###......###",
+   "###......###..........###......###",
+   "###......#######..#########..#####",
+   "#####..#########..#########..#####",
+   "#####..#########..#########..#####",
+   "#####..#########..#########..#####",
+   "###........#####..######.......###",
+   "###........###.......###.......###",
+   "###........###.......###.......###",
+   "###........###.......###.......###",
+   "###........###.......###.......###",
+   "##############.......#############",
+   "################===###############",
+   "##################################"
+  ],
+  "spawn": {
+   "x": 17,
+   "y": 22
+  },
+  "encounters": {
+   "region": "galeria_bigorna",
+   "rate": 0.06
+  },
+  "onEnter": null,
+  "npcs": [
+   {
+    "id": "mineiro_galeria",
+    "char": "aldeao",
+    "x": 19,
+    "y": 20,
+    "dir": "left",
+    "script": "sf_mineiro"
+   }
+  ],
+  "signs": [
+   {
+    "x": 17,
+    "y": 2,
+    "text": {
+     "pt": "Fim da galeria. Riscado na rocha: \"ela cochicha nomes\". Embaixo, uma lista. O último nome está apagado.",
+     "en": "End of the gallery. Scratched in the rock: \"it whispers names\". Below, a list. The last name is rubbed out.",
+     "it": "Fine della galleria. Inciso nella roccia: \"sussurra nomi\". Sotto, un elenco. L'ultimo nome è cancellato.",
+     "es": "Fin de la galería. Rayado en la roca: \"susurra nombres\". Debajo, una lista. El último nombre está borrado.",
+     "ja": "坑道の果て。岩に「名前をささやく」と刻まれ、下に名前が並ぶ。最後の一つは消されている。"
+    }
+   }
+  ],
+  "chests": [
+   {
+    "x": 4,
+    "y": 20,
+    "id": "c1",
+    "item": "minerio_bruto",
+    "count": 3
+   },
+   {
+    "x": 29,
+    "y": 21,
+    "id": "c2",
+    "item": "gema_talento",
+    "count": 1
+   },
+   {
+    "x": 29,
+    "y": 7,
+    "id": "c3",
+    "item": "eter",
+    "count": 3
+   },
+   {
+    "x": 13,
+    "y": 3,
+    "id": "c4",
+    "item": "elixir",
+    "count": 1
+   }
+  ],
+  "triggers": [],
+  "warps": [
+   {
+    "x": 16,
+    "y": 24,
+    "to": "serra_fuligem",
+    "tx": 48,
+    "ty": 5,
+    "dir": "down"
+   },
+   {
+    "x": 17,
+    "y": 24,
+    "to": "serra_fuligem",
+    "tx": 48,
+    "ty": 5,
+    "dir": "down"
+   },
+   {
+    "x": 18,
+    "y": 24,
+    "to": "serra_fuligem",
+    "tx": 48,
+    "ty": 5,
+    "dir": "down"
+   }
+  ]
+ }
+}

@@ -1,0 +1,2295 @@
+{
+ "cd_chegada": [
+  {
+   "narrate": {
+    "pt": "O caminho sai da mata e o mundo fica dourado. Trigo até onde a vista alcança, um moinho rangendo no alto e corvos demais para um campo tão bem cuidado.",
+    "en": "The path leaves the woods and the world turns gold. Wheat as far as the eye can see, a windmill creaking on the hill, and far too many crows for such a well-kept field.",
+    "it": "Il sentiero esce dal bosco e il mondo diventa d'oro. Grano a perdita d'occhio, un mulino che cigola in alto e troppi corvi per un campo così curato.",
+    "es": "El camino sale del bosque y el mundo se vuelve dorado. Trigo hasta donde alcanza la vista, un molino que cruje en lo alto y demasiados cuervos para un campo tan cuidado.",
+    "ja": "道が森を抜けると、世界は金色になった。見渡すかぎりの麦、丘の上できしむ風車。手入れの行き届いた畑にしては、カラスが多すぎる。"
+   }
+  },
+  {
+   "if": {
+    "party": "brann"
+   },
+   "then": [
+    {
+     "say": "brann",
+     "expr": "happy",
+     "text": {
+      "pt": "Sentem esse cheiro? Pão. Eu perdoo o mundo inteiro por pão assim.",
+      "en": "Smell that? Bread. I'd forgive the whole world for bread like that.",
+      "it": "Sentite questo profumo? Pane. Per un pane così perdono il mondo intero.",
+      "es": "¿Huelen eso? Pan. Por un pan así le perdono todo al mundo.",
+      "ja": "この匂い、パンだ。こんなパンのためなら世界を丸ごと許せる。"
+     }
+    }
+   ]
+  }
+ ],
+ "cd_lavrador": [
+  {
+   "if": {
+    "flag": "cd_premio"
+   },
+   "then": [
+    {
+     "say": "aldeao",
+     "expr": "happy",
+     "text": {
+      "pt": "Nenhum corvo hoje. Só um, mas ele veio pedir desculpas.",
+      "en": "No crows today. Well, one, but it came to apologize.",
+      "it": "Nessun corvo oggi. Solo uno, ma è venuto a scusarsi.",
+      "es": "Hoy ningún cuervo. Bueno, uno, pero vino a disculparse.",
+      "ja": "今日はカラスゼロ。一羽来たが、謝りに来ただけだ。"
+     }
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "if": [
+    {
+     "flag": "cd_chapeu_posto"
+    }
+   ],
+   "then": [
+    {
+     "say": "aldeao",
+     "expr": "surprised",
+     "text": {
+      "pt": "Você pôs um chapéu nele? E os corvos foram embora... Eu tentei gritar, tentei sino, tentei poesia. Era só o chapéu.",
+      "en": "You put a hat on him? And the crows left... I tried shouting, bells, poetry. All it took was a hat.",
+      "it": "Gli hai messo un cappello? E i corvi se ne sono andati... Ho provato urla, campane, poesie. Bastava il cappello.",
+      "es": "¿Le pusiste un sombrero? Y los cuervos se fueron... Probé gritos, campanas, poesía. Solo era el sombrero.",
+      "ja": "あいつに帽子を？カラスがいなくなった……。怒鳴っても鐘でも詩でもだめだったのに、帽子だけでよかったのか。"
+     }
+    },
+    {
+     "say": "aldeao",
+     "expr": "happy",
+     "text": {
+      "pt": "Minha avó dizia que ninguém respeita quem passa frio na cabeça. Tome. É da colheita que você salvou.",
+      "en": "My grandmother used to say no one respects a cold head. Here. It's from the harvest you saved.",
+      "it": "Mia nonna diceva che nessuno rispetta chi ha freddo alla testa. Tieni. Viene dal raccolto che hai salvato.",
+      "es": "Mi abuela decía que nadie respeta a quien pasa frío en la cabeza. Toma. Es de la cosecha que salvaste.",
+      "ja": "ばあちゃんが言ってた、頭の寒いやつは誰にも敬われないって。ほら、君が救った収穫の分だ。"
+     }
+    },
+    {
+     "give": {
+      "item": "gema_talento",
+      "count": 1
+     }
+    },
+    {
+     "flag": "cd_premio"
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "say": "aldeao",
+   "expr": "sad",
+   "text": {
+    "pt": "Os corvos tomaram o labirinto de trigo. O espantalho de lá está sem chapéu, e bicho nenhum leva a sério um homem de palha careca.",
+    "en": "The crows have taken the wheat maze. The scarecrow in there has no hat, and no beast takes a bald straw man seriously.",
+    "it": "I corvi si sono presi il labirinto di grano. Lo spaventapasseri è senza cappello, e nessuna bestia prende sul serio un uomo di paglia calvo.",
+    "es": "Los cuervos tomaron el laberinto de trigo. El espantapájaros de allí no tiene sombrero, y ningún bicho se toma en serio a un hombre de paja calvo.",
+    "ja": "カラスどもが麦の迷路を乗っ取った。中のかかしに帽子がないんだ。はげたわら人形なんて、誰も本気にしない。"
+   }
+  },
+  {
+   "say": "aldeao",
+   "expr": "neutral",
+   "text": {
+    "pt": "A padeira costura chapéus, mas ela vive dizendo que já fez um de sobra e não lembra onde pôs.",
+    "en": "The baker sews hats, but she keeps saying she already made a spare and can't recall where she put it.",
+    "it": "La fornaia cuce cappelli, ma dice sempre di averne già fatto uno in più e non ricorda dove l'ha messo.",
+    "es": "La panadera cose sombreros, pero dice que ya hizo uno de más y no recuerda dónde lo puso.",
+    "ja": "パン屋が帽子を縫えるんだが、余分に作ったのにどこへ置いたか忘れたって言うばかりでな。"
+   }
+  }
+ ],
+ "cd_horta": [
+  {
+   "if": {
+    "flag": "cd_chapeu"
+   },
+   "then": [
+    {
+     "narrate": {
+      "pt": "O espantalho da horta, agora com um chapéu só. Parece aliviado.",
+      "en": "The garden scarecrow, now with just one hat. It looks relieved.",
+      "it": "Lo spaventapasseri dell'orto, ora con un solo cappello. Sembra sollevato.",
+      "es": "El espantapájaros del huerto, ahora con un solo sombrero. Parece aliviado.",
+      "ja": "畑のかかし。帽子は一つになった。ほっとしたように見える。"
+     }
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "narrate": {
+    "pt": "Um espantalho muito elegante. Debaixo do chapéu dele há outro chapéu, novinho, com linha de padaria.",
+    "en": "A very elegant scarecrow. Under its hat there is another hat, brand new, sewn with bakery twine.",
+    "it": "Uno spaventapasseri molto elegante. Sotto il cappello ce n'è un altro, nuovo, cucito con lo spago del forno.",
+    "es": "Un espantapájaros muy elegante. Debajo del sombrero hay otro, nuevecito, cosido con hilo de panadería.",
+    "ja": "とてもおしゃれなかかし。帽子の下に、パン屋の糸で縫われた新品の帽子がもう一つある。"
+   }
+  },
+  {
+   "narrate": {
+    "pt": "Você pega o chapéu de sobra.",
+    "en": "You take the spare hat.",
+    "it": "Prendi il cappello di troppo.",
+    "es": "Tomas el sombrero de sobra.",
+    "ja": "余分な帽子を手に取った。"
+   }
+  },
+  {
+   "flag": "cd_chapeu"
+  }
+ ],
+ "cd_careca": [
+  {
+   "if": {
+    "flag": "cd_chapeu_posto"
+   },
+   "then": [
+    {
+     "narrate": {
+      "pt": "O espantalho do labirinto, de chapéu novo. O trigo em volta está em paz.",
+      "en": "The maze scarecrow, in his new hat. The wheat around him is at peace.",
+      "it": "Lo spaventapasseri del labirinto, col cappello nuovo. Il grano intorno è in pace.",
+      "es": "El espantapájaros del laberinto, con sombrero nuevo. El trigo a su alrededor está en paz.",
+      "ja": "新しい帽子をかぶった迷路のかかし。まわりの麦は静かだ。"
+     }
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "if": {
+    "flag": "cd_chapeu"
+   },
+   "then": [
+    {
+     "narrate": {
+      "pt": "Você coloca o chapéu na cabeça de palha. Um silêncio. Depois, dezenas de asas ao mesmo tempo, e o céu fica limpo.",
+      "en": "You set the hat on the straw head. A silence. Then dozens of wings at once, and the sky clears.",
+      "it": "Metti il cappello sulla testa di paglia. Silenzio. Poi decine di ali tutte insieme, e il cielo si libera.",
+      "es": "Pones el sombrero en la cabeza de paja. Un silencio. Luego, decenas de alas a la vez, y el cielo se despeja.",
+      "ja": "わらの頭に帽子をのせた。一瞬の静けさ。それから何十もの羽音がいっせいに上がり、空が晴れた。"
+     }
+    },
+    {
+     "flag": "cd_chapeu_posto"
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "narrate": {
+    "pt": "Um espantalho sem chapéu. Há três corvos nele. Um está dormindo.",
+    "en": "A scarecrow with no hat. Three crows sit on it. One is asleep.",
+    "it": "Uno spaventapasseri senza cappello. Ha tre corvi addosso. Uno dorme.",
+    "es": "Un espantapájaros sin sombrero. Tiene tres cuervos encima. Uno duerme.",
+    "ja": "帽子のないかかし。カラスが三羽とまっている。一羽は寝ている。"
+   }
+  }
+ ],
+ "cd_padeira": [
+  {
+   "say": "aldea",
+   "expr": "happy",
+   "text": {
+    "pt": "Chapéu? Fiz um lindo, de sobra! Guardei num lugar bem seguro, na cabeça de alguém de confiança. Só não lembro de quem.",
+    "en": "A hat? I made a lovely spare! I kept it somewhere safe, on the head of someone trustworthy. I just forget whose.",
+    "it": "Un cappello? Ne ho fatto uno bellissimo, di scorta! L'ho messo al sicuro, sulla testa di qualcuno di fiducia. Solo non ricordo di chi.",
+    "es": "¿Un sombrero? ¡Hice uno precioso, de repuesto! Lo guardé en lugar seguro, en la cabeza de alguien de confianza. Solo que no recuerdo de quién.",
+    "ja": "帽子？余分にすてきなのを作ったのよ！信用できる人の頭にのせて安全にしまったの。誰の頭だったかしら。"
+   }
+  }
+ ],
+ "cd_moleiro": [
+  {
+   "say": "aldeao",
+   "expr": "neutral",
+   "text": {
+    "pt": "O moinho só gira porque o vento do norte é teimoso. Tem vindo com cinza, ultimamente. Eu peneiro duas vezes.",
+    "en": "The mill turns because the north wind is stubborn. It carries ash lately. I sift twice.",
+    "it": "Il mulino gira perché il vento del nord è testardo. Ultimamente porta cenere. Io setaccio due volte.",
+    "es": "El molino gira porque el viento del norte es terco. Últimamente trae ceniza. Yo tamizo dos veces.",
+    "ja": "風車が回るのは北風が頑固だからさ。近ごろは灰が混じる。だから二度ふるいにかける。"
+   }
+  }
+ ],
+ "cd_menina": [
+  {
+   "say": "aldea",
+   "expr": "happy",
+   "text": {
+    "pt": "Eu sei o caminho do labirinto! É só virar sempre errado, até ficar certo.",
+    "en": "I know the way through the maze! You just keep turning wrong until it's right.",
+    "it": "So la strada del labirinto! Basta sbagliare sempre, finché è giusto.",
+    "es": "¡Yo sé el camino del laberinto! Solo hay que equivocarse hasta acertar.",
+    "ja": "迷路の道なら知ってるよ！まちがえつづければ、そのうち正しくなるの。"
+   }
+  }
+ ],
+ "cd_vaqueiro": [
+  {
+   "say": "aldeao",
+   "expr": "smirk",
+   "text": {
+    "pt": "A vaca do celeiro se chama Quinta-feira. As outras seis fugiram.",
+    "en": "The cow in the barn is called Thursday. The other six ran away.",
+    "it": "La mucca nel fienile si chiama Giovedì. Le altre sei sono scappate.",
+    "es": "La vaca del granero se llama Jueves. Las otras seis se escaparon.",
+    "ja": "納屋の牛は「木曜日」って名前だ。ほかの六頭は逃げた。"
+   }
+  }
+ ],
+ "cd_avo": [
+  {
+   "say": "aldea",
+   "expr": "sad",
+   "text": {
+    "pt": "Na colheita a mesa tinha doze lugares. Eu ainda ponho os doze. Sentem, sentem. Hoje faltavam justamente vocês.",
+    "en": "At harvest this table had twelve places. I still set all twelve. Sit, sit. You were exactly who was missing today.",
+    "it": "Al raccolto questa tavola aveva dodici posti. Li apparecchio ancora tutti. Sedetevi. Oggi mancavate proprio voi.",
+    "es": "En la cosecha esta mesa tenía doce lugares. Aún pongo los doce. Siéntense. Hoy faltaban justo ustedes.",
+    "ja": "収穫のころ、この食卓には十二の席があった。今も十二人分並べるの。さあ座って。今日足りなかったのは、あなたたちよ。"
+   }
+  }
+ ],
+ "br_chegada": [
+  {
+   "narrate": {
+    "pt": "A água engole o som dos passos. Entre os juncos há passarelas, casas de palafita e lanternas apagadas, uma atrás da outra, até sumirem na névoa.",
+    "en": "The water swallows the sound of footsteps. Among the reeds stand boardwalks, stilt houses and dead lanterns, one after another, until they vanish in the mist.",
+    "it": "L'acqua inghiotte il rumore dei passi. Tra le canne ci sono passerelle, palafitte e lanterne spente, una dopo l'altra, finché spariscono nella nebbia.",
+    "es": "El agua se traga el ruido de los pasos. Entre los juncos hay pasarelas, palafitos y faroles apagados, uno tras otro, hasta perderse en la niebla.",
+    "ja": "水が足音をのみこむ。葦のあいだに桟橋と高床の家、そして消えた灯籠が、霧の奥まで点々と続いている。"
+   }
+  },
+  {
+   "if": {
+    "party": "mira"
+   },
+   "then": [
+    {
+     "say": "mira",
+     "expr": "neutral",
+     "text": {
+      "pt": "Vaga-lumes não moram onde está escuro demais. Eles também precisam de alguém que acenda primeiro.",
+      "en": "Fireflies don't live where it's too dark. They need someone to light up first, too.",
+      "it": "Le lucciole non vivono dove è troppo buio. Anche loro hanno bisogno che qualcuno si accenda per primo.",
+      "es": "Las luciérnagas no viven donde está demasiado oscuro. También necesitan que alguien encienda primero.",
+      "ja": "蛍は暗すぎる場所には住まないの。あの子たちにも、先に灯してくれる誰かが必要なのよ。"
+     }
+    }
+   ]
+  }
+ ],
+ "br_l1": [
+  {
+   "if": {
+    "flag": "br_l1"
+   },
+   "then": [
+    {
+     "narrate": {
+      "pt": "A lanterna está acesa.",
+      "en": "The lantern is lit.",
+      "it": "La lanterna è accesa.",
+      "es": "El farol está encendido.",
+      "ja": "灯籠はともっている。"
+     }
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "narrate": {
+    "pt": "Você acende a lanterna do oeste. Do outro lado da água, um sapo aplaude. Ou é só um sapo.",
+    "en": "You light the west lantern. Across the water a frog applauds. Or it's just a frog.",
+    "it": "Accendi la lanterna dell'ovest. Oltre l'acqua una rana applaude. O è solo una rana.",
+    "es": "Enciendes el farol del oeste. Al otro lado, un sapo aplaude. O es solo un sapo.",
+    "ja": "西の灯籠に火を入れた。水の向こうでカエルが拍手した。ただのカエルかもしれない。"
+   }
+  },
+  {
+   "flag": "br_l1"
+  }
+ ],
+ "br_l2": [
+  {
+   "if": {
+    "flag": "br_l2"
+   },
+   "then": [
+    {
+     "narrate": {
+      "pt": "A lanterna está acesa.",
+      "en": "The lantern is lit.",
+      "it": "La lanterna è accesa.",
+      "es": "El farol está encendido.",
+      "ja": "灯籠はともっている。"
+     }
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "narrate": {
+    "pt": "Você acende a lanterna do charco fundo. Na base alguém gravou: \"para o pai achar a volta\".",
+    "en": "You light the lantern of the deep marsh. Carved at its base: \"so Father can find his way back\".",
+    "it": "Accendi la lanterna della palude profonda. Alla base è inciso: \"perché papà ritrovi la strada\".",
+    "es": "Enciendes el farol del pantano hondo. En la base está grabado: \"para que papá encuentre el regreso\".",
+    "ja": "深い沼の灯籠に火を入れた。台座に「お父さんが帰れるように」と彫ってある。"
+   }
+  },
+  {
+   "flag": "br_l2"
+  }
+ ],
+ "br_l3": [
+  {
+   "if": {
+    "flag": "br_l3"
+   },
+   "then": [
+    {
+     "narrate": {
+      "pt": "A lanterna está acesa.",
+      "en": "The lantern is lit.",
+      "it": "La lanterna è accesa.",
+      "es": "El farol está encendido.",
+      "ja": "灯籠はともっている。"
+     }
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "narrate": {
+    "pt": "Você acende a lanterna da ilha do leste. Os vaga-lumes chegam antes do fósforo apagar.",
+    "en": "You light the lantern of the east isle. The fireflies arrive before the match goes out.",
+    "it": "Accendi la lanterna dell'isola est. Le lucciole arrivano prima che il fiammifero si spenga.",
+    "es": "Enciendes el farol de la isla del este. Las luciérnagas llegan antes de que se apague el fósforo.",
+    "ja": "東の島の灯籠に火を入れた。マッチが消える前に蛍が集まってきた。"
+   }
+  },
+  {
+   "flag": "br_l3"
+  }
+ ],
+ "br_l4": [
+  {
+   "if": {
+    "flag": "br_l4"
+   },
+   "then": [
+    {
+     "narrate": {
+      "pt": "A lanterna está acesa.",
+      "en": "The lantern is lit.",
+      "it": "La lanterna è accesa.",
+      "es": "El farol está encendido.",
+      "ja": "灯籠はともっている。"
+     }
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "narrate": {
+    "pt": "Você acende a lanterna da clareira. A névoa dá um passo para trás, com educação.",
+    "en": "You light the lantern of the clearing. The mist politely takes a step back.",
+    "it": "Accendi la lanterna della radura. La nebbia, educata, fa un passo indietro.",
+    "es": "Enciendes el farol del claro. La niebla, educada, da un paso atrás.",
+    "ja": "空き地の灯籠に火を入れた。霧が礼儀正しく一歩下がった。"
+   }
+  },
+  {
+   "flag": "br_l4"
+  }
+ ],
+ "br_cerieira": [
+  {
+   "if": {
+    "flag": "br_premio"
+   },
+   "then": [
+    {
+     "say": "aldea",
+     "expr": "happy",
+     "text": {
+      "pt": "Hoje uma canoa parou na passarela. Não era ele. Mas quem quer que fosse, achou o caminho.",
+      "en": "Today a canoe stopped at the boardwalk. It wasn't him. But whoever it was found the way.",
+      "it": "Oggi una canoa si è fermata alla passerella. Non era lui. Ma chiunque fosse, ha trovato la strada.",
+      "es": "Hoy una canoa paró en la pasarela. No era él. Pero quien fuera, encontró el camino.",
+      "ja": "今日、桟橋に舟が着いた。父じゃなかった。でも、その人は道を見つけられたの。"
+     }
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "if": [
+    {
+     "flag": "br_l1"
+    },
+    {
+     "flag": "br_l2"
+    },
+    {
+     "flag": "br_l3"
+    },
+    {
+     "flag": "br_l4"
+    }
+   ],
+   "then": [
+    {
+     "say": "aldea",
+     "expr": "surprised",
+     "text": {
+      "pt": "As quatro? Vi pela janela. Primeiro uma, depois outra... achei que fossem estrelas errando o caminho.",
+      "en": "All four? I saw it from the window. First one, then another... I thought they were stars that had lost their way.",
+      "it": "Tutte e quattro? L'ho visto dalla finestra. Prima una, poi un'altra... pensavo fossero stelle che avevano sbagliato strada.",
+      "es": "¿Los cuatro? Lo vi por la ventana. Primero uno, luego otro... pensé que eran estrellas perdidas.",
+      "ja": "四つとも？窓から見てたの。一つ、また一つ……道に迷った星かと思ったわ。"
+     }
+    },
+    {
+     "say": "aldea",
+     "expr": "sad",
+     "text": {
+      "pt": "Meu pai saiu de canoa numa noite de cinza. Eu acendia todas, todas as noites. Um dia cansei. Obrigada por não ter cansado.",
+      "en": "My father left by canoe on a night of ash. I used to light them all, every night. One day I got tired. Thank you for not being tired.",
+      "it": "Mio padre uscì in canoa in una notte di cenere. Le accendevo tutte, ogni notte. Un giorno mi stancai. Grazie per non esserti stancato.",
+      "es": "Mi padre salió en canoa una noche de ceniza. Yo los encendía todos, cada noche. Un día me cansé. Gracias por no haberte cansado.",
+      "ja": "父は灰の夜に舟で出ていった。私は毎晩ぜんぶ灯してた。ある日、疲れてしまったの。疲れずにいてくれて、ありがとう。"
+     }
+    },
+    {
+     "give": {
+      "item": "amuleto_coruja",
+      "count": 1
+     }
+    },
+    {
+     "flag": "br_premio"
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "say": "aldea",
+   "expr": "neutral",
+   "text": {
+    "pt": "Faço velas que não apagam na chuva. As quatro lanternas do brejo, porém, estão apagadas. Oeste, charco fundo, clareira e ilha do leste.",
+    "en": "I make candles that don't die in the rain. The four marsh lanterns, though, are out. West, deep marsh, clearing and east isle.",
+    "it": "Faccio candele che non si spengono sotto la pioggia. Ma le quattro lanterne della palude sono spente. Ovest, palude profonda, radura e isola est.",
+    "es": "Hago velas que no se apagan con la lluvia. Pero los cuatro faroles del pantano están apagados. Oeste, pantano hondo, claro e isla del este.",
+    "ja": "雨でも消えないろうそくを作ってるの。でも沼の四つの灯籠は消えたまま。西、深い沼、空き地、東の島よ。"
+   }
+  },
+  {
+   "say": "aldea",
+   "expr": "sad",
+   "text": {
+    "pt": "Se for passar perto, acenda. Não precisa me contar por quê.",
+    "en": "If you pass by one, light it. You needn't tell me why.",
+    "it": "Se ci passi vicino, accendila. Non serve dirmi perché.",
+    "es": "Si pasas cerca, enciéndelo. No hace falta que me digas por qué.",
+    "ja": "近くを通ったら灯して。理由は言わなくていいから。"
+   }
+  }
+ ],
+ "br_bruxa": [
+  {
+   "say": "aldea",
+   "expr": "smirk",
+   "text": {
+    "pt": "Bruxa, eu? Sou farmacêutica. O chapéu é por causa das goteiras.",
+    "en": "A witch, me? I'm an apothecary. The hat is because of the leaks.",
+    "it": "Strega, io? Sono farmacista. Il cappello è per le infiltrazioni.",
+    "es": "¿Bruja, yo? Soy boticaria. El sombrero es por las goteras.",
+    "ja": "魔女？薬屋よ。帽子は雨漏りのため。"
+   }
+  },
+  {
+   "if": {
+    "flag": "br_bruxa_dom",
+    "is": false
+   },
+   "then": [
+    {
+     "say": "aldea",
+     "expr": "happy",
+     "text": {
+      "pt": "Leve um tônico. Efeitos colaterais: coragem, soluço e vontade de dançar.",
+      "en": "Take a tonic. Side effects: courage, hiccups and an urge to dance.",
+      "it": "Prendi un tonico. Effetti collaterali: coraggio, singhiozzo e voglia di ballare.",
+      "es": "Llévate un tónico. Efectos secundarios: valor, hipo y ganas de bailar.",
+      "ja": "薬を一本どうぞ。副作用は勇気、しゃっくり、踊りたくなること。"
+     }
+    },
+    {
+     "give": {
+      "item": "tonico_forte",
+      "count": 2
+     }
+    },
+    {
+     "flag": "br_bruxa_dom"
+    }
+   ]
+  }
+ ],
+ "br_pescador": [
+  {
+   "say": "aldeao",
+   "expr": "neutral",
+   "text": {
+    "pt": "Pesco de costas para a água. O peixe não desconfia e eu não me decepciono.",
+    "en": "I fish with my back to the water. The fish suspects nothing and I'm never let down.",
+    "it": "Pesco dando le spalle all'acqua. Il pesce non sospetta e io non mi deludo.",
+    "es": "Pesco de espaldas al agua. El pez no sospecha y yo no me decepciono.",
+    "ja": "水に背を向けて釣るんだ。魚は疑わないし、俺はがっかりしない。"
+   }
+  }
+ ],
+ "br_menino": [
+  {
+   "say": "aldea",
+   "expr": "happy",
+   "text": {
+    "pt": "Embaixo da árvore grande tem uma porta! Lá dentro os cogumelos brilham e as pedras respondem.",
+    "en": "There's a door under the big tree! Inside, the mushrooms glow and the stones answer back.",
+    "it": "Sotto il grande albero c'è una porta! Dentro i funghi brillano e le pietre rispondono.",
+    "es": "¡Debajo del árbol grande hay una puerta! Dentro, los hongos brillan y las piedras responden.",
+    "ja": "大きな木の下にドアがあるよ！中ではキノコが光って、石が返事するんだ。"
+   }
+  }
+ ],
+ "br_pouso": [
+  {
+   "say": "aldea",
+   "expr": "happy",
+   "text": {
+    "pt": "Pouso do Brejo! O colchão flutua um pouco, mas é considerado um luxo.",
+    "en": "The Marsh Lodge! The mattress floats a little, but that's considered a luxury.",
+    "it": "Rifugio della Palude! Il materasso galleggia un po', ma è considerato un lusso.",
+    "es": "¡Posada del Pantano! El colchón flota un poco, pero se considera un lujo.",
+    "ja": "沼の宿へようこそ！寝床が少し浮くけど、ぜいたくなのよ。"
+   }
+  },
+  {
+   "choice": [
+    {
+     "text": {
+      "pt": "Descansar",
+      "en": "Rest",
+      "it": "Riposare",
+      "es": "Descansar",
+      "ja": "休む"
+     },
+     "then": [
+      {
+       "fade": 0.8
+      },
+      {
+       "heal": true
+      },
+      {
+       "say": "aldea",
+       "expr": "happy",
+       "text": {
+        "pt": "Bom dia! Vocês boiaram muito bem.",
+        "en": "Good morning! You floated very well.",
+        "it": "Buongiorno! Avete galleggiato benissimo.",
+        "es": "¡Buenos días! Flotaron muy bien.",
+        "ja": "おはよう！みんな上手に浮いてたわ。"
+       }
+      }
+     ]
+    },
+    {
+     "text": {
+      "pt": "Agora não",
+      "en": "Not now",
+      "it": "Non ora",
+      "es": "Ahora no",
+      "ja": "今はやめておく"
+     },
+     "then": []
+    }
+   ]
+  }
+ ],
+ "ca_chegada": [
+  {
+   "narrate": {
+    "pt": "A mata acaba e continua para cima. Casas inteiras penduradas nos galhos, pontes de corda balançando no vento e, lá embaixo, só verde.",
+    "en": "The forest ends and continues upward. Whole houses hang from the branches, rope bridges sway in the wind and, far below, only green.",
+    "it": "Il bosco finisce e continua verso l'alto. Case intere appese ai rami, ponti di corda che oscillano nel vento e, laggiù, solo verde.",
+    "es": "El bosque termina y sigue hacia arriba. Casas enteras colgadas de las ramas, puentes de cuerda meciéndose en el viento y, allá abajo, solo verde.",
+    "ja": "森は終わり、そして上へ続いていた。枝に吊られた家々、風にゆれる縄の橋。はるか下には緑だけ。"
+   }
+  },
+  {
+   "if": {
+    "party": "brann"
+   },
+   "then": [
+    {
+     "say": "brann",
+     "expr": "embarrassed",
+     "text": {
+      "pt": "Não olho para baixo. Não olho para baixo. Olhei para baixo.",
+      "en": "I won't look down. I won't look down. I looked down.",
+      "it": "Non guardo giù. Non guardo giù. Ho guardato giù.",
+      "es": "No miro abajo. No miro abajo. Miré abajo.",
+      "ja": "下は見ない。下は見ない。……見ちまった。"
+     }
+    }
+   ]
+  }
+ ],
+ "ca_n1": [
+  {
+   "if": {
+    "flag": "ca_n1"
+   },
+   "then": [
+    {
+     "narrate": {
+      "pt": "As cartas deste ninho já estão com você.",
+      "en": "You already have this nest's letters.",
+      "it": "Le lettere di questo nido le hai già tu.",
+      "es": "Ya tienes las cartas de este nido.",
+      "ja": "この巣の手紙はもう預かっている。"
+     }
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "narrate": {
+    "pt": "No ninho dorme uma coruja, abraçada a um maço de cartas. Você troca as cartas por um pedaço de pão. Ela não acorda, mas aceita.",
+    "en": "An owl sleeps in the nest, hugging a bundle of letters. You trade them for a bit of bread. It doesn't wake, but it accepts.",
+    "it": "Nel nido dorme un gufo abbracciato a un pacco di lettere. Le scambi con un pezzo di pane. Non si sveglia, ma accetta.",
+    "es": "En el nido duerme una lechuza abrazada a un fajo de cartas. Las cambias por un trozo de pan. No despierta, pero acepta.",
+    "ja": "巣でフクロウが手紙の束を抱いて眠っている。パンひとかけと交換した。起きないが、受け取った。"
+   }
+  },
+  {
+   "flag": "ca_n1"
+  }
+ ],
+ "ca_n2": [
+  {
+   "if": {
+    "flag": "ca_n2"
+   },
+   "then": [
+    {
+     "narrate": {
+      "pt": "As cartas deste ninho já estão com você.",
+      "en": "You already have this nest's letters.",
+      "it": "Le lettere di questo nido le hai già tu.",
+      "es": "Ya tienes las cartas de este nido.",
+      "ja": "この巣の手紙はもう預かっている。"
+     }
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "narrate": {
+    "pt": "Este ninho é forrado de envelopes. No mais antigo se lê: \"Para quem ainda mora em Valdouro. Alguém responde?\"",
+    "en": "This nest is lined with envelopes. The oldest reads: \"To anyone still living in Valdouro. Will someone answer?\"",
+    "it": "Questo nido è foderato di buste. Sulla più vecchia: \"A chi vive ancora a Valdouro. Qualcuno risponde?\"",
+    "es": "Este nido está forrado de sobres. En el más viejo se lee: \"Para quien aún viva en Valdouro. ¿Alguien responde?\"",
+    "ja": "この巣には封筒が敷きつめられている。いちばん古いものに「まだヴァルドウロに住む方へ。誰か返事をくれますか」とある。"
+   }
+  },
+  {
+   "flag": "ca_n2"
+  }
+ ],
+ "ca_n3": [
+  {
+   "if": {
+    "flag": "ca_n3"
+   },
+   "then": [
+    {
+     "narrate": {
+      "pt": "As cartas deste ninho já estão com você.",
+      "en": "You already have this nest's letters.",
+      "it": "Le lettere di questo nido le hai già tu.",
+      "es": "Ya tienes las cartas de este nido.",
+      "ja": "この巣の手紙はもう預かっている。"
+     }
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "narrate": {
+    "pt": "Três filhotes de coruja e uma carta cheia de bicadas. Você salva a carta. Os filhotes protestam em coro.",
+    "en": "Three owlets and one well-pecked letter. You rescue the letter. The owlets protest in chorus.",
+    "it": "Tre piccoli gufi e una lettera tutta beccata. Salvi la lettera. I piccoli protestano in coro.",
+    "es": "Tres lechucitas y una carta picoteada. Rescatas la carta. Las crías protestan a coro.",
+    "ja": "フクロウのひなが三羽と、つつかれた手紙が一通。手紙を救出した。ひなたちが合唱で抗議する。"
+   }
+  },
+  {
+   "flag": "ca_n3"
+  }
+ ],
+ "ca_carteiro": [
+  {
+   "if": {
+    "flag": "ca_premio"
+   },
+   "then": [
+    {
+     "say": "estudante",
+     "expr": "happy",
+     "text": {
+      "pt": "O pedido de casamento foi aceito! Eles já estavam casados, mas choraram mesmo assim.",
+      "en": "The marriage proposal was accepted! They were already married, but they cried anyway.",
+      "it": "La proposta di matrimonio è stata accettata! Erano già sposati, ma hanno pianto lo stesso.",
+      "es": "¡Aceptaron la propuesta de matrimonio! Ya estaban casados, pero lloraron igual.",
+      "ja": "求婚は成功したよ！もう夫婦だったけど、それでも泣いてた。"
+     }
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "if": [
+    {
+     "flag": "ca_n1"
+    },
+    {
+     "flag": "ca_n2"
+    },
+    {
+     "flag": "ca_n3"
+    }
+   ],
+   "then": [
+    {
+     "say": "estudante",
+     "expr": "surprised",
+     "text": {
+      "pt": "As cartas! Todas! Esta aqui é de um pedido de casamento. De quatro anos atrás. Ai, meu correio.",
+      "en": "The letters! All of them! This one's a marriage proposal. From four years ago. Oh, my poor post office.",
+      "it": "Le lettere! Tutte! Questa è una proposta di matrimonio. Di quattro anni fa. Povera la mia posta.",
+      "es": "¡Las cartas! ¡Todas! Esta es una propuesta de matrimonio. De hace cuatro años. Ay, mi correo.",
+      "ja": "手紙が！全部ある！これは求婚の手紙だ。四年前の。ああ、うちの郵便局……。"
+     }
+    },
+    {
+     "say": "estudante",
+     "expr": "happy",
+     "text": {
+      "pt": "Vou entregar uma por uma, a pé se for preciso. Uma palavra atrasada ainda chega. Isto é seu, por serviço postal heroico.",
+      "en": "I'll deliver them one by one, on foot if I must. A late word still arrives. This is yours, for heroic postal service.",
+      "it": "Le consegnerò una per una, a piedi se serve. Una parola in ritardo arriva lo stesso. Questo è tuo, per eroico servizio postale.",
+      "es": "Las entregaré una por una, a pie si hace falta. Una palabra tardía también llega. Esto es tuyo, por servicio postal heroico.",
+      "ja": "一通ずつ届けるよ、歩いてでも。遅れた言葉だって、ちゃんと届く。これは英雄的郵便活動のお礼だ。"
+     }
+    },
+    {
+     "give": {
+      "item": "gema_talento",
+      "count": 1
+     }
+    },
+    {
+     "flag": "ca_premio"
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "say": "estudante",
+   "expr": "sad",
+   "text": {
+    "pt": "Correio das Corujas, bom dia. Entregas suspensas. As corujas descobriram que podem simplesmente não vir.",
+    "en": "Owl Post, good morning. Deliveries suspended. The owls have discovered they can simply not show up.",
+    "it": "Posta dei Gufi, buongiorno. Consegne sospese. I gufi hanno scoperto che possono semplicemente non venire.",
+    "es": "Correo de las Lechuzas, buenos días. Entregas suspendidas. Las lechuzas descubrieron que pueden no venir y ya.",
+    "ja": "フクロウ郵便局です。配達は休止中。フクロウたちが「来なくてもいい」と気づいてしまって。"
+   }
+  },
+  {
+   "say": "estudante",
+   "expr": "neutral",
+   "text": {
+    "pt": "São três ninhos, nas pontas da vila: noroeste, sudoeste e sudeste. Se achar cartas, traga para mim.",
+    "en": "There are three nests at the edges of the village: northwest, southwest and southeast. If you find letters, bring them to me.",
+    "it": "Ci sono tre nidi ai margini del villaggio: nordovest, sudovest e sudest. Se trovi lettere, portamele.",
+    "es": "Hay tres nidos en las puntas de la aldea: noroeste, suroeste y sureste. Si encuentras cartas, tráemelas.",
+    "ja": "巣は村の端に三つ。北西、南西、南東。手紙があったら持ってきてほしい。"
+   }
+  }
+ ],
+ "ca_anciao": [
+  {
+   "say": "aldeao",
+   "expr": "neutral",
+   "text": {
+    "pt": "Esta árvore tem novecentos anos. Eu tenho oitenta e dois, e ela ainda me chama de broto.",
+    "en": "This tree is nine hundred years old. I'm eighty-two, and it still calls me a sprout.",
+    "it": "Quest'albero ha novecento anni. Io ne ho ottantadue, e lui mi chiama ancora germoglio.",
+    "es": "Este árbol tiene novecientos años. Yo tengo ochenta y dos, y todavía me llama brote.",
+    "ja": "この木は九百歳。わしは八十二だが、いまだに若芽と呼ばれておる。"
+   }
+  }
+ ],
+ "ca_inventora": [
+  {
+   "say": "aldea",
+   "expr": "smirk",
+   "text": {
+    "pt": "Asas de lona, versão onze. A versão dez voou muito bem. Sem mim, mas voou.",
+    "en": "Canvas wings, version eleven. Version ten flew very well. Without me, but it flew.",
+    "it": "Ali di tela, versione undici. La dieci ha volato benissimo. Senza di me, ma ha volato.",
+    "es": "Alas de lona, versión once. La diez voló muy bien. Sin mí, pero voló.",
+    "ja": "帆布の翼、第十一号。十号はよく飛んだわ。私を置いて、だけど。"
+   }
+  }
+ ],
+ "ca_menina": [
+  {
+   "say": "aldea",
+   "expr": "happy",
+   "text": {
+    "pt": "Aqui a gente brinca de o chão é lava. Só que o chão é muito, muito longe.",
+    "en": "Here we play the-floor-is-lava. Only the floor is very, very far.",
+    "it": "Qui giochiamo a il-pavimento-è-lava. Solo che il pavimento è molto, molto lontano.",
+    "es": "Aquí jugamos a que el suelo es lava. Solo que el suelo está muy, muy lejos.",
+    "ja": "ここでは「地面は溶岩」ごっこをするの。地面はすごーく遠いけどね。"
+   }
+  }
+ ],
+ "ca_vigia": [
+  {
+   "say": "guarda",
+   "expr": "neutral",
+   "text": {
+    "pt": "Do mirante dá para ver a fumaça de Bigorna e, atrás dela, uma cidade sem fumaça nenhuma. É dessa que eu tenho medo.",
+    "en": "From the lookout you can see the smoke of Anvil and, behind it, a city with no smoke at all. That's the one that scares me.",
+    "it": "Dal belvedere si vede il fumo di Incudine e, dietro, una città senza alcun fumo. È quella che mi fa paura.",
+    "es": "Desde el mirador se ve el humo de Yunque y, detrás, una ciudad sin humo alguno. Esa es la que me da miedo.",
+    "ja": "見張り台からビゴルナの煙が見える。その奥に、煙のまったくない街も。怖いのはそっちだ。"
+   }
+  }
+ ],
+ "ca_pouso": [
+  {
+   "say": "aldea",
+   "expr": "happy",
+   "text": {
+    "pt": "Pouso da Copa! Rede ou cama? A cama também balança.",
+    "en": "The Canopy Lodge! Hammock or bed? The bed swings too.",
+    "it": "Rifugio della Chioma! Amaca o letto? Anche il letto dondola.",
+    "es": "¡Posada de la Copa! ¿Hamaca o cama? La cama también se mece.",
+    "ja": "梢の宿へようこそ！ハンモックとベッド、どっち？ベッドも揺れるけど。"
+   }
+  },
+  {
+   "choice": [
+    {
+     "text": {
+      "pt": "Descansar",
+      "en": "Rest",
+      "it": "Riposare",
+      "es": "Descansar",
+      "ja": "休む"
+     },
+     "then": [
+      {
+       "fade": 0.8
+      },
+      {
+       "heal": true
+      },
+      {
+       "say": "aldea",
+       "expr": "happy",
+       "text": {
+        "pt": "Dormiram como passarinhos. Só o grandão roncou como urso.",
+        "en": "You slept like little birds. Only the big one snored like a bear.",
+        "it": "Avete dormito come uccellini. Solo quello grande russava come un orso.",
+        "es": "Durmieron como pajaritos. Solo el grandote roncó como un oso.",
+        "ja": "小鳥みたいに寝てたよ。大きい人だけ熊のいびきだったけど。"
+       }
+      }
+     ]
+    },
+    {
+     "text": {
+      "pt": "Agora não",
+      "en": "Not now",
+      "it": "Non ora",
+      "es": "Ahora no",
+      "ja": "今はやめておく"
+     },
+     "then": []
+    }
+   ]
+  }
+ ],
+ "vf_chegada": [
+  {
+   "narrate": {
+    "pt": "Flores dos dois lados da estrada, terraços de pedra e água caindo de um para o outro. Falta uma coisa: o vapor. Estas termas estão frias.",
+    "en": "Flowers on both sides of the road, stone terraces, water falling from one to the next. One thing is missing: steam. These hot springs are cold.",
+    "it": "Fiori ai lati della strada, terrazze di pietra e acqua che cade dall'una all'altra. Manca una cosa: il vapore. Queste terme sono fredde.",
+    "es": "Flores a ambos lados del camino, terrazas de piedra y agua que cae de una a otra. Falta una cosa: el vapor. Estas termas están frías.",
+    "ja": "道の両側に花、石の段々、段から段へ落ちる水。足りないものが一つ。湯気だ。この温泉は冷えている。"
+   }
+  },
+  {
+   "if": {
+    "party": "mira"
+   },
+   "then": [
+    {
+     "say": "mira",
+     "expr": "happy",
+     "text": {
+      "pt": "Um banho quente. Faz semanas que eu sonho com isso. Vamos consertar. Agora. Correndo.",
+      "en": "A hot bath. I've been dreaming of one for weeks. We're fixing this. Now. Running.",
+      "it": "Un bagno caldo. Lo sogno da settimane. Lo ripariamo. Adesso. Di corsa.",
+      "es": "Un baño caliente. Llevo semanas soñándolo. Vamos a arreglarlo. Ya. Corriendo.",
+      "ja": "熱いお風呂。何週間も夢見てたの。直すわよ。今すぐ。走って。"
+     }
+    }
+   ]
+  }
+ ],
+ "vf_v1": [
+  {
+   "if": {
+    "flag": "vf_v1"
+   },
+   "then": [
+    {
+     "narrate": {
+      "pt": "Esta válvula já está aberta.",
+      "en": "This valve is already open.",
+      "it": "Questa valvola è già aperta.",
+      "es": "Esta válvula ya está abierta.",
+      "ja": "このバルブはもう開いている。"
+     }
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "narrate": {
+    "pt": "A válvula gira com um gemido. Debaixo da terra, algo muito grande espreguiça.",
+    "en": "The valve turns with a groan. Underground, something very large stretches.",
+    "it": "La valvola gira con un gemito. Sottoterra, qualcosa di enorme si stiracchia.",
+    "es": "La válvula gira con un gemido. Bajo tierra, algo muy grande se despereza.",
+    "ja": "バルブがうめいて回った。地面の下で、とても大きな何かが伸びをした。"
+   }
+  },
+  {
+   "flag": "vf_v1"
+  }
+ ],
+ "vf_v2": [
+  {
+   "if": {
+    "flag": "vf_v2"
+   },
+   "then": [
+    {
+     "narrate": {
+      "pt": "Esta válvula já está aberta.",
+      "en": "This valve is already open.",
+      "it": "Questa valvola è già aperta.",
+      "es": "Esta válvula ya está abierta.",
+      "ja": "このバルブはもう開いている。"
+     }
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "narrate": {
+    "pt": "Emperrada. Alguém amarrou uma fita nela: \"não mexer, estou com calor\". Você mexe.",
+    "en": "Stuck. Someone tied a ribbon to it: \"do not touch, I'm hot\". You touch it.",
+    "it": "Bloccata. Qualcuno ci ha legato un nastro: \"non toccare, ho caldo\". Tu tocchi.",
+    "es": "Atascada. Alguien le ató una cinta: \"no tocar, tengo calor\". La tocas.",
+    "ja": "固い。リボンに「さわるな、暑い」と書いてある。さわった。"
+   }
+  },
+  {
+   "flag": "vf_v2"
+  }
+ ],
+ "vf_v3": [
+  {
+   "if": {
+    "flag": "vf_v3"
+   },
+   "then": [
+    {
+     "narrate": {
+      "pt": "Esta válvula já está aberta.",
+      "en": "This valve is already open.",
+      "it": "Questa valvola è già aperta.",
+      "es": "Esta válvula ya está abierta.",
+      "ja": "このバルブはもう開いている。"
+     }
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "narrate": {
+    "pt": "A última válvula. A água treme, solta uma bolha, depois mil. As pétalas começam a subir com o vapor.",
+    "en": "The last valve. The water shivers, lets out a bubble, then a thousand. Petals begin to rise with the steam.",
+    "it": "L'ultima valvola. L'acqua trema, fa una bolla, poi mille. I petali salgono col vapore.",
+    "es": "La última válvula. El agua tiembla, suelta una burbuja, luego mil. Los pétalos suben con el vapor.",
+    "ja": "最後のバルブ。水がふるえ、泡が一つ、そして千。花びらが湯気とともに舞い上がる。"
+   }
+  },
+  {
+   "flag": "vf_v3"
+  }
+ ],
+ "vf_dona": [
+  {
+   "if": {
+    "flag": "vf_premio"
+   },
+   "then": [
+    {
+     "say": "aldea",
+     "expr": "happy",
+     "text": {
+      "pt": "Entrem, entrem! Só não corram, o chão está escorregadio de felicidade.",
+      "en": "Come in, come in! Just don't run, the floor is slippery with joy.",
+      "it": "Entrate, entrate! Ma non correte, il pavimento è scivoloso di felicità.",
+      "es": "¡Pasen, pasen! Pero no corran, el suelo resbala de felicidad.",
+      "ja": "入って入って！走らないでね、床が幸せですべるから。"
+     }
+    },
+    {
+     "heal": true
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "if": [
+    {
+     "flag": "vf_v1"
+    },
+    {
+     "flag": "vf_v2"
+    },
+    {
+     "flag": "vf_v3"
+    }
+   ],
+   "then": [
+    {
+     "say": "aldea",
+     "expr": "surprised",
+     "text": {
+      "pt": "Vapor! Vocês ouviram? As paredes estão cantando de novo!",
+      "en": "Steam! Did you hear? The walls are singing again!",
+      "it": "Vapore! Avete sentito? I muri cantano di nuovo!",
+      "es": "¡Vapor! ¿Lo oyen? ¡Las paredes cantan otra vez!",
+      "ja": "湯気！聞こえた？壁がまた歌ってる！"
+     }
+    },
+    {
+     "say": "aldea",
+     "expr": "happy",
+     "text": {
+      "pt": "Quem vinha aqui triste saía só cansado, e quem vinha cansado saía dormindo. Agora volta a ser assim. O banho é por minha conta, sempre.",
+      "en": "Those who came sad left merely tired, and those who came tired left asleep. Now it will be so again. Your bath is on me, always.",
+      "it": "Chi veniva triste usciva solo stanco, e chi veniva stanco usciva addormentato. Ora sarà di nuovo così. Il bagno lo offro io, sempre.",
+      "es": "Quien venía triste salía solo cansado, y quien venía cansado salía dormido. Ahora volverá a ser así. El baño va por mi cuenta, siempre.",
+      "ja": "悲しい人は疲れた人になって帰り、疲れた人は眠って帰る。またそうなるわ。お風呂はずっとただでいいよ。"
+     }
+    },
+    {
+     "heal": true
+    },
+    {
+     "give": {
+      "item": "seiva_antiga",
+      "count": 1
+     }
+    },
+    {
+     "flag": "vf_premio"
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "say": "aldea",
+   "expr": "sad",
+   "text": {
+    "pt": "Bem-vindos à maior banheira fria do continente. As três válvulas fecharam com o último tremor.",
+    "en": "Welcome to the largest cold bathtub on the continent. The three valves shut in the last tremor.",
+    "it": "Benvenuti nella più grande vasca fredda del continente. Le tre valvole si sono chiuse con l'ultima scossa.",
+    "es": "Bienvenidos a la bañera fría más grande del continente. Las tres válvulas se cerraron con el último temblor.",
+    "ja": "大陸一大きな水風呂へようこそ。この前の揺れで三つのバルブが閉じてしまったの。"
+   }
+  },
+  {
+   "say": "aldea",
+   "expr": "neutral",
+   "text": {
+    "pt": "Uma fica no terraço alto, outra na piscina do meio e a última junto do lago de baixo.",
+    "en": "One is on the high terrace, one by the middle pool and the last beside the lower lake.",
+    "it": "Una è sulla terrazza alta, una alla vasca di mezzo e l'ultima vicino al lago in basso.",
+    "es": "Una está en la terraza alta, otra en la piscina del medio y la última junto al lago de abajo.",
+    "ja": "一つは上の段、一つは真ん中の池、最後は下の湖のそばよ。"
+   }
+  }
+ ],
+ "vf_cha": [
+  {
+   "say": "aldea",
+   "expr": "neutral",
+   "text": {
+    "pt": "Chá de pétala lembra a gente de coisas boas. Chá de raiz lembra das outras. Sirvo os dois na mesma xícara.",
+    "en": "Petal tea reminds you of good things. Root tea reminds you of the others. I serve both in one cup.",
+    "it": "Il tè di petali ricorda le cose belle. Quello di radice, le altre. Li servo nella stessa tazza.",
+    "es": "El té de pétalos recuerda las cosas buenas. El de raíz, las otras. Sirvo los dos en la misma taza.",
+    "ja": "花びら茶はいいことを思い出させる。根っこ茶はそれ以外を。私は両方を一つの茶碗に注ぐの。"
+   }
+  }
+ ],
+ "vf_poeta": [
+  {
+   "say": "estudante",
+   "expr": "embarrassed",
+   "text": {
+    "pt": "Estou escrevendo um poema para as flores. Até agora tenho: \"flores\".",
+    "en": "I'm writing a poem for the flowers. So far I have: \"flowers\".",
+    "it": "Sto scrivendo una poesia per i fiori. Finora ho: \"fiori\".",
+    "es": "Estoy escribiendo un poema para las flores. Por ahora tengo: \"flores\".",
+    "ja": "花の詩を書いているんだ。今のところ「花」までできた。"
+   }
+  }
+ ],
+ "vf_jardineiro": [
+  {
+   "say": "aldeao",
+   "expr": "neutral",
+   "text": {
+    "pt": "O labirinto de bambu eu nunca podei. Foi ele que me ensinou por onde cresce.",
+    "en": "I never pruned the bamboo grove. It taught me where it grows.",
+    "it": "Il bosco di bambù non l'ho mai potato. È lui che mi ha insegnato dove cresce.",
+    "es": "El bosque de bambú nunca lo podé. Él me enseñó por dónde crece.",
+    "ja": "竹林は一度も刈ったことがない。どこへ伸びるか、竹のほうが教えてくれた。"
+   }
+  }
+ ],
+ "vf_senhora": [
+  {
+   "say": "aldea",
+   "expr": "sad",
+   "text": {
+    "pt": "Meu marido e eu combinamos de voltar todo ano. Este ano vim por nós dois. A água estava fria, mas eu fiquei.",
+    "en": "My husband and I promised to return each year. This year I came for us both. The water was cold, but I stayed.",
+    "it": "Io e mio marito avevamo promesso di tornare ogni anno. Quest'anno sono venuta per entrambi. L'acqua era fredda, ma sono rimasta.",
+    "es": "Mi marido y yo prometimos volver cada año. Este año vine por los dos. El agua estaba fría, pero me quedé.",
+    "ja": "夫と毎年来ようと約束したの。今年は二人分で来たわ。水は冷たかったけど、ここにいたの。"
+   }
+  }
+ ],
+ "vf_pouso": [
+  {
+   "say": "aldea",
+   "expr": "happy",
+   "text": {
+    "pt": "Pouso da Florada! O quarto tem vista para flores, flores e um poste.",
+    "en": "The Blossom Lodge! The room has a view of flowers, flowers and a post.",
+    "it": "Rifugio della Fioritura! La stanza dà su fiori, fiori e un palo.",
+    "es": "¡Posada de la Floración! El cuarto tiene vista a flores, flores y un poste.",
+    "ja": "花盛りの宿へようこそ！お部屋から見えるのは花、花、それと柱です。"
+   }
+  },
+  {
+   "choice": [
+    {
+     "text": {
+      "pt": "Descansar",
+      "en": "Rest",
+      "it": "Riposare",
+      "es": "Descansar",
+      "ja": "休む"
+     },
+     "then": [
+      {
+       "fade": 0.8
+      },
+      {
+       "heal": true
+      },
+      {
+       "say": "aldea",
+       "expr": "happy",
+       "text": {
+        "pt": "Bom dia! Tem uma pétala no seu nariz. Fica bem.",
+        "en": "Good morning! There's a petal on your nose. It suits you.",
+        "it": "Buongiorno! Hai un petalo sul naso. Ti sta bene.",
+        "es": "¡Buenos días! Tienes un pétalo en la nariz. Te queda bien.",
+        "ja": "おはよう！鼻に花びらがついてるよ。似合ってる。"
+       }
+      }
+     ]
+    },
+    {
+     "text": {
+      "pt": "Agora não",
+      "en": "Not now",
+      "it": "Non ora",
+      "es": "Ahora no",
+      "ja": "今はやめておく"
+     },
+     "then": []
+    }
+   ]
+  }
+ ],
+ "sf_chegada": [
+  {
+   "narrate": {
+    "pt": "O chão treme antes da cidade aparecer. Bigorna: casas empilhadas entre rios de lava, chaminés por todo lado. E, no meio do barulho que deveria existir, um silêncio estranho.",
+    "en": "The ground trembles before the city appears. Anvil: houses stacked between rivers of lava, chimneys everywhere. And, where the noise should be, a strange silence.",
+    "it": "Il suolo trema prima che appaia la città. Incudine: case ammassate tra fiumi di lava, ciminiere ovunque. E, al posto del rumore, uno strano silenzio.",
+    "es": "El suelo tiembla antes de que aparezca la ciudad. Yunque: casas apiladas entre ríos de lava, chimeneas por todas partes. Y donde debería haber ruido, un silencio extraño.",
+    "ja": "街が見える前に地面がふるえた。ビゴルナ。溶岩の川のあいだに積み重なる家々、どこを見ても煙突。だが、あるはずの騒音がない。"
+   }
+  },
+  {
+   "if": {
+    "party": "brann"
+   },
+   "then": [
+    {
+     "say": "brann",
+     "expr": "surprised",
+     "text": {
+      "pt": "O Grande Martelo parou. Meu avô dizia que ele só parou uma vez, no dia em que meu avô nasceu. Ele era muito exagerado, mas isso não é bom.",
+      "en": "The Great Hammer has stopped. My grandfather said it only ever stopped once, the day he was born. He exaggerated a lot, but this isn't good.",
+      "it": "Il Grande Martello si è fermato. Mio nonno diceva che si era fermato una sola volta, il giorno in cui nacque lui. Esagerava, ma non è un buon segno.",
+      "es": "El Gran Martillo se detuvo. Mi abuelo decía que solo paró una vez, el día en que él nació. Exageraba mucho, pero esto no es bueno.",
+      "ja": "大槌が止まってる。じいさんは、自分が生まれた日に一度止まっただけだと言ってた。大げさな人だったが、これはよくねえ。"
+     }
+    }
+   ]
+  }
+ ],
+ "sf_t1": [
+  {
+   "say": "aldeao",
+   "expr": "sad",
+   "text": {
+    "pt": "Doze horas por turno. Meu filho aprendeu a andar e quem me contou foi o vizinho. Diga isso ao capataz. Ele não nos ouve, mas talvez ouça um estranho.",
+    "en": "Twelve hours a shift. My son learned to walk and it was the neighbor who told me. Tell the foreman that. He won't hear us, but he may hear a stranger.",
+    "it": "Dodici ore a turno. Mio figlio ha imparato a camminare e me l'ha detto il vicino. Dillo al caposquadra. Noi non ci ascolta, ma forse un estraneo sì.",
+    "es": "Doce horas por turno. Mi hijo aprendió a caminar y me lo contó el vecino. Dígaselo al capataz. A nosotros no nos oye, pero quizá a un extraño sí.",
+    "ja": "一交代十二時間。息子が歩いたのを、隣の人から聞いたんだ。監督に伝えてくれ。俺たちの話は聞かないが、よそ者なら聞くかもしれん。"
+   }
+  },
+  {
+   "flag": "sf_t1"
+  }
+ ],
+ "sf_t2": [
+  {
+   "say": "aldea",
+   "expr": "angry",
+   "text": {
+    "pt": "A sopa esfria todo dia no mesmo horário. Eu já sirvo fria e chamo de receita. Pode contar isso ao capataz, com essas palavras.",
+    "en": "The soup goes cold every day at the same hour. I serve it cold now and call it a recipe. Tell the foreman, in those very words.",
+    "it": "La zuppa si fredda ogni giorno alla stessa ora. Ormai la servo fredda e la chiamo ricetta. Dillo al caposquadra, con queste parole.",
+    "es": "La sopa se enfría cada día a la misma hora. Ya la sirvo fría y la llamo receta. Dígaselo al capataz, con esas palabras.",
+    "ja": "スープは毎日同じ時間に冷める。もう冷たいまま出して「そういう料理」って言ってるの。監督にそのまま伝えて。"
+   }
+  },
+  {
+   "flag": "sf_t2"
+  }
+ ],
+ "sf_t3": [
+  {
+   "say": "aldea",
+   "expr": "neutral",
+   "text": {
+    "pt": "Fui eu que parei o Martelo. Tirei um pino. Está no meu bolso. Metal cansado racha, gente cansada também, e ninguém troca a gente por peça nova.",
+    "en": "I'm the one who stopped the Hammer. I pulled a pin. It's in my pocket. Tired metal cracks, so do tired people, and nobody replaces us with new parts.",
+    "it": "Sono stata io a fermare il Martello. Ho tolto un perno. È nella mia tasca. Il metallo stanco si spacca, la gente stanca anche, e nessuno ci cambia con un pezzo nuovo.",
+    "es": "Fui yo quien paró el Martillo. Le quité un perno. Está en mi bolsillo. El metal cansado se agrieta, la gente también, y nadie nos cambia por una pieza nueva.",
+    "ja": "大槌を止めたのは私。ピンを一本抜いたの。今もポケットにある。疲れた金属は割れる、人も同じ。でも人には替えの部品がない。"
+   }
+  },
+  {
+   "say": "aldea",
+   "expr": "sad",
+   "text": {
+    "pt": "Se ele prometer um dia de descanso, eu devolvo o pino.",
+    "en": "If he promises a day of rest, I'll give the pin back.",
+    "it": "Se promette un giorno di riposo, restituisco il perno.",
+    "es": "Si promete un día de descanso, devuelvo el perno.",
+    "ja": "休みの日を一日約束してくれたら、ピンは返すわ。"
+   }
+  },
+  {
+   "flag": "sf_t3"
+  }
+ ],
+ "sf_capataz": [
+  {
+   "if": {
+    "flag": "sf_premio"
+   },
+   "then": [
+    {
+     "say": "guarda",
+     "expr": "happy",
+     "text": {
+      "pt": "Hoje é dia de descanso. Eu não sei o que fazer com as mãos. Estou aprendendo.",
+      "en": "Today is a rest day. I don't know what to do with my hands. I'm learning.",
+      "it": "Oggi è giorno di riposo. Non so cosa fare con le mani. Sto imparando.",
+      "es": "Hoy es día de descanso. No sé qué hacer con las manos. Estoy aprendiendo.",
+      "ja": "今日は休みだ。手をどうしていいか分からん。練習中だ。"
+     }
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "if": [
+    {
+     "flag": "sf_t1"
+    },
+    {
+     "flag": "sf_t2"
+    },
+    {
+     "flag": "sf_t3"
+    }
+   ],
+   "then": [
+    {
+     "say": "guarda",
+     "expr": "angry",
+     "text": {
+      "pt": "O filho andou. A sopa esfriou. E o pino... foi ela?",
+      "en": "The boy walked. The soup went cold. And the pin... it was her?",
+      "it": "Il bambino ha camminato. La zuppa si è freddata. E il perno... è stata lei?",
+      "es": "El niño caminó. La sopa se enfrió. Y el perno... ¿fue ella?",
+      "ja": "息子が歩いた。スープが冷めた。それでピンは……あの人が？"
+     }
+    },
+    {
+     "say": "guarda",
+     "expr": "sad",
+     "text": {
+      "pt": "Eu também tenho uma sopa esfriando em casa. Nunca contei a ninguém. Achei que capataz não podia.",
+      "en": "I've got soup going cold at home, too. I never told anyone. I thought a foreman wasn't allowed to.",
+      "it": "Anch'io ho una zuppa che si fredda a casa. Non l'ho mai detto. Pensavo che un caposquadra non potesse.",
+      "es": "Yo también tengo una sopa enfriándose en casa. Nunca lo dije. Creí que un capataz no podía.",
+      "ja": "俺の家でもスープが冷めてる。誰にも言わなかった。監督は言っちゃいけないと思ってた。"
+     }
+    },
+    {
+     "say": "guarda",
+     "expr": "neutral",
+     "text": {
+      "pt": "Um dia de descanso por semana. Está escrito, e na pedra, que papel aqui pega fogo. Obrigado por falar alto por eles.",
+      "en": "One day of rest a week. It's in writing, in stone, since paper burns here. Thank you for speaking up for them.",
+      "it": "Un giorno di riposo a settimana. È scritto, e nella pietra, perché qui la carta brucia. Grazie di aver parlato per loro.",
+      "es": "Un día de descanso por semana. Queda escrito, y en piedra, que aquí el papel arde. Gracias por hablar por ellos.",
+      "ja": "週に一日の休み。石に刻んだ、ここじゃ紙は燃えるからな。あいつらの代わりに言ってくれて、ありがとう。"
+     }
+    },
+    {
+     "give": {
+      "item": "tomo_ancestral",
+      "count": 1
+     }
+    },
+    {
+     "flag": "sf_premio"
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "say": "guarda",
+   "expr": "angry",
+   "text": {
+    "pt": "O Grande Martelo parou e ninguém sabe por quê! Eu pergunto e todos olham para o chão. O chão está ótimo!",
+    "en": "The Great Hammer has stopped and no one knows why! I ask and they all stare at the floor. The floor is fine!",
+    "it": "Il Grande Martello si è fermato e nessuno sa perché! Chiedo e tutti guardano il pavimento. Il pavimento sta benissimo!",
+    "es": "¡El Gran Martillo paró y nadie sabe por qué! Pregunto y todos miran al suelo. ¡El suelo está perfecto!",
+    "ja": "大槌が止まったのに、誰も理由を知らん！聞けばみんな床を見る。床は何ともない！"
+   }
+  },
+  {
+   "say": "guarda",
+   "expr": "neutral",
+   "text": {
+    "pt": "Você é de fora. Pergunte na taverna, na casa dos mineradores e na forja. Talvez falem com você.",
+    "en": "You're an outsider. Ask at the tavern, the miners' house and the forge. Maybe they'll talk to you.",
+    "it": "Tu sei di fuori. Chiedi alla taverna, alla casa dei minatori e alla forgia. Forse con te parleranno.",
+    "es": "Tú eres de fuera. Pregunta en la taberna, en la casa de los mineros y en la forja. Quizá hablen contigo.",
+    "ja": "お前はよそ者だ。酒場と、鉱夫の家と、鍛冶場で聞いてみてくれ。お前になら話すかもしれん。"
+   }
+  }
+ ],
+ "sf_vendedora": [
+  {
+   "say": "aldea",
+   "expr": "happy",
+   "text": {
+    "pt": "Espetinho assado na lava! Dois segundos fica no ponto, três segundos fica lenda.",
+    "en": "Skewers grilled on lava! Two seconds is perfect, three seconds is a legend.",
+    "it": "Spiedini cotti sulla lava! Due secondi sono perfetti, tre diventano leggenda.",
+    "es": "¡Brochetas asadas en lava! Dos segundos, en su punto; tres segundos, leyenda.",
+    "ja": "溶岩焼きの串だよ！二秒で食べごろ、三秒で伝説。"
+   }
+  }
+ ],
+ "sf_menino": [
+  {
+   "say": "aldea",
+   "expr": "happy",
+   "text": {
+    "pt": "Quando o martelo batia, eu dormia. Agora está quieto e eu fico contando as batidas que não vêm.",
+    "en": "When the hammer pounded, I slept. Now it's quiet and I lie counting the beats that don't come.",
+    "it": "Quando il martello batteva, dormivo. Ora è silenzioso e conto i colpi che non arrivano.",
+    "es": "Cuando el martillo sonaba, yo dormía. Ahora está callado y cuento los golpes que no llegan.",
+    "ja": "大槌が鳴ってるときは眠れたの。今は静かで、来ない音を数えちゃう。"
+   }
+  }
+ ],
+ "sf_velho": [
+  {
+   "say": "aldeao",
+   "expr": "neutral",
+   "text": {
+    "pt": "Dizem que o norte ficou cinza de uma noite para a outra. Bigorna é cinza há duzentos anos e ninguém escreveu canção.",
+    "en": "They say the north turned gray overnight. Anvil has been gray for two hundred years and no one wrote a song.",
+    "it": "Dicono che il nord sia diventato grigio in una notte. Incudine è grigia da duecento anni e nessuno ha scritto una canzone.",
+    "es": "Dicen que el norte se volvió gris de la noche a la mañana. Yunque lleva doscientos años gris y nadie escribió una canción.",
+    "ja": "北は一晩で灰色になったそうだ。ビゴルナは二百年灰色だが、誰も歌にしてくれん。"
+   }
+  }
+ ],
+ "sf_mineiro": [
+  {
+   "say": "aldeao",
+   "expr": "neutral",
+   "text": {
+    "pt": "Mais fundo que isto a pedra fica quente e cochicha. A gente finge que não ouve. É a regra número um.",
+    "en": "Deeper than this the rock gets warm and whispers. We pretend not to hear. That's rule number one.",
+    "it": "Più a fondo la pietra scotta e sussurra. Facciamo finta di non sentire. È la regola numero uno.",
+    "es": "Más abajo la piedra se calienta y susurra. Fingimos no oír. Es la regla número uno.",
+    "ja": "これより深いと岩が熱くなって、ささやく。聞こえないふりをする。それが規則その一だ。"
+   }
+  }
+ ],
+ "sf_taverneira": [
+  {
+   "say": "aldea",
+   "expr": "happy",
+   "text": {
+    "pt": "Taverna do Pino Solto! Tem cama nos fundos, longe da lava. Razoavelmente longe.",
+    "en": "The Loose Pin Tavern! There are beds in the back, far from the lava. Reasonably far.",
+    "it": "Taverna del Perno Allentato! Ci sono letti sul retro, lontano dalla lava. Abbastanza lontano.",
+    "es": "¡Taberna del Perno Suelto! Hay camas al fondo, lejos de la lava. Razonablemente lejos.",
+    "ja": "「ゆるんだピン」亭へようこそ！奥に寝床があるよ。溶岩からは遠い。まあまあ遠い。"
+   }
+  },
+  {
+   "choice": [
+    {
+     "text": {
+      "pt": "Descansar",
+      "en": "Rest",
+      "it": "Riposare",
+      "es": "Descansar",
+      "ja": "休む"
+     },
+     "then": [
+      {
+       "fade": 0.8
+      },
+      {
+       "heal": true
+      },
+      {
+       "say": "aldea",
+       "expr": "happy",
+       "text": {
+        "pt": "Acordaram tostadinhos dos dois lados. Bom sinal.",
+        "en": "You woke up toasted on both sides. Good sign.",
+        "it": "Vi siete svegliati tostati da entrambi i lati. Buon segno.",
+        "es": "Despertaron tostaditos por ambos lados. Buena señal.",
+        "ja": "両面こんがりで起きたね。いい兆しだ。"
+       }
+      }
+     ]
+    },
+    {
+     "text": {
+      "pt": "Agora não",
+      "en": "Not now",
+      "it": "Non ora",
+      "es": "Ahora no",
+      "ja": "今はやめておく"
+     },
+     "then": []
+    }
+   ]
+  }
+ ],
+ "gm_chegada": [
+  {
+   "narrate": {
+    "pt": "Debaixo da raiz, a escuridão acende. Cogumelos maiores que casas, água cor de turquesa e um zumbido baixo, como alguém cantando de boca fechada.",
+    "en": "Beneath the root, the darkness lights up. Mushrooms larger than houses, turquoise water and a low hum, like someone singing with their mouth closed.",
+    "it": "Sotto la radice, il buio si accende. Funghi più grandi delle case, acqua turchese e un ronzio basso, come qualcuno che canta a bocca chiusa.",
+    "es": "Bajo la raíz, la oscuridad se enciende. Hongos más grandes que casas, agua turquesa y un zumbido bajo, como alguien que canta con la boca cerrada.",
+    "ja": "根の下で闇が灯った。家より大きなキノコ、青緑の水、そして誰かが口を閉じて歌うような低い響き。"
+   }
+  }
+ ],
+ "gm_c1": [
+  {
+   "narrate": {
+    "pt": "O cristal vibra e devolve uma voz de mulher: \"Dorme, que a noite é só um teto...\"",
+    "en": "The crystal hums and gives back a woman's voice: \"Sleep, for the night is just a ceiling...\"",
+    "it": "Il cristallo vibra e restituisce una voce di donna: \"Dormi, che la notte è solo un tetto...\"",
+    "es": "El cristal vibra y devuelve una voz de mujer: \"Duerme, que la noche es solo un techo...\"",
+    "ja": "水晶がふるえ、女の人の声を返した。「おやすみ、夜はただの天井よ……」"
+   }
+  },
+  {
+   "flag": "gm_c1"
+  }
+ ],
+ "gm_c2": [
+  {
+   "narrate": {
+    "pt": "O cristal repete, baixinho: \"...e cada estrela é um furinho por onde alguém olha você.\"",
+    "en": "The crystal repeats, softly: \"...and every star is a pinhole through which someone watches over you.\"",
+    "it": "Il cristallo ripete, piano: \"...e ogni stella è un forellino da cui qualcuno ti guarda.\"",
+    "es": "El cristal repite, bajito: \"...y cada estrella es un agujerito por donde alguien te mira.\"",
+    "ja": "水晶が小さく繰り返す。「……星はみんな、誰かがあなたをのぞく小さな穴」"
+   }
+  },
+  {
+   "flag": "gm_c2"
+  }
+ ],
+ "gm_c3": [
+  {
+   "narrate": {
+    "pt": "Primeiro uma risada. Depois: \"Pronto, dormiu. Fica aqui, pedra. Guarda esta para mim.\"",
+    "en": "First a laugh. Then: \"There, asleep. Stay here, stone. Keep this one for me.\"",
+    "it": "Prima una risata. Poi: \"Ecco, dorme. Resta qui, pietra. Tienimela tu.\"",
+    "es": "Primero una risa. Luego: \"Ya, se durmió. Quédate aquí, piedra. Guárdame esta.\"",
+    "ja": "まず笑い声。それから「ほら、寝た。ここにいてね、石さん。これを預かっていて」"
+   }
+  },
+  {
+   "flag": "gm_c3"
+  }
+ ],
+ "gm_menina": [
+  {
+   "if": {
+    "flag": "gm_premio"
+   },
+   "then": [
+    {
+     "say": "aldea",
+     "expr": "happy",
+     "text": {
+      "pt": "Dorme, que a noite é só um teto... Agora eu canto para os cogumelos. Eles crescem tortos, mas felizes.",
+      "en": "Sleep, for the night is just a ceiling... Now I sing to the mushrooms. They grow crooked, but happy.",
+      "it": "Dormi, che la notte è solo un tetto... Ora canto ai funghi. Crescono storti, ma felici.",
+      "es": "Duerme, que la noche es solo un techo... Ahora les canto a los hongos. Crecen torcidos, pero felices.",
+      "ja": "おやすみ、夜はただの天井よ……今はキノコに歌ってあげてるの。曲がってるけど、幸せに育つわ。"
+     }
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "if": [
+    {
+     "flag": "gm_c1"
+    },
+    {
+     "flag": "gm_c2"
+    },
+    {
+     "flag": "gm_c3"
+    }
+   ],
+   "then": [
+    {
+     "say": "aldea",
+     "expr": "surprised",
+     "text": {
+      "pt": "Um teto... furinhos... Você sabe a música. Inteira. Eu só lembrava da parte do teto.",
+      "en": "A ceiling... pinholes... You know the song. All of it. I only remembered the ceiling part.",
+      "it": "Un tetto... forellini... Conosci la canzone. Tutta. Io ricordavo solo la parte del tetto.",
+      "es": "Un techo... agujeritos... Te sabes la canción. Entera. Yo solo recordaba la parte del techo.",
+      "ja": "天井……小さな穴……歌を知ってるの？ぜんぶ？私、天井のところしか覚えてなかった。"
+     }
+    },
+    {
+     "say": "aldea",
+     "expr": "sad",
+     "text": {
+      "pt": "Era a minha mãe. Ela guardou aqui porque sabia que eu ia esquecer. Que esperta.",
+      "en": "That was my mother. She kept it here because she knew I'd forget. How clever.",
+      "it": "Era mia madre. L'ha lasciata qui perché sapeva che l'avrei dimenticata. Che furba.",
+      "es": "Era mi madre. La guardó aquí porque sabía que la olvidaría. Qué lista.",
+      "ja": "お母さんだったの。私が忘れるって知ってて、ここに預けたのね。かしこい人。"
+     }
+    },
+    {
+     "say": "aldea",
+     "expr": "happy",
+     "text": {
+      "pt": "Tome. Eu achei cavando. Você achou uma coisa melhor.",
+      "en": "Here. I found this digging. You found something better.",
+      "it": "Tieni. L'ho trovato scavando. Tu hai trovato qualcosa di meglio.",
+      "es": "Toma. Lo encontré cavando. Tú encontraste algo mejor.",
+      "ja": "これあげる。掘って見つけたの。あなたはもっといいものを見つけてくれた。"
+     }
+    },
+    {
+     "give": {
+      "item": "incenso_mana",
+      "count": 2
+     }
+    },
+    {
+     "flag": "gm_premio"
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "say": "aldea",
+   "expr": "neutral",
+   "text": {
+    "pt": "Os cristais grandes guardam a última coisa que ouviram com carinho. A maioria guarda espirro.",
+    "en": "The big crystals keep the last thing they heard with affection. Most of them keep sneezes.",
+    "it": "I cristalli grandi conservano l'ultima cosa sentita con affetto. Quasi tutti conservano starnuti.",
+    "es": "Los cristales grandes guardan lo último que oyeron con cariño. La mayoría guarda estornudos.",
+    "ja": "大きな水晶は、最後に大切に聞いたものを覚えてるの。たいていはくしゃみ。"
+   }
+  },
+  {
+   "say": "aldea",
+   "expr": "sad",
+   "text": {
+    "pt": "Minha mãe cantava aqui embaixo. Se algum deles cantar para você, vem me contar? São três: dois lá em cima e um do lado da água.",
+    "en": "My mother used to sing down here. If one of them sings to you, will you tell me? There are three: two up above and one near the water.",
+    "it": "Mia madre cantava quaggiù. Se uno di loro canta per te, vieni a dirmelo? Sono tre: due lassù e uno vicino all'acqua.",
+    "es": "Mi madre cantaba aquí abajo. Si alguno te canta, ¿vienes a contarme? Son tres: dos allá arriba y uno junto al agua.",
+    "ja": "お母さんはここで歌ってたの。水晶が歌ったら教えてくれる？三つあるの。上に二つ、水のそばに一つ。"
+   }
+  }
+ ],
+ "gm_catador": [
+  {
+   "say": "aldeao",
+   "expr": "smirk",
+   "text": {
+    "pt": "Este é comestível. Este é comestível uma vez. A diferença é o chapéu.",
+    "en": "This one's edible. This one's edible once. The difference is the cap.",
+    "it": "Questo è commestibile. Questo è commestibile una volta sola. La differenza è il cappello.",
+    "es": "Este es comestible. Este es comestible una vez. La diferencia es el sombrero.",
+    "ja": "これは食べられる。これは一度だけ食べられる。違いは傘だ。"
+   }
+  }
+ ],
+ "gm_pouso": [
+  {
+   "say": "aldeao",
+   "expr": "happy",
+   "text": {
+    "pt": "Pouso Micélia. As paredes são macias e, se ficar com fome, também.",
+    "en": "The Mycelia Lodge. The walls are soft and, if you get hungry, so much the better.",
+    "it": "Rifugio Micelia. Le pareti sono morbide e, se hai fame, tanto meglio.",
+    "es": "Posada Micelia. Las paredes son blandas y, si te da hambre, mejor.",
+    "ja": "菌糸の宿へようこそ。壁はやわらかい。腹が減ったときにも便利だ。"
+   }
+  },
+  {
+   "choice": [
+    {
+     "text": {
+      "pt": "Descansar",
+      "en": "Rest",
+      "it": "Riposare",
+      "es": "Descansar",
+      "ja": "休む"
+     },
+     "then": [
+      {
+       "fade": 0.8
+      },
+      {
+       "heal": true
+      },
+      {
+       "say": "aldeao",
+       "expr": "happy",
+       "text": {
+        "pt": "Bom dia, ou boa noite. Aqui embaixo a gente vota.",
+        "en": "Good morning, or good night. Down here we take a vote.",
+        "it": "Buongiorno, o buonanotte. Quaggiù si vota.",
+        "es": "Buenos días, o buenas noches. Aquí abajo votamos.",
+        "ja": "おはよう、それともこんばんは。ここでは多数決で決めるんだ。"
+       }
+      }
+     ]
+    },
+    {
+     "text": {
+      "pt": "Agora não",
+      "en": "Not now",
+      "it": "Non ora",
+      "es": "Ahora no",
+      "ja": "今はやめておく"
+     },
+     "then": []
+    }
+   ]
+  }
+ ],
+ "vd_chegada": [
+  {
+   "narrate": {
+    "pt": "Não há vento. Não há pássaro. A cidade inteira está de pé, cinza, limpa, com gente parada nas ruas como se esperasse alguém terminar uma frase.",
+    "en": "No wind. No birds. The whole city stands, gray and clean, with people still in the streets as if waiting for someone to finish a sentence.",
+    "it": "Niente vento. Niente uccelli. La città intera è in piedi, grigia, pulita, con gente ferma per strada come in attesa che qualcuno finisca una frase.",
+    "es": "No hay viento. No hay pájaros. La ciudad entera sigue en pie, gris, limpia, con gente quieta en las calles como si esperara que alguien terminara una frase.",
+    "ja": "風がない。鳥もいない。街はまるごと立っている。灰色で、清潔で、人々は誰かが言葉を言い終えるのを待つように、通りに立ちつくしている。"
+   }
+  },
+  {
+   "if": {
+    "party": "mira"
+   },
+   "then": [
+    {
+     "say": "mira",
+     "expr": "sad",
+     "text": {
+      "pt": "Nem um monstro. Nem eles querem ficar aqui. Falem baixo... não, esperem. Falem alto. Por favor.",
+      "en": "Not even a monster. Even they won't stay here. Keep your voices down... no, wait. Speak up. Please.",
+      "it": "Nemmeno un mostro. Neanche loro vogliono restare. Parlate piano... no, aspettate. Parlate forte. Per favore.",
+      "es": "Ni un monstruo. Ni ellos quieren quedarse. Hablen bajo... no, esperen. Hablen alto. Por favor.",
+      "ja": "魔物さえいない。あの子たちもここには居たくないのね。静かに……ううん、待って。大きな声で話して。お願い。"
+     }
+    }
+   ]
+  }
+ ],
+ "vd_b1": [
+  {
+   "if": {
+    "flag": "vd_b1"
+   },
+   "then": [
+    {
+     "narrate": {
+      "pt": "Só ficou a marca do sino no pó.",
+      "en": "Only the bell's mark remains in the dust.",
+      "it": "Resta solo l'impronta della campana nella polvere.",
+      "es": "Solo queda la marca de la campana en el polvo.",
+      "ja": "ほこりに鐘の跡だけが残っている。"
+     }
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "narrate": {
+    "pt": "Um sino pequeno entre os túmulos. Na borda: \"para acordar\".",
+    "en": "A small bell among the graves. On its rim: \"for waking\".",
+    "it": "Una piccola campana tra le tombe. Sul bordo: \"per svegliare\".",
+    "es": "Una campana pequeña entre las tumbas. En el borde: \"para despertar\".",
+    "ja": "墓のあいだに小さな鐘。縁に「目覚めのために」とある。"
+   }
+  },
+  {
+   "flag": "vd_b1"
+  }
+ ],
+ "vd_b2": [
+  {
+   "if": {
+    "flag": "vd_b2"
+   },
+   "then": [
+    {
+     "narrate": {
+      "pt": "Só ficou a marca do sino no pó.",
+      "en": "Only the bell's mark remains in the dust.",
+      "it": "Resta solo l'impronta della campana nella polvere.",
+      "es": "Solo queda la marca de la campana en el polvo.",
+      "ja": "ほこりに鐘の跡だけが残っている。"
+     }
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "narrate": {
+    "pt": "Um sino embrulhado num xale. Na borda: \"para chamar para jantar\".",
+    "en": "A bell wrapped in a shawl. On its rim: \"for calling to dinner\".",
+    "it": "Una campana avvolta in uno scialle. Sul bordo: \"per chiamare a cena\".",
+    "es": "Una campana envuelta en un chal. En el borde: \"para llamar a cenar\".",
+    "ja": "ショールに包まれた鐘。縁に「夕飯に呼ぶために」とある。"
+   }
+  },
+  {
+   "flag": "vd_b2"
+  }
+ ],
+ "vd_b3": [
+  {
+   "if": {
+    "flag": "vd_b3"
+   },
+   "then": [
+    {
+     "narrate": {
+      "pt": "Só ficou a marca do sino no pó.",
+      "en": "Only the bell's mark remains in the dust.",
+      "it": "Resta solo l'impronta della campana nella polvere.",
+      "es": "Solo queda la marca de la campana en el polvo.",
+      "ja": "ほこりに鐘の跡だけが残っている。"
+     }
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "narrate": {
+    "pt": "Um sino rachado. Na borda: \"para dizer o nome\". Ele pesa mais do que deveria.",
+    "en": "A cracked bell. On its rim: \"for saying the name\". It weighs more than it should.",
+    "it": "Una campana incrinata. Sul bordo: \"per dire il nome\". Pesa più del dovuto.",
+    "es": "Una campana agrietada. En el borde: \"para decir el nombre\". Pesa más de lo que debería.",
+    "ja": "ひびの入った鐘。縁に「名前を呼ぶために」とある。見た目より重い。"
+   }
+  },
+  {
+   "flag": "vd_b3"
+  }
+ ],
+ "vd_sineira": [
+  {
+   "if": {
+    "flag": "vd_premio"
+   },
+   "then": [
+    {
+     "say": "aldea",
+     "expr": "happy",
+     "text": {
+      "pt": "Toco três vezes por dia. Uma para acordar, uma para comer e uma só para ouvir.",
+      "en": "I ring three times a day. Once for waking, once for eating and once just to listen.",
+      "it": "Suono tre volte al giorno. Una per svegliare, una per mangiare e una solo per ascoltare.",
+      "es": "Toco tres veces al día. Una para despertar, otra para comer y otra solo para escuchar.",
+      "ja": "一日三回鳴らすの。目覚めに一回、食事に一回、あとの一回はただ聴くために。"
+     }
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "if": [
+    {
+     "flag": "vd_b1"
+    },
+    {
+     "flag": "vd_b2"
+    },
+    {
+     "flag": "vd_b3"
+    }
+   ],
+   "then": [
+    {
+     "narrate": {
+      "pt": "Ela pendura os três sinos sem dizer nada. As mãos tremem. Ela puxa a corda.",
+      "en": "She hangs the three bells without a word. Her hands shake. She pulls the rope.",
+      "it": "Appende le tre campane senza dire nulla. Le mani tremano. Tira la corda.",
+      "es": "Cuelga las tres campanas sin decir nada. Le tiemblan las manos. Tira de la cuerda.",
+      "ja": "彼女は黙って三つの鐘を吊るした。手がふるえている。そして綱を引いた。"
+     }
+    },
+    {
+     "fade": 0.8
+    },
+    {
+     "narrate": {
+      "pt": "O som desce pelas ruas como água. Uma janela abre. Alguém tosse. Alguém, lá fora, termina a frase que tinha começado há anos: \"...e aí, vamos jantar?\"",
+      "en": "The sound runs down the streets like water. A window opens. Someone coughs. Someone outside finishes a sentence begun years ago: \"...so, shall we have dinner?\"",
+      "it": "Il suono scende per le strade come acqua. Una finestra si apre. Qualcuno tossisce. Qualcuno, fuori, finisce la frase iniziata anni fa: \"...allora, ceniamo?\"",
+      "es": "El sonido baja por las calles como agua. Se abre una ventana. Alguien tose. Alguien, afuera, termina la frase que empezó hace años: \"...¿y entonces, cenamos?\"",
+      "ja": "音が水のように通りを下っていく。窓が開いた。誰かがせきをした。外で誰かが、何年も前に言いかけた言葉を言い終えた。「……で、晩ごはんにする？」"
+     }
+    },
+    {
+     "say": "aldea",
+     "expr": "happy",
+     "text": {
+      "pt": "A cinza não vai embora assim. Mas a gente vai estar acordado quando ela for. Obrigada.",
+      "en": "The ash won't leave that easily. But we'll be awake when it does. Thank you.",
+      "it": "La cenere non se ne va così. Ma saremo svegli quando accadrà. Grazie.",
+      "es": "La ceniza no se irá así como así. Pero estaremos despiertos cuando se vaya. Gracias.",
+      "ja": "灰はそう簡単には消えない。でも消えるとき、みんな起きていられる。ありがとう。"
+     }
+    },
+    {
+     "give": {
+      "item": "elixir",
+      "count": 1
+     }
+    },
+    {
+     "flag": "vd_premio"
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "say": "aldea",
+   "expr": "neutral",
+   "text": {
+    "pt": "Você... fala. Que bom. Eu falo sozinha há tanto tempo que comecei a perder a discussão.",
+    "en": "You... speak. Good. I've been talking to myself so long I started losing the argument.",
+    "it": "Tu... parli. Bene. Parlo da sola da così tanto che ho iniziato a perdere le discussioni.",
+    "es": "Tú... hablas. Qué bien. Llevo tanto hablando sola que empecé a perder la discusión.",
+    "ja": "あなた……話せるのね。よかった。ひとり言が長すぎて、自分に言い負かされはじめてたの。"
+   }
+  },
+  {
+   "say": "aldea",
+   "expr": "sad",
+   "text": {
+    "pt": "Na noite em que tudo ficou cinza, tiraram os três sinos da torre. Sem eles ninguém lembra a hora de voltar. Um está no cemitério, um nas casas do oeste e um no fim do bairro de baixo.",
+    "en": "On the night everything turned gray, the three bells were taken from the tower. Without them no one remembers when to come back. One is in the graveyard, one by the western houses and one at the edge of the lower quarter.",
+    "it": "La notte in cui tutto divenne grigio, tolsero le tre campane dalla torre. Senza, nessuno ricorda quando tornare. Una è nel cimitero, una tra le case a ovest e una in fondo al quartiere basso.",
+    "es": "La noche en que todo se volvió gris, quitaron las tres campanas de la torre. Sin ellas nadie recuerda la hora de volver. Una está en el cementerio, otra en las casas del oeste y otra al final del barrio bajo.",
+    "ja": "すべてが灰色になった夜、塔から三つの鐘が外されたの。鐘がないと、誰も帰る時刻を思い出せない。一つは墓地、一つは西の家並み、一つは下町のはずれよ。"
+   }
+  }
+ ],
+ "vd_c1": [
+  {
+   "if": {
+    "flag": "vd_premio"
+   },
+   "then": [
+    {
+     "say": "aldeao",
+     "expr": "happy",
+     "text": {
+      "pt": "Oi! Nossa, meu braço está doendo. Faz tempo que eu estava acenando?",
+      "en": "Hi! Wow, my arm hurts. Was I waving for long?",
+      "it": "Ciao! Accidenti, mi fa male il braccio. Salutavo da molto?",
+      "es": "¡Hola! Vaya, me duele el brazo. ¿Llevaba mucho saludando?",
+      "ja": "やあ！うわ、腕が痛い。ずっと手を振ってたのかな？"
+     }
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "narrate": {
+    "pt": "Um homem com a mão levantada, no meio de um aceno. Os olhos dele acompanham você, muito devagar.",
+    "en": "A man with his hand raised, mid-wave. His eyes follow you, very slowly.",
+    "it": "Un uomo con la mano alzata, a metà di un saluto. I suoi occhi ti seguono, lentissimi.",
+    "es": "Un hombre con la mano levantada, a medio saludo. Sus ojos te siguen, muy despacio.",
+    "ja": "手を上げ、あいさつの途中で止まった男。目だけが、とてもゆっくりあなたを追う。"
+   }
+  }
+ ],
+ "vd_c2": [
+  {
+   "if": {
+    "flag": "vd_premio"
+   },
+   "then": [
+    {
+     "say": "aldea",
+     "expr": "happy",
+     "text": {
+      "pt": "Pão! Era essa a palavra! Eu ia comprar pão!",
+      "en": "Bread! That was the word! I was going to buy bread!",
+      "it": "Pane! Ecco la parola! Andavo a comprare il pane!",
+      "es": "¡Pan! ¡Esa era la palabra! ¡Iba a comprar pan!",
+      "ja": "パン！その言葉よ！パンを買いに行くところだったの！"
+     }
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "narrate": {
+    "pt": "Ela segura uma cesta vazia. Os lábios se mexem, mas a palavra não sai.",
+    "en": "She holds an empty basket. Her lips move, but the word doesn't come out.",
+    "it": "Tiene un cesto vuoto. Le labbra si muovono, ma la parola non esce.",
+    "es": "Sostiene una cesta vacía. Los labios se mueven, pero la palabra no sale.",
+    "ja": "空のかごを持っている。くちびるは動くのに、言葉が出てこない。"
+   }
+  }
+ ],
+ "vd_c3": [
+  {
+   "if": {
+    "flag": "vd_premio"
+   },
+   "then": [
+    {
+     "say": "guarda",
+     "expr": "happy",
+     "text": {
+      "pt": "Posto de guarda sem ocorrências. Bom, uma ocorrência. Uma ocorrência bem grande.",
+      "en": "Guard post, nothing to report. Well, one thing. One rather large thing.",
+      "it": "Posto di guardia, nulla da segnalare. Beh, una cosa. Una cosa piuttosto grande.",
+      "es": "Puesto de guardia sin novedad. Bueno, una novedad. Una bastante grande.",
+      "ja": "警備所、異常なし。いや、一件あり。かなり大きな一件が。"
+     }
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "narrate": {
+    "pt": "Um guarda em posição. Há poeira nos ombros dele, uma poeira de anos.",
+    "en": "A guard at attention. There is dust on his shoulders, years of it.",
+    "it": "Una guardia sull'attenti. Ha polvere sulle spalle, polvere di anni.",
+    "es": "Un guardia en posición. Tiene polvo en los hombros, polvo de años.",
+    "ja": "直立したままの衛兵。肩には何年分ものほこりが積もっている。"
+   }
+  }
+ ],
+ "vd_c4": [
+  {
+   "if": {
+    "flag": "vd_premio"
+   },
+   "then": [
+    {
+     "say": "estudante",
+     "expr": "happy",
+     "text": {
+      "pt": "Eu ia escrever a última frase do meu livro. Agora tenho uma melhor.",
+      "en": "I was about to write the last line of my book. Now I have a better one.",
+      "it": "Stavo per scrivere l'ultima frase del mio libro. Ora ne ho una migliore.",
+      "es": "Iba a escribir la última frase de mi libro. Ahora tengo una mejor.",
+      "ja": "本の最後の一文を書くところだったの。今はもっといい文があるわ。"
+     }
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "narrate": {
+    "pt": "Uma estudante parada diante de uma página em branco. Uma lágrima cinza ficou no meio do caminho.",
+    "en": "A student stands before a blank page. A gray tear has stopped halfway down.",
+    "it": "Una studentessa ferma davanti a una pagina bianca. Una lacrima grigia si è fermata a metà strada.",
+    "es": "Una estudiante quieta ante una página en blanco. Una lágrima gris se quedó a medio camino.",
+    "ja": "白紙の前で止まった学生。灰色の涙が、頬の途中で止まっている。"
+   }
+  }
+ ],
+ "vd_c5": [
+  {
+   "if": {
+    "flag": "vd_premio"
+   },
+   "then": [
+    {
+     "say": "aldeao",
+     "expr": "happy",
+     "text": {
+      "pt": "Vocês ficaram até o fim! Ninguém nunca fica até o fim!",
+      "en": "You stayed until the end! No one ever stays until the end!",
+      "it": "Siete rimasti fino alla fine! Nessuno resta mai fino alla fine!",
+      "es": "¡Se quedaron hasta el final! ¡Nadie se queda nunca hasta el final!",
+      "ja": "最後まで見てくれたんですね！最後まで残る人なんていないのに！"
+     }
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "narrate": {
+    "pt": "Um ator em reverência diante de cadeiras vazias. Ele espera um aplauso há muito tempo.",
+    "en": "An actor bowing to empty seats. He has been waiting a long time for applause.",
+    "it": "Un attore inchinato davanti a sedie vuote. Aspetta un applauso da molto tempo.",
+    "es": "Un actor haciendo una reverencia ante sillas vacías. Lleva mucho tiempo esperando un aplauso.",
+    "ja": "空の客席に頭を下げる役者。ずっと拍手を待っている。"
+   }
+  }
+ ],
+ "vd_acesa": [
+  {
+   "say": "aldea",
+   "expr": "happy",
+   "text": {
+    "pt": "Entrem, está quente. Todo mundo pergunta por que esta casa não ficou cinza. Eu só não parei de fazer sopa.",
+    "en": "Come in, it's warm. Everyone asks why this house never turned gray. I just never stopped making soup.",
+    "it": "Entrate, fa caldo. Tutti chiedono perché questa casa non è diventata grigia. Io non ho mai smesso di fare la zuppa.",
+    "es": "Pasen, está calentito. Todos preguntan por qué esta casa no se volvió gris. Yo solo no dejé de hacer sopa.",
+    "ja": "お入り、暖かいよ。なぜこの家だけ灰色にならなかったのかって、みんな聞くの。スープを作るのをやめなかっただけよ。"
+   }
+  },
+  {
+   "choice": [
+    {
+     "text": {
+      "pt": "Descansar",
+      "en": "Rest",
+      "it": "Riposare",
+      "es": "Descansar",
+      "ja": "休む"
+     },
+     "then": [
+      {
+       "fade": 0.8
+      },
+      {
+       "heal": true
+      },
+      {
+       "say": "aldea",
+       "expr": "happy",
+       "text": {
+        "pt": "Levem o calor com vocês. Aqui sempre sobra um prato.",
+        "en": "Take the warmth with you. There's always a spare bowl here.",
+        "it": "Portate il calore con voi. Qui avanza sempre un piatto.",
+        "es": "Llévense el calor. Aquí siempre sobra un plato.",
+        "ja": "ぬくもりを持っておいき。ここにはいつも一皿余っているから。"
+       }
+      }
+     ]
+    },
+    {
+     "text": {
+      "pt": "Agora não",
+      "en": "Not now",
+      "it": "Non ora",
+      "es": "Ahora no",
+      "ja": "今はやめておく"
+     },
+     "then": []
+    }
+   ]
+  }
+ ]
+}

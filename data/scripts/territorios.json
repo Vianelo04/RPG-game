@@ -1,0 +1,546 @@
+{
+ "tp_chegada": [
+  {
+   "narrate": {
+    "pt": "A gôndola passa por baixo de um arco de pedra e a cidade se abre inteira: casas de todas as cores empilhadas sobre a água, sinos, roupas no varal e um cheiro de pão com maresia.",
+    "en": "The gondola slips under a stone arch and the whole city opens up: houses of every color stacked over the water, bells, laundry on the line, and the smell of bread and sea air.",
+    "it": "La gondola passa sotto un arco di pietra e la città si apre tutta: case di ogni colore ammassate sull'acqua, campane, panni stesi e odore di pane e mare.",
+    "es": "La góndola pasa bajo un arco de piedra y la ciudad se abre entera: casas de todos los colores apiladas sobre el agua, campanas, ropa tendida y olor a pan y a mar.",
+    "ja": "ゴンドラが石のアーチをくぐると、街がいっぱいに広がった。水の上に積み重なる色とりどりの家、鐘の音、洗濯物、パンと潮の香り。"
+   }
+  },
+  {
+   "if": {
+    "party": "brann"
+   },
+   "then": [
+    {
+     "say": "brann",
+     "expr": "sad",
+     "text": {
+      "pt": "Uma cidade sem chão. Que ideia excelente. Eu nado como uma bigorna, sabia?",
+      "en": "A city with no ground. What an excellent idea. I swim like an anvil, you know?",
+      "it": "Una città senza terra. Che idea eccellente. Io nuoto come un'incudine, sai?",
+      "es": "Una ciudad sin suelo. Qué idea excelente. Nado como un yunque, ¿sabías?",
+      "ja": "地面のない街か。素晴らしい考えだな。言っとくが、俺は金床みたいに泳ぐぞ。"
+     }
+    }
+   ]
+  },
+  {
+   "if": {
+    "party": "mira"
+   },
+   "then": [
+    {
+     "say": "mira",
+     "expr": "happy",
+     "text": {
+      "pt": "O arquivo daqui guarda livros que afundaram antes de mim nascer. Prometo que são só cinco minutos. Cinco minutos por livro.",
+      "en": "The archive here keeps books that sank before I was born. I promise, just five minutes. Five minutes per book.",
+      "it": "L'archivio custodisce libri affondati prima che nascessi. Prometto, solo cinque minuti. Cinque minuti a libro.",
+      "es": "El archivo guarda libros que se hundieron antes de que yo naciera. Prometo que son cinco minutos. Cinco minutos por libro.",
+      "ja": "ここの書庫には、私が生まれる前に沈んだ本があるの。約束する、たった五分だけ。一冊につき五分。"
+     }
+    }
+   ]
+  }
+ ],
+ "tp_gondoleiro_porto": [
+  {
+   "say": "marinheiro",
+   "expr": "happy",
+   "text": {
+    "pt": "Vai uma travessia até Sete Pontes? É logo depois da curva da maré. Meu barco só afundou duas vezes, e uma delas não conta.",
+    "en": "Care for a crossing to Seven Bridges? It's just past the bend of the tide. My boat has only sunk twice, and one of those doesn't count.",
+    "it": "Una traversata fino a Sette Ponti? È subito dopo la curva della marea. La mia barca è affondata solo due volte, e una non conta.",
+    "es": "¿Una travesía hasta Siete Puentes? Está justo pasando la curva de la marea. Mi barca solo se hundió dos veces, y una no cuenta.",
+    "ja": "七つ橋の街まで渡るかい？潮の曲がり角のすぐ先さ。俺の舟が沈んだのは二回だけ、しかも一回は数に入らねえ。"
+   }
+  },
+  {
+   "choice": [
+    {
+     "text": {
+      "pt": "Vamos",
+      "en": "Let's go",
+      "it": "Andiamo",
+      "es": "Vamos",
+      "ja": "行こう"
+     },
+     "then": [
+      {
+       "warp": {
+        "map": "sete_pontes",
+        "x": 15,
+        "y": 46,
+        "dir": "up"
+       }
+      }
+     ]
+    },
+    {
+     "text": {
+      "pt": "Agora não",
+      "en": "Not now",
+      "it": "Non ora",
+      "es": "Ahora no",
+      "ja": "今はやめておく"
+     },
+     "then": []
+    }
+   ]
+  }
+ ],
+ "tp_gondoleiro_volta": [
+  {
+   "say": "marinheiro",
+   "expr": "neutral",
+   "text": {
+    "pt": "De volta para Porto Lumen? Sobe com cuidado. Quem balança o barco paga a passagem dobrada.",
+    "en": "Back to Port Lumen? Step in gently. Whoever rocks the boat pays double.",
+    "it": "Si torna a Porto Lumen? Sali piano. Chi fa dondolare la barca paga doppio.",
+    "es": "¿De vuelta a Puerto Lumen? Sube con cuidado. Quien mueva la barca paga doble.",
+    "ja": "ルーメン港に戻るかい？そっと乗りな。舟を揺らしたやつは二倍払いだ。"
+   }
+  },
+  {
+   "choice": [
+    {
+     "text": {
+      "pt": "Vamos",
+      "en": "Let's go",
+      "it": "Andiamo",
+      "es": "Vamos",
+      "ja": "行こう"
+     },
+     "then": [
+      {
+       "warp": {
+        "map": "porto_lumen",
+        "x": 39,
+        "y": 27,
+        "dir": "up"
+       }
+      }
+     ]
+    },
+    {
+     "text": {
+      "pt": "Ainda não",
+      "en": "Not yet",
+      "it": "Non ancora",
+      "es": "Todavía no",
+      "ja": "まだだ"
+     },
+     "then": []
+    }
+   ]
+  }
+ ],
+ "tp_placa1": [
+  {
+   "narrate": {
+    "pt": "Primeira Ponte, do Pão. Quem a cruza com fome chega mais rápido.",
+    "en": "First Bridge, of Bread. Cross it hungry and you arrive faster.",
+    "it": "Primo Ponte, del Pane. Chi lo attraversa affamato arriva prima.",
+    "es": "Primer Puente, del Pan. Quien lo cruza con hambre llega antes.",
+    "ja": "第一の橋「パンの橋」。腹ペコで渡ると早く着く。"
+   }
+  },
+  {
+   "flag": "tp_ponte1"
+  }
+ ],
+ "tp_placa2": [
+  {
+   "narrate": {
+    "pt": "Segunda Ponte, dos Atrasados. O relógio da torre é visível daqui, para aumentar a culpa.",
+    "en": "Second Bridge, of the Late. The tower clock is visible from here, to deepen the guilt.",
+    "it": "Secondo Ponte, dei Ritardatari. Da qui si vede l'orologio della torre, per aumentare il rimorso.",
+    "es": "Segundo Puente, de los Tardones. Desde aquí se ve el reloj de la torre, para aumentar la culpa.",
+    "ja": "第二の橋「遅刻者の橋」。ここから塔の時計が見え、罪悪感が増す。"
+   }
+  },
+  {
+   "flag": "tp_ponte2"
+  }
+ ],
+ "tp_placa3": [
+  {
+   "narrate": {
+    "pt": "Terceira Ponte, a Grande. Por ela passaram três reis, um circo e uma vaca que nunca foi encontrada.",
+    "en": "Third Bridge, the Great. Three kings, a circus and a cow that was never found have crossed it.",
+    "it": "Terzo Ponte, il Grande. Vi passarono tre re, un circo e una mucca mai ritrovata.",
+    "es": "Tercer Puente, el Grande. Por él pasaron tres reyes, un circo y una vaca que nunca apareció.",
+    "ja": "第三の橋「大橋」。王が三人、サーカス、そして行方不明の牛が一頭渡った。"
+   }
+  },
+  {
+   "flag": "tp_ponte3"
+  }
+ ],
+ "tp_placa4": [
+  {
+   "narrate": {
+    "pt": "Quarta Ponte, dos Recados. Deixe um segredo na pedra. A água não conta para ninguém.",
+    "en": "Fourth Bridge, of Messages. Leave a secret in the stone. The water tells no one.",
+    "it": "Quarto Ponte, dei Messaggi. Lascia un segreto nella pietra. L'acqua non lo dice a nessuno.",
+    "es": "Cuarto Puente, de los Recados. Deja un secreto en la piedra. El agua no se lo cuenta a nadie.",
+    "ja": "第四の橋「言づての橋」。石に秘密を預けよ。水は誰にも話さない。"
+   }
+  },
+  {
+   "flag": "tp_ponte4"
+  }
+ ],
+ "tp_placa5": [
+  {
+   "narrate": {
+    "pt": "Quinta Ponte, das Despedidas. É a única em que se anda devagar.",
+    "en": "Fifth Bridge, of Farewells. It is the only one people cross slowly.",
+    "it": "Quinto Ponte, degli Addii. È l'unico che si attraversa piano.",
+    "es": "Quinto Puente, de las Despedidas. Es el único que se cruza despacio.",
+    "ja": "第五の橋「別れの橋」。人がゆっくり歩く、ただ一つの橋。"
+   }
+  },
+  {
+   "flag": "tp_ponte5"
+  }
+ ],
+ "tp_placa6": [
+  {
+   "narrate": {
+    "pt": "Sexta Ponte, dos Reencontros. Foi construída um ano depois da Quinta, pela mesma pessoa.",
+    "en": "Sixth Bridge, of Reunions. It was built a year after the Fifth, by the same person.",
+    "it": "Sesto Ponte, dei Ritrovi. Fu costruito un anno dopo il Quinto, dalla stessa persona.",
+    "es": "Sexto Puente, de los Reencuentros. Lo construyó un año después del Quinto la misma persona.",
+    "ja": "第六の橋「再会の橋」。第五の橋の一年後、同じ人の手で架けられた。"
+   }
+  },
+  {
+   "flag": "tp_ponte6"
+  }
+ ],
+ "tp_placa7": [
+  {
+   "narrate": {
+    "pt": "Oitava Ponte. Alguém riscou embaixo: \"E a sétima, cadê?\"",
+    "en": "Eighth Bridge. Someone scratched below: \"So where is the seventh?\"",
+    "it": "Ottavo Ponte. Qualcuno ha inciso sotto: \"E il settimo dov'è?\"",
+    "es": "Octavo Puente. Alguien rayó debajo: \"¿Y el séptimo, dónde está?\"",
+    "ja": "第八の橋。下に落書きがある。「七番目はどこ？」"
+   }
+  },
+  {
+   "flag": "tp_ponte7"
+  }
+ ],
+ "tp_setima": [
+  {
+   "narrate": {
+    "pt": "Uma pontezinha pintada à mão, sobre um laguinho do tamanho de um quarto. Na madeira, em letras tortas: \"Sétima Ponte. Feita pelo papai. Só passa quem sorrir.\"",
+    "en": "A tiny hand-painted bridge, over a pond the size of a bedroom. On the wood, in crooked letters: \"Seventh Bridge. Made by Daddy. Only those who smile may pass.\"",
+    "it": "Un ponticello dipinto a mano, sopra un laghetto grande come una stanza. Sul legno, in lettere storte: \"Settimo Ponte. Fatto da papà. Passa solo chi sorride.\"",
+    "es": "Un puentecito pintado a mano, sobre un estanque del tamaño de un cuarto. En la madera, con letras torcidas: \"Séptimo Puente. Lo hizo papá. Solo pasa quien sonría.\"",
+    "ja": "部屋ほどの小さな池に架かる、手塗りの小橋。木には曲がった字で「七番目の橋。パパが作った。笑った人だけ渡れます」"
+   }
+  },
+  {
+   "flag": "tp_setima_vista"
+  }
+ ],
+ "tp_velho": [
+  {
+   "if": [
+    {
+     "flag": "tp_setima_vista"
+    },
+    {
+     "flag": "tp_premio",
+     "is": false
+    }
+   ],
+   "then": [
+    {
+     "say": "aldeao",
+     "expr": "neutral",
+     "text": {
+      "pt": "Você achou a sétima. Dá para ver na sua cara.",
+      "en": "You found the seventh. It shows on your face.",
+      "it": "Hai trovato il settimo. Ti si legge in faccia.",
+      "es": "Encontraste el séptimo. Se te nota en la cara.",
+      "ja": "七番目を見つけたな。顔を見りゃ分かる。"
+     }
+    },
+    {
+     "say": "aldeao",
+     "expr": "sad",
+     "text": {
+      "pt": "Minha menina dizia que era injusto morar em Sete Pontes e não ter uma ponte dela. Então fiz uma. Os cartógrafos riram. Eu deixei o número sete vago nas placas, e nunca expliquei.",
+      "en": "My girl said it was unfair to live in Seven Bridges and not have a bridge of her own. So I made one. The mapmakers laughed. I left number seven off the plaques and never explained.",
+      "it": "La mia bambina diceva che era ingiusto vivere a Sette Ponti senza un ponte suo. Così ne feci uno. I cartografi risero. Lasciai vuoto il numero sette sulle targhe e non spiegai mai.",
+      "es": "Mi niña decía que era injusto vivir en Siete Puentes y no tener un puente propio. Así que hice uno. Los cartógrafos se rieron. Dejé vacío el número siete en las placas y nunca lo expliqué.",
+      "ja": "うちの娘が言ったんだ、七つ橋に住んでるのに自分の橋がないのは不公平だって。だから作った。地図師は笑ったよ。銘板の七番は空けたまま、わけは話してない。"
+     }
+    },
+    {
+     "say": "aldeao",
+     "expr": "happy",
+     "text": {
+      "pt": "Ela hoje constrói pontes de verdade, no norte. Manda um desenho por mês. Tome, isto me deu sorte a vida toda.",
+      "en": "She builds real bridges now, up north. Sends me a drawing every month. Here, this has brought me luck all my life.",
+      "it": "Oggi lei costruisce ponti veri, al nord. Mi manda un disegno al mese. Tieni, mi ha portato fortuna tutta la vita.",
+      "es": "Hoy ella construye puentes de verdad, en el norte. Me manda un dibujo al mes. Toma, esto me dio suerte toda la vida.",
+      "ja": "今じゃ娘は北で本物の橋を架けてる。毎月絵を送ってくれるんだ。ほら、これは一生俺に運をくれたもんだ。"
+     }
+    },
+    {
+     "give": {
+      "item": "amuleto_peregrino",
+      "count": 1
+     }
+    },
+    {
+     "flag": "tp_premio"
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "if": {
+    "flag": "tp_premio"
+   },
+   "then": [
+    {
+     "say": "aldeao",
+     "expr": "happy",
+     "text": {
+      "pt": "Se passar pela sétima de novo, sorria. É a regra.",
+      "en": "If you cross the seventh again, smile. That's the rule.",
+      "it": "Se ripassi dal settimo, sorridi. È la regola.",
+      "es": "Si vuelves a pasar por el séptimo, sonríe. Es la regla.",
+      "ja": "また七番目を渡るなら笑えよ。決まりだからな。"
+     }
+    },
+    {
+     "end": true
+    }
+   ]
+  },
+  {
+   "say": "aldeao",
+   "expr": "neutral",
+   "text": {
+    "pt": "Conte as pontes da cidade. Leia as placas. Todo mundo jura que são sete, e ninguém repara no que está faltando.",
+    "en": "Count the city's bridges. Read the plaques. Everyone swears there are seven, and no one notices what's missing.",
+    "it": "Conta i ponti della città. Leggi le targhe. Tutti giurano che sono sette, e nessuno nota cosa manca.",
+    "es": "Cuenta los puentes de la ciudad. Lee las placas. Todos juran que son siete, y nadie nota lo que falta.",
+    "ja": "街の橋を数えてみな。銘板を読むんだ。みんな七つだと言うが、何が欠けてるか誰も気づかない。"
+   }
+  }
+ ],
+ "tp_n_feirante": [
+  {
+   "say": "aldea",
+   "expr": "happy",
+   "text": {
+    "pt": "Fruta fresca! Chegou de barco, vai embora de barco, e se cair na água eu vendo como sopa!",
+    "en": "Fresh fruit! Came by boat, leaves by boat, and if it falls in the water I sell it as soup!",
+    "it": "Frutta fresca! Arrivata in barca, parte in barca, e se cade in acqua la vendo come zuppa!",
+    "es": "¡Fruta fresca! Llegó en barca, se va en barca, y si cae al agua la vendo como sopa.",
+    "ja": "新鮮な果物だよ！舟で来て舟で出ていく。水に落ちたらスープにして売るよ！"
+   }
+  }
+ ],
+ "tp_n_estudante": [
+  {
+   "say": "estudante",
+   "expr": "neutral",
+   "text": {
+    "pt": "O arquivo tem um andar inteiro debaixo d'água. O bibliotecário diz que é catalogação por profundidade.",
+    "en": "The archive has a whole floor underwater. The librarian calls it cataloging by depth.",
+    "it": "L'archivio ha un intero piano sott'acqua. Il bibliotecario la chiama catalogazione per profondità.",
+    "es": "El archivo tiene un piso entero bajo el agua. El bibliotecario lo llama catalogar por profundidad.",
+    "ja": "書庫は一階分まるごと水の下。司書さんは「深度別の分類」だって言ってる。"
+   }
+  }
+ ],
+ "tp_n_crianca": [
+  {
+   "say": "aldea",
+   "expr": "happy",
+   "text": {
+    "pt": "O gato laranja é o prefeito. O gato branco é a oposição. O escuro só aparece quando tem peixe.",
+    "en": "The orange cat is the mayor. The white cat is the opposition. The dark one only shows up for fish.",
+    "it": "Il gatto arancione è il sindaco. Quello bianco è l'opposizione. Quello scuro viene solo se c'è pesce.",
+    "es": "El gato naranja es el alcalde. El blanco es la oposición. El oscuro solo aparece si hay pescado.",
+    "ja": "オレンジの猫は市長さん。白い猫は野党。黒いのは魚があるときだけ来るの。"
+   }
+  }
+ ],
+ "tp_n_casal": [
+  {
+   "say": "aldeao",
+   "expr": "sad",
+   "text": {
+    "pt": "Marquei com ela embaixo do relógio. Faz três horas. Ou o relógio está errado, ou eu estou.",
+    "en": "I was to meet her under the clock. Three hours ago. Either the clock is wrong, or I am.",
+    "it": "Dovevo incontrarla sotto l'orologio. Tre ore fa. O sbaglia l'orologio, o sbaglio io.",
+    "es": "Quedé con ella bajo el reloj. Hace tres horas. O el reloj está mal, o lo estoy yo.",
+    "ja": "時計の下で待ち合わせたんだ。三時間前に。時計が狂ってるか、俺が間違ってるか。"
+   }
+  }
+ ],
+ "tp_n_casal2": [
+  {
+   "say": "aldea",
+   "expr": "angry",
+   "text": {
+    "pt": "Combinamos na estátua, do lado da pérgola! Três horas aqui! Homem que não sabe ouvir devia vir com legenda.",
+    "en": "We agreed on the statue, by the pergola! Three hours I've been here! A man who can't listen should come with captions.",
+    "it": "Eravamo d'accordo per la statua, vicino al pergolato! Tre ore! Un uomo che non ascolta dovrebbe avere i sottotitoli.",
+    "es": "¡Quedamos en la estatua, junto a la pérgola! ¡Tres horas aquí! Un hombre que no escucha debería venir con subtítulos.",
+    "ja": "藤棚の横の像の前って約束したの！もう三時間よ！人の話を聞かない男には字幕をつけるべきだわ。"
+   }
+  }
+ ],
+ "tp_n_marujo": [
+  {
+   "say": "marinheiro",
+   "expr": "smirk",
+   "text": {
+    "pt": "No inverno a maré sobe e entra pela porta. A gente abre a de trás e ela sai. Educação resolve tudo.",
+    "en": "In winter the tide rises and comes in the front door. We open the back one and it leaves. Good manners fix everything.",
+    "it": "D'inverno la marea sale ed entra dalla porta. Apriamo quella dietro ed esce. L'educazione risolve tutto.",
+    "es": "En invierno la marea sube y entra por la puerta. Abrimos la de atrás y se va. La educación lo resuelve todo.",
+    "ja": "冬は潮が上がって玄関から入ってくる。裏口を開けりゃ出ていくさ。礼儀がすべてを解決するんだ。"
+   }
+  }
+ ],
+ "tp_n_jardim": [
+  {
+   "say": "aldeao",
+   "expr": "neutral",
+   "text": {
+    "pt": "Daqui de cima dá para ver a cinza no horizonte, para os lados do norte. Por isso plantei tantas flores. Uma coisa de cada vez.",
+    "en": "From up here you can see the ash on the northern horizon. That's why I planted so many flowers. One thing at a time.",
+    "it": "Da quassù si vede la cenere all'orizzonte, verso nord. Per questo ho piantato tanti fiori. Una cosa alla volta.",
+    "es": "Desde aquí arriba se ve la ceniza en el horizonte, hacia el norte. Por eso planté tantas flores. Una cosa a la vez.",
+    "ja": "ここからは北の地平に灰が見える。だから花をたくさん植えたんだ。一つずつ、な。"
+   }
+  }
+ ],
+ "tp_mascareira": [
+  {
+   "say": "aldea",
+   "expr": "smirk",
+   "text": {
+    "pt": "Toda máscara aqui tem dono. Algumas ainda não sabem quem é.",
+    "en": "Every mask here has an owner. Some just don't know who yet.",
+    "it": "Ogni maschera qui ha un padrone. Alcune non sanno ancora chi sia.",
+    "es": "Cada máscara tiene dueño. Algunas aún no saben quién es.",
+    "ja": "ここの仮面にはみんな持ち主がいるの。まだ誰か知らないのもいるけどね。"
+   }
+  },
+  {
+   "say": "aldea",
+   "expr": "happy",
+   "text": {
+    "pt": "Esta sorri quando a pessoa está triste. Vende muito. Eu queria vender menos.",
+    "en": "This one smiles when its wearer is sad. It sells a lot. I wish it sold less.",
+    "it": "Questa sorride quando chi la porta è triste. Si vende molto. Vorrei venderne meno.",
+    "es": "Esta sonríe cuando quien la lleva está triste. Se vende mucho. Ojalá se vendiera menos.",
+    "ja": "これは、つけた人が悲しいときに笑う仮面。よく売れるの。もっと売れなければいいのに。"
+   }
+  }
+ ],
+ "tp_bibliotecario": [
+  {
+   "say": "estudante",
+   "expr": "neutral",
+   "text": {
+    "pt": "Fale baixo, por favor. Os livros de baixo estão dormindo há sessenta anos.",
+    "en": "Keep your voice down, please. The books below have been asleep for sixty years.",
+    "it": "Parla piano, per favore. I libri di sotto dormono da sessant'anni.",
+    "es": "Habla bajo, por favor. Los libros de abajo llevan sesenta años dormidos.",
+    "ja": "どうかお静かに。下の本たちは六十年眠っているのです。"
+   }
+  },
+  {
+   "if": {
+    "party": "mira"
+   },
+   "then": [
+    {
+     "say": "mira",
+     "expr": "surprised",
+     "text": {
+      "pt": "Eles escreveram com tinta de lula! Não borra na água. Alguém sabia que ia afundar.",
+      "en": "They wrote in squid ink! It doesn't run in water. Someone knew it would sink.",
+      "it": "Hanno scritto con inchiostro di seppia! Non sbava in acqua. Qualcuno sapeva che sarebbe affondato.",
+      "es": "¡Escribieron con tinta de calamar! No se corre en el agua. Alguien sabía que se hundiría.",
+      "ja": "イカ墨で書いてある！水でもにじまない。沈むって知ってた人がいたのよ。"
+     }
+    }
+   ]
+  }
+ ],
+ "tp_estalajadeira": [
+  {
+   "say": "aldea",
+   "expr": "happy",
+   "text": {
+    "pt": "Bem-vindos à Estalagem da Sétima Ponte! Cama seca, sopa quente, e o barulho da água é de graça.",
+    "en": "Welcome to the Seventh Bridge Inn! Dry bed, hot soup, and the sound of water is free.",
+    "it": "Benvenuti alla Locanda del Settimo Ponte! Letto asciutto, zuppa calda, e il rumore dell'acqua è gratis.",
+    "es": "¡Bienvenidos a la Posada del Séptimo Puente! Cama seca, sopa caliente, y el ruido del agua es gratis.",
+    "ja": "「七番目の橋」亭へようこそ！乾いたベッドに熱いスープ、水の音はタダだよ。"
+   }
+  },
+  {
+   "choice": [
+    {
+     "text": {
+      "pt": "Descansar",
+      "en": "Rest",
+      "it": "Riposare",
+      "es": "Descansar",
+      "ja": "休む"
+     },
+     "then": [
+      {
+       "fade": 0.8
+      },
+      {
+       "heal": true
+      },
+      {
+       "say": "aldea",
+       "expr": "happy",
+       "text": {
+        "pt": "Dormiram feito pedra. E olha que aqui pedra é coisa séria.",
+        "en": "You slept like stones. And around here, stone is serious business.",
+        "it": "Avete dormito come sassi. E qui i sassi sono una cosa seria.",
+        "es": "Durmieron como piedras. Y aquí las piedras son cosa seria.",
+        "ja": "石みたいに寝てたね。ここじゃ石は大事なもんだよ。"
+       }
+      }
+     ]
+    },
+    {
+     "text": {
+      "pt": "Só estamos olhando",
+      "en": "Just looking",
+      "it": "Diamo solo un'occhiata",
+      "es": "Solo miramos",
+      "ja": "見ているだけ"
+     },
+     "then": []
+    }
+   ]
+  }
+ ]
+}
