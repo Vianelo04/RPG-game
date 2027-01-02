@@ -342,7 +342,7 @@ static func item_row(item_id: String, count: int = -1, selected: bool = false, e
 	var it: Dictionary = Db.items.get(item_id, {})
 	var row := list_row(selected)
 	var h := hbox(6)
-	h.add_child(icon_rect(str(it.get("icon", "potion")), 16))
+	h.add_child(icon_rect(Db.item_icon(item_id), 16))
 	var nm := label(Db.item_name(item_id), FONT_SIZE, tier_color(str(it.get("tier", "common"))) if enabled else TEXT_DISABLED)
 	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	nm.clip_text = true

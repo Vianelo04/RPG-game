@@ -112,7 +112,7 @@ func buy_left(id: String) -> int:
 
 func sell_list() -> Array:
 	var out := []
-	for e in Inventory.list():
+	for e in Inventory.list(func(it, _id): return not bool(it.get("legend", false))):
 		out.append({"id": str(e["id"]), "item": e["item"], "price": sell_price(e["item"]), "count": int(e["count"])})
 	return out
 
@@ -195,7 +195,7 @@ func _build_list(list: Array) -> void:
 		var sel: bool = i == index[tab]
 		_add(K.row_bg(Rect2(x - 4, y, w + 8, K.ROW), sel, true))
 		var it: Dictionary = e["item"]
-		var ic := K.icon(str(it.get("icon", "potion")))
+		var ic := K.icon(Db.item_icon(str(e["id"])))
 		ic.position = Vector2(x, y + 1)
 		ic.size = Vector2(16, 16)
 		_add(ic)
@@ -331,7 +331,7 @@ func _build_qty() -> void:
 	var x := r.position.x + 12
 	var w := r.size.x - 24
 	_add(K.lbl(I18n.t("shop_buy") if tab == 0 else I18n.t("shop_sell"), UiKit.TEXT_DIM, Vector2(x, r.position.y + 8), w))
-	var ic := K.icon(str(e["item"].get("icon", "potion")))
+	var ic := K.icon(Db.item_icon(str(e["id"])))
 	ic.position = Vector2(x, r.position.y + 26)
 	ic.size = Vector2(16, 16)
 	_add(ic)

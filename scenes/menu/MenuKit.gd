@@ -397,8 +397,7 @@ static func roman(n: int) -> String:
 
 
 static func item_icon(item_id: String) -> String:
-	var it: Dictionary = Db.items.get(item_id, {})
-	return str(it.get("icon", "potion"))
+	return Db.item_icon(item_id)
 
 
 static func item_effect_lines(it: Dictionary) -> Array:

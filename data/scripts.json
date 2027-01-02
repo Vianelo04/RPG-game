@@ -974,6 +974,23 @@
         },
         {
          "text": {
+          "pt": "Evoluir equipamento",
+          "en": "Evolve equipment",
+          "it": "Evolvi equipaggiamento",
+          "es": "Evolucionar equipo",
+          "ja": "装備を進化させる"
+         },
+         "then": [
+          {
+           "script": "lg_oswin"
+          }
+         ],
+         "cond": {
+          "flag": "vigilia"
+         }
+        },
+        {
+         "text": {
           "pt": "Melhorar equipamento",
           "en": "Upgrade equipment",
           "it": "Potenziare equipaggiamento",
@@ -2669,6 +2686,9 @@
    }
   },
   {
+   "script": "lg_recebe"
+  },
+  {
    "questNotify": {
     "type": "talk",
     "npc": "caelum"
@@ -2852,6 +2872,9 @@
       "item": "cha_vigor",
       "count": 3
      }
+    },
+    {
+     "script": "lg_recebe"
     },
     {
      "questNotify": {
@@ -10009,6 +10032,9 @@
      }
     },
     {
+     "script": "lg_lyra"
+    },
+    {
      "heal": true
     },
     {
@@ -10022,6 +10048,9 @@
     }
    ],
    "else": [
+    {
+     "script": "lg_lyra"
+    },
     {
      "say": "lyra",
      "expr": "happy",
@@ -10564,6 +10593,9 @@
  ],
  "ev_caelum_final": [
   {
+   "legend": "final"
+  },
+  {
    "music": "boss"
   },
   {
@@ -10593,6 +10625,12 @@
     "es": "Me cuidaste cuando estaba herido. Cuidaste de Lyra cinco años. Y apagaste el cielo de mi familia. No sé odiarte, Caelum. Pero te detendré.",
     "ja": "傷ついた僕を手当てしてくれた。五年間リラの面倒を見てくれた。そして僕の家族の空を消した。あなたを憎む方法がわからないよ、カエルム。でも、止めてみせる。"
    }
+  },
+  {
+   "script": "lg_final_fala"
+  },
+  {
+   "script": "ev_varrick_caelum"
   },
   {
    "say": "caelum_herald",
@@ -10708,6 +10746,9 @@
         "es": "La ceniza se deshace en copos dorados. En el centro del santuario, Caelum está de rodillas, humano otra vez, con las manos abiertas como quien por fin suelta algo pesado.",
         "ja": "灰は金色の欠片となって崩れていく。聖域の中心で、カエルムは再び人の姿で膝をつき、重いものをやっと手放した人のように両手を開いていた。"
        }
+      },
+      {
+       "script": "lg_final_depois"
       },
       {
        "say": "caelum_herald",
@@ -11226,6 +11267,9 @@
        }
       },
       {
+       "script": "ev_varrick_epilogo"
+      },
+      {
        "narrate": {
         "pt": "Naquela noite, os seis dividem uma última mesa no cais, sob a aurora inteira. Ninguém fala muito. Não é preciso.",
         "en": "That night, the six of them share one last table on the docks, beneath the whole aurora. No one says much. There is no need.",
@@ -11381,5 +11425,26 @@
     "ja": "黒きグリフォンだ。道を登って北東の台地まで行かないと。"
    }
   }
- ]
+ ],
+ "ev_varrick_caelum": [
+  {
+   "if": {
+    "flag": "varrick_joined"
+   },
+   "then": [
+    {
+     "say": "varrick",
+     "expr": "determined",
+     "text": {
+      "pt": "Eu obedeci a essa voz por cinco anos. Hoje eu respondo.",
+      "en": "I obeyed that voice for five years. Today I answer it.",
+      "it": "Ho obbedito a quella voce per cinque anni. Oggi le rispondo.",
+      "es": "Obedecí a esa voz durante cinco años. Hoy le respondo.",
+      "ja": "五年間、あの声に従ってきた。今日は、俺が答える番だ。"
+     }
+    }
+   ]
+  }
+ ],
+ "ev_varrick_epilogo": []
 }

@@ -11,6 +11,7 @@ const FALLBACK_BATTLER := "limo_tutorial"
 var manifest: Dictionary = {}
 var _sheets: Dictionary = {}
 var _atlas: Dictionary = {}
+var _mini := {}
 var _frames: Dictionary = {}
 var _hd: Dictionary = {}
 
@@ -531,7 +532,22 @@ func tile_tall(tileset: String, name: String, variant: int = 0, frame: int = 0) 
 	return _region(files.get(ts, ""), Rect2i(i * int(size[0]), row * int(size[1]), int(size[0]), int(size[1])))
 
 
+func _item_icons() -> Dictionary:
+	if _mini.is_empty():
+		var v = JSON.parse_string(FileAccess.get_file_as_string("res://assets/items_mini.json"))
+		_mini = v if v is Dictionary else {"names": {}}
+	return _mini
+
+
+func has_item_icon(id: String) -> bool:
+	return _item_icons().get("names", {}).has(id)
+
+
 func icon(name: String) -> Texture2D:
+	if name.begins_with("item:"):
+		var at: Array = _item_icons()["names"].get(name.substr(5), [0, 0])
+		var px := int(_mini.get("size", 32))
+		return _region(str(_mini.get("file", "")), Rect2i(int(at[0]) * px, int(at[1]) * px, px, px))
 	var ic := _m("icons")
 	var names: Dictionary = ic.get("names", {})
 	var n := name if names.has(name) else ("gem" if names.has("gem") else "")

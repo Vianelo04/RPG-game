@@ -1,0 +1,42 @@
+{
+ "aren_primeiro_amanhecer": {
+  "id": "aren_primeiro_amanhecer",
+  "name": {
+   "pt": "Primeiro Amanhecer",
+   "en": "First Dawn",
+   "it": "Prima Alba",
+   "es": "Primer Amanecer",
+   "ja": "最初の夜明け"
+  },
+  "desc": {
+   "pt": "Supremo da Alvorada: {hero} ergue a espada com a força de todos e parte a noite ao meio.",
+   "en": "Dawnbringer's ultimate: {hero} raises the sword with everyone's strength and splits the night in two.",
+   "it": "La suprema di Albeggiante: {hero} alza la spada con la forza di tutti e spacca la notte in due.",
+   "es": "El supremo de Albor: {hero} alza la espada con la fuerza de todos y parte la noche en dos.",
+   "ja": "暁の聖剣の奥義。{hero}が皆の力で剣を掲げ、夜を両断する。"
+  },
+  "type": "physical",
+  "cost": {
+   "mp": 40
+  },
+  "power": 4.0,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "res",
+    "pct": 20,
+    "turns": 3,
+    "chance": 100
+   }
+  ],
+  "anim": "holy",
+  "element": "holy",
+  "maxLevel": 1,
+  "signature": true,
+  "priority": 0,
+  "ultimate_for": "aren",
+  "ultimate_weapon": "espada_alvorada"
+ }
+}

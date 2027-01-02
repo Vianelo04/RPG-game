@@ -40,7 +40,8 @@ func build() -> void:
 		var sl: String = Stats.SLOTS[i]
 		var y := 28 + i * 19
 		add(K.row_bg(Rect2(2, y, LEFT_W - 4, 18), i == slot, focused and level == "slots"))
-		var ic := K.icon(K.SLOT_ICONS.get(sl, "equip"))
+		var held := str(eq.get(sl)) if eq.get(sl) != null else ""
+		var ic := K.icon(Db.item_icon(held) if held != "" else K.SLOT_ICONS.get(sl, "equip"))
 		ic.position = Vector2(8, y + 1)
 		ic.size = Vector2(16, 16)
 		add(ic)
@@ -69,7 +70,7 @@ func build() -> void:
 		if c.get("unequip"):
 			add(K.lbl("✕ " + I18n.t("equip_unequip"), UiKit.TEXT_DIM, Vector2(8, y + 1), LEFT_W - 16))
 			continue
-		var ic := K.icon(str(c["item"].get("icon", "sword")))
+		var ic := K.icon(Db.item_icon(str(c["id"])))
 		ic.position = Vector2(8, y + 1)
 		ic.size = Vector2(16, 16)
 		ic.modulate = Color.WHITE if c["ok"] else Color(1, 1, 1, 0.4)

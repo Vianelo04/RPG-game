@@ -1,0 +1,334 @@
+{
+ "lg_recebe": [
+  {
+   "if": {
+    "legend": "owned"
+   },
+   "then": [
+    {
+     "narrate": {
+      "pt": "A espada na cintura de {hero} vibra uma vez, como quem reencontra um velho conhecido. O monge desvia os olhos.",
+      "en": "The sword at {hero}'s side hums once, as if meeting an old acquaintance. The monk looks away.",
+      "it": "La spada al fianco di {hero} vibra una volta, come chi ritrova un vecchio conoscente. Il monaco distoglie lo sguardo.",
+      "es": "La espada en la cintura de {hero} vibra una vez, como quien reencuentra a un viejo conocido. El monje aparta la mirada.",
+      "ja": "{hero}の腰の剣が一度だけ震えた。旧知の者に再会したかのように。修道士は目をそらした。"
+     }
+    },
+    {
+     "flag": "vigilia"
+    }
+   ],
+   "else": [
+    {
+     "narrate": {
+      "pt": "O monge desata das costas um embrulho comprido, amarrado com cordão de oração. Dentro há uma espada sem brilho, da cor de um céu nublado.",
+      "en": "The monk unties a long bundle from his back, bound with prayer cord. Inside is a lightless sword, the colour of an overcast sky.",
+      "it": "Il monaco slega dalla schiena un lungo fagotto, legato con un cordone da preghiera. Dentro c'è una spada senza luce, del colore di un cielo coperto.",
+      "es": "El monje desata de su espalda un bulto largo, atado con cordón de oración. Dentro hay una espada sin brillo, del color de un cielo nublado.",
+      "ja": "修道士は背中から、祈りの紐で縛られた長い包みを下ろした。中には、曇り空の色をした輝きのない剣があった。"
+     }
+    },
+    {
+     "say": "caelum",
+     "expr": "sad",
+     "text": {
+      "pt": "E leve isto também. Chama-se Vigília. Pertenceu a um guardião que falhou. Há cinco anos ela não brilha para ninguém.",
+      "en": "And take this too. Its name is Vigil. It belonged to a guardian who failed. For five years it has shone for no one.",
+      "it": "E prendi anche questa. Si chiama Vigilia. Apparteneva a un guardiano che ha fallito. Da cinque anni non brilla per nessuno.",
+      "es": "Y llévate esto también. Se llama Vigilia. Perteneció a un guardián que falló. Hace cinco años que no brilla para nadie.",
+      "ja": "これも持っていきなさい。名は「宵守り」。しくじった守り手のものです。五年の間、誰のためにも輝いていない。"
+     }
+    },
+    {
+     "say": "aren",
+     "expr": "surprised",
+     "text": {
+      "pt": "Uma espada? Eu não posso aceitar. Eu mal sei segurar a que o Mestre Oswin consertou.",
+      "en": "A sword? I can't accept it. I barely know how to hold the one Master Oswin mended.",
+      "it": "Una spada? Non posso accettarla. So a malapena tenere quella che ha riparato Mastro Oswin.",
+      "es": "¿Una espada? No puedo aceptarla. Apenas sé sostener la que arregló el Maestro Oswin.",
+      "ja": "剣？受け取れません。オズウィン親方が直してくれた剣だって、ろくに握れないのに。"
+     }
+    },
+    {
+     "say": "caelum",
+     "expr": "neutral",
+     "text": {
+      "pt": "Uma lâmina que ninguém segura é só um peso, e eu já carreguei esse tempo demais. Nas suas mãos, talvez ela ainda sirva para alguma coisa.",
+      "en": "A blade no one holds is only a weight, and I have carried this one far too long. In your hands, perhaps it can still be of some use.",
+      "it": "Una lama che nessuno impugna è solo un peso, e io ho portato questo troppo a lungo. Nelle tue mani, forse può ancora servire a qualcosa.",
+      "es": "Una hoja que nadie empuña es solo un peso, y yo ya cargué este demasiado tiempo. En tus manos, quizá todavía sirva de algo.",
+      "ja": "誰も握らぬ刃は、ただの重荷です。私はもう長く背負いすぎた。あなたの手でなら、まだ何かの役に立つかもしれない。"
+     }
+    },
+    {
+     "legend": "grant"
+    },
+    {
+     "narrate": {
+      "pt": "Quando {hero} fecha a mão no cabo, a lâmina solta um zumbido baixo, quase uma nota. No aço há metade de uma frase gravada: \"Aquele que segura a luz...\" O resto está apagado.",
+      "en": "When {hero} closes a hand around the hilt, the blade gives a low hum, almost a note. Half a phrase is engraved on the steel: \"The one who holds the light...\" The rest is worn away.",
+      "it": "Quando {hero} stringe l'elsa, la lama emette un ronzio basso, quasi una nota. Sull'acciaio è incisa mezza frase: \"Chi regge la luce...\" Il resto è cancellato.",
+      "es": "Cuando {hero} cierra la mano en la empuñadura, la hoja suelta un zumbido bajo, casi una nota. En el acero hay media frase grabada: \"Quien sostiene la luz...\" El resto está borrado.",
+      "ja": "{hero}が柄を握ると、刃が低く唸った。ほとんど音符のように。鋼には途切れた一文が刻まれている。「光を抱く者は……」残りは消えていた。"
+     }
+    },
+    {
+     "say": "caelum",
+     "expr": "surprised",
+     "text": {
+      "pt": "Ela... fez um som? Deve ter sido o vento. Mostre-a a um bom ferreiro, {hero}. Espadas antigas mudam devagar.",
+      "en": "Did it... make a sound? It must have been the wind. Show it to a good smith, {hero}. Old swords change slowly.",
+      "it": "Ha... emesso un suono? Sarà stato il vento. Mostrala a un buon fabbro, {hero}. Le spade antiche cambiano lentamente.",
+      "es": "¿Ha... hecho un sonido? Habrá sido el viento. Muéstrasela a un buen herrero, {hero}. Las espadas antiguas cambian despacio.",
+      "ja": "今……音がしましたか？きっと風でしょう。腕のいい鍛冶屋に見せなさい、{hero}。古い剣はゆっくりと変わるものです。"
+     }
+    },
+    {
+     "flag": "vigilia"
+    },
+    {
+     "journal": "j_vigilia"
+    },
+    {
+     "quest": "sq_vigilia"
+    },
+    {
+     "tutorial": "legend_sword"
+    }
+   ]
+  }
+ ],
+ "lg_resgate": [
+  {
+   "narrate": {
+    "pt": "Preso à mochila de {hero} há um embrulho comprido, amarrado com cordão de oração, que ninguém lembra de ter visto antes. Um bilhete diz: \"Vigília pertenceu a um guardião que falhou. Talvez em suas mãos ainda sirva. C.\"",
+    "en": "Tied to {hero}'s pack is a long bundle, bound with prayer cord, that no one remembers seeing before. A note reads: \"Vigil belonged to a guardian who failed. Perhaps in your hands it can still serve. C.\"",
+    "it": "Legato allo zaino di {hero} c'è un lungo fagotto, stretto da un cordone da preghiera, che nessuno ricorda di aver visto prima. Un biglietto dice: \"Vigilia apparteneva a un guardiano che ha fallito. Forse nelle tue mani può ancora servire. C.\"",
+    "es": "Atado a la mochila de {hero} hay un bulto largo, con cordón de oración, que nadie recuerda haber visto antes. Una nota dice: \"Vigilia perteneció a un guardián que falló. Quizá en tus manos todavía sirva. C.\"",
+    "ja": "{hero}の荷物に、祈りの紐で縛られた長い包みが結ばれていた。誰も見た覚えがない。書き置きにはこうある。「宵守りは、しくじった守り手の剣。あなたの手でなら、まだ役に立つかもしれない。C」"
+   }
+  },
+  {
+   "legend": "grant"
+  },
+  {
+   "narrate": {
+    "pt": "Quando {hero} fecha a mão no cabo, a lâmina solta um zumbido baixo, quase uma nota. No aço há metade de uma frase gravada: \"Aquele que segura a luz...\" O resto está apagado.",
+    "en": "When {hero} closes a hand around the hilt, the blade gives a low hum, almost a note. Half a phrase is engraved on the steel: \"The one who holds the light...\" The rest is worn away.",
+    "it": "Quando {hero} stringe l'elsa, la lama emette un ronzio basso, quasi una nota. Sull'acciaio è incisa mezza frase: \"Chi regge la luce...\" Il resto è cancellato.",
+    "es": "Cuando {hero} cierra la mano en la empuñadura, la hoja suelta un zumbido bajo, casi una nota. En el acero hay media frase grabada: \"Quien sostiene la luz...\" El resto está borrado.",
+    "ja": "{hero}が柄を握ると、刃が低く唸った。ほとんど音符のように。鋼には途切れた一文が刻まれている。「光を抱く者は……」残りは消えていた。"
+   }
+  },
+  {
+   "flag": "vigilia"
+  },
+  {
+   "journal": "j_vigilia"
+  },
+  {
+   "quest": "sq_vigilia"
+  },
+  {
+   "tutorial": "legend_sword"
+  }
+ ],
+ "lg_resgate_final": [
+  {
+   "narrate": {
+    "pt": "Entre as coisas trazidas do Santuário há uma espada que brilha como o amanhecer. Era a Vigília de Caelum. Na mão de {hero}, ela diz o nome verdadeiro: Alvorada.",
+    "en": "Among the things brought back from the Sanctuary is a sword that glows like daybreak. It was Caelum's Vigil. In {hero}'s hand, it speaks its true name: Dawnbringer.",
+    "it": "Tra le cose riportate dal Santuario c'è una spada che brilla come l'alba. Era la Vigilia di Caelum. Nella mano di {hero}, dice il suo vero nome: Albeggiante.",
+    "es": "Entre las cosas traídas del Santuario hay una espada que brilla como el amanecer. Era la Vigilia de Caelum. En la mano de {hero}, dice su verdadero nombre: Albor.",
+    "ja": "聖域から持ち帰った品の中に、夜明けのように輝く剣があった。カエルムの「宵守り」だ。{hero}の手の中で、剣は真の名を告げる。「暁の聖剣」と。"
+   }
+  },
+  {
+   "legend": "awaken"
+  },
+  {
+   "journal": "j_alvorada"
+  }
+ ],
+ "lg_oswin": [
+  {
+   "if": {
+    "flag": "lg_oswin_viu",
+    "is": false
+   },
+   "then": [
+    {
+     "say": "oswin",
+     "expr": "surprised",
+     "text": {
+      "pt": "Onde arranjou isso? ...Não tem marca de martelo. Nenhuma. Parece que alguém cantou até o aço tomar forma.",
+      "en": "Where did you get that? ...There's no hammer mark on it. Not one. It's as if someone sang until the steel took shape.",
+      "it": "Dove l'hai presa? ...Non c'è un segno di martello. Nessuno. Sembra che qualcuno abbia cantato finché l'acciaio ha preso forma.",
+      "es": "¿De dónde sacaste eso? ...No tiene marcas de martillo. Ninguna. Parece que alguien cantó hasta que el acero tomó forma.",
+      "ja": "どこで手に入れた？……槌の跡がない。ひとつもだ。まるで、鋼が形になるまで誰かが歌い続けたようだ。"
+     }
+    },
+    {
+     "say": "oswin",
+     "expr": "neutral",
+     "text": {
+      "pt": "Eu posso abrir o fio, mas não mando nela. Ela só muda quando você muda. Volte depois de cada coisa grande que enfrentar, e traga minério.",
+      "en": "I can open the edge, but I don't command it. It only changes when you change. Come back after every big thing you face, and bring ore.",
+      "it": "Posso aprire il filo, ma non la comando. Cambia solo quando cambi tu. Torna dopo ogni grande prova, e porta minerale.",
+      "es": "Puedo abrirle el filo, pero no mando en ella. Solo cambia cuando tú cambias. Vuelve después de cada cosa grande que enfrentes, y trae mineral.",
+      "ja": "刃を開いてはやれるが、従わせることはできん。お前が変わった時だけ、こいつも変わる。大きな戦いのたびに戻ってこい。鉱石も忘れるな。"
+     }
+    },
+    {
+     "say": "oswin",
+     "expr": "neutral",
+     "text": {
+      "pt": "E o mesmo fogo serve para o resto do seu grupo. Quando uma peça chega a +3, ela já deu tudo o que tinha. Aí eu a transformo em outra melhor.",
+      "en": "And the same fire works for the rest of your group. When a piece reaches +3, it has given all it had. Then I turn it into a better one.",
+      "it": "E lo stesso fuoco vale per il resto del gruppo. Quando un pezzo arriva a +3, ha dato tutto. Allora lo trasformo in uno migliore.",
+      "es": "Y el mismo fuego sirve para el resto de tu grupo. Cuando una pieza llega a +3, ya dio todo lo que tenía. Entonces la transformo en otra mejor.",
+      "ja": "同じ火は仲間の装備にも使える。+3になった品は力を出し切っている。そこから、もっと上の品に生まれ変わらせてやる。"
+     }
+    },
+    {
+     "flag": "lg_oswin_viu"
+    }
+   ]
+  },
+  {
+   "legend": "forge",
+   "who": "oswin"
+  }
+ ],
+ "lg_lyra": [
+  {
+   "if": [
+    {
+     "flag": "vigilia"
+    },
+    {
+     "flag": "vigilia_canto",
+     "is": false
+    }
+   ],
+   "then": [
+    {
+     "say": "lyra",
+     "expr": "surprised",
+     "text": {
+      "pt": "{hero}... essa espada. Onde você a conseguiu?",
+      "en": "{hero}... that sword. Where did you get it?",
+      "it": "{hero}... quella spada. Dove l'hai presa?",
+      "es": "{hero}... esa espada. ¿Dónde la conseguiste?",
+      "ja": "{hero}……その剣、どこで手に入れたの？"
+     }
+    },
+    {
+     "say": "aren",
+     "expr": "neutral",
+     "text": {
+      "pt": "O Caelum me deu, na trilha. Disse que era de um guardião que falhou.",
+      "en": "Caelum gave it to me, on the trail. He said it belonged to a guardian who failed.",
+      "it": "Me l'ha data Caelum, sul sentiero. Disse che era di un guardiano che aveva fallito.",
+      "es": "Me la dio Caelum, en el sendero. Dijo que era de un guardián que falló.",
+      "ja": "カエルムが小道でくれたんだ。しくじった守り手のものだって。"
+     }
+    },
+    {
+     "say": "lyra",
+     "expr": "sad",
+     "text": {
+      "pt": "É dele, {hero}. Vigília é a espada do sétimo guardião. Era a mais clara de todas, e se calou na noite em que ele apagou o céu.",
+      "en": "It's his, {hero}. Vigil is the seventh guardian's sword. It was the brightest of them all, and it went silent the night he put out the sky.",
+      "it": "È sua, {hero}. Vigilia è la spada del settimo guardiano. Era la più luminosa di tutte, e tacque la notte in cui lui spense il cielo.",
+      "es": "Es suya, {hero}. Vigilia es la espada del séptimo guardián. Era la más clara de todas, y calló la noche en que él apagó el cielo.",
+      "ja": "それは彼の剣よ、{hero}。宵守りは七人目の守り手の剣。どの剣より明るかったのに、彼が空を消した夜に黙ってしまった。"
+     }
+    },
+    {
+     "say": "aren",
+     "expr": "surprised",
+     "text": {
+      "pt": "Ele me deu a própria espada? Por que faria isso?",
+      "en": "He gave me his own sword? Why would he do that?",
+      "it": "Mi ha dato la sua stessa spada? Perché mai?",
+      "es": "¿Me dio su propia espada? ¿Por qué haría eso?",
+      "ja": "自分の剣を俺に？どうしてそんなことを？"
+     }
+    },
+    {
+     "say": "lyra",
+     "expr": "neutral",
+     "text": {
+      "pt": "Talvez por achar que ela morreu. Talvez porque uma parte dele queira ser impedida. Mas ela não morreu. Está esperando, e eu não sei o quê.",
+      "en": "Maybe because he thinks it died. Maybe because a part of him wants to be stopped. But it didn't die. It's waiting, and I don't know for what.",
+      "it": "Forse perché crede che sia morta. Forse perché una parte di lui vuole essere fermata. Ma non è morta. Sta aspettando, e io non so cosa.",
+      "es": "Quizá porque cree que murió. Quizá porque una parte de él quiere que lo detengan. Pero no murió. Está esperando, y yo no sé qué.",
+      "ja": "死んだと思っているのかも。止めてほしいと、心のどこかで願っているのかも。でも剣は死んでない。待っているの。何をかは、わからないけど。"
+     }
+    },
+    {
+     "say": "lyra",
+     "expr": "happy",
+     "text": {
+      "pt": "Deixe eu cantar o resto da música para ela. Um bom ferreiro faz o que faltar.",
+      "en": "Let me sing it the rest of the song. A good smith can do what's left.",
+      "it": "Lascia che le canti il resto della canzone. Un buon fabbro farà ciò che manca.",
+      "es": "Déjame cantarle el resto de la canción. Un buen herrero hará lo que falte.",
+      "ja": "歌の続きを、この剣に歌わせて。残りは腕のいい鍛冶屋がしてくれるわ。"
+     }
+    },
+    {
+     "sfx": "magic"
+    },
+    {
+     "flag": "vigilia_canto"
+    },
+    {
+     "journal": "j_vigilia_dono"
+    }
+   ]
+  }
+ ],
+ "lg_final_fala": [
+  {
+   "say": "caelum_herald",
+   "expr": "sad",
+   "text": {
+    "pt": "Você ainda a carrega. Vigília foi minha, {hero}. Morreu na minha mão na noite em que apaguei o céu. Eu a dei a você porque uma espada morta não pode me deter.",
+    "en": "You still carry it. Vigil was mine, {hero}. It died in my hand the night I put out the sky. I gave it to you because a dead sword cannot stop me.",
+    "it": "La porti ancora. Vigilia era mia, {hero}. È morta nella mia mano la notte in cui spensi il cielo. Te l'ho data perché una spada morta non può fermarmi.",
+    "es": "Todavía la llevas. Vigilia fue mía, {hero}. Murió en mi mano la noche en que apagué el cielo. Te la di porque una espada muerta no puede detenerme.",
+    "ja": "まだ持っていたのですね。宵守りは私の剣でした、{hero}。空を消した夜、この手の中で死んだ。あなたに渡したのは、死んだ剣に私は止められないからです。"
+   }
+  },
+  {
+   "say": "aren",
+   "expr": "determined",
+   "text": {
+    "pt": "Então por que você se assustou quando ela cantou?",
+    "en": "Then why were you startled when it sang?",
+    "it": "Allora perché ti sei spaventato quando ha cantato?",
+    "es": "Entonces, ¿por qué te asustaste cuando cantó?",
+    "ja": "じゃあ、この剣が歌った時、どうして驚いたんだ？"
+   }
+  }
+ ],
+ "lg_final_depois": [
+  {
+   "say": "caelum_herald",
+   "expr": "surprised",
+   "text": {
+    "pt": "Vigília... Eu a segurei a vida inteira e nunca a vi brilhar assim. Eu a segurava sozinho.",
+    "en": "Vigil... I held it my whole life and never saw it shine like that. I held it alone.",
+    "it": "Vigilia... L'ho tenuta per tutta la vita e non l'ho mai vista brillare così. La tenevo da solo.",
+    "es": "Vigilia... La sostuve toda la vida y nunca la vi brillar así. La sostenía solo.",
+    "ja": "宵守り……生涯握っていたのに、あんな輝きは一度も見たことがない。私は、ひとりで握っていた。"
+   }
+  },
+  {
+   "journal": "j_alvorada"
+  }
+ ]
+}

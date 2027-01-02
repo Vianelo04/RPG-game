@@ -1907,7 +1907,7 @@ func open_chest(c: Dictionary) -> void:
 	if item != null and str(item) != "":
 		var n := maxi(1, int(c.get("count", 1)))
 		Inventory.add(str(item), n)
-		Toast.push(I18n.t("got_item", {"item": Db.item_name(str(item)), "n": n}), Db.tier_color(str(Db.item(str(item)).get("tier", "common"))), str(Db.item(str(item)).get("icon", "bag")))
+		Toast.push(I18n.t("got_item", {"item": Db.item_name(str(item)), "n": n}), Db.tier_color(str(Db.item(str(item)).get("tier", "common"))), Db.item_icon(str(item), "bag"))
 		lines.append({"text": I18n.t("world_found_item", {"item": Db.item_name(str(item)), "n": n})})
 		Quests.notify({"type": "collect", "item": str(item)})
 		Sfx.play("confirm")

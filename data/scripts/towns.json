@@ -1395,6 +1395,24 @@
      ]
     },
     {
+     "text": {
+      "pt": "Evoluir equipamento",
+      "en": "Evolve equipment",
+      "it": "Evolvi equipaggiamento",
+      "es": "Evolucionar equipo",
+      "ja": "装備を進化させる"
+     },
+     "then": [
+      {
+       "legend": "forge",
+       "who": "durval"
+      }
+     ],
+     "cond": {
+      "flag": "vigilia"
+     }
+    },
+    {
      "text": "tw_ch_browse",
      "then": [
       {

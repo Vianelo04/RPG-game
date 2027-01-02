@@ -1,0 +1,246 @@
+{
+ "vigilia_1": {
+  "id": "vigilia_1",
+  "kind": "weapon",
+  "category": "equipamento",
+  "tier": "superrare",
+  "price": 0,
+  "sell": 0,
+  "icon": "sword",
+  "stats": {
+   "atk": 10,
+   "mag": 2,
+   "crit": 1
+  },
+  "req": {
+   "level": 1
+  },
+  "wtype": "sword",
+  "legend": true,
+  "owner": "aren",
+  "name": {
+   "pt": "Vigília",
+   "en": "Vigil",
+   "it": "Vigilia",
+   "es": "Vigilia",
+   "ja": "宵守りの剣"
+  },
+  "desc": {
+   "pt": "A espada sem brilho que o Irmão Caelum entregou na trilha. No aço resta meia frase: \"Aquele que segura a luz...\"",
+   "en": "The lightless sword Brother Caelum handed over on the trail. Half a phrase remains on the steel: \"The one who holds the light...\"",
+   "it": "La spada senza luce che Fratello Caelum consegnò sul sentiero. Sull'acciaio resta mezza frase: \"Chi regge la luce...\"",
+   "es": "La espada sin brillo que el Hermano Caelum entregó en el sendero. En el acero queda media frase: \"Quien sostiene la luz...\"",
+   "ja": "カエルム修道士が小道で手渡した、輝きのない剣。刃には途切れた一文が残る。「光を抱く者は……」"
+  }
+ },
+ "vigilia_2": {
+  "id": "vigilia_2",
+  "kind": "weapon",
+  "category": "equipamento",
+  "tier": "superrare",
+  "price": 0,
+  "sell": 0,
+  "icon": "sword",
+  "stats": {
+   "atk": 18,
+   "mag": 7,
+   "crit": 2
+  },
+  "req": {
+   "level": 1
+  },
+  "wtype": "sword",
+  "legend": true,
+  "owner": "aren",
+  "name": {
+   "pt": "Vigília Afiada",
+   "en": "Keen Vigil",
+   "it": "Vigilia Affilata",
+   "es": "Vigilia Afilada",
+   "ja": "研がれし宵守り"
+  },
+  "desc": {
+   "pt": "A cinza saiu do fio. Quando ninguém fala, dá para ouvir a lâmina cantarolar.",
+   "en": "The ash is gone from its edge. When no one speaks, you can hear the blade humming.",
+   "it": "La cenere è sparita dal filo. Quando nessuno parla, si sente la lama canticchiare.",
+   "es": "La ceniza salió del filo. Cuando nadie habla, se oye tararear a la hoja.",
+   "ja": "刃から灰が落ちた。誰も話さない時、剣の小さな鼻歌が聞こえる。"
+  }
+ },
+ "vigilia_3": {
+  "id": "vigilia_3",
+  "kind": "weapon",
+  "category": "equipamento",
+  "tier": "superrare",
+  "price": 0,
+  "sell": 0,
+  "icon": "sword",
+  "stats": {
+   "atk": 27,
+   "mag": 11,
+   "crit": 3
+  },
+  "req": {
+   "level": 1
+  },
+  "wtype": "sword",
+  "legend": true,
+  "owner": "aren",
+  "name": {
+   "pt": "Vigília de Cristal",
+   "en": "Crystal Vigil",
+   "it": "Vigilia di Cristallo",
+   "es": "Vigilia de Cristal",
+   "ja": "水晶の宵守り"
+  },
+  "desc": {
+   "pt": "O aço ficou claro como as cavernas. No reflexo, às vezes, aparecem pessoas que não estão ali.",
+   "en": "The steel turned clear as the caverns. Sometimes its reflection shows people who are not there.",
+   "it": "L'acciaio è diventato limpido come le caverne. A volte nel riflesso appaiono persone che non ci sono.",
+   "es": "El acero quedó claro como las cavernas. A veces el reflejo muestra personas que no están allí.",
+   "ja": "鋼は洞窟のように澄んだ。時折、そこにいない人々が刃に映る。"
+  }
+ },
+ "vigilia_4": {
+  "id": "vigilia_4",
+  "kind": "weapon",
+  "category": "equipamento",
+  "tier": "legendary",
+  "price": 0,
+  "sell": 0,
+  "icon": "sword",
+  "stats": {
+   "atk": 34,
+   "mag": 14,
+   "crit": 4,
+   "res": 3
+  },
+  "req": {
+   "level": 1
+  },
+  "wtype": "sword",
+  "legend": true,
+  "owner": "aren",
+  "name": {
+   "pt": "Vigília dos Três Céus",
+   "en": "Vigil of Three Skies",
+   "it": "Vigilia dei Tre Cieli",
+   "es": "Vigilia de los Tres Cielos",
+   "ja": "三天の宵守り"
+  },
+  "desc": {
+   "pt": "Guarda um pouco da luz dos três fragmentos. Pesa menos do que deveria.",
+   "en": "It keeps a little of the light of the three fragments. It weighs less than it should.",
+   "it": "Custodisce un po' della luce dei tre frammenti. Pesa meno di quanto dovrebbe.",
+   "es": "Guarda algo de la luz de los tres fragmentos. Pesa menos de lo que debería.",
+   "ja": "三つの欠片の光をわずかに宿す。見た目よりずっと軽い。"
+  }
+ },
+ "vigilia_5": {
+  "id": "vigilia_5",
+  "kind": "weapon",
+  "category": "equipamento",
+  "tier": "legendary",
+  "price": 0,
+  "sell": 0,
+  "icon": "sword",
+  "stats": {
+   "atk": 38,
+   "mag": 17,
+   "crit": 5,
+   "res": 5
+  },
+  "req": {
+   "level": 1
+  },
+  "wtype": "sword",
+  "legend": true,
+  "owner": "aren",
+  "name": {
+   "pt": "Vigília Estelar",
+   "en": "Stellar Vigil",
+   "it": "Vigilia Stellare",
+   "es": "Vigilia Estelar",
+   "ja": "星鉄の宵守り"
+  },
+  "desc": {
+   "pt": "Reforçada com ferro estelar pela Tova. Segundo ela, a espada está prendendo a respiração.",
+   "en": "Reinforced with star iron by Tova. According to her, the sword is holding its breath.",
+   "it": "Rinforzata con ferro stellare da Tova. Secondo lei, la spada sta trattenendo il respiro.",
+   "es": "Reforzada con hierro estelar por Tova. Según ella, la espada está conteniendo la respiración.",
+   "ja": "トーヴァが星鉄で鍛え直した。彼女いわく、剣は息をひそめている。"
+  }
+ },
+ "vigilia_6": {
+  "id": "vigilia_6",
+  "kind": "weapon",
+  "category": "equipamento",
+  "tier": "legendary",
+  "price": 0,
+  "sell": 0,
+  "icon": "sword",
+  "stats": {
+   "atk": 46,
+   "mag": 23,
+   "crit": 6,
+   "res": 8,
+   "spd": 2
+  },
+  "req": {
+   "level": 1
+  },
+  "wtype": "sword",
+  "legend": true,
+  "owner": "aren",
+  "name": {
+   "pt": "Vigília Cantante",
+   "en": "Singing Vigil",
+   "it": "Vigilia Cantante",
+   "es": "Vigilia Cantora",
+   "ja": "歌う宵守り"
+  },
+  "desc": {
+   "pt": "Conhece a canção de Lyra inteira. Quase acordou uma vez. Ainda falta alguma coisa.",
+   "en": "It knows all of Lyra's song. It almost woke once. Something is still missing.",
+   "it": "Conosce tutta la canzone di Lyra. Una volta si è quasi svegliata. Manca ancora qualcosa.",
+   "es": "Conoce entera la canción de Lyra. Una vez casi despertó. Todavía falta algo.",
+   "ja": "リラの歌をすべて知っている。一度だけ目覚めかけた。まだ何かが足りない。"
+  }
+ },
+ "espada_alvorada": {
+  "id": "espada_alvorada",
+  "kind": "weapon",
+  "category": "equipamento",
+  "tier": "divine",
+  "price": 0,
+  "sell": 0,
+  "icon": "sword",
+  "stats": {
+   "atk": 70,
+   "mag": 42,
+   "crit": 10,
+   "spd": 6,
+   "res": 12
+  },
+  "req": {
+   "level": 1
+  },
+  "wtype": "sword",
+  "legend": true,
+  "owner": "aren",
+  "name": {
+   "pt": "Alvorada, a Espada Eterna",
+   "en": "Dawnbringer",
+   "it": "Albeggiante, la Spada Eterna",
+   "es": "Albor, la Espada Eterna",
+   "ja": "暁の聖剣"
+  },
+  "desc": {
+   "pt": "O nome verdadeiro da Vigília. No aço, a frase inteira: \"Aquele que segura a luz não deve segurá-la sozinho.\"",
+   "en": "The true name of Vigil. On the steel, the whole phrase: \"The one who holds the light must not hold it alone.\"",
+   "it": "Il vero nome di Vigilia. Sull'acciaio, la frase intera: \"Chi regge la luce non deve reggerla da solo.\"",
+   "es": "El verdadero nombre de Vigilia. En el acero, la frase entera: \"Quien sostiene la luz no debe sostenerla solo.\"",
+   "ja": "宵守りの剣の真の名。刃には全文が刻まれている。「光を抱く者は、ひとりで抱いてはならない」"
+  }
+ }
+}

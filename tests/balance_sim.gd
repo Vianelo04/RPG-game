@@ -54,6 +54,8 @@ const POST_STEPS := [
 	["mark", "devorador_auroras"],
 ]
 const POST_AREA_OF := {"norte_entry": "norte_claro", "poco_entry": "poco_cinza", "sentinela_primeva": "poco_cinza", "eco_lobo_alfa": "norte_claro", "eco_golem": "norte_claro", "torre_entry": "norte_claro", "eco_varrick": "poco_cinza", "eco_lyra": "poco_cinza", "eco_caelum": "poco_cinza", "abismo_entry": "abismo_auroras", "devorador_auroras": "abismo_auroras"}
+const SWORD_BEFORE := ["bosque_entry", "lobo_alfa", "cavernas_entry", "golem_cristal", "costa_entry", "mao_torta", "vale_entry", "colosso_brasa", "ermo_entry", "harpia_ambar", "picos_entry", "fortaleza_entry", "capitao_varrick", "ruinas_entry", "lyra_corrompida", "santuario_entry", "caelum"]
+const SWORD_AFTER := {"lobo_alfa": 1, "golem_cristal": 2, "harpia_ambar": 3, "capitao_varrick": 4, "lyra_corrompida": 5}
 const GOOD_BRANCH := ["aoe", "power", "heal_power", "multi", "crit", "drain", "amplify", "group", "stun_up", "linger", "burn", "poison", "regen"]
 
 var n_runs := 120
@@ -336,8 +338,25 @@ func build_member(id: String, level: int, shops: Array, mark: String) -> Diction
 		i += 1
 	spend_ap(m)
 	auto_gear(m, shops)
+	hold_sword(m, mark)
 	Stats.heal_full(m)
 	return m
+
+
+func hold_sword(m: Dictionary, mark: String) -> void:
+	if str(m.get("id", "")) != "aren" or mark in ["", "after_3_fights"]:
+		return
+	var sword := Legend.awakened_id()
+	var at := SWORD_BEFORE.find(mark)
+	if at >= 0:
+		var form := 0
+		for k in SWORD_AFTER:
+			if SWORD_BEFORE.find(k) < at:
+				form = maxi(form, int(SWORD_AFTER[k]))
+		sword = str(Legend.forms()[form]["item"])
+	var cur = m["equip"].get("weapon")
+	if cur == null or gear_score(m, Db.items[sword]) > gear_score(m, Db.items.get(str(cur), {})):
+		m["equip"]["weapon"] = sword
 
 
 func gear_score(m: Dictionary, it: Dictionary) -> float:
@@ -635,6 +654,8 @@ func fight(enemy_ids: Array, boss_fight: bool, stats: Dictionary) -> Dictionary:
 	Combat.battle_start(allies, enemies)
 	var rounds := 0
 	while rounds < 60:
+		if Legend.due(allies, enemies):
+			Legend.awaken_units(allies)
 		if not enemies.any(func(u): return u["alive"]) or not allies.any(func(u): return u["alive"]):
 			break
 		rounds += 1
@@ -653,6 +674,8 @@ func fight(enemy_ids: Array, boss_fight: bool, stats: Dictionary) -> Dictionary:
 			plan.append(act)
 		var queue := Combat.order_actions(plan)
 		for e in queue:
+			if Legend.due(allies, enemies):
+				Legend.awaken_units(allies)
 			if not enemies.any(func(u): return u["alive"]) or not allies.any(func(u): return u["alive"]):
 				break
 			var actor: Dictionary = e["actor"]

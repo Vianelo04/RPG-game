@@ -1,0 +1,431 @@
+{
+ "awakened": "espada_alvorada",
+ "forms": [
+  {
+   "item": "vigilia_1"
+  },
+  {
+   "item": "vigilia_2",
+   "flag": "vigilia_f2",
+   "cond": {
+    "flag": "alfa_defeated"
+   },
+   "gold": 150,
+   "mats": {
+    "minerio_bruto": 1
+   },
+   "hint": {
+    "pt": "Bati nela três vezes e o fio nem marcou. Espada assim só muda depois de uma luta de verdade. Dizem que há algo enorme uivando no Bosque.",
+    "en": "I struck it three times and the edge took no mark. A sword like this only changes after a real fight. They say something huge howls in the Woods.",
+    "it": "L'ho colpita tre volte e il filo non si è segnato. Una spada così cambia solo dopo una vera battaglia. Dicono che nel Bosco ululi qualcosa di enorme.",
+    "es": "La golpeé tres veces y el filo ni se marcó. Una espada así solo cambia tras una pelea de verdad. Dicen que algo enorme aúlla en el Bosque.",
+    "ja": "三度叩いたが、刃に跡もつかない。こういう剣は本物の戦いを経て初めて変わる。森で何か巨大なものが吠えているそうだ。"
+   },
+   "scene": [
+    {
+     "narrate": {
+      "pt": "A cinza sai do aço como ferrugem. A forja inteira fica em silêncio, e a lâmina cantarola três notas.",
+      "en": "The ash falls from the steel like rust. The whole forge goes quiet, and the blade hums three notes.",
+      "it": "La cenere cade dall'acciaio come ruggine. L'intera fucina tace, e la lama canticchia tre note.",
+      "es": "La ceniza cae del acero como óxido. Toda la fragua calla, y la hoja tararea tres notas.",
+      "ja": "灰が錆のように鋼から落ちる。鍛冶場が静まり返り、刃が三つの音を口ずさんだ。"
+     }
+    },
+    {
+     "say": "aren",
+     "expr": "surprised",
+     "text": {
+      "pt": "Essas notas... São da canção da Lyra. Como uma espada conhece a música da minha irmã?",
+      "en": "Those notes... They're from Lyra's song. How does a sword know my sister's music?",
+      "it": "Quelle note... Sono della canzone di Lyra. Come fa una spada a conoscere la musica di mia sorella?",
+      "es": "Esas notas... Son de la canción de Lyra. ¿Cómo conoce una espada la música de mi hermana?",
+      "ja": "この音……リラの歌だ。どうして剣が姉さんの歌を知ってるんだ？"
+     }
+    }
+   ]
+  },
+  {
+   "item": "vigilia_3",
+   "flag": "vigilia_f3",
+   "cond": {
+    "flag": "golem_defeated"
+   },
+   "gold": 500,
+   "mats": {
+    "minerio_bruto": 2,
+    "aco_lumen": 1
+   },
+   "hint": {
+    "pt": "O aço está pedindo alguma coisa clara, alguma coisa que beba luz. Nas Cavernas de Cristal há um coração assim, se o golem deixar.",
+    "en": "The steel is asking for something clear, something that drinks light. There is a heart like that in the Crystal Caverns, if the golem allows it.",
+    "it": "L'acciaio chiede qualcosa di limpido, qualcosa che beva la luce. Nelle Caverne di Cristallo c'è un cuore così, se il golem lo permette.",
+    "es": "El acero pide algo claro, algo que beba luz. En las Cavernas de Cristal hay un corazón así, si el gólem lo permite.",
+    "ja": "鋼が、光を飲む澄んだものを求めている。水晶の洞窟にそんな心臓がある。ゴーレムが許せばな。"
+   },
+   "scene": [
+    {
+     "narrate": {
+      "pt": "O aço clareia até virar espelho. No reflexo, sete pessoas de mãos dadas formam um círculo sob a aurora. A sétima está de costas.",
+      "en": "The steel clears until it becomes a mirror. In the reflection, seven people hold hands in a circle beneath the aurora. The seventh has their back turned.",
+      "it": "L'acciaio si schiarisce fino a farsi specchio. Nel riflesso, sette persone si tengono per mano in cerchio sotto l'aurora. La settima è di spalle.",
+      "es": "El acero se aclara hasta volverse espejo. En el reflejo, siete personas de la mano forman un círculo bajo la aurora. La séptima está de espaldas.",
+      "ja": "鋼は澄み、鏡となった。刃の中で、七人がオーロラの下、手をつなぎ輪になっている。七人目だけが背を向けていた。"
+     }
+    },
+    {
+     "say": "aren",
+     "expr": "neutral",
+     "text": {
+      "pt": "Sete guardiões. E um deles não quer que eu veja o rosto.",
+      "en": "Seven guardians. And one of them doesn't want me to see their face.",
+      "it": "Sette guardiani. E uno di loro non vuole che io veda il suo volto.",
+      "es": "Siete guardianes. Y uno de ellos no quiere que le vea la cara.",
+      "ja": "七人の守り手。そのひとりは、顔を見られたくないらしい。"
+     }
+    }
+   ]
+  },
+  {
+   "item": "vigilia_4",
+   "flag": "vigilia_f4",
+   "cond": {
+    "flag": "fragmentos_reunidos"
+   },
+   "gold": 1000,
+   "mats": {
+    "minerio_bruto": 2,
+    "aco_lumen": 2
+   },
+   "hint": {
+    "pt": "Ela puxa para o lado, como agulha de bússola. Leste, oeste, sul. O que quer que você esteja juntando por aí, ela quer completo.",
+    "en": "It pulls to the side, like a compass needle. East, west, south. Whatever you are gathering out there, it wants all of it.",
+    "it": "Tira di lato, come l'ago di una bussola. Est, ovest, sud. Qualunque cosa tu stia raccogliendo, la vuole completa.",
+    "es": "Tira hacia un lado, como aguja de brújula. Este, oeste, sur. Sea lo que sea que estés reuniendo, lo quiere completo.",
+    "ja": "羅針盤の針みたいに引っ張られる。東、西、南。お前が集めているもの、こいつは全部揃えてほしいようだ。"
+   },
+   "scene": [
+    {
+     "narrate": {
+      "pt": "Os três fragmentos brilham na bolsa e a espada responde. Uma visão: neve, uma noite sem cor, uma mão que solta a espada e não volta para buscá-la. A manga é de tecido cinza.",
+      "en": "The three fragments glow in the bag and the sword answers. A vision: snow, a colourless night, a hand that drops the sword and does not come back for it. The sleeve is grey cloth.",
+      "it": "I tre frammenti brillano nella borsa e la spada risponde. Una visione: neve, una notte senza colore, una mano che lascia la spada e non torna a prenderla. La manica è di stoffa grigia.",
+      "es": "Los tres fragmentos brillan en la bolsa y la espada responde. Una visión: nieve, una noche sin color, una mano que suelta la espada y no vuelve por ella. La manga es de tela gris.",
+      "ja": "鞄の中で三つの欠片が光り、剣が応えた。幻が見える。雪、色のない夜、剣を手放し、二度と拾いに戻らない手。その袖は灰色の布だった。"
+     }
+    },
+    {
+     "say": "aren",
+     "expr": "sad",
+     "text": {
+      "pt": "Quem larga uma espada assim não está fugindo. Está desistindo.",
+      "en": "Someone who drops a sword like that isn't running away. They're giving up.",
+      "it": "Chi lascia una spada così non sta fuggendo. Si sta arrendendo.",
+      "es": "Quien suelta una espada así no está huyendo. Se está rindiendo.",
+      "ja": "あんなふうに剣を捨てる人は、逃げてるんじゃない。諦めてるんだ。"
+     }
+    }
+   ]
+  },
+  {
+   "item": "vigilia_5",
+   "flag": "vigilia_f5",
+   "cond": {
+    "flag": "tova_joined"
+   },
+   "gold": 1800,
+   "mats": {
+    "aco_lumen": 3,
+    "nucleo_estelar": 1
+   },
+   "hint": {
+    "pt": "Cheguei no meu limite. Para ir além, só com ferro estelar e uma mão mais pesada que a minha. Só conheci uma aprendiz assim, e ela foi para o norte.",
+    "en": "I've reached my limit. To go further takes star iron and a heavier hand than mine. I only ever knew one apprentice like that, and she went north.",
+    "it": "Sono al mio limite. Per andare oltre servono ferro stellare e una mano più pesante della mia. Ho conosciuto una sola apprendista così, ed è andata a nord.",
+    "es": "Llegué a mi límite. Para ir más allá hace falta hierro estelar y una mano más pesada que la mía. Solo conocí a una aprendiz así, y se fue al norte.",
+    "ja": "俺の腕ではここまでだ。先へ進むには星鉄と、俺より重い一撃が要る。そんな弟子はひとりしか知らん。北へ行っちまったがな。"
+   },
+   "scene": [
+    {
+     "say": "tova",
+     "expr": "surprised",
+     "text": {
+      "pt": "HAHA! Bati nela com toda a força e ela nem tremeu! Pequeno {hero}, isto aqui não está dormindo. Está prendendo a respiração.",
+      "en": "HAHA! I hit it with everything I had and it didn't even shake! Little {hero}, this thing isn't sleeping. It's holding its breath.",
+      "it": "HAHA! L'ho colpita con tutta la forza e non ha nemmeno tremato! Piccolo {hero}, questa non sta dormendo. Sta trattenendo il respiro.",
+      "es": "¡JAJA! ¡Le di con todas mis fuerzas y ni tembló! Pequeño {hero}, esto no está dormido. Está conteniendo la respiración.",
+      "ja": "ハハッ！全力で叩いたのにびくともしない！ちび{hero}、こいつは眠ってるんじゃない。息をひそめてるんだ。"
+     }
+    },
+    {
+     "say": "aren",
+     "expr": "surprised",
+     "text": {
+      "pt": "Esperando o quê?",
+      "en": "Waiting for what?",
+      "it": "Aspettando cosa?",
+      "es": "¿Esperando qué?",
+      "ja": "何を待ってるんだろう？"
+     }
+    },
+    {
+     "say": "tova",
+     "expr": "neutral",
+     "text": {
+      "pt": "Se fosse gente, eu diria que está esperando alguém pedir ajuda.",
+      "en": "If it were a person, I'd say it's waiting for someone to ask for help.",
+      "it": "Se fosse una persona, direi che aspetta che qualcuno chieda aiuto.",
+      "es": "Si fuera una persona, diría que espera que alguien pida ayuda.",
+      "ja": "人間だったら、誰かが助けを求めるのを待ってるって言うところだね。"
+     }
+    }
+   ]
+  },
+  {
+   "item": "vigilia_6",
+   "flag": "vigilia_f6",
+   "cond": {
+    "flag": "vigilia_canto"
+   },
+   "gold": 2500,
+   "mats": {
+    "aco_lumen": 3,
+    "nucleo_estelar": 2
+   },
+   "hint": {
+    "pt": "Não há mais nada que um martelo possa fazer. Ela cantarola sempre a mesma música, e para sempre na mesma nota. Quem conhece o resto?",
+    "en": "There is nothing more a hammer can do. It keeps humming the same song, and always stops at the same note. Who knows the rest?",
+    "it": "Un martello non può fare altro. Canticchia sempre la stessa canzone, e si ferma sempre sulla stessa nota. Chi conosce il resto?",
+    "es": "Un martillo ya no puede hacer nada más. Tararea siempre la misma canción, y siempre se detiene en la misma nota. ¿Quién conoce el resto?",
+    "ja": "もう槌にできることはない。いつも同じ歌を口ずさみ、いつも同じ音で止まる。続きを知っているのは誰だ？"
+   },
+   "scene": [
+    {
+     "narrate": {
+      "pt": "Desta vez quase não é preciso martelo. A canção de Lyra corre pelo aço, e por um instante a lâmina inteira se acende com as cores da aurora. Depois se apaga.",
+      "en": "This time the hammer is hardly needed. Lyra's song runs through the steel, and for an instant the whole blade lights up with the colours of the aurora. Then it goes dark.",
+      "it": "Stavolta il martello quasi non serve. La canzone di Lyra scorre nell'acciaio, e per un istante tutta la lama si accende dei colori dell'aurora. Poi si spegne.",
+      "es": "Esta vez casi no hace falta martillo. La canción de Lyra recorre el acero, y por un instante toda la hoja se enciende con los colores de la aurora. Luego se apaga.",
+      "ja": "今度は槌もほとんど要らなかった。リラの歌が鋼を駆け、一瞬、刃全体がオーロラの色に灯る。そして、消えた。"
+     }
+    },
+    {
+     "say": "aren",
+     "expr": "determined",
+     "text": {
+      "pt": "Ela quase acordou. Falta alguma coisa. Alguma coisa que não se compra nem se forja.",
+      "en": "It almost woke. Something is missing. Something you can't buy or forge.",
+      "it": "Si è quasi svegliata. Manca qualcosa. Qualcosa che non si compra né si forgia.",
+      "es": "Casi despertó. Falta algo. Algo que no se compra ni se forja.",
+      "ja": "もう少しで目覚めるところだった。何かが足りない。買うことも、鍛えることもできない何かが。"
+     }
+    }
+   ]
+  }
+ ],
+ "minLevel": 3,
+ "goldFactor": 0.5,
+ "cost": {
+  "common": {
+   "minGold": 80,
+   "mats": {
+    "minerio_bruto": 2
+   }
+  },
+  "rare": {
+   "minGold": 200,
+   "mats": {
+    "minerio_bruto": 2,
+    "aco_lumen": 1
+   }
+  },
+  "superrare": {
+   "minGold": 600,
+   "mats": {
+    "aco_lumen": 3
+   }
+  },
+  "legendary": {
+   "minGold": 1800,
+   "mats": {
+    "aco_lumen": 3,
+    "nucleo_estelar": 2
+   }
+  },
+  "divine": {
+   "minGold": 6000,
+   "mats": {
+    "aco_lumen": 4,
+    "nucleo_estelar": 4
+   }
+  }
+ },
+ "next": {
+  "espada_treino": [
+   "espada_ferro"
+  ],
+  "espada_ferro": [
+   "espada_aco"
+  ],
+  "espada_aco": [
+   "lamina_rubra"
+  ],
+  "lamina_rubra": [
+   "espada_cristal"
+  ],
+  "espada_cristal": [
+   "lamina_aurora"
+  ],
+  "arco_curto": [
+   "arco_longo"
+  ],
+  "arco_longo": [
+   "arco_composto"
+  ],
+  "arco_composto": [
+   "arco_vento"
+  ],
+  "arco_ambar": [
+   "arco_vento"
+  ],
+  "arco_vento": [
+   "arco_tempestade"
+  ],
+  "arco_tempestade": [
+   "arco_celestial"
+  ],
+  "cajado_carvalho": [
+   "cajado_safira"
+  ],
+  "cajado_safira": [
+   "cajado_brasa"
+  ],
+  "cetro_lunar": [
+   "cajado_brasa"
+  ],
+  "cajado_brasa": [
+   "cajado_sabio"
+  ],
+  "cajado_sabio": [
+   "cetro_aurora"
+  ],
+  "adaga_ferro": [
+   "punhal_sombra"
+  ],
+  "punhal_sombra": [
+   "adaga_vibora"
+  ],
+  "adaga_mare": [
+   "adaga_vibora"
+  ],
+  "adaga_vibora": [
+   "presa_noturna"
+  ],
+  "presa_noturna": [
+   "adaga_eclipse"
+  ],
+  "machado_lenhador": [
+   "machado_guerra"
+  ],
+  "machado_guerra": [
+   "machado_brutal"
+  ],
+  "machado_brutal": [
+   "machado_tita"
+  ],
+  "machado_tita": [
+   "machado_forja_estelar"
+  ],
+  "escudo_madeira": [
+   "escudo_ferro"
+  ],
+  "escudo_ferro": [
+   "escudo_torre"
+  ],
+  "escudo_vale": [
+   "escudo_torre"
+  ],
+  "escudo_torre": [
+   "egide_sagrada"
+  ],
+  "egide_sagrada": [
+   "escudo_firmamento"
+  ],
+  "couraca_couro": [
+   "cota_malha"
+  ],
+  "cota_malha": [
+   "armadura_ferro",
+   "gibao_cacador"
+  ],
+  "armadura_ferro": [
+   "armadura_cristal"
+  ],
+  "gibao_cacador": [
+   "armadura_cristal"
+  ],
+  "couraca_vale": [
+   "armadura_cristal"
+  ],
+  "armadura_cristal": [
+   "armadura_draconica",
+   "armadura_aurora"
+  ],
+  "armadura_rubra": [
+   "armadura_draconica"
+  ],
+  "armadura_draconica": [
+   "armadura_aurora"
+  ],
+  "roupa_aprendiz": [
+   "tunica_viajante"
+  ],
+  "tunica_viajante": [
+   "manto_mago",
+   "capa_sombra"
+  ],
+  "manto_mago": [
+   "veste_sacerdotal",
+   "sobretudo_nobre"
+  ],
+  "capa_sombra": [
+   "sobretudo_nobre"
+  ],
+  "manto_areia": [
+   "sobretudo_nobre"
+  ],
+  "manto_salina": [
+   "sobretudo_nobre"
+  ],
+  "veste_sacerdotal": [
+   "manto_estelar"
+  ],
+  "sobretudo_nobre": [
+   "manto_estelar"
+  ],
+  "manto_estelar": [
+   "veste_aurora"
+  ],
+  "anel_cobre": [
+   "anel_vigor",
+   "anel_rubi"
+  ],
+  "anel_vigor": [
+   "anel_rubi"
+  ],
+  "amuleto_peregrino": [
+   "amuleto_farol"
+  ],
+  "amuleto_farol": [
+   "amuleto_coruja"
+  ],
+  "anel_safira": [
+   "amuleto_coruja"
+  ],
+  "anel_rubi": [
+   "anel_sombra"
+  ],
+  "anel_fenix": [
+   "pingente_aurora"
+  ]
+ }
+}

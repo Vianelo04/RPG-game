@@ -1,0 +1,19 @@
+{
+ "lg_got": "{item} em suas mãos!",
+ "lg_nothing": "Nada aqui está pronto para virar outra coisa. Leve uma peça até +3 primeiro.",
+ "lg_who": "De quem é o equipamento?",
+ "lg_what": "O que vai para o fogo?",
+ "lg_not_yet": "{name} ainda não conseguiria usar o resultado. {reason}.",
+ "lg_ask": "Vai virar {item}. Custa {cost}. Fazemos?",
+ "lg_ask_sword": "Ela está pronta. Não sei no que vai virar. Custa {cost}. Fazemos?",
+ "lg_done": "Pronto: {item}. Cuide bem.",
+ "lg_veil": "Véu de Cinza: nenhum golpe o alcança!",
+ "lg_veil_say": "Nenhuma lâmina deste mundo corta a noite, {hero}. Já chega. Descansem.",
+ "lg_veil_tag": "VÉU",
+ "lg_veil_broken": "A Alvorada rasga o véu!",
+ "lg_awake_1": "Não adianta... Ela ficou pesada demais. Eu não consigo erguer isto. Não sozinho.",
+ "lg_awake_2": "Então não erga sozinho. Estamos com a mão no cabo também.",
+ "lg_awake_title": "A Vigília terminou",
+ "lg_awake_3": "Essa luz... Ela nunca esteve morta. Estava esperando alguém pedir ajuda.",
+ "lg_awake_goal": "Só a Alvorada corta o véu: ataque com {name}!"
+}
