@@ -50,8 +50,8 @@ var info: Dictionary = {}
 func setup(actor_id: String, character: String, at: Vector2i, facing: String) -> void:
 	id = actor_id
 	char_id = character
-	frames = Art.walk(character)
-	info = Art.walk_info(character)
+	frames = Art.walk(Art.skin(character))
+	info = Art.walk_info(Art.skin(character))
 	place(at, facing)
 	breath = randf() * 6.0
 	wander_t = randf_range(1.0, 4.0)
@@ -59,8 +59,8 @@ func setup(actor_id: String, character: String, at: Vector2i, facing: String) ->
 
 func set_character(character: String) -> void:
 	char_id = character
-	frames = Art.walk(character)
-	info = Art.walk_info(character)
+	frames = Art.walk(Art.skin(character))
+	info = Art.walk_info(Art.skin(character))
 
 
 func place(at: Vector2i, facing: String = "") -> void:

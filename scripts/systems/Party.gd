@@ -73,6 +73,7 @@ static func new_game(hero_name: String = "Aren") -> Dictionary:
 		"fieldBuffs": [],
 		"fame": 0,
 		"difficulty": "normal",
+		"outfit": "aren_vila",
 		"relics": {"main": "", "support": ["", ""]},
 		"bonusBuffs": {},
 		"discovered": {},

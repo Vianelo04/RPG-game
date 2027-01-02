@@ -4,5 +4,12 @@
  "touch_tut_move_text": "Usa la cruceta de la pantalla para caminar. Mantén X para correr.",
  "touch_tut_speed_text": "El botón 1x alterna entre 1x, 2x, 3x y 4x. Ideal para batallas fáciles.",
  "touch_name_keys": "Toca las letras y luego Listo",
- "touch_tut_continue": "Z ▶"
+ "touch_tut_continue": "Z ▶",
+ "settings_pad_size": "Cruceta",
+ "settings_button_size": "Botones de acción",
+ "settings_size_1": "Pequeño",
+ "settings_size_2": "Mediano",
+ "settings_size_3": "Grande",
+ "settings_size_4": "Enorme",
+ "outfit_travel": "Ropa de viaje puesta"
 }

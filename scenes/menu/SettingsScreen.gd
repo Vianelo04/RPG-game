@@ -114,6 +114,10 @@ func label_for(id: String) -> String:
 			return I18n.t("settings_defense_window")
 		"battle_anim":
 			return I18n.t("anim3_setting")
+		"pad_size":
+			return I18n.t("settings_pad_size")
+		"button_size":
+			return I18n.t("settings_button_size")
 		"difficulty":
 			return I18n.t("settings_difficulty")
 		"controls":
@@ -147,6 +151,10 @@ func value_for(id: String) -> String:
 			return I18n.t("settings_defense_" + Settings.defense_window)
 		"battle_anim":
 			return I18n.t("anim3_" + Settings.battle_anim)
+		"pad_size":
+			return I18n.t("settings_size_%d" % Settings.pad_size)
+		"button_size":
+			return I18n.t("settings_size_%d" % Settings.button_size)
 		"difficulty":
 			return Progression.diff_name()
 	return ""
@@ -197,10 +205,14 @@ func _build_controls() -> void:
 
 
 func rows() -> Array:
-	if Game.state.is_empty() or not Game.in_game():
-		return ROWS
 	var out := ROWS.duplicate()
-	out.insert(out.find("defense") + 1, "difficulty")
+	if Touch.active:
+		out.erase("fullscreen")
+		out.erase("controls")
+		out.insert(1, "pad_size")
+		out.insert(2, "button_size")
+	if not Game.state.is_empty() and Game.in_game():
+		out.insert(out.find("defense") + 1, "difficulty")
 	return out
 
 
@@ -233,6 +245,10 @@ func _change(dir: int) -> void:
 			Settings.set_value("defense_window", "large" if Settings.defense_window == "normal" else "normal")
 		"battle_anim":
 			Settings.set_value("battle_anim", "fast" if Settings.battle_anim == "full" else "full")
+		"pad_size":
+			Settings.set_value("pad_size", clampi(Settings.pad_size + dir, 1, 4))
+		"button_size":
+			Settings.set_value("button_size", clampi(Settings.button_size + dir, 1, 4))
 		"difficulty":
 			var di := Progression.DIFFS.find(Progression.difficulty())
 			Progression.set_difficulty(Progression.DIFFS[posmod(di + dir, Progression.DIFFS.size())])

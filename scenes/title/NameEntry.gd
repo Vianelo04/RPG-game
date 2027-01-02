@@ -103,7 +103,7 @@ func _build() -> void:
 	add_child(left)
 	var lv := UiKit.vbox(6)
 	left.add_child(lv)
-	_portrait_frame = UiKit.portrait_frame(Art.portrait("aren"), 142, UiKit.GOLD)
+	_portrait_frame = UiKit.portrait_frame(Art.portrait("aren_vila"), 142, UiKit.GOLD)
 	_portrait = _portrait_frame.get_node("Portrait") as TextureRect
 	_portrait.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_portrait_frame.size_flags_horizontal = Control.SIZE_SHRINK_CENTER

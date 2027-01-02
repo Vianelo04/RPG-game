@@ -848,6 +848,13 @@ func portrait_bg() -> Texture2D:
 	return _pbg
 
 
+func skin(char_id: String) -> String:
+	if Game.state.is_empty() or char_id != str(Game.state.get("hero", "aren")):
+		return char_id
+	var o := str(Game.state.get("outfit", ""))
+	return o if o != "" and _walk128_path(o) != "" else char_id
+
+
 func has_hd_portrait(char_id: String) -> bool:
 	return _hd_portrait(char_id, "neutral") != null
 
@@ -862,6 +869,9 @@ const PX_ALIAS := {"joy": "happy", "anger": "angry", "pain": "hurt", "scared": "
 
 func portrait(char_id: String, expr: String = "neutral", blink: bool = false) -> Texture2D:
 	var p := _m("portrait")
+	var worn := skin(char_id)
+	if worn != char_id and _hd_portrait(worn, "neutral") != null:
+		char_id = worn
 	var exprs: Array = p.get("expressions", ["neutral"])
 	if _hd_portrait(char_id, "neutral") != null:
 		var cands: Array = [expr, str(HD_ALIAS.get(expr, expr))]

@@ -4,5 +4,12 @@
  "touch_tut_move_text": "Usa la croce sullo schermo per camminare. Tieni premuto X per correre.",
  "touch_tut_speed_text": "Il pulsante 1x alterna tra 1x, 2x, 3x e 4x. Perfetto per le battaglie facili.",
  "touch_name_keys": "Tocca le lettere e poi Fatto",
- "touch_tut_continue": "Z ▶"
+ "touch_tut_continue": "Z ▶",
+ "settings_pad_size": "Croce direzionale",
+ "settings_button_size": "Pulsanti azione",
+ "settings_size_1": "Piccolo",
+ "settings_size_2": "Medio",
+ "settings_size_3": "Grande",
+ "settings_size_4": "Enorme",
+ "outfit_travel": "Abiti da viaggio indossati"
 }

@@ -107,12 +107,14 @@ func setup(unit: Dictionary, scale_px: float = 2.0) -> void:
 	facing = -1.0 if ally else 1.0
 	hover = (not ally) and Combat.sprite_type(u) in FLYERS
 	walk_id = Art.map_battler_id(art_id, ally) if map_sprites else ""
+	if ally and walk_id != "":
+		walk_id = Art.skin(walk_id)
 	map_mode = walk_id != ""
 	spr = AnimatedSprite2D.new()
 	if map_mode:
 		if ally:
 			var wid := _weapon_item()
-			var wa := Art.weapon_art(wid, walk_id) if wid != "" else {}
+			var wa := Art.weapon_art(wid, art_id) if wid != "" else {}
 			var wp := Art.weapon_poses(walk_id)
 			if not wp.is_empty() and wp.get("poses") is Dictionary:
 				weapon = wa if not wa.is_empty() else {"length": 38.0}
@@ -177,6 +179,7 @@ func wear(skin: String) -> void:
 	fh = int(sfm.get_meta("fh", Art.MAP_BATTLER_FOOT))
 	spr.offset = Vector2(0, -fh / 2.0)
 	bbox = _content_rect()
+	refresh_weapon()
 	pose("idle")
 
 
@@ -429,7 +432,7 @@ func refresh_weapon() -> void:
 	weapon = {}
 	wposes = {}
 	var wid := _weapon_item()
-	var wa := Art.weapon_art(wid, walk_id) if wid != "" else {}
+	var wa := Art.weapon_art(wid, art_id) if wid != "" else {}
 	var wp := Art.weapon_poses(walk_id)
 	if not wp.is_empty() and wp.get("poses") is Dictionary:
 		weapon = wa if not wa.is_empty() else {"length": 38.0}

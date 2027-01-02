@@ -30,6 +30,13 @@ static func lead() -> String:
 	return id if in_party(id) else hero
 
 
+static func change_outfit() -> bool:
+	if str(Game.state.get("outfit", "")) != "aren_vila" or Quests.status("mq01_cinzas_vila") != "done":
+		return false
+	Game.state["outfit"] = ""
+	return true
+
+
 static func next_lead() -> String:
 	var ids: Array = Game.state.get("party", [])
 	if ids.size() < 2:

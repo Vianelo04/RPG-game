@@ -287,11 +287,14 @@ func load_map(id: String, x: int = -1, y: int = -1, facing: String = "down", fro
 	var sp: Dictionary = def.get("spawn", {"x": w / 2, "y": h / 2})
 	var hx := x if x >= 0 else int(sp.get("x", w / 2))
 	var hy := y if y >= 0 else int(sp.get("y", h / 2))
+	var changed := Story.change_outfit()
 	hero = WorldActor.new()
 	hero.is_hero = true
 	hero.setup("hero", Story.lead(), Vector2i(hx, hy), facing if facing != "" else "down")
 	hero.grass_tex = Art.tile(artset, "tallgrass", 0)
 	entities.add_child(hero)
+	if changed:
+		Toast.push(I18n.t("outfit_travel"), UiKit.GOLD, "armor")
 	rebuild_followers(false)
 	_build_lights()
 	weather.setup(str(def.get("weather", "")))

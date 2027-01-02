@@ -9,6 +9,8 @@ const TINT := {"z": Color("#3fa66b"), "x": Color("#b0505c"), "c": Color("#4a6db0
 const REPEAT_DELAY := 0.38
 const REPEAT_RATE := 0.11
 const H := 360.0
+const PAD_R := [38.0, 52.0, 66.0, 80.0]
+const BUTTON_K := [1.0, 1.2, 1.4, 1.6]
 
 var active := false
 var buttons := {}
@@ -20,6 +22,8 @@ var fingers := {}
 var held := {}
 var bars := []
 var painter: Painter
+var faded := false
+var sizes := Vector2i.ZERO
 
 
 class Painter extends Node2D:
@@ -37,8 +41,14 @@ func _ready() -> void:
 	add_child(painter)
 	painter.visible = false
 	get_tree().root.size_changed.connect(_layout, CONNECT_DEFERRED)
+	Settings.changed.connect(_resized)
 	if OS.has_feature("mobile") or OS.get_cmdline_user_args().has("--touch"):
 		enable()
+
+
+func _resized() -> void:
+	if active and sizes != Vector2i(Settings.pad_size, Settings.button_size):
+		_layout.call_deferred()
 
 
 func enable() -> void:
@@ -95,19 +105,22 @@ func _layout() -> void:
 	get_tree().root.content_scale_stretch = Window.CONTENT_SCALE_STRETCH_INTEGER if win.y % 360 == 0 and win.x >= win.y * 16 / 9 else Window.CONTENT_SCALE_STRETCH_FRACTIONAL
 	var side := side_width()
 	overlay = side < 62.0
+	sizes = Vector2i(Settings.pad_size, Settings.button_size)
 	var span := 84.0 if overlay else clampf(side, 62.0, 110.0)
 	var left := span * 0.5 if overlay else -side * 0.5
 	var right := 640.0 - left
-	var big := clampf(span * 0.36, 26.0, 34.0)
+	var edge := 0.0 if overlay else -side
+	var big := clampf(span * 0.36, 26.0, 29.0) * float(BUTTON_K[Settings.button_size - 1])
+	var act := maxf(edge + big + 8.0, left)
 	var small := clampf(span * 0.26, 18.0, 22.0)
-	pad_radius = clampf(span * 0.48, 34.0, 50.0)
-	pad_center = Vector2(left, H - pad_radius - 22.0)
+	pad_radius = PAD_R[Settings.pad_size - 1]
+	pad_center = Vector2(maxf(edge + pad_radius + 8.0, left), H - pad_radius - 14.0)
 	pad_zone = Rect2(pad_center - Vector2(pad_radius + 14.0, pad_radius + 14.0), Vector2.ONE * (pad_radius + 14.0) * 2.0)
 	if not overlay:
-		pad_zone = Rect2(-side, pad_zone.position.y, side + 26.0, H - pad_zone.position.y)
+		pad_zone = Rect2(-side, pad_zone.position.y, maxf(side + 26.0, pad_center.x + pad_radius + 14.0 + side), H - pad_zone.position.y)
 	buttons = {
-		"z": {"pos": Vector2(right, H - big - 22.0), "r": big},
-		"x": {"pos": Vector2(right, H - big * 3.0 - 32.0), "r": big},
+		"z": {"pos": Vector2(640.0 - act, H - big - 16.0), "r": big},
+		"x": {"pos": Vector2(640.0 - act, H - big * 3.0 - 24.0), "r": big},
 		"e": {"pos": Vector2(right, 102.0), "r": small},
 		"c": {"pos": Vector2(right, 40.0), "r": small},
 		"m": {"pos": Vector2(left, 40.0), "r": small},
@@ -182,6 +195,11 @@ func _repaint() -> void:
 
 func paint(ci: Node2D) -> void:
 	var a := 0.5 if overlay else 0.92
+	var full := a
+	if not overlay and pad_center.x + pad_radius > 2.0:
+		a = 0.6
+	if faded:
+		a *= 0.5
 	var base := Color(0.1, 0.13, 0.22, a)
 	var rim := Color(0.78, 0.66, 0.4, a)
 	ci.draw_circle(pad_center, pad_radius, base, true, -1.0, true)
@@ -196,6 +214,12 @@ func paint(ci: Node2D) -> void:
 	var f := UiKit.font()
 	for id in buttons:
 		var b: Dictionary = buttons[id]
+		a = full
+		if not overlay and b["pos"].x - b["r"] < 638.0 and b["pos"].x + b["r"] > 2.0:
+			a = 0.6
+		if faded and id in ["z", "x"] and a < 0.9:
+			a *= 0.7
+		rim.a = a
 		var on: bool = held.has(id)
 		var c: Color = TINT[id]
 		c = c.lightened(0.35) if on else c
@@ -330,6 +354,13 @@ func _process(delta: float) -> void:
 	if not active:
 		return
 	var real := delta / maxf(Engine.time_scale, 0.001)
+	var scene := get_tree().current_scene
+	var busy: bool = scene != null and scene.has_method("can_control") and not scene.can_control() and not held.has("up") and not held.has("down") and not held.has("left") and not held.has("right")
+	if scene != null and scene.has_signal("menu_opened"):
+		busy = true
+	if busy != faded:
+		faded = busy
+		_repaint()
 	for d in ["up", "down", "left", "right"]:
 		if held.has(d):
 			held[d] -= real

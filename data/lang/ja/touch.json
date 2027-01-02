@@ -4,5 +4,12 @@
  "touch_tut_move_text": "画面の十字パッドで歩く。Xを押しっぱなしで走る。",
  "touch_tut_speed_text": "1xボタンで1x・2x・3x・4xを切り替え。楽な戦闘にどうぞ。",
  "touch_name_keys": "文字をタップしてから「けってい」",
- "touch_tut_continue": "Z ▶"
+ "touch_tut_continue": "Z ▶",
+ "settings_pad_size": "方向パッド",
+ "settings_button_size": "アクションボタン",
+ "settings_size_1": "小",
+ "settings_size_2": "中",
+ "settings_size_3": "大",
+ "settings_size_4": "特大",
+ "outfit_travel": "旅の服に着替えた"
 }
