@@ -695,7 +695,7 @@ static func run(cmd: Dictionary, runner: Node) -> void:
 			var rw := str(cfg().get("wish", {}).get("challengeItem", ""))
 			if Db.items.has(rw):
 				Inventory.add(rw, 1)
-				Toast.push(I18n.t("got_item", {"item": Db.item_name(rw), "n": 1}), Db.tier_color(str(Db.item(rw).get("tier", "common"))), "gem")
+				Toast.push(I18n.t("got_item", {"item": Db.item_name(rw), "n": 1}), Db.tier_color(str(Db.item(rw).get("tier", "common"))), Db.item_icon(rw, "gem"))
 			Toast.push(I18n.t("pg_sparks_got", {"n": int(cfg().get("wish", {}).get("challengeSparks", 2))}), Color("#ffe7a0"), "star")
 		"ngplus":
 			await _ui_ngplus(runner)
@@ -792,7 +792,7 @@ static func _ui_clear(runner: Node, trial: String) -> void:
 		Toast.push(I18n.t("pg_seal_got", {"tier": tier_name(str(res["seal"])), "trial": trial_name(trial)}), Color("#ffe7a0") if res["seal"] == "gold" else Color("#dfe6f0"), "star")
 	Toast.push(I18n.t("pg_sparks_got", {"n": int(res.get("sparks", 0))}), Color("#ffe7a0"), "star")
 	if str(res.get("item", "")) != "" and Db.items.has(str(res["item"])):
-		Toast.push(I18n.t("got_item", {"item": Db.item_name(str(res["item"])), "n": 1}), Db.tier_color(str(Db.item(str(res["item"])).get("tier", "common"))), "gem")
+		Toast.push(I18n.t("got_item", {"item": Db.item_name(str(res["item"])), "n": 1}), Db.tier_color(str(Db.item(str(res["item"])).get("tier", "common"))), Db.item_icon(str(res["item"]), "gem"))
 	if seal_count() >= 6 and not Game.has_flag("pg_selos_aviso"):
 		Game.set_flag("pg_selos_aviso", true)
 		await d.say("oriana", "surprised", I18n.t("pg_six_seals"), "", true)

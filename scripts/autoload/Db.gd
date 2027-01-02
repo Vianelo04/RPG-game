@@ -155,6 +155,12 @@ func char_name(id: String) -> String:
 	return I18n.tr_obj(ch.get("name", id))
 
 
+func item_icon(id: String, fallback: String = "potion") -> String:
+	var it: Dictionary = items.get(id, {})
+	var art := str(it.get("upgradeOf", id))
+	return "item:" + art if Art.has_item_icon(art) else str(it.get("icon", fallback))
+
+
 func item_name(id: String) -> String:
 	var it: Dictionary = items.get(id, {})
 	return I18n.tr_obj(it.get("name", id)) if not it.is_empty() else id

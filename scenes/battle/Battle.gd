@@ -1788,13 +1788,14 @@ func _do_item(actor: Dictionary, act: Dictionary) -> void:
 	var targets: Array = act.get("targets", [])
 	var eff: Dictionary = item.get("effect", {}) if item.get("effect") is Dictionary else {}
 	log_add(I18n.t("battle_log_item", {"name": actor["name"], "item": Db.item_name(item_id)}))
-	hud.banner(Db.item_name(item_id), Db.tier_color(str(item.get("tier", "common"))), 1.4, {}, str(item.get("icon", "potion")))
+	hud.banner(Db.item_name(item_id), Db.tier_color(str(item.get("tier", "common"))), 1.4, {}, Db.item_icon(item_id))
 	var v := view(actor)
 	v.pose("cast")
-	var ic := Art.icon(str(item.get("icon", "potion")))
+	var ic := Art.icon(Db.item_icon(item_id))
 	if ic:
 		var spr := Sprite2D.new()
 		spr.texture = ic
+		spr.scale = Vector2.ONE * 16.0 / ic.get_width()
 		spr.position = v.top() + Vector2(0, -10)
 		spr.z_index = 5
 		fx_root.add_child(spr)

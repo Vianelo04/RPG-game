@@ -282,7 +282,7 @@ static func _drop_materials(level: int, boss: bool) -> void:
 			var id := str(d.get("item", ""))
 			if Db.items.has(id):
 				Inventory.add(id, 1)
-				Toast.push(I18n.t("got_item", {"item": Db.item_name(id), "n": 1}), Db.tier_color(str(Db.item(id).get("tier", "common"))), str(Db.item(id).get("icon", "gem")))
+				Toast.push(I18n.t("got_item", {"item": Db.item_name(id), "n": 1}), Db.tier_color(str(Db.item(id).get("tier", "common"))), Db.item_icon(id, "gem"))
 
 
 static func register_upgrades(items: Dictionary) -> void:

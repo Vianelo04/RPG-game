@@ -125,7 +125,7 @@ static func awaken() -> bool:
 
 static func _announce(id: String) -> void:
 	Sfx.play("levelup")
-	Toast.push(I18n.t("lg_got", {"item": Db.item_name(id)}), Db.tier_color(str(Db.item(id).get("tier", "legendary"))), "sword")
+	Toast.push(I18n.t("lg_got", {"item": Db.item_name(id)}), Db.tier_color(str(Db.item(id).get("tier", "legendary"))), Db.item_icon(id, "sword"))
 
 
 static func ensure_final_party() -> void:

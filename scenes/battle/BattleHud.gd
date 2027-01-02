@@ -736,7 +736,7 @@ func _list_row(r: Dictionary, sel: bool, w: float = 214.0) -> Control:
 			row.add_child(nm)
 		"item":
 			var it: Dictionary = r["item"]
-			var ic3 := UiKit.icon_rect(str(it.get("icon", "potion")), 16)
+			var ic3 := UiKit.icon_rect(Db.item_icon(str(it.get("id", ""))), 16)
 			ic3.position = Vector2(3, 2)
 			row.add_child(ic3)
 			var ct := "x%d" % int(r["count"])
@@ -971,7 +971,7 @@ func _choice_icon(ch: Dictionary) -> String:
 		"ultimate", "combo", "combo_part":
 			return "star"
 		"item":
-			return str(Db.items.get(str(ch.get("item_id", "")), {}).get("icon", "bag"))
+			return Db.item_icon(str(ch.get("item_id", "")), "bag")
 		"guard":
 			return "guard"
 		"swap":
@@ -1582,7 +1582,7 @@ func show_victory(res: Dictionary, bonus: Dictionary) -> void:
 	for id in drops:
 		var it: Dictionary = Db.items.get(str(id), {})
 		var hh := UiKit.hbox(2)
-		hh.add_child(UiKit.icon_rect(str(it.get("icon", "bag")), 16))
+		hh.add_child(UiKit.icon_rect(Db.item_icon(str(id), "bag"), 16))
 		hh.add_child(UiKit.label("%s x%d" % [Db.item_name(str(id)), int(drops[id])], UiKit.FONT_SIZE, Db.tier_color(str(it.get("tier", "common")))))
 		dh.add_child(hh)
 	v.add_child(dh)

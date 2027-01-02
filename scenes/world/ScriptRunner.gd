@@ -284,7 +284,7 @@ func _exec(cmd: Dictionary, before_choice: bool) -> void:
 		Inventory.add(id, n)
 		if not cmd.get("silent", false):
 			Sfx.play("open")
-			Toast.push(I18n.t("got_item", {"item": Db.item_name(id), "n": n}), Db.tier_color(str(Db.item(id).get("tier", "common"))), str(Db.item(id).get("icon", "bag")))
+			Toast.push(I18n.t("got_item", {"item": Db.item_name(id), "n": n}), Db.tier_color(str(Db.item(id).get("tier", "common"))), Db.item_icon(id, "bag"))
 		Quests.notify({"type": "collect", "item": id})
 		return
 	if cmd.has("take"):

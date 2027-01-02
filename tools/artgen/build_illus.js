@@ -2,6 +2,7 @@ const path = require('path');
 const fs = require('fs');
 const { openPage, savePng } = require('./page.js');
 const HD = require('./items_hd.js');
+const MINI = require('./items_mini.js');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const OUT = path.join(ROOT, 'assets', 'illus');
@@ -28,8 +29,28 @@ function itemHd(page, id) {
   }, HD.draw(id));
 }
 
+async function runMini(page) {
+  const cols = 16, z = MINI.size, names = {};
+  MINI.ids.forEach((id, i) => { names[id] = [i % cols, Math.floor(i / cols)]; });
+  const url = await page.evaluate(([list, cols, z]) => {
+    const c = document.createElement('canvas');
+    c.width = cols * z;
+    c.height = Math.ceil(list.length / cols) * z;
+    const x = c.getContext('2d');
+    list.forEach((g, i) => g.forEach((row, v) => row.forEach((col, u) => {
+      if (!col) return;
+      x.fillStyle = col;
+      x.fillRect(i % cols * z + u, Math.floor(i / cols) * z + v, 1, 1);
+    })));
+    return c.toDataURL('image/png');
+  }, [MINI.ids.map(MINI.draw), cols, z]);
+  savePng(path.join(ROOT, 'assets', 'items_mini.png'), url);
+  fs.writeFileSync(path.join(ROOT, 'assets', 'items_mini.json'), JSON.stringify({ file: 'res://assets/items_mini.png', size: z, names }));
+}
+
 async function runHd(page) {
   for (const id of HD.ids) savePng(path.join(OUT, 'item_' + id + '.png'), await itemHd(page, id));
+  await runMini(page);
 }
 
 async function run(page) {

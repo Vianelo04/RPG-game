@@ -93,7 +93,7 @@ func build() -> void:
 		var y := top + r * K.ROW
 		var sel := i == index
 		add(K.row_bg(Rect2(2, y, LIST_W - 4, K.ROW), sel, focused and mode == "list"))
-		var ic := K.icon(str(e["item"].get("icon", "potion")))
+		var ic := K.icon(Db.item_icon(id))
 		ic.position = Vector2(10, y + 1)
 		ic.size = Vector2(16, 16)
 		add(ic)
