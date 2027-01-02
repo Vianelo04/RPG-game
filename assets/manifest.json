@@ -3137,8 +3137,8 @@
   ],
   "variants": {
    "tree": 3,
-   "pillar": 2,
-   "crystal": 2
+   "pillar": 3,
+   "crystal": 3
   },
   "frames": {
    "lamp": 4,

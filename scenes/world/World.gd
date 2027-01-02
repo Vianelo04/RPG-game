@@ -43,6 +43,11 @@ const LIGHT_TILES := {
 	"tocha": [Color(1.0, 0.56, 0.22), 1.55, true],
 	"azul": [Color(0.42, 0.62, 1.0), 1.0, false],
 }
+const CRYSTAL_GLOW := {
+	"cave": Color("#4ee8d4"), "grotto": Color("#8ad8e0"), "quarry": Color("#ffb84a"), "desert": Color("#ffb84a"),
+	"castle": Color("#ff6650"), "ruins": Color("#78a8ff"), "sanctuary": Color("#a47cff"), "windtower": Color("#5ee8c8"),
+	"aurora": Color("#5cf0c4"), "void": Color("#d25cff"), "abyss": Color("#3ee8b4"), "snow": Color("#a8dcff"), "north": Color("#a8dcff"),
+}
 const MENU_SCENE := "res://scenes/menu/Menu.tscn"
 const WORLD_MAP_SCENE := "res://scenes/world/WorldMap.tscn"
 const FAST_TRAVEL_SCENE := "res://scenes/world/FastTravel.tscn"
@@ -102,6 +107,12 @@ var cam_target := Vector2.ZERO
 var cam_slide := Vector2.ZERO
 var canvas_mod: CanvasModulate
 var lights_root: Node2D
+var glow_root: Node2D
+var glow_points: Array = []
+var glow_nodes: Array = []
+static var _halo_tex: Texture2D
+static var _bloom_tex: Texture2D
+static var _add_mat: CanvasItemMaterial
 var hero_light: PointLight2D
 var weather: WeatherLayer
 var hud: WorldHud
@@ -173,6 +184,13 @@ func _build_nodes() -> void:
 	shore_sprite = Sprite2D.new()
 	shore_sprite.centered = false
 	add_child(shore_sprite)
+	var gl := CanvasLayer.new()
+	gl.layer = 1
+	gl.follow_viewport_enabled = true
+	add_child(gl)
+	glow_root = Node2D.new()
+	glow_root.name = "Glow"
+	gl.add_child(glow_root)
 	entities = Node2D.new()
 	entities.name = "Entities"
 	entities.y_sort_enabled = true
@@ -249,6 +267,7 @@ func load_map(id: String, x: int = -1, y: int = -1, facing: String = "down", fro
 	chests.clear()
 	followers.clear()
 	light_points.clear()
+	glow_points.clear()
 	fx.parts.clear()
 	for c in ground_sprite.get_children():
 		ground_sprite.remove_child(c)
@@ -915,7 +934,12 @@ func _build_tall() -> void:
 			entities.add_child(s)
 			if nm == "tree" and yy == 0 and px >= 64:
 				_add_crown(tex, xx, yy)
-			if LIGHT_TILES.has(nm):
+			if nm == "crystal" and px >= 64:
+				if _cell_hash(Vector2i(xx, yy), 57) % 100 < 45 or (glow_points.is_empty() and _last_crystal(xx, yy)):
+					var gc: Color = CRYSTAL_GLOW.get(artset, LIGHT_TILES["crystal"][0])
+					glow_points.append([s, Vector2(xx * TS + TS * 0.5, yy * TS + TS - 4), gc, _cell_hash(Vector2i(xx, yy), 59) % 628])
+					light_points.append([Vector2(xx * TS + TS * 0.5, yy * TS + TS - 22), "crystal", gc, float(_cell_hash(Vector2i(xx, yy), 59) % 628) / 100.0])
+			elif LIGHT_TILES.has(nm):
 				var ly := yy * TS - 6 * U if px < 64 else yy * TS + TS - 57
 				if nm == "hearth" or nm == "forge":
 					ly = yy * TS + TS - 12
@@ -931,6 +955,14 @@ func _build_tall() -> void:
 				var c3 := Vector2i(xx, yy)
 				if _is(c3, ["house", "window"]) and _is(c3 + Vector2i(0, -1), ["roof"]) and _house_win(c3):
 					light_points.append([Vector2(xx * TS + TS * 0.5, yy * TS - 8), "window"])
+
+
+func _last_crystal(cx: int, cy: int) -> bool:
+	for yy in range(cy, h):
+		for xx in range(cx + 1 if yy == cy else 0, w):
+			if tiles[yy][xx] == "crystal":
+				return false
+	return true
 
 
 var _crown_cache := {}
@@ -1227,7 +1259,7 @@ func _build_lights() -> void:
 		var info: Array = LIGHT_TILES.get(kind, [Color(0.55, 0.95, 1.0), 1.0, false])
 		var l := PointLight2D.new()
 		l.texture = _light_tex
-		l.color = info[0]
+		l.color = lp[2] if lp.size() > 2 else info[0]
 		l.texture_scale = float(info[1]) * (0.8 if dusk else (1.4 if dark else 1.0)) * U
 		l.energy = (0.7 if dark else 0.35) if dusk else (0.9 if dark else 0.45)
 		if kind == "window":
@@ -1237,7 +1269,13 @@ func _build_lights() -> void:
 		l.set_meta("flick", info[2])
 		l.set_meta("base", l.energy)
 		l.set_meta("seed", randf() * 10.0)
+		if lp.size() > 3:
+			l.set_meta("seed", lp[3])
+			l.set_meta("pulse", true)
+			l.texture_scale *= 1.5 if dark else 1.1
+			l.energy *= 1.6 if dark else 0.8
 		lights_root.add_child(l)
+	_build_glow(dark or dusk)
 	hero_light = null
 	if dark:
 		hero_light = PointLight2D.new()
@@ -1246,6 +1284,59 @@ func _build_lights() -> void:
 		hero_light.texture_scale = (1.8 if dusk else 2.6) * U
 		hero_light.energy = 0.6 if dusk else 0.75
 		lights_root.add_child(hero_light)
+
+
+static func _dither_tex(wd: int, ht: int, power: float, levels: int) -> Texture2D:
+	var bayer := [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
+	var img := Image.create(wd, ht, false, Image.FORMAT_RGBA8)
+	for y in ht:
+		for x in wd:
+			var dx := (float(x) + 0.5 - wd * 0.5) / (wd * 0.5)
+			var dy := (float(y) + 0.5 - ht * 0.5) / (ht * 0.5)
+			var d := sqrt(dx * dx + dy * dy)
+			if d >= 1.0:
+				continue
+			var a := pow(1.0 - d, power)
+			var q := a * levels + (float(bayer[(y % 4) * 4 + (x % 4)]) + 0.5) / 16.0 - 0.5
+			var lv := clampf(roundf(q), 0.0, float(levels)) / float(levels)
+			if lv > 0.0:
+				img.set_pixel(x, y, Color(1, 1, 1, lv))
+	return ImageTexture.create_from_image(img)
+
+
+func _build_glow(dark: bool) -> void:
+	for c in glow_root.get_children():
+		glow_root.remove_child(c)
+		c.queue_free()
+	glow_nodes.clear()
+	if glow_points.is_empty():
+		return
+	if _halo_tex == null:
+		_halo_tex = _dither_tex(240, 104, 0.95, 8)
+		_bloom_tex = _dither_tex(120, 150, 1.25, 7)
+		_add_mat = CanvasItemMaterial.new()
+		_add_mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	var ha := 0.42 if dark else 0.26
+	var ba := 0.3 if dark else 0.1
+	for gp in glow_points:
+		var col: Color = gp[2]
+		var seed := float(gp[3]) / 100.0
+		var halo := Sprite2D.new()
+		halo.texture = _halo_tex
+		halo.material = _add_mat
+		halo.scale = Vector2(ak, ak)
+		halo.position = gp[1]
+		halo.modulate = Color(col.r, col.g, col.b, ha)
+		glow_root.add_child(halo)
+		glow_nodes.append([halo, ha, seed, col])
+		var bl := Sprite2D.new()
+		bl.texture = _bloom_tex
+		bl.material = _add_mat
+		bl.scale = Vector2(ak, ak)
+		bl.position = gp[1] + Vector2(0, -36)
+		bl.modulate = Color(col.r, col.g, col.b, ba)
+		glow_root.add_child(bl)
+		glow_nodes.append([bl, ba, seed, col])
 
 
 func ambient() -> Color:
@@ -1546,8 +1637,14 @@ func _animate(delta: float) -> void:
 		hero_light.position = hero.position + Vector2(0, -10 * U)
 	if shore_sprite and shore_sprite.texture:
 		shore_sprite.modulate.a = 0.78 + 0.22 * sin(t * 2.2)
+	for g in glow_nodes:
+		var gn: Sprite2D = g[0]
+		if is_instance_valid(gn):
+			gn.modulate.a = float(g[1]) * (0.62 + 0.38 * sin(t * TAU / 3.2 + float(g[2])))
 	for l in lights_root.get_children():
-		if l.has_meta("flick") and l.get_meta("flick"):
+		if l.has_meta("pulse"):
+			l.energy = float(l.get_meta("base")) * (0.78 + 0.22 * sin(t * TAU / 3.2 + float(l.get_meta("seed"))))
+		elif l.has_meta("flick") and l.get_meta("flick"):
 			var s := float(l.get_meta("seed"))
 			l.energy = float(l.get_meta("base")) * (0.88 + 0.12 * sin(t * 7.0 + s) * sin(t * 3.1 + s * 2.0))
 	if waystone_sprite:
