@@ -15,6 +15,7 @@ const met=old.map((c,i)=>mix(c,gold[i],K));
 const stone=L<2?['#3e3850','#5c5468','#7c7280']:['#3e3850','#5c5468','#7c7280'].map((c,i)=>mix(c,gem2[i],Math.min(1,(L-1)/4)));
 const INK='#33142a';
 const bgc=awake?['#8a5a4c','#6a4252','#4c3250','#362846']:['#585a68','#484a5a','#3a3c4c','#30313f'].map((c,i)=>mix(c,['#6e5a5c','#584858','#443a50','#342e44'][i],(L-1)/5));
+g.back=bgc;
 const G=43;
 part((a,s,x,y)=>{
   const d=Math.hypot(x-31.5,y-31.5);
