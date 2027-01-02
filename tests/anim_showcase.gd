@@ -155,6 +155,19 @@ func run(t: SceneTree) -> void:
 	match shot:
 		"ataque":
 			await battle._do_skill(aren, {"info": Combat.basic_attack(aren), "targets": [battle.enemies[0]]})
+		"espadas":
+			for wid in ["espada_ferro", "espada_cristal", "vigilia_5", "espada_alvorada"]:
+				_arm(aren, wid)
+				mark(wid)
+				await sleep(0.5)
+				await battle._do_skill(aren, {"info": Combat.basic_attack(aren), "targets": [battle.enemies[0]]})
+				await sleep(0.4)
+		"espadas_todas":
+			for wid in ["vigilia_1", "vigilia_2", "vigilia_3", "vigilia_4", "vigilia_5", "vigilia_6", "espada_treino", "espada_ferro", "espada_aco", "espada_cristal", "espada_alvorada", "lamina_rubra"]:
+				_arm(aren, wid)
+				battle.view(aren).frame("guard", 0)
+				await sleep(0.2)
+				get_viewport().get_texture().get_image().save_png("/tmp/bsw/esp_%s.png" % wid)
 		"queda_a", "queda_b":
 			for h in battle.allies.duplicate():
 				h["hp"] = 1
@@ -301,6 +314,14 @@ func run(t: SceneTree) -> void:
 	mark("end")
 	await sleep(0.1)
 	tree.quit(0)
+
+
+func _arm(u: Dictionary, wid: String) -> void:
+	var m := Party.member(str(u.get("member_id", "")))
+	m["equip"]["weapon"] = wid
+	if u.get("member") is Dictionary:
+		u["member"]["equip"]["weapon"] = wid
+	battle.view(u).refresh_weapon()
 
 
 func _apply_status(u: Dictionary, st: String) -> void:

@@ -476,7 +476,58 @@ func _pose_meta(walk_id: String) -> Dictionary:
 		out["walk"] = str(d["walk"])
 	if d.get("lunge") is float or d.get("lunge") is int:
 		out["lunge"] = float(d["lunge"])
+	if d.get("weapon") is Dictionary:
+		out["weapon"] = d["weapon"]
 	return out
+
+
+func weapon_poses(walk_id: String) -> Dictionary:
+	var w = _pose_meta(walk_id).get("weapon", {})
+	return w if w is Dictionary else {}
+
+
+var _weapon_db: Dictionary = {}
+
+
+func _weapon_data() -> Dictionary:
+	if _weapon_db.is_empty():
+		var path := "res://data/weapon_art.json"
+		var d = JSON.parse_string(FileAccess.get_file_as_string(path)) if FileAccess.file_exists(path) else null
+		_weapon_db = d if d is Dictionary else {"textures": {}, "items": {}}
+	return _weapon_db
+
+
+func weapon_art(item_id: String, hero: String = "") -> Dictionary:
+	var db := _weapon_data()
+	var items: Dictionary = db.get("items", {})
+	var id := item_id
+	if not items.has(id):
+		var it = Db.items.get(id, {})
+		if it is Dictionary and it.has("upgradeOf"):
+			id = str(it["upgradeOf"])
+	if not items.has(id):
+		var rx := RegEx.create_from_string("_up\\d+$")
+		id = rx.sub(id, "")
+	if not items.has(id):
+		return {}
+	var e: Dictionary = (items[id] as Dictionary).duplicate(true)
+	var hs = e.get("heroes", [])
+	if hero != "" and hs is Array and not hs.is_empty() and not hs.has(hero):
+		return {}
+	var texs: Dictionary = db.get("textures", {})
+	for k in ["tex", "wings"]:
+		if not e.has(k):
+			continue
+		var t: Dictionary = texs.get(str(e[k]), {})
+		var tex := _sheet(str(t.get("file", ""))) if t.has("file") else null
+		if tex == null:
+			if k == "tex":
+				return {}
+			e.erase(k)
+			continue
+		e[k] = {"texture": tex, "guard": t.get("guard", [0, 0]), "ppu": float(t.get("ppu", 4)), "ink": t.get("ink", [38, 18, 40])}
+	e["id"] = id
+	return e
 
 
 func _pose_key(fname: String) -> String:
@@ -502,8 +553,8 @@ func _pose_frame(img: Image, foot_x: int, w: int, flip: bool, h: int = MAP_BATTL
 	return out
 
 
-func map_battler(walk_id: String, ally: bool) -> SpriteFrames:
-	var key := "mapb|%s|%s" % [walk_id, "a" if ally else "e"]
+func map_battler(walk_id: String, ally: bool, bare: bool = false) -> SpriteFrames:
+	var key := "mapb|%s|%s%s" % [walk_id, "a" if ally else "e", "|b" if bare else ""]
 	if _frames.has(key):
 		return _frames[key]
 	var art := walk_id
@@ -517,23 +568,33 @@ func map_battler(walk_id: String, ally: bool) -> SpriteFrames:
 	var meta := _pose_meta(art)
 	var raw := {}
 	var feet := {}
+	var names := {}
+	var mirrored := {}
+	var bare_dir := str(meta.get("weapon", {}).get("bare", "")) if bare else ""
 	var w := 128
 	for k in POSE_NAMES:
 		var fname := _pose_file(art, k)
 		if fname == "":
 			continue
-		var pi := _img_of(_sheet("%s/%s/%s.png" % [BATTLE128_DIR, art, fname]))
+		var ppath := "%s/%s/%s.png" % [BATTLE128_DIR, art, fname]
+		if bare_dir != "":
+			var bp := "%s/%s/%s/%s.png" % [BATTLE128_DIR, art, bare_dir, fname]
+			if ResourceLoader.exists(bp) or FileAccess.file_exists(bp):
+				ppath = bp
+		var pi := _img_of(_sheet(ppath))
 		if pi == null:
 			continue
 		if ENEMY_TINT.has(walk_id) and not ally:
 			_tint(pi, str(ENEMY_TINT[walk_id]))
 		var fx := int(meta["foot_of"].get(fname, meta["foot_x"]))
 		var faces_left := str(meta["facing_of"].get(fname, meta["facing"])) == "left"
+		mirrored[k] = ally != faces_left
 		if ally != faces_left:
 			fx = pi.get_width() - 1 - fx
 			pi.flip_x()
 		raw[k] = pi
 		feet[k] = fx
+		names[k] = fname
 		w = maxi(w, 2 * maxi(fx, pi.get_width() - fx))
 	w += w % 2
 	if solo:
@@ -564,9 +625,18 @@ func map_battler(walk_id: String, ally: bool) -> SpriteFrames:
 	var poses := {}
 	for k in raw:
 		poses[k] = norm.call(raw[k], int(feet[k]))
+	var tag := func(tex: Texture2D, k: String, breath: bool) -> Texture2D:
+		tex.set_meta("pose", str(names.get(k, "")))
+		tex.set_meta("ox", w / 2 - int(feet.get(k, 64)))
+		tex.set_meta("mir", bool(mirrored.get(k, false)))
+		tex.set_meta("breath", breath)
+		if breath and poses.has(k):
+			var used: Rect2i = (poses[k] as Image).get_used_rect()
+			tex.set_meta("waist", used.position.y + int(used.size.y * 0.52))
+		return tex
 	var pt := {}
 	for k in poses:
-		pt[k] = tex_of.call(poses[k])
+		pt[k] = tag.call(tex_of.call(poses[k]), k, false)
 	var stride: Image = walk_imgs[0]
 	var best := 0
 	for im in walk_imgs:
@@ -613,7 +683,7 @@ func map_battler(walk_id: String, ally: bool) -> SpriteFrames:
 	if pt.has("p1"):
 		add.call("idle", [pt["p1"], pt.get("p2", tex_of.call(_breath(poses["p1"])))], 1.7, true, [])
 	elif full and pt.has("guarda"):
-		add.call("idle", [guard_t, tex_of.call(_breath(poses["guarda"]))], 1.7, true, [])
+		add.call("idle", [guard_t, tag.call(tex_of.call(_breath(poses["guarda"])), "guarda", true)], 1.7, true, [])
 	else:
 		add.call("idle", [idle_t, tex_of.call(_breath(idle_img))], 1.7, true, [0.0, 0.0])
 	var wt: Array = []
@@ -642,9 +712,9 @@ func map_battler(walk_id: String, ally: bool) -> SpriteFrames:
 	if vk == "" or not pt.has(vk):
 		vk = "guarda"
 	if pt.has("vitoria"):
-		add.call("victory", [pt["vitoria"], tex_of.call(_breath(poses["vitoria"]))], 2.0, true, [])
+		add.call("victory", [pt["vitoria"], tag.call(tex_of.call(_breath(poses["vitoria"])), "vitoria", true)], 2.0, true, [])
 	elif full and pt.has(vk):
-		add.call("victory", [pt[vk], tex_of.call(_breath(poses[vk]))], 2.0, true, [])
+		add.call("victory", [pt[vk], tag.call(tex_of.call(_breath(poses[vk])), vk, true)], 2.0, true, [])
 		vjump = true
 	else:
 		add.call("victory", [tex_of.call(front_img), tex_of.call(_breath(front_img))], 2.0, true, [0.0, 0.0])

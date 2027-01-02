@@ -87,6 +87,16 @@ var _hop_go := 0.0
 var _hop_len := 0.0
 var _ghost_t := 0.0
 var _vic_seq := 0
+var weapon: Dictionary = {}
+var wposes: Dictionary = {}
+var _wback: Node2D
+var _wfront: Node2D
+var _wl: Dictionary = {}
+var _w_pose := ""
+var _w_trail: Array = []
+var _w_trail_t := 9.0
+var _w_shine_t := 9.0
+var _w_t := 0.0
 
 
 func setup(unit: Dictionary, scale_px: float = 2.0) -> void:
@@ -100,7 +110,14 @@ func setup(unit: Dictionary, scale_px: float = 2.0) -> void:
 	map_mode = walk_id != ""
 	spr = AnimatedSprite2D.new()
 	if map_mode:
-		var sfm := Art.map_battler(walk_id, ally)
+		if ally:
+			var wid := _weapon_item()
+			var wa := Art.weapon_art(wid, walk_id) if wid != "" else {}
+			var wp := Art.weapon_poses(walk_id)
+			if not wp.is_empty() and wp.get("poses") is Dictionary:
+				weapon = wa if not wa.is_empty() else {"length": 38.0}
+				wposes = wp
+		var sfm := Art.map_battler(walk_id, ally, weapon.has("tex"))
 		spr.sprite_frames = sfm
 		leans = sfm.get_meta("lean", {})
 		fw = int(sfm.get_meta("fw", 128))
@@ -124,6 +141,8 @@ func setup(unit: Dictionary, scale_px: float = 2.0) -> void:
 	mat.shader = SHADER
 	spr.material = mat
 	add_child(spr)
+	if not wposes.is_empty():
+		_weapon_build()
 	bbox = _content_rect()
 	status_fx = StatusFx.new()
 	status_fx.unit = self
@@ -392,7 +411,250 @@ func _apply() -> void:
 		spr.position += Vector2(0, -hc) - Vector2(0, -hc).rotated(spin_r)
 	if not auras.is_empty():
 		_physics_aura()
+	if _wback != null:
+		_weapon_sync(dt)
 	queue_redraw()
+
+
+func refresh_weapon() -> void:
+	if not map_mode or u.get("side") != "ally":
+		return
+	for n in [_wback, _wfront]:
+		if n != null:
+			n.queue_free()
+	_wback = null
+	_wfront = null
+	_wl = {}
+	_w_trail = []
+	weapon = {}
+	wposes = {}
+	var wid := _weapon_item()
+	var wa := Art.weapon_art(wid, walk_id) if wid != "" else {}
+	var wp := Art.weapon_poses(walk_id)
+	if not wp.is_empty() and wp.get("poses") is Dictionary:
+		weapon = wa if not wa.is_empty() else {"length": 38.0}
+		wposes = wp
+	var a := spr.animation
+	var f := spr.frame
+	var playing := spr.is_playing()
+	spr.sprite_frames = Art.map_battler(walk_id, true, weapon.has("tex"))
+	if spr.sprite_frames.has_animation(a):
+		spr.animation = a
+		spr.frame = f
+		if playing:
+			spr.play(a)
+	if not wposes.is_empty():
+		_weapon_build()
+	_apply()
+
+
+func _weapon_item() -> String:
+	var m = u.get("member", {})
+	if not (m is Dictionary):
+		return ""
+	var eq = (m as Dictionary).get("equip", {})
+	if not (eq is Dictionary) or eq.get("weapon") == null:
+		return ""
+	return str(eq["weapon"])
+
+
+func _weapon_now() -> void:
+	if _wback != null:
+		_weapon_sync(0.0)
+
+
+func _weapon_build() -> void:
+	if not spr.frame_changed.is_connected(_weapon_now):
+		spr.frame_changed.connect(_weapon_now)
+		spr.animation_changed.connect(_weapon_now)
+	_wback = Node2D.new()
+	_wback.show_behind_parent = true
+	spr.add_child(_wback)
+	_wfront = Node2D.new()
+	spr.add_child(_wfront)
+	var mk := func(parent: Node2D, key: String) -> WeaponLayer:
+		var l := WeaponLayer.new()
+		parent.add_child(l)
+		_wl[key] = l
+		return l
+	if bool(weapon.get("glow", false)):
+		(mk.call(_wback, "halo") as WeaponLayer).setup_halo()
+	(mk.call(_wback, "trail") as WeaponLayer).kind = "trail"
+	if weapon.get("wings") is Dictionary:
+		(mk.call(_wback, "wings") as WeaponLayer).setup_blade(weapon["wings"], true)
+	if weapon.get("tex") is Dictionary:
+		(mk.call(_wback, "back") as WeaponLayer).setup_blade(weapon["tex"], true)
+		(mk.call(_wfront, "front") as WeaponLayer).setup_blade(weapon["tex"], false)
+	if bool(weapon.get("glow", false)):
+		(mk.call(_wfront, "sparks") as WeaponLayer).kind = "sparks"
+
+
+func _w_point(v: Array, tex: Texture2D) -> Vector2:
+	var p := Vector2(float(v[0]) + 0.5, float(v[1]) + 0.5)
+	if bool(tex.get_meta("mir", false)):
+		p.x = 128.0 - p.x
+	p.x += float(tex.get_meta("ox", 0))
+	if bool(tex.get_meta("breath", false)) and p.y < float(tex.get_meta("waist", 0)):
+		p.y += 1.0
+	return p
+
+
+func _w_anchor(pn: String, tex: Texture2D) -> Array:
+	var e: Dictionary = wposes["poses"].get(pn, {})
+	if e.is_empty():
+		return []
+	var h := _w_point(e["hilt"], tex)
+	var t := _w_point(e["tip"], tex)
+	return [h, (t - h).normalized(), e]
+
+
+func blade_shine() -> void:
+	_w_shine_t = 0.0
+
+
+func _weapon_sync(dt: float) -> void:
+	_w_t += dt
+	_w_trail_t += dt
+	_w_shine_t += dt
+	var tex: Texture2D = spr.sprite_frames.get_frame_texture(spr.animation, spr.frame) if spr.sprite_frames.has_animation(spr.animation) else null
+	var pn := str(tex.get_meta("pose", "")) if tex != null else ""
+	var ok := tex != null and pn != "" and (wposes["poses"] as Dictionary).has(pn) and not lying and not gone
+	var ash_v = mat.get_shader_parameter("ash")
+	ok = ok and (ash_v == null or float(ash_v) <= 0.0) and dissolve_v <= 0.0
+	_wback.visible = ok
+	_wfront.visible = ok
+	if not ok:
+		_w_pose = pn
+		return
+	if pn != _w_pose:
+		var sw: Array = wposes.get("swings", [])
+		if sw.has([_w_pose, pn]):
+			_w_trail = [_w_pose, pn, tex]
+			_w_trail_t = 0.0
+		elif not _w_trail.is_empty() and str(_w_trail[1]) != pn:
+			_w_trail = []
+		_w_pose = pn
+	var sz := Vector2(tex.get_width(), tex.get_height())
+	var o := spr.offset - sz * 0.5
+	if spr.flip_h:
+		_wback.position = Vector2(spr.offset.x + sz.x * 0.5, o.y)
+		_wback.scale = Vector2(-1, 1)
+	else:
+		_wback.position = o
+		_wback.scale = Vector2.ONE
+	_wfront.position = _wback.position
+	_wfront.scale = _wback.scale
+	var an := _w_anchor(pn, tex)
+	var h: Vector2 = an[0]
+	var d: Vector2 = an[1]
+	var e: Dictionary = an[2]
+	var mirror := bool(tex.get_meta("mir", false))
+	var clip := float(e.get("clip", -99.0))
+	var fr: Array = e.get("front", wposes.get("front", [-2.5, 999]))
+	var cols := {"tint": mat.get_shader_parameter("tint"), "flash": mat.get_shader_parameter("flash"), "flash_color": mat.get_shader_parameter("flash_color"), "silhouette": mat.get_shader_parameter("silhouette"), "silhouette_color": mat.get_shader_parameter("silhouette_color")}
+	var sh := -999.0
+	if _w_shine_t < 0.09:
+		sh = 6.0
+	elif _w_shine_t < 0.17:
+		sh = 20.0
+	elif _w_shine_t < 0.25:
+		sh = 34.0
+	for k in _wl:
+		var l: WeaponLayer = _wl[k]
+		if l.mat:
+			for c in cols:
+				if cols[c] != null:
+					l.param(c, cols[c])
+		match k:
+			"back", "front":
+				l.place(h, d, mirror, clip, Vector2(float(fr[0]), float(fr[1])) if k == "front" else Vector2(-9999, 9999))
+				l.param("shine", sh)
+			"wings":
+				l.place(h, d, mirror, -99.0, Vector2(-9999, 9999))
+			"halo":
+				l.place(h, d, mirror, -99.0, Vector2.ZERO)
+				l.param("halo_i", floor(_w_t * 10.0))
+			"trail":
+				_w_trail_draw(l)
+			"sparks":
+				_w_sparks_draw(l, h, d, int(floor(_w_t * 10.0)))
+
+
+func _w_trail_draw(l: WeaponLayer) -> void:
+	l.quads = []
+	var k := 0.0
+	var fade := 0.0
+	if not _w_trail.is_empty():
+		if _w_trail_t < 0.06:
+			k = 1.0
+			fade = 1.0
+		elif _w_trail_t < 0.14:
+			k = 0.65
+			fade = 0.72
+		elif _w_trail_t < 0.28:
+			k = 0.35
+			fade = 0.45
+	if k <= 0.0:
+		l.queue_redraw()
+		return
+	var tex: Texture2D = _w_trail[2]
+	var e0: Dictionary = wposes["poses"].get(str(_w_trail[0]), {})
+	var e1: Dictionary = wposes["poses"].get(str(_w_trail[1]), {})
+	var g0 := Vector2(float(e0["hilt"][0]) + 0.5, float(e0["hilt"][1]) + 0.5)
+	var t0 := Vector2(float(e0["tip"][0]) + 0.5, float(e0["tip"][1]) + 0.5)
+	var g1 := Vector2(float(e1["hilt"][0]) + 0.5, float(e1["hilt"][1]) + 0.5)
+	var t1 := Vector2(float(e1["tip"][0]) + 0.5, float(e1["tip"][1]) + 0.5)
+	var a0 := (t0 - g0).angle()
+	var a1 := (t1 - g1).angle()
+	var da := fposmod(a1 - a0, TAU) - TAU
+	var ln := float(weapon.get("length", 38))
+	var strong := bool(weapon.get("strong", false))
+	var larg := 0.62 if strong else 0.34
+	var als := [120, 170, 230] if strong else [70, 110, 170]
+	var tc: Array = weapon.get("trail", [[170, 186, 214], [214, 226, 242], [255, 255, 255]])
+	var mir := bool(tex.get_meta("mir", false))
+	var ox := float(tex.get_meta("ox", 0))
+	var tf := func(p: Vector2) -> Vector2:
+		return Vector2((128.0 - p.x if mir else p.x) + ox, p.y)
+	var n := 28
+	for z in 3:
+		var c: Array = tc[mini(z, tc.size() - 1)]
+		var col := Color8(int(c[0]), int(c[1]), int(c[2]), int(float(als[z]) * fade))
+		var prev: Array = []
+		for i in n + 1:
+			var q := 1.0 - k + k * float(i) / float(n)
+			var q2 := (q - 1.0 + k) / k
+			var a := a0 + da * q
+			var g := g0.lerp(g1, q)
+			var w := ln * larg * pow(q2, 1.3) * (1.0 - z * 0.3)
+			var ro := ln - z * 1.2
+			var dv := Vector2(cos(a), sin(a))
+			var po: Vector2 = tf.call(g + dv * ro)
+			var pi: Vector2 = tf.call(g + dv * (ro - w))
+			if not prev.is_empty():
+				l.quads.append([PackedVector2Array([prev[0], po, pi, prev[1]]), col])
+			prev = [po, pi]
+	l.queue_redraw()
+
+
+func _w_sparks_draw(l: WeaponLayer, h: Vector2, d: Vector2, i: int) -> void:
+	l.sparks = []
+	var rd := RandomNumberGenerator.new()
+	rd.seed = 3
+	for _n in 12:
+		var s := rd.randf_range(4.0, 54.0)
+		var o := rd.randf_range(-15.0, 15.0)
+		var p := (i + rd.randi_range(0, 7)) % 8
+		if p > 5:
+			continue
+		var x := floorf(h.x + d.x * s - d.y * o)
+		var y := floorf(h.y + d.y * s + d.x * o - p * 2.2)
+		var r: int = [0, 1, 2, 2, 1, 0][p]
+		for uu in range(-r, r + 1):
+			var c := Color.WHITE if absi(uu) < r or r == 0 else Color8(255, 214, 100)
+			l.sparks.append([Vector2(x + uu, y), c])
+			l.sparks.append([Vector2(x, y + uu), c])
+	l.queue_redraw()
 
 
 func _apply_map() -> void:
@@ -576,6 +838,16 @@ func afterimage(parent: Node, col: Color = Color(0.6, 0.85, 1.0, 0.45)) -> void:
 	g.global_position = spr.global_position
 	g.modulate = col
 	g.z_index = -1
+	if _wback != null and _wback.visible:
+		for holder in [_wback, _wfront]:
+			var hc := Node2D.new()
+			hc.position = holder.position
+			hc.scale = holder.scale
+			hc.show_behind_parent = holder.show_behind_parent
+			for l in holder.get_children():
+				if l is WeaponLayer and l.kind == "blade":
+					hc.add_child(l.clone())
+			g.add_child(hc)
 	parent.add_child(g)
 	var tw := g.create_tween()
 	tw.tween_property(g, "modulate:a", 0.0, 0.22)

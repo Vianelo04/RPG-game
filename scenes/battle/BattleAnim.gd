@@ -495,6 +495,8 @@ func step(st: Dictionary) -> void:
 				v.pose(p)
 		"face":
 			v.face_flip(bool(g(st, "flip", false)))
+		"shine":
+			v.blade_shine()
 		"squash":
 			v.squash(gf(st, "x", 1.1), gf(st, "y", 0.9), gf(st, "d", 0.15) * tempo)
 		"move":
