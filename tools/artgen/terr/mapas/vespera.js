@@ -6,13 +6,16 @@
     const SOLO = K.solo(['#2a2829', '#3b3837', '#4d4946', '#625d58', '#7e7870'], 401), ESTR = K.solo(['#231f1f', '#302b29', '#3e3733', '#4d453f', '#625950'], 421), LODO = K.solo(['#161416', '#211e20', '#2d292a', '#393434', '#4a4442'], 441);
     const bank = ['#262428', '#3b383d', '#545056', '#726e74', '#9a969c'], B = K.box, P = K.pline, E = K.ell, N = K.N;
     const C0 = [76, 1.2], C1 = [-3, 53], cl = Math.hypot(C1[0] - C0[0], C1[1] - C0[1]), nx = (C1[1] - C0[1]) / cl, ny = -(C1[0] - C0[0]) / cl, dist = (x, y) => (x - C0[0]) * nx + (y - C0[1]) * ny;
-    const mats = { corte: { px: (x, y) => { const d = Math.abs(dist(x / T, y / T) - 0.75 + (N(x, y, 131, 22) - 0.5) * 0.3), v = N(x + y, y * 0.5, 132, 11), w = N(x, y, 133, 120); return d < 0.022 && w > 0.56 ? '#8e98ac' : d < 0.06 && w > 0.52 ? '#454c5e' : d < 0.5 ? '#07070b' : d < 0.9 ? (v > 0.55 ? '#101015' : '#0b0b10') : v > 0.66 ? '#1e1d24' : v > 0.5 ? '#17161c' : '#111116'; }, solidpx: true, liquid: true, lev: -1, bankH: 90, bank: ['#1c1b20', '#302e34', '#48454c', '#656168', '#9a969e'], foam: '#17161c' }, lodo: { px: LODO, solidpx: true, liquid: true, lev: -1, bankH: 40, bank, foam: '#3a3434' } };
+    const ao = (x, y) => ((x - C0[0]) * (C1[0] - C0[0]) + (y - C0[1]) * (C1[1] - C0[1])) / cl, AP = ao(36.5, 27.1), suave = (d) => Math.max(0, 1 - Math.abs(d) / 4.5);
+    const canal = (x, y) => { const s = ao(x, y), v = dist(x, y), b2 = suave(s - AP), m = Math.sin(s * 0.62 + 1) * 0.5 * (1 - b2), n = N(s * T, 7, 134, 420), w = Math.max((n - 0.36) * 4.6 + Math.sin(s * 1.7) * 0.14, b2 * 1.35); return Math.abs(v - m) - Math.min(1.35, w) + (N(x * T, y * T, 135, 30) - 0.5) * 0.34; };
+    const FUNDO = K.solo(['#1d1b1e', '#2f2c2d', '#423e3c', '#56514c', '#6e6860'], 461), LEITO = (x, y) => { const k = canal(x / T, y / T), c = FUNDO(x, y); return k < 0.1 ? '#0e0e13' : k < 0.3 ? A.mix(c, '#0e0e14', 0.62) : k < 0.55 ? A.mix(c, '#121218', 0.34) : Math.abs(N(x, y, 136, 24) - 0.5) < 0.016 ? '#151317' : c; };
+    const mats = { corte: { px: () => '#0c1018', liquid: true, lev: -1, bankH: 60, bank: ['#1c1b20', '#302e34', '#48454c', '#656168', '#9a969e'], foam: '#3c3f48' }, leito: { px: LEITO, lev: -1, bank, ch: 'w' }, lodo: { px: LODO, solidpx: true, liquid: true, lev: -1, bankH: 40, bank, foam: '#3a3434' } };
     for (const l of [0, 1, 2]) { const s = l || '', o = { bank, wall: 'stone', lev: l }; mats['mato' + s] = Object.assign({ px: SOLO, hi: '#a8a4a4', ch: ',' }, o); mats['rua' + s] = Object.assign({ ts: 'vesp', tile: 'path', vars: 3, edge: ['#201e20', '#6c6868'], ch: '.' }, o); mats['piso' + s] = Object.assign({ ts: 'vesp2', tile: 'floor', vars: 3, edge: ['#201e20', '#6c6868'], ch: '.' }, o); }
     mats.terra = { px: ESTR, bank, lev: 0, edge: ['#221e1e', '#5e5650'], ch: '.' };
     const dm = K.damp([[34, 39, 17], [34, 39, 36], [60, 62, 36]]);
     const S = K.map(74, 68, mats, (px, py) => {
       const X = px / T, Y = py / T, x = X + K.wob(px, py, 211, 20) / T, y = Y + K.wob(px, py, 217, 20) / T, e = K.wob(px, py, 219, 12) * dm(px, py) / T, q = dist(X, Y) + (N(px, py, 220, 8) - 0.5) * 0.08 + Math.max(0, N(px, py, 221, 30) - 0.6) * 0.9 - Math.max(0, N(px, py, 222, 24) - 0.66) * 0.9, r = N(px, py, 15, 46) < 0.66, half = 1.75 * Math.min(1, (X + 4) / 14) ;
-      if (Math.abs(q) < half) return 'corte';
+      if (Math.abs(q) < half) return canal(X, Y) < 0 ? 'corte' : 'leito';
       const V = (x0, x1, y0, y1, w) => P(X, Y, [[x0, y0], [x1, y1]], w) < 0, v = (x0, x1, y0, y1, w) => P(x, y, [[x0, y0], [x1, y1]], w) < 0;
       if (q < 0) {
         if (Y + e < 17 && X > 20 && X < 46) return V(36.5, 36.5, 12, 18, 5) || B(x, y, 25, 9.5, 45, 15.6, 1) < 0 && r ? 'piso2' : 'mato2';
@@ -23,13 +26,15 @@
       if (Y < 52) { if (V(36.5, 36.5, 35, 39, 5) && r || V(36.5, 36.5, 46, 53, 5) && (r || Y > 49) || E(x, y, 36.6, 42.6, 8.4, 5) < 0 && r || v(12, 72, 47.6, 47.6, 2.6) && r || v(42, 72, 41.4, 41.4, 2.2) && r || v(61, 61, 36, 48, 2.2) && r) return 'rua'; return 'mato'; }
       if (v(36.5, 36.5, 51, 58, 4.4) || v(36.5, -2, 59, 59.4, 3) || v(36.5, 60, 58, 59, 2) || v(60, 66, 59, 62, 2)) return 'terra'; return 'mato';
     });
+    S.agua = { cores: ['#050507', '#0a0b0f', '#13151b', '#2b2f39', '#8d93a1'], brilho: 0.75, vel: 0.8, reflexo: 0.35 }; S.flow = K.rio([[[C0, C1], 3.4, 0.9]]);
     const dec0 = S.dec; S.dec = (b, x, y) => { if (S.filt) S.filt(b); dec0(b, x, y); }; S.filt = K.cinzas; S.veus.push(['nuvens', '#08080c', 0.34], ['nevoa', '#8c8e98', 0.3]);
     const at = (x, y) => S.cells[y] && S.cells[y][x], livre = (x, y) => at(x, y) === ',' || at(x, y) === '.';
     for (let i = 2; i < 40; i += 2) { const t = i / 40, x = C0[0] + (C1[0] - C0[0]) * t, y = C0[1] + (C1[1] - C0[1]) * t; if (x > 1 && x < 73) S.plume((x + nx * 0.75) * T, (y + ny * 0.75) * T, 'cinza', y * T + 400); }
 
     K.stairs(S, 34, 17, 5, 1, bank); K.stairs(S, 34, 36, 5, 1, bank); K.stairs(S, 60, 36, 3, 1, bank);
     K.rail(S, 21, 33, 17 * T, K.calc); K.rail(S, 39, 43, 17 * T, K.calc); for (const q of [[27, 33], [39, 47], [50, 58], [65, 73]]) K.rail(S, q[0], q[1], 36 * T, K.calc);
-    K.espadaPonte(S, 35, 25, 3, 5);
+    for (let y = 2; y < 54; y++) for (let x = 0; x < 74; x++) for (let k = 0; k < 2; k++) { const X = x + A.hash(x, y, 340 + k), Y = y + A.hash(x, y, 350 + k); if (Math.abs(dist(X, Y) - 0.35) < 1.1 && canal(X, Y) > 0.12 && Math.abs(X - 36.5) > 2.6 && A.hash(x, y, 360 + k) < 0.55) K.detrito(S, X * T, Y * T, x + y + k, ['#26252a', '#3a383d', '#525056', '#6c6a70', '#8c8a90']); }
+    K.espadaPonte(S, 36.5, 23.4, 31, 32.9, (x, y) => Math.abs(dist(x, y)) < 1.75 && dist(x, y) > -1.6);
     S.filt = K.cinzasPorta; K.catedral(S, 36.5 * T, 13 * T - 6); S.filt = K.cinzas; S.cell(36, 13, 'S');
     K.cabeca(S, 14.5 * T, 17 * T - 10); K.pes(S, 25.5 * T, 16 * T - 8);
     K.tombada(S, 27.4 * T, 15 * T + 20, 2, 5); K.coluna(S, 29, 16, 120, 3); K.coluna(S, 44, 16, 74, 5); K.coluna(S, 44, 12, 130, 7); K.coluna(S, 42, 15, 60, 9); K.entulho(S, 41.2 * T, 13 * T, 130, 70, 5);
