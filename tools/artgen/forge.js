@@ -1,5 +1,5 @@
 const N = 128;
-const hx = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+const hx = (q) => { const c = q.length === 4 ? '#' + [...q.slice(1)].map((k) => k + k).join('') : q; return [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); };
 const mix = (a, b, t) => '#' + hx(a).map((v, i) => Math.max(0, Math.min(255, Math.round(v + (hx(b)[i] - v) * t))).toString(16).padStart(2, '0')).join('');
 const WINE = '#2a1024';
 
@@ -25,7 +25,8 @@ const TIER = {
   common: ['#70748c', '#606480', '#525570', '#454860', '#3a3c52', '#303245'],
   rare: ['#5c7ca4', '#4c6890', '#3f567a', '#344764', '#2b3a54', '#232f46'],
   superrare: ['#8468a4', '#6e558c', '#5b4676', '#4a3962', '#3c2e50', '#302542'],
-  legendary: ['#a07c58', '#846250', '#6a4e48', '#563e42', '#45323a', '#372832']
+  legendary: ['#a07c58', '#846250', '#6a4e48', '#563e42', '#45323a', '#372832'],
+  divine: ['#6cb0b8', '#54929e', '#437886', '#356070', '#2a4c5e', '#223c4e']
 };
 
 const hash = (x, y, s = 0) => { const n = Math.sin(x * 127.1 + y * 311.7 + s * 74.7) * 43758.5453; return n - Math.floor(n); };
@@ -56,9 +57,12 @@ const L = [-0.52, -0.62, 0.59];
 const dome = (r) => (d) => { const t = 1 - Math.min(1, d / r); return r * Math.sqrt(1 - t * t); };
 const bevel = (w, k = 1) => (d) => Math.min(d, w) * k;
 
+const opts = { sparks: true };
+
 function forge() {
   const g = Array.from({ length: N }, () => Array(N).fill(null));
   const own = Array.from({ length: N }, () => Array(N).fill(0));
+  g.own = own;
   let id = 0;
 
   function back(tier, o = {}) {
@@ -88,11 +92,18 @@ function forge() {
     const T = o.line ? Array.from({ length: N + 2 }, () => new Float32Array(N + 2)) : null;
     const S = o.line ? Array.from({ length: N + 2 }, () => new Float32Array(N + 2)) : null;
     let x0 = N, x1 = 0, y0 = N, y1 = 0;
+    const M = o.mask;
+    if (M) {
+      const far = 99;
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) D[y + 1][x + 1] = M[y][x] ? far : 0;
+      for (let y = 1; y <= N; y++) for (let x = 1; x <= N; x++) D[y][x] = Math.min(D[y][x], Math.max(0, D[y - 1][x]) + 1, Math.max(0, D[y][x - 1]) + 1, Math.max(0, D[y - 1][x - 1]) + 1.41, Math.max(0, D[y - 1][x + 1]) + 1.41);
+      for (let y = N; y >= 1; y--) for (let x = N; x >= 1; x--) D[y][x] = Math.min(D[y][x], Math.max(0, D[y + 1][x]) + 1, Math.max(0, D[y][x + 1]) + 1, Math.max(0, D[y + 1][x + 1]) + 1.41, Math.max(0, D[y + 1][x - 1]) + 1.41);
+    }
     for (const [x, y] of src) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
     const pad = (o.line ? 16 : 3);
     for (let j = Math.max(0, Math.floor(y0 - pad)); j < Math.min(N + 2, y1 + pad); j++) for (let i = Math.max(0, Math.floor(x0 - pad)); i < Math.min(N + 2, x1 + pad); i++) {
       const x = i - 0.5, y = j - 0.5;
-      if (!o.line) { D[j][i] = field(src, x, y); continue; }
+      if (!o.line) { D[j][i] = field(src, x, y) - (o.inset || 0); continue; }
       let best = 1e9, bt = 0, bs = 0, n = src.length;
       for (let k = 1; k < n; k++) {
         const [ax, ay] = src[k - 1], [bx, by] = src[k], dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy || 1;
@@ -102,8 +113,10 @@ function forge() {
       const w = typeof o.line === 'function' ? o.line(bt) : o.line;
       D[j][i] = w - best; T[j][i] = bt; S[j][i] = bs;
     }
-    const h = o.h || dome(8);
-    const H = D.map((r, j) => r.map((d, i) => (d > 0 ? h(d, i - 1, j - 1) + (o.tex ? o.tex(i - 1, j - 1, d, T && T[j][i], S && S[j][i]) : 0) : 0)));
+    let top = 0;
+    for (const q of D) for (const v of q) if (v > top) top = v;
+    const h = o.h ? o.h : dome(8);
+    const H = D.map((r, j) => r.map((d, i) => (d > 0 ? h(d, i - 1, j - 1, top) + (o.tex ? o.tex(i - 1, j - 1, d, T && T[j][i], S && S[j][i], top) : 0) : 0)));
     const cut = o.clip, ok = (i, j) => D[j][i] > 0 && (!cut || cut(i - 1, j - 1));
     const out = Array.from({ length: N }, () => Array(N).fill(null));
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
@@ -114,7 +127,7 @@ function forge() {
       const nl = (-gx * L[0] - gy * L[1] + L[2]) / m;
       let v = (o.base === undefined ? 3 : o.base) + (nl - L[2]) * (o.gain || 4.2);
       if (o.spec) { const r = (2 * nl / m) - L[2]; if (nl > 0) v += Math.pow(Math.max(0, r), 10) * o.spec; }
-      if (o.shade) v += o.shade(x, y, D[j][i], T && T[j][i], S && S[j][i]);
+      if (o.shade) v += o.shade(x, y, D[j][i], T && T[j][i], S && S[j][i], top);
       out[y][x] = Math.max(0, Math.min(6, Math.round(v)));
     }
     for (let y = 1; y < N - 1; y++) for (let x = 1; x < N - 1; x++) {
@@ -139,11 +152,12 @@ function forge() {
         own[y][x] = id;
       } else if (P && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => out[y + b] && out[y + b][x + a] !== undefined && out[y + b][x + a] !== null)) put.push([x, y]);
     }
-    for (const [x, y] of put) if (!cut || cut(x, y)) { g[y][x] = P; own[y][x] = own[y][x] || id; }
+    for (const [x, y] of put) if (!cut || o.rim || cut(x, y)) { g[y][x] = P; own[y][x] = own[y][x] || id; }
   }
 
   const dot = (x, y, c) => { if (g[y] && g[y][x]) g[y][x] = c; };
   function spark(x, y, r, c = '#ffffff', c2) {
+    if (!opts.sparks) return;
     for (let i = -r; i <= r; i++) { const q = Math.abs(i) > r / 2 && c2 ? c2 : c; dot(x + i, y, q); dot(x, y + i, q); }
     if (r > 2) for (const [a, b] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) dot(x + a, y + b, c2 || c);
   }
@@ -154,7 +168,7 @@ function forge() {
     }
   }
   const stud = (x, y, r, pal) => add(circle(x, y, r, r, 20), { pal, h: dome(r), gain: 4.6, spec: 2, drop: 1 });
-  return { g, own, back, add, dot, spark, glow, stud };
+  return { g, own, back, field, add, dot, spark, glow, stud };
 }
 
-module.exports = { N, hx, mix, WINE, PAL, TIER, hash, noise, curve, circle, flip, both, dome, bevel, forge };
+module.exports = { opts, N, hx, mix, WINE, PAL, TIER, hash, noise, curve, circle, flip, both, dome, bevel, forge };

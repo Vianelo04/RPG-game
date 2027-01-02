@@ -1,7 +1,6 @@
 const { bend, shape, rod, ball, star, P, start, sym, both, hoop, leaf, flask, round, glassy, cord, AUR } = require('./hd_kit.js');
 
 const copper = ['#4c2020', '#8c4428', '#c46c3c', '#e89c60', '#ffd4a0'];
-const mint = ['#1c5040', '#389870', '#6cd49c', '#b0f4c8', '#f0fff4'];
 const ashy = ['#38303c', '#5c505c', '#887c84', '#b4a8ac', '#e4dcdc'];
 
 function copperring() {
@@ -24,15 +23,6 @@ function sapphirering() {
   shape(part, [[22, 27], [42, 27], [38, 32], [26, 32]], P.steel, { bevel: 1.1 });
   shape(part, [[21, 6], [43, 6], [47, 11], [47, 23], [43, 28], [21, 28], [17, 23], [17, 11]], P.blue, { bevel: 2.4 });
   shape(part, [[25, 12], [39, 12], [39, 22], [25, 22]], P.blue, { bevel: 1, base: 3, ink: P.blue[1] });
-  return g;
-}
-
-function rubyring() {
-  const { g, part } = start('rare');
-  hoop(part, 32, 41, 17, 5, P.gold);
-  both((m) => rod(part, m([[4, 30], ...bend([8, 28], [16, 22], [11, 11])]), (t) => 2.2 - t, P.gold));
-  shape(part, [[32, 31], ...bend([32, 31], [17, 20], [21, 11]), ...bend([22, 10], [29, 5], [32, 12]), ...bend([32, 12], [35, 5], [42, 10]), ...bend([43, 11], [47, 20], [32, 31])], P.red, { bevel: 2 });
-  part((a, s, x, y) => (Math.hypot(x - 26, y - 13) < 1.6 ? P.red[4] : null));
   return g;
 }
 
@@ -77,7 +67,8 @@ function pilgrim() {
   const { g, part } = start('rare');
   necklace(part, 28, cord, 14);
   for (const [x, y] of [[17, 18], [22, 24.5], [47, 18], [42, 24.5]]) ball(part, x, y, 3, P.wood);
-  shape(part, [[32, 27], ...bend([35, 27], [53, 30], [50, 48]), [43, 58], [32, 61], [21, 58], ...bend([14, 48], [11, 30], [29, 27])], P.blue, { bevel: 1.8, paint: (a, s, x, y, d) => { const t = Math.atan2(y - 24, x - 31.5); return d > 1.8 && ((t * 5.2) % 1 + 1) % 1 < 0.2 ? P.blue[1] : d > 1.8 ? P.blue[3] : null; } });
+  shape(part, [[32, 27], ...bend([35, 27], [53, 30], [50, 48]), [43, 58], [32, 61], [21, 58], ...bend([14, 48], [11, 30], [29, 27])], P.blue, { bevel: 1.8, paint: (a, s, x, y, d) => { const t = Math.atan2(y - 24, x - 31.5); const k = (((t - Math.PI / 2) * 3.4 + 0.5) % 1 + 1) % 1; return d < 1.2 ? null : k < 0.24 ? P.blue[1] : k < 0.5 ? P.blue[4] : k < 0.8 ? P.blue[3] : P.blue[2]; } });
+  shape(part, [[27, 25], [37, 25], [39, 31], [25, 31]], P.gold, { bevel: 1.4 });
   return g;
 }
 
@@ -85,7 +76,7 @@ function owlcharm() {
   const { g, part } = start('superrare');
   necklace(part, 18, P.gold, 16);
   shape(part, [[13, 14], [23, 19], [32, 21], [41, 19], [51, 14], [52, 30], [48, 48], [32, 61], [16, 48], [12, 30]], P.wood, { bevel: 1.8, paint: (a, s, x, y, d) => (y > 42 && d > 2 && (x + (y >> 2 & 1) * 3) % 6 < 2 && y % 4 < 2 ? P.wood[4] : null) });
-  for (const x of [23, 41]) { ball(part, x, 32, 8.4, P.gold); ball(part, x, 32, 5.6, P.violet); ball(part, x, 32, 2.4, ['#100818', '#100818', '#1c1030', '#1c1030', '#fff'], P.violet[1]); }
+  for (const x of [23, 41]) { ball(part, x, 32, 8.4, P.gold); ball(part, x, 32, 5.6, P.violet); ball(part, x, 32, 2.4, ['#100818', '#100818', '#1c1030', '#1c1030', '#ffffff'], P.violet[1]); }
   shape(part, [[28, 36], [36, 36], [32, 46]], P.amber, { bevel: 1.2 });
   return g;
 }
@@ -117,20 +108,6 @@ function ashheart() {
   return g;
 }
 
-function gloves() {
-  const { g, part } = start('superrare');
-  const glove = (m) => {
-    for (const [x, y] of [[9, 9], [14.5, 6], [20, 6], [25, 10]]) shape(part, m([[x - 2.4, y + 5], [x + 2.4, y + 5], [x + 2.6, 26], [x - 2.6, 26]]), P.violet, { bevel: 1 });
-    shape(part, m([[24, 28], [31, 19], [33, 23], [29, 34], [24, 40]]), P.violet, { bevel: 1.1 });
-    shape(part, m([[6, 22], [28, 22], [27, 38], [24, 44], [9, 44], [6, 36]]), P.violet, { bevel: 1.5 });
-    shape(part, m([[8, 43], [25, 43], [28, 55], [6, 55]]), P.dark, { bevel: 1.3 });
-    shape(part, m([[13, 27], [20, 27], [20, 34], [13, 34]]), P.gold, { bevel: 1.2 });
-  };
-  glove((p) => p.map(([x, y]) => [x * 0.86 + 1, y + 4]));
-  glove((p) => p.map(([x, y]) => [63 - x * 0.86, y - 1]));
-  return g;
-}
-
 const beast = (tier, c, o) => {
   const { g, part } = start(tier);
   if (o.behind) o.behind(part);
@@ -143,13 +120,6 @@ const beast = (tier, c, o) => {
   if (o.front) o.front(part);
   return g;
 };
-const breeze = () => beast('common', mint, { front: (p) => { leaf(p, 36, 13, 17, 4, 6, P.teal); leaf(p, 38, 13, 27, 1, 5, P.teal); } });
-const brown = () => beast('common', P.wood, { ear: false, front: (p) => { shape(p, [[17, 24], ...bend([17, 24], [12, 34], [20, 40]), ...bend([20, 40], [28, 34], [26, 22])], P.wood, { bevel: 1.2, base: 1 }); for (const [x, y] of [[24, 13], [30, 9], [37, 10], [42, 14]]) ball(p, x, y, 4.6, cord); } });
-const storm = () => beast('rare', ['#242c48', '#3c4c74', '#5c74a0', '#8ca4c8', '#d0e0f4'], { eye: '#8cf0ff', ear: false, front: (p) => { for (const q of [[[30, 20], [16, 17], [19, 11], [2, 5], [22, 4], [21, 10], [36, 12]], [[20, 35], [9, 32], [12, 27], [1, 20], [15, 20], [15, 25], [26, 27]], [[40, 13], [32, 9], [35, 5], [29, 1], [44, 1], [42, 6], [47, 14]]]) shape(p, q, ['#8c5c10', '#d89820', '#f8d038', '#ffec78', '#fffcd8'], { bevel: 1.3 }); } });
-const snowy = () => beast('rare', P.pale, { eye: '#5cc0f4', ear: false, behind: (p) => { for (const [x, y, r] of [[13, 58, 9], [10, 46, 8], [14, 34, 8], [18, 24, 7], [24, 15, 7]]) ball(p, x, y, r, P.pale); }, front: (p) => { for (const [x, y, r] of [[45, 55, 7], [40, 47, 6.4], [30, 9, 5.4], [38, 11, 4.6]]) ball(p, x, y, r, P.pale); } });
-const rubyg = () => beast('superrare', P.red, { eye: '#ffe060', ear: false, front: (p) => { leaf(p, 24, 32, 3, 24, 7, P.fire); leaf(p, 28, 24, 6, 9, 7, P.fire); leaf(p, 33, 18, 19, 1, 7, P.fire); leaf(p, 40, 16, 35, 0.5, 6, P.fire); } });
-const solar = () => beast('legendary', P.gold, { eye: '#e0503c', behind: (p) => { for (let i = 0; i < 11; i++) { const t = 2 + i * 0.32, c = Math.cos(t), n = Math.sin(t), r = i % 2 ? 24 : 30; shape(p, [[31 + c * r, 30 + n * r], [31 - n * 5 + c * 12, 30 + c * 5 + n * 12], [31 + n * 5 + c * 12, 30 - c * 5 + n * 12]], P.fire, { bevel: 1.2, base: 3 }); } } });
-const dawn = () => beast('divine', P.pale, { eye: '#3caaa4', behind: (p) => AUR.forEach((c, i) => rod(p, bend([30 - i, 12 + i * 5], [12 - i * 2, 8 + i * 7], [4, 5 + i * 14]), (t) => 5 - t * 2.8, [P.violet[0], c, c, '#ffffff', '#ffffff'], { paint: (t, q) => (q > 0.4 ? '#ffffff' : c) })), front: (p) => { shape(p, [[33, 15], [35, 8], [38, 12], [40, 3], [43, 12], [47, 8], [46, 17]], P.gold, { bevel: 1 }); ball(p, 27, 47, 4, P.teal); } });
 
 const cork = (part, y, w = 4) => shape(part, [[32 - w, y], [32 + w, y], [32 + w - 1, y + 7], [33 - w, y + 7]], P.wood, { bevel: 1.2 });
 function smallpotion() {
@@ -174,14 +144,6 @@ function bigpotion() {
   flask(part, sym([[7, 9], [7, 17], [18, 24], [20, 40], [14, 54], [10, 60], [0, 60]]), P.red, 25, { shine: [18, 30, 14] });
   shape(part, sym([[0, 13], [9, 13], [9, 18], [0, 18]]), P.gold, { bevel: 1.2 });
   shape(part, sym([[0, 56], [13, 55], [12, 61], [0, 61]]), P.gold, { bevel: 1.2 });
-  return g;
-}
-
-function supremepotion() {
-  const { g, part } = start('superrare');
-  flask(part, [[32, 61], ...bend([32, 61], [5, 44], [9, 30]), ...bend([10, 27], [19, 18], [28, 24]), [28, 15], [36, 15], [36, 24], ...bend([36, 24], [45, 18], [54, 27]), ...bend([55, 30], [59, 44], [32, 61])], P.amber, 33, { shine: [17, 31, 8] });
-  shape(part, [[24, 17], [21, 4], [28, 9], [32, 1], [36, 9], [43, 4], [40, 17]], P.gold, { bevel: 1.4 });
-  ball(part, 32, 12, 2.2, P.red);
   return g;
 }
 
@@ -384,7 +346,7 @@ function acid() {
 function ruin() {
   const { g, part } = start('superrare');
   shape(part, sym([[0, 24], [16, 20], [22, 34], [16, 52], [10, 60], [0, 61]]), P.dark, { bevel: 2 });
-  for (const [x, y, r] of [[18, 13, 5], [27, 7, 6], [38, 8, 6.4], [46, 14, 4.6], [32, 14, 7]]) ball(part, x, y, r, P.violet, P.violet[0]);
+  for (const [x, y, r] of [[18, 13, 5], [27, 7, 6], [38, 8, 6.4], [46, 14, 4.6], [32, 14, 7]]) ball(part, x, y, r, P.violet, P.violet[0], true);
   shape(part, sym([[0, 17], [15, 16], [17, 22], [0, 24]]), P.dark, { bevel: 1.3 });
   shape(part, [[23, 34], ...bend([23, 34], [32, 23], [41, 34]), [40, 43], [36, 45], [36, 50], [28, 50], [28, 45], [24, 43]], P.bone, { bevel: 1.4 });
   for (const x of [28.5, 35.5]) ball(part, x, 38, 2.4, P.red, P.dark[0]);
@@ -396,7 +358,7 @@ function fog() {
   shape(part, sym([[0, 28], [11, 28], [12, 58], [0, 61]]), P.steel, { bevel: 1.8, paint: (a, s, x, y) => (y > 38 && y < 48 ? P.teal[x < 28 ? 3 : 2] : null) });
   shape(part, sym([[0, 23], [6, 23], [7, 29], [0, 29]]), P.iron, { bevel: 1.2 });
   hoop(part, 47, 27, 6, 2.2, P.gold);
-  for (const [x, y, r] of [[13, 18, 8], [51, 15, 8], [22, 10, 9], [42, 8, 8], [32, 14, 9.6], [8, 27, 4.4]]) ball(part, x, y, r, P.pale, P.pale[0]);
+  for (const [x, y, r] of [[13, 18, 8], [51, 15, 8], [22, 10, 9], [42, 8, 8], [32, 14, 9.6], [8, 27, 4.4]]) ball(part, x, y, r, P.pale, P.pale[0], true);
   return g;
 }
 
@@ -442,7 +404,6 @@ module.exports = {
   anel_cobre: copperring,
   anel_vigor: vigorring,
   anel_safira: sapphirering,
-  anel_rubi: rubyring,
   anel_sombra: shadowring,
   anel_fenix: phoenixring,
   no_de_luz: lightknot,
@@ -451,18 +412,9 @@ module.exports = {
   amuleto_coruja: owlcharm,
   pingente_aurora: lyrapendant,
   coracao_cinzas: ashheart,
-  luvas_mao_leve: gloves,
-  grifo_brisa: breeze,
-  grifo_pardo: brown,
-  grifo_tempestade: storm,
-  grifo_neve: snowy,
-  grifo_rubi: rubyg,
-  grifo_solar: solar,
-  grifo_aurora: dawn,
   pocao_menor: smallpotion,
   pocao: potion,
   pocao_maior: bigpotion,
-  pocao_suprema: supremepotion,
   orvalho_santo: holydew,
   panaceia: panacea,
   eter_menor: smallether,

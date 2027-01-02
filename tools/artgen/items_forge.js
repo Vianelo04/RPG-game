@@ -221,46 +221,49 @@ function supremepotion() {
   return f.g;
 }
 
-function solargriffin() {
+function griffin(o = {}) {
   const f = forge();
-  f.back('legendary', { rays: 12 });
-  f.glow(62, 56, 62, '#ffd070', 0.5);
-  const quill = (x, y, a, len, w, pal, o = {}) => {
-    const ux = Math.cos(a), uy = Math.sin(a), c = o.c || 0, pt = (t, s) => { const b = c * t * t * len; return [x + ux * t * len - uy * (s + b), y + uy * t * len + ux * (s + b)]; };
-    f.add(curve([pt(0, -w * 0.5), pt(0.45, -w), pt(0.82, -w * 0.7), [...pt(1, 0), 1], pt(0.8, w * 0.72), pt(0.45, w), pt(0, w * 0.5)], true, 5), { pal, h: dome(w * 1.2), gain: 3.6, base: o.base, drop: 1,
+  f.back(o.tier || 'legendary', o.tier ? {} : { rays: 12 });
+  f.glow(62, 56, 62, o.halo || '#ffd070', o.tier ? 0.3 : 0.5);
+  const quill = (x, y, a, len, w, pal, q = {}) => {
+    const ux = Math.cos(a), uy = Math.sin(a), c = q.c || 0, pt = (t, s) => { const b = c * t * t * len; return [x + ux * t * len - uy * (s + b), y + uy * t * len + ux * (s + b)]; };
+    f.add(curve([pt(0, -w * 0.5), pt(0.45, -w), pt(0.82, -w * 0.7), [...pt(1, 0), 1], pt(0.8, w * 0.72), pt(0.45, w), pt(0, w * 0.5)], true, 5), { pal, h: dome(w * 1.2), gain: 3.6, base: q.base, drop: 1,
       tex: (px, py) => { const dx = px - x, dy = py - y, t = (dx * ux + dy * uy) / len, s = -dx * uy + dy * ux - c * t * t * len; return Math.abs(s) < 0.6 && t < 0.86 ? 1.1 : Math.sin(t * len * 1.1 - Math.abs(s) * 1.2) * 0.4; },
-      shade: (px, py) => { const t = ((px - x) * ux + (py - y) * uy) / len; return t > 0.78 ? (o.tip || 0) : t < 0.25 ? -0.8 : 0; } });
+      shade: (px, py) => { const t = ((px - x) * ux + (py - y) * uy) / len; return t > 0.78 ? (q.tip || 0) : t < 0.25 ? -0.8 : 0; } });
   };
-  const F = PAL.feather, W = PAL.amber, BEAK = ['#1e1626', '#3a2a3c', '#5c4450', '#846468', '#b08c80', '#e0c0a4', '#fff6e4'];
-  for (let i = 0; i < 9; i++) quill(44 - i * 1.6, 34 + i * 8, -2.42 - i * 0.16 + (i > 5 ? -0.1 : 0), 38 - Math.abs(i - 3) * 1.8, 5.6, i % 2 ? PAL.red : W, { tip: 1.2, c: -0.12 });
+  const F = o.coat || PAL.feather, W = o.crest || PAL.amber, W2 = o.crest2 || PAL.red, BEAK = o.beak || ['#1e1626', '#3a2a3c', '#5c4450', '#846468', '#b08c80', '#e0c0a4', '#fff6e4'], HEAD = o.head || F;
+  for (let i = 0; i < 9; i++) quill(44 - i * 1.6, 34 + i * 8, -2.42 - i * 0.16 + (i > 5 ? -0.1 : 0), 38 - Math.abs(i - 3) * 1.8, 5.6, i % 2 ? W2 : W, { tip: 1.2, c: -0.12 });
   f.add(curve([[56, 18], [36, 30], [26, 58], [18, 92], [14, 127, 1], [100, 127, 1], [90, 104], [84, 80], [88, 50], [78, 24]]), { pal: F, h: dome(20), base: 2 });
   const rows = [[118, 22, 92, 8], [106, 22, 88, 8], [95, 25, 84, 7], [84, 27, 82, 7], [73, 29, 79, 6], [63, 31, 74, 6]];
   rows.forEach(([y, a, b, n], r) => { for (let i = 0; i < n; i++) { const t = (i + (r % 2 ? 0.5 : 0)) / (n - 0.5), x = a + (b - a) * t; quill(x, y - 8 + Math.sin(t * 3.1) * 3, 1.57 + (0.5 - t) * 0.75, 20, 5.8, F, { base: 3 + (t < 0.35 ? 1 : t > 0.8 ? -1 : 0), tip: 1 }); } });
-  f.add(curve([[42, 30], [34, 46], [36, 62], [50, 70], [68, 68], [82, 62], [90, 48], [88, 32], [76, 20], [58, 18]]), { pal: F, h: dome(18), base: 4, gain: 3.4, tex: (x, y) => Math.sin((x * 0.5 - y * 0.9) * 0.9 + Math.sin(x * 0.4)) * 0.8 });
-  for (let i = 0; i < 7; i++) quill(37 + i * 1.5, 34 + i * 5, 2.7 - i * 0.17, 17, 4, F, { base: 4, tip: 1 });
+  f.add(curve([[42, 30], [34, 46], [36, 62], [50, 70], [68, 68], [82, 62], [90, 48], [88, 32], [76, 20], [58, 18]]), { pal: HEAD, h: dome(18), base: 4, gain: 3.4, tex: (x, y) => Math.sin((x * 0.5 - y * 0.9) * 0.9 + Math.sin(x * 0.4)) * 0.8 });
+  for (let i = 0; i < 7; i++) quill(37 + i * 1.5, 34 + i * 5, 2.7 - i * 0.17, 17, 4, HEAD, { base: 4, tip: 1 });
   for (let i = 0; i < 6; i++) quill(46 + i * 8, 62 + Math.sin(i * 0.6) * 4, 1.9 - i * 0.12, 15, 4.4, F, { base: 4, tip: 1 });
   f.add(curve([[54, 24], [46, 12], [34, 7], [28, 9, 1], [34, 15], [40, 28]]), { pal: F, h: dome(6), base: 3 });
-  for (let i = 0; i < 5; i++) quill(70 - i * 7, 23 - (i < 3 ? i * 0.4 : -i * 0.5), -1.9 - i * 0.2, 21 - i, 4, i % 2 ? PAL.red : W, { tip: 1.5, c: -0.16 });
+  for (let i = 0; i < 5; i++) quill(70 - i * 7, 23 - (i < 3 ? i * 0.4 : -i * 0.5), -1.9 - i * 0.2, 21 - i, 4, i % 2 ? W2 : W, { tip: 1.5, c: -0.16 });
   f.add(curve([[80, 34], [92, 33], [106, 38], [115, 50], [115, 64], [110, 73, 1], [106, 62], [97, 57], [82, 58], [77, 46]]), { pal: BEAK, h: dome(11), gain: 3.8, spec: 2.2, base: 3, tex: (x, y) => Math.sin(x * 0.5 + y * 0.35) * 0.3 });
   f.add(curve([[79, 56], [92, 57], [101, 60], [102, 65], [92, 66], [80, 63]]), { pal: BEAK, h: dome(5), base: 2 });
   f.add(curve([[78, 54.5], [92, 54], [103, 58], [107, 64]], false), { line: 0.8, pal: PAL.dark, h: () => 0, ink: null, base: 0, drop: 0 });
   f.add(curve([[78, 33], [86, 32], [92, 38], [90, 50], [82, 55], [77, 48]]), { pal: PAL.amber, h: dome(5), base: 3 });
   f.add(curve([[86, 41], [91, 40], [92, 43], [87, 44]]), { pal: PAL.dark, h: dome(2), base: 0, ink: null, drop: 0 });
   f.add(curve([[58, 42, 1], [64, 37], [73, 38], [77, 45, 1], [70, 50], [62, 49]]), { pal: PAL.dark, h: () => 0, base: 0, drop: 0 });
-  f.add(circle(69, 43.5, 4.6), { pal: PAL.amber, h: dome(6), ink: null, drop: 0, base: 4, clip: (x, y) => y > 39 });
+  f.add(circle(69, 43.5, 4.6), { pal: o.eye || PAL.amber, h: dome(6), ink: null, drop: 0, base: 4, clip: (x, y) => y > 39 });
   f.add(circle(70, 43.5, 2), { pal: PAL.dark, h: () => 0, ink: null, drop: 0, base: 0 });
   f.dot(68, 41, '#ffffff'); f.dot(69, 41, '#ffffff'); f.dot(68, 42, '#ffffff'); f.dot(72, 46, '#ffe880');
-  f.add(curve([[52, 37, 1], [64, 32], [76, 36], [82, 43, 1], [74, 40.5], [64, 38.5]]), { pal: F, h: dome(3), base: 4, gain: 3.5 });
+  f.add(curve([[52, 37, 1], [64, 32], [76, 36], [82, 43, 1], [74, 40.5], [64, 38.5]]), { pal: HEAD, h: dome(3), base: 4, gain: 3.5 });
   const col = curve([[22, 97], [38, 106], [60, 108], [80, 103], [92, 94]], false);
-  f.add(col, { line: 5.4, pal: PAL.gold, h: dome(5), spec: 2, gain: 4, tex: (x, y, d, t, s) => (Math.abs(s) > 3.2 ? 0.4 : Math.cos(t * 95) * 0.8) });
-  for (const [x, y] of [[32, 103], [84, 101]]) f.stud(x, y, 3, PAL.red);
-  for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; f.add([[58 + Math.cos(a) * 7, 112 + Math.sin(a) * 7], [58 + Math.cos(a) * (i % 2 ? 12 : 14.5), 112 + Math.sin(a) * (i % 2 ? 12 : 14.5)]], { line: (t) => 2.5 - t * 2.1, pal: PAL.gold, h: dome(2), spec: 2 }); }
-  f.add(circle(58, 112, 8.4), { pal: PAL.gold, h: dome(4), spec: 2 });
-  gem(f, circle(58, 112, 5.4, 5.4, 8), PAL.amber, 58, 112);
-  for (const [x, y, r] of [[106, 20, 4], [118, 88, 3], [12, 20, 3], [110, 112, 2], [99, 84, 1], [112, 30, 1]]) f.spark(x, y, r, '#fffbe0', '#ffc43c');
+  f.add(col, { line: 5.4, pal: (o.metal || PAL.gold), h: dome(5), spec: 2, gain: 4, tex: (x, y, d, t, s) => (Math.abs(s) > 3.2 ? 0.4 : Math.cos(t * 95) * 0.8) });
+  for (const [x, y] of [[32, 103], [84, 101]]) f.stud(x, y, 3, o.gem || PAL.red);
+  for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; f.add([[58 + Math.cos(a) * 7, 112 + Math.sin(a) * 7], [58 + Math.cos(a) * (i % 2 ? 12 : 14.5), 112 + Math.sin(a) * (i % 2 ? 12 : 14.5)]], { line: (t) => 2.5 - t * 2.1, pal: (o.metal || PAL.gold), h: dome(2), spec: 2 }); }
+  f.add(circle(58, 112, 8.4), { pal: (o.metal || PAL.gold), h: dome(4), spec: 2 });
+  gem(f, circle(58, 112, 5.4, 5.4, 8), o.gem || PAL.amber, 58, 112);
+  for (const [x, y, r] of [[106, 20, 4], [118, 88, 3], [12, 20, 3], [110, 112, 2], [99, 84, 1], [112, 30, 1]]) f.spark(x, y, r, '#fffbe0', o.halo || '#ffc43c');
+  if (o.extra) o.extra(f, quill);
   f.spark(93, 38, 3);
   return f.g;
 }
 
+const solargriffin = () => griffin();
+
 const DRAW = { escudo_ferro: ironshield, armadura_draconica: dragonarmor, manto_mago: magerobe, anel_rubi: rubyring, pocao_suprema: supremepotion, grifo_solar: solargriffin };
-module.exports = { size: 128, ids: Object.keys(DRAW), draw: (id) => DRAW[id]() };
+module.exports = { DRAW, griffin, tools: { grain, scratch, gem }, size: 128, ids: Object.keys(DRAW), draw: (id) => DRAW[id]() };

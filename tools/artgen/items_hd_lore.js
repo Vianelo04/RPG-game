@@ -29,7 +29,7 @@ function phoenixfeather() {
 function griffinfeather() {
   const { g, part } = start('rare');
   plumeart(part, P.wood);
-  part((a, s, x, y) => { const k = a - 40; return k > 8 && k < 70 && k % 18 < 5 && Math.abs(s + 2) < 9 && g[y][x] !== null && [P.wood[2], P.wood[3], P.wood[1]].includes(g[y][x]) ? P.bone[3] : null; });
+  part((a, s, x, y) => { const k = a - 40; return k > 8 && k < 70 && (k + Math.abs(s + 2) * 0.5) % 18 < 5 && Math.abs(s + 2) < 11 && part.f.own[y * 2] && part.f.own[y * 2][x * 2] ? P.bone[3] : null; });
   hoop(part, 14, 55, 6, 2.2, P.gold);
   return g;
 }
@@ -311,7 +311,7 @@ function sardine() {
   shape(part, [[24, 22], [36, 14], [40, 24]], P.blue, { bevel: 1.1, base: 1 });
   shape(part, [...bend([3, 33], [22, 12], [48, 29]), ...bend([48, 34], [24, 54], [3, 33])], P.steel, { bevel: 1.6, paint: (a, s, x, y, d) => (y < 29 && d > 1.4 ? P.blue[2] : x > 18 && d > 2 && (x + (y % 6 < 3 ? 0 : 3)) % 6 === 0 ? P.steel[1] : null) });
   rod(part, bend([16, 25], [20, 32], [16, 40]), 0.7, P.steel, { ink: null, paint: () => P.steel[1] });
-  ball(part, 10.5, 31, 2.4, ['#fff', '#1c1026', '#1c1026', '#1c1026', '#ffffff'], P.gold[3]);
+  ball(part, 10.5, 31, 2.4, ['#ffffff', '#1c1026', '#1c1026', '#1c1026', '#ffffff'], P.gold[3]);
   return g;
 }
 
@@ -553,19 +553,6 @@ function minerbracelet() {
   return g;
 }
 
-function frostplate() {
-  const { g, part } = start('superrare');
-  both((m) => {
-    shape(part, m([[11, 14], [16, 6], [21, 11], [27, 5], [30, 18], [28, 29], [20, 26], [13, 24]]), snow, { bevel: 1.8 });
-    for (const [x, y] of [[19, 27], [25, 29]]) shape(part, m([[x - 2.4, y], [x + 2.4, y], [x, y + 11]]), P.blue, { bevel: 1, base: 3 });
-  });
-  shape(part, sym([[5, 10], [13, 11], [18, 20], [15, 36], [16, 44], [0, 45]]), P.blue, { bevel: 2.2 });
-  for (const [x, h] of [[16, 9], [22, 13], [28, 10], [34, 16], [40, 11], [46, 9]]) shape(part, [[x - 3, 44], [x + 4, 44], [x + 0.5, 46 + h]], snow, { bevel: 1.1, base: 3 });
-  shape(part, sym([[0, 10], [9, 8], [13, 14], [6, 17], [0, 21]]), snow, { bevel: 1.4, base: 3 });
-  for (let i = 0; i < 3; i++) { const t = i * Math.PI / 3 + Math.PI / 6; rod(part, [[32 - Math.cos(t) * 8, 31 - Math.sin(t) * 8], [32 + Math.cos(t) * 8, 31 + Math.sin(t) * 8]], 0.9, snow, { ink: null, paint: () => '#ffffff' }); }
-  return g;
-}
-
 function bookmark() {
   const { g, part } = start('legendary');
   shape(part, [[20, 3], [44, 3], [44, 49], [32, 41], [20, 49]], P.red, { bevel: 2 });
@@ -680,7 +667,6 @@ module.exports = {
   anel_vagalume: fireflyring,
   casaco_contrabando: smugglercoat,
   bracelete_mineiro: minerbracelet,
-  couraca_geada: frostplate,
   marcador_proibido: bookmark,
   reliquia_flauta_vigia: flute,
   reliquia_diapasao: tuningfork,

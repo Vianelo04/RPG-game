@@ -1,16 +1,15 @@
 const hd = require('./items_hd.js');
-const { WINE, TIER } = require('./hd_kit.js');
+const { WINE } = require('./hd_kit.js');
 
 const SIZE = 32;
 const lum = (c) => [1, 3, 5].reduce((n, i, k) => n + parseInt(c.slice(i, i + 2), 16) * [0.3, 0.6, 0.1][k], 0);
-const BACK = new Set(Object.values(TIER).flat());
 
 function cut(id) {
-  const full = hd.draw(id), back = full.back ? new Set(full.back) : BACK;
-  const g = full.map((r) => r.map((c) => (back.has(c) ? null : c)));
-  let x0 = 64, x1 = 0, y0 = 64, y1 = 0;
+  const full = hd.draw(id), N = full.length;
+  const g = full.map((r, y) => r.map((c, x) => (full.own[y][x] ? c : null)));
+  let x0 = N, x1 = 0, y0 = N, y1 = 0;
   const seen = g.map((r) => r.map(() => 0));
-  for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) {
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
     if (!g[y][x] || seen[y][x]) continue;
     const q = [[x, y]];
     seen[y][x] = 1;
@@ -18,7 +17,7 @@ function cut(id) {
       const a = q[i][0] + u, b = q[i][1] + v;
       if (g[b] && g[b][a] && !seen[b][a]) { seen[b][a] = 1; q.push([a, b]); }
     }
-    if (q.length < 60) { for (const [a, b] of q) g[b][a] = null; continue; }
+    if (q.length < 240) { for (const [a, b] of q) g[b][a] = null; continue; }
     for (const [a, b] of q) { x0 = Math.min(x0, a); x1 = Math.max(x1, a); y0 = Math.min(y0, b); y1 = Math.max(y1, b); }
   }
   return { g, x0, y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
