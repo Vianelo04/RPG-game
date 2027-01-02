@@ -53,6 +53,24 @@ function phoenixring() {
   return g;
 }
 
+function lightknot() {
+  const { g, part } = start('superrare');
+  const silk = ['#54407c', '#8c80c4', '#c4d4f4', '#ecf8ff', '#ffffff'];
+  const hue = (t, v) => (v > 0.1 ? null : AUR[Math.floor(((t % 1) + 1) % 1 * 4)]);
+  const loop = (h, n) => Array.from({ length: 61 }, (_, i) => {
+    const t = i / 60 * 2 * Math.PI, r = 16.5 + 1.9 * Math.sin(t * 7 + h);
+    return [32 + Math.cos(t) * r, 42 + Math.sin(t) * r];
+  });
+  for (const h of [0, Math.PI]) rod(part, loop(h), 1.5, silk, { paint: (t, v) => hue(t * 2 + h, v) });
+  both((m) => {
+    rod(part, m([...bend([2, 23], [14, 4], [23, 10]), ...bend([23, 10], [27, 20], [3, 25])]), 1.9, silk, { paint: (t, v) => hue(t, v) });
+    rod(part, m([...bend([3, 26], [13, 27], [17, 33]), ...bend([17, 33], [19, 38], [25, 36])]), 1.3, silk, { paint: (t, v) => hue(t + 0.5, v) });
+  });
+  ball(part, 32, 24, 5, ['#a84c54', '#e8884c', '#ffc458', '#ffec9c', '#fffef0']);
+  for (const [x, y, r] of [[32, 8, 5], [9, 46, 3], [56, 50, 3]]) shape(part, star(x, y, r, 1, 4), silk, { bevel: 0, base: 4, ink: null });
+  return g;
+}
+
 const necklace = (part, y0, pal, dots) => rod(part, bend([13, 3], [15, y0 + 4], [32, y0], 20).concat(bend([32, y0], [49, y0 + 4], [51, 3], 20)), 1.3, pal, dots ? { paint: (t) => ((t * dots) % 1 < 0.4 ? pal[1] : null) } : {});
 
 function pilgrim() {
@@ -427,6 +445,7 @@ module.exports = {
   anel_rubi: rubyring,
   anel_sombra: shadowring,
   anel_fenix: phoenixring,
+  no_de_luz: lightknot,
   amuleto_peregrino: pilgrim,
   amuleto_farol: lampcharm,
   amuleto_coruja: owlcharm,
