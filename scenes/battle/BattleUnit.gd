@@ -147,6 +147,20 @@ func setup(unit: Dictionary, scale_px: float = 2.0) -> void:
 	_apply()
 
 
+func wear(skin: String) -> void:
+	if not map_mode:
+		return
+	var sfm := Art.map_battler(skin, u.get("side") == "ally")
+	walk_id = skin
+	spr.sprite_frames = sfm
+	leans = sfm.get_meta("lean", {})
+	fw = int(sfm.get_meta("fw", 128))
+	fh = int(sfm.get_meta("fh", Art.MAP_BATTLER_FOOT))
+	spr.offset = Vector2(0, -fh / 2.0)
+	bbox = _content_rect()
+	pose("idle")
+
+
 func _content_rect() -> Rect2:
 	var ck := ("m|" + walk_id + str(u.get("side"))) if map_mode else art_id
 	if _bbox_cache.has(ck):

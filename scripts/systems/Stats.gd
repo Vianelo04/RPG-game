@@ -10,6 +10,7 @@ const KIND_SLOT := {"weapon": "weapon", "armor": "armor", "clothes": "clothes", 
 
 const MSG := {
 	"equip_cannot": {"pt": "Não pode equipar", "en": "Cannot equip", "it": "Impossibile equipaggiare", "es": "No se puede equipar", "ja": "装備できません"},
+	"equip_req_owner": {"pt": "Só responde a {name}", "en": "Answers only to {name}", "it": "Risponde solo a {name}", "es": "Solo responde a {name}", "ja": "{name}にしか応えない"},
 	"equip_req_level": {"pt": "Requer nível {level}", "en": "Requires Level {level}", "it": "Richiede livello {level}", "es": "Requiere nivel {level}", "ja": "レベル{level}以上が必要"},
 	"equip_req_class": {"pt": "Classe exigida: {class}", "en": "Class required: {class}", "it": "Classe richiesta: {class}", "es": "Clase requerida: {class}", "ja": "必要クラス：{class}"},
 	"equip_req_wtype": {"pt": "Esta classe não usa {wtype}", "en": "This class can't wield a {wtype}", "it": "Questa classe non può usare {wtype}", "es": "Esta clase no puede usar {wtype}", "ja": "このクラスは{wtype}を装備できない"},
@@ -221,6 +222,8 @@ static func can_equip(member: Dictionary, item_id: String) -> Dictionary:
 	var slot := slot_of(it)
 	if slot == "":
 		return {"ok": false, "reason": say("equip_cannot")}
+	if it.has("owner") and str(it["owner"]) != str(member.get("id", "")):
+		return {"ok": false, "reason": say("equip_req_owner", {"name": Db.char_name(str(it["owner"]))})}
 	var req: Dictionary = it.get("req", {}) if it.get("req") is Dictionary else {}
 	if req.has("level") and num(req["level"], 0.0) > 0.0 and num(member.get("level"), 1.0) < num(req["level"], 0.0):
 		return {"ok": false, "reason": say("equip_req_level", {"level": req["level"]})}

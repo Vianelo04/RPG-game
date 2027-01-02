@@ -470,6 +470,8 @@ func _pose_meta(walk_id: String) -> Dictionary:
 		out["float"] = int(d["float"])
 	if d.get("victory") is String:
 		out["victory"] = str(d["victory"])
+	if d.get("walk") is String:
+		out["walk"] = str(d["walk"])
 	if d.get("lunge") is float or d.get("lunge") is int:
 		out["lunge"] = float(d["lunge"])
 	return out
@@ -539,9 +541,17 @@ func map_battler(walk_id: String, ally: bool) -> SpriteFrames:
 		var sfs := _solo_battler(raw, feet, w, int(meta["foot_y"]) + 1, maxi(0, int(meta["float"])), lg)
 		_frames[key] = sfs
 		return sfs
-	var wf := walk(walk_id)
+	var wf := walk(str(meta.get("walk", walk_id)))
+	var h := maxi(MAP_BATTLER_FOOT, int(meta["foot_y"]) + 1)
 	var norm := func(im: Image, fx: int) -> Image:
-		return _pose_frame(im, fx, w, false)
+		if h == MAP_BATTLER_FOOT:
+			return _pose_frame(im, fx, w, false)
+		if im.get_height() >= h:
+			return _pose_frame(im, fx, w, false, h)
+		var small := _pose_frame(im, fx, w, false)
+		var tall := Image.create(w, h, false, Image.FORMAT_RGBA8)
+		tall.blit_rect(small, Rect2i(Vector2i.ZERO, small.get_size()), Vector2i(0, h - small.get_height()))
+		return tall
 	var idle_img: Image = norm.call(_img_of(wf.get_frame_texture("idle_" + side, 0)), 64)
 	var walk_imgs: Array = []
 	for i in wf.get_frame_count("walk_" + side):
@@ -654,6 +664,7 @@ func map_battler(walk_id: String, ally: bool) -> SpriteFrames:
 	sf.set_meta("lean", lean)
 	sf.set_meta("golpe", golpe_t != null)
 	sf.set_meta("fw", w)
+	sf.set_meta("fh", h)
 	sf.set_meta("dano", pt.has("dano"))
 	sf.set_meta("derrota", pt.has("derrota"))
 	sf.set_meta("full", full)

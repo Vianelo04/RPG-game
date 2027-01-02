@@ -8,7 +8,7 @@ const DIALOG_SCENE := "res://scenes/world/Dialog.tscn"
 const CINEMATIC_SCENE := "res://scenes/title/Cinematic.tscn"
 const NAME_ENTRY_SCENE := "res://scenes/title/NameEntry.tscn"
 const SHOP_SCENE := "res://scenes/menu/Shop.tscn"
-const PAUSE_CMDS := ["towns", "wait", "emote", "fade", "move", "warp", "tutorial", "shop", "save", "battle", "cinematic", "name_entry", "title_card", "shake", "heal"]
+const PAUSE_CMDS := ["towns", "legend", "wait", "emote", "fade", "move", "warp", "tutorial", "shop", "save", "battle", "cinematic", "name_entry", "title_card", "shake", "heal"]
 
 static var active_count := 0
 
@@ -77,6 +77,8 @@ static func eval_cond(c: Variant) -> bool:
 		return Towns.period_is(c["period"])
 	if c.has("stage"):
 		return Towns.stage() == str(c["stage"])
+	if c.has("legend"):
+		return Legend.owned()
 	if c.has("ash"):
 		return Towns.ash_given() >= int(c["ash"])
 	return true
@@ -494,6 +496,10 @@ func _exec(cmd: Dictionary, before_choice: bool) -> void:
 		await Towns.run(cmd, self)
 		_refresh_world()
 		return
+	if cmd.has("legend"):
+		await Legend.run(cmd, self)
+		_refresh_world()
+		return
 	if cmd.has("postgame"):
 		await Postgame.run(cmd, self)
 		_refresh_world()
@@ -600,6 +606,8 @@ func _battle(cmd: Dictionary) -> void:
 		"on_win": func(_d): _battle_finish("win"),
 		"on_flee": func(_d): _battle_finish("flee"),
 	}
+	if bool(b.get("finale", false)):
+		opts["finale"] = true
 	if b.has("music"):
 		opts["music"] = b["music"]
 	if lose is Array:

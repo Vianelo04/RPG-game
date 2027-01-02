@@ -1,0 +1,74 @@
+{
+ "aren_primeiro_amanhecer": {
+  "id": "aren_primeiro_amanhecer",
+  "name": {
+   "pt": "Primeiro Amanhecer",
+   "en": "First Dawn",
+   "it": "Prima Alba",
+   "es": "Primer Amanecer",
+   "ja": "最初の夜明け"
+  },
+  "desc": {
+   "pt": "Supremo da Alvorada: {hero} ergue a espada desperta e parte a noite ao meio.",
+   "en": "Dawnbringer's ultimate: {hero} raises the awakened sword and splits the night in two.",
+   "it": "La suprema di Albeggiante: {hero} alza la spada risvegliata e spacca la notte in due.",
+   "es": "El supremo de Albor: {hero} alza la espada despierta y parte la noche en dos.",
+   "ja": "暁の聖剣の奥義。{hero}が目覚めた剣を掲げ、夜を両断する。"
+  },
+  "type": "physical",
+  "cost": {
+   "mp": 40
+  },
+  "power": 4.0,
+  "target": "allEnemies",
+  "hits": 1,
+  "effects": [
+   {
+    "kind": "debuff",
+    "stat": "res",
+    "pct": 20,
+    "turns": 3,
+    "chance": 100
+   }
+  ],
+  "anim": "holy",
+  "element": "holy",
+  "maxLevel": 1,
+  "signature": true,
+  "priority": 0,
+  "ultimate_for": "aren",
+  "ultimate_weapon": "espada_alvorada"
+ },
+ "aren_asas_alvorada": {
+  "id": "aren_asas_alvorada",
+  "name": {
+   "pt": "Asas da Alvorada",
+   "en": "Wings of Dawn",
+   "it": "Ali dell'Alba",
+   "es": "Alas del Alba",
+   "ja": "暁の翼"
+  },
+  "desc": {
+   "pt": "Só a Vigília desperta permite: {hero} voa com as asas de luz e corta quatro vezes. Parte do dano volta como vida.",
+   "en": "Only the awakened Vigil allows it: {hero} flies on wings of light and cuts four times. Part of the damage returns as health.",
+   "it": "Solo la Vigilia risvegliata lo permette: {hero} vola con ali di luce e colpisce quattro volte. Parte del danno torna come vita.",
+   "es": "Solo la Vigilia despierta lo permite: {hero} vuela con alas de luz y corta cuatro veces. Parte del daño vuelve como vida.",
+   "ja": "目覚めた宵守りだけの技。{hero}が光の翼で舞い、四度斬る。与えたダメージの一部で回復する。"
+  },
+  "type": "physical",
+  "cost": {
+   "sp": 18
+  },
+  "power": 0.75,
+  "target": "enemy",
+  "hits": 4,
+  "drain": 0.35,
+  "effects": [],
+  "anim": "holy",
+  "element": "holy",
+  "maxLevel": 1,
+  "priority": 1,
+  "weapon_skill": "espada_alvorada",
+  "skill_for": "aren"
+ }
+}

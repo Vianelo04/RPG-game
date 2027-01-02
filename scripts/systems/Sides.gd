@@ -119,7 +119,7 @@ static func _register_master(items: Dictionary) -> void:
 	var base_ids := []
 	for id in items:
 		var it = items[id]
-		if it is Dictionary and kinds.has(str(it.get("kind", ""))) and not it.has("upgradeOf"):
+		if it is Dictionary and kinds.has(str(it.get("kind", ""))) and not it.has("upgradeOf") and not bool(it.get("legend", false)):
 			base_ids.append(id)
 	for id in base_ids:
 		var vid := "%s_up%d" % [id, MASTER_LEVEL]

@@ -98,6 +98,7 @@ var hitstop_until := 0
 var cam_z := 1.0
 var cam_focus := Vector2(320, 200)
 var last_anim: BattleAnim
+var finale: Finale
 var hit_mod: Dictionary = {}
 var _punch_tw: Tween
 
@@ -117,6 +118,8 @@ func _ready() -> void:
 		bg_name = str(WorldInfo.BG_BY_MAP[here])
 	_build_stage()
 	_build_units()
+	if bool(opts.get("finale", false)):
+		finale = Finale.new(self)
 	is_boss = bool(opts.get("boss", false)) or enemies.any(func(e): return e.get("boss", false))
 	can_flee = bool(opts.get("can_flee", not is_boss))
 	hud_layer = CanvasLayer.new()
@@ -126,6 +129,8 @@ func _ready() -> void:
 	ground_marks.hud = hud
 	hud.battle = self
 	hud_layer.add_child(hud)
+	if finale:
+		finale.prepare()
 	Music.play("boss" if is_boss else "battle")
 	_run.call_deferred()
 
@@ -185,6 +190,39 @@ func _build_stage() -> void:
 	bg_root.name = "Bg"
 	bg_root.z_index = -100
 	stage.add_child(bg_root)
+	_fill_bg()
+	ground_marks = BattleHud.GroundMarks.new()
+	stage.add_child(ground_marks)
+	units_root = Node2D.new()
+	units_root.name = "Units"
+	units_root.y_sort_enabled = true
+	stage.add_child(units_root)
+	fx_root = Node2D.new()
+	fx_root.name = "Fx"
+	fx_root.z_index = 20
+	stage.add_child(fx_root)
+	darken = ColorRect.new()
+	darken.color = Color(0.01, 0.0, 0.04, 0.0)
+	darken.position = Vector2(-40, -40)
+	darken.size = Vector2(720, 440)
+	darken.z_index = 10
+	darken.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	stage.add_child(darken)
+	pop_root = Node2D.new()
+	pop_root.name = "Popups"
+	pop_root.z_index = 40
+	stage.add_child(pop_root)
+
+
+func set_bg(id: String) -> void:
+	bg_name = id
+	bg_layers.clear()
+	for c in bg_root.get_children():
+		c.queue_free()
+	_fill_bg()
+
+
+func _fill_bg() -> void:
 	var back := ColorRect.new()
 	back.color = UiKit.NAVY_DARK
 	back.position = Vector2(-40, -40)
@@ -236,27 +274,6 @@ func _build_stage() -> void:
 	floor_shade.size = Vector2(720, 156)
 	floor_shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bg_root.add_child(floor_shade)
-	ground_marks = BattleHud.GroundMarks.new()
-	stage.add_child(ground_marks)
-	units_root = Node2D.new()
-	units_root.name = "Units"
-	units_root.y_sort_enabled = true
-	stage.add_child(units_root)
-	fx_root = Node2D.new()
-	fx_root.name = "Fx"
-	fx_root.z_index = 20
-	stage.add_child(fx_root)
-	darken = ColorRect.new()
-	darken.color = Color(0.01, 0.0, 0.04, 0.0)
-	darken.position = Vector2(-40, -40)
-	darken.size = Vector2(720, 440)
-	darken.z_index = 10
-	darken.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	stage.add_child(darken)
-	pop_root = Node2D.new()
-	pop_root.name = "Popups"
-	pop_root.z_index = 40
-	stage.add_child(pop_root)
 
 
 func _build_units() -> void:
@@ -440,6 +457,8 @@ func _map_layout() -> void:
 
 
 func outcome() -> String:
+	if finale and finale.due():
+		return "scene"
 	if not enemies.any(func(u): return u["alive"]):
 		return "win"
 	if not allies.any(func(u): return u["alive"]) and reserve_ids().is_empty():
@@ -460,6 +479,8 @@ func _run() -> void:
 		await wait(0.5)
 	hud.refresh_all()
 	while true:
+		if finale and finale.due():
+			await finale.step()
 		var end := outcome()
 		if end != "":
 			await _finish(end)
@@ -1099,6 +1120,10 @@ func _intro() -> void:
 			bv.flash(Color("#ff4a6a"), 0.6, 0.8)
 			BattleFx.ring(fx_root, bv.feet(), Color("#ff4a6a"), 10, 120, 0.8, 0.3, 2)
 		await hud.boss_intro(boss)
+		if finale and finale.stage == 1:
+			hud.banner(I18n.t("lg_veil"), Color("#c8b8e0"), 2.2, boss)
+			BattleFx.bubble(fx_root, bv.feet() + Vector2(bv.cx(), 0), Color("#c8b8e0"), 56.0, 1.2)
+			Sfx.play("debuff")
 	else:
 		var label := BattleText.tx("appears", {"name": enemies[0]["name"]}) if enemies.size() == 1 else BattleText.tx("enemies_appear")
 		hud.banner(label, Color("#ffe9a8"), 1.1)
@@ -1336,6 +1361,12 @@ func _hit(actor: Dictionary, info: Dictionary, t: Dictionary, fx_kind: String = 
 	var av := view(actor)
 	if r["kind"] == "heal" and r.get("def_up", false):
 		popup(t, "%s ▲" % BattleText.stat_short("def"), UiKit.stat_color("def").lightened(0.2), false, 0.2)
+	if r.get("veiled", false):
+		popup(t, "0", Color("#a8a8b8"), false, 0.0, I18n.t("lg_veil_tag"), Color("#c8b8e0"))
+		BattleFx.ring(fx_root, tv.center(), Color("#8a7a9a"), 6, 50, 0.4, 0.8, 3)
+		Sfx.play("cursor", 0.7)
+		hud.refresh_all()
+		return r
 	if r.get("dodged", false):
 		popup(t, I18n.t("prog_dodge"), Color("#b8f0ff"), true)
 		tv.dodge(-1.0 if t["side"] == "ally" else 1.0)
@@ -2042,6 +2073,8 @@ func _do_item(actor: Dictionary, act: Dictionary) -> void:
 
 
 func reserve_ids() -> Array:
+	if finale and (finale.stage == 3 or str(current.get("member_id", "")) == Legend.hero_id()):
+		return []
 	var active := {}
 	for a in allies:
 		active[str(a.get("member_id", ""))] = true
@@ -2222,6 +2255,7 @@ func _fell(u: Dictionary) -> void:
 	u["taunt"] = 0
 	u["fulgor"] = 0
 	v.telegraph("")
+	v.aura_off(0.3)
 	v.die(fx_root)
 	log_add(I18n.t("battle_log_defeated" if u["side"] == "enemy" else "battle_log_ally_down", {"target": u["name"]}))
 	if u["side"] == "enemy":
@@ -2274,6 +2308,46 @@ func _phase_check() -> void:
 		var ph := Combat.check_phase(u)
 		if not ph.is_empty():
 			await _phase_banner(u, ph)
+
+
+func _veil_break(u: Dictionary) -> void:
+	var v := view(u)
+	v.aura_off(0.2)
+	BattleFx.flash_rect(fx_root, Color(1.0, 0.95, 0.75, 0.8), 0.35)
+	BattleFx.ring(fx_root, v.center(), UiKit.GOLD, 8, 140, 0.8, 0.8, 5)
+	BattleFx.burst(fx_root, v.center(), "holy", 40, 1.6)
+	shake(8.0, 0.5)
+	Sfx.play("crit")
+
+
+func _legend_hero_back() -> void:
+	var hid := Legend.hero_id()
+	if allies.any(func(a): return str(a.get("member_id", "")) == hid):
+		return
+	var back: Array = benched.filter(func(b): return str(b.get("member_id", "")) == hid)
+	if back.is_empty():
+		return
+	var hero: Dictionary = back[0]
+	benched.erase(hero)
+	if allies.size() >= Party.MAX_ACTIVE:
+		var idx := allies.size() - 1
+		for i in allies.size():
+			if not allies[i]["alive"]:
+				idx = i
+		var out: Dictionary = allies[idx]
+		Combat.sync_members([out])
+		if view(out):
+			view(out).visible = false
+		benched.append(out)
+		allies.remove_at(idx)
+	allies.push_front(hero)
+	for i in allies.size():
+		allies[i]["slot"] = i
+	Combat.update_rows(allies)
+	if view(hero) == null:
+		_make_view(hero)
+	view(hero).visible = true
+	layout()
 
 
 func _phase_banner(u: Dictionary, ph: Dictionary) -> void:
@@ -2349,6 +2423,8 @@ func _victory() -> void:
 		if a["alive"]:
 			view(a).pose("victory")
 	await wait(0.6)
+	if finale:
+		await finale.victory()
 	var res := Combat.apply_victory(allies + benched, enemies, bonus, is_boss)
 	victory_data = res
 	await tut("victory")

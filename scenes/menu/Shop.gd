@@ -112,7 +112,7 @@ func buy_left(id: String) -> int:
 
 func sell_list() -> Array:
 	var out := []
-	for e in Inventory.list():
+	for e in Inventory.list(func(it, _id): return not bool(it.get("legend", false))):
 		out.append({"id": str(e["id"]), "item": e["item"], "price": sell_price(e["item"]), "count": int(e["count"])})
 	return out
 

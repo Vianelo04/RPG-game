@@ -540,6 +540,23 @@
     },
     {
      "text": {
+      "pt": "Evoluir equipamento",
+      "en": "Evolve equipment",
+      "it": "Evolvi equipaggiamento",
+      "es": "Evolucionar equipo",
+      "ja": "装備を進化させる"
+     },
+     "then": [
+      {
+       "script": "lg_oswin"
+      }
+     ],
+     "cond": {
+      "flag": "vigilia"
+     }
+    },
+    {
+     "text": {
       "pt": "Ver mercadorias",
       "en": "Browse goods",
       "it": "Vedere la merce",

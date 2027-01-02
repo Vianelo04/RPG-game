@@ -1,6 +1,7 @@
 const path = require('path');
 const fs = require('fs');
 const { openPage, savePng } = require('./page.js');
+const HD = require('./items_hd.js');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const OUT = path.join(ROOT, 'assets', 'illus');
@@ -15,6 +16,20 @@ function load(n) {
     });
   }
   return out;
+}
+
+function itemHd(page, id) {
+  return page.evaluate((g) => {
+    const c = document.createElement('canvas');
+    c.width = c.height = g.length;
+    const x = c.getContext('2d');
+    g.forEach((row, j) => row.forEach((col, i) => { x.fillStyle = col; x.fillRect(i, j, 1, 1); }));
+    return c.toDataURL('image/png');
+  }, HD.draw(id));
+}
+
+async function runHd(page) {
+  for (const id of HD.ids) savePng(path.join(OUT, 'item_' + id + '.png'), await itemHd(page, id));
 }
 
 async function run(page) {
@@ -41,7 +56,7 @@ async function run(page) {
     man.combos[id] = put('combo_' + id, u);
   }
   for (const id of Object.keys(items)) {
-    const u = await page.evaluate(([id, it]) => G.Art.Illus.item(id, it), [id, items[id]]);
+    const u = HD.ids.includes(id) ? await itemHd(page, id) : await page.evaluate(([id, it]) => G.Art.Illus.item(id, it), [id, items[id]]);
     man.items[id] = put('item_' + id, u);
   }
   const lists = await page.evaluate(() => ({ anims: G.Art.Illus.anims, icons: G.Art.Illus.icons, cmds: G.Art.Illus.cmds }));
@@ -52,11 +67,16 @@ async function run(page) {
   return man;
 }
 
-module.exports = { run };
+module.exports = { run, runHd };
 
 if (require.main === module) {
   (async () => {
     const { browser, page } = await openPage();
+    if (process.argv.includes('--hd')) {
+      await runHd(page);
+      await browser.close();
+      return;
+    }
     const man = await run(page);
     await browser.close();
     console.log('illus', Object.keys(man.skills).length, Object.keys(man.items).length, Object.keys(man.combos).length);
