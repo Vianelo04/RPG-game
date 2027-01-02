@@ -24,6 +24,7 @@ var bars := []
 var painter: Painter
 var faded := false
 var sizes := Vector2i.ZERO
+var fighting := false
 
 
 class Painter extends Node2D:
@@ -114,6 +115,8 @@ func _layout() -> void:
 	var act := maxf(edge + big + 8.0, left)
 	var small := clampf(span * 0.26, 18.0, 22.0)
 	pad_radius = PAD_R[Settings.pad_size - 1]
+	if fighting:
+		pad_radius = minf(pad_radius, maxf(38.0, (BattleHud.CMD_X - 12.0 - edge) * 0.5))
 	pad_center = Vector2(maxf(edge + pad_radius + 8.0, left), H - pad_radius - 14.0)
 	pad_zone = Rect2(pad_center - Vector2(pad_radius + 14.0, pad_radius + 14.0), Vector2.ONE * (pad_radius + 14.0) * 2.0)
 	if not overlay:
@@ -269,7 +272,7 @@ func _press(i: int, p: Vector2) -> void:
 	if id != "":
 		fingers[i] = {"kind": "button", "id": id}
 		_hold(id, true)
-	elif pad_zone.has_point(p):
+	elif pad_zone.has_point(p) and (p.x < 0.0 or p.distance_to(pad_center) <= pad_radius + (4.0 if fighting else 14.0)):
 		fingers[i] = {"kind": "pad"}
 		_steer(p)
 	elif p.x >= 0.0 and p.x <= 640.0:
@@ -356,8 +359,11 @@ func _process(delta: float) -> void:
 	var real := delta / maxf(Engine.time_scale, 0.001)
 	var scene := get_tree().current_scene
 	var busy: bool = scene != null and scene.has_method("can_control") and not scene.can_control() and not held.has("up") and not held.has("down") and not held.has("left") and not held.has("right")
-	if scene != null and scene.has_signal("menu_opened"):
-		busy = true
+	var fight: bool = scene != null and scene.has_signal("menu_opened")
+	if fight != fighting:
+		fighting = fight
+		_layout()
+	busy = busy or fight
 	if busy != faded:
 		faded = busy
 		_repaint()
